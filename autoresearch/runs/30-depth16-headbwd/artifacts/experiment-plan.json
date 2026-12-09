@@ -1,0 +1,146 @@
+{
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": null,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "Unmeasured at 16 blocks and 2,097,152 tokens per update; the fractional time schedule needs no update estimate."
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "averaging": {
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "start_fraction": 0.9,
+    "half_life_fraction": 0.02,
+    "period_updates": 10,
+    "blend": 0.65,
+    "norm_restoration": true,
+    "ema_buffer_bytes_per_rank_est": 4194304,
+    "checkpoint_finalization_reserve_seconds": 15,
+    "extra_reserve_vs_parent_seconds": 0,
+    "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+    "extra_reserve_vs_retained01_seconds": 10
+  },
+  "norm_restoration": {
+    "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "terminal_all_reduce_payload_bytes": 16,
+    "zero_current_norm": "leave unchanged",
+    "norm_ratio_dtype": "float32",
+    "whole_matrix_not_per_shard": true,
+    "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+    "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+  },
+  "latest_launch_utc": "2026-10-16T06:00:00Z",
+  "instance_end": "Capacity block ends 2026-10-16T11:30Z; export required artifacts before 11:00Z",
+  "run_id": "30-depth16-headbwd",
+  "created_at_utc": "2026-10-12T11:06:11.553407+00:00",
+  "phase": "complete",
+  "budget_seconds": 1800,
+  "device_batch_size": 16,
+  "grad_accumulation": 1,
+  "global_batch_tokens": 1048576,
+  "source_sha256": "fb40fd5bad63cbb00fedfc7da51e9389910f8c79292403f281567b815f00b0f5",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "parent_provenance": {
+    "base": "26-depth16-fast probe-1800-02 source d77676d12583ce30b09646b390cfcb3c74befc09ec56893eae21ef661aeaee56",
+    "source": "Byte-identical to 28-depth16-batch32/train.py (26 + 24's fused head backward; see 28 artifacts/source-check.json)",
+    "user_decision": "2026-10-12 ~11:00 UTC: after 28 failed at the 2M batch, the user asked to queue the next experiment from the results; 30 runs 28's source at 26's 1M batch to isolate the kernel gain at 16 blocks."
+  },
+  "control": {
+    "run_id": "26-depth16-fast",
+    "attempt_id": "probe-1800-02",
+    "budget_seconds": 1800,
+    "recorded": {
+      "val_bpb": 0.8247634001232053,
+      "core": 0.1997826136213371,
+      "optimizer_updates": 5727,
+      "global_batch_tokens": 1048576
+    }
+  },
+  "reference_only": {
+    "28-depth16-batch32 probe-1800-01": {
+      "val_bpb": 0.8272877140205609,
+      "core": 0.19145892659570152,
+      "optimizer_updates": 3016,
+      "global_batch_tokens": 2097152
+    }
+  },
+  "intended_differences": [
+    "24's fused head backward on 26's source (the only source change vs 26)",
+    "Launch identical to 26: 16 sequences per rank, 1,048,576 tokens per update"
+  ],
+  "numerical_changes": [
+    "Head input gradient accumulated in fp32 by NKI and not rounded to bf16 before the RMSNorm backward; dz and dW bitwise in 24's device check"
+  ],
+  "idea": "The fused head backward saved ~6 ms per update at 9 blocks; 26-29 lack it. At 16 blocks (~310 ms per update) it should give about 2% more updates at 1800s with unchanged numerics.",
+  "hypothesis": "More optimizer updates than 26's 5,727 at 1800s with BPB and CORE within the campaign allowances.",
+  "primary_criterion": {
+    "optimizer_updates_strict_lower_bound": 5727,
+    "val_bpb_strict_upper_bound": 0.8267634001232053,
+    "core_inclusive_lower_bound": 0.1947826136213371,
+    "requires_both_scorers": true,
+    "basis": "Equivalent-implementation criterion of 17-24 (user rule: small throughput gains count): more updates than 26, BPB within 0.002, CORE not below 26 minus 0.005.",
+    "interpretation": "Single seed-42 probe evidence; no KEEP implied."
+  },
+  "falsifier": "Compile/memory failure, no more updates than 26, or quality outside the allowances.",
+  "device_sharing": "Launch only after the collaborator's 29-depth16-lr075 status.json reaches phase=complete and no training/scoring process is active (guarded).",
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "device_batch_size": 16,
+      "grad_accumulation": 1,
+      "global_batch_tokens": 1048576,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "training_hang_limit_seconds": 5400,
+      "phase": "complete",
+      "launched_at_utc": "2026-10-12T11:21:47Z",
+      "launch_method": "tmux on the server via SSM send-command",
+      "note": "Launched after the collaborator's 29 stopped with a NaN loss and a 5-minute objection window passed without reply."
+    }
+  ],
+  "local_checks": "Source identical to 28 (checked by cmp); 28's source check and 24's device check apply."
+}

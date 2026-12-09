@@ -1,0 +1,376 @@
+{
+  "run_id": "12-fp8-wgrad",
+  "attempt_id": "probe-1800-01",
+  "stage": "probe",
+  "instance_id": "i-REDACTED",
+  "server_checkout": "/home/ubuntu/aws-neuron-trainium-frontier",
+  "server_commit": "8248c5542cd9752b37f4bab9c1a1738cf4845e6f",
+  "exported_at_utc": "2026-10-11T03:30:35.823848+00:00",
+  "archive": {
+    "name": "probe-1800-01.tar.gz",
+    "bytes": 1466883,
+    "sha256": "fa80879b97014a4fe30c9399f3d7f52cb23a64c737d9b17c07e1b1e796c3c4c3"
+  },
+  "verified_at_utc": "2026-10-11T03:30:52.347326+00:00",
+  "transport": "Eight loopback HTTP streams through authenticated AWS SSM port-forwarding sessions.",
+  "local_run_path": "autoresearch/runs/12-fp8-wgrad",
+  "files": [
+    {
+      "path": "autoresearch/core-bundle.json",
+      "bytes": 828,
+      "sha256": "7db9bb10f0ff53f7da65ecb577b5633a732f2ecea8320460c75973ac4baf849c",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/server-records/autoresearch/core-bundle.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/artifacts/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/server-records/autoresearch/runs/13-fp8-wgrad/artifacts/.gitkeep",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/artifacts/device-harness-checks.json",
+      "bytes": 5816,
+      "sha256": "8a759d0d1ca05592544ae6115531d2d365fc05fe59f7396c7279d30e73efaaeb",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/server-records/autoresearch/runs/13-fp8-wgrad/artifacts/device-harness-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/artifacts/draft-checks.json",
+      "bytes": 2702,
+      "sha256": "2eaefa1e4efd8ca1d870cd7609dfb894a6cec77c6ec7c8ad8a1262ff569b6f4b",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/server-records/autoresearch/runs/13-fp8-wgrad/artifacts/draft-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/artifacts/draft-device-harness-checks.json",
+      "bytes": 5815,
+      "sha256": "8ee53469b608156d5882065be77294f3b9707172f9a971c0ef4cc7cecfb5b9a1",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/server-records/autoresearch/runs/13-fp8-wgrad/artifacts/draft-device-harness-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/artifacts/experiment-plan.json",
+      "bytes": 17303,
+      "sha256": "8b8ac86fcfe93631bb76697deae3d514c2f8696daf10e14f6e0d6b23346fed01",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/server-records/autoresearch/runs/13-fp8-wgrad/artifacts/experiment-plan.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/artifacts/fp8-wgrad-source-audit.json",
+      "bytes": 10238,
+      "sha256": "dd51fded21d502737c232e5b8fc186ce63cf93a5a8638078df12cbe3332e39a9",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/server-records/autoresearch/runs/13-fp8-wgrad/artifacts/fp8-wgrad-source-audit.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/artifacts/local-checks.json",
+      "bytes": 3071,
+      "sha256": "046edc4708d389e404b94d7003c000c7940b16884c7e9c757e5dc3fbae83237d",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/server-records/autoresearch/runs/13-fp8-wgrad/artifacts/local-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/artifacts/runtime-api-audit.json",
+      "bytes": 1277,
+      "sha256": "567fe75e281d2c8362d6bc3cd57715ffb192a4a9c17fb9abea079ce3587f7e2d",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/server-records/autoresearch/runs/13-fp8-wgrad/artifacts/runtime-api-audit.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/artifacts/simulator-checks.json",
+      "bytes": 1395,
+      "sha256": "d00a5e7cd5f27f92dda301e58aac0b8e05988e1f237105d9f1723c11e2c691e7",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/server-records/autoresearch/runs/13-fp8-wgrad/artifacts/simulator-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/server-records/autoresearch/runs/13-fp8-wgrad/inference.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/metrics.json",
+      "bytes": 203,
+      "sha256": "a3509f1ace81307138b72f253128e57f8ab6c42f1313a05d7c51666f48ad477b",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/server-records/autoresearch/runs/13-fp8-wgrad/metrics.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/out/probe/probe-1800-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/out/probe/probe-1800-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "2c8e0ace7ab0f59baa8c656f2d74877bb76811bb39ea3948b7c4d449dac0e42d",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/out/probe/probe-1800-01/driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/out/probe/probe-1800-01/executed-control.sh",
+      "bytes": 4508,
+      "sha256": "58b401c01a7330b49d77d51b6967555632e504678aa69d49c440ef3cd5e9f7af",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/out/probe/probe-1800-01/fp8-wgrad-device-parity.json",
+      "bytes": 3058,
+      "sha256": "6c7dedc5435f7765c3bd3cac509b471fb514f5c1ab72cd4415cd6bd4a7e5b3e9",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/fp8-wgrad-device-parity.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/out/probe/probe-1800-01/preflight.log",
+      "bytes": 4773,
+      "sha256": "7598207f2a8b87e529cb99ddbc3e8de6f2b7b360f721522ee8dcf8e5cdaf0524",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/out/probe/probe-1800-01/runtime-deps/tiktoken/__init__.py",
+      "bytes": 346,
+      "sha256": "3feb6a819185a05dc4112d0a826f16c92079eda97dd54b0982fb196ffce06f11",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/runtime-deps/tiktoken/__init__.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/out/probe/probe-1800-01/runtime-deps/tiktoken/_educational.py",
+      "bytes": 8229,
+      "sha256": "4d414ea7c43dd568eb4ef18a842344cab86dbdaf365257a75df84fcbdcd2ed54",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/runtime-deps/tiktoken/_educational.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/out/probe/probe-1800-01/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 3442848,
+      "sha256": "5f34748b2afcbb453d39a57ed12a53873f3ba4bfe4737f549456bcbdbcafb3fc",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/out/probe/probe-1800-01/runtime-deps/tiktoken/core.py",
+      "bytes": 17601,
+      "sha256": "3c136f06b05992855dc329216dfa1fa5b6718cccd3d79f658262de8f871f45f0",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/runtime-deps/tiktoken/core.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/out/probe/probe-1800-01/runtime-deps/tiktoken/load.py",
+      "bytes": 5887,
+      "sha256": "43c3cfb29dc48a74e70e0c85bb01cfd96a3de069a98de8778ccab7f72a2836cc",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/runtime-deps/tiktoken/load.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/out/probe/probe-1800-01/runtime-deps/tiktoken/model.py",
+      "bytes": 4061,
+      "sha256": "779ee48b1b24b08bfa5444a77558ef9860518fc2eb485180c14095e7166dc519",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/runtime-deps/tiktoken/model.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/out/probe/probe-1800-01/runtime-deps/tiktoken/py.typed",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/runtime-deps/tiktoken/py.typed",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/out/probe/probe-1800-01/runtime-deps/tiktoken/registry.py",
+      "bytes": 3256,
+      "sha256": "edf92d65b27529c9bcb15c968047c8cbe6717d4bdc5eea4b50d5ca3df486c105",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/runtime-deps/tiktoken/registry.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "bytes": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "bytes": 6669,
+      "sha256": "d7f56e95481c32409b7159ed5e12b15176b82d36b680d17bd66c1350d6b59364",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "bytes": 1577,
+      "sha256": "aa52f6faae4417fa93a76040d1aa37613dc790cec8e63ebdacb478d3ef0ae4c5",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "bytes": 113,
+      "sha256": "a1480a2dc12a7f86f750de7133b0492aeecb253448c1098ffde146e52cc119a4",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "bytes": 1078,
+      "sha256": "418cb499b436128d653d79941333a5437b7be2ea9213dcc2f04d15d5d2c51d86",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "bytes": 22,
+      "sha256": "e781b931c7909ee0fb117be9ee3cc6c430daa40d623b0b21efb8e108df562a47",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/out/probe/probe-1800-01/runtime-deps/tiktoken_ext/openai_public.py",
+      "bytes": 5613,
+      "sha256": "954392738e60d0fb6dca1dad80872efc47c8e2733babecbbf0a23970ed66c2cb",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/runtime-deps/tiktoken_ext/openai_public.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/out/probe/probe-1800-01/status.json",
+      "bytes": 101,
+      "sha256": "3ff4dbf636aed9640561180d2ece68c06123fe3dcb49157267bf05266e95d4aa",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/out/probe/probe-1800-01/train.log",
+      "bytes": 155424,
+      "sha256": "fd0a0b2f0ba9bf19f495f5271206b6b2e8019a7cae3b22e27470fb4cf18c4d07",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/out/probe/probe-1800-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "5a93ffc5316aef85af3ba9ccd3816f73432eeb64b8783f31305d01f742249a4e",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/report.md",
+      "bytes": 3728,
+      "sha256": "c4d2de0b477a9b0142839d4f5f837a66af6b5650a851885392016ea955a3e0f2",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/server-records/autoresearch/runs/13-fp8-wgrad/report.md",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/support/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/server-records/autoresearch/runs/13-fp8-wgrad/support/.gitkeep",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/support/check_candidate.py",
+      "bytes": 1613,
+      "sha256": "a7de5e15591a7e70383fd8038f05904369ac5a8a433ac7f29c721dfcbf231634",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/server-records/autoresearch/runs/13-fp8-wgrad/support/check_candidate.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/support/check_device_harness.py",
+      "bytes": 5796,
+      "sha256": "7606e61de047d5dad4c5d279cd5b41d55cf7b2a80db9fdf04a5dfef85a595caa",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/server-records/autoresearch/runs/13-fp8-wgrad/support/check_device_harness.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/support/check_draft.py",
+      "bytes": 13308,
+      "sha256": "28402715b1f2bbb5098a32c3b79b00bf0faecc187e5450e1cea5fa3690026e93",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/server-records/autoresearch/runs/13-fp8-wgrad/support/check_draft.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/support/device_check.py",
+      "bytes": 8363,
+      "sha256": "4c9c1e5eb69394e703c30937beb16458ba89e9ae89bd7c5db7995ec2e2584816",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/server-records/autoresearch/runs/13-fp8-wgrad/support/device_check.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/support/evaluate_core.sh",
+      "bytes": 3455,
+      "sha256": "83723ac1d571fdbdf917761bd1ec96b36b29fdfc4565c28cd6a6f3f65928ca37",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/server-records/autoresearch/runs/13-fp8-wgrad/support/evaluate_core.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/support/kernels.py",
+      "bytes": 4028,
+      "sha256": "1152f5c5eed820bdb8a4e8062a425af5fe8c6e68209c70a882515c3dfd56a1e4",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/server-records/autoresearch/runs/13-fp8-wgrad/support/kernels.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/support/render_candidate.py",
+      "bytes": 2488,
+      "sha256": "edcfd2b73cf949bc6433bd5e718d087a336428bb47100a60594d98385f5e2659",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/server-records/autoresearch/runs/13-fp8-wgrad/support/render_candidate.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/support/run_control.sh",
+      "bytes": 4508,
+      "sha256": "58b401c01a7330b49d77d51b6967555632e504678aa69d49c440ef3cd5e9f7af",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/server-records/autoresearch/runs/13-fp8-wgrad/support/run_control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/support/verify_corpus.py",
+      "bytes": 2618,
+      "sha256": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/server-records/autoresearch/runs/13-fp8-wgrad/support/verify_corpus.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/13-fp8-wgrad/train.py",
+      "bytes": 376124,
+      "sha256": "05e6998fd28ebf128db358dc2911623b7cdde60e246e84a8b4fe55d3b1727dc6",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/server-records/autoresearch/runs/13-fp8-wgrad/train.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs.jsonl",
+      "bytes": 51797,
+      "sha256": "9f8eb65982391fbf6ab6f59c5261eb2f9f75e36c74ce8ef319323d4cbd6fb360",
+      "local_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-01/server-records/autoresearch/runs.jsonl",
+      "verified": true
+    }
+  ],
+  "server_copies_retained": true,
+  "ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T03:32:42.126106+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "Failed startup/zero updates/no checkpoint or scores",
+      "All three budget slots unmeasured; retained parent06",
+      "Rendered dtype-mapping diagnosis/device scope/source and immutable receipt links",
+      "No training figure applicable: no optimizer updates"
+    ]
+  },
+  "reconciliation": "Divergent report/config/derived metrics and server ledger preserved in per-attempt server-records; local canonical records are updated from verified outputs.",
+  "historical_run_id": "13-fp8-wgrad"
+}

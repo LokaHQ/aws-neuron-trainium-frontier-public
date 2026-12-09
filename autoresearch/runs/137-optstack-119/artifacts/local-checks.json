@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "source_sha256": "bb1c82424672435bcec9ad6678184dd4951882bbde44ecdac073534de6e911cd",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checked_at_utc": "2026-10-30T09:43:54+00:00",
+  "seconds": 0.8,
+  "checks": {
+    "source": "train.py = run 119 7cd4167d + 2 port137 edits; inference.py = run 103's",
+    "switch": "MATRIX_LR unset 0.04375, x0.75 0.032812499999999994; WEIGHT_DECAY unset 0.0299, x0.5 0.01495",
+    "runner": "run_full.sh exports the 26 maxcore-04 switches exactly, and both R137 multipliers",
+    "prepare.py check": "check passed (prepare.check_submission, lifted without torch)",
+    "ruff": "All checks passed!"
+  },
+  "not_checked": "The device path; both changes are Python constants read by the Muon/Anvil update."
+}

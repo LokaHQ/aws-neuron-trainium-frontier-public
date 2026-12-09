@@ -1,0 +1,210 @@
+{
+  "run_id": "103-layouts-noom-97",
+  "attempt_id": "full-14400-01",
+  "phase": "complete",
+  "exit_code": 0,
+  "finished_at_utc": "2026-10-26T15:04:22.067768+00:00",
+  "budget_seconds": 14400,
+  "schedule_kind": "standalone",
+  "seed": 42,
+  "recorded_at_utc": "2026-10-26T15:06:48+00:00",
+  "source_sha256": "f10fa954244ac6312db740433ff8cc28aa68c50a4f67e087b1263316ff64333a",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "complete_with_both_scorers": true,
+  "results": {
+    "val_bpb": {
+      "value": 0.7159255765599375,
+      "unit": "bits/byte",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "prepare.py@41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f; public_val6542; neuron/b1/s1024/t2097152"
+    },
+    "core": {
+      "value": 0.30228861951889874,
+      "unit": "decimal",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "core_eval.score:ef1cd0f757af14e084f3e22bffaa37346ed507fda73bfcf0960d4dc89923841d"
+    },
+    "step_ms": {
+      "value": 760.0,
+      "unit": "ms",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "train.log logged dt, median over updates >= 20; 0.01 s rounding; control readback excluded"
+    },
+    "tokens_per_second": {
+      "value": 1371275.6376645518,
+      "unit": "tok/s",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "trainer charged-clock estimate: (updates-5)*1048576/training_seconds"
+    },
+    "loss": {
+      "value": 2.3186,
+      "unit": "nats/token",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "rank0 logged loss at step 18720; not the final raw loss"
+    },
+    "steps": {
+      "value": 18721,
+      "unit": "updates",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "prepare.record_step_boundary; consecutive zero-based steps.log"
+    },
+    "total_tokens": {
+      "value": 19630391296,
+      "unit": "tokens",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "completed optimizer updates * global token batch; includes the first five startup updates"
+    }
+  },
+  "trainer_summary": {
+    "checkpoint_path": "autoresearch/runs/103-layouts-noom-97/out/full/full-14400-01/final.pt",
+    "training_seconds": "14311.6",
+    "budget_seconds": "14400",
+    "target_steps": "1000000",
+    "max_train_seconds": "14400",
+    "startup_allowance_est": "400.5",
+    "charged_seconds_est": "14376.5",
+    "over_budget": "False",
+    "total_seconds": "14651.3",
+    "num_steps": "18721",
+    "world_size": "64",
+    "lnc": "2",
+    "seq_len": "1024",
+    "xsa_last_n": "3",
+    "bigram_vocab_dim": "3072x128",
+    "ngram_tables": "2 hashed bigram tables on layers 0-2",
+    "hostmem": "8 x 67108864x64 host tables (34359.7M parameters), 0 count heads, 18721 updates",
+    "compiled": "False"
+  },
+  "training": {
+    "updates": 18721,
+    "boundaries": {
+      "first": 0,
+      "last": 18720
+    },
+    "first_update_seconds": 260.43,
+    "logged_dt_seconds_updates_ge_20": {
+      "median": 0.76,
+      "min": 0.75,
+      "max": 0.83,
+      "n": 1871
+    },
+    "loss_at_update": {
+      "20": 6.5934,
+      "100": 4.0093,
+      "500": 3.0404,
+      "1000": 2.8606,
+      "5000": 2.5422,
+      "10000": 2.4557,
+      "15000": 2.4335
+    },
+    "last_logged": [
+      18720,
+      2.3186
+    ],
+    "process_wall_seconds": 14782.0,
+    "started_utc": "2026-10-26T10:39:56Z",
+    "finished_utc": "2026-10-26T14:46:18Z",
+    "bad_loss_stop": false,
+    "sigterm": false
+  },
+  "public_bpb": {
+    "value": 0.7159255765599375,
+    "process_wall_seconds": 300.2,
+    "log_tail": "me (h:mm:ss or m:ss): 5:00.20\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 71347744\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 4724180\n\tVoluntary context switches: 3738044\n\tInvoluntary context switches: 2115440\n\tSwaps: 0\n\tFile system inputs: 6336\n\tFile system outputs: 1776\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+  },
+  "core": {
+    "core_metric": 0.30228861951889874,
+    "centered_results": {
+      "agi_eval_lsat_ar": 0.14130434782608697,
+      "arc_challenge": 0.21956769055745165,
+      "arc_easy": 0.6133557800224466,
+      "bigbench_cs_algorithms": 0.45227272727272727,
+      "bigbench_dyck_languages": 0.192,
+      "bigbench_language_identification": 0.1825082508250825,
+      "bigbench_operators": 0.18095238095238095,
+      "bigbench_qa_wikidata": 0.5512523989961124,
+      "bigbench_repeat_copy_logic": 0.03125,
+      "boolq": 0.0366972477064219,
+      "commonsense_qa": 0.08271908271908268,
+      "copa": 0.32000000000000006,
+      "coqa": 0.3314543404735062,
+      "hellaswag": 0.45256588992896507,
+      "hellaswag_zeroshot": 0.4461926575051451,
+      "jeopardy": 0.2158715162966462,
+      "lambada_openai": 0.48884145158160297,
+      "openbook_qa": 0.2133333333333333,
+      "piqa": 0.5201305767138193,
+      "squad": 0.4771996215704825,
+      "winograd": 0.34065934065934056,
+      "winogrande": 0.16022099447513805
+    },
+    "raw_results": null,
+    "eval_seconds": 674.7262182169943,
+    "compile_seconds": 60.01276087999577,
+    "world_size": 64,
+    "tasks": 22,
+    "provenance": {
+      "bundle_url": "https://karpathy-public.s3.us-west-2.amazonaws.com/eval_bundle.zip",
+      "bundle_sha256": "90a7c19e28ee7a52b4f6e1f87658deb9fde7f63deba2379045bdb1fe9ea5d200",
+      "repository_bundle_pin": {
+        "schema_version": 1,
+        "url": "https://karpathy-public.s3.us-west-2.amazonaws.com/eval_bundle.zip",
+        "sha256": "90a7c19e28ee7a52b4f6e1f87658deb9fde7f63deba2379045bdb1fe9ea5d200",
+        "archive_bytes": 26060410,
+        "task_count": 22,
+        "nanochat_commit": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+        "source_reference": "https://github.com/karpathy/nanochat/blob/92d63d4e8bb4df75c3b71618f31ddde2378b2bcd/scripts/base_eval.py#L39",
+        "organizer_clarification": "Official-channel clarification supplied in the conversation on 2026-10-10 identifies the standard nanochat CORE bundle.",
+        "checksum_origin": "Computed locally from the HTTPS-downloaded upstream archive; independently published competition SHA256 remains unavailable.",
+        "organizer_published_sha256": null,
+        "verified_at_utc": "2026-10-10T12:30:09.412000+00:00"
+      },
+      "world_size": 64,
+      "lnc": 2,
+      "timeout_seconds": 3600,
+      "setup_timeout_seconds": 3600,
+      "total_wall_limit_seconds": 7500,
+      "sources": {
+        "core_eval/score.py": "ef1cd0f757af14e084f3e22bffaa37346ed507fda73bfcf0960d4dc89923841d",
+        "core_eval/evaluator.py": "7c86e2c9c399c9d3a930c6b809fff7ae2a9735b44d85624e4b11a4e07d71c105",
+        "autoresearch/runs/103-layouts-noom-97/inference.py": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+      }
+    }
+  },
+  "preflight_validation": null,
+  "corpus": "Complete permitted corpus verified: 6500 training shards",
+  "checkpoint": {
+    "path": "autoresearch/runs/103-layouts-noom-97/out/full/full-14400-01/final.pt",
+    "bytes": 71921878073,
+    "sha256": null
+  },
+  "outputs": {
+    "attempt_dir": "/mnt/frontier-data/frontier-attempts/103-layouts-noom-97/full/full-14400-01",
+    "files": [
+      "core-driver.log",
+      "core-provenance.json",
+      "core-status.json",
+      "core.json",
+      "core.log",
+      "data-inventory.json",
+      "data-verification.log",
+      "eval-public.log",
+      "executed-control.sh",
+      "final.pt",
+      "preflight.log",
+      "status.json",
+      "steps.log",
+      "train.log",
+      "training-finished.txt",
+      "training-started.txt"
+    ]
+  }
+}

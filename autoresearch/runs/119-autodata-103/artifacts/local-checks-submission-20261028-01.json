@@ -1,0 +1,61 @@
+{
+  "status": "passed",
+  "checked_at_utc": "2026-10-28T12:48:18+00:00",
+  "canonical_sha256": "fffc813badb8988e4f49a8841eaba8ba9860117f57a44c7076fe865e405984ca",
+  "package_sha256": "c395c142048f065e847e33dc3411fe51726a4c92f34e4a28fd24ddd96b675cf9",
+  "checks": {
+    "parity": {
+      "passed": true,
+      "batches": 40,
+      "package_env": "contradicting R119_* values and R119_MASK set"
+    },
+    "constants": {
+      "passed": true,
+      "values": {
+        "SELECT_MASK": "''",
+        "SELECT_BRACKET_ALL": "True",
+        "BRACKET_LABELS": "('Input:', 'Output:')",
+        "TASKMIX": "True",
+        "TASKMIX_KINDS": "frozenset({'mc', 'yesno'})",
+        "YESNO_LOWER": "True",
+        "MC_NO_NEGATED": "True",
+        "TASKMIX_DROPPED_BYTE": "128",
+        "RELAID_EXTRA": "16",
+        "SELECT_MASK_UNTIL": "1.0",
+        "SELECT_MASK_FROM": "0.0",
+        "RECALL_EVERY": "40",
+        "RECALL_PAIRS": "3",
+        "REPEAT_EVERY": "25"
+      }
+    },
+    "diff": {
+      "passed": true,
+      "changed_lines": 26
+    },
+    "dose": {
+      "passed": true,
+      "stacked_probe_config": {
+        "input_labels": 242,
+        "yesno_lower": 1008,
+        "yesno_capitalised": 1,
+        "old_bracket_labels": 0
+      },
+      "package": {
+        "input_labels": 273,
+        "yesno_lower": 905,
+        "yesno_capitalised": 4,
+        "old_bracket_labels": 0
+      },
+      "ratios_bracket_yesno": [
+        1.128,
+        0.898
+      ]
+    },
+    "loader_speed": {
+      "passed": true,
+      "seconds_per_16x1024_batch": 0.1421,
+      "note": "one rank's loader including decode and dose counting; training step ~0.77 s"
+    }
+  },
+  "device_evidence": "none: CPU checks only"
+}

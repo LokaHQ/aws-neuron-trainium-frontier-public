@@ -1,0 +1,83 @@
+{
+  "candidate": "14-fp8-wgrad-internal/probe-1800-01",
+  "control": "06-norm-restore/probe-1800-01",
+  "quality": {
+    "val_bpb": {
+      "parent": 0.8412059308205347,
+      "candidate": 0.8468061847636791,
+      "delta": 0.00560025394314434
+    },
+    "core": {
+      "parent": 0.18274235237076927,
+      "candidate": 0.17026919303246782,
+      "delta": -0.012473159338301454
+    }
+  },
+  "criterion_passed": false,
+  "selected_provisional_parent": "06-norm-restore",
+  "decision": "pending",
+  "full_validation_required": true,
+  "charged_tokens_per_second_parent": 4055535.7059614523,
+  "charged_tokens_per_second_candidate": 3278268.758404303,
+  "throughput_relative_change": -0.1916558018252934,
+  "optimizer_updates": 5585,
+  "global_tokens_including_startup": 5856296960,
+  "reserve_parent_seconds": 15,
+  "reserve_candidate_seconds": 15,
+  "curve_windows": {
+    "06-norm-restore": [
+      {
+        "update_fraction": [
+          0.25,
+          0.5
+        ],
+        "median_sampled_ema": 2.9617
+      },
+      {
+        "update_fraction": [
+          0.5,
+          0.75
+        ],
+        "median_sampled_ema": 2.8492
+      },
+      {
+        "update_fraction": [
+          0.75,
+          1.0
+        ],
+        "median_sampled_ema": 2.7618
+      }
+    ],
+    "14-fp8-wgrad-internal": [
+      {
+        "update_fraction": [
+          0.25,
+          0.5
+        ],
+        "median_sampled_ema": 2.9842500000000003
+      },
+      {
+        "update_fraction": [
+          0.5,
+          0.75
+        ],
+        "median_sampled_ema": 2.8682
+      },
+      {
+        "update_fraction": [
+          0.75,
+          1.0
+        ],
+        "median_sampled_ema": 2.77655
+      }
+    ]
+  },
+  "device_fixture_status": "passed",
+  "checkpoint_weights_finite": true,
+  "limitations": [
+    "Single seed42; no repeated quality interval or full-horizon extrapolation",
+    "FP8 wgrad changes precision/learning; fixed-budget throughput does not establish equivalent-work speedup",
+    "Rank-zero full-shape device fixture passed; no64-rank gradient/rank-hash or peak memory audit",
+    "No full-budget validation or normalized joint score"
+  ]
+}

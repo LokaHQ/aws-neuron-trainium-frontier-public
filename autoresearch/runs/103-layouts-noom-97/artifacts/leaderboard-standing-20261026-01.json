@@ -1,0 +1,71 @@
+{
+ "observed_at": "2026-10-26T20:25:55+00:00",
+ "api_last_updated": "2026-10-26T20:25:15.754876+00:00",
+ "round": "round2",
+ "source_url": "https://v9bq52h2rk.execute-api.us-east-2.amazonaws.com/v1/leaderboard",
+ "run": "103-layouts-noom-97",
+ "entry": {
+  "teamId": "team-95fb46cb",
+  "teamName": "The Optimal Batch @ Loka",
+  "valBpb": 0.7157912155126823,
+  "submissionId": "sub-2a469d4b",
+  "submittedAt": "2026-10-26T15:26:36.652975+00:00",
+  "rank": 5,
+  "core": 0.2997388956623843,
+  "composite": 0.14030319839894773,
+  "checkpointBytes": 71921878073,
+  "paramCount": 35160328011
+ },
+ "mapping_evidence": [
+  "official-submission-20261026-01.json"
+ ],
+ "snapshot": "leaderboard-20261026-01.json",
+ "composite_fit": {
+  "val_bpb": 0.9814319111948445,
+  "core": -1.447862275473961,
+  "intercept": -0.12821650273635274,
+  "max_residual": 1.1934897514720433e-15,
+  "entries": 10
+ },
+ "observations": {
+  "entry_count": 10,
+  "entries_new_since_previous_poll": [
+   "sub-2a469d4b"
+  ],
+  "entries_gone_since_previous_poll": [
+   "sub-b34e061a-rq1"
+  ],
+  "previous_poll_last_updated": "2026-10-26T19:44:23.740825+00:00",
+  "replaces_listed_entry": "sub-b34e061a-rq1 (run 75, composite 0.149002, rank 7 at the previous poll)",
+  "rank_4": {
+   "teamName": "Bagers",
+   "submissionId": "sub-1cb682c6",
+   "valBpb": 0.7025099259684227,
+   "core": 0.2971219020247038,
+   "composite": 0.1310575633815467,
+   "paramCount": 103988381822
+  },
+  "rank_6": {
+   "teamName": "Next Token",
+   "submissionId": "sub-7da789da",
+   "valBpb": 0.7185398910925866,
+   "core": 0.2961796379041414,
+   "composite": 0.14815415136343574,
+   "paramCount": 11544051772
+  },
+  "composite_gap_to_rank_4": 0.009245635017401027,
+  "composite_margin_to_rank_6": 0.007850952964488012,
+  "fit_constants_unchanged_since_20261026T0853Z": true,
+  "official_minus_local": {
+   "val_bpb": -0.0001343610472551715,
+   "core": -0.0025497238565144187
+  },
+  "checkpoint_bytes_equal_local_final_pt": true,
+  "expected_composite_with_old_core_offset": 0.1404
+ },
+ "limitations": [
+  "Public leaderboard only; the portal was not viewed from this server.",
+  "The board gives total CORE only; official per-task CORE is not available.",
+  "graph/leaderboard.json is not refreshed: mapping sub-2a469d4b needs 103's ledger row, which waits for the ledger backfill."
+ ]
+}

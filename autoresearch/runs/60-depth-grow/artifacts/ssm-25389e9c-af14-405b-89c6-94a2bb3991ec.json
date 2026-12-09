@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-15T17:04:55.908Z",
+  "ExecutionElapsedTime": "PT0.061S",
+  "ExecutionEndDateTime": "2026-10-15T17:04:55.908Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "observed 2026-10-15T17:04:55.938771+00:00\n{\"depth\": \"low\", \"synthetic_complete\": true, \"device_allocation_failures\": 0, \"nrt_resource_failures\": 0}\n{\"depth\": \"low\", \"ranks\": 64, \"all_optimizer_after\": true, \"max_peak\": 15125884672, \"max_reserved\": 20342374400, \"last_phases\": {\"optimizer-step/after\": 64}}\n{\"depth\": \"high\", \"synthetic_complete\": true, \"device_allocation_failures\": 0, \"nrt_resource_failures\": 0}\n{\"depth\": \"high\", \"ranks\": 64, \"all_optimizer_after\": true, \"max_peak\": 16129635584, \"max_reserved\": 21147680768, \"last_phases\": {\"optimizer-step/after\": 64}}\n{\"name\": \"train.log\", \"bytes\": 78627, \"tail\": \"\\n2026-Oct-15 17:04:18.0045 4173309:4173309 [57] ncclResult_t nccl_net_ofi_init(ncclDebugLogger_t):78 CCOM WARN NET/OFI Initializing plugin failed\\n2026-Oct-15 17:04:18.0048 4173311:4173311 [59] ncclResult_t nccl_net_ofi_init(ncclDebugLogger_t):78 CCOM WARN NET/OFI Initializing plugin failed\\n2026-Oct-15 17:04:18.0050 4173309:4173309 [57] net_plugin.cc:104 CCOM WARN OFI plugin initNet() failed is EFA enabled?\\n2026-Oct-15 17:04:18.0052 4173311:4173311 [59] net_plugin.cc:104 CCOM WARN OFI plugin initNet() failed is EFA enabled?\\n/home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.\\n  return func(*args, **kwargs)\\ndevice=neuron dtype=torch.bfloat16 world_size=64\\ntraining target=1000000 steps max_seconds=600 official_budget=14400s\\nmodel_config={'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 22, 'n_head': 12, 'n_embd': 1536, 'use_bigram_hash': False, 'bigram_vocab_size': 3072, 'bigram_dim': 128, 'xsa_last_n': 3, 'use_smear': True, 'use_value_residual': False, 'use_ortho_init': True, 'value_embeds': 3, 'ngram_tables': 2, 'hostmem_heads': 8, 'hostmem_rows': 67108864, 'hostmem_dim': 64, 'hostmem_prime': 67108859, 'hostmem_spec': ((45174856, 29558340), (17239693, 45761885), (56139707, 44277663), (28672264, 61616819), (42299560, 21321716, 56295449), (59524555, 37638516, 19504623), (18766443, 62532714, 67015473), (52503613, 15604122, 41478665)), 'base_depth': 19, 'grow_core_start': 6, 'grow_core_layers': 3, 'growth_active': False, 'residual_multiplier': 0.75, 'anchor_alpha': 0.5, 'init_gain': 0.75}\\n\"}\n{\"name\": \"training-started.txt\", \"bytes\": 21, \"tail\": \"2026-10-15T17:03:50Z\\n\"}\n",
+  "StandardErrorContent": ""
+}

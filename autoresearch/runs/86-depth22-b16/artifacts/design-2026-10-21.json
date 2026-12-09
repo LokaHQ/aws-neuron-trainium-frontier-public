@@ -1,0 +1,321 @@
+{
+ "world": 64,
+ "plans": {
+  "19x1536": {
+   "trainer": {
+    "depth": 19,
+    "width": 1536,
+    "matrices": 76,
+    "chunk": 7077888,
+    "count": 64,
+    "grads_buf_bytes": 1811939328,
+    "live_bytes": 1811939328,
+    "owner_state_bytes": 127420416,
+    "tail_pad": 4718592,
+    "log": "packed muon: 76 matrices in 64 chunks of 7077888 elements over 64 ranks; units [((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608),"
+   },
+   "mixed": null
+  },
+  "20x1536": {
+   "trainer": {
+    "depth": 20,
+    "width": 1536,
+    "matrices": 80,
+    "chunk": 14155776,
+    "count": 34,
+    "grads_buf_bytes": 3623878656,
+    "live_bytes": 1925185536,
+    "owner_state_bytes": 254840832,
+    "tail_pad": 9437184,
+    "log": "packed muon: 80 matrices in 34 chunks of 14155776 elements over 64 ranks; units [((1536, 4608), 2, 0), ((1536, 4608), 2, 0), ((1536, 4608), 2, 0), ((1536, 4608)"
+   },
+   "mixed": {
+    "slot_elems": 2359296,
+    "chunk_slots": 4,
+    "chunk_elems": 9437184,
+    "chunk_count": 50,
+    "idle_ranks": 14,
+    "pad_slots": 0,
+    "grads_buf_bytes": 2415919104,
+    "live_bytes": 1887436800,
+    "owner_state_bytes_max": 169869312,
+    "chunk_types": {
+     "(((1536, 4608), 1), ((1536, 1536), 1))": 20,
+     "(((4608, 1536), 1), ((1536, 1536), 1))": 10,
+     "(((1536, 1536), 2), ((1536, 1536), 2))": 10,
+     "(((1536, 1536), 1), ((4608, 1536), 1))": 10
+    },
+    "spanning_params": 20
+   }
+  },
+  "22x1536": {
+   "trainer": {
+    "depth": 22,
+    "width": 1536,
+    "matrices": 88,
+    "chunk": 14155776,
+    "count": 37,
+    "grads_buf_bytes": 3623878656,
+    "live_bytes": 2095054848,
+    "owner_state_bytes": 254840832,
+    "tail_pad": 4718592,
+    "log": "packed muon: 88 matrices in 37 chunks of 14155776 elements over 64 ranks; units [((1536, 4608), 2, 0), ((1536, 4608), 2, 0), ((1536, 4608), 2, 0), ((1536, 4608)"
+   },
+   "mixed": {
+    "slot_elems": 2359296,
+    "chunk_slots": 4,
+    "chunk_elems": 9437184,
+    "chunk_count": 55,
+    "idle_ranks": 9,
+    "pad_slots": 0,
+    "grads_buf_bytes": 2415919104,
+    "live_bytes": 2076180480,
+    "owner_state_bytes_max": 169869312,
+    "chunk_types": {
+     "(((1536, 4608), 1), ((1536, 1536), 1))": 22,
+     "(((4608, 1536), 1), ((1536, 1536), 1))": 11,
+     "(((1536, 1536), 2), ((1536, 1536), 2))": 11,
+     "(((1536, 1536), 1), ((4608, 1536), 1))": 11
+    },
+    "spanning_params": 22
+   }
+  },
+  "24x1536": {
+   "trainer": {
+    "depth": 24,
+    "width": 1536,
+    "matrices": 96,
+    "chunk": 14155776,
+    "count": 40,
+    "grads_buf_bytes": 3623878656,
+    "live_bytes": 2264924160,
+    "owner_state_bytes": 254840832,
+    "tail_pad": 0,
+    "log": "packed muon: 96 matrices in 40 chunks of 14155776 elements over 64 ranks; units [((1536, 4608), 2, 0), ((1536, 4608), 2, 0), ((1536, 4608), 2, 0), ((1536, 4608)"
+   },
+   "mixed": {
+    "slot_elems": 2359296,
+    "chunk_slots": 4,
+    "chunk_elems": 9437184,
+    "chunk_count": 60,
+    "idle_ranks": 4,
+    "pad_slots": 0,
+    "grads_buf_bytes": 2415919104,
+    "live_bytes": 2264924160,
+    "owner_state_bytes_max": 169869312,
+    "chunk_types": {
+     "(((1536, 4608), 1), ((1536, 1536), 1))": 24,
+     "(((4608, 1536), 1), ((1536, 1536), 1))": 12,
+     "(((1536, 1536), 2), ((1536, 1536), 2))": 12,
+     "(((1536, 1536), 1), ((4608, 1536), 1))": 12
+    },
+    "spanning_params": 24
+   }
+  }
+ },
+ "packed_step_simulation": {
+  "depth": 22,
+  "width": 256,
+  "steps": 3,
+  "plan_a_chunks": 37,
+  "plan_b_chunks": 55,
+  "max_abs_diff": 0.0,
+  "bitwise_equal": true,
+  "params_changed_by_update": 88,
+  "params_total": 88
+ },
+ "head_harness": {
+  "shape": {
+   "N": 4096,
+   "C": 256,
+   "V": 2048,
+   "R": 1024
+  },
+  "loss_old": 7.920183181762695,
+  "loss_new": 7.920182704925537,
+  "loss_rel_diff": 6.020531940487282e-08,
+  "logits_bitwise": true,
+  "dz_bitwise": true,
+  "dx_bitwise": true,
+  "dx_max_abs_diff": 0.0,
+  "dw_max_rel_diff": 1.0007484263496735e-07,
+  "dw_bitwise": false
+ },
+ "norm_recompute": {
+  "recompute_bitwise_vs_kernel_formula": true,
+  "eager_norm_bitwise_vs_kernel_formula": true,
+  "eager_norm_mismatch_fraction": 0.0
+ },
+ "fp8_prep": {
+  "per_layer_prep_bitwise_vs_all": true,
+  "subgroup_prep_bitwise_vs_all": true
+ },
+ "audit": {
+  "N": 16384,
+  "C": 1536,
+  "per_layer_items": [
+   {
+    "function": "_MixNorm 1287",
+    "tensor": "x (block input, = previous block output)",
+    "bytes": 50331648,
+    "consumer": "NKI mix_norm_bwd4 (x)",
+    "note": "irreducible (residual stream)"
+   },
+   {
+    "function": "_MixNorm 1287",
+    "tensor": "x0 / skip / s",
+    "bytes": 0,
+    "consumer": "NKI mix_norm_bwd4",
+    "note": "aliases of global x0 and an earlier block output; s is 8 B"
+   },
+   {
+    "function": "_MixNorm 1287",
+    "tensor": "r",
+    "bytes": 50331648,
+    "consumer": "NKI mix_norm_bwd4 (r)",
+    "note": "recomputable in-kernel from x, skip, x0, s (kernel change)"
+   },
+   {
+    "function": "_MixNorm 1287",
+    "tensor": "rstd",
+    "bytes": 65536,
+    "consumer": "NKI mix_norm_bwd4",
+    "note": "keep"
+   },
+   {
+    "function": "_Fp8QkvRopePM 5946",
+    "tensor": "x (= h = bf16(r*rstd))",
+    "bytes": 50331648,
+    "consumer": "compiled _fp8_lin_bwd / _ve_qkv_wgrad only",
+    "note": "CHEAP RECOMPUTE from (r, rstd) [lever iii]"
+   },
+   {
+    "function": "_Fp8QkvRopePM 5946",
+    "tensor": "wb, sc (weight cache)",
+    "bytes": 0,
+    "consumer": "NKI lin8_bwd_v / lin8ve_bwd_v",
+    "note": "counted in the weight-copy cache; recomputable exactly [lever v-a]"
+   },
+   {
+    "function": "_Fp8QkvRopePM 5946",
+    "tensor": "q, k (PM, post-norm)",
+    "bytes": 100663296,
+    "consumer": "NKI ropenorm_bwd2_pm; same storage as q3/k3 in attention bwd",
+    "note": "keep"
+   },
+   {
+    "function": "_Fp8QkvRopePM 5946",
+    "tensor": "rstd [N, 2H]",
+    "bytes": 1572864,
+    "consumer": "NKI ropenorm_bwd2_pm",
+    "note": "keep"
+   },
+   {
+    "function": "_Fp8QkvRopePM 5946",
+    "tensor": "cos2d, sin2d",
+    "bytes": 0,
+    "consumer": "NKI",
+    "note": "shared tables"
+   },
+   {
+    "function": "_FastAttentionPM 6001",
+    "tensor": "q3, k3",
+    "bytes": 0,
+    "consumer": "NKI fa_attn_bwd_pm2 (q_nat, k_nat)",
+    "note": "aliases of q, k above"
+   },
+   {
+    "function": "_FastAttentionPM 6001",
+    "tensor": "v3",
+    "bytes": 50331648,
+    "consumer": "NOT READ by fa_attn_bwd_pm2 (5243-5283: only vT_in is loaded)",
+    "note": "DEAD in non-XSA layers [lever ii-a]"
+   },
+   {
+    "function": "_FastAttentionPM 6001",
+    "tensor": "o",
+    "bytes": 50331648,
+    "consumer": "NKI fa_attn_bwd_pm2 (delta = rowsum(dO*O)); alias of _ProjPM's y",
+    "note": "keep"
+   },
+   {
+    "function": "_FastAttentionPM 6001",
+    "tensor": "lse",
+    "bytes": 786432,
+    "consumer": "NKI fa_attn_bwd_pm2",
+    "note": "keep"
+   },
+   {
+    "function": "_FastAttentionPM 6001",
+    "tensor": "qT, kT, vT",
+    "bytes": 150994944,
+    "consumer": "NKI fa_attn_bwd_pm2 (DMA loads 5270-5272)",
+    "note": "transposes of q, k, v; recomputable in-kernel with _pm_te_transpose [lever ii-b]"
+   },
+   {
+    "function": "_ProjPM 5925",
+    "tensor": "y (= o), wb",
+    "bytes": 0,
+    "consumer": "NKI proj_pm_bwd",
+    "note": "aliases"
+   },
+   {
+    "function": "_AddNorm 1326",
+    "tensor": "r2",
+    "bytes": 50331648,
+    "consumer": "NKI add_norm_bwd3 (r2)",
+    "note": "keep (a is not saved)"
+   },
+   {
+    "function": "_AddNorm 1326",
+    "tensor": "rstd",
+    "bytes": 65536,
+    "consumer": "NKI add_norm_bwd3",
+    "note": "keep"
+   },
+   {
+    "function": "_Fp8Mlp 3823",
+    "tensor": "x (= h2 = bf16(r2*rstd))",
+    "bytes": 50331648,
+    "consumer": "NKI mlp8_hidden (x) + compiled _fp8_mlp_bwd (x)",
+    "note": "CHEAP RECOMPUTE from (r2, rstd) [lever iii]"
+   },
+   {
+    "function": "_Fp8Mlp 3823",
+    "tensor": "w1b, w2b, sc",
+    "bytes": 0,
+    "consumer": "NKI mlp8_hidden / mlp8_bwd_lean",
+    "note": "weight-copy cache [lever v-a]"
+   }
+  ],
+  "per_layer_bytes": 606470144,
+  "xsa_layer_extra_bytes": 55050240,
+  "ve_layer_extra_bytes": 50331648,
+  "layers_19_bytes": 11839078400,
+  "layers_22_bytes": 13658488832
+ },
+ "levers": {
+  "i_chunked_head_R4096_estimate": {
+   "peak_bytes_saved_estimate": 1560612736
+  },
+  "ii_a_drop_dead_v3": {
+   "bytes_saved_22": 956301312,
+   "note": "19 non-XSA layers; XSA layers keep v via _XsaMergePM"
+  },
+  "ii_b_drop_qT_kT_vT_keep_v3": {
+   "bytes_saved_22_on_top_of_ii_a": 2365587456,
+   "bytes_saved_22_standalone": 3321888768
+  },
+  "iii_recompute_h_h2": {
+   "bytes_saved_22": 2214592512
+  },
+  "iv_mixed_muon_4slot": {
+   "bytes_saved_22": 1311805440
+  },
+  "v_a_weight_cache_regroup_4_groups": {
+   "bytes_saved_22_at_head_peak": 1038090240,
+   "bytes_saved_22_at_layer_peak": 754974720
+  }
+ },
+ "wall_seconds": 20.311734914779663
+}

@@ -1,0 +1,29 @@
+{
+  "run_id": "149-w1024-148",
+  "created_at_utc": "2026-11-01T21:44:25Z",
+  "authorization": "User, 2026-11-01 ~21:50Z: 'a new run 149 that will be based from run 148 (without mcspan, valid/invalid lane off) but to be a model with 1024 width that will be faster and do a probe of 30 min'. One 1800 s probe with both scorers; no 14400 s run, push or submission.",
+  "parent": "run 148 train.py 3f6ec9bd + support/best-a.env (probe-1800-best-a-01: val_bpb 0.807377, CORE 0.2324; four-hour 0.702143 / 0.345923)",
+  "source_sha256": "d07094188ce9779e6e0769faecb91cd6ee485739cdeebe8a2454b4129f059afe",
+  "source_change": "N_EMBD reads R149_WIDTH (default 1536 = run 148 bitwise); heads = width / 128",
+  "env": "support/w1024.env sha256 90431f3e4724bc60590fff33c165e4f18962236438d5e0743bd0640f5fbc51ae (+ w1024-probe.env R97_PROBE_SAVE fallback)",
+  "changes_vs_parent_probe": [
+    "R149_WIDTH=1024 (22 layers x 1024, 8 heads; 465.6M backbone params vs ~871M)",
+    "mcspan removed from R119_TASKMIX_KINDS and R119_LANE_CAPS (user decision after the four-hour CORE traces)"
+  ],
+  "kept": "16 hm8 heads x 3*2^26 rows + DONTFORK, n-gram store v2, Valid/Invalid lane off, probe reserve 100 s, BUILD_AT 0.83",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "budget_seconds": 1800,
+  "scorers": [
+    "pinned prepare.py eval-public",
+    "full 22-task CORE"
+  ],
+  "reference": "probe-1800-best-a-01 (width 1536, with mcspan): val_bpb 0.807377, CORE 0.2324; probe-1800-hm8x2ng-01 0.809499. Not a matched control: two changes (width and mcspan) at once.",
+  "history": "Runs 100/101: width 1024 lost to 1536 at 4 h (19x1024 0.7405/0.2483 vs 19x1536 run 99 0.7176/0.3028) and at 30 min (26x1024 0.8318 vs 19x1536 0.8260).",
+  "expected": "faster updates (roughly 0.55-0.65 s vs 0.91 s); val_bpb likely worse than 0.807377 by ~+0.005..+0.02 per runs 100/101, unless the extra tokens help the host tables more on this stack",
+  "decision_criterion": "Descriptive probe (user's order). A width-1024 four-hour run would be worth considering only if val_bpb <= 0.8074 (no worse than probe A) and CORE within probe noise (>= 0.22).",
+  "compliance": "as run 148 (eligible host tables, store v2 <= 1 GiB stored data, permitted shards only, no CORE content; mcspan removed)"
+}

@@ -1,0 +1,88 @@
+302 fwd:embed 0.50 aten::_to_copy | _EmbeddingNki
+302 fwd:embed 0.18 aten::embedding | _EmbeddingNki
+302 fwd:embed 0.82 nki:norm_smear_fwd | _NormSmear
+302 fwd:embed 0.50 aten::_to_copy | _EmbeddingNki
+302 fwd:embed 0.18 aten::embedding | _EmbeddingNki
+302 fwd:embed 0.50 aten::_to_copy | _EmbeddingNki
+302 fwd:embed 0.18 aten::embedding | _EmbeddingNki
+302 fwd:embed 0.50 aten::_to_copy | _EmbeddingNki
+302 fwd:embed 0.18 aten::embedding | _EmbeddingNki
+302 fwd:embed 0.50 aten::_to_copy | _HashEmbeddingNki
+302 fwd:embed 0.18 aten::embedding | _HashEmbeddingNki
+302 fwd:embed 0.50 aten::_to_copy | _HashEmbeddingNki
+302 fwd:embed 0.18 aten::embedding | _HashEmbeddingNki
+302 fwd:head 1.65 compiled-graph | Torch-Compiled Region: 2/0 < _HeadCEOM
+302 fwd:head 15.15 nki:head_ce_fwd | _HeadCEOM
+302 fwd:head 0.12 compiled-graph | Torch-Compiled Region: 3/0 < _HeadCEOM
+302 bwd:head 0.01 aten::div.out | _HeadCEOMBackward < bwd:_HeadCEOMBackward
+302 bwd:head 8.37 nki:softcap_ce_bwd3 | _HeadCEOMBackward < bwd:_HeadCEOMBackward
+302 bwd:head 33.32 compiled-graph | Torch-Compiled Region: 4/0 < _HeadCEOMBackward
+302 bwd:embed 0.32 compiled-graph | Torch-Compiled Region: 8/0 < _HashEmbeddingNkiBackward
+302 bwd:embed 5.68 nki:embedding_bwd8 | _HashEmbeddingNkiBackward < bwd:_HashEmbeddingNkiBackward
+302 bwd:embed 0.88 compiled-graph | Torch-Compiled Region: 9/0 < _HashEmbeddingNkiBackward
+302 bwd:embed 0.32 compiled-graph | Torch-Compiled Region: 8/0 < _HashEmbeddingNkiBackward
+302 bwd:embed 5.68 nki:embedding_bwd8 | _HashEmbeddingNkiBackward < bwd:_HashEmbeddingNkiBackward
+302 bwd:embed 0.88 compiled-graph | Torch-Compiled Region: 9/0 < _HashEmbeddingNkiBackward
+302 bwd:embed 0.32 compiled-graph | Torch-Compiled Region: 8/0 < _EmbeddingNkiBackward
+302 bwd:embed 2.86 nki:embedding_bwd8 | _EmbeddingNkiBackward < bwd:_EmbeddingNkiBackward
+302 bwd:embed 0.69 compiled-graph | Torch-Compiled Region: 9/1 < _EmbeddingNkiBackward
+302 bwd:embed 0.32 compiled-graph | Torch-Compiled Region: 8/0 < _EmbeddingNkiBackward
+302 bwd:embed 2.86 nki:embedding_bwd8 | _EmbeddingNkiBackward < bwd:_EmbeddingNkiBackward
+302 bwd:embed 0.69 compiled-graph | Torch-Compiled Region: 9/1 < _EmbeddingNkiBackward
+302 bwd:embed 0.32 compiled-graph | Torch-Compiled Region: 8/0 < _EmbeddingNkiBackward
+302 bwd:embed 2.86 nki:embedding_bwd8 | _EmbeddingNkiBackward < bwd:_EmbeddingNkiBackward
+302 bwd:embed 0.69 compiled-graph | Torch-Compiled Region: 9/1 < _EmbeddingNkiBackward
+302 bwd:embed 1.07 nki:norm_smear_bwd | _NormSmearBackward < bwd:_NormSmearBackward
+302 bwd:embed 0.32 compiled-graph | Torch-Compiled Region: 8/0 < _EmbeddingNkiBackward
+302 bwd:embed 2.86 nki:embedding_bwd8 | _EmbeddingNkiBackward < bwd:_EmbeddingNkiBackward
+302 bwd:embed 0.70 compiled-graph | Torch-Compiled Region: 9/1 < _EmbeddingNkiBackward
+302 opt:anvil-owner 4.36 compiled-graph | Torch-Compiled Region: 10/0
+302 opt:live-copy+unpack 4.46 aten::copy_ | aten::copy_
+302 opt:live-copy+unpack 3.24 compiled-graph | Torch-Compiled Region: 13/0
+== device ms per update by kernel (top 45)
+  58.26    16  compiled-graph                               Torch-Compiled Region: 5/1 < _ProjAddNormMlp
+  53.14    19  nki:fa_attn_bwd_pm2                          _FastAttentionPMBackward < bwd:_FastAttentio
+  51.24    16  nki:mlp8_bwd_lean                            _ProjAddNormMlpBackward < bwd:_ProjAddNormMl
+  46.78    16  nki:mlp8_fwd_y                               _ProjAddNormMlp
+  33.71     1  compiled-graph                               Torch-Compiled Region: 4/0 < _HeadCEOMBackwa
+  27.77    13  nki:lin8rope_gate_fwd_pm                     _Fp8QkvRopeGatePM
+  22.82    13  compiled-graph                               Torch-Compiled Region: 7/0 < _Fp8QkvRopeGate
+  21.39    16  nki:proj_pm_bwd                              _ProjAddNormMlpBackward < bwd:_ProjAddNormMl
+  18.41    13  nki:ropenorm_bwd2_pm                         _Fp8QkvRopeGatePMBackward < bwd:_Fp8QkvRopeG
+  18.39    19  nki:fa_attn_fwd_pm                           _FastAttentionPM
+  17.07    13  nki:memgate_bwd_g3                           _Fp8QkvRopeGatePMBackward < bwd:_Fp8QkvRopeG
+  16.95    16  nki:mlp8_hidden                              _ProjAddNormMlpBackward < bwd:_ProjAddNormMl
+  16.69     8  reduce_scatter_tensor[50331648]:Float        c10d::_reduce_scatter_base_
+  15.87    13  nki:lin8_bwd_v                               _Fp8QkvRopeGatePMBackward < bwd:_Fp8QkvRopeG
+  14.85     1  nki:head_ce_fwd                              _HeadCEOM
+  14.27     6  compiled-graph                               Torch-Compiled Region: 6/0 < _Fp8QkvRopePMBa
+  13.26     4  allgather                                    c10d::_allgather_base_
+  11.88     3  reduce_scatter_tensor[134217728]:Float       c10d::_reduce_scatter_base_
+  11.42     4  nki:embedding_bwd8                           _EmbeddingNkiBackward < bwd:_EmbeddingNkiBac
+  11.37     2  nki:embedding_bwd8                           _HashEmbeddingNkiBackward < bwd:_HashEmbeddi
+  11.36     3  compiled-graph                               Torch-Compiled Region: 5/0 < _Fp8MlpBackward
+  11.28    16  nki:proj_addnorm_pm_fwd                      _ProjAddNormMlp
+  10.22     9  nki:mix_norm_bwd4w                           _MixNormWBackward < bwd:_MixNormWBackward
+   9.70    10  nki:mix_norm_bwd4                            _MixNormBackward < bwd:_MixNormBackward
+   9.52     3  nki:mlp8_bwd_lean                            _Fp8MlpBackward < bwd:_Fp8MlpBackward
+   8.60     1  compiled-graph                               Torch-Compiled Region: 0/0
+   8.58     3  nki:mlp8_fwd_y                               _Fp8Mlp
+   8.49     6  nki:ropenorm_bwd2_pm                         _Fp8QkvRopePMBackward < bwd:_Fp8QkvRopePMBac
+   8.38     1  nki:softcap_ce_bwd3                          _HeadCEOMBackward < bwd:_HeadCEOMBackward
+   8.02     6  nki:lin8ve_bwd_v                             _Fp8QkvRopePMBackward < bwd:_Fp8QkvRopePMBac
+   7.98     6  nki:lin8rope_fwd_pm                          _Fp8QkvRopePM
+   6.59    16  nki:add_norm_bwd3                            _ProjAddNormMlpBackward < bwd:_ProjAddNormMl
+   5.47     4  aten::cat                                    c10d::_reduce_scatter_base_
+   5.05     3  nki:xsa_merge_bwd_pm                         _XsaMergePMBackward < bwd:_XsaMergePMBackwar
+   4.47     2  aten::copy_                                  aten::copy_
+   4.39     1  compiled-graph                               Torch-Compiled Region: 10/0
+   4.22     9  nki:mix_norm_fwd_w                           _MixNormW
+   4.19    10  nki:mix_norm_fwd                             _MixNorm
+   3.94     3  nki:memgate_bwd                              _EngramGateBackward < bwd:_EngramGateBackwar
+   3.81    48  aten::copy_                                  _ProjAddNormMlpBackward < bwd:_ProjAddNormMl
+   3.67     3  compiled-graph                               bwd:CompiledFunctionBackward
+   3.24     1  compiled-graph                               Torch-Compiled Region: 13/0
+   3.21     3  nki:mlp8_hidden                              _Fp8MlpBackward < bwd:_Fp8MlpBackward
+   2.77     4  compiled-graph                               Torch-Compiled Region: 9/1 < _EmbeddingNkiBa
+   2.55     3  nki:memgate_fwd                              _EngramGate
+

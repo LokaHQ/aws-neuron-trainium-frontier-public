@@ -1,0 +1,36 @@
+{
+  "run_id": "81-count-memory-1gib",
+  "attempt_id": "official-20261020-02",
+  "status": "prepared",
+  "prepared_at_utc": "2026-10-20T12:34:12.891130+00:00",
+  "canonical_source_sha256": "a5973f01cd9a2a96fa43b85b7284046fedcf4a1f2b25282ff08f478d42f9de38",
+  "source_sha256": "f4dcb9d415147d1d187683e497fb44021c0bd876953ed89aa12eedf76b854af6",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "local_scores": {
+    "val_bpb": null,
+    "core": null
+  },
+  "source": "autoresearch/runs/81-count-memory-1gib/out/full/official-20261020-02/train.py",
+  "inference": "autoresearch/runs/81-count-memory-1gib/out/full/official-20261020-02/inference.py",
+  "changes": "Batch16/1048576 launch defaults; allocator/compiler LNC2 settings; frozen inference-only FP32. Canonical training source unchanged.",
+  "cpu_checks": {
+    "scope": "CPU small fixture; no new device run or local full training",
+    "training_bf16_loss_and_all_gradients_bitwise": true,
+    "config_and_data_selection_unchanged": true,
+    "fp32_logits_bitwise_equal_to_canonical_cpu_eval": true,
+    "all_linear_inputs_outputs_fp32": true,
+    "causality_batch_independence_determinism_state_invariance": true,
+    "official_worker_contract": true,
+    "core_time_reference": {
+      "run": "57-inference-precision",
+      "variant": "fp32",
+      "seconds": 612.574247311044,
+      "limit_seconds": 3600,
+      "scope": "Existing run46 checkpoint, same inference architecture; run81 full-score timing unmeasured (its lookups read 940 MB of compact tables)"
+    }
+  },
+  "prepare_check": "check passed",
+  "portal": "https://d3n62br6wsx257.cloudfront.net/"
+}

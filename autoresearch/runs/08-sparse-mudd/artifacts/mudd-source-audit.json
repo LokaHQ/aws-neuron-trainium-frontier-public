@@ -1,0 +1,98 @@
+{
+  "idea_number": 5,
+  "state": "draft-not-registered-not-launched",
+  "prepared_at_utc": "2026-10-11T00:01:44.619899+00:00",
+  "next_run_prefix": "08",
+  "matched_control": "Select 07 only if its declared criterion passes both scorers and verified local/UI handoff; otherwise retain 06. Numeric thresholds come from verified selected-parent evidence before registration.",
+  "mechanism": "At zero-based block inputs 4 and 8 in the nine-block model, a shared 32-wide GELU router reads RMS-normalized current residual and emits three token-dependent scalar coefficients. Site-specific second projections mix initial x0, the residual entering block floor(site/2), and current residual. The mixture precedes the existing U-skip addition and unchanged block-scale/attention/MLP paths.",
+  "hypothesis": "Sparse input-dependent reuse of early states improves sample efficiency enough to offset the added routing work at a fixed charged budget.",
+  "prediction": "Strictly lower public BPB and no CORE decrease versus the selected parent at 1800s. Fill numeric thresholds only after verified parent selection.",
+  "falsifier": "Either quality direction fails, training becomes unstable, router fails to learn, causality/batch invariance/checkpoint/source/corpus/budget gates fail, or work cannot fit campaign cutoff. Tradeoffs stay inconclusive; no short-run KEEP.",
+  "sources": [
+    {
+      "url": "https://paradigma.inc/research/limite-1b-violetto.pdf",
+      "sha256": "ffca87fadefcadcb6f5c6f3b8e6b419b73d8d98baf1ec46ac5fe2c46056f58af",
+      "section": "2.4, printed page5 / PDF page6; rendered page visually checked",
+      "adaptation": "Three taps, shared32-wide GELU first projection, zero second weights/current-only bias. Use one joint residual mixture at each site instead of the paper\u2019s separate attention/residual mixtures. Map two sites to9-block depth, retain existing U-skips/scales. Dedicated Adam follows paper Table1 LR0.0019/betas0.9,0.95/zero decay; epsilon1e-10 from local parent."
+    },
+    {
+      "url": "https://github.com/KellerJordan/modded-nanogpt/pull/259/files",
+      "commit": "b5be82b6ebf9241c51f28905cca63b9fcff3e42c",
+      "train_file_sha256": "8875272fd3fd93504522acd7b00f2141314ff04fc9e255d3bec5d10a148731de",
+      "pinned_file_url": "https://raw.githubusercontent.com/KellerJordan/modded-nanogpt/b5be82b6ebf9241c51f28905cca63b9fcff3e42c/train_gpt.py",
+      "audit": "Original implementation includes V corrections and architectural gates, explicitly excluded here; no complete upstream recipe parity claim."
+    }
+  ],
+  "intended_differences": [
+    "Only sparse residual mixing and its dedicated Adam group; no attention/value gates, channel-group routing or other idea8 features.",
+    "Shared W1 Kaiming initialization consumes no net parent RNG state; W2 zeros and bias(0,0,1). Existing parameter initialization and initial CPU logits are exact. Random initialization is fresh seed42, not a checkpoint continuation.",
+    "Router weights receive Adam at the selected parent cadence. If07passes, its paired gradient SUM/rankAVG/event-based bias corrections also apply to the new group. If06retained, every-batch Adam applies. No independent cadence change.",
+    "Preserve selected model dimensions, batch16/rank/global1048576/accum1, all other optimizer groups,50% fractional cooldown,20-step warmup,15s reserve,EMA+norm policy,inference adapter bytes,full64-rankLNC2/data order."
+  ],
+  "tier_seconds": 1800,
+  "horizons": {
+    "1800": {
+      "mixer_sites_zero_based": [
+        4,
+        8
+      ],
+      "tap_layers_zero_based": [
+        2,
+        4
+      ],
+      "router_width": 32,
+      "router_peak_lr": 0.0019,
+      "warmup_matrix_steps": 20,
+      "cooldown_fraction": 0.5,
+      "checkpoint_reserve_seconds": 15,
+      "ema_start_seconds": 1620.0,
+      "ema_half_life_seconds": 36.0
+    },
+    "14400": {
+      "mixer_sites_zero_based": [
+        4,
+        8
+      ],
+      "tap_layers_zero_based": [
+        2,
+        4
+      ],
+      "router_width": 32,
+      "router_peak_lr": 0.0019,
+      "warmup_matrix_steps": 20,
+      "cooldown_fraction": 0.5,
+      "checkpoint_reserve_seconds": 15,
+      "ema_start_seconds": 12960.0,
+      "ema_half_life_seconds": 288.0
+    }
+  },
+  "horizon_policy": "Architecture/router peak LR/betas/epsilon fixed. Router follows existing elapsed-time LR multiplier and selected-parent cadence. EMA and cooldown remain fractional; no blind eightfold LR or warmup scaling.",
+  "cost": {
+    "new_parameters_1024_width": 32966,
+    "parameter_bytes_fp32_estimate": 131864,
+    "forward_router_macs_per_rank_per_update_estimate": 1076887552,
+    "extra_taps_bytes_bf16_upper_estimate": 67108864,
+    "estimate_assumptions": "Two16x1024x1024 BF16 taps retained; some may already be live for autograd. Hidden/coefficient tensors, backward intermediates, allocator/compiler overhead and replicated optimizer state are additional. No measured peak memory.",
+    "execution": "Two eager router calls feed existing compiled/NKI blocks. New graph compilation and added communication/Adam work count under existing budget/startup rules; no extra hidden warmup. Both sites execute each real step, including first five.",
+    "wall_reserve": "Initially allow75min for startup/training/scoring/export/UI; re-estimate before launch. All work must finish before2026-10-11T15:00:00Z with reserve."
+  },
+  "parity_tolerances": {
+    "initial_shared_parameters_and_rng": "Exact CPU equality",
+    "initial_logits": "Exact CPU equality",
+    "initial_common_gradients": "CPU rtol2e-6/atol2e-6",
+    "router_identity_bf16": "Exact CPU equality",
+    "distributed_reference_adam": "CPU rtol2e-6/atol2e-6 with Gloo SUM/world adapter",
+    "checkpoint": "Exact CPU learned-router roundtrip; official causal/stateless checks",
+    "device": "Architecture changes learned outputs/gradients; no unchanged-parent post-learning parity claim. Device finite-gradient/rank-hash/peak-memory evidence remains unmeasured."
+  },
+  "checks": "local-checks.json",
+  "pending_before_launch": [
+    "07both scorers and verified local/UI handoff; apply criterion and select parent",
+    "Register08with numeric thresholds and source/inference hashes; canonical checks and required project checks",
+    "Fully checksum verified server staging; mounted exact6500 inventory/no overlap/deadline fit"
+  ],
+  "helper_sha256": {
+    "render_candidate.py": "82b14b74557890888b15996bc23635c3c6fd48deb6a066964fe43c60de4f16b9",
+    "check_draft.py": "8a354d840c6235e68bf759b4b5a7768d1851c0c6387680255134aac5e5966ef2"
+  }
+}

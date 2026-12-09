@@ -1,0 +1,43 @@
+{
+  "status": "PASS_PREPARATION_ONLY",
+  "validated_at": "2026-11-04T16:53:59.694480+00:00",
+  "run": "156-diskmem-154",
+  "source_sha256": "e8320452bb3e0103c281e7baa9f3434e0fd52a717ac34c9e03d7d59660819440",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "authority": "CREATION ONLY; no155/156 launch, probe, queue, full run, push or submission",
+  "checks": {
+    "local_cpu": "PASS",
+    "make_lint": "PASS",
+    "make_check": "PASS",
+    "make_autoresearch_check": "PASS",
+    "organizer_package_check": "PASS",
+    "source_manifest": "PASS",
+    "server_copy_manifest": "PASS",
+    "report_links": "PASS",
+    "graph": "one planned entry, no metrics",
+    "layout_unchanged_sha256": "0d29f2bf1075c37d7552e54cb6e57493854f26e7b12c0120d1df12b9d01b5293"
+  },
+  "server_actions": "Copy/extract files, update only planned155/156 ledger records, verify hashes; no training/benchmark modules imported",
+  "current_source_executed_on_server": false,
+  "device_execution": false,
+  "probe_started": false,
+  "queue_created": false,
+  "production_checkpoint_created": false,
+  "submission_created": false,
+  "native_device_evidence": "NOT RUN",
+  "scores": {
+    "bpb": null,
+    "core": null
+  },
+  "browser_rendering": "Not retried after prior browser permission denial; graph/report source structure verified",
+  "server_global_ledger": "Preexisting legacy omissions left untouched; only155/156 planned records updated",
+  "server_handoff_sha256": "1062ea50d49f4eda32941acd02fe9e6edfd659e04921a1da63fa806fcd045995",
+  "commands_ran_locally": [
+    "TORCH_DEVICE_BACKEND_AUTOLOAD=0 OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python autoresearch/runs/156-diskmem-154/support/check_cpu.py --native",
+    "UV_CACHE_DIR=/tmp/frontier-uv-cache make autoresearch-check UV_RUN=\"uv run --locked --no-sync \"",
+    "UV_CACHE_DIR=/tmp/frontier-uv-cache uv run --locked --no-sync python prepare.py check --train-py autoresearch/runs/156-diskmem-154/train.py --inference-py autoresearch/runs/156-diskmem-154/inference.py --launch-command \"NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 autoresearch/runs/156-diskmem-154/train.py --device-type neuron --expected-world-size 64 --device-batch-size 16 --global-batch-tokens 1048576 --max-train-seconds 1800\"",
+    "python3 autoresearch/runner.py graph"
+  ],
+  "native_cpu_evidence": "Local inherited C++ optimizer and FP8 routines,8fixture updates, every-row parity and no mutation of training/optimizer state",
+  "unverified_server_runtime": "ServerTorch2.11/private ZIP writer behavior, production file size, full64-rank integration, HBM/throughput/final sync/scorer timing"
+}

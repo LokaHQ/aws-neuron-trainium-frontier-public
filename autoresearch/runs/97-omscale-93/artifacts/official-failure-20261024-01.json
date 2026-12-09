@@ -1,0 +1,20 @@
+{
+  "run_id": "97-omscale-93",
+  "submission_id": "sub-9b081824",
+  "status": "FAILED",
+  "observed_at_utc": "2026-10-24T15:38:02.193618+00:00",
+  "portal_url": "https://d3n62br6wsx257.cloudfront.net/",
+  "error": "USER_TRAINING_CRASHED: Rank 0 exited with code -7 without a Python traceback: Signal 7 (SIGBUS) received by PID 4028555",
+  "error_code": "USER_TRAINING_CRASHED",
+  "signal": 7,
+  "signal_name": "SIGBUS",
+  "rank": 0,
+  "exit_code": -7,
+  "python_traceback_available": false,
+  "cause_confirmed": false,
+  "diagnosis": "SIGBUS identifies the terminating signal, not root cause. Shared-memory capacity is a hypothesis: source maps large shared files under /dev/shm and local launcher checks >=800 GB free, absent from uploaded entrypoint. Organizer filesystem/cgroup telemetry unavailable. User requested unchanged retry, suspecting infrastructure.",
+  "source_sha256": "0b95fb15576605ae475ec70ebb2a8b03ec9340e1bdd9e8b7016896a2caef8c2b",
+  "reference": "https://pubs.opengroup.org/onlinepubs/009604499/functions/mmap.html",
+  "val_bpb": null,
+  "core": null
+}

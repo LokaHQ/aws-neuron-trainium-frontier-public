@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "mode": "explicit nki.simulate CPU only",
+  "target": "trn2",
+  "precise_fp": true,
+  "grid": 2,
+  "source_sha256": "1152f5c5eed820bdb8a4e8062a425af5fe8c6e68209c70a882515c3dfd56a1e4",
+  "cases": [
+    {
+      "name": "random",
+      "relative_l2_vs_quantized_fp64": 1.3511110530650583e-06,
+      "quantized_dtype": "float8_e4m3",
+      "output_shape": [
+        512,
+        1024
+      ]
+    },
+    {
+      "name": "zero",
+      "relative_l2_vs_quantized_fp64": 0.0,
+      "quantized_dtype": "float8_e4m3",
+      "output_shape": [
+        512,
+        1024
+      ]
+    }
+  ],
+  "quantized_return_dtypes": [
+    "float8_e4m3fn",
+    "float8_e4m3fn"
+  ],
+  "wall_seconds": 3.7379621700019925,
+  "ssm_command_id": "abe0a132-ef5a-40c9-9f90-19e2015c5743",
+  "server_private_directory": "/mnt/frontier-data/frontier-cpu-drafts/fp8-wgrad-20261011T0243",
+  "limitations": "Small-shape CPU simulation only. Simulator returns OCP float8_e4m3fn arrays; fixture explicitly casts their <=240 values back to legacy ml_dtypes.float8_e4m3 before the second simulated kernel. This does NOT validate native Torch FP8 inter-kernel handoff, full shapes, compilation, device gradients, memory, rank hashes, speed or quality. Attempts01/02 had an unsupported fixture width256;03 exposed the simulator return-format conversion. Original server sources/reports retained; receipts archived."
+}

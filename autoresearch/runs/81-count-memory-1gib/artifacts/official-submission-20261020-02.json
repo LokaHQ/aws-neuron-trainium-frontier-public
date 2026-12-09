@@ -1,0 +1,40 @@
+{
+  "run_id": "81-count-memory-1gib",
+  "attempt_id": "official-20261020-02",
+  "canonical_source_sha256": "a5973f01cd9a2a96fa43b85b7284046fedcf4a1f2b25282ff08f478d42f9de38",
+  "source_sha256": "f4dcb9d415147d1d187683e497fb44021c0bd876953ed89aa12eedf76b854af6",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "submission_id": "sub-ac09248f",
+  "status": "REVIEWING",
+  "observed_at_utc": "2026-10-20T13:04:10.530475+00:00",
+  "submitted_at_portal": "10/20/26, 3:02 PM",
+  "portal_display_timezone": "Europe/local time",
+  "authorization": "the user explicitly requested submitting run 81 to the leaderboard for execution on October 20, 2026.",
+  "provenance": "Authenticated built-in browser upload acknowledgment and My Submissions detail card; Chrome upload was blocked and no browser permissions were changed.",
+  "raw_confirmation": "Submitted sub-ac09248f — pipeline triggered. View status in My Submissions.",
+  "raw_detail_text": "SUBMISSION DETAIL\nSUBMISSION ID\nsub-ac09248f\nFILE\ntrain.py\nSTATUS\nREVIEWING\nVAL_BPB\n—\nSUBMITTED\n10/20/26, 3:02 PM",
+  "status_history": [
+    "UPLOAD_PENDING",
+    "REVIEWING"
+  ],
+  "archive": {
+    "path": "autoresearch/runs/81-count-memory-1gib/artifacts/submission-20261020-02.zip",
+    "bytes": 106774,
+    "sha256": "fc968543b01dcde27ae2d5d7ae0cbab832797a203e470a678e50f16ebc94686a"
+  },
+  "evidence": {},
+  "validation": {
+    "project": "make autoresearch-check PASS, including make lint, make check, source/ledger validation and CPU baseline probe",
+    "package": "Canonical source, ZIP and exact upload file bytes/SHA256 match prepared receipts. Existing per-run CPU checks preserved.",
+    "limitations": "No new device execution, full-size checkpoint or official scores; current-run CORE/throughput/finalization time unmeasured"
+  },
+  "stored_table_bytes": 940000000,
+  "stored_data_allowance_bytes": 1073741824,
+  "compliance_basis": "AWS reply 2 allows discarded training-time scratch and saved stored data within 1 GiB. CPU full-size table fixture non-parameter bytes: 940009721. Full model checkpoint/finalization/scoring timing unmeasured.",
+  "val_bpb": null,
+  "core": null,
+  "preserved_layout_sha256": "0d29f2bf1075c37d7552e54cb6e57493854f26e7b12c0120d1df12b9d01b5293"
+}

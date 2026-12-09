@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-10-11T04:29:31.854274+00:00",
+  "parents": [
+    {
+      "parent": "06-norm-restore",
+      "rendered_sha256": "bc3a79f0cf2029054ebec3828f8bf2965e8f4bbcced16772568bc135c74c9b10"
+    },
+    {
+      "parent": "14-fp8-wgrad-internal",
+      "rendered_sha256": "707178f24106f91ef64cfcc329825af78f40c6233c8e3c467f6bfbccb34b7e3c"
+    }
+  ],
+  "instruction_errors": [
+    {
+      "has_ve": false,
+      "q_relative_l2": 1.0152662326337239e-05,
+      "k_relative_l2": 5.394798191420587e-06,
+      "v_relative_l2": 1.8696153467819274e-07,
+      "compact_gradient_relative_l2": 0.0
+    },
+    {
+      "has_ve": true,
+      "q_relative_l2": 4.4069957738486585e-06,
+      "k_relative_l2": 1.3263523629875254e-05,
+      "v_relative_l2": 3.214462509723749e-06,
+      "compact_gradient_relative_l2": 0.0
+    },
+    {
+      "has_ve": false,
+      "dgrad_tail_relative_l2": 0.0009850294673366066
+    },
+    {
+      "has_ve": true,
+      "dgrad_tail_relative_l2": 0.0009850294673366066
+    }
+  ],
+  "checks": [
+    "Independent FP64 QK96 rotation/RMS/padding and VE analytic gradients",
+    "Nine-block fresh seed42 reproducibility; independent orthogonal Q/K/V shapes and complete optimizer registration",
+    "Actual interpreted kernel addressing/write ownership/padding/compact gradients and last512-row dgrad tail",
+    "Actual custom autograd wrapper with CPU ISA stand-ins; gradients through packing and VE/no-VE branches",
+    "Actual two-rank Gloo SUM/world and all-gather against independently per-matrix parent tensor core; odd V padding",
+    "Learned checkpoint exact logits, causal CPU inference and official batch/stateless adapter checks",
+    "Registered source equals exact render; inference unchanged; hardware validation pending"
+  ],
+  "limitations": "CPU interpretation and CPU stand-ins only. Not NKI simulation/device compilation or device gradient parity. Gloo gradient AVG uses explicit SUM/world; native reduce-scatter is not tested. Full-shape selected-PM integration/device fixture,64-rank hashes,peak memory,whole-step speed and quality remain unmeasured. No canonical15 registration/launch.",
+  "source_sha256": "bc3a79f0cf2029054ebec3828f8bf2965e8f4bbcced16772568bc135c74c9b10",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "command": "uv run --locked python autoresearch/runs/13-narrow-qk/support/check_candidate.py"
+}

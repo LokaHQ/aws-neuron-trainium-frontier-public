@@ -1,0 +1,41 @@
+/dev/shm/frontier-154-joincheck/pkg 211c1671febcbd4b added {'R154_GROW_STEP': '6'}
+== src: 6 step lines; join: joined at update 6 as copies (136,314,880 master elements written on rank 0)
+== pkg: 6 step lines; join: joined at update 6 as copies (136,314,880 master elements written on rank 0)
+00000 10.3997	00000 10.3997
+00001 10.3878	00001 10.3878
+00002 10.3546	00002 10.3546
+00003 10.2980	00003 10.2980
+00004 10.1985	00004 10.1985
+00010 9.2673	00010 9.2673
+HMSTATE 845bd4448c700195c45fa4e6e10fb9bc9bc7fbdd0ca45d747c437c1a95459f91 nonzero 7915138 pinned False	HMSTATE 845bd4448c700195c45fa4e6e10fb9bc9bc7fbdd0ca45d747c437c1a95459f91 nonzero 7915138 pinned False
+JOIN CHECK FAIL
+step 00000 | loss 10.3997 | lrm 0.050 | dt 12.57s | tok/s 163 | remaining_steps 11 | remaining_time 2987s | epoch 1
+hostmem: update -1 | aggregate 0.0 ms | apply 0.0 ms | busy max 0.0 ms | gather 20.4 ms | wait 0.0 ms | rows/owner 0 | mem avail 1173 shmem 234 anon 623 GB | shm used 234 GB | rss 11.7 GB
+health step 0 | s0 0.998..1 | s1 0..0.0528 | raw norm 0.999..1 | gain max 0.5 | gate c 0..0 d 0..0 | skip w 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+hbm1 mem update 1 rank 0: unavailable (AttributeError("module 'torch' has no attribute 'neuron'"))
+step 00001 | loss 10.3878 | lrm 0.100 | dt 7.76s | tok/s 264 | remaining_steps 10 | remaining_time 2979s | epoch 1
+step 00002 | loss 10.3546 | lrm 0.150 | dt 7.54s | tok/s 272 | remaining_steps 9 | remaining_time 2972s | epoch 1
+step 00003 | loss 10.2980 | lrm 0.200 | dt 7.63s | tok/s 269 | remaining_steps 8 | remaining_time 2964s | epoch 1
+step 00004 | loss 10.1985 | lrm 0.250 | dt 7.62s | tok/s 269 | remaining_steps 7 | remaining_time 3000s | epoch 1
+(154) R154_GROW_INIT=copy OPT=zero NOISE=0.0 REWARM=0/joined: blocks 3-15 joined at update 6 as copies (136,314,880 master elements written on rank 0)
+hbm1 mem update 10 rank 0: unavailable (AttributeError("module 'torch' has no attribute 'neuron'"))
+step 00010 | loss 9.2673 | lrm 0.550 | dt 12.02s | tok/s 170 | remaining_steps 1 | remaining_time 2941s | epoch 1
+HMSTATE 845bd4448c700195c45fa4e6e10fb9bc9bc7fbdd0ca45d747c437c1a95459f91 nonzero 7915138 pinned False
+hostmem hm8: rows encoded to fp8 in place in 0.0 s (rank 0: 0 saturated values)
+Traceback (most recent call last):
+  File "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/support/tests/cpu_main_runner.py", line 44, in <module>
+    m.main()
+  File "/dev/shm/frontier-154-joincheck/pkg/train.py", line 16575, in main
+    late_ema.finalize()
+  File "/home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/frontier-154-joincheck/pkg/train.py", line 13047, in finalize
+    shards = self.blended_shards()
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/frontier-154-joincheck/pkg/train.py", line 13039, in blended_shards
+    raise RuntimeError('No tail EMA samples; refuse an unaveraged result')
+RuntimeError: No tail EMA samples; refuse an unaveraged result

@@ -1,0 +1,77 @@
+{
+  "control": "001-batch16/probe-1800-01",
+  "candidate": "003-cooldown25/probe-1800-02",
+  "quality": {
+    "val_bpb": {
+      "parent": 0.8412293637645808,
+      "candidate": 0.8440219848712632,
+      "delta": 0.002792621106682436
+    },
+    "core": {
+      "parent": 0.17978836367677473,
+      "candidate": 0.18441965228352097,
+      "delta": 0.004631288606746248
+    }
+  },
+  "criterion": "failed BPB direction; CORE improved; tradeoff remains inconclusive without joint scoring; do not stack",
+  "timing": {
+    "throughput_parent": 4028265.8346333853,
+    "throughput_candidate": 4055140.4145308672,
+    "throughput_relative_change": 0.0066715010877447245
+  },
+  "curve_windows": {
+    "parent": [
+      {
+        "update_fraction": [
+          0.25,
+          0.5
+        ],
+        "median_sampled_ema": 2.9633000000000003
+      },
+      {
+        "update_fraction": [
+          0.5,
+          0.75
+        ],
+        "median_sampled_ema": 2.8474
+      },
+      {
+        "update_fraction": [
+          0.75,
+          1.0
+        ],
+        "median_sampled_ema": 2.76165
+      }
+    ],
+    "candidate": [
+      {
+        "update_fraction": [
+          0.25,
+          0.5
+        ],
+        "median_sampled_ema": 2.95935
+      },
+      {
+        "update_fraction": [
+          0.5,
+          0.75
+        ],
+        "median_sampled_ema": 2.9165
+      },
+      {
+        "update_fraction": [
+          0.75,
+          1.0
+        ],
+        "median_sampled_ema": 2.7923999999999998
+      }
+    ]
+  },
+  "limitations": [
+    "Seed42 only; no repeat uncertainty interval",
+    "Sampled EMA does not establish causality",
+    "Peak device memory, explicit gradient audit and rank hashes unmeasured",
+    "No full validation or official normalized joint score",
+    "Startup private temporary storage differs after preserved ENOSPC failure"
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": null,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "42 plus 40's host-memory pipeline (cost measured by an unscored capture first); the fractional time schedule needs no update estimate."
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "global_batch_tokens": 1048576,
+  "averaging": {
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "start_fraction": 0.9,
+    "half_life_fraction": 0.02,
+    "period_updates": 10,
+    "blend": 0.65,
+    "norm_restoration": true,
+    "ema_buffer_bytes_per_rank_est": 4194304,
+    "checkpoint_finalization_reserve_seconds": 15,
+    "extra_reserve_vs_parent_seconds": 0,
+    "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+    "extra_reserve_vs_retained01_seconds": 10
+  },
+  "norm_restoration": {
+    "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "terminal_all_reduce_payload_bytes": 16,
+    "zero_current_norm": "leave unchanged",
+    "norm_ratio_dtype": "float32",
+    "whole_matrix_not_per_shard": true,
+    "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+    "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+  },
+  "horizon_mapping": {
+    "probe_seconds": 1800,
+    "full_seconds": 14400,
+    "depth": "unchanged across horizons"
+  },
+  "latest_launch_utc": "2026-10-16T06:00:00Z",
+  "instance_end": "Capacity block ends 2026-10-16T11:30Z; export required artifacts before 11:00Z",
+  "device_sharing": "Launch only with no train/eval/CORE process or frontier-* tmux session active, after a CLAIM line in /tmp/frontier-collaborator-coordination.txt",
+  "device_batch_size": 16,
+  "grad_accumulation": 1,
+  "run_id": "65-lr125-warmup100",
+  "created_at_utc": "2026-10-16T09:10:27.046903+00:00",
+  "phase": "predeclared",
+  "source_sha256": "e1ffd11f68ad30560ef37ca937e2335b7504966d14f1fcf253d6f5204b93287d",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "execution_support_sha256": {
+    "run_control.sh": "adbdcffde070d0b607dea3958368dc3cdfde583e3c09e89cc96f1d98d3204b33",
+    "evaluate_core.sh": "57fe7da6b8e38af9b0fd0b7a2a9e06eeed98851166e6fc5cd11892c9e8bc5878",
+    "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+    "check_candidate.py": "9ad92d1af94f22b9c88097d7c9a735378637f75be54e9e45c3edaeb51bbfc486"
+  },
+  "control": {
+    "run_id": "46-hostmem-rows67m",
+    "attempt_id": "full-14400-01",
+    "budget_seconds": 14400,
+    "source_sha256": "379e5ac66f5c4b5b385e7a5a39f23358ea03c77ab6e11699d781c6967e2b2b81",
+    "recorded": {
+      "val_bpb": 0.731434377664984,
+      "core": 0.2875551232767472,
+      "optimizer_updates": 18638
+    },
+    "official": {
+      "submission": "sub-22ee431d",
+      "val_bpb": 0.733447,
+      "core": 0.286725
+    }
+  },
+  "also_compare": {
+    "run_id": "42-width1536-fast",
+    "attempt_id": "probe-1800-02",
+    "budget_seconds": 1800,
+    "source_sha256": "280ede52ae8dd43cf69259a7a5f1354f2dc88e10f7078c24848a3355f6a00080",
+    "recorded": {
+      "val_bpb": 0.8146238187785995,
+      "core": 0.2036536855159647,
+      "optimizer_updates": 2483
+    },
+    "recorded_from": "42 ledger record (probe-1800-02): the same backbone without host memory"
+  },
+  "idea": {
+    "title": "46 with a 1.25x matrix rate and a 100-update warmup",
+    "source": "the collaborator’s order 2026-10-16: blind weekend submissions after the instance ends"
+  },
+  "hypothesis": "With the longer warmup the 1.25x rate trains stably and lowers official BPB against 46.",
+  "purpose": "Blind code-only official submission; no local device run is possible before the instance ends.",
+  "precheck_capture": {
+    "attempt": "capture-01",
+    "budget_seconds": 420,
+    "scored": false,
+    "recorded_as_measurement": false,
+    "outcome": "failed by design: the 150 s + 15 s reserve ended training at about 60% of the 420 s budget, before the EMA tail, so the trainer refused to finalize (\"No tail EMA samples\"); no checkpoint. It did show startup 253.7 s, update 4 at 0.78 s and no host-memory pipeline error. See artifacts/capture-01-failure.json.",
+    "consequence": "No separate capture; the probe's first updates are the step-time gate and the finalization reserve is 75 s"
+  },
+  "primary_criterion": {
+    "official_composite_below_46_same_snapshot": true,
+    "requires_both_scorers": true,
+    "basis": "Blind: judged only by the official scorer against 46's official entry in the same leaderboard snapshot. Declared before submission."
+  },
+  "falsifier": "Official composite not below 46's in the same snapshot, a failed official run, or a divergent start.",
+  "parent_provenance": {
+    "selected_parent": "43-width1536-hostmem",
+    "parent_attempt_id": "probe-1800-01",
+    "parent_source_sha256": "79bd616e7aaf035cacf6a23b85635c4fd7d0efae71a717a935397df59ee21a8f",
+    "parent_inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+    "parent_handoff": "44 failed its own criterion; used as the exact source for a single declared change, not as a selected parent",
+    "source_lineage": "44 source plus 6 replacements in support/check_candidate.py CHANGES (constants, HostEmbedding, host-side lookup, loader comment, reserve)",
+    "selectable_as_parent": "Only by explicit decision."
+  },
+  "intended_differences": [
+    "`MATRIX_LR` 0.0546875 (46: 0.04375).",
+    "`WARMUP_STEPS` 100 (46: 20); the warmup also scales the host-memory and AdamW rates, as in 46."
+  ],
+  "numerical_changes": "None to training arithmetic: optimizer, learning rates, staleness, batch, schedule and backbone are 44's. Row indices and first-touch statistics differ because more rows are rarely touched.",
+  "model_scale": {
+    "backbone_parameters": 800589362,
+    "host_memory_parameters": 34359738368,
+    "total_parameters": 35160327730,
+    "host_state_bytes_estimate": 344000000000.0
+  },
+  "costs": {
+    "host_ram": "~344 GB /dev/shm (275 GB masters+moments, 69 GB bf16 copy) plus 69 GB rank-0 checkpoint copy",
+    "checkpoint": "~72 GB bf16 tables + backbone; written inside the charged finalization reserve",
+    "budget_note": "finalization reserve 15 + 75 s keeps the 1800 s schedule horizon"
+  },
+  "attempts": [],
+  "unique_parameters": 35160327730,
+  "local_checks": "artifacts/local-checks.json",
+  "risk": "Medium: 58 diverged with this rate. A divergence would score far below 46 and cost only the submission."
+}

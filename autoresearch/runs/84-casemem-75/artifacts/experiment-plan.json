@@ -1,0 +1,79 @@
+{
+  "run_id": "84-casemem-75",
+  "created_at_utc": "2026-10-21T14:30:00Z",
+  "phase": "predeclared",
+  "authorization": "the collaborator, 2026-10-21 ~14:00 UTC: autonomous continuation under the device-sharing policy (the user leads; launch after ~30 min of device idleness; stops accepted). Number 84 claimed in the coordination file at 14:13 UTC. No submission or push.",
+  "idea": "Run 78's mechanism on the official rank-2 entry: all eight host-memory heads hash canonical token IDs that share exact ASCII byte case (a fixed 32,768-entry map derived from the fixed tokenizer), so case variants of a word pool their gradient updates into one learned row at unchanged capacity. Run 77 (half the heads, on run 62) failed in the organizer's run with a bad-loss stop; run 78 (all heads) was prepared on run 62 and never executed. This candidate rebuilds 78's exact edits on run 75's submitted package.",
+  "hypothesis": "Pooling case variants gives the 2/3/4-gram memory rows more useful updates within four hours, improving held-out BPB and/or CORE against the matched control 83 at unchanged learned capacity. Falsifier: a higher composite than 83 on the local fit, or CORE below 83 by more than noise (0.007). Prerequisite: the 600 s probe must not reproduce run 77's failure (loss finite on every rank through update 20 and beyond).",
+  "mechanism": "Memory lookup keys only: HOSTMEM_CASE_HEADS = (0..7); hostmem_rows hashes canonical IDs for those heads; HostKeyMap registers the int32 map as a persistent CPU buffer hostmem_keys.ids (131,072 bytes, non-parameter). Tokenizer, input IDs, targets, dense model, kernels, optimizer, schedule, data selection and inference are unchanged.",
+  "parent_provenance": {
+    "selected_parent": "75-hostmem-4gram",
+    "parent_source": "Submitted package train.py of sub-b34e061a-rq1 (runs/75-hostmem-4gram/artifacts/submission-20261017-01.zip), kept as runs/83-control-75/train.py",
+    "parent_source_sha256": "b68fea87f8a4d0a7ac4ac0950da4be0cfb64810f9c851a565f44355c3bab0648",
+    "parent_canonical_source_sha256": "0a87bcc3393eac659da33c0036f63c081cc7848bfa0b4377d84cd5845185590a",
+    "mechanism_source": "78-hostmem-case-all (support/render_candidate.py edits, case map SHA256 4b18f39abadf09a0cd00793f5cf0b70af14082ccd1ecf743eb5e8d6ea2d6e01a)"
+  },
+  "source_sha256": "1503d1f4c1692ebac4941e8511bdc40a553f1fac7acaf8e0e821c3e97fa6bcb5",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "device_batch_size": 16,
+  "grad_accumulation": 1,
+  "global_batch_tokens": 1048576,
+  "budgets": {
+    "probe_seconds": 600,
+    "full_seconds": 14400
+  },
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "data_order": "Run 62's deterministic document selection and reader sharding, unchanged.",
+  "schedule": {
+    "warmup_steps": 20,
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "ema_start_fraction": 0.9,
+    "ema_half_life_fraction": 0.05,
+    "ema_period_updates": 10,
+    "ema_blend": 0.65,
+    "checkpoint_reserve_seconds": 15,
+    "hostmem_reserve_seconds": 75
+  },
+  "launch": {
+    "script": "support/run_control.sh {600|1800|14400} NN",
+    "waiter": "support/wait_and_launch.sh BUDGET NN [idle=1800] [max=86400] under the device-sharing policy",
+    "sequence": "probe-600-01 first (both scorers on its checkpoint); full-14400-01 only if the probe passes its gate and after 83's control has completed",
+    "trainer_command": "torchrun --standalone --nproc_per_node=64 autoresearch/runs/84-casemem-75/train.py --device-type neuron --expected-world-size 64 --device-batch-size 16 --global-batch-tokens 1048576 --max-train-seconds <budget> --num-steps 1000000 --no-eval-public --out-dir <attempt>"
+  },
+  "latest_launch_utc": "2026-11-03T12:00:00Z",
+  "numerical_bounds": "Unchanged parent guards (any-rank NaN or loss above 100 stops the run). Probe gate: every logged loss finite on rank 0 and no bad-loss stop on any rank through the whole probe; loss at update 20 within 0.3 of 83's 6.6179 and at update 100 within 0.2 of 4.0186 (same data order; the keys only change which memory rows pool updates); hostmem order intact; median update time within 5% of 734 ms.",
+  "decision_criterion": "Probe: gate above; a reproduced run-77 blow-up is recorded with the rank-level evidence and the full run is not launched. Full: both scorers complete; KEEP-candidate if the local composite (fit 2.311*BPB - 2.482*CORE) is below 83's with CORE not below 83's by more than 0.007; else DISCARD. Proposed for the organizer queue only on a local gain.",
+  "compliance": {
+    "trained_parameters": "Unchanged from run 75: 800,589,362 dense plus 34,359,738,368 host-memory row values, zero/random initialized and updated only by the model's loss gradients inside the timed run (35,160,327,730 total).",
+    "stored_data_bytes": "The 131,072-byte key map buffer (hostmem_keys.ids) is vocabulary-derived, not training-data-derived, and is counted as non-parameter checkpoint bytes with the ~27 KB of other overhead; far below 1 GiB.",
+    "fitted_values": "None; the key map is a fixed function of the fixed tokenizer's byte strings (exact ASCII lowercase equivalence), computed by the renderer, not fitted to data.",
+    "training_text": "Shards 00000-06499 through run 62's selection; no authored text.",
+    "core_content": "None."
+  },
+  "costs": {
+    "device": "Probe: ~10 min training plus compile, ~5 min BPB, ~11 min CORE; full: ~4.5 h",
+    "host_ram": "~344 GB /dev/shm during training",
+    "storage": "~72 GB per checkpoint"
+  },
+  "risks": [
+    "Run 77's organizer failure (another rank NaN or loss above 100 in the first updates) may reproduce; the probe exists to see it with logs.",
+    "Pooling may be neutral: the Engram paper reports a regression without vocabulary compression, which does not establish an effect size here.",
+    "Single four-hour run; CORE noise about 0.007."
+  ]
+}

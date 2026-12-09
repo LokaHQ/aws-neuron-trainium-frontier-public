@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-15T14:46:10.439Z",
+  "ExecutionElapsedTime": "PT0.06S",
+  "ExecutionEndDateTime": "2026-10-15T14:46:10.439Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "UTC 2026-10-15T14:46:10.494734+00:00\nactive 65 [{\"pid\": \"3745882\", \"argv\": [\"/home/ubuntu/workspace/native_venv/bin/python3\", \"/home/ubuntu/workspace/native_venv/bin/torchrun\", \"--standalone\", \"--nproc_per_node=64\", \"autoresearch/runs/60-depth-grow/support/check_native.py\", \"/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/60-depth-grow/out/probe/probe-600-04/native-check.json\"]}]\nfiles ['executed-memory-wrapper.py', 'train.py', 'preflight.log', 'data-inventory.json', 'runtime-deps', 'executed-control.sh', 'executed-probe-check.py', 'inference.py', 'experiment-plan.json', 'data-verification.log', 'executed-native-check.py', 'native-check.log']\ndriver \n",
+  "StandardErrorContent": ""
+}

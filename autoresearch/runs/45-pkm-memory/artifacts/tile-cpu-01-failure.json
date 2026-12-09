@@ -1,0 +1,13 @@
+{
+  "status": "failed",
+  "scope": "New disposable CPU tiling parity check, before deployment",
+  "source_sha256": "1fb506c13004473bf94d3856f29da9bfb9d4fec37aec45a0f8c6988269c62f9e",
+  "reproduction_seed": 3,
+  "identical_route_ids": true,
+  "full_vs_tiled_score_max_abs": 1.2218952178955078e-06,
+  "unchanged_atol": 1e-06,
+  "cause": "Float32 GEMM reduction rounding changes with token batch shape",
+  "repair": "Increase CPU selection/exhaustive-search oracle tofloat64, then retainfloat32 softmax; nativefloat32 arithmetic, model sizes and tolerances unchanged",
+  "source_snapshot": "tile-cpu-01-source.tar.gz",
+  "snapshot_sha256": "206a95e9a085a2fccb241090d6f6ddd3146a7ba621d5142881d705527727c3ff"
+}

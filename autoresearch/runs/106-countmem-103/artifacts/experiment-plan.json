@@ -1,0 +1,131 @@
+{
+  "run_id": "106-countmem-103",
+  "created_at_utc": "2026-10-26T15:34:00+00:00",
+  "phase": "phase2",
+  "latest_launch_utc": "2026-11-03T18:00:00Z",
+  "authorization": "the collaborator, 2026-10-26 in the Claude Code session: the collaborator leads device use this week; run the batch, design follow-ups from the results and the official scores, keep following the optimization path.",
+  "idea": "Run 94's count memory on run 103's model and text. 103 (our best local result: BPB 0.715926, CORE 0.302289) stores 42,765 bytes, so the 1 GiB allowance the output memory's tags used is free again. Run 94 added the count memory to run 93's model and measured -0.0015 BPB against run 92 at four hours (95, with a count gate and an early switch: -0.0013). Official BPB has matched local within 0.0006 for runs 92 and 99, so this is the BPB change with the most four-hour evidence behind it.",
+  "hypothesis": "The count memory lowers run 103's BPB by about 0.0015, as it lowered 92's, without costing CORE on the stable tasks. Falsifier: BPB not at least 0.0010 below run 103's 0.715926, or CORE on the 19 stable tasks more than 0.006 below 103's 0.2881.",
+  "parent_provenance": {
+    "selected_parent": "103-layouts-noom-97 (full-14400-01 passed its criterion: fit composite 0.1367 below 99's 0.1376; commit d5a5f7c9)",
+    "parent_source_sha256": "f10fa954244ac6312db740433ff8cc28aa68c50a4f67e087b1263316ff64333a",
+    "count_memory_provenance": "94-countmem-93 (source settings compared by value in support/check_106.py; model bitwise equal with the count gate off in support/check_count106.py)",
+    "source_changes": "Four statements: COUNT_ORDERS (6, 8, 12) and COUNT_SLOTS as in run 94; COUNT_GATE default off (run 94's model); COUNT_SWITCH default 0 (run 94's compaction at the end); HOSTMEM_RESERVE_SECONDS 240 (run 94's measured rule)."
+  },
+  "source_sha256": "4134bfc18e8c25d4162bf712108b529e1784fcc04ae4411c83ef1f648e769310",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "grad_accumulation": 1,
+  "sequence_length": 1024,
+  "training_shards": "all 6,500 permitted shards 00000-06499, verified before every device run (support/verify_corpus.py); run 103's data order and re-laid lanes",
+  "schedule": "Run 103's four-hour schedule (budget 14400 s, wall-clock horizon); the 240 s finalization reserve covers the drain, the count compaction (run 94: 23-30 s) and the ~73 GB save.",
+  "numerical_bounds": "Run 103's unchanged checks (non-finite loss stop, guarded commits, EMA refusal without tail samples).",
+  "checks": "artifacts/local-checks.json (support/check_106.py, which runs support/check_count106.py)",
+  "screen_inputs": {
+    "rule": "Before the four-hour launch, each screen on run 103's source that passes its own predeclared criterion (mean logged loss over updates 1,500-1,999 at least 0.002 below ctl-01, and for sign-01 and heads10-01 a median update time no more than 0.01 s above ctl-01's) is baked into this source as a default, applied in the order sign, canon, orders5, heads10: 107's sign-01 -> run 107's nine hunks (signed hashing, SIGNED on); canon-01 -> CANON on; 105's orders5-01 -> run 105's HOSTMEM_HEADS statement; 108's heads10-01 -> run 108's HOSTMEM_HEADS statement (10 hashed heads). orders5 and heads10 edit the same statement, so at most one is taken: heads10 when both pass and its loss difference is at least as negative as orders5's, otherwise the one that passes. The final source hash, the screens taken and the re-run checks are recorded here before launch. A screen that fails changes nothing.",
+    "screens": [
+      "103-layouts-noom-97 canon-01 against ctl-01",
+      "105-orders5-103 orders5-01 against 103's ctl-01",
+      "107-signhash-103 sign-01 against 103's ctl-01",
+      "108-heads10-103 heads10-01 against 103's ctl-01"
+    ],
+    "amended_utc": "2026-10-26T22:21:23Z",
+    "amendment": "108's heads10-01 added before any 106 device work, as the alternative to orders5. support/check_106.py applies it from run 108's pinned source and refuses orders5 and heads10 together; a CPU dry run with sign, canon and heads10 taken (temporary tree, scratchpad) passed every check (13 host-memory heads: 10 hashed, 3 count). With 10 heads the checkpoint grows by about 17 GB; the 240 s reserve still covers an estimated ~150 s finalization at the organizers' ~0.85 GB/s write speed (drain and compaction ~30 s, save ~106 s, table copies).",
+    "amendment_history": [
+      {
+        "amended_utc": "2026-10-26T20:57:12Z",
+        "amendment": "107's sign-01 added before any 106 device work. support/check_106.py applies the screens taken in that order; a CPU dry run with all three taken (temporary tree, scratchpad) passed every check, including the end-to-end host-memory parity with signed hashing next to the count heads."
+      }
+    ],
+    "outcome": {
+      "recorded_utc": "2026-10-27T03:15:01+00:00",
+      "control": "103 ctl-01 (2,000 updates; logged losses bitwise run 103's full-14400-01; mean loss 1,500-1,999 2.71555, median update 0.76261 s)",
+      "verdicts": {
+        "canon-01": "positive: -0.00252 (paired SE 0.00041), update -0.0008 s -> taken",
+        "orders5-01": "negative: +0.00064",
+        "sign-01": "negative: -0.00010 and update +0.0175 s (limit +0.01 s)",
+        "heads10-01": "negative on the update-time rule: loss -0.00568, update +0.0134 s (limit +0.01 s)"
+      },
+      "screens_taken": [
+        "canon"
+      ],
+      "records": "each screen's artifacts/short-attempts-20261027.json (103, 105, 107, 108)",
+      "baked_source_sha256": "4134bfc18e8c25d4162bf712108b529e1784fcc04ae4411c83ef1f648e769310",
+      "parent_count_source_sha256": "8965e21f7e6e94e5fb342ecef2375cb297a23854c37797cb071328dc16b554b4",
+      "bake": "SCREENS_TAKEN = (\"canon\",) in support/check_106.py; train.py = run 103's source + the four count-memory edits + canon's default (CANON on), written by applying check_106's EDITS and screen_edits() to 103's source",
+      "checks_rerun": "support/check_106.py on the CPU, PASS at 2026-10-27T03:14Z (source = 103 + edits + canon; defaults; check_count106; host-memory end to end with canonical keys and count compaction); artifacts/local-checks.json rewritten"
+    }
+  },
+  "probe_plan": {
+    "launcher": "support/probe106.sh (run 103's checkpoint-free probe launcher with this run's paths): no checkpoint, no scorer owed",
+    "budget": "NUM_STEPS=2000 on the four-hour schedule horizon (MAX_TRAIN_SECONDS=14400), about 1,600 s of training",
+    "attempts": [
+      {
+        "attempt_id": "count-01",
+        "switches": "none (source defaults, with the screens taken baked in per screen_inputs: count-01 runs on the four-hour source itself)",
+        "control": "103-layouts-noom-97 out/short/ctl-01"
+      }
+    ],
+    "purpose": "Device validation. The count heads have not run on the device in run 97's code base, and the CPU checks do not exercise the 64-rank exchange.",
+    "decision_criteria": "The four-hour run follows only if count-01 completes 2,000 updates with finite losses, the median update time is at most 0.80 s (103: 0.76 s, 94: 0.78 s), all three orders log non-zero count hits, the count compaction completes and logs before the expected EMA refusal, and the mean logged loss over updates 1,500-1,999 is not above ctl-01's. The training-loss lead is not a BPB estimate: in run 94 it was ~0.025 against ~0.0015 of public BPB, because scoring reads only the 940 MB compaction.",
+    "sequence": "count-01 runs after the five screens (103 ctl-01, canon-01, 105 orders5-01, 107 sign-01, 108 heads10-01) and after the screens taken are baked in and the checks re-run, so it validates the count path and measures the update time of the exact four-hour source.",
+    "stack_rule": "Update time as 1,048,576 tokens / logged tok/s, median over updates 50+. If heads10 was taken and count-01's median exceeds ctl-01's by more than 0.02 s, heads10 is removed (re-baked without it, checks re-run) and a 400-update probe count-02 re-measures; the four-hour launch then follows the decision criteria below on the source without heads10.",
+    "amendments": [
+      {
+        "amended_utc": "2026-10-26T23:18:14Z",
+        "amendment": "Before any 106 device work: count-01 moves after the bake (it was to run on the committed source without screens), so the four-hour source itself is validated, and the stack rule above is added. Decision criteria otherwise unchanged."
+      }
+    ]
+  },
+  "full_run": {
+    "attempt_id": "full-14400-01",
+    "launch": "support/run_control.sh 14400 01, after count-01 passes; launched by the session after reviewing count-01, not by an automatic queue",
+    "budget_seconds": 14400,
+    "criterion": "Positive (new parent and upload candidate) if BPB <= 0.714926 (at least 0.0010 below run 103's 0.715926) and CORE on the 19 stable tasks >= 0.2821 (no more than 0.006 below 103's 0.2881). Reported with it: the fit composite on the 2026-10-26 08:53Z constants against 103's 0.1367, dyck, commonsense_qa, boolq, the count hit rates and compaction statistics.",
+    "risks": "The count path of run 97's code base has not run on the device; count-01 tests it. /dev/shm needs up to ~560 GB (run 94), within the 800 GB guard of the launcher. The layouts' repeated documents also enter the count tables; nothing about them is chosen from CORE. With 108's heads taken, /dev/shm needs about 650 GB (10 hashed heads about 430 GB plus the count scratch)."
+  },
+  "compliance": {
+    "trained_parameters": "As in run 103 plus run 94's three count heads: zero-initialized host-memory rows (hashed and count heads) and the dense model, changed only by the model's own output-loss gradients.",
+    "stored_data": "The compacted count tables, 940,000,000 bytes (persistent buffers countmem.{0,1,2}.table, built inside the timed run from the training stream), plus run 103's ~43 KB of other non-parameter bytes: about 940.04 MB of the 1,073,741,824-byte allowance, to be confirmed from final.pt without torch.",
+    "scratch": "Up to ~206 GB of count scratch tables in /dev/shm during training, deleted with the host tables; never written to final.pt (AWS: discarded scratch is allowed; saved count-derived structures count toward 1 GiB).",
+    "fitted_values": "None from outside the run; the count tables and their pruning are computed inside the timed run on shards 00000-06499.",
+    "hyperparameters": "Run 94's count orders, gates, slot counts and pruning rule; run 94's measured reserve; nothing is chosen from CORE.",
+    "training_text": "Run 103's: permitted shards with run 97's re-laid lanes (see run 103's compliance note; the collaborator’s 2026-10-24 decision to submit such designs)."
+  },
+  "attempts": [
+    {
+      "attempt_id": "count-01",
+      "stage": "short",
+      "started_utc": "2026-10-27T03:45:57Z",
+      "finished_utc": "2026-10-27T04:20:16Z",
+      "status": "rc=0 (count compaction, then the expected short-probe finalize refusal)",
+      "outcome": "positive on all five criteria: loss 1,500-1,999 -0.00582 vs ctl-01 (-0.00330 vs canon-01), median update 0.7735 s",
+      "record": "artifacts/short-attempts-20261027.json"
+    },
+    {
+      "attempt_id": "full-14400-01",
+      "stage": "full",
+      "started_utc": "2026-10-27T04:20:54Z",
+      "launch": "support/run_control.sh 14400 01 by this session (the collaborator: 'launch the four-hour run yourself')",
+      "status": "complete (rc=0, both scorers)",
+      "finished_utc": "2026-10-27T08:43:51Z",
+      "updates": 18206,
+      "val_bpb": 0.715815,
+      "core": 0.293189,
+      "core_19_stable_share": 0.28508,
+      "training_seconds": 14173.7,
+      "charged_seconds_est": 14291.5,
+      "checkpoint": {
+        "bytes": 72962675002,
+        "sha256_receipt": "artifacts/final-pt-sha256-full-14400-01.txt",
+        "stored_data": "artifacts/stored-data-full-14400-01.json (non-parameter bytes 940,176,398 of 1,073,741,824)"
+      },
+      "outcome": "negative: BPB 0.715815 is 0.0001 below run 103's 0.715926 (criterion: at least 0.0010 below); CORE 0.293189 (-0.0091; the 19 stable tasks' share 0.28508, -0.0030, inside the 0.006 bound; dyck 0.114 vs 0.192). The logged training loss ended 0.040 below 103's, so the count memory's and the canonical keys' training-loss gains did not reach held-out BPB."
+    }
+  ]
+}

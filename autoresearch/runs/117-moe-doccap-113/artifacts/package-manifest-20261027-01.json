@@ -1,0 +1,26 @@
+{
+  "run_id": "117-moe-doccap-113",
+  "local_preparation_only": true,
+  "server_uploaded": false,
+  "device_launched": false,
+  "created_utc": "2026-10-27T19:22:30.514460+00:00",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "files": {
+    "train.py": {
+      "bytes": 684656,
+      "sha256": "162177637ac615aaf8c9692d28f409f43b52fcc0219bd4933fdb910c2b3cd31d"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "archive": {
+    "path": "submission-20261027-01.zip",
+    "bytes": 146195,
+    "sha256": "393635816d18adcc301067907132267d67ac56626bff25c98a37ec1e47649ce8"
+  },
+  "reference_source_sha256": "4626ac02b7729a48ba6787f76f3bc0be094fa8b3510203f79a439ba73f2325e6",
+  "ordinary_source_cap": 2048,
+  "training_evaluation_context": 1024
+}

@@ -1,0 +1,29 @@
+{
+  "root": "/mnt/frontier-data/frontier-attempts/35-moe4/bringup/01",
+  "verdict": "FAIL at single-core checks",
+  "stages": {
+    "preflight": {
+      "train": true,
+      "inference": true,
+      "prepare": true,
+      "before_latest_launch": true,
+      "support_present": true,
+      "passed": true
+    },
+    "devcheck": {
+      "passed": false,
+      "rc": 1,
+      "items": {
+        "route": true,
+        "kernels": false,
+        "layer": false,
+        "prep": false
+      },
+      "router_logit_max_abs_diff": 0.004758358001708984,
+      "error_lines": []
+    },
+    "compile_only": "not run",
+    "capture21": "not run",
+    "capture2010": "not run"
+  }
+}

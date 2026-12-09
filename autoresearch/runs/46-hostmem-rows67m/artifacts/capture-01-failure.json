@@ -1,0 +1,23 @@
+{
+  "attempt": "capture-01",
+  "stage": "capture",
+  "budget_seconds": 420,
+  "started_utc": "2026-10-13T21:37:04Z",
+  "finished_utc": "2026-10-13T21:44:14Z",
+  "source_sha256": "ead07afe4a374896c3a30353bed58e7a8bd8898b5c364f38f725d86d65d9d376",
+  "reserve_seconds": 165,
+  "exit_code": 1,
+  "error": "RuntimeError: No tail EMA samples; refuse an unaveraged result (all 64 ranks, late_ema.finalize)",
+  "cause": "Training stops when elapsed + step + reserve >= budget. With 165 s reserved of 420 s it stopped near 60% of the schedule, before the EMA tail starts at 90%, so there was nothing to average and no checkpoint was written. A short run can only produce a checkpoint if the reserve is below 10% of the budget.",
+  "observed": {
+    "startup_step0_seconds": 253.70,
+    "step0_first_gather_ms": 9222.1,
+    "steps_1_to_3_seconds": [3.57, 3.93, 3.97],
+    "step4_seconds": 0.78,
+    "losses": [10.3986, 10.3615, 10.2818, 10.1153, 9.7776],
+    "shm_after_init_gb": 101,
+    "host_memory_pipeline_errors": 0
+  },
+  "server_evidence": "autoresearch/runs/46-hostmem-rows67m/out/capture/capture-01 (train.log, steps.log, status.json, driver log /mnt/frontier-data/frontier-tmp/48-capture-driver.log); no checkpoint was produced, nothing deleted",
+  "note": "Not a measurement; only five updates ran. The 0.78 s update is a single post-warmup sample."
+}

@@ -1,0 +1,49 @@
+{
+  "run_id": "101-speed-100",
+  "attempt_id": "official-20261026-01",
+  "status": "prepared",
+  "prepared_at_utc": "2026-10-26T00:36:23.607799+00:00",
+  "source_sha256": "6df895c1800ba2c8e97ce22621232346f381019fbca814a81c7acaccb66576aa",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "source_changes": "None: identical to full-14400-01 preflight source.",
+  "local_scoring_pending": true,
+  "source": "autoresearch/runs/101-speed-100/out/full/official-20261026-01/train.py",
+  "inference": "autoresearch/runs/101-speed-100/out/full/official-20261026-01/inference.py",
+  "budget_seconds": 14400,
+  "launch_command": "R101_WIDTH=2048 R101_DEPTH=10 NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "files": {
+    "train.py": {
+      "sha256": "6df895c1800ba2c8e97ce22621232346f381019fbca814a81c7acaccb66576aa",
+      "bytes": 818825
+    },
+    "inference.py": {
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "bytes": 3253
+    }
+  },
+  "local_val_bpb": null,
+  "local_core": null,
+  "local_core_wall_seconds": null,
+  "checkpoint_size": null,
+  "compliance": {
+    "eligible_parameters": "Backbone, hashed rows and OM rows initialize without training statistics and update via model output-loss gradients. Count scratch discarded. OM tags classified as stored data.",
+    "eligible_parameter_bytes": null,
+    "non_parameter_bytes": null,
+    "stored_data_plan": "1,006,632,960 uint8 OM tags plus small buffers/metadata; below 1 GiB by plan, final checkpoint unmeasured.",
+    "label_confirmation": "Fixed-label wording remains unconfirmed by AWS; prior run 97 waiver retained in memory. the user explicitly ordered run 101 2048x10 submission October 26, 2026; no organizer approval claimed."
+  },
+  "cpu_checks": {
+    "scope": "Disposable six-block CPU fixture, 64-token context, nonzero backout scalar, hashed/OM rows and tags",
+    "checkpoint_roundtrip_logits_bitwise_equal": true,
+    "nonzero_backout_checkpoint_roundtrip": true,
+    "linear_inputs_outputs_and_logits_fp32": true,
+    "causality_batch_independence_determinism_worker_contract": true,
+    "limitations": "CPU fixture; run 101 full-size device scoring and checkpoint handoff pending."
+  },
+  "prepare_check": "check passed",
+  "archive": {
+    "path": "autoresearch/runs/101-speed-100/artifacts/submission-20261026-01.zip",
+    "bytes": 179217,
+    "sha256": "e3f956d4734fcff40514c209ee6ccfc752f06cd2f2f1250f8412c2531f6b8c77"
+  }
+}

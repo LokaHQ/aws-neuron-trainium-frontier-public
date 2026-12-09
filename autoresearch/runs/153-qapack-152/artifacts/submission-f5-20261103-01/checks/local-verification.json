@@ -1,0 +1,13 @@
+{
+  "upload_hashes": {
+    "train.py": "aa36a34e165fa80bb0e0fcadb0036068a4f8f161d20a38f6a774113bbfa0003b",
+    "inference.py": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+  },
+  "checks": [
+    "SHA256, sizes, Python 3.11 syntax",
+    "trusted CPU inference contract",
+    "FP8 host plus active v2+prev store: FP32, causal, batch-independent, state-preserving"
+  ],
+  "device_evidence": "Exact source completed full-14400-f5-20261103-01-01 with both pinned scorers",
+  "checkpoint_handoff": "pending: 197 GiB checkpoint exceeds local free capacity"
+}

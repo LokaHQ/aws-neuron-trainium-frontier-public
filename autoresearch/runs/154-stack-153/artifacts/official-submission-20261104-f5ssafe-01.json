@@ -1,0 +1,45 @@
+{
+  "run_id": "154-stack-153",
+  "variant": "f5s-safe",
+  "submission_id": "sub-5ca7a442",
+  "status": "SUBMITTED_USER_REPORTED",
+  "submission_confirmed": true,
+  "prepared_at_utc": "2026-11-04T18:40:49.143366+00:00",
+  "authorization": "the user explicitly ordered: find f5s-safe, check and submit to leaderboard",
+  "package": "artifacts/submission-f5ssafe-20261104-01",
+  "train_sha256": "aa41568067c7c7185c28245999d62025a1a94d84fff4c1076159f116f485045f",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py --device-type neuron --expected-world-size 64 --device-batch-size 16 --global-batch-tokens 1048576 --max-train-seconds 14400 --num-steps 1000000 --no-eval-public",
+  "exact_native_quality_validation": false,
+  "local_reference_f5e": {
+    "train_sha256": "39fe8b8be18b5029ca48d7bfd5025c9f927e7e02af36520868302a6fbd877b34",
+    "val_bpb": 0.6975687207899498,
+    "core": 0.3590805854820167,
+    "scope": "Different recipe/source; not f5s-safe scores"
+  },
+  "review": "artifacts/submission-f5ssafe-20261104-01/checks/review.md",
+  "blocked_at_utc": "2026-11-04T18:41:41.563651+00:00",
+  "browser_rejection": "Saved user permission or managed policy denies leaderboard origin access. No alternate browser surface, direct HTTP submission or other workaround attempted.",
+  "user_reported_access_enabled": true,
+  "second_browser_rejection": "Saved user permission or managed policy still denies leaderboard origin",
+  "side_panel_request": {
+    "status": "queued",
+    "target": "existing leaderboard tab",
+    "scope": "Show existing user-controlled tab only; no site navigation/read/upload bypass"
+  },
+  "local_project_checks": "PASS: make lint, make check, make autoresearch-check",
+  "local_cpu_checks": "PASS: exact package/save schedule/serialization/inference",
+  "last_updated_utc": "2026-11-04T18:49:45.100654+00:00",
+  "submitted_by": "the user (manual upload)",
+  "confirmation_source": "User chat: Submitted the run: sub-5ca7a442",
+  "reported_at_utc": "2026-11-04T18:49:45.100654+00:00",
+  "pipeline_status": null,
+  "pipeline_status_verified": false,
+  "actual_uploaded_bytes_independently_verified": false,
+  "status_history": [
+    "PREPARED_NOT_SUBMITTED",
+    "BLOCKED_BROWSER_PERMISSION",
+    "SUBMITTED_USER_REPORTED"
+  ],
+  "assistant_upload_sent": false
+}

@@ -1,0 +1,79 @@
+{
+  "status": "passed-actual-rendered-trainer-schedule-CPU",
+  "verified_at_utc": "2026-10-11T07:53:55.737114+00:00",
+  "frozen18_source_sha256": "296b57b39da3c45bd8b707fec1f2cdbe9559119a34ae683ce187ceda39cb34df",
+  "rendered_sha256": "909b19c44fad1e927db0c550ae30c812c8942c93144939f353ccff31e6d0ddb4",
+  "actual_call": "prefix_weight(synced_progress * max_train_seconds, max_train_seconds)",
+  "progress_assignments": [
+    "0.0",
+    "progress / 1000000"
+  ],
+  "observations": [
+    {
+      "budget_seconds": 1800.0,
+      "agreed_progress_fraction": 0.0,
+      "repaired_weight": 0.25,
+      "frozen18_weight": 0.25
+    },
+    {
+      "budget_seconds": 1800.0,
+      "agreed_progress_fraction": 0.3333333333333333,
+      "repaired_weight": 0.25,
+      "frozen18_weight": 0.25
+    },
+    {
+      "budget_seconds": 1800.0,
+      "agreed_progress_fraction": 0.5,
+      "repaired_weight": 0.125,
+      "frozen18_weight": 0.25
+    },
+    {
+      "budget_seconds": 1800.0,
+      "agreed_progress_fraction": 0.6666666666666666,
+      "repaired_weight": 0.0,
+      "frozen18_weight": 0.25
+    },
+    {
+      "budget_seconds": 1800.0,
+      "agreed_progress_fraction": 1.0,
+      "repaired_weight": 0.0,
+      "frozen18_weight": 0.25
+    },
+    {
+      "budget_seconds": 14400.0,
+      "agreed_progress_fraction": 0.0,
+      "repaired_weight": 0.25,
+      "frozen18_weight": 0.25
+    },
+    {
+      "budget_seconds": 14400.0,
+      "agreed_progress_fraction": 0.3333333333333333,
+      "repaired_weight": 0.25,
+      "frozen18_weight": 0.25
+    },
+    {
+      "budget_seconds": 14400.0,
+      "agreed_progress_fraction": 0.5,
+      "repaired_weight": 0.125,
+      "frozen18_weight": 0.25
+    },
+    {
+      "budget_seconds": 14400.0,
+      "agreed_progress_fraction": 0.6666666666666666,
+      "repaired_weight": 0.0,
+      "frozen18_weight": 0.25
+    },
+    {
+      "budget_seconds": 14400.0,
+      "agreed_progress_fraction": 1.0,
+      "repaired_weight": 0.0,
+      "frozen18_weight": 0.25
+    }
+  ],
+  "checks": [
+    "Exactfrozen18 source exceptelapsedunit conversion andexistinghostsampleweightdiagnostic",
+    "Actualtrainer ASTcall evaluated1800/14400 horizons at0/third/half/twothirds/end; runtimeFP32copy",
+    "Frozen18 call provedconstant.25 onfractionalprogress; no18 source/support changes"
+  ],
+  "limitations": "CPUdataflow check only; no corrected-clock training/quality/native64rank agreement/memory/speed claim"
+}

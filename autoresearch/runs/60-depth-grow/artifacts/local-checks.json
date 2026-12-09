@@ -1,0 +1,18 @@
+{
+  "scope": "CPU only; no device or training data",
+  "source_sha256": "3ca8cb16b2243d6a5be1e90d5dcfd612dfa022f712804384ab73f9e6fe25f910",
+  "manual_swiglu_gradients": "PASS",
+  "routing_and_dormant_gradients": "PASS",
+  "fused_fp32_residual_transitions_forward_all_gradients_exact_cpu": "PASS",
+  "checkpoint_attention_xsa_ve_forward_all_gradients_exact_cpu": "PASS",
+  "checkpoint_mixed_residual_attention_two_outputs_all_gradients_exact_cpu": "PASS",
+  "copy_storage_existing_weights_and_new_gradients": "PASS",
+  "causality_and_batch_independence": "PASS",
+  "grown_checkpoint_roundtrip": "PASS",
+  "fp32_inference_constant": "torch.float32",
+  "allocated_backbone_parameters": 871368248,
+  "host_parameters": 34359738368,
+  "packed_owner_chunks": 61,
+  "packed_gradient_bytes": 2415919104,
+  "four_rank_cpu_cross_owner_master_and_state_copy": "PASS"
+}

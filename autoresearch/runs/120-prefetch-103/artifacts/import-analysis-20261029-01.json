@@ -1,0 +1,62 @@
+{
+  "run_id": "120-prefetch-103",
+  "imported_at_utc": "2026-10-29T19:19:58.594138+00:00",
+  "status": "inconclusive",
+  "decision": "reject",
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-prefetch-01",
+      "stage": "probe",
+      "status": {
+        "phase": "preflight",
+        "exit_code": 1,
+        "finished_at_utc": "2026-10-28T12:57:17.785568+00:00"
+      },
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "evidence": [
+        "runs/120-prefetch-103/out/probe/probe-1800-prefetch-01/status.json",
+        "runs/120-prefetch-103/out/probe/probe-1800-prefetch-01/preflight.log",
+        "runs/120-prefetch-103/out/probe/probe-1800-prefetch-01/executed-control.sh"
+      ]
+    },
+    {
+      "attempt_id": "probe-1800-prefetch-02",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-28T13:54:48.676925+00:00"
+      },
+      "results": {
+        "val_bpb": 0.8061125341333903,
+        "core": 0.19463435919020358
+      },
+      "evidence": [
+        "runs/120-prefetch-103/out/probe/probe-1800-prefetch-02/status.json",
+        "runs/120-prefetch-103/out/probe/probe-1800-prefetch-02/train.log",
+        "runs/120-prefetch-103/out/probe/probe-1800-prefetch-02/preflight.log",
+        "runs/120-prefetch-103/out/probe/probe-1800-prefetch-02/executed-control.sh",
+        "runs/120-prefetch-103/out/probe/probe-1800-prefetch-02/eval-public.log",
+        "runs/120-prefetch-103/out/probe/probe-1800-prefetch-02/core.json",
+        "runs/120-prefetch-103/out/probe/probe-1800-prefetch-02/core-provenance.json",
+        "runs/120-prefetch-103/out/probe/probe-1800-prefetch-02/core-status.json"
+      ],
+      "validation": {
+        "bundle_pin_matches": true,
+        "scorer_sources_match": true,
+        "core_tasks": 22,
+        "core_eval_seconds": 666.7668478890555,
+        "checkpoint_not_imported_by_user_order": true
+      }
+    }
+  ],
+  "selected_attempt": "probe-1800-prefetch-02",
+  "selection_rule": "Latest finished scored attempt; every prior attempt retained without choosing a different budget.",
+  "checkpoint_policy": "Excluded by the user on 2026-10-29; no checkpoint contents read or transferred.",
+  "execution_validation": "Imported and statically verified evidence; no new training, evaluation or hardware checks run.",
+  "source_sha256": "9b20bca414e5c820d0b0fefe20b60aa431f682191d67892b5102b9b6b9836136",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+}

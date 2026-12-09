@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "source_sha256": "027d68a47e28233a2bdf07dc42e2509e0c559dbaf16f4ead36e81916ba7c410c",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checked_at_utc": "2026-10-27T23:06:12+00:00",
+  "checks": {
+    "source": "PASS: port118 reproduces train.py exactly; changed top-level nodes ['_r118_cap', '_r118_rng', '_r118_units', '_stream_rows']; inference.py identical to run 103's: True",
+    "cap": "PASS: 2048-token document intact; 6001-token document gives two 1024-token units (BOS + 1023), one per half, disjoint, deterministic per rank (rank 1 differs: True); empty document rejected",
+    "packer": "PASS: kept 3000-token document enters as 2046 tokens (2 x 1023), 900-token document whole (900), 5000-token document 2046; with the Q&A replay the 3000-token document appears 5046 tokens (capped first pass + full replay 3000)",
+    "cap switch": "PASS: R118_CAP=0 keeps the 3000- and 5000-token documents whole (3000, 5000); R118_CAP=4096 caps only the 5000-token one (3000, 4094 = 2 x 2047); default 2048",
+    "prepare.py check": "check passed (prepare.check_submission, lifted without torch)",
+    "ruff": "All checks passed!"
+  },
+  "not_checked": "No device check: the model, optimizer, schedule, native layouts and launch are run 103's, which ran four hours on the device and scored officially; the change is loader-side exposure of ordinary documents. Throughput of full-document tokenization, and every quality effect, need a device probe."
+}

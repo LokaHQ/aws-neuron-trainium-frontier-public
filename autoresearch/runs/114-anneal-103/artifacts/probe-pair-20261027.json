@@ -1,0 +1,163 @@
+{
+  "run_id": "114-anneal-103",
+  "recorded_at_utc": "2026-10-27T14:27:52+00:00",
+  "comparison": "scored 1,800 s pair on run 114's source: probe-1800-01 (the anneal from progress 0.75) against probe-1800-ctl-01 (R97_ANNEAL=0: run 103's selection); same seed, data order and launcher (support/run_control.sh); both pinned scorers on the late-EMA checkpoints",
+  "attempts": {
+    "probe-1800-ctl-01": {
+      "attempt_id": "probe-1800-ctl-01",
+      "storage": "/mnt/frontier-data/frontier-attempts/114-anneal-103/probe/probe-1800-ctl-01",
+      "source_sha256": "855d46891fe1e003fc54ef0ce892590b16466468c5dacde090a4c78c3ec71ed1",
+      "switches": [
+        "R97_ANNEAL=0"
+      ],
+      "budget_seconds": 1800,
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-27T13:30:38.200993+00:00"
+      },
+      "corpus": "Complete permitted corpus verified: 6500 training shards",
+      "update_boundaries": 2226,
+      "training_seconds": 1711.4,
+      "late_ema_samples": 13,
+      "checkpoint": {
+        "bytes": 71921878073,
+        "sha256": "dd753fd8870ed035a85dfc87d69498b9772535199d4128a32284b5a7ae8d0f54",
+        "receipt": "artifacts/final-pt-sha256-probe-1800-ctl-01.txt"
+      },
+      "val_bpb": 0.8060545375968764,
+      "core": 0.20200894873286035,
+      "core_wall_seconds": 732.204643049161,
+      "core_centered_by_task": {
+        "agi_eval_lsat_ar": 0.076087,
+        "arc_challenge": 0.139932,
+        "arc_easy": 0.524691,
+        "bigbench_cs_algorithms": 0.388636,
+        "bigbench_dyck_languages": 0.11,
+        "bigbench_language_identification": 0.179208,
+        "bigbench_operators": 0.104762,
+        "bigbench_qa_wikidata": 0.387432,
+        "bigbench_repeat_copy_logic": 0.0,
+        "boolq": -0.215194,
+        "commonsense_qa": 0.164619,
+        "copa": 0.24,
+        "coqa": 0.221596,
+        "hellaswag": 0.269203,
+        "hellaswag_zeroshot": 0.274514,
+        "jeopardy": 0.057156,
+        "lambada_openai": 0.380555,
+        "openbook_qa": 0.141333,
+        "piqa": 0.431991,
+        "squad": 0.245695,
+        "winograd": 0.245421,
+        "winogrande": 0.076559
+      },
+      "scorer_wall_clock": {
+        "eval-public": "5:08.90",
+        "core": "12:46.68"
+      }
+    },
+    "probe-1800-01": {
+      "attempt_id": "probe-1800-01",
+      "storage": "/mnt/frontier-data/frontier-attempts/114-anneal-103/probe/probe-1800-01",
+      "source_sha256": "855d46891fe1e003fc54ef0ce892590b16466468c5dacde090a4c78c3ec71ed1",
+      "switches": [],
+      "budget_seconds": 1800,
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-27T14:26:27.431050+00:00"
+      },
+      "corpus": "Complete permitted corpus verified: 6500 training shards",
+      "update_boundaries": 2226,
+      "training_seconds": 1711.5,
+      "late_ema_samples": 13,
+      "checkpoint": {
+        "bytes": 71921878073,
+        "sha256": "65ca6072efcb3b1a8da715e70c9be49eaa561abc1bc7990d94f1b0410d2888ad",
+        "receipt": "artifacts/final-pt-sha256-probe-1800-01.txt"
+      },
+      "val_bpb": 0.8085279580688822,
+      "core": 0.192210024620058,
+      "core_wall_seconds": 718.7172613299917,
+      "core_centered_by_task": {
+        "agi_eval_lsat_ar": 0.032609,
+        "arc_challenge": 0.124005,
+        "arc_easy": 0.523008,
+        "bigbench_cs_algorithms": 0.393939,
+        "bigbench_dyck_languages": 0.138,
+        "bigbench_language_identification": 0.176128,
+        "bigbench_operators": 0.090476,
+        "bigbench_qa_wikidata": 0.38876,
+        "bigbench_repeat_copy_logic": 0.0,
+        "boolq": -0.186222,
+        "commonsense_qa": 0.050983,
+        "copa": 0.22,
+        "coqa": 0.220719,
+        "hellaswag": 0.266945,
+        "hellaswag_zeroshot": 0.266414,
+        "jeopardy": 0.062825,
+        "lambada_openai": 0.385795,
+        "openbook_qa": 0.154667,
+        "piqa": 0.418934,
+        "squad": 0.246736,
+        "winograd": 0.186813,
+        "winogrande": 0.067088
+      },
+      "scorer_wall_clock": {
+        "eval-public": "4:59.83",
+        "core": "12:43.50"
+      }
+    }
+  },
+  "decision": {
+    "criterion": "supports the anneal if CORE is at least 0.008 higher with val BPB at most 0.004 higher; against it if CORE is not higher; otherwise inconclusive",
+    "val_bpb_diff": 0.002473,
+    "core_diff": -0.009799,
+    "core_19_share_diff": -0.007223,
+    "task_centered_diff": {
+      "agi_eval_lsat_ar": -0.0435,
+      "arc_challenge": -0.0159,
+      "arc_easy": -0.0017,
+      "bigbench_cs_algorithms": 0.0053,
+      "bigbench_dyck_languages": 0.028,
+      "bigbench_language_identification": -0.0031,
+      "bigbench_operators": -0.0143,
+      "bigbench_qa_wikidata": 0.0013,
+      "bigbench_repeat_copy_logic": 0.0,
+      "boolq": 0.029,
+      "commonsense_qa": -0.1136,
+      "copa": -0.02,
+      "coqa": -0.0009,
+      "hellaswag": -0.0023,
+      "hellaswag_zeroshot": -0.0081,
+      "jeopardy": 0.0057,
+      "lambada_openai": 0.0052,
+      "openbook_qa": 0.0133,
+      "piqa": -0.0131,
+      "squad": 0.001,
+      "winograd": -0.0586,
+      "winogrande": -0.0095
+    },
+    "median_update_last_quarter_diff_s": -0.0004,
+    "outcome": "against the anneal"
+  },
+  "trajectory": {
+    "logged_loss_minus_control_by_window": {
+      "0-199": 0.0,
+      "200-399": 0.0,
+      "400-599": 0.0,
+      "600-799": 0.0,
+      "800-999": 0.0,
+      "1000-1199": 8e-05,
+      "1200-1399": 0.00093,
+      "1400-1599": 0.00023,
+      "1600-1799": 0.00198,
+      "1800-1999": 0.00201,
+      "2000-2199": 0.00959,
+      "2200-2399": -0.02297
+    },
+    "first_logged_update_with_a_different_lrm": 1170,
+    "note": "the schedule follows the charged wall clock, so the two runs' learning-rate steps part at update ~1,170 (inside the cooldown) without any data difference; the anneal's own switch shows from update ~1,700 (progress 0.75), after which the two runs train on different streams and their training losses are not comparable"
+  }
+}

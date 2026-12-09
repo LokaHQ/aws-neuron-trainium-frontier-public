@@ -1,0 +1,128 @@
+{
+  "candidate": "06-norm-restore/probe-1800-01",
+  "comparisons": {
+    "05-late-ema": {
+      "control": "05-late-ema/probe-1800-01",
+      "quality": {
+        "val_bpb": {
+          "parent": 0.841220796094414,
+          "candidate": 0.8412059308205347,
+          "delta": -1.4865273879283158e-05
+        },
+        "core": {
+          "parent": 0.17770912968035388,
+          "candidate": 0.18274235237076927,
+          "delta": 0.005033222690415395
+        }
+      },
+      "criterion_passed": true,
+      "charged_tokens_per_second_parent": 4054721.021905989,
+      "charged_tokens_per_second_candidate": 4055535.7059614523,
+      "throughput_relative_change": 0.00020092234485735716,
+      "reserve_parent_seconds": 15,
+      "reserve_candidate_seconds": 15
+    },
+    "01-batch16": {
+      "control": "01-batch16/probe-1800-01",
+      "quality": {
+        "val_bpb": {
+          "parent": 0.8412293637645808,
+          "candidate": 0.8412059308205347,
+          "delta": -2.343294404605345e-05
+        },
+        "core": {
+          "parent": 0.17978836367677473,
+          "candidate": 0.18274235237076927,
+          "delta": 0.002953988693994547
+        }
+      },
+      "criterion_passed": true,
+      "charged_tokens_per_second_parent": 4028265.8346333853,
+      "charged_tokens_per_second_candidate": 4055535.7059614523,
+      "throughput_relative_change": 0.006769630517830194,
+      "reserve_parent_seconds": 5,
+      "reserve_candidate_seconds": 15
+    }
+  },
+  "both_selection_guards_passed": true,
+  "selected_provisional_parent": "06-norm-restore",
+  "decision": "pending",
+  "full_validation_required": true,
+  "curve_windows": {
+    "05-late-ema": [
+      {
+        "update_fraction": [
+          0.25,
+          0.5
+        ],
+        "median_sampled_ema": 2.9617
+      },
+      {
+        "update_fraction": [
+          0.5,
+          0.75
+        ],
+        "median_sampled_ema": 2.8487
+      },
+      {
+        "update_fraction": [
+          0.75,
+          1.0
+        ],
+        "median_sampled_ema": 2.7615
+      }
+    ],
+    "01-batch16": [
+      {
+        "update_fraction": [
+          0.25,
+          0.5
+        ],
+        "median_sampled_ema": 2.9633000000000003
+      },
+      {
+        "update_fraction": [
+          0.5,
+          0.75
+        ],
+        "median_sampled_ema": 2.8474
+      },
+      {
+        "update_fraction": [
+          0.75,
+          1.0
+        ],
+        "median_sampled_ema": 2.76165
+      }
+    ],
+    "06-norm-restore": [
+      {
+        "update_fraction": [
+          0.25,
+          0.5
+        ],
+        "median_sampled_ema": 2.9617
+      },
+      {
+        "update_fraction": [
+          0.5,
+          0.75
+        ],
+        "median_sampled_ema": 2.8492
+      },
+      {
+        "update_fraction": [
+          0.75,
+          1.0
+        ],
+        "median_sampled_ema": 2.7618
+      }
+    ]
+  },
+  "limitations": [
+    "Single seed42 observation; no repeated quality uncertainty interval or linear full-horizon extrapolation",
+    "Matched05reserve15s unchanged; retained01reserve5s differs explicitly",
+    "No independent device gradient-finiteness/rank parameter hashes/peak memory or terminal norm audit",
+    "No full-budget validation or confirmed normalized joint score"
+  ]
+}

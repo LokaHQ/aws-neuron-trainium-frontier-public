@@ -1,0 +1,20 @@
+{
+  "purpose": "Enable per-attempt runtimeOOMlogging fornextcompileattempt; noarithmetic/topologychanges",
+  "observed_runtime": "NRT2.33.10.0",
+  "observed_current_env": "NEURON_RT_ENABLE_DEVICE_MEMORY_OOM_LOG=0 incompile01infodump",
+  "references": [
+    {
+      "url": "https://awsdocs-neuron.readthedocs-hosted.com/en/v2.31.1/release-notes/components/runtime.html",
+      "fact": "RuntimeLibrary2.33 introduced NEURON_RT_ENABLE_DEVICE_MEMORY_OOM_LOG andon-demandAPI"
+    },
+    {
+      "url": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/neuron-runtime/api/nrt-env-var-reference.html",
+      "fact": "BooleanenableverboseOOMreport;attemptownedOOMdumpdirectory supported"
+    }
+  ],
+  "planned_env": {
+    "NEURON_RT_ENABLE_DEVICE_MEMORY_OOM_LOG": "1",
+    "NEURON_RT_OOM_DUMP_DIRECTORY": "attempt/tmp"
+  },
+  "python_override_search": "artifacts/oom-runtime-source-20261026-01.json"
+}

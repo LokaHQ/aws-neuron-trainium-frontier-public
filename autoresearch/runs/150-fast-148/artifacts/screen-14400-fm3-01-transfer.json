@@ -1,0 +1,450 @@
+{
+  "run_id": "150-fast-148",
+  "attempt_id": "screen-14400-fm3-01",
+  "stage": "probe",
+  "instance_id": "i-REDACTED",
+  "server_checkout": "/home/ubuntu/aws-neuron-trainium-frontier",
+  "server_commit": "6cf0e7f67d867d900736d2e700786d01ecd63579",
+  "exported_at_utc": "2026-11-02T02:10:10.419821+00:00",
+  "archive": {
+    "name": "screen-14400-fm3-01.tar.gz",
+    "bytes": 2144682,
+    "sha256": "a61b6223c828140fdd9432a3f0168d39532f04a99d00a1a82c508dd82924faa0"
+  },
+  "verified_at_utc": "2026-11-02T02:10:30.142699+00:00",
+  "transport": "Eight loopback HTTP streams through authenticated AWS SSM port-forwarding sessions.",
+  "local_run_path": "autoresearch/runs/150-fast-148",
+  "files": [
+    {
+      "path": "autoresearch/runs/150-fast-148/artifacts/checks/n2.log",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/artifacts/checks/n2.log",
+      "bytes": 793,
+      "sha256": "44ff82dab7f370d4b456f681dd8db182212b4735bae13c345e604e29e2add07f",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/artifacts/checks/n2.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/artifacts/checks/n21.log",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/artifacts/checks/n21.log",
+      "bytes": 5342,
+      "sha256": "6d85097160c18f277583b8d7d9f5cf1811665c0fcd97eb5ef24484984ca334a4",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/artifacts/checks/n21.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/artifacts/checks/p149.log",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/artifacts/checks/p149.log",
+      "bytes": 7038,
+      "sha256": "9820d1de2b5b1fc4781f3559a615e4a169a49a2393f6d61ecfb28f7accfa430b",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/artifacts/checks/p149.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/artifacts/speed-provenance/RESULT.md",
+      "source_origin": "/mnt/frontier-data/frontier-tmp/150-speed/RESULT.md",
+      "bytes": 4822,
+      "sha256": "25c2f0f6ede98bdcf5cdbabd04716059fe5a781e5361085cb9ca7c6e217892ef",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/artifacts/speed-provenance/RESULT.md",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/artifacts/speed-provenance/STATUS.md",
+      "source_origin": "/mnt/frontier-data/frontier-tmp/150-speed/STATUS.md",
+      "bytes": 12009,
+      "sha256": "08e0115e987a0268d46b98bb1118637c933ececf65984f9fb677bdfdb75fd3e4",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/artifacts/speed-provenance/STATUS.md",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/artifacts/submission-150-fm3-20261102-01/SHA256SUMS",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/artifacts/submission-150-fm3-20261102-01/SHA256SUMS",
+      "bytes": 154,
+      "sha256": "1319e28ce058a3dccb5c7a5dc00b347c06b7fb0e84787a883bfeabd47d026793",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/artifacts/submission-150-fm3-20261102-01/SHA256SUMS",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/artifacts/submission-150-fm3-20261102-01/checks/cpu-main-package.txt",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/artifacts/submission-150-fm3-20261102-01/checks/cpu-main-package.txt",
+      "bytes": 693,
+      "sha256": "e562c8b70c65253475dfd8ef07a28cf39f3a4c60d76947a5a22c6f24ca5dde8b",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/artifacts/submission-150-fm3-20261102-01/checks/cpu-main-package.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/artifacts/submission-150-fm3-20261102-01/checks/cpu-main-source+env.txt",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/artifacts/submission-150-fm3-20261102-01/checks/cpu-main-source+env.txt",
+      "bytes": 689,
+      "sha256": "ee68171c389a155d6b250e8c66181dbb3a2cffadc87deaf742eee78c8c4a31ff",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/artifacts/submission-150-fm3-20261102-01/checks/cpu-main-source+env.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/artifacts/submission-150-fm3-20261102-01/inference.py",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/artifacts/submission-150-fm3-20261102-01/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/artifacts/submission-150-fm3-20261102-01/inference.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/artifacts/submission-150-fm3-20261102-01/manifest.json",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/artifacts/submission-150-fm3-20261102-01/manifest.json",
+      "bytes": 3415,
+      "sha256": "ec2211c81ce7bc018588a4daeba6790f4d29f4bcaaf205e67d3d23f2bd104252",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/artifacts/submission-150-fm3-20261102-01/manifest.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/artifacts/submission-150-fm3-20261102-01/submission-150-fm3.zip",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/artifacts/submission-150-fm3-20261102-01/submission-150-fm3.zip",
+      "bytes": 172091,
+      "sha256": "fb8829d73bf6c07bb512513f5e00d9f83e5b2ae71732e0f246c2c0463951da28",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/artifacts/submission-150-fm3-20261102-01/submission-150-fm3.zip",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/artifacts/submission-150-fm3-20261102-01/train.py",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/artifacts/submission-150-fm3-20261102-01/train.py",
+      "bytes": 945051,
+      "sha256": "aed3a332754a8ca05b37022d9c01793858b9b6427a8edd8c1b0c95089c10ad10",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/artifacts/submission-150-fm3-20261102-01/train.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/inference.py",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/inference.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/data-inventory.json",
+      "source_origin": "/mnt/frontier-data/frontier-tmp/150-speed/fuse-mem/out/screen-14400-fm3-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/data-verification.log",
+      "source_origin": "/mnt/frontier-data/frontier-tmp/150-speed/fuse-mem/out/screen-14400-fm3-01/data-verification.log",
+      "bytes": 57,
+      "sha256": "81bb5d0e4edf848df04f1dd0b2c611bd5827c82f1bde7a0b37b01f47256ac0c4",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/executed-control.sh",
+      "source_origin": "/mnt/frontier-data/frontier-tmp/150-speed/fuse-mem/out/screen-14400-fm3-01/executed-control.sh",
+      "bytes": 8308,
+      "sha256": "a3e08d611279a1cb7da6d6a925f1d796aa1d6d58e0c5177b2b5473d735bcb9fd",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/launch-command.txt",
+      "source_origin": "/mnt/frontier-data/frontier-tmp/150-speed/fuse-mem/out/screen-14400-fm3-01/launch-command.txt",
+      "bytes": 381,
+      "sha256": "970e7fcaa0a3ec5f97039bfa40285b58faaae8381eb697220cbdc7c56950b95e",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/launch-command.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/launch-environment.txt",
+      "source_origin": "/mnt/frontier-data/frontier-tmp/150-speed/fuse-mem/out/screen-14400-fm3-01/launch-environment.txt",
+      "bytes": 2591,
+      "sha256": "ab95f217836e02e618f76e1594e2a551e530eb8305bf795699e8755b6cbb6af8",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/launch-environment.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/launch-guards.log",
+      "source_origin": "/mnt/frontier-data/frontier-tmp/150-speed/fuse-mem/out/screen-14400-fm3-01/launch-guards.log",
+      "bytes": 35,
+      "sha256": "04d6c9349600f66bebc55d47859f832d389096886d2f7c0ee5965f474ad5287d",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/launch-guards.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/meminfo-sampler.log",
+      "source_origin": "/mnt/frontier-data/frontier-tmp/150-speed/fuse-mem/out/screen-14400-fm3-01/meminfo-sampler.log",
+      "bytes": 3533,
+      "sha256": "a40525a77884cb6ab45137800e27821d9f64ea62d99e6b98d2bff5192d968ea0",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/meminfo-sampler.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/preflight.log",
+      "source_origin": "/mnt/frontier-data/frontier-tmp/150-speed/fuse-mem/out/screen-14400-fm3-01/preflight.log",
+      "bytes": 439,
+      "sha256": "f988b9ddbb31935a29fff810846df26482651038ec2a26d42f811f8055fca539",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/screen.env",
+      "source_origin": "/mnt/frontier-data/frontier-tmp/150-speed/fuse-mem/out/screen-14400-fm3-01/screen.env",
+      "bytes": 2074,
+      "sha256": "a5ebac39aa37d688eb9852c985bd63bf9d240510ab5e8aac4560bade2e7922d6",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/screen.env",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/source/inference.py",
+      "source_origin": "/mnt/frontier-data/frontier-tmp/150-speed/fuse-mem/out/screen-14400-fm3-01/source/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/source/inference.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/source/train.py",
+      "source_origin": "/mnt/frontier-data/frontier-tmp/150-speed/fuse-mem/out/screen-14400-fm3-01/source/train.py",
+      "bytes": 1410434,
+      "sha256": "6a182aee43d58a02e2fd70f06d38f3711feab78532a4691674745caafd75a548",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/source/train.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/status.json",
+      "source_origin": "/mnt/frontier-data/frontier-tmp/150-speed/fuse-mem/out/screen-14400-fm3-01/status.json",
+      "bytes": 274,
+      "sha256": "4484c3dafcd9c59984f31105edbe9eb41e23c83cc24be9e4f4032e0409b18f57",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/step-times.txt",
+      "source_origin": "/mnt/frontier-data/frontier-tmp/150-speed/fuse-mem/out/screen-14400-fm3-01/step-times.txt",
+      "bytes": 4890,
+      "sha256": "1156224d8fba3544fef751e63deee5e3af385ca470a976bebae7373022e13a07",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/step-times.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/steps.log",
+      "source_origin": "/mnt/frontier-data/frontier-tmp/150-speed/fuse-mem/out/screen-14400-fm3-01/steps.log",
+      "bytes": 690,
+      "sha256": "ea01ba3592e27c871b63b32e37d6532234edf7eee7077bdcc094061ee72922e6",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/tmpdir-final.txt",
+      "source_origin": "/mnt/frontier-data/frontier-tmp/150-speed/fuse-mem/out/screen-14400-fm3-01/tmpdir-final.txt",
+      "bytes": 61,
+      "sha256": "b650c4c6e7477e19021bcf15094da5b96344cf536ef12d56983c181c3272d337",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/tmpdir-final.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/train.log",
+      "source_origin": "/mnt/frontier-data/frontier-tmp/150-speed/fuse-mem/out/screen-14400-fm3-01/train.log",
+      "bytes": 681299,
+      "sha256": "2870ae8f749f254b5ab6404f1f3ac6154e8538b09674d8449ab303d00ca75f7f",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/report.md",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/report.md",
+      "bytes": 4119,
+      "sha256": "6808d7305b2c8e68edb22c745e3ddd6949e7e5c0b9cfafd371a9593e95fd70d6",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/report.md",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/support/base150-full.env",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/support/base150-full.env",
+      "bytes": 1845,
+      "sha256": "b39804965327da4d1dfe4b8ab1d7f8f7be0b2d44a2ea57d0328f9ee465f94411",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/support/base150-full.env",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/support/compare_losses.py",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/support/compare_losses.py",
+      "bytes": 2153,
+      "sha256": "0714fa0fd03f14ecf5c243101ed6c309d1c3dacc6ddcf35f06758446d2d19ecb",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/support/compare_losses.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/support/evaluate_core.sh",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/support/evaluate_core.sh",
+      "bytes": 4202,
+      "sha256": "7eaa8ba160463d2a559e8a7e7049e5b63a1fdd2ab5fe55447ace0f9193b0831b",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/support/evaluate_core.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/support/package_150.py",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/support/package_150.py",
+      "bytes": 11989,
+      "sha256": "c07c9ab7c4cd15a3a6848cd3bfe1f681b9228211f1744b3d4d219c75f820e0f4",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/support/package_150.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/support/package_150b.py",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/support/package_150b.py",
+      "bytes": 11449,
+      "sha256": "43f8adc5ddcb90bd4a4edf05895a45b8d0ec5cd79cc15064fdb0f977f6022a38",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/support/package_150b.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/support/package_150c.py",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/support/package_150c.py",
+      "bytes": 5313,
+      "sha256": "a17a6b408d80305172c65a74fac2544ee49d9bca742d75732babc8ca7b72ea2d",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/support/package_150c.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/support/patches/kernel_v2.txt",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/support/patches/kernel_v2.txt",
+      "bytes": 7358,
+      "sha256": "a766110bac77480f7d4a9eb2ad027aef43251775936994ba19dc07029a2f66c2",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/support/patches/kernel_v2.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/support/patches/ngram21_block.py",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/support/patches/ngram21_block.py",
+      "bytes": 14508,
+      "sha256": "4f237599c7b921af660800ce2ccaab7f17e5afeabf377c61f5b3508d838b8cdd",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/support/patches/ngram21_block.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/support/patches/patch149.py",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/support/patches/patch149.py",
+      "bytes": 37581,
+      "sha256": "1a396a9e4627fe9d4fc58be9f7c9039e58a5fc70448cf3511a868a65b93cce54",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/support/patches/patch149.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/support/patches/patch150.py",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/support/patches/patch150.py",
+      "bytes": 19654,
+      "sha256": "a5349f8e9a7c720b5f891efa2c34e12fdb53130bdf5254720d8c8b342ebbc511",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/support/patches/patch150.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/support/patches/patch_fm.py",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/support/patches/patch_fm.py",
+      "bytes": 14538,
+      "sha256": "6d77889e01b4a79fff2404cbe2b20a43cc16d1ac5b7c98c1e8e5d74ee1e0fc4c",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/support/patches/patch_fm.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/support/patches/patch_fwd.py",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/support/patches/patch_fwd.py",
+      "bytes": 4997,
+      "sha256": "7b3956934e4e13e51f70d819582d1736254cc790af7aa50837406000b82840bc",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/support/patches/patch_fwd.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/support/patches/patch_ngram21.py",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/support/patches/patch_ngram21.py",
+      "bytes": 7183,
+      "sha256": "3976f493249280a33b028cab037f64014bf89fd10ab076f98066311137b6a0b8",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/support/patches/patch_ngram21.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/support/patches/patch_tail.py",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/support/patches/patch_tail.py",
+      "bytes": 2326,
+      "sha256": "bef48e083678b54084b099498b3df5dc1a95c99a92069c4745da07b967573ba3",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/support/patches/patch_tail.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/support/speed/c3.env",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/support/speed/c3.env",
+      "bytes": 2071,
+      "sha256": "f0e4607e856a5400a8f3c041c0aa3266528ac315f1ef1c7c8061b275826b9291",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/support/speed/c3.env",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/support/speed/fm3.env",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/support/speed/fm3.env",
+      "bytes": 2074,
+      "sha256": "a5ebac39aa37d688eb9852c985bd63bf9d240510ab5e8aac4560bade2e7922d6",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/support/speed/fm3.env",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/support/speed/train_150c_3b54.py",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/support/speed/train_150c_3b54.py",
+      "bytes": 1398021,
+      "sha256": "3b54e5b9d8b8f958a239d50952625e0cd1dd652ea3795c9671a136bd0c6c0a29",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/support/speed/train_150c_3b54.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/support/speed/train_150s_fm3.py",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/support/speed/train_150s_fm3.py",
+      "bytes": 1410434,
+      "sha256": "6a182aee43d58a02e2fd70f06d38f3711feab78532a4691674745caafd75a548",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/support/speed/train_150s_fm3.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/support/tests/test_ngram2.py",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/support/tests/test_ngram2.py",
+      "bytes": 9489,
+      "sha256": "c0a825d55b90a53a20d271480fb9ac65abf245a12214576c11046c29320a13fe",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/support/tests/test_ngram2.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/support/tests/test_ngram21.py",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/support/tests/test_ngram21.py",
+      "bytes": 23182,
+      "sha256": "4aea8c39a7536b08b98381c483e35e11718e2145689f029c8b39cb38681e1306",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/support/tests/test_ngram21.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/support/tests/test_patch149.py",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/support/tests/test_patch149.py",
+      "bytes": 45582,
+      "sha256": "c86f00f29fb1628e8d6f2fcc77dd426aade21bf18a57ec0a01c1b7987f3a908c",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/support/tests/test_patch149.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/support/verify_corpus.py",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/support/verify_corpus.py",
+      "bytes": 2618,
+      "sha256": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/support/verify_corpus.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/150-fast-148/train.py",
+      "source_origin": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/150-fast-148/train.py",
+      "bytes": 1370130,
+      "sha256": "7663ed8ae7abc2cdcf1b053507b6d2e036ac1aaae9475e54006294e41cd8a23e",
+      "local_path": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01/server-records/autoresearch/runs/150-fast-148/train.py",
+      "verified": true
+    }
+  ],
+  "server_copies_retained": true,
+  "ui_verification": {
+    "status": "passed",
+    "observed_at_utc": "2026-11-02T02:16:51.114856+00:00",
+    "details": "Rendered node150, empty four-hour scores, seven-section report and source/evidence file links inspected in existing research UI."
+  },
+  "reconciliation": "Divergent report/config/derived metrics and server ledger preserved in per-attempt server-records; local canonical records are updated from verified outputs."
+}

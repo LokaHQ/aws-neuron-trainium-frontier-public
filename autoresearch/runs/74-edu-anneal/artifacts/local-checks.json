@@ -1,0 +1,70 @@
+{
+  "scope": "CPU checks on the local Mac; synthetic fixtures plus an optional training-shard sample; no device training",
+  "source_sha256": "2a640c88e32a3ef39e13868ebaab0cb2648d0f7f98441d4b55e302bf997ea855",
+  "parent_source_sha256": "a69fcc0056f05a6b590b6655ccf282d7648fc2cccbd498dca091806e19808dd1",
+  "ast_only_declared_changes": [
+    "SELECT_ANNEAL_MIN_SCORE",
+    "SELECT_ANNEAL_PROGRESS",
+    "_SELECT_COMMERCIAL",
+    "_SELECT_EDU",
+    "_SELECT_STATE",
+    "_SELECT_STOP",
+    "_select_documents",
+    "_select_junk",
+    "_select_score",
+    "main"
+  ],
+  "run63_helpers_identical": [
+    "_select_junk",
+    "_select_score",
+    "_SELECT_STOP",
+    "_SELECT_EDU",
+    "_SELECT_COMMERCIAL"
+  ],
+  "inference_byte_identical_to_run62": true,
+  "main_changed_only_by_progress_hook": true,
+  "identical_to_run62_before_progress_0_5": true,
+  "cooldown_keep_rates_by_score": {
+    "-2": 0.0,
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0,
+    "3": 1.0,
+    "5": 1.0
+  },
+  "rejection_cases": [
+    "short",
+    "duplicate_lines",
+    "symbol_words",
+    "no_stopwords"
+  ],
+  "textbook_repeat_preserved": true,
+  "rejected_batches_and_contiguous_stream_alignment": true,
+  "corpus_sample": {
+    "shard": "shard_00000.parquet",
+    "documents": 86016,
+    "run74_before_cooldown": {
+      "documents_kept_fraction": 0.7747744605654762,
+      "word_share_kept": 0.9455443748700433,
+      "score3_share_of_kept_words": 0.3927319163109033,
+      "textbook_repeats": 579,
+      "seconds_per_128_documents": 0.00216879327975524
+    },
+    "run74_cooldown": {
+      "documents_kept_fraction": 0.1953125,
+      "word_share_kept": 0.3713454542997072,
+      "score3_share_of_kept_words": 1.0,
+      "textbook_repeats": 448,
+      "seconds_per_128_documents": 0.03951631578569331
+    },
+    "run62": {
+      "documents_kept_fraction": 0.7747744605654762,
+      "word_share_kept": 0.9455443748700433,
+      "score3_share_of_kept_words": 0.3927319163109033,
+      "textbook_repeats": 579,
+      "seconds_per_128_documents": 0.0020949675729622997
+    },
+    "scope": "Training shard 0 on the local Mac; evaluation shards were not read"
+  },
+  "device_throughput": null
+}

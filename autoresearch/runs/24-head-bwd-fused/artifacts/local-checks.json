@@ -1,0 +1,50 @@
+{
+  "run_id": "24-head-bwd-fused",
+  "checks": [
+    {
+      "name": "compile_bir",
+      "kernel": "head_ce_bwd_dx",
+      "ok": true,
+      "seconds": 66.6,
+      "where": "server CPU"
+    },
+    {
+      "name": "compile_neff",
+      "kernel": "head_ce_bwd_dx",
+      "ok": true,
+      "seconds": 113.7,
+      "where": "server CPU"
+    },
+    {
+      "name": "standalone_profile",
+      "kernel": "head_ce_bwd_dx",
+      "where": "device, one LNC2 core",
+      "summary": {
+        "total_ms": 10.59,
+        "pe_ms": 10.14,
+        "act_ms": 8.81,
+        "dve_ms": 9.68,
+        "pool_ms": 0.27,
+        "dma_ms": 8.76,
+        "hwdge_ms": 8.69,
+        "swdge_ms": 0.1,
+        "sync_ms": 5.33
+      },
+      "reference": "softcap_ce_bwd3 8.4 ms in 20's training profile"
+    },
+    {
+      "name": "device_check",
+      "script": "support/device_check_head.py",
+      "where": "device, one LNC2 core",
+      "result": {
+        "dz_bitwise": true,
+        "dx_new_vs_fp32ref": 0.00220563099719584,
+        "dx_old_vs_fp32ref": 0.00220563099719584,
+        "dx_new_vs_old": 0.0036496350076049566,
+        "dw_new_vs_old": 0.0,
+        "old_ms": 25.65,
+        "new_ms": 19.59
+      }
+    }
+  ]
+}

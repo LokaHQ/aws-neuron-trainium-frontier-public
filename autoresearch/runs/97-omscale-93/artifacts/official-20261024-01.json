@@ -1,0 +1,54 @@
+{
+  "run_id": "97-omscale-93",
+  "attempt_id": "official-20261024-01",
+  "status": "prepared",
+  "prepared_at_utc": "2026-10-24T15:30:39.328145+00:00",
+  "source_sha256": "0b95fb15576605ae475ec70ebb2a8b03ec9340e1bdd9e8b7016896a2caef8c2b",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "source_changes": "None: identical to measured full-14400-01 source.",
+  "source": "autoresearch/runs/97-omscale-93/out/full/official-20261024-01/train.py",
+  "inference": "autoresearch/runs/97-omscale-93/out/full/official-20261024-01/inference.py",
+  "budget_seconds": 14400,
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "files": {
+    "train.py": {
+      "sha256": "0b95fb15576605ae475ec70ebb2a8b03ec9340e1bdd9e8b7016896a2caef8c2b",
+      "bytes": 680970
+    },
+    "inference.py": {
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "bytes": 3253
+    }
+  },
+  "local_val_bpb": 0.7164137140755957,
+  "local_core": 0.30060464575727075,
+  "local_core_wall_seconds": 1182.8047658779542,
+  "checkpoint_size": {
+    "allowance_bytes": 1073741824,
+    "checkpoint_bytes": 201777532880,
+    "headroom_bytes": 67063148,
+    "non_param_bytes": 1006678676,
+    "param_bytes": 200770854204,
+    "param_count": 99584837455,
+    "within_cap": true
+  },
+  "compliance": {
+    "eligible_parameters": "Backbone, hashed rows and OM rows initialize without training statistics and update via model output-loss gradients. Count scratch discarded. OM tags classified as stored data.",
+    "eligible_parameter_bytes": 200770854204,
+    "non_parameter_bytes": 1006678676,
+    "label_confirmation": "the user explicitly waived pending AWS fixed-label confirmation in this submission chat on October 24, 2026; no organizer approval claimed."
+  },
+  "cpu_checks": {
+    "scope": "Disposable six-block CPU fixture, 64-token context, nonzero hashed/OM rows and tags",
+    "checkpoint_roundtrip_logits_bitwise_equal": true,
+    "linear_inputs_outputs_and_logits_fp32": true,
+    "causality_batch_independence_determinism_worker_contract": true,
+    "limitations": "CPU fixture; full 1024-token device scorer evidence retained separately; full checkpoint local handoff pending."
+  },
+  "prepare_check": "check passed",
+  "archive": {
+    "path": "autoresearch/runs/97-omscale-93/artifacts/submission-20261024-01.zip",
+    "bytes": 139264,
+    "sha256": "a03de9fb21cacc9853a590b9d7a2ccb9618a8b9cd8130748f89e2248db89b222"
+  }
+}

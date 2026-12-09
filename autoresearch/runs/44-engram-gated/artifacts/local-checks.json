@@ -1,0 +1,23 @@
+{
+  "source": {
+    "passed": true,
+    "replacements": 10,
+    "source_sha256": "5afef1f5daf5aba39e1f939a86ce22ff7e93680c1b2922343bbb937a1366290c"
+  },
+  "scope": "Disposable CPU models; architecture checks, not device evidence",
+  "model": {
+    "passed": true,
+    "shared_initial_weights_bitwise": true,
+    "zero_memory_initial_logits_bitwise": true,
+    "training_scoring_bitwise": true,
+    "causal": true,
+    "batch_independent": true,
+    "state_preserving": true,
+    "checkpoint_roundtrip_bitwise": true,
+    "projection_and_memory_gradients_live": true,
+    "optimizer_parameter_coverage": true,
+    "zero_memory_gradients_finite": true,
+    "small_model_loss": 10.398646354675293,
+    "production_table_shape_preserved": true
+  }
+}

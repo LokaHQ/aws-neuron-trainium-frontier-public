@@ -1,0 +1,42 @@
+{
+  "run_id": "20-architectural-gates-centered",
+  "attempt_id": "probe-1800-01",
+  "stage": "probe",
+  "budget_seconds": 1800,
+  "launched_at_utc": "2026-10-11T09:05:34.794179+00:00",
+  "launch_ssm_command_id": "7c8bb68d-567a-4020-a31b-8119a07c38ba",
+  "tmux_session": "frontier-20-architectural-gates-centered",
+  "driver_log": "/home/ubuntu/frontier-20-architectural-gates-centered-probe-1800-01-driver.log",
+  "server_stage_commit": "7c19877e",
+  "observed_at_utc": "2026-10-11T09:08:55.453564+00:00",
+  "latest_check_ssm_command_id": "5e71c2b2-6e03-4e07-99c4-4af5a501ab00",
+  "latest_observation": {
+    "phase": "failed-startup",
+    "training_started_at_utc": "2026-10-11T09:05:41Z",
+    "corpus_verified_training_shards": 6500,
+    "inventory_metadata_sha256": "298e07c2711780975bd6fab1d2f707b14c91a2a20216bc5184cb09a20b81a2ed",
+    "world_size": 64,
+    "device_fixture_status": "failed",
+    "completed_optimizer_steps_observed": 0,
+    "device_fixture_wall_seconds": 53.919553807005286,
+    "reason": "Native zero-residual real-glue x gradient failed fixed.025L2/.05max:7.216464325091444/7.197530864197531; initial/learned cases passed, zero aborted. Fixture used1e-6 RMS epsilon while selected native kernels use2^-23. No optimizer updates/checkpoint/scores; tolerances unchanged.",
+    "completed_native_cases": [
+      "initial",
+      "learned"
+    ]
+  },
+  "training_start_notification_delivered": false,
+  "local_handoff": "complete: all62files checksum/UI verified",
+  "limitations": "No checkpoint: bothscorers/record_control inapplicable. No executed optimizer boundaries: analyze_control/trainingcurve/chargedthroughput inapplicable.",
+  "finished_at_utc": "2026-10-11T09:07:09.357482+00:00",
+  "ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T09:13:31.863082+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "Failed20/nullall3slots/retained06matched30minparent",
+      "Nativeinitial-learnedpass/zero failure/actualepsilon-vs-reference audit; unchangedfixedbounds",
+      "62fileschecksum verified/source-support-driver/rawJSON/immutablemetadata present; noCP/scorers/trainingcurve"
+    ]
+  }
+}

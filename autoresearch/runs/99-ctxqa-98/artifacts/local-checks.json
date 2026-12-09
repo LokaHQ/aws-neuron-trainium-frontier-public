@@ -1,0 +1,11 @@
+{
+ "status": "passed",
+ "source_sha256": "921e40719bdc5945248a29053df2de0c618f3f36e0d172eeca84a390a6caa5f6",
+ "checked_at_utc": "2026-10-25T00:00:00Z",
+ "checks": {
+  "check_98.py (CPU, run 99 source)": "PASS (run 97/98 checks incl. layouts with ctxqa quota active); native kernel unavailable in this sandbox (torch path)",
+  "check_ctxqa99.py (CPU, Codex-written)": "PASS: ctx_blocks exact source slices and masks, edge cases, weighted rows (BOS 0, answers 8, block start in the same row), mixed layouts, CTXQA=False reload bitwise equal to run 98 quotas, admission below the tapered allowance",
+  "data yield (local shards 00000-00004)": "4,824 blocks / 8,519 answers / 0.47% of corpus characters",
+  "make lint / make check / make autoresearch-check": "not run in this window"
+ }
+}

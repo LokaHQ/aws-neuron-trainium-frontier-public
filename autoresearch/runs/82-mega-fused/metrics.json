@@ -1,0 +1,103 @@
+{
+  "generated_from": "runs.jsonl",
+  "run_id": "82-mega-fused",
+  "budget_results": {
+    "600": null,
+    "1800": null,
+    "14400": {
+      "attempt_id": "full-14400-03",
+      "schedule_kind": "standalone",
+      "results": {
+        "val_bpb": {
+          "value": 0.7249896590007818,
+          "unit": "bits/byte",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "prepare.py@41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f; public_val6542; neuron/b1/s1024/t2097152"
+        },
+        "core": {
+          "value": 0.2892005228921367,
+          "unit": "decimal",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "core_eval.score:ef1cd0f757af14e084f3e22bffaa37346ed507fda73bfcf0960d4dc89923841d"
+        },
+        "step_ms": {
+          "value": 720.0,
+          "unit": "ms",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "train.log median sampled dt from update 20; 0.01s rounding"
+        },
+        "loss": {
+          "value": 2.3404,
+          "unit": "nats/token",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "rank0 bias-corrected EMA; last logged sample at step19730, not final raw loss"
+        },
+        "steps": {
+          "value": 19732,
+          "unit": "updates",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "prepare.record_step_boundary; consecutive zero-based steps.log"
+        },
+        "total_tokens": {
+          "value": 20690501632,
+          "unit": "tokens",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "completed optimizer updates * global token batch; includes first five startup updates"
+        }
+      },
+      "evidence": [
+        "runs/82-mega-fused/artifacts/full-14400-03.json"
+      ]
+    }
+  },
+  "results": {
+    "val_bpb": {
+      "value": 0.7249896590007818,
+      "unit": "bits/byte",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "prepare.py@41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f; public_val6542; neuron/b1/s1024/t2097152"
+    },
+    "core": {
+      "value": 0.2892005228921367,
+      "unit": "decimal",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "core_eval.score:ef1cd0f757af14e084f3e22bffaa37346ed507fda73bfcf0960d4dc89923841d"
+    },
+    "step_ms": {
+      "value": 720.0,
+      "unit": "ms",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "train.log median sampled dt from update 20; 0.01s rounding"
+    },
+    "loss": {
+      "value": 2.3404,
+      "unit": "nats/token",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "rank0 bias-corrected EMA; last logged sample at step19730, not final raw loss"
+    },
+    "steps": {
+      "value": 19732,
+      "unit": "updates",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "prepare.record_step_boundary; consecutive zero-based steps.log"
+    },
+    "total_tokens": {
+      "value": 20690501632,
+      "unit": "tokens",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "completed optimizer updates * global token batch; includes first five startup updates"
+    }
+  }
+}

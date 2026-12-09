@@ -1,0 +1,29 @@
+CPU Phase 2 baseline probe: PASS
+  tokenizer_vocab=32768
+  evaluation_seq_len=1024
+  checkpoint_logits=PASS
+  causality=PASS
+  official_validate_inference_behavior=PASS
+  official_state_invariance=PASS
+  numpy=2.4.6
+CPU Phase 2 baseline probe: PASS
+  tokenizer_vocab=32768
+  evaluation_seq_len=1024
+  checkpoint_logits=PASS
+  causality=PASS
+  official_validate_inference_behavior=PASS
+  official_state_invariance=PASS
+  numpy=2.4.6
+Architectural U-skip gate draft CPU checks: PASS
+Initial centered-scale gradient check: PASS
+{"status": "passed", "cases": [{"function": "_MixNorm", "gate_gradient": null, "weighted_skip_pending": true}, {"function": "_GatedMixNorm", "gate_gradient": 48.0, "weighted_skip_pending": false}], "established": "Frozen12 selected fused accumulator suppresses the weighted-skip autograd edge and retains its pointer entry. New direct return restores this edge.", "limitation": "Actual custom-autograd control flow with CPU kernel I/O; not native gradient validation or proof of the NaN cause. Direct skip accumulation changes learned BF16 rounding versus pending fusion."}
+Centered architectural full-shape CPU harness: PASS
+Traceback (most recent call last):
+  File "/path/to/aws-neuron-trainium-frontier/autoresearch/runs/11-architectural-gates/support/check_candidate.py", line 31, in <module>
+    main()
+  File "/path/to/aws-neuron-trainium-frontier/autoresearch/runs/11-architectural-gates/support/check_candidate.py", line 22, in main
+    module.main()
+  File "/path/to/aws-neuron-trainium-frontier/autoresearch/runs/11-architectural-gates/support/check_training_diagnostics.py", line 54, in main
+    module._ag_compare(p, expected, 5e-6, 2e-5)
+  File "/tmp/architectural-diagnostics-6tnel018/candidate.py", line 272, in _ag_compare
+AssertionError

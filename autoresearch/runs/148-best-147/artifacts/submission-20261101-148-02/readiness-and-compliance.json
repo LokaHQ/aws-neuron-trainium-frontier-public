@@ -1,0 +1,85 @@
+{
+  "run_id": "148-best-147",
+  "attempt": "full-14400-best-a-full-01",
+  "local_val_bpb": 0.7021429046956796,
+  "local_core": 0.34592330563766904,
+  "public_eval_seconds": 335.5147599060001,
+  "core_eval_seconds": 1152.1296555779845,
+  "core_wall_seconds": 1312.556666896984,
+  "core_tasks": 22,
+  "status": {
+    "phase": "complete",
+    "exit_code": 0,
+    "attempt": "full-14400-best-a-full-01",
+    "mode": "full",
+    "budget_seconds": 14400,
+    "train_py_sha256": "3f6ec9bdf3549c298ef8a73b74f29657fc1c1628a7350b981f53c65e82138b71",
+    "env_sha256": "c12ec0da0afc942cc5bea7729fe60ca4d3d3d64ebde197054d46d03876be6abd",
+    "training": {
+      "start_epoch": 1793551115.669725,
+      "end_epoch": 1793565719.5804334,
+      "wall_seconds": 14603.9
+    },
+    "public_bpb": {
+      "start_epoch": 1793565729.5128407,
+      "end_epoch": 1793566104.3857198,
+      "wall_seconds": 374.9
+    },
+    "core": {
+      "start_epoch": 1793566104.940415,
+      "end_epoch": 1793567447.828972,
+      "wall_seconds": 1342.9
+    },
+    "finished_at_utc": "2026-11-01T21:10:48.420229+00:00"
+  },
+  "checkpoint": {
+    "path": "autoresearch/runs/148-best-147/out/full/full-14400-best-a-full-01/final.pt",
+    "bytes": 210716915279,
+    "sha256": "134b6b0bbe30e7bf1723a1b8f8ed9ca371fd8d28448799d3f80c9f807663381d",
+    "local_copy": false,
+    "reason": "Prior user order keeps checkpoints server-only; local free space below checkpoint size."
+  },
+  "checkpoint_size": {
+    "allowance_bytes": 1073741824,
+    "checkpoint_bytes": 210716915279,
+    "headroom_bytes": 732293,
+    "non_param_bytes": 1073009531,
+    "param_bytes": 209643905748,
+    "param_count": 207029799093,
+    "within_cap": true
+  },
+  "trainer_summary": {
+    "hostmem": "16 x 201326592x64 host tables (206158.4M parameters), 0 count heads, 15257 updates",
+    "late_ema": "samples=116 start_fraction=0.9 half_life_fraction=0.02 period=10 blend=0.65",
+    "checkpoint_path": "autoresearch/runs/148-best-147/out/full/full-14400-best-a-full-01/final.pt",
+    "training_seconds": "14019.4",
+    "budget_seconds": "14400",
+    "target_steps": "1000000",
+    "max_train_seconds": "14400",
+    "startup_allowance_est": "419.8",
+    "charged_seconds_est": "14160.0",
+    "over_budget": "False",
+    "total_seconds": "14444.9",
+    "num_steps": "15257",
+    "world_size": "64",
+    "lnc": "2",
+    "seq_len": "1024",
+    "xsa_last_n": "3",
+    "bigram_vocab_dim": "3072x128",
+    "ngram_tables": "2 hashed bigram tables on layers 0-2",
+    "compiled": "False"
+  },
+  "step_boundaries": 15257,
+  "verified_transfer_files": 51,
+  "verified_transfer_archive": {
+    "name": "full-14400-best-a-full-01.tar.gz",
+    "bytes": 1037360,
+    "sha256": "9836576945513a22d86c44d6cde021a9e2f7f76af8286d6fb116db3663ffca5c"
+  },
+  "checks": "Both pinned scorers, official source hashes, 64 ranks LNC2, contiguous update boundaries, fixed budget and stored-data allowance passed. CPU package checks passed separately.",
+  "compliance": "Host tables zero-initialized and updated by model-loss gradients per predeclared source; ngram table and fitted gate weights are buffers counted in stored-data allowance. Count/fitting used permitted shards within timed budget. mcspan at 1% as explicitly approved; CORE evidence did not enter training.",
+  "fp32_inference_only": true,
+  "training_dtype": "bf16",
+  "official_metrics": null,
+  "promotion": "No new parent selection; submit exact recipe for official rerun."
+}

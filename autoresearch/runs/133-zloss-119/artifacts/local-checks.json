@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "source_sha256": "36addd23d77ead37140d692d94fbca2dbd1772d9dfcf2dbdb615118d710e73fe",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checked_at_utc": "2026-10-29T14:25:33+00:00",
+  "seconds": 5.2,
+  "checks": {
+    "source": "train.py = run 119 f0bf1ecf + 6 port133 edits; inference.py = run 119's",
+    "numeric": {
+      "unset": "loss 14.450269, dz, dx, dw bitwise equal to the parent's _HeadCE",
+      "c=0.0001": {
+        "loss": 14.471423149108887,
+        "loss_hand_ce_plus_c_mean_lse2": 14.471421460448122,
+        "ce": 14.45026741569446,
+        "mean_lse2": 211.54044753660497,
+        "mean_lse": 14.544340157639176,
+        "added_term": 0.021154403686523438,
+        "dz_within_half_ulp_of_float64_gradient": 0.999577522277832,
+        "dz_worst_err_in_ulps": 0.5629812039385811,
+        "dz_unset_within_half_ulp_of_this_gradient": 0.8400583267211914,
+        "dw_rel_err_vs_float64": 0.0020452830945689522,
+        "dw_rel_err_if_unset": 0.0020447392186596102
+      },
+      "c=0.05": {
+        "loss": 25.027292251586914,
+        "loss_hand_ce_plus_c_mean_lse2": 25.027289792524712,
+        "ce": 14.45026741569446,
+        "mean_lse2": 211.54044753660497,
+        "mean_lse": 14.544340157639176,
+        "added_term": 10.57702350616455,
+        "dz_within_half_ulp_of_float64_gradient": 0.999415397644043,
+        "dz_worst_err_in_ulps": 0.564330523782185,
+        "dz_unset_within_half_ulp_of_this_gradient": 0.0916147232055664,
+        "dw_rel_err_vs_float64": 0.002066619531899824,
+        "dw_rel_err_if_unset": 0.028478027668334342
+      },
+      "om_path": "_HeadCEOM (zero memory) loss/dx/dw equal _HeadCE's with the z-term",
+      "other_paths": "the refusal precedes _SoftcapCE, the compiled tail and the eager loss in GPT.forward"
+    },
+    "runner": "run_probe.sh exports the 21 maxcore02 switches exactly, R133_ZLOSS from its argument, budget 1800",
+    "prepare.py check": "check passed (prepare.check_submission, lifted without torch)",
+    "ruff": "All checks passed!"
+  },
+  "not_checked": "The device path: head_ce_fwd ran as a float64 reference (its lse is unchanged), the neuron-compiled helpers ran eagerly, softcap_ce_bwd3 ran in nki.simulate, not on hardware; speed and memory of the extra [N, 1] ops are not measured."
+}

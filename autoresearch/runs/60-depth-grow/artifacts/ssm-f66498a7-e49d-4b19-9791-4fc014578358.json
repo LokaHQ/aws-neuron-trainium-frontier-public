@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-15T12:13:04.420Z",
+  "ExecutionElapsedTime": "PT0.08S",
+  "ExecutionEndDateTime": "2026-10-15T12:13:04.420Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "active_jobs 65\n[{\"pid\": \"2071904\", \"argv\": [\"/home/ubuntu/workspace/native_venv/bin/python3\", \"/home/ubuntu/workspace/native_venv/bin/torchrun\", \"--standalone\", \"--nproc_per_node=64\", \"autoresearch/runs/59-hostmem-ema05/train.py\", \"--device-type\", \"neuron\", \"--expected-world-size\"]}]\n59-hostmem-ema05 not yet complete\n60-depth-grow not yet complete\nlrm 0.357 | dt 0.76s | tok/s 1,385,248 | remaining_steps 986229 | remaining_time 4073s | epoch 1\nstep 13780 | loss 2.4664 | lrm 0.357 | dt 0.74s | tok/s 1,411,542 | remaining_steps 986219 | remaining_time 4066s | epoch 1\nstep 13790 | loss 2.4647 | lrm 0.357 | dt 0.75s | tok/s 1,393,829 | remaining_steps 986209 | remaining_time 4058s | epoch 1\nstep 13800 | loss 2.5689 | lrm 0.357 | dt 0.74s | tok/s 1,417,963 | remaining_steps 986199 | remaining_time 4051s | epoch 1\nhostmem: update 13798 | aggregate 99.3 ms | apply 248.3 ms | busy max 385.9 ms | gather 494.1 ms | wait 38.1 ms | rows/owner 76832\n\nrun60 driver {\"waiting_for\": \"run59 training and both scorers\", \"active_jobs\": 65}\n\nreservation present True\nsubsequent notices \n\n",
+  "StandardErrorContent": ""
+}

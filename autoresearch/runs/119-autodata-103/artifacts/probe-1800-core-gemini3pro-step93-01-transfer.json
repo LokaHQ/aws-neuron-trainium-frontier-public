@@ -1,0 +1,1849 @@
+{
+  "run_id": "119-autodata-103",
+  "attempt_id": "probe-1800-core-gemini3pro-step93-01",
+  "stage": "probe",
+  "instance_id": "i-REDACTED",
+  "server_checkout": "/home/ubuntu/aws-neuron-trainium-frontier",
+  "server_commit": "f4932ba513de5b6e52daaa1489ae384078f3a437",
+  "exported_at_utc": "2026-10-28T12:54:17.626169+00:00",
+  "archive": {
+    "name": "probe-1800-core-gemini3pro-step93-01.tar.gz",
+    "bytes": 2864050,
+    "sha256": "ba10879dfc50dbcfa7f0f159a9329a00d8b7585990c99b80aeb2c443ce1035e7"
+  },
+  "verified_at_utc": "2026-10-28T12:55:17.060892+00:00",
+  "transport": "Eight loopback HTTP streams through authenticated AWS SSM port-forwarding sessions.",
+  "local_run_path": "autoresearch/runs/119-autodata-103",
+  "files": [
+    {
+      "path": "autoresearch/runs/119-autodata-103/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/runs/119-autodata-103/inference.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/report.md",
+      "bytes": 4194,
+      "sha256": "0dfb384e85ea80bb8814d9570ed755c8bd4968e93f542ce03202b1d59f91570f",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/runs/119-autodata-103/report.md",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/train.py",
+      "bytes": 698067,
+      "sha256": "fffc813badb8988e4f49a8841eaba8ba9860117f57a44c7076fe865e405984ca",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/runs/119-autodata-103/train.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/artifacts/local-checks-submission-20261028-01.json",
+      "bytes": 1696,
+      "sha256": "881c660cfd81f0f32fe91404d52d31ffa6b2ae00af48936918f175cb34bae81e",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/runs/119-autodata-103/artifacts/local-checks-submission-20261028-01.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/artifacts/mask-sha256.txt",
+      "bytes": 1093,
+      "sha256": "4a503a8347aa809570ac511221f4c7c6e90b71701f031bb7ec8baab653b18da2",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/runs/119-autodata-103/artifacts/mask-sha256.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/artifacts/probe-results.json",
+      "bytes": 8752,
+      "sha256": "d27dcaf12ce8649801aa72b785835f06fb881e85969b7d9538ac54dc13fd844f",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/runs/119-autodata-103/artifacts/probe-results.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/artifacts/queue-package-20261028-01.json",
+      "bytes": 3430,
+      "sha256": "160e063e35c5c9befe3bc96fa918b9a6600a79f5eeeb38dddd3892bd2fd218d5",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/runs/119-autodata-103/artifacts/queue-package-20261028-01.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/artifacts/recipe-runs-31M.jsonl",
+      "bytes": 846,
+      "sha256": "61e4e7c732b26260c246fb5d6b78da5a1572ce0e91a7374cfad2735affeb97b2",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/runs/119-autodata-103/artifacts/recipe-runs-31M.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/artifacts/submission-20261028-01.zip",
+      "bytes": 144725,
+      "sha256": "a21e4347c16541a183474cfea4b1b3ab8ef9ec1c25594da2b5e1ec99705b27b4",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/runs/119-autodata-103/artifacts/submission-20261028-01.zip",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/build_mask.py",
+      "bytes": 1165,
+      "sha256": "409dc230e57d54cd8ec31fcd54a4cf968e0e0996946560cc906f17c39d562ed8",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/runs/119-autodata-103/support/build_mask.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/characterize.py",
+      "bytes": 1193,
+      "sha256": "2fb25a4aa73d4a22aa949ef492742e566a6a0af9ada87d1f0f550cce921d0c3c",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/runs/119-autodata-103/support/characterize.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/check_package_119.py",
+      "bytes": 5516,
+      "sha256": "0ddd96ae31327ec4509453cec3152821bf72aadda80f9ccd46365feadfc3be2f",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/runs/119-autodata-103/support/check_package_119.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/collect_probes.py",
+      "bytes": 2823,
+      "sha256": "628162c3391aec6ac787404af57a9e753fd587ea27c18661ebf543adde39b13d",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/runs/119-autodata-103/support/collect_probes.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/evaluate_core.sh",
+      "bytes": 3467,
+      "sha256": "84d331b4d8106dd5030f38c18d6c7363c9d48c8d2bf1e60110f7572a6b4e802e",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/runs/119-autodata-103/support/evaluate_core.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/followup_probes.sh",
+      "bytes": 985,
+      "sha256": "30d8a29c6f30ff7e5f170392d2bc13da756c01a036ca75baece1a67b5679c435",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/runs/119-autodata-103/support/followup_probes.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/package_119.py",
+      "bytes": 11427,
+      "sha256": "61237b9a90e346c17b28976f8f6a82e923b93479a0aa5438c7ffdf0c26b9e6b0",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/runs/119-autodata-103/support/package_119.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/queue_gemini_seed43.sh",
+      "bytes": 2102,
+      "sha256": "34bb710466e6bf0845109903c446ef81f4bfcbae50d2b9b9941fe700cdbe8e11",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/runs/119-autodata-103/support/queue_gemini_seed43.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/queue_main.sh",
+      "bytes": 2967,
+      "sha256": "205fa33995c4466ade8561903437fac5fabe36cd08bd749ed3821ab2acbb2b04",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/runs/119-autodata-103/support/queue_main.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/queue_next.sh",
+      "bytes": 807,
+      "sha256": "b5999c85cb1af9fb48012bde9cdc356384c96895f80fc437af6f670c84068ffc",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/runs/119-autodata-103/support/queue_next.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/queue_probes.sh",
+      "bytes": 718,
+      "sha256": "da77cb4a92734c30dab0836c569d5cca6809f4066bd162b4b2c98fed687882ea",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/runs/119-autodata-103/support/queue_probes.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/queue_recall_after_taskmix.sh",
+      "bytes": 713,
+      "sha256": "6764d98b769c6ad18891381930e97721d9f6d0821ec3e5593ffbb5691a6faa72",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/runs/119-autodata-103/support/queue_recall_after_taskmix.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/queue_relaid.sh",
+      "bytes": 1960,
+      "sha256": "61c0af71fb664bf52a42223daa5e87dccd59ab98455dad31afe655ca6455c475",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/runs/119-autodata-103/support/queue_relaid.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/queue_stack.sh",
+      "bytes": 1763,
+      "sha256": "23583b2f1548e70803370970be0ff6c1b890acd427f1ffa5bb39a6dce0e44d23",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/runs/119-autodata-103/support/queue_stack.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/queue_taskmix.sh",
+      "bytes": 1143,
+      "sha256": "c1caaf26cc4f9009aca7f9ba31a0c6eb92c97e8d73291eb79813aec490bb8b25",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/runs/119-autodata-103/support/queue_taskmix.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/recipe_lex_only.py",
+      "bytes": 2254,
+      "sha256": "da6125ac619db92c8c2e63bbf944c143d39f49c0467d943667c937badcc982c1",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/runs/119-autodata-103/support/recipe_lex_only.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/run_probe.sh",
+      "bytes": 5526,
+      "sha256": "f0b3c30f82ca07d254db4b0c40ab49f81a1fe658e1b6496a3a8fc17d5c0c7a81",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/runs/119-autodata-103/support/run_probe.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/run_recipe.py",
+      "bytes": 689,
+      "sha256": "29244b26309adefa70ea9d2b2a6184f7ce93b420893ee4bf4da2b0feefee651d",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/runs/119-autodata-103/support/run_recipe.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/scan_shards.py",
+      "bytes": 1664,
+      "sha256": "14ab4de0761347f8386319b7c8c9f09c7de01754e54dbb72f29bb55acfe69297",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/runs/119-autodata-103/support/scan_shards.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/shard_hetero.py",
+      "bytes": 1380,
+      "sha256": "57a1b5f0cab2401a0c6d6c4244be578f31d5473785f58340569bf12ba94fc541",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/runs/119-autodata-103/support/shard_hetero.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/verify_corpus.py",
+      "bytes": 2618,
+      "sha256": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/runs/119-autodata-103/support/verify_corpus.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-01/core-driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-01/core-driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-01/core-provenance.json",
+      "bytes": 1518,
+      "sha256": "335532945cb6d4579e3122c113f58b4e08243528739e581da2be3f91f670dbde",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-01/core-provenance.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-01/core-status.json",
+      "bytes": 101,
+      "sha256": "eeefbd499ea330ee2db0b19f9ecc5abe619b135078e1f90d158cbe0004979122",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-01/core-status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-01/core.json",
+      "bytes": 2047,
+      "sha256": "17971f4fff384237abf55a89919d25a284a5fe19e18243317ab443af79627cf9",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-01/core.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-01/core.log",
+      "bytes": 81009,
+      "sha256": "fbe9f64ba89b0608f242128b1f5dcc676198a2c5d4549d2c5c964042b1d0f3be",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-01/core.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-01/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "a5aa94c319d520ef0c6e7f03065d9c1ea434b5c671ae3915c3b54322a5da694b",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-01/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-01/eval-public.log",
+      "bytes": 2288,
+      "sha256": "0bc99bce5f3b788283fd3430d64b0b323672642f33c38c4c68b44b6f5b039b05",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-01/eval-public.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-01/executed-control.sh",
+      "bytes": 5349,
+      "sha256": "550e861af706921388cb30b4013f3542ba6fa380b96048e3cc894f8fe45a2baa",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-01/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-01/preflight.log",
+      "bytes": 3227,
+      "sha256": "c198efdbb339cbfc787c3345299fc006bdee05189562bf133abcf2fbcad6ec49",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-01/status.json",
+      "bytes": 101,
+      "sha256": "6704f485e5a31285bb7280d9a29f487c07edf3de0a76ecabfacab5f8c2f9914f",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-01/steps.log",
+      "bytes": 9855,
+      "sha256": "3e1170cf846adfdb46afb02609e4e4d6ebf2fea0a54b25bbf5102e7eda324f86",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-01/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-01/train.log",
+      "bytes": 715259,
+      "sha256": "78b2e8dee2d247e5fb39c54ea1a684fc8f2cdc07c3a126c36e0762a4c8743932",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-01/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "6a3ff1b72299599493cf929a243dd9e06e5266f844174c6ce6935cd3424809d8",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-01/training-finished.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "6ebe3c1dcbaccb9522f673b284df0ecf6253c754c68466e1a64d1f7b5664a738",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-01/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-02/core-driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-02/core-driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-02/core-provenance.json",
+      "bytes": 1518,
+      "sha256": "335532945cb6d4579e3122c113f58b4e08243528739e581da2be3f91f670dbde",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-02/core-provenance.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-02/core-status.json",
+      "bytes": 101,
+      "sha256": "7987a525d9e94498781de93d9b39b5189d788e99bcdffa2419d3ea1b5879fdb0",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-02/core-status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-02/core.json",
+      "bytes": 2028,
+      "sha256": "f077ccbf4e4ab924083a5f09f068d108a2ff977d79cb71bc8308ebdb4ff5b5f1",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-02/core.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-02/core.log",
+      "bytes": 81018,
+      "sha256": "f681659ad546d04e13d64482aad91dff7d0b6f2b0fd98f593fa9bdd78e2cc87a",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-02/core.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-02/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-02/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-02/data-verification.log",
+      "bytes": 666,
+      "sha256": "d3cb64c01224bb8a6a9f892d68bcf4e270f78b7e97c8f656862f7d2c6a895e42",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-02/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-02/eval-public.log",
+      "bytes": 2300,
+      "sha256": "378ae39db88c220bcd78b5bf78708e4b0d7c13d06a45f9b11d88937816d1fd28",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-02/eval-public.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-02/executed-control.sh",
+      "bytes": 5349,
+      "sha256": "550e861af706921388cb30b4013f3542ba6fa380b96048e3cc894f8fe45a2baa",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-02/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-02/preflight.log",
+      "bytes": 3241,
+      "sha256": "8e2237f3bad1508605819a017071b3983461c99e19f140f4cde6eefb8554eb67",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-02/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-02/status.json",
+      "bytes": 101,
+      "sha256": "b1a926fb10097e003db2b9f2e94afddea9530ad3d012338559cd2b9804000b98",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-02/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-02/steps.log",
+      "bytes": 9960,
+      "sha256": "99db1d3fab1eb000deffb225204f55cca79cb23d10e226031ae6b9c12778bff0",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-02/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-02/train.log",
+      "bytes": 710577,
+      "sha256": "97ab3abca40aee40430d9532b74c5bbd25727fe16a36927af2b6c3de1f621b54",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-02/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-02/training-finished.txt",
+      "bytes": 21,
+      "sha256": "a1e23858b76cc1fa0b54948173463345ae8e61beacfc0e87a3be0f8af72ba38b",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-02/training-finished.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-02/training-started.txt",
+      "bytes": 21,
+      "sha256": "fb1132d2a2d81b9d641707df619f4cdc29c33d23804d06e901b1fd0eed07edbd",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-02/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-seed43-01/core-driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-seed43-01/core-driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-seed43-01/core-provenance.json",
+      "bytes": 1518,
+      "sha256": "335532945cb6d4579e3122c113f58b4e08243528739e581da2be3f91f670dbde",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-seed43-01/core-provenance.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-seed43-01/core-status.json",
+      "bytes": 101,
+      "sha256": "fca9cf41275b64b5f81a97b62985d5b87fc08a25437f1cb1aa6ddb49509caa08",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-seed43-01/core-status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-seed43-01/core.json",
+      "bytes": 2040,
+      "sha256": "1210a2470d2a857a8b6aa32d36117696c9f6254e57867fbc7a7645aeaeba3b3d",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-seed43-01/core.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-seed43-01/core.log",
+      "bytes": 81017,
+      "sha256": "5a8f1448132dfa3008abe5c6ea23f9aa7a9e0ccedda41a7255ecd33443dc7b04",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-seed43-01/core.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-seed43-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-seed43-01/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-seed43-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "dff90c058ee7920cd1b6c16031e1f5eade9ace0cf1e40d359a9aae1b56c8ea46",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-seed43-01/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-seed43-01/eval-public.log",
+      "bytes": 2295,
+      "sha256": "d4008f25e85c945a01593eae576797c00bdb8032b8d5ffc666504ae5a597d9a6",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-seed43-01/eval-public.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-seed43-01/executed-control.sh",
+      "bytes": 5349,
+      "sha256": "550e861af706921388cb30b4013f3542ba6fa380b96048e3cc894f8fe45a2baa",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-seed43-01/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-seed43-01/preflight.log",
+      "bytes": 3241,
+      "sha256": "75a851d06d424534b9658b51131a862450e37029bbe7a1544da6b5a3721a4b95",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-seed43-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-seed43-01/status.json",
+      "bytes": 101,
+      "sha256": "ca50f7d015c5e7d7f96c5b9f98281e39102e657725b792444e9f0930dc138ad1",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-seed43-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-seed43-01/steps.log",
+      "bytes": 9955,
+      "sha256": "7b7a2810ba43d46d0ab337441da95ac9f778236ce02a1a687d2e1edf062faf1b",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-seed43-01/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-seed43-01/train.log",
+      "bytes": 702532,
+      "sha256": "74f1e3499d1c895df5f87a0a2e3fc113787a8a6024b0910e694b772f89c79022",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-seed43-01/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-seed43-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "d1cc3fcafc7a95e214cf3936c98bbde8259c3bdf21f3f61f15f21369d097d894",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-seed43-01/training-finished.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-seed43-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "ff7c2a240908681b84b72892726ab0f83abbb578fcc99ccc587e873ea29a6be3",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-seed43-01/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/core-driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/core-driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/core-provenance.json",
+      "bytes": 1518,
+      "sha256": "335532945cb6d4579e3122c113f58b4e08243528739e581da2be3f91f670dbde",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/core-provenance.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/core-status.json",
+      "bytes": 101,
+      "sha256": "473bb454c77e3a62abe2cc40cd08c065c34075263bdf0c59d81ffbb7c19023de",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/core-status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/core.json",
+      "bytes": 2031,
+      "sha256": "209b7a03dac1cf832dff0056bad53a2e81becb6f9e9efa8896dad762e65e80b7",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/core.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/core.log",
+      "bytes": 81000,
+      "sha256": "99ef61aa70b2f50c26190798f69d988e93a9cc377626e0abaaae6453c7ed479b",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/core.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "a7ed272f4571ef84fd398839af38c0c23c0efdd95d928a0dba0eae7f3449c1f3",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/eval-public.log",
+      "bytes": 2297,
+      "sha256": "726b02ca42424fe327d4c0e99428c9547d5369635b6cb407bfbd9d96021d729c",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/eval-public.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/executed-control.sh",
+      "bytes": 5349,
+      "sha256": "550e861af706921388cb30b4013f3542ba6fa380b96048e3cc894f8fe45a2baa",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/preflight.log",
+      "bytes": 3232,
+      "sha256": "287ae8546e23ca66da1273a25caa0d257bd0b057fd9dad2a68b7b38f81fc80ee",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/status.json",
+      "bytes": 101,
+      "sha256": "c01fe4c65c7089969b91e418248922d20bc9197e674256dd56f037eb248cb12f",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/steps.log",
+      "bytes": 9930,
+      "sha256": "5386afde19d063f7e3532722575058c554fd1c9e9d1c8f51ca84403bc2afb685",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/train.log",
+      "bytes": 705037,
+      "sha256": "d30603c3806665cd57eed6dcb84becddeb01b9be35430231be5df0b000d25ec0",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "ee2feaf009e782a20c9f74545b10e0e8f27a61894e2e4f56eb7a30c4bb97cfcf",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/training-finished.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "3e829921d65bad4ed1e30c6f822691e2095d6726b771c6b515b0d468d6656d23",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-io-01/core-driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-io-01/core-driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-io-01/core-provenance.json",
+      "bytes": 1518,
+      "sha256": "335532945cb6d4579e3122c113f58b4e08243528739e581da2be3f91f670dbde",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-io-01/core-provenance.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-io-01/core-status.json",
+      "bytes": 101,
+      "sha256": "9e42df6c0d02c5508ed0b19fa70730987a190bda86305ac7d6a112480022776c",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-io-01/core-status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-io-01/core.json",
+      "bytes": 2026,
+      "sha256": "4e260342b5de68b821743b89092c10edfb9615ec21b374cb66052c1a76837e02",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-io-01/core.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-io-01/core.log",
+      "bytes": 80603,
+      "sha256": "ed812596bba9e997fbffb9ca7289ec083d71c0d49918b8a45df811c741a016eb",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-io-01/core.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-io-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-io-01/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-io-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "2b40c6112f160d63cd54444887f9704f7dbf9f335d04e4fac856cbfa8c258889",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-io-01/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-io-01/eval-public.log",
+      "bytes": 2289,
+      "sha256": "e181f679104c579c3fb8999d35c996d5b6bda0afb4925b983b2b8a7aeec428ac",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-io-01/eval-public.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-io-01/executed-control.sh",
+      "bytes": 5349,
+      "sha256": "550e861af706921388cb30b4013f3542ba6fa380b96048e3cc894f8fe45a2baa",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-io-01/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-io-01/preflight.log",
+      "bytes": 3230,
+      "sha256": "cd7db8449d9e062481bc4887bd44be2e9a81683669ed32aabf3603511fc35d86",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-io-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-io-01/status.json",
+      "bytes": 101,
+      "sha256": "c2515912fcb6ef6ab0742a473e2440750917019116a3f96e3bc86e272dcaf6da",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-io-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-io-01/steps.log",
+      "bytes": 9860,
+      "sha256": "8738ed784942bcbfd000b4c2b2adaeab603385496538555d2da3fbd8bf9b3f4e",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-io-01/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-io-01/train.log",
+      "bytes": 711141,
+      "sha256": "b06ce49990c46cb478d538b911ae05e6cd9e9b01ea9a3dcbad2dd1c8e07e3084",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-io-01/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-io-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "060293a85617c8d4f06fe2c04b04b1bcd4e35818298b31b53e1940c0f193ac9a",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-io-01/training-finished.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-io-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "0b90da2e4ae1ba186c8c70ace2beab22629e9db6938621e357bbfb1c2ff1136c",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-bracketall-io-01/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-uniform-random-01/core-driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-uniform-random-01/core-driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-uniform-random-01/core-provenance.json",
+      "bytes": 1518,
+      "sha256": "335532945cb6d4579e3122c113f58b4e08243528739e581da2be3f91f670dbde",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-uniform-random-01/core-provenance.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-uniform-random-01/core-status.json",
+      "bytes": 101,
+      "sha256": "1d43b433f1bad330d8992cfeca7a8642cb339b57d94f47ad0e79cabdeb04428b",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-uniform-random-01/core-status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-uniform-random-01/core.json",
+      "bytes": 2039,
+      "sha256": "529bae87f6d8043466e8997893a42edf8205f81022055e3688ee7d4cff1cc0c5",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-uniform-random-01/core.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-uniform-random-01/core.log",
+      "bytes": 80993,
+      "sha256": "853b72163f7c883e82792870bcb67811e8853cf06c7e71883eba5d086a199a2f",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-uniform-random-01/core.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-uniform-random-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-uniform-random-01/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-uniform-random-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "c120628485ef8c64f55de742ab71588de739ca68f169d0b6ae310c1c6d8d63d4",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-uniform-random-01/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-uniform-random-01/eval-public.log",
+      "bytes": 2289,
+      "sha256": "33ad60dc007aee4ba3eb0a6a6c1008db34622da17cd8b77be5dfdb31e2cc9ad1",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-uniform-random-01/eval-public.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-uniform-random-01/executed-control.sh",
+      "bytes": 5349,
+      "sha256": "550e861af706921388cb30b4013f3542ba6fa380b96048e3cc894f8fe45a2baa",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-uniform-random-01/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-uniform-random-01/preflight.log",
+      "bytes": 3208,
+      "sha256": "30cace4730a7de0ee1b558dbd2acb971edd39430ca3b4c6114efd9b4b6711a33",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-uniform-random-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-uniform-random-01/status.json",
+      "bytes": 101,
+      "sha256": "4b7692a7a4c167df78f5011d16dd390672004c7b686fe8a9d98da7f78d953810",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-uniform-random-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-uniform-random-01/steps.log",
+      "bytes": 9935,
+      "sha256": "07b8e42db46c740021397758767ead6644d971e7408614e2d4db77dbe0fa31de",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-uniform-random-01/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-uniform-random-01/train.log",
+      "bytes": 706930,
+      "sha256": "b17f2f6653cf373931bf988f4d7f2a4bd093f01571d17f13fd62f9a29292de0e",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-uniform-random-01/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-uniform-random-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "c4d5fdd1a8834265e5281fc989e1e780cb6da05cdd51fe14404fe1f52c773b11",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-uniform-random-01/training-finished.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-uniform-random-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "25502bb8100be64116a3b9ed3b097be2ee62b8cce60495d483b1f70d9e9b4443",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-uniform-random-01/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-01/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "8ab12bce1e23143e68779e202edfbf800ea55f4ead4d405145e1bcf019881fab",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-01/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-01/executed-control.sh",
+      "bytes": 5349,
+      "sha256": "550e861af706921388cb30b4013f3542ba6fa380b96048e3cc894f8fe45a2baa",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-01/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-01/preflight.log",
+      "bytes": 14422,
+      "sha256": "c1e83bfa53b6d2fd0b342915916f516daf928c30350aeda2f86f2e8f338838e4",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-01/status.json",
+      "bytes": 106,
+      "sha256": "5cf5d9ff7e1d8f6967b313c3ee4fd1e9c2ab2317f6492aef8b0dc496ba9feef4",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-02/core-driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-02/core-driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-02/core-provenance.json",
+      "bytes": 1518,
+      "sha256": "335532945cb6d4579e3122c113f58b4e08243528739e581da2be3f91f670dbde",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-02/core-provenance.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-02/core-status.json",
+      "bytes": 101,
+      "sha256": "ababd4a71fd44d6bdf70d174565164253c168aed29022a1a4933fe0162b8854f",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-02/core-status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-02/core.json",
+      "bytes": 2016,
+      "sha256": "8e13bfc58a9dfefbf38be82fd20311b3ded87531016a66907cdc5cd28a2fe41c",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-02/core.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-02/core.log",
+      "bytes": 80971,
+      "sha256": "55a53c04c8c839c8d4de83ae0dcc139bf2960e9030d59a4c850813b6bfeef75e",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-02/core.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-02/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-02/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-02/data-verification.log",
+      "bytes": 666,
+      "sha256": "1b70afda7d5855bef469226c18c7495d8645f0b6d91968d762fa3e1c9b184f38",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-02/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-02/eval-public.log",
+      "bytes": 2287,
+      "sha256": "22a5e22244df0cab1dac6ff4d29274ed8839936b1f3bcc2cdc1c933734ab359d",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-02/eval-public.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-02/executed-control.sh",
+      "bytes": 5349,
+      "sha256": "550e861af706921388cb30b4013f3542ba6fa380b96048e3cc894f8fe45a2baa",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-02/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-02/preflight.log",
+      "bytes": 3208,
+      "sha256": "faad2d569e00f733ca95b68766027f88cbee6041e650cfa31ceddd36b0895306",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-02/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-02/status.json",
+      "bytes": 101,
+      "sha256": "760ea53c3c0214a8a8662b4e49c969b0d30199ab38129bacfd026e312abbeb4e",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-02/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-02/steps.log",
+      "bytes": 9955,
+      "sha256": "7b7a2810ba43d46d0ab337441da95ac9f778236ce02a1a687d2e1edf062faf1b",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-02/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-02/train.log",
+      "bytes": 710303,
+      "sha256": "ca50748194920e398ad8fe0d9c0e8db3ade913f201a9a1c99217febecda1bd90",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-02/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-02/training-finished.txt",
+      "bytes": 21,
+      "sha256": "36cc47ea60354f297a2388a72547d36293a6e7dcc2451bad2d0586cde5521b1d",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-02/training-finished.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-02/training-started.txt",
+      "bytes": 21,
+      "sha256": "4b4961c216439f7c84f825225214aefbf4b1173f18b3eda65e4853ecdc7cbf8d",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-pos3-consensus-02/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-opus47-step93-01/core-driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-opus47-step93-01/core-driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-opus47-step93-01/core-provenance.json",
+      "bytes": 1518,
+      "sha256": "335532945cb6d4579e3122c113f58b4e08243528739e581da2be3f91f670dbde",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-opus47-step93-01/core-provenance.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-opus47-step93-01/core-status.json",
+      "bytes": 101,
+      "sha256": "e8ebd7cfbd36bb737072e05905608160bef0e87bd3abaa5767732477cf0f48ed",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-opus47-step93-01/core-status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-opus47-step93-01/core.json",
+      "bytes": 2034,
+      "sha256": "d356572f1739965f3ec76d84027f77891b3d0a73d0046a879906768b29143ffe",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-opus47-step93-01/core.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-opus47-step93-01/core.log",
+      "bytes": 80483,
+      "sha256": "613b35a42e2373b26a94f57cb4bb235db1d77f6c7592b4488bbd9f16c649eacf",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-opus47-step93-01/core.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-opus47-step93-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-opus47-step93-01/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-opus47-step93-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "ff13b3d7f2d06dc0aa57e62b38f4d1fc0c050a2dc5d1d54e142ef37c8578902a",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-opus47-step93-01/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-opus47-step93-01/eval-public.log",
+      "bytes": 2290,
+      "sha256": "bd100f056d030cd639b20b73e3b88b5d2d3b0b404fe09bd2d0e51e140714b01a",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-opus47-step93-01/eval-public.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-opus47-step93-01/executed-control.sh",
+      "bytes": 5349,
+      "sha256": "550e861af706921388cb30b4013f3542ba6fa380b96048e3cc894f8fe45a2baa",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-opus47-step93-01/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-opus47-step93-01/preflight.log",
+      "bytes": 3226,
+      "sha256": "91f746d35f81198fa4055588d592fff320bb7e31528638acf14e1010af392cb7",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-opus47-step93-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-opus47-step93-01/status.json",
+      "bytes": 101,
+      "sha256": "e2d8ba5b20bab50b0610d67ca6ebce584fd2a2a8d61195eac148c309ebabb183",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-opus47-step93-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-opus47-step93-01/steps.log",
+      "bytes": 9975,
+      "sha256": "2c069acee33d69d03baaf06c381481afc113d44a7a78e8eedc3f667a3d72154f",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-opus47-step93-01/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-opus47-step93-01/train.log",
+      "bytes": 696685,
+      "sha256": "902e7a1be1d4e071373ae29fc35142d7abb65752f457b9752611256f45d3f7d9",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-opus47-step93-01/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-opus47-step93-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "8e6e61360fc8b9921b40bed5ef2a339659660034d788a2303ceff55b756469f8",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-opus47-step93-01/training-finished.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-opus47-step93-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "c34c707d0b99e596008ff86805bc63b52c65acfafb96a70a36f9ba3b75250b2e",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-opus47-step93-01/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gpt55-step149-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gpt55-step149-01/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gpt55-step149-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "0197d8673ac129a91ec79c678720eb56b263610f992f8084dd9ea34bf36947a9",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gpt55-step149-01/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gpt55-step149-01/executed-control.sh",
+      "bytes": 5349,
+      "sha256": "550e861af706921388cb30b4013f3542ba6fa380b96048e3cc894f8fe45a2baa",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gpt55-step149-01/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gpt55-step149-01/preflight.log",
+      "bytes": 3226,
+      "sha256": "9bdc2be4f1057446d81ed9434fcee5ae20b9e31c640a79d959f7c2de124691f1",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gpt55-step149-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gpt55-step149-01/status.json",
+      "bytes": 101,
+      "sha256": "88906b80a01529dfe2332ff32ff25b206e8c29511289080c3e1a79676e9648a6",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gpt55-step149-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gpt55-step149-01/steps.log",
+      "bytes": 2166,
+      "sha256": "5d3294b76aff06573d542261feec0e559b2107cd40356e219219a9115962f074",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gpt55-step149-01/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gpt55-step149-01/train.log",
+      "bytes": 712511,
+      "sha256": "0516c1f3a118ba255b0d1dbf27a54ccf341c91aa12dc8285a0fa942c3a76ca52",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gpt55-step149-01/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gpt55-step149-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "e7f9179c4b83ecbb51f90440a16be05903691c761c926a44592a17fe4a60ef6e",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gpt55-step149-01/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-taskmix-01/core-driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-taskmix-01/core-driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-taskmix-01/core-provenance.json",
+      "bytes": 1518,
+      "sha256": "335532945cb6d4579e3122c113f58b4e08243528739e581da2be3f91f670dbde",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-taskmix-01/core-provenance.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-taskmix-01/core-status.json",
+      "bytes": 101,
+      "sha256": "0e66f60651e4b6779f60353b8254d855760517b8be57db103aac04e2ed04d5d2",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-taskmix-01/core-status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-taskmix-01/core.json",
+      "bytes": 2026,
+      "sha256": "45354a7e07ed76d835a615c128e3fae2a0e15acd477cc6e457ce1dac21fbf808",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-taskmix-01/core.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-taskmix-01/core.log",
+      "bytes": 80465,
+      "sha256": "b83100ef73aa56f74d8fb54b754b97f0439b723179f29b7c548ad0de12489193",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-taskmix-01/core.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-taskmix-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-taskmix-01/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-taskmix-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "262f1805b3f154d395e8435142ef40f8a183f7b022cd5b2e8f00a63ae58e096e",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-taskmix-01/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-taskmix-01/eval-public.log",
+      "bytes": 2284,
+      "sha256": "4907ccdfc599825f1e86f5b20fcf9d0a30417cad39a32dbd988a24846d15b9c4",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-taskmix-01/eval-public.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-taskmix-01/executed-control.sh",
+      "bytes": 5349,
+      "sha256": "550e861af706921388cb30b4013f3542ba6fa380b96048e3cc894f8fe45a2baa",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-taskmix-01/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-taskmix-01/preflight.log",
+      "bytes": 3224,
+      "sha256": "2af414a2657b9ef4d4d2c7d5b6828a12f4ba1224c2d6ecc923c54b4c6372fbee",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-taskmix-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-taskmix-01/status.json",
+      "bytes": 101,
+      "sha256": "dd6ba2f0716dfed6fee7e39fcdf7aeda3e57de9c1f5671df2e9e065d6521fa65",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-taskmix-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-taskmix-01/steps.log",
+      "bytes": 9995,
+      "sha256": "e38af172acbfc20fc81d8272326eb80e3aa940cd032512bc857157587c184cba",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-taskmix-01/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-taskmix-01/train.log",
+      "bytes": 707217,
+      "sha256": "1f4e41dfde5a3b339b2be8c57bed67570567ef1722edf8044e431c740b359736",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-taskmix-01/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-taskmix-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "11bfe8e8ef13763741c28abc4014f8bef03abd023fcf55a8f352b99a9fcc4c30",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-taskmix-01/training-finished.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-taskmix-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "f8edc8346fb70c3cfeba6d26735387c932ce1752aa16047b6b3f80877406f349",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-taskmix-01/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-recall20x5-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-recall20x5-01/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-recall20x5-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "2a3968d186a7dafba5a2cc3befafd84ce6f7b4cafe8a2a4678a289ffd6dced64",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-recall20x5-01/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-recall20x5-01/executed-control.sh",
+      "bytes": 5349,
+      "sha256": "550e861af706921388cb30b4013f3542ba6fa380b96048e3cc894f8fe45a2baa",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-recall20x5-01/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-recall20x5-01/preflight.log",
+      "bytes": 3227,
+      "sha256": "6e3f7f279b4b0a09c44a4bbfa5d58276888fc5ddd2c752a40fed743ae36c3203",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-recall20x5-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-recall20x5-01/status.json",
+      "bytes": 101,
+      "sha256": "8a36d3b1059378888824e08882137eeb0707c0a6e13082cdeecf5586dbd9c5c1",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-recall20x5-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-recall20x5-01/steps.log",
+      "bytes": 9880,
+      "sha256": "a64a617a5d04fb15128039ea3ae27bf53aba9ccfbf56802948457dcbbfa1f59f",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-recall20x5-01/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-recall20x5-01/train.log",
+      "bytes": 704086,
+      "sha256": "40406623a0beb99349457f3858b4f87dca585d2961cabe5edc7ef5f0ac4a13a1",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-recall20x5-01/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-recall20x5-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "7ffe53b38a19400e163fc27a8b1da6503a6cba814317627a982cd19a12101d06",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-recall20x5-01/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-01/core-driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-01/core-driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-01/core-provenance.json",
+      "bytes": 1518,
+      "sha256": "335532945cb6d4579e3122c113f58b4e08243528739e581da2be3f91f670dbde",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-01/core-provenance.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-01/core-status.json",
+      "bytes": 101,
+      "sha256": "316f6b15a09ab8346cc79b199b7755be0d379d93d9114f8438e6f1452e267f54",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-01/core-status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-01/core.json",
+      "bytes": 2008,
+      "sha256": "9a3429b64fe80b834e5494d3ebe5e6688086e2550471866f4a39389e6a143865",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-01/core.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-01/core.log",
+      "bytes": 80969,
+      "sha256": "ed57da5de439d815765e9496906330dfcd124d48f723110cb54d6955132d3282",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-01/core.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-01/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "4824e4432c7177046d90c93366c004db423612e6e22b1c2c0130376f9975a55c",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-01/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-01/eval-public.log",
+      "bytes": 2282,
+      "sha256": "c5ac634fda4ef5692e744fb2061b2375df89486d64664317ef8167af932cbe1d",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-01/eval-public.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-01/executed-control.sh",
+      "bytes": 5349,
+      "sha256": "550e861af706921388cb30b4013f3542ba6fa380b96048e3cc894f8fe45a2baa",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-01/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-01/preflight.log",
+      "bytes": 3220,
+      "sha256": "1942ce3eb2ed16d2a6ca0ae3c76afd82841f9e8d9ccd34ac4b68ee52525c4827",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-01/status.json",
+      "bytes": 101,
+      "sha256": "487c430d790fb63c9c1a8f0c966bb3be1aa76392fe405995d59702cc5b436ae2",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-01/steps.log",
+      "bytes": 9990,
+      "sha256": "d294c1aaffc4237cb3786654774707610cc3866cfc52c1d0b054d6ba4d4403bc",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-01/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-01/train.log",
+      "bytes": 707748,
+      "sha256": "3abcaa9015b24b23a23aaebab053d45c506c64f9f4a14bea097b107f2a90b432",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-01/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "89559d3ad983e365bf2c720999adc0f181e3de8a7dfc83efb16bc1302179cd08",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-01/training-finished.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "02cee455d0e7ee73dfb8eb32daa3d6a3f52745f2430d4a20f8af33b11dcd57d0",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gpt55-step105-01/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-seed43-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-seed43-01/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-seed43-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "d8d42df87571712afa48378f361f443cf0315fd4e2af7f702d2c8e6ea415d6b9",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-seed43-01/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-seed43-01/executed-control.sh",
+      "bytes": 5349,
+      "sha256": "550e861af706921388cb30b4013f3542ba6fa380b96048e3cc894f8fe45a2baa",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-seed43-01/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-seed43-01/preflight.log",
+      "bytes": 3253,
+      "sha256": "db3dbd4c7860d233dfd0af21516fbcfa3e11e81210a3d673b3fc3a229d763790",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-seed43-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-seed43-01/status.json",
+      "bytes": 101,
+      "sha256": "bbc6758f6db34af570320050716a2913d6f7e25b256e9aec795ae1a79fb38e74",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-seed43-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-seed43-01/steps.log",
+      "bytes": 4135,
+      "sha256": "61bc3e09b57f3ae531bdcfd316446fa7b12c95c2120c8b47f00914e47eb9d31c",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-seed43-01/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-seed43-01/train.log",
+      "bytes": 672389,
+      "sha256": "bf308849c162507ccccf41a739ca6f7724c02d977990a86d24659c3bf0a8b163",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-seed43-01/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-seed43-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "6eabccfc1bebc92219e6811d494b250c5c5f7fa6d9d7daa87f83ee73b0691a88",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-seed43-01/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-01/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "22340bd8b58cea64932409d523e72ed1798ac8236743c9ddfe1140cb2cda26dc",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-01/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-01/executed-control.sh",
+      "bytes": 5349,
+      "sha256": "550e861af706921388cb30b4013f3542ba6fa380b96048e3cc894f8fe45a2baa",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-01/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-01/preflight.log",
+      "bytes": 14455,
+      "sha256": "3df425e254c05ce2c061302a77ede6a1f1f0130a7e6085a9eefbe0dfb804bd1e",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-01/status.json",
+      "bytes": 106,
+      "sha256": "50627f847adc36bb20408b16f45573c8dad1b28aad1718c7331e28cb21f8852a",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-until075-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/core-driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/core-driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/core-provenance.json",
+      "bytes": 1518,
+      "sha256": "335532945cb6d4579e3122c113f58b4e08243528739e581da2be3f91f670dbde",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/core-provenance.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/core-status.json",
+      "bytes": 101,
+      "sha256": "2bf506a72ac13b450d9610677701ebc591b6143356bdb732215628939bc44a4f",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/core-status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/core.json",
+      "bytes": 2043,
+      "sha256": "fda6cda9e3c7e9bc4bf63d4fe7c912e521309f73517ed345520c508fe6cc0a37",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/core.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/core.log",
+      "bytes": 81012,
+      "sha256": "45a5b2aeea0ca8d0c4ba855dca11a9d4e297433c099a7e153113036ed7a0d9ce",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/core.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "fa2499b7a33d90d3553943015547972b4faa404f35a1a58959df96ad1932a013",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/eval-public.log",
+      "bytes": 2287,
+      "sha256": "8ce538612f951bb7caa9992d59dc4d0202d0d590dee5edaeff57184c3e082fca",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/eval-public.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/executed-control.sh",
+      "bytes": 5349,
+      "sha256": "550e861af706921388cb30b4013f3542ba6fa380b96048e3cc894f8fe45a2baa",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/preflight.log",
+      "bytes": 3232,
+      "sha256": "a449155212d888d178363dce1c8efe3e52a26bab899c4bce232e55f4afa272ee",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/status.json",
+      "bytes": 101,
+      "sha256": "4eb4936c6b93fd80a45ea50ec2f0938309b4fb7e23e88e9236f808cd1dd79cfd",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/steps.log",
+      "bytes": 9960,
+      "sha256": "99db1d3fab1eb000deffb225204f55cca79cb23d10e226031ae6b9c12778bff0",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/train.log",
+      "bytes": 708887,
+      "sha256": "8030914ad97c200615c4f5e56dd04da88f45f240ed4f9454157d1c4d1d3ae5a3",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "74be2b9636a8e8237072e8fa5e85ec054b38f8e506c4d85257a83aa4e22e5b40",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/training-finished.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "5322a06609779ef9a676a3a6ea964b2ee83a84d837c6b223898b3d65709ea58f",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gemini3pro-step112-01/core-driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gemini3pro-step112-01/core-driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gemini3pro-step112-01/core-provenance.json",
+      "bytes": 1518,
+      "sha256": "335532945cb6d4579e3122c113f58b4e08243528739e581da2be3f91f670dbde",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gemini3pro-step112-01/core-provenance.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gemini3pro-step112-01/core-status.json",
+      "bytes": 101,
+      "sha256": "0b309b39d6cb90cffc0770dd19608f7b785ef5b69a84ad42fc994894daa3a891",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gemini3pro-step112-01/core-status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gemini3pro-step112-01/core.json",
+      "bytes": 2047,
+      "sha256": "8c207cab43e279ea4b0fad37954907f7d308ed85ac00591c067843bd625e7edf",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gemini3pro-step112-01/core.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gemini3pro-step112-01/core.log",
+      "bytes": 80507,
+      "sha256": "05025b0e99182d2370c36872e6f5bacf13b7d72aa6aa07eda4b623b5a3f0e1c6",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gemini3pro-step112-01/core.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gemini3pro-step112-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gemini3pro-step112-01/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gemini3pro-step112-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "c83f5de0063cc4bb42100e6bbc1eb132efe9960207eb9196014f0283d672c82d",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gemini3pro-step112-01/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gemini3pro-step112-01/eval-public.log",
+      "bytes": 2295,
+      "sha256": "1834fe168ed6bc93346ac6018ddc106798dcd7b143997885425e784f9757a4f7",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gemini3pro-step112-01/eval-public.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gemini3pro-step112-01/executed-control.sh",
+      "bytes": 5349,
+      "sha256": "550e861af706921388cb30b4013f3542ba6fa380b96048e3cc894f8fe45a2baa",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gemini3pro-step112-01/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gemini3pro-step112-01/preflight.log",
+      "bytes": 3241,
+      "sha256": "6916c0d6ae92f8a7ff0ebac0406642e7bca427617624c8165d2550a5246ec53a",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gemini3pro-step112-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gemini3pro-step112-01/status.json",
+      "bytes": 101,
+      "sha256": "233d884dfa91f85e5cf251a9ccae89834cc8e160028d136c502e2d14154a54e6",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gemini3pro-step112-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gemini3pro-step112-01/steps.log",
+      "bytes": 9985,
+      "sha256": "a23efc7ccb564a4922f9c364a755c4cf0219e90355b561a4cf85bfecf5255b6a",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gemini3pro-step112-01/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gemini3pro-step112-01/train.log",
+      "bytes": 696009,
+      "sha256": "192fef60c52c3a91b379bea273f6f371125d45f4be250e56325de14445d57b23",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gemini3pro-step112-01/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gemini3pro-step112-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "516fb26818801e66a8f38a73660a7f1e2a5ea7d89fd28a624802fc3182eebd5c",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gemini3pro-step112-01/training-finished.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gemini3pro-step112-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "ac270fe085061623b68f50d02c7f4b60d5da7e3be3e2c8c267afa2f1bfc991a9",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-valbpb-gemini3pro-step112-01/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-opus47-step63-01/core-driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-opus47-step63-01/core-driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-opus47-step63-01/core-provenance.json",
+      "bytes": 1518,
+      "sha256": "335532945cb6d4579e3122c113f58b4e08243528739e581da2be3f91f670dbde",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-opus47-step63-01/core-provenance.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-opus47-step63-01/core-status.json",
+      "bytes": 101,
+      "sha256": "c94e17a902aa2d6440126ae2f81e03aa0d29e93e52483107fa87e31c1a05ee7a",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-opus47-step63-01/core-status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-opus47-step63-01/core.json",
+      "bytes": 2022,
+      "sha256": "237cd9322eafb3b759e03190f8da2e49216a67a004ae32b80909752cd90a0e40",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-opus47-step63-01/core.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-opus47-step63-01/core.log",
+      "bytes": 80986,
+      "sha256": "2b06d7cea0b8d07773091b24893cb7695f4ee9d3206ff06d85f28fcc064e06f9",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-opus47-step63-01/core.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-opus47-step63-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-opus47-step63-01/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-opus47-step63-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "56755e56c2cde90a2c7d91ee60d43704eaefad546740f5c150bb6f058a82286c",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-opus47-step63-01/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-opus47-step63-01/eval-public.log",
+      "bytes": 2289,
+      "sha256": "69187aa15e77a14f14243209adf2357a8a6e9b93a9a2d1af4d6d8ed1994076f6",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-opus47-step63-01/eval-public.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-opus47-step63-01/executed-control.sh",
+      "bytes": 5349,
+      "sha256": "550e861af706921388cb30b4013f3542ba6fa380b96048e3cc894f8fe45a2baa",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-opus47-step63-01/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-opus47-step63-01/preflight.log",
+      "bytes": 3220,
+      "sha256": "0fee59abd7cc4ab278a53f34b355a7d4017367be7aed05faa1c6b82127e28fa9",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-opus47-step63-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-opus47-step63-01/status.json",
+      "bytes": 101,
+      "sha256": "fc1ff8557affae3e2bdab5be11014a1a2a0c46fc203b5ea1096ec58883fb374d",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-opus47-step63-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-opus47-step63-01/steps.log",
+      "bytes": 9900,
+      "sha256": "2aee3b69c14b6a8c538903d19f8ae42cdcd65c7cef73671660674d04c3e5b530",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-opus47-step63-01/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-opus47-step63-01/train.log",
+      "bytes": 712367,
+      "sha256": "905dfdfd40eb6e7cf5a4f9d96efdc25533faa332a18811aaa9454e29628bf9bc",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-opus47-step63-01/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-opus47-step63-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "8685e59c33dfb90588fe24269ef1dbc8bf83d75ffc29c53132d011525a5bd7fe",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-opus47-step63-01/training-finished.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-opus47-step63-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "fa196c2654016e6419a1bde0789bfa6236ebd44c2010ccc5a21476750fc42cec",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-opus47-step63-01/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs.jsonl",
+      "bytes": 381123,
+      "sha256": "77d643a58467a07574fd10c8a1b451e121bad92db2923f59097b8d244c9e44be",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/runs.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/core-bundle.json",
+      "bytes": 828,
+      "sha256": "7db9bb10f0ff53f7da65ecb577b5633a732f2ecea8320460c75973ac4baf849c",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-core-gemini3pro-step93-01/server-records/autoresearch/core-bundle.json",
+      "verified": true
+    }
+  ],
+  "server_copies_retained": true,
+  "ui_verification": "passed for source/package/logs/scores/report and empty exact-upload score slots; full checkpoint handoff incomplete (server-only checkpoints)",
+  "reconciliation": "Divergent report/config/derived metrics and server ledger preserved in per-attempt server-records; local canonical records are updated from verified outputs."
+}

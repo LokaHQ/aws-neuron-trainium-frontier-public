@@ -1,0 +1,188 @@
+{
+ "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+ "training_shards": {
+  "first": 0,
+  "last": 6499,
+  "count": 6500,
+  "reduced_prefix_allowed": false
+ },
+ "evaluation_only_shards": {
+  "first": 6500,
+  "last": 6542
+ },
+ "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+ "seed": 42,
+ "world_size": 64,
+ "lnc": 2,
+ "sequence_length": 1024,
+ "step_ceiling": 1000000,
+ "schedule_policy": {
+  "warmup_steps": 20,
+  "warmup_policy": "Keep step based; do not scale peak learning rates.",
+  "cooldown_fraction": 0.5,
+  "cooldown_floor": 0.02,
+  "cooldown_levels": 32,
+  "momentum_levels": 8,
+  "momentum_warmup_steps": 240,
+  "momentum_tail_updates": 50,
+  "full_estimated_updates": null,
+  "step_ceiling_sufficient": true,
+  "full_estimate_basis": "No full run authorized; unchanged wall-clock horizon1800s."
+ },
+ "public_bpb": {
+  "tokens": 2097152,
+  "batch_size": 1,
+  "seq_len": 1024,
+  "timeout_seconds": 1200
+ },
+ "core": {
+  "tasks": 22,
+  "max_per_task": -1,
+  "timeout_seconds": 3600,
+  "setup_timeout_seconds": 3600,
+  "bundle_pin": "autoresearch/core-bundle.json"
+ },
+ "global_batch_tokens": 1048576,
+ "averaging": {
+  "groups": [
+   "transformer.wte.weight",
+   "lm_head.weight"
+  ],
+  "start_fraction": 0.9,
+  "half_life_fraction": 0.02,
+  "period_updates": 10,
+  "blend": 0.65,
+  "norm_restoration": true,
+  "ema_buffer_bytes_per_rank_est": 4194304,
+  "checkpoint_finalization_reserve_seconds": 15,
+  "extra_reserve_vs_parent_seconds": 0,
+  "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+  "extra_reserve_vs_retained01_seconds": 10
+ },
+ "norm_restoration": {
+  "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+  "groups": [
+   "transformer.wte.weight",
+   "lm_head.weight"
+  ],
+  "terminal_all_reduce_payload_bytes": 16,
+  "zero_current_norm": "leave unchanged",
+  "norm_ratio_dtype": "float32",
+  "whole_matrix_not_per_shard": true,
+  "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+  "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+ },
+ "horizon_mapping": {
+  "probe_seconds": 1800,
+  "full_seconds": null
+ },
+ "latest_launch_utc": "2026-10-16T06:00:00Z",
+ "instance_end": "Capacity block ends 2026-10-16T11:30Z; export required artifacts before 11:00Z",
+ "device_sharing": "Launch only with no train/eval/CORE process or frontier-* tmux session active, after a CLAIM line in /tmp/frontier-collaborator-coordination.txt",
+ "device_batch_size": 16,
+ "grad_accumulation": 1,
+ "run_id": "44-engram-gated",
+ "created_at_utc": "2026-10-13T17:34:58.089425+00:00",
+ "phase": "prepared",
+ "source_sha256": "5afef1f5daf5aba39e1f939a86ce22ff7e93680c1b2922343bbb937a1366290c",
+ "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+ "execution_support_sha256": {
+  "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+  "changes.json": "dec7b2e4f77f7baaa9c59aa89840fc74940d47af77ba30f39e16369efe1660b3",
+  "bringup.sh": "d2f709eec053cf4361f2cbc0f85760765ea2076a5e0543c2ad7a6940b40bafb9",
+  "plot_training.py": "e35197e3c746a94088ac2ae5cf6538f6406a950dd45d822b11b84183eaa1a18b",
+  "smoke.sh": "1d4e6a9e5ff3c74d17499c7ccb53b3368b974c574b81d25c782ce24f23973baa",
+  "check_candidate.py": "1243fbd22d55e22bc1e818b62144cc5c2cc2eb59410eeb88a1e796dfa4c55d0f",
+  "run_control.sh": "1829fd01aafed11352057f0ea941a39ed87e64f63f9a146ed728199e1d2a56d8",
+  "evaluate_core.sh": "87b1a80ed106ddcb2dfc8a2ebb716e7ee8b3f45dae9f79fa85d386d87311b4f6",
+  "check_idle.py": "787c1f982ecc800693ac764f8f1c408f8232ad4e2aa6aa8d0acd64f475b12b27",
+  "device_check_gate.py": "da76131f8795d47b6c266bce864d7ea4d58c235855efc66a4bf38cd2eb9f8755"
+ },
+ "control": {
+  "run_id": "40-hostmem",
+  "attempt_id": "probe-1800-01",
+  "budget_seconds": 1800,
+  "source_sha256": "426aad95661a19372df2ec6e5a764cb263449bd40157579f9f0f20d032b01c7d",
+  "val_bpb": 0.816747722244569,
+  "core": 0.2050282046766987
+ },
+ "idea": {
+  "title": "Context-gated projected host memory",
+  "source": "Engram context-aware gating; successful40 fixed-size tables; user-authorized public-method sequence"
+ },
+ "hypothesis": "A contextual gate and learned projection at an early residual layer improve use of the same learned n-gram memory versus40 raw attention-value injection at1800s.",
+ "purpose": "One of five sequential fresh1800s public-method probes, both scorers and handoff; no four-hour launch.",
+ "precheck_capture": null,
+ "device_gates_before_probe": {
+  "stages": [
+   "production-shape compiled new-branch forward/backward versus CPU fp32",
+   "64-rank compile-only synthetic optimizer step"
+  ],
+  "update20_loss_max": 7.5
+ },
+ "primary_criterion": {
+  "val_bpb_strict_upper_bound": 0.816747722244569,
+  "core_inclusive_lower_bound": 0.2030282046766987,
+  "early_loss_update20_max": 7.5,
+  "requires_both_scorers": true,
+  "basis": "Predeclared against40 probe-1800-01, BPB improvement with at most0.002 CORE regression",
+  "interpretation": "Provisional single-seed probe; no automatic parent promotion or full run"
+ },
+ "falsifier": "Numerical or compile failure, update20 loss>7.5, BPB not below40, CORE below40 minus0.002, budget overrun or missing scorer/handoff.",
+ "parent_provenance": {
+  "selected_parent": "40-hostmem",
+  "parent_attempt_id": "probe-1800-01",
+  "parent_source_sha256": "426aad95661a19372df2ec6e5a764cb263449bd40157579f9f0f20d032b01c7d",
+  "parent_inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "source_lineage": "40 successful source plus10 declared replacements; no failed44 stacking"
+ },
+ "intended_differences": [
+  "Replace raw attention-value injection with a context-gated projected residual before block2",
+  "Fixed 8x4194304x64 host tables and unchanged hash/update pipeline",
+  "Two padded-identity 1024x512 projections, AdamW lr0.001 times existing width scale, no decay"
+ ],
+ "numerical_changes": "Inherited base NKI kernels and CPU host updates unchanged. New fp32-normalized gate and bf16 linear projections in Neuron compiled island, CPU fp32 reference with fixed parity bounds. New projection parameters use separate AdamW group; inherited optimizer groups unchanged.",
+ "model_scale": {
+  "depth": 16,
+  "width": 1024,
+  "device_parameters": 403702828,
+  "host_table_parameters": 2147483648,
+  "parameters": 2551186476
+ },
+ "costs": {
+  "host_memory": "Same ~24GB shared table/update state as40",
+  "extra_projection_parameters": 1048576,
+  "checkpoint_bytes_estimate": 5905000000,
+  "device_time_estimate_minutes": 90
+ },
+ "attempts": [
+  {
+   "attempt_id": "probe-1800-01",
+   "stage": "probe",
+   "phase": "prepared",
+   "budget_seconds": 1800
+  }
+ ],
+ "unique_parameters": 2551186476,
+ "local_checks": "artifacts/local-checks.json",
+ "created_at": "2026-10-13T17:34:58.089425+00:00",
+ "authorization": "the user, October13: all five public methods, fresh1800s probes; explicit server priority over colleague queued launches.",
+ "decision_criterion": {
+  "val_bpb_lt": 0.816747722244569,
+  "core_gte": 0.2030282046766987,
+  "loss_update20_lte": 7.5
+ },
+ "numerical_bounds": {
+  "device_output_relative_l2_lte": 0.02,
+  "device_gradient_relative_l2_lte": 0.03,
+  "finite_zero_memory": true,
+  "causality_atol": 1e-06,
+  "batch_independence_atol": 1e-06,
+  "checkpoint_roundtrip_atol": 0.0
+ },
+ "parent_selection": {
+  "selected_probe_parent": "40-hostmem",
+  "source_lineage": "40 successful source plus gated residual fusion; no failed44 ancestry",
+  "selectable_as_parent": "Only after declared criterion, numerical checks and verified handoff pass; user decision required for full validation."
+ }
+}

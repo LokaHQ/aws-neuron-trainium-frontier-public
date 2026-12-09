@@ -1,0 +1,49 @@
+{
+  "generated_from": "runs.jsonl",
+  "run_id": "113-moe-fast-104",
+  "budget_results": {
+    "600": null,
+    "1800": {
+      "attempt_id": "probe-1800-01",
+      "schedule_kind": "standalone",
+      "results": {
+        "val_bpb": {
+          "value": 0.8287570328401954,
+          "unit": "bits/byte",
+          "stage": "probe",
+          "budget_seconds": 1800,
+          "evaluator": "see runs/113-moe-fast-104/artifacts/probe-results-20261027-01.json"
+        },
+        "core": {
+          "value": 0.19204477852682247,
+          "unit": "decimal",
+          "stage": "probe",
+          "budget_seconds": 1800,
+          "evaluator": "see runs/113-moe-fast-104/artifacts/probe-results-20261027-01.json"
+        },
+        "step_ms": {
+          "value": 790.0,
+          "unit": "ms",
+          "stage": "probe",
+          "budget_seconds": 1800,
+          "evaluator": "see runs/113-moe-fast-104/artifacts/probe-results-20261027-01.json"
+        },
+        "steps": {
+          "value": 2117,
+          "unit": "updates",
+          "stage": "probe",
+          "budget_seconds": 1800,
+          "evaluator": "see runs/113-moe-fast-104/artifacts/probe-results-20261027-01.json"
+        }
+      },
+      "evidence": [
+        "runs/113-moe-fast-104/artifacts/probe-results-20261027-01.json"
+      ]
+    },
+    "14400": null
+  },
+  "results": {
+    "val_bpb": null,
+    "core": null
+  }
+}

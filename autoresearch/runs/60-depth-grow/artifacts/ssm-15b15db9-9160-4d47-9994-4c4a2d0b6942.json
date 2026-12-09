@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-15T21:19:39.152Z",
+  "ExecutionElapsedTime": "PT10.712S",
+  "ExecutionEndDateTime": "2026-10-15T21:19:49.152Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "{\"identity\": \"backup-20261015T211937Z\", \"base\": \"/mnt/frontier-data/frontier-tmp/run-backups/backup-20261015T211937Z\", \"runs\": [{\"run\": \"60-depth-grow\", \"port\": 6017, \"pid\": 1044066, \"files\": 1911, \"bytes\": 966649088, \"archive\": {\"name\": \"backup-20261015T211937Z.tar.gz\", \"bytes\": 273510995, \"sha256\": \"dbf932d17bef10c18b60ac48e5824fb999b00d6232b2f371459dada399454ae5\"}, \"changed\": []}, {\"run\": \"61-depth-grow-fast\", \"port\": 6018, \"pid\": 1044080, \"files\": 327, \"bytes\": 52854909, \"archive\": {\"name\": \"backup-20261015T211937Z.tar.gz\", \"bytes\": 15429032, \"sha256\": \"f20d1c939f61cef9534801640d4eb72dbbb7e4d4a03501eb4e6049985ad31fbb\"}, \"changed\": []}, {\"run\": \"62-data-select\", \"port\": 6019, \"pid\": 1044082, \"files\": 17, \"bytes\": 1325383, \"archive\": {\"name\": \"backup-20261015T211937Z.tar.gz\", \"bytes\": 664723, \"sha256\": \"87301540046671905e7cb66db3d58269b3c5d70e646759265c79acaf199cd6fa\"}, \"changed\": []}]}",
+  "StandardErrorContent": ""
+}

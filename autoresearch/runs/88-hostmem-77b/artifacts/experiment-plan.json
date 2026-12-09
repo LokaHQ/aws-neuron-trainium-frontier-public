@@ -1,0 +1,90 @@
+{
+ "run_id": "88-hostmem-77b",
+ "created_at_utc": "2026-10-22T05:15:00Z",
+ "phase": "predeclared",
+ "authorization": "the user, 2026-10-22: scale 87c (A + C: 77B host-memory rows and per-head gains), then a larger dense backbone (\"at least 1B\", then \"lower the depth from 28 to 26\"); ~05:12Z: run the full four-hour job after the traced 26-block probe passes update 240. Push and submission are not implied.",
+ "idea": "Run 87c's gated all-layer host memory scaled two ways: 8 x 149,118,000 x 64 hashed rows (run 79's table, ~76.3B parameters) with one zero-initialized gain per memory head per block, on a deeper 26 x 1536 backbone (965.7M dense parameters) made to fit HBM by recomputation levers.",
+ "hypothesis": "More memory rows, per-head gating and a bigger dense backbone lower public BPB below run 87's four-hour result despite ~1.04 s updates (~13,500 updates instead of ~19,000).",
+ "parent_provenance": {
+  "selected_parent": "87-hostmem-out",
+  "parent_attempt": "full-14400-01 (87c)",
+  "parent_source_sha256": "52454414b8099c4b034e9cc8dd407092bb16bf6d4d1177ae0d6bc1a44633a7ed"
+ },
+ "source_sha256": "811f19cf83418ba5439b95749dd9302a180e3c6fa2b6f8dc8a04045c2ea090e8",
+ "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+ "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+ "seed": 42,
+ "world_size": 64,
+ "lnc": 2,
+ "sequence_length": 1024,
+ "device_batch_size": 16,
+ "grad_accumulation": 1,
+ "global_batch_tokens": 1048576,
+ "training_shards": {
+  "first": 0,
+  "last": 6499,
+  "count": 6500,
+  "reduced_prefix_allowed": false
+ },
+ "evaluation_only_shards": {
+  "first": 6500,
+  "last": 6542
+ },
+ "latest_launch_utc": "2026-11-04T03:00:00Z",
+ "instance_end": "Capacity block cr-REDACTED ends 2026-11-04T11:30Z; termination starts 11:00Z",
+ "changes": {
+  "memory": "HOSTMEM_ROWS 149,118,000 (prime 149,117,959, run 79's head multipliers), HOSTMEM_RESERVE_SECONDS 200 (run 55/79: ~147 s to write the 152.7 GB bf16 tables)",
+  "per_head_gains": "HOSTMEM_HEAD_GAINS: mem_gain has one zero-initialized gain per memory head (8 per block); the gated memory is the attention value input with lambda fixed at (1, 1)",
+  "depth": "DEPTH 26 (965,740,284 dense parameters; 28 blocks = 1,012,926,220 went NaN at update ~225 in deep-long-02)",
+  "hbm_levers": "ATTN_RECOMPUTE_T (attention transposes rebuilt in SBUF), NORM_RECOMPUTE (RMSNorm outputs recomputed from r and rstd), HEAD_CHUNKS 4 (chunked LM head with recomputed logits), constant-lambda QKV path saves no value embedding, PREWARM_COLLECTIVES (per-update collectives loaded before activations fill HBM)",
+  "diagnostic": "NAN_TRACE environment switch, off unless set; the four-hour run does not set it"
+ },
+ "numerical_bounds": {
+  "kernel_level": "check_88_device.py on one core: attention forward/backward and both norm recomputes bitwise equal to the replaced paths (dc88-01); chunked head loss rel 1.8e-7, dW rel 1.1e-6, and dx/dW max error against an fp64 CPU truth identical to the unchunked head (dc88-03)",
+  "model_level": "check_88.py (CPU): logits equal run 87 at initialization; every per-head gain receives a gradient"
+ },
+ "short_probes": {
+  "script": "support/probe88.sh (unscored, checkpoint-free, 900 updates)",
+  "attempts": {
+   "big-long-01": "19 blocks + 77B rows + per-head gains (source c352f35f): completed 900 updates, ~0.79 s",
+   "deep-long-01": "28 blocks: first optimizer reduce-scatter failed to load its collectives (HBM full)",
+   "deep-long-02": "28 blocks + collective prewarm: 1.11 s steady; NaN loss between updates 221 and 229",
+   "d26-long-01": "26 blocks with an all-update trace whose abs() temporaries thrashed HBM (11-13 s updates); stopped by us at update ~10",
+   "d26-long-02": "26 blocks, trace from update 150: 1.04 s steady over updates 50-140, no failed HBM allocation; every traced value finite through update ~170, then stopped by us on the user’s order to launch the four-hour run without waiting for update 240"
+  }
+ },
+ "full_run": {
+  "attempt_id": "full-14400-01",
+  "budget_seconds": 14400,
+  "gate": "the user, 05:12Z: stop the traced probe and launch now (the four-hour run itself crosses update 240 about four minutes into training)",
+  "launch": "support/run_control.sh 14400 01, then prepare.py eval-public (2,097,152 tokens, seq 1024) and the pinned 22-task CORE",
+  "criterion": "Local public BPB below run 87 full-14400-01 (0.714920) with CORE reported against run 87 (0.291853); submission is the user’s decision",
+  "expected_updates": "~13,500 at ~1.04 s",
+  "risk": "28 blocks diverged at update ~225 and residual max |x| reaches ~2.3e4 by block 10 at update 153; a NaN later in the run ends it without a checkpoint"
+ },
+ "compliance": {
+  "trained_parameters": "965,740,284 dense backbone parameters (gradient-trained, including 208 zero-initialized per-head gains) plus 76,348,416,000 zero-initialized gradient-trained host-memory row values (8 x 149,118,000 x 64)",
+  "checkpoint": "~156.6 GB: bf16 rows (152.7 GB) + fp32 backbone (~3.9 GB); about 2.03 bytes per trained parameter, within trained-parameter bytes + 1 GiB",
+  "stored_data_bytes": "Unchanged (~27 KB of non-parameter bytes)",
+  "fitted_values": "None",
+  "training_text": "Run 75's document selection on shards 00000-06499 unchanged"
+ },
+ "execution_support_sha256": {
+  "run_control.sh": "5a654984d5c514c9c8fba5e01cfd7dbe9a4824937c0217d773aece59546bf4f5",
+  "evaluate_core.sh": "c5eefcb577f7b83e21403acdc78341a206419d3baa2df51d7f97da15f89975ee",
+  "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420"
+ },
+ "attempts": [
+  {
+   "attempt_id": "full-14400-01",
+   "stage": "full",
+   "budget_seconds": 14400,
+   "phase": "failed",
+   "launched_utc": "2026-10-22T05:13:33Z",
+   "source_sha256": "811f19cf83418ba5439b95749dd9302a180e3c6fa2b6f8dc8a04045c2ea090e8",
+   "finished_utc": "2026-10-22T09:05:48Z",
+   "failure": "bad loss detected: nan at update 12,960 (920 s of budget left, lrm 0.081); update 12,950 loss 2.2998; no checkpoint, no scores; 0 failed HBM allocations; cause not localized (NAN_TRACE off)",
+   "loss_vs_run87": "same-update 5-point means: -0.004 to -0.014 over updates 3,500-6,500 (later rows confounded by the time-based schedule); same elapsed time: behind by up to +0.08 until ~6,300 s, then within +-0.025 (last: -0.025 at 13,007 s)"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+/path/to/aws-neuron-trainium-frontier/autoresearch/ideas/drafts/architectural-gates-centered/device_check.py:64: UserWarning: The .grad attribute of a Tensor that is not a leaf Tensor is being accessed. Its .grad attribute won't be populated during autograd.backward(). If you indeed want the .grad field to be populated for a non-leaf Tensor, use .retain_grad() on the non-leaf Tensor. If you access the non-leaf Tensor by mistake, make sure you access the leaf Tensor instead. See github.com/pytorch/pytorch/pull/30531 for more information. (Triggered internally at /__w/pytorch/pytorch/build/aten/src/ATen/core/TensorBody.h:488.)
+  errors[label + '_gradient'] = _ag_compare(actual.grad, expected_parameter.grad, 0.02, 0.04)
+Traceback (most recent call last):
+  File "/path/to/aws-neuron-trainium-frontier/autoresearch/ideas/drafts/architectural-gates-centered/check_device_harness.py", line 60, in <module>
+    main()
+  File "/path/to/aws-neuron-trainium-frontier/autoresearch/ideas/drafts/architectural-gates-centered/check_device_harness.py", line 45, in main
+    device_check._ag_check_rank0(ns, torch.device('cpu'), 16, report)
+  File "/path/to/aws-neuron-trainium-frontier/autoresearch/ideas/drafts/architectural-gates-centered/device_check.py", line 64, in _ag_check_rank0
+    errors[label + '_gradient'] = _ag_compare(actual.grad, expected_parameter.grad, 0.02, 0.04)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/path/to/aws-neuron-trainium-frontier/autoresearch/ideas/drafts/architectural-gates-centered/device_check.py", line 6, in _ag_compare
+    a, b = actual.detach().cpu().double(), expected.detach().cpu().double()
+                                           ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'detach'

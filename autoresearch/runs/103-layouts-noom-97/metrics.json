@@ -1,0 +1,117 @@
+{
+  "generated_from": "runs.jsonl",
+  "run_id": "103-layouts-noom-97",
+  "budget_results": {
+    "600": null,
+    "1800": null,
+    "14400": {
+      "attempt_id": "full-14400-01",
+      "schedule_kind": "standalone",
+      "results": {
+        "val_bpb": {
+          "value": 0.7159255765599375,
+          "unit": "bits/byte",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "prepare.py@41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f; public_val6542; neuron/b1/s1024/t2097152"
+        },
+        "core": {
+          "value": 0.30228861951889874,
+          "unit": "decimal",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "core_eval.score:ef1cd0f757af14e084f3e22bffaa37346ed507fda73bfcf0960d4dc89923841d"
+        },
+        "step_ms": {
+          "value": 760.0,
+          "unit": "ms",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "train.log logged dt, median over updates >= 20; 0.01 s rounding; control readback excluded"
+        },
+        "tokens_per_second": {
+          "value": 1371275.6376645518,
+          "unit": "tok/s",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "trainer charged-clock estimate: (updates-5)*1048576/training_seconds"
+        },
+        "loss": {
+          "value": 2.3186,
+          "unit": "nats/token",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "rank0 logged loss at step 18720; not the final raw loss"
+        },
+        "steps": {
+          "value": 18721,
+          "unit": "updates",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "prepare.record_step_boundary; consecutive zero-based steps.log"
+        },
+        "total_tokens": {
+          "value": 19630391296,
+          "unit": "tokens",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "completed optimizer updates * global token batch; includes the first five startup updates"
+        }
+      },
+      "evidence": [
+        "runs/103-layouts-noom-97/artifacts/full-14400-01.json"
+      ]
+    }
+  },
+  "results": {
+    "val_bpb": {
+      "value": 0.7159255765599375,
+      "unit": "bits/byte",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "prepare.py@41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f; public_val6542; neuron/b1/s1024/t2097152"
+    },
+    "core": {
+      "value": 0.30228861951889874,
+      "unit": "decimal",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "core_eval.score:ef1cd0f757af14e084f3e22bffaa37346ed507fda73bfcf0960d4dc89923841d"
+    },
+    "step_ms": {
+      "value": 760.0,
+      "unit": "ms",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "train.log logged dt, median over updates >= 20; 0.01 s rounding; control readback excluded"
+    },
+    "tokens_per_second": {
+      "value": 1371275.6376645518,
+      "unit": "tok/s",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "trainer charged-clock estimate: (updates-5)*1048576/training_seconds"
+    },
+    "loss": {
+      "value": 2.3186,
+      "unit": "nats/token",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "rank0 logged loss at step 18720; not the final raw loss"
+    },
+    "steps": {
+      "value": 18721,
+      "unit": "updates",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "prepare.record_step_boundary; consecutive zero-based steps.log"
+    },
+    "total_tokens": {
+      "value": 19630391296,
+      "unit": "tokens",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "completed optimizer updates * global token batch; includes the first five startup updates"
+    }
+  }
+}

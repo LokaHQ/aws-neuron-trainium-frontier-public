@@ -1,0 +1,553 @@
+{
+  "mode": "cpu-dry-run",
+  "world": 4,
+  "timestamp_utc": "2026-10-26T16:38:42.152909+00:00",
+  "torch": "2.14.0+cpu",
+  "source_sha256": "5090dcea17550c209d4fdebcbf49853a520609ae731fce0ac5319273791af756",
+  "script_sha256": "c6a174ff19d4e76a40a6fd8eb433eaad837414fa89a0eb9ec8daa2754cc48634",
+  "reference35_sha256": "62f034cff7fc14357fb3a8a825a447f5d6cf817163c83d265c4a526454287fc0",
+  "reference88_sha256": "b96e28940afef73a200525187eaa3323d9af5af95817ea9d399cfa89441f8101",
+  "bounds": {
+    "same_kernel": [
+      0.01,
+      0.05
+    ],
+    "unquantized": [
+      0.1,
+      0.15
+    ]
+  },
+  "scope": "synthetic unscored fixtures; no checkpoint, training, scorer or full-model memory measurement",
+  "worker_placement": {
+    "rank": 0,
+    "local_rank": 0,
+    "local_world_size": 4,
+    "visible_cores": null,
+    "visible_core": null,
+    "chip_id_from_arrival": null
+  },
+  "collectives": {
+    "passed": true,
+    "subgroup_reductions": {
+      "ep": {
+        "rank_sum": 6,
+        "world": 4
+      },
+      "replica": {
+        "rank_sum": 0,
+        "world": 1
+      },
+      "world": {
+        "rank_sum": 6,
+        "world": 4
+      }
+    }
+  },
+  "layers": [
+    {
+      "passed": true,
+      "mode": "all_to_all",
+      "shape": [
+        12,
+        8,
+        12,
+        16
+      ],
+      "same_kernel_errors": {
+        "out": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0,
+          "finite": true
+        },
+        "dx": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0,
+          "finite": true
+        },
+        "router": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0,
+          "finite": true
+        },
+        "dw1": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0,
+          "finite": true
+        },
+        "dw2": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0,
+          "finite": true
+        }
+      }
+    },
+    {
+      "passed": true,
+      "mode": "all_gather",
+      "shape": [
+        12,
+        8,
+        12,
+        16
+      ],
+      "same_kernel_errors": {
+        "out": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0,
+          "finite": true
+        },
+        "dx": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0,
+          "finite": true
+        },
+        "router": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0,
+          "finite": true
+        },
+        "dw1": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0,
+          "finite": true
+        },
+        "dw2": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0,
+          "finite": true
+        }
+      }
+    }
+  ],
+  "rank_checks": [
+    {
+      "rank": 0,
+      "collectives": {
+        "passed": true,
+        "subgroup_reductions": {
+          "ep": {
+            "rank_sum": 6,
+            "world": 4
+          },
+          "replica": {
+            "rank_sum": 0,
+            "world": 1
+          },
+          "world": {
+            "rank_sum": 6,
+            "world": 4
+          }
+        }
+      },
+      "layers": [
+        {
+          "passed": true,
+          "mode": "all_to_all",
+          "shape": [
+            12,
+            8,
+            12,
+            16
+          ],
+          "same_kernel_errors": {
+            "out": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dx": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "router": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw1": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw2": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            }
+          }
+        },
+        {
+          "passed": true,
+          "mode": "all_gather",
+          "shape": [
+            12,
+            8,
+            12,
+            16
+          ],
+          "same_kernel_errors": {
+            "out": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dx": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "router": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw1": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw2": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "collectives": {
+        "passed": true,
+        "subgroup_reductions": {
+          "ep": {
+            "rank_sum": 6,
+            "world": 4
+          },
+          "replica": {
+            "rank_sum": 1,
+            "world": 1
+          },
+          "world": {
+            "rank_sum": 6,
+            "world": 4
+          }
+        }
+      },
+      "layers": [
+        {
+          "passed": true,
+          "mode": "all_to_all",
+          "shape": [
+            12,
+            8,
+            12,
+            16
+          ],
+          "same_kernel_errors": {
+            "out": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dx": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "router": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw1": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw2": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            }
+          }
+        },
+        {
+          "passed": true,
+          "mode": "all_gather",
+          "shape": [
+            12,
+            8,
+            12,
+            16
+          ],
+          "same_kernel_errors": {
+            "out": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dx": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "router": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw1": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw2": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "collectives": {
+        "passed": true,
+        "subgroup_reductions": {
+          "ep": {
+            "rank_sum": 6,
+            "world": 4
+          },
+          "replica": {
+            "rank_sum": 2,
+            "world": 1
+          },
+          "world": {
+            "rank_sum": 6,
+            "world": 4
+          }
+        }
+      },
+      "layers": [
+        {
+          "passed": true,
+          "mode": "all_to_all",
+          "shape": [
+            12,
+            8,
+            12,
+            16
+          ],
+          "same_kernel_errors": {
+            "out": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dx": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "router": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw1": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw2": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            }
+          }
+        },
+        {
+          "passed": true,
+          "mode": "all_gather",
+          "shape": [
+            12,
+            8,
+            12,
+            16
+          ],
+          "same_kernel_errors": {
+            "out": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dx": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "router": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw1": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw2": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "collectives": {
+        "passed": true,
+        "subgroup_reductions": {
+          "ep": {
+            "rank_sum": 6,
+            "world": 4
+          },
+          "replica": {
+            "rank_sum": 3,
+            "world": 1
+          },
+          "world": {
+            "rank_sum": 6,
+            "world": 4
+          }
+        }
+      },
+      "layers": [
+        {
+          "passed": true,
+          "mode": "all_to_all",
+          "shape": [
+            12,
+            8,
+            12,
+            16
+          ],
+          "same_kernel_errors": {
+            "out": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dx": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "router": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw1": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw2": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            }
+          }
+        },
+        {
+          "passed": true,
+          "mode": "all_gather",
+          "shape": [
+            12,
+            8,
+            12,
+            16
+          ],
+          "same_kernel_errors": {
+            "out": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dx": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "router": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw1": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw2": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "topology": {
+    "mode": "cpu-dry-run",
+    "workers": [
+      {
+        "rank": 0,
+        "local_rank": 0,
+        "local_world_size": 4,
+        "visible_cores": null,
+        "visible_core": null,
+        "chip_id_from_arrival": null
+      },
+      {
+        "rank": 1,
+        "local_rank": 1,
+        "local_world_size": 4,
+        "visible_cores": null,
+        "visible_core": null,
+        "chip_id_from_arrival": null
+      },
+      {
+        "rank": 2,
+        "local_rank": 2,
+        "local_world_size": 4,
+        "visible_cores": null,
+        "visible_core": null,
+        "chip_id_from_arrival": null
+      },
+      {
+        "rank": 3,
+        "local_rank": 3,
+        "local_world_size": 4,
+        "visible_cores": null,
+        "visible_core": null,
+        "chip_id_from_arrival": null
+      }
+    ],
+    "mapping_source": "phase2-arrival-2026-10-21 neuron-ls LNC2: core IDs4g..4g+3 on chipg",
+    "passed": true,
+    "native_checks_skipped": true
+  },
+  "single_rank": {
+    "scope": "dry run skips full expert and head device checks",
+    "passed": true
+  },
+  "passed": true
+}

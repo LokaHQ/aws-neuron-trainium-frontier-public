@@ -1,0 +1,28 @@
+{
+  "scope": "CPU and local handoff validation; no new accelerator execution",
+  "commands": {
+    "loader": "PYTHONPATH=\"$PWD\" OMP_NUM_THREADS=1 uv run --locked python autoresearch/runs/21-host-pipeline/support/check_window.py",
+    "live_views": "PYTHONPATH=\"$PWD\" OMP_NUM_THREADS=1 uv run --locked python autoresearch/runs/22-bf16-live/support/check_live.py"
+  },
+  "passed": true,
+  "checks": {
+    "loader_batches": 45,
+    "batch_target_compact_epoch_identical": true,
+    "producer_threads_joined": true
+  },
+  "source_sha256": {
+    "autoresearch/runs/21-host-pipeline/train.py": "b524df60bb338af34e182ac5117a75aaf74e84febae6a57584122d7f1510acd5"
+  },
+  "verification_notes": [
+    "Initial direct invocations lacked repo PYTHONPATH; rerun with the repository import path.",
+    "Loader check initially aborted at interpreter teardown after passing comparisons; finite synthetic rows and joined producer threads fixed test cleanup."
+  ],
+  "project_checks": {
+    "make lint": "passed",
+    "make check": "passed",
+    "make autoresearch-check": "passed",
+    "make research ARGS=validate": "passed"
+  },
+  "ui_verification": "passed: 600s metrics, report, links and rendered training figure",
+  "export_profile_check": "passed: disposable stopped-probe export with a symlinked profile; tar members dereferenced and per-file checksums recorded"
+}

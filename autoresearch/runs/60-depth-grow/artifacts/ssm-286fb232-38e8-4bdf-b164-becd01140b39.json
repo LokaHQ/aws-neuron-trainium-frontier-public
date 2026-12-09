@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-15T15:43:47.590Z",
+  "ExecutionElapsedTime": "PT0.031S",
+  "ExecutionEndDateTime": "2026-10-15T15:43:47.590Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "WARNING:torch_neuronx.neuron_dynamo_backend.fx.passes.vocab_sharding_spmd:ShardIndexInjection: conflicting shard indices {0, 1}, skipping injection\nWARNING:torch_neuronx.neuron_dynamo_backend.fx.passes.vocab_sharding_spmd:ShardIndexInjection: conflicting shard indices {0, 1}, skipping injection\nWARNING:torch_neuronx.neuron_dynamo_backend.fx.passes.vocab_sharding_spmd:ShardIndexInjection: conflicting shard indices {0, 1}, skipping injection\n[rank50]: Traceback (most recent call last):\n[rank50]:   File \"/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/60-depth-grow/support/check_native.py\", line 102, in <module>\n[rank50]:     if __name__=='__main__':main()\n[rank50]:                             ^^^^^^\n[rank50]:   File \"/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/60-depth-grow/support/check_native.py\", line 79, in main\n[rank50]:     compare(tag+'_'+suffix,a,b,bound)\n[rank50]:   File \"/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/60-depth-grow/support/check_native.py\", line 59, in compare\n",
+  "StandardErrorContent": ""
+}

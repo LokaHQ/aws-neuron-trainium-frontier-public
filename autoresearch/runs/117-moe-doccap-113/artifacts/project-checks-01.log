@@ -1,0 +1,17 @@
+ruff check train.py inference.py prepare.py core_eval autoresearch
+All checks passed!
+python prepare.py check --train-py train.py --inference-py inference.py --launch-command "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py --compile"
+check passed
+python autoresearch/runner.py validate
+Workspace valid: 16 planned runs; active source hashes and record structure verified
+python prepare.py check --train-py autoresearch/runs/00-baseline/train.py --inference-py autoresearch/runs/00-baseline/inference.py --launch-command "NEURON_LOGICAL_NC_CONFIG=2 NEURON_CC_FLAGS='--logical-nc-config=2' torchrun --standalone --nproc_per_node=64 autoresearch/runs/00-baseline/train.py"
+check passed
+python autoresearch/runs/00-baseline/support/check_phase2.py
+CPU Phase 2 baseline probe: PASS
+  tokenizer_vocab=32768
+  evaluation_seq_len=1024
+  checkpoint_logits=PASS
+  causality=PASS
+  official_validate_inference_behavior=PASS
+  official_state_invariance=PASS
+  numpy=2.4.6

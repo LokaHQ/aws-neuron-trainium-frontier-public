@@ -1,0 +1,30 @@
+{
+  "run_id": "116-prefetch-111",
+  "files": [
+    {
+      "path": "autoresearch/runs/116-prefetch-111/report.md",
+      "bytes": 4477,
+      "sha256": "3bb8cd3888c52b59490c86212ed818c1766ca9dd34697effe060bfc519998e65"
+    }
+  ],
+  "local_only_profiling_files": [],
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "archive": {
+    "bytes": 2527,
+    "sha256": "16059a79d03eb0ad6a7630c368dc86ecc17949121d17ca8a2a7268ca05147b52"
+  },
+  "parts": [
+    {
+      "name": "repository-evidence-20261105-complete.tar.gz.part-000",
+      "bytes": 2527,
+      "sha256": "16059a79d03eb0ad6a7630c368dc86ecc17949121d17ca8a2a7268ca05147b52"
+    }
+  ],
+  "restore": "Concatenate parts in listed order, verify the concatenated SHA256, extract gzip tar, then verify each file against _repository-manifest.json.",
+  "raw_snapshot": {
+    "path": "autoresearch/runs/116-prefetch-111/out/import-20261105-complete/server-snapshot-20261105-complete.tar.gz",
+    "bytes": 2784,
+    "sha256": "cc172ce822545d896231b367711b70e0807809568f947604aea5e5e9ce8971a4",
+    "storage": "Local ignored output; complete source snapshot including large historical profiles."
+  }
+}

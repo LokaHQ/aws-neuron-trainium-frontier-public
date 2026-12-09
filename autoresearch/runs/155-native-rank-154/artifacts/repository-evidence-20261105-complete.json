@@ -1,0 +1,50 @@
+{
+  "run_id": "155-native-rank-154",
+  "files": [
+    {
+      "path": "autoresearch/runs/155-native-rank-154/artifacts/first-stage.tar.gz",
+      "bytes": 210165,
+      "sha256": "f373c7263ab69e6ef28269bfaddcb2144af6c65951eb1f033f26d0efe3e20c8e"
+    },
+    {
+      "path": "autoresearch/runs/155-native-rank-154/artifacts/nki-cpu-validation.json",
+      "bytes": 559,
+      "sha256": "a21c30df437710e4bb63c270f425a224cfac1ae96e47772df63de4dab05dc792"
+    },
+    {
+      "path": "autoresearch/runs/155-native-rank-154/artifacts/nki-simulator-first-stage.log",
+      "bytes": 559,
+      "sha256": "a21c30df437710e4bb63c270f425a224cfac1ae96e47772df63de4dab05dc792"
+    },
+    {
+      "path": "autoresearch/runs/155-native-rank-154/artifacts/server-ledger-before-creation-only-20261104.json",
+      "bytes": 1662,
+      "sha256": "56b58c16cb1ed32571cc0a87d4465bd62dc567394c0e83517edb5c2723bc5eb0"
+    },
+    {
+      "path": "autoresearch/runs/155-native-rank-154/artifacts/final-stage-3d57f75a84c4.tar.gz",
+      "bytes": 223784,
+      "sha256": "fbd0cec5b9f4292c818f7fa09335ec05555c24cc3ad1b03e945d3d054d7edca1"
+    }
+  ],
+  "local_only_profiling_files": [],
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "archive": {
+    "bytes": 436695,
+    "sha256": "1c6799000725791adf7c5dea673a9c00fc77bc65f81abb14e726bcd0e4ebe585"
+  },
+  "parts": [
+    {
+      "name": "repository-evidence-20261105-complete.tar.gz.part-000",
+      "bytes": 436695,
+      "sha256": "1c6799000725791adf7c5dea673a9c00fc77bc65f81abb14e726bcd0e4ebe585"
+    }
+  ],
+  "restore": "Concatenate parts in listed order, verify the concatenated SHA256, extract gzip tar, then verify each file against _repository-manifest.json.",
+  "raw_snapshot": {
+    "path": "autoresearch/runs/155-native-rank-154/out/import-20261105-complete/server-snapshot-20261105-complete.tar.gz",
+    "bytes": 437123,
+    "sha256": "3eaab7494273ee36bf86765f498d84f64624ba6961fcfe3705c0c119a49098e1",
+    "storage": "Local ignored output; complete source snapshot including large historical profiles."
+  }
+}

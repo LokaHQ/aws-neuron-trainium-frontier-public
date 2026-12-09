@@ -1,0 +1,90 @@
+{
+  "generated_from": "runs.jsonl",
+  "run_id": "89-depth24-scalefix",
+  "budget_results": {
+    "600": null,
+    "1800": null,
+    "14400": {
+      "attempt_id": "full-14400-05",
+      "schedule_kind": "standalone",
+      "results": {
+        "val_bpb": {
+          "value": 0.7186494366214349,
+          "unit": "bits/byte",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "prepare.py@41ad52d6; public_val6542; neuron/b1/s1024/t2097152"
+        },
+        "core": {
+          "value": 0.28769054331039184,
+          "unit": "decimal",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "core_eval.score@ef1cd0f7; pinned 22 tasks; 64 ranks/s1024"
+        },
+        "steps": {
+          "value": 13947,
+          "unit": "updates",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "prepare.record_step_boundary; steps.log count and final consecutive zero-based boundaries"
+        },
+        "step_ms": {
+          "value": 1020.0,
+          "unit": "ms",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "Median sampled train.log dt, rounded to 0.01s"
+        },
+        "total_tokens": {
+          "value": 14624489472,
+          "unit": "tokens",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "Completed optimizer updates * 1,048,576 tokens"
+        }
+      },
+      "evidence": [
+        "runs/89-depth24-scalefix/artifacts/full-14400-05.json",
+        "runs/89-depth24-scalefix/artifacts/full-14400-05-evidence-20261022.json"
+      ]
+    }
+  },
+  "results": {
+    "val_bpb": {
+      "value": 0.7186494366214349,
+      "unit": "bits/byte",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "prepare.py@41ad52d6; public_val6542; neuron/b1/s1024/t2097152"
+    },
+    "core": {
+      "value": 0.28769054331039184,
+      "unit": "decimal",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "core_eval.score@ef1cd0f7; pinned 22 tasks; 64 ranks/s1024"
+    },
+    "steps": {
+      "value": 13947,
+      "unit": "updates",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "prepare.record_step_boundary; steps.log count and final consecutive zero-based boundaries"
+    },
+    "step_ms": {
+      "value": 1020.0,
+      "unit": "ms",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "Median sampled train.log dt, rounded to 0.01s"
+    },
+    "total_tokens": {
+      "value": 14624489472,
+      "unit": "tokens",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "Completed optimizer updates * 1,048,576 tokens"
+    }
+  }
+}

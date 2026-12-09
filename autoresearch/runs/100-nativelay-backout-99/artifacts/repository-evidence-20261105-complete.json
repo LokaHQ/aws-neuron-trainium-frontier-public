@@ -1,0 +1,45 @@
+{
+  "run_id": "100-nativelay-backout-99",
+  "files": [
+    {
+      "path": "autoresearch/runs/100-nativelay-backout-99/artifacts/experiment-plan.json",
+      "bytes": 10549,
+      "sha256": "1db1223e105ad4a626b364ba1e50c4a46c9279c25a3fac1e8a4b79734c514789"
+    },
+    {
+      "path": "autoresearch/runs/100-nativelay-backout-99/artifacts/final-pt-sha256-probe-1800-03.txt",
+      "bytes": 119,
+      "sha256": "2d39bbe63f135a96d1e105a61a8af251ae6754d2010cce961c99a3ca06dae8ac"
+    },
+    {
+      "path": "autoresearch/runs/100-nativelay-backout-99/artifacts/final-pt-sha256-probe-1800-02.txt",
+      "bytes": 119,
+      "sha256": "f23407dbc36924b7284068ec5ec07221231a0b3e1f7caee1e64484b8e8b3bb4a"
+    },
+    {
+      "path": "autoresearch/runs/100-nativelay-backout-99/artifacts/final-pt-sha256-probe-1800-04.txt",
+      "bytes": 119,
+      "sha256": "edcf85e59fe5abfd7b4c90879bfd2235d858cf8de8e9418a2b5706c7fdeb6ca8"
+    }
+  ],
+  "local_only_profiling_files": [],
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "archive": {
+    "bytes": 5990,
+    "sha256": "1befd593839edda0c5bbaac3e32d732927a64820a4083db5b0bc7309a590e8f8"
+  },
+  "parts": [
+    {
+      "name": "repository-evidence-20261105-complete.tar.gz.part-000",
+      "bytes": 5990,
+      "sha256": "1befd593839edda0c5bbaac3e32d732927a64820a4083db5b0bc7309a590e8f8"
+    }
+  ],
+  "restore": "Concatenate parts in listed order, verify the concatenated SHA256, extract gzip tar, then verify each file against _repository-manifest.json.",
+  "raw_snapshot": {
+    "path": "autoresearch/runs/100-nativelay-backout-99/out/import-20261105-complete/server-snapshot-20261105-complete.tar.gz",
+    "bytes": 6625,
+    "sha256": "f118ed724647cf44e97a243909161932093397ed705786011ab86e5f4da1c79c",
+    "storage": "Local ignored output; complete source snapshot including large historical profiles."
+  }
+}

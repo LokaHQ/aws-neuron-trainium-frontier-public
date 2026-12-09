@@ -1,0 +1,29 @@
+{
+  "train_sha256": "02fcf1ec15a990af9f23de7deac60bc8f1d540da78fbd07fe32ec22efa12950e",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "status": "PASS",
+  "checks": [
+    "SHA256 and sizes; Python3.11 syntax",
+    "prepare.py check on exact package",
+    "reserve formulas at simulated disk speeds; observed fallback behavior",
+    "FP32 causal batch-independent state-preserving inference with FP8 host and nonempty v2+prev store",
+    "make lint",
+    "make check",
+    "make autoresearch-check (after graph refresh)"
+  ],
+  "native_evidence": "Stopped 64-rank probe verified startup disk write, 56/56 comparable logged losses equal f5 through update510 at logged precision; no finalization/checkpoint/scorers for that probe",
+  "existing_checkpoint_scoring": {
+    "variant": "f5r package on f5 checkpoint",
+    "val_bpb": 0.6960392818232471,
+    "eval_seconds": 350.52794304699637,
+    "non_parameter_bytes": 1073009595,
+    "allowance_bytes": 1073741824,
+    "headroom_bytes": 732229
+  },
+  "risks": [
+    "8GiB startup write can overestimate sustained210.7GB save speed",
+    "Probe errors fall back to old reserve",
+    "No complete exact f5r checkpoint/export or CORE timing",
+    "Portal rejected first f5r submission; full reason truncated"
+  ]
+}

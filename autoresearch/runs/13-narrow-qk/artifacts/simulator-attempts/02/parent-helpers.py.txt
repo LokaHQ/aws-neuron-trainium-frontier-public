@@ -1,0 +1,25 @@
+def _qkv4_div_ceil(n, d):
+    return (n + d - 1) // d
+
+
+def _qkv4__program_shard(num_units):
+    """Return (first_unit, unit_count, prog_id, num_progs) for this SPMD program."""
+    if nl.program_ndim() != 0:
+        num_progs = nl.num_programs(axes=0)
+        prog_id = nl.program_id(axis=0)
+    else:
+        num_progs = 1
+        prog_id = 0
+    per_prog = _qkv4_div_ceil(num_units, num_progs)
+    first_unit = prog_id * per_prog
+    unit_count = min(per_prog, num_units - first_unit)
+    return first_unit, unit_count, prog_id, num_progs
+
+
+def _qkv4__v(t, ps, s_st, S, h_st, nh, off, e):
+    """[128, (S,) nh, e] view: element (p, s, h, i) at p*ps + s*s_st + h*h_st + off + i.
+
+    With S == 1 the slot axis is dropped (3D pattern, device-verified form)."""
+    if S > 1:
+        return t.ap(pattern=[[ps, _qkv4_P_TILE], [s_st, S], [h_st, nh], [1, e]], offset=off)
+    return t.ap(pattern=[[ps, _qkv4_P_TILE], [h_st, nh], [1, e]], offset=off)

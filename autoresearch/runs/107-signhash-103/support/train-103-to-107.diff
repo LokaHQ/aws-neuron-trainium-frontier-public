@@ -1,0 +1,113 @@
+--- 103-layouts-noom-97/train.py
++++ 107-signhash-103/train.py
+@@ -432,4 +432,11 @@
+ # tokenizer only); saved as the 128 KB int32 buffer `hostmem_canon_ids` (stored data). The OM heads keep exact ids.
+ CANON = _r97_flag("CANON", False)
++# 107: signed hashing for the hashed heads (feature hashing's sign trick). Head k reads its row times a +/-1 vector picked
++# by an independent hash of the same context (hostmem_signs), in the training gather, the row gradient and the scoring
++# lookup alike, so contexts that share a row read and train it through different signs. Fixed constants
++# (random.Random(107) and the multipliers of random.Random(107_000 + k)); nothing is stored or fitted. Off restores 103.
++SIGNED = _r97_flag("SIGNED", True)
++HOSTMEM_SIGN_PRIME = 17_592_186_044_399   # largest prime below 2**44: four 11-bit chunks of the hash pick 16 signs each
++HOSTMEM_SIGN_BITS = 11
+ OM_TAGS = 255
+ OM_GAIN_INIT = float(os.environ.get("R97_OM_GAIN", "0.5"))
+@@ -625,4 +632,5 @@
+     count_gate: bool = False   # (95) the Engram gate also covers the count heads
+     hostmem_canon: bool = False   # (97) hashed heads hash canonical token ids (CANON)
++    hostmem_signed: bool = False   # (107) hashed heads read and train their rows through context signs (SIGNED)
+     # (96) output memory: orders, rows and hash primes per OM head, tag/slot hash seed and codebook seed
+     om_orders: tuple = ()
+@@ -9010,4 +9018,46 @@
+ 
+ 
++_SIGN_TABLES: dict = {}
++
++
++def hostmem_sign_table(dim: int) -> torch.Tensor:
++    """(107) bf16 [dim // 16 * 2**HOSTMEM_SIGN_BITS, 16] fixed random signs from random.Random(107): row (i << bits) + c
++    holds the 16 signs that value c of chunk i picks."""
++    if dim not in _SIGN_TABLES:
++        rng = random.Random(107)
++        words = torch.tensor([rng.getrandbits(16) for _ in range(dim // 16 << HOSTMEM_SIGN_BITS)], dtype=torch.int64)
++        _SIGN_TABLES[dim] = (1 - 2 * ((words.unsqueeze(1) >> torch.arange(16)) & 1)).to(torch.bfloat16)
++    return _SIGN_TABLES[dim]
++
++
++def hostmem_signs(idx: torch.Tensor, spec, dim: int, canon: torch.Tensor | None = None) -> torch.Tensor:
++    """(107) [B, T, K, dim] bf16 signs (+/-1) of every position under each hashed head, computed on the CPU.
++
++    Head k hashes the window of hostmem_rows with its own multipliers (random.Random(107_000 + k), in [2**20, 2**31))
++    mod HOSTMEM_SIGN_PRIME; chunk i (HOSTMEM_SIGN_BITS bits) of that value picks signs 16 i .. 16 i + 15 from the fixed
++    table. Positions without a full window read +1. Exact int64 arithmetic (every sum stays below 2**49); causal, per-row
++    and stateless, so the training gather, its gradient and the scoring lookup apply identical signs."""
++    x = idx.detach().to("cpu").to(torch.int64)
++    if canon is not None:   # (97) the same canonical token ids as the rows
++        x = canon.to(torch.int64)[x]
++    b, t = x.shape
++    table, chunks, mask = hostmem_sign_table(dim), dim // 16, (1 << HOSTMEM_SIGN_BITS) - 1
++    shifts = torch.arange(chunks, dtype=torch.int64) * HOSTMEM_SIGN_BITS
++    base = torch.arange(chunks, dtype=torch.int64) << HOSTMEM_SIGN_BITS
++    out = torch.ones((b, t, len(spec), dim), dtype=torch.bfloat16)
++    for k, head in enumerate(spec):
++        order = len(head)
++        if t < order:
++            continue
++        rng = random.Random(107_000 + k)
++        mults = [rng.randrange(1 << 20, 1 << 31) for _ in range(order)]
++        h = mults[0] * x[:, order - 1:]
++        for j in range(1, order):
++            h = h + mults[j] * x[:, order - 1 - j:t - j]
++        sel = (((h % HOSTMEM_SIGN_PRIME).unsqueeze(-1) >> shifts) & mask) + base
++        out[:, order - 1:, k] = table[sel.view(-1)].view(b, t - order + 1, dim)
++    return out
++
++
+ def count_multipliers(order: int, seed: int):
+     """Two independent tuples of `order` random 31-bit multipliers (slot hash, tag hash) of one count order."""
+@@ -9536,4 +9586,6 @@
+         self.observes = bool(self.count_heads or self.n_om)
+         self.canon = None   # (97) set by main() when config.hostmem_canon
++        self.signed = config.hostmem_signed   # (107) context signs of the hashed heads, kept per batch until its push
++        self._signs: deque = deque()
+         self._host_rows = torch.zeros((e_, d_), dtype=torch.bfloat16)
+         c = HOSTMEM_CHUNK
+@@ -9562,5 +9614,5 @@
+                f"{[len(h) for h in self.spec]}, {self.count_heads} count heads (orders {list(config.count_orders)}, "
+                f"{sum(config.count_slots):,} slots), lr {self.lr0:.6f} x lrm, {HOSTMEM_STALENESS} steps stale, "
+-               f"in {self.dir}")
++               f"{'context signs (107), ' if self.signed else ''}in {self.dir}")
+         if self.n_om:
+             print0(f"output memory: orders {list(self.om_orders)}, rows {list(self.om_rows)} x {d_} "
+@@ -9628,4 +9680,8 @@
+         keys = keys.add_(self._head_offsets).view(-1)
+         torch.index_select(self._shadow, 0, keys, out=self._host_rows)
++        if self.signed:   # (107) the hashed heads' rows through their context signs; push signs the gradient alike
++            signs = hostmem_signs(cpu_inputs, self.spec, self.dim, self.canon)
++            self._host_rows.view(*signs.shape[:2], self.width, self.dim)[:, :, :self.n_hashed].mul_(signs)
++            self._signs.append(signs)
+         if self.n_om:
+             self._host_rows.view(*use.shape[:2], self.width, self.dim)[:, :, self.heads:].mul_(use.unsqueeze(-1))
+@@ -9660,4 +9716,7 @@
+             target.copy_(grad.reshape(self.entries, self.dim))
+         leaf.grad = None
++        if self.signed:   # (107) each hashed row's gradient through the signs batch `step` read it with
++            signs = self._signs.popleft()
++            target.view(*signs.shape[:2], self.width, self.dim)[:, :, :self.n_hashed].mul_(signs)
+         self._jobs.put((step, self._pending.popleft(), float(lrm)))
+ 
+@@ -10192,4 +10251,8 @@
+         # The tables are host-resident (HostEmbedding): gather on the CPU, then move the small [B, T, K*d] result.
+         parts = [table(rows[k]) for k, table in enumerate(self.hostmem[:rows.shape[0]])]
++        if c.hostmem_signed:   # (107) the context signs of the training gather
++            signs = hostmem_signs(idx, c.hostmem_spec, c.hostmem_dim,
++                                  self.hostmem_canon_ids.cpu() if c.hostmem_canon else None)
++            parts = [part * signs[:, :, k].to(part.dtype) for k, part in enumerate(parts)]
+         if c.count_orders:
+             # Count heads: look up each order's finished table; the (candidate token, count) key picks the learned row.
+@@ -10563,4 +10626,5 @@
+         om_seed=OM_SEED if OM_ORDERS and HOSTMEM_HEADS else 0,
+         hostmem_canon=CANON and bool(HOSTMEM_HEADS),
++        hostmem_signed=SIGNED and bool(HOSTMEM_HEADS),
+         om_code_seed=OM_CODE_SEED if OM_ORDERS and HOSTMEM_HEADS else 0,
+         doc_mask=DOC_MASK,

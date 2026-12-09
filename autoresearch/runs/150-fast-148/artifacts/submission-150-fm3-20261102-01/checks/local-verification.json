@@ -1,0 +1,17 @@
+{
+  "run_id": "150-fast-148",
+  "train_sha256": "aed3a332754a8ca05b37022d9c01793858b9b6427a8edd8c1b0c95089c10ad10",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "primitive_globals_compared": 430,
+  "cpu_decorator_fixture": true,
+  "checks": [
+    "source/env/upload SHA256",
+    "Python 3.11 syntax",
+    "model and training configuration equality",
+    "screen/diagnostic flags disabled",
+    "official static check",
+    "trusted CPU inference contract",
+    "active v2+prev store and FP8 host: causal, batch-independent, FP32, state-preserving"
+  ],
+  "limitations": "CPU eager checks only; no exact-package native launch or full store build/export/scoring."
+}

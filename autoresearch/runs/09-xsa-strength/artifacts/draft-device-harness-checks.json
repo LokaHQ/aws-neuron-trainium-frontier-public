@@ -1,0 +1,153 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-10-11T01:34:01.789844+00:00",
+  "scope": "Full B16/H8/T1024/D128 CPU stand-ins test harness orchestration only; no FP8, NKI compiler or device validation.",
+  "checks": [
+    "PM address/roundtrip",
+    "four full-shape gate/norm cases",
+    "actual custom wrapper gradients/tanh and unchanged BF16 projection dispatch",
+    "separate norm regimes",
+    "corrupt/nonfinite results rejected",
+    "global training RNG unchanged",
+    "integration before first real optimizer boundary"
+  ],
+  "cases": [
+    {
+      "name": "zero",
+      "errors": {
+        "merged": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0
+        },
+        "endpoint_merge": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0
+        },
+        "dy_ordinary": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0
+        },
+        "dv_ordinary": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0
+        },
+        "da_ordinary": {
+          "relative_l2": 2.5353304716136168e-08,
+          "scaled_max": 3.557806539283569e-08
+        }
+      },
+      "wall_seconds": 1.7713846179976827
+    },
+    {
+      "name": "unit",
+      "errors": {
+        "merged": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0
+        },
+        "endpoint_merge": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0
+        },
+        "dy_ordinary": {
+          "relative_l2": 0.0016451682817067129,
+          "scaled_max": 0.002930983223556436
+        },
+        "dv_ordinary": {
+          "relative_l2": 0.001659008990146845,
+          "scaled_max": 0.002637668816815318
+        },
+        "da_ordinary": {
+          "relative_l2": 2.5353304716136168e-08,
+          "scaled_max": 3.557806539283569e-08
+        }
+      },
+      "wall_seconds": 2.0737196789996233
+    },
+    {
+      "name": "mixed",
+      "errors": {
+        "merged": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0
+        },
+        "dy_ordinary": {
+          "relative_l2": 0.0016001178037601872,
+          "scaled_max": 0.002927787686114768
+        },
+        "dv_ordinary": {
+          "relative_l2": 0.0016580833328240854,
+          "scaled_max": 0.0021093834738521423
+        },
+        "da_ordinary": {
+          "relative_l2": 2.5353304716136168e-08,
+          "scaled_max": 3.557806539283569e-08
+        },
+        "wrapper_out": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0
+        },
+        "wrapper_dy": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0
+        },
+        "wrapper_dv": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0
+        },
+        "wrapper_raw_chain": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0
+        },
+        "analytic_gate_sum_max_absolute_error": 6.3954580582503695e-06
+      },
+      "wall_seconds": 2.8528164770032163
+    },
+    {
+      "name": "clamped",
+      "errors": {
+        "merged": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0
+        },
+        "dy_ordinary": {
+          "relative_l2": 0.001599013121978433,
+          "scaled_max": 0.002927787686114768
+        },
+        "dv_ordinary": {
+          "relative_l2": 0.001658186068527285,
+          "scaled_max": 0.0021093834738521423
+        },
+        "da_ordinary": {
+          "relative_l2": 2.5373955515206233e-08,
+          "scaled_max": 3.557806539283569e-08
+        },
+        "dy_zero": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0
+        },
+        "dv_zero": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0
+        },
+        "da_zero": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0
+        },
+        "dy_clamped": {
+          "relative_l2": 0.0004896424220569079,
+          "scaled_max": 0.0015683726329603863
+        },
+        "dv_clamped": {
+          "relative_l2": 0.0016575623920218046,
+          "scaled_max": 0.0028967785203177
+        },
+        "da_clamped": {
+          "relative_l2": 2.589213657789567e-08,
+          "scaled_max": 4.547302602684111e-08
+        }
+      },
+      "wall_seconds": 1.5128990309967776
+    }
+  ]
+}

@@ -1,0 +1,918 @@
+{
+  "checked_at_utc": "2026-10-13T15:40:12.142081+00:00",
+  "scope": "CPU only; no Neuron device, NKI kernel or compiled graph executed. FP8 MLP and residual-glue kernels are replaced by eager stand-ins of the same math (fp32).",
+  "source": {
+    "passed": true,
+    "change": "42-width1536-fast with four-expert top-1 MoE MLPs in the blocks of MOE_LAYERS",
+    "inference_identical_to_control": true,
+    "submission_static_warnings": [],
+    "control_train_sha256": "280ede52ae8dd43cf69259a7a5f1354f2dc88e10f7078c24848a3355f6a00080",
+    "train_sha256": "5ea07f2c2e5baa5afa6898e2b0ee07ab95fd1a5aa1cd0013162f854b12ba7be0",
+    "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+    "control_lines_changed_or_removed": 12,
+    "train_lines": 9402,
+    "touched_control_definitions": [
+      "<module>",
+      "Block.__init__",
+      "Block.forward_glue",
+      "GPT.init_weights",
+      "GPT.setup_optimizer",
+      "GPTConfig",
+      "MLP",
+      "MLP.__init__",
+      "MLP.eager_forward",
+      "MLP.train_forward",
+      "build_config",
+      "main",
+      "refresh_fp8_preps",
+      "remove_compiled_islands"
+    ],
+    "hunks": [
+      {
+        "control_lines": [
+          111,
+          110
+        ],
+        "train_lines": [
+          111,
+          130
+        ],
+        "kind": "insert"
+      },
+      {
+        "control_lines": [
+          264,
+          263
+        ],
+        "train_lines": [
+          284,
+          287
+        ],
+        "kind": "insert"
+      },
+      {
+        "control_lines": [
+          378,
+          377
+        ],
+        "train_lines": [
+          402,
+          427
+        ],
+        "kind": "insert"
+      },
+      {
+        "control_lines": [
+          382,
+          381
+        ],
+        "train_lines": [
+          432,
+          433
+        ],
+        "kind": "insert"
+      },
+      {
+        "control_lines": [
+          383,
+          383
+        ],
+        "train_lines": [
+          435,
+          435
+        ],
+        "kind": "replace"
+      },
+      {
+        "control_lines": [
+          385,
+          386
+        ],
+        "train_lines": [
+          437,
+          453
+        ],
+        "kind": "replace"
+      },
+      {
+        "control_lines": [
+          394,
+          393
+        ],
+        "train_lines": [
+          461,
+          462
+        ],
+        "kind": "insert"
+      },
+      {
+        "control_lines": [
+          395,
+          394
+        ],
+        "train_lines": [
+          464,
+          477
+        ],
+        "kind": "insert"
+      },
+      {
+        "control_lines": [
+          399,
+          398
+        ],
+        "train_lines": [
+          482,
+          483
+        ],
+        "kind": "insert"
+      },
+      {
+        "control_lines": [
+          3730,
+          3730
+        ],
+        "train_lines": [
+          3815,
+          3818
+        ],
+        "kind": "replace"
+      },
+      {
+        "control_lines": [
+          3734,
+          3735
+        ],
+        "train_lines": [
+          3822,
+          3824
+        ],
+        "kind": "replace"
+      },
+      {
+        "control_lines": [
+          3773,
+          3772
+        ],
+        "train_lines": [
+          3862,
+          4022
+        ],
+        "kind": "insert"
+      },
+      {
+        "control_lines": [
+          7154,
+          7154
+        ],
+        "train_lines": [
+          7404,
+          7404
+        ],
+        "kind": "replace"
+      },
+      {
+        "control_lines": [
+          7176,
+          7175
+        ],
+        "train_lines": [
+          7426,
+          7429
+        ],
+        "kind": "insert"
+      },
+      {
+        "control_lines": [
+          7242,
+          7241
+        ],
+        "train_lines": [
+          7496,
+          7497
+        ],
+        "kind": "insert"
+      },
+      {
+        "control_lines": [
+          7247,
+          7247
+        ],
+        "train_lines": [
+          7503,
+          7503
+        ],
+        "kind": "replace"
+      },
+      {
+        "control_lines": [
+          7252,
+          7252
+        ],
+        "train_lines": [
+          7508,
+          7508
+        ],
+        "kind": "replace"
+      },
+      {
+        "control_lines": [
+          7255,
+          7255
+        ],
+        "train_lines": [
+          7511,
+          7512
+        ],
+        "kind": "replace"
+      },
+      {
+        "control_lines": [
+          7281,
+          7280
+        ],
+        "train_lines": [
+          7538,
+          7548
+        ],
+        "kind": "insert"
+      },
+      {
+        "control_lines": [
+          7299,
+          7300
+        ],
+        "train_lines": [
+          7567,
+          7570
+        ],
+        "kind": "replace"
+      },
+      {
+        "control_lines": [
+          7321,
+          7320
+        ],
+        "train_lines": [
+          7591,
+          7591
+        ],
+        "kind": "insert"
+      },
+      {
+        "control_lines": [
+          7335,
+          7334
+        ],
+        "train_lines": [
+          7606,
+          7608
+        ],
+        "kind": "insert"
+      },
+      {
+        "control_lines": [
+          7545,
+          7544
+        ],
+        "train_lines": [
+          7819,
+          7819
+        ],
+        "kind": "insert"
+      },
+      {
+        "control_lines": [
+          7547,
+          7546
+        ],
+        "train_lines": [
+          7822,
+          7822
+        ],
+        "kind": "insert"
+      },
+      {
+        "control_lines": [
+          7572,
+          7571
+        ],
+        "train_lines": [
+          7848,
+          7850
+        ],
+        "kind": "insert"
+      },
+      {
+        "control_lines": [
+          9032,
+          9031
+        ],
+        "train_lines": [
+          9311,
+          9315
+        ],
+        "kind": "insert"
+      },
+      {
+        "control_lines": [
+          9101,
+          9100
+        ],
+        "train_lines": [
+          9385,
+          9386
+        ],
+        "kind": "insert"
+      }
+    ]
+  },
+  "config": {
+    "passed": true,
+    "config_identical_except_moe_fields": true,
+    "moe_fields": {
+      "moe_experts": 4,
+      "moe_capacity": 1.125,
+      "moe_layers": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17
+      ]
+    },
+    "dense_default_for_old_configs": true,
+    "capacity_rows_at_16x1024": 4608,
+    "constants": {
+      "MOE_EXPERTS": 4,
+      "MOE_LAYERS": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17
+      ],
+      "MOE_CAPACITY": 1.125,
+      "MOE_BALANCE_COEF": 0.01,
+      "MOE_ZLOSS_COEF": 0.001,
+      "MOE_ROUTER_STD": 0.003,
+      "ROUTER_LR": 3e-05,
+      "MOE_COMPILE": true,
+      "MUON_CHUNK_MAX_MULTIPLE": 4
+    },
+    "control_constants_unchanged": 85
+  },
+  "init": {
+    "passed": true,
+    "shared_parameters_bitwise_equal_to_control": 91,
+    "expert0_equals_control_mlp": true,
+    "moe_layers": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17
+    ],
+    "new_parameters": 63,
+    "extra_expert_w1_orthogonality_max_err": 7.152557373046875e-07,
+    "expert_w2_zero": true,
+    "experts_distinct": true,
+    "router_std": 0.003004522295668721,
+    "router_mean": 2.3776541638653725e-05,
+    "initial_logits_bitwise_equal_to_control": true,
+    "rng_note": "expert 0 is built like 42's dense MLP (same construction draws); the other experts and the routers use skip_init and are drawn after every 42 parameter in init_weights"
+  },
+  "routing_indices": {
+    "passed": true,
+    "tokens": 16384,
+    "experts": 4,
+    "capacity_rows": 5120,
+    "matches_int64_reference": true,
+    "maps_inverse": true,
+    "expert_batches_are_gathers": true,
+    "ties_to_lowest_index": true,
+    "prefix_operands_bf16_exact": true,
+    "slot_errors_zero": true,
+    "slot_error_stat_with_bf16_gemm_outputs": 0.0531005859375,
+    "scenarios": {
+      "balanced": {
+        "expert_loads": [
+          4137,
+          4087,
+          4039,
+          4121
+        ],
+        "dropped": 0,
+        "drop_fraction": 0.0,
+        "balance_loss": 1.000004768371582,
+        "zloss": 2.7134714126586914
+      },
+      "skewed": {
+        "expert_loads": [
+          16381,
+          0,
+          1,
+          2
+        ],
+        "dropped": 11261,
+        "drop_fraction": 0.68731689453125,
+        "balance_loss": 3.732567548751831,
+        "zloss": 19.298446655273438
+      },
+      "tied": {
+        "expert_loads": [
+          5428,
+          5513,
+          0,
+          5443
+        ],
+        "dropped": 1024,
+        "drop_fraction": 0.0625,
+        "balance_loss": 1.0192897319793701,
+        "zloss": 2.6984331607818604
+      }
+    }
+  },
+  "dispatch_emulation": {
+    "no_drop_vs_eager": {
+      "capacity_rows": 2048,
+      "forward_rel_err": 2.283699062663332e-07,
+      "grad_rel_err_max": 6.756470862170443e-07,
+      "grad_rel_err": {
+        "h": 5.407180292794538e-07,
+        "r": 0.0,
+        "router": 3.5576123298305085e-07,
+        "w1_0": 5.896983704629049e-07,
+        "w2_0": 5.791553197269414e-07,
+        "w1_1": 6.3156446671328e-07,
+        "w2_1": 6.756470862170443e-07,
+        "w1_2": 6.537484390270226e-07,
+        "w2_2": 6.424662480356594e-07,
+        "w1_3": 6.254885918841604e-07,
+        "w2_3": 5.291834495840822e-07
+      }
+    },
+    "capacity_drops": {
+      "capacity_rows": 256,
+      "expert_loads": [
+        488,
+        519,
+        530,
+        511
+      ],
+      "dropped_tokens": 1024,
+      "dropped_output_equals_residual": true,
+      "forward_rel_err": 3.806165104438887e-07,
+      "grad_rel_err_max": 7.07034622369087e-07
+    },
+    "deterministic_bitwise": true,
+    "op_audit": {
+      "backward_scatter_ops": [],
+      "forward_scatter_ops": [
+        "index_copy"
+      ],
+      "backward_ops": [
+        "add",
+        "cat",
+        "detach",
+        "expand",
+        "index_select",
+        "mean",
+        "mm",
+        "mul",
+        "new_zeros",
+        "ones_like",
+        "slice",
+        "sub",
+        "sum",
+        "t",
+        "unsqueeze"
+      ],
+      "forward_ops": [
+        "_to_copy",
+        "_unsafe_view",
+        "add",
+        "amax",
+        "arange",
+        "bitwise_and",
+        "bmm",
+        "cat",
+        "div",
+        "eq",
+        "exp",
+        "expand",
+        "full",
+        "ge",
+        "index_copy",
+        "index_select",
+        "logsumexp",
+        "lt",
+        "max",
+        "mean",
+        "mm",
+        "mul",
+        "new_zeros",
+        "ones",
+        "pow",
+        "relu",
+        "rsub",
+        "scalar_tensor",
+        "select",
+        "slice",
+        "stack",
+        "sub",
+        "sum",
+        "t",
+        "transpose",
+        "tril",
+        "unsqueeze",
+        "view",
+        "where",
+        "zeros_like"
+      ]
+    },
+    "aux_isolation": {
+      "output_bitwise_unchanged": true,
+      "residual_and_expert_grads_bitwise_unchanged": true,
+      "router_grad_changes": true,
+      "aux_only_router_grad_vs_explicit_aux_rel_err": 2.509520283448643e-07,
+      "aux_only_input_grad_vs_explicit_aux_rel_err": 2.2554208476217375e-07,
+      "semantics": "aux gradient is added to dL/dz (router logits) and flows to the router weight and to h2 through the logits, as if added to the loss"
+    },
+    "passed": true,
+    "tokens": 2048,
+    "tolerance_rel": 0.0001
+  },
+  "block_glue_emulation": {
+    "passed": true,
+    "layer": 1,
+    "tokens": 2048,
+    "forward_rel_err": 1.3488917505377583e-07,
+    "grad_rel_err_max": 9.88911624807395e-07,
+    "parameters_compared": 12
+  },
+  "optimizer": {
+    "router_group": {
+      "params": 9,
+      "lr": 3e-05,
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "weight_decay": 0.0
+    },
+    "anvil_units": {
+      "1536x1536": 38,
+      "1536x4608": 46,
+      "4608x1536": 46
+    },
+    "other_adamw_groups_unchanged": true,
+    "moe_plan": {
+      "chunks": 59,
+      "chunk_elements": 14155776,
+      "multiple": 2,
+      "matrices": 130,
+      "tail_pad_elements": 4718592,
+      "layout": [
+        [
+          "1536x4608",
+          2
+        ],
+        [
+          "1536x4608",
+          2
+        ],
+        [
+          "1536x4608",
+          2
+        ],
+        [
+          "1536x4608",
+          2
+        ],
+        [
+          "1536x4608",
+          2
+        ],
+        [
+          "1536x4608",
+          2
+        ],
+        [
+          "1536x4608",
+          2
+        ],
+        [
+          "1536x4608",
+          2
+        ],
+        [
+          "1536x4608",
+          2
+        ],
+        [
+          "1536x4608",
+          2
+        ],
+        [
+          "1536x4608",
+          2
+        ],
+        [
+          "1536x4608",
+          2
+        ],
+        [
+          "1536x4608",
+          2
+        ],
+        [
+          "1536x4608",
+          2
+        ],
+        [
+          "1536x4608",
+          2
+        ],
+        [
+          "1536x4608",
+          2
+        ],
+        [
+          "1536x4608",
+          2
+        ],
+        [
+          "1536x4608",
+          2
+        ],
+        [
+          "1536x4608",
+          2
+        ],
+        [
+          "1536x4608",
+          2
+        ],
+        [
+          "1536x4608",
+          2
+        ],
+        [
+          "1536x4608",
+          2
+        ],
+        [
+          "1536x4608",
+          2
+        ],
+        [
+          "4608x1536",
+          2
+        ],
+        [
+          "4608x1536",
+          2
+        ],
+        [
+          "4608x1536",
+          2
+        ],
+        [
+          "4608x1536",
+          2
+        ],
+        [
+          "4608x1536",
+          2
+        ],
+        [
+          "4608x1536",
+          2
+        ],
+        [
+          "4608x1536",
+          2
+        ],
+        [
+          "4608x1536",
+          2
+        ],
+        [
+          "4608x1536",
+          2
+        ],
+        [
+          "4608x1536",
+          2
+        ],
+        [
+          "4608x1536",
+          2
+        ],
+        [
+          "4608x1536",
+          2
+        ],
+        [
+          "4608x1536",
+          2
+        ],
+        [
+          "4608x1536",
+          2
+        ],
+        [
+          "4608x1536",
+          2
+        ],
+        [
+          "4608x1536",
+          2
+        ],
+        [
+          "4608x1536",
+          2
+        ],
+        [
+          "4608x1536",
+          2
+        ],
+        [
+          "4608x1536",
+          2
+        ],
+        [
+          "4608x1536",
+          2
+        ],
+        [
+          "4608x1536",
+          2
+        ],
+        [
+          "4608x1536",
+          2
+        ],
+        [
+          "4608x1536",
+          2
+        ],
+        [
+          "1536x1536",
+          2
+        ],
+        [
+          "1536x1536",
+          2
+        ],
+        [
+          "1536x1536",
+          2
+        ],
+        [
+          "1536x1536",
+          2
+        ],
+        [
+          "1536x1536",
+          2
+        ],
+        [
+          "1536x1536",
+          2
+        ],
+        [
+          "1536x1536",
+          2
+        ],
+        [
+          "1536x1536",
+          2
+        ],
+        [
+          "1536x1536",
+          2
+        ],
+        [
+          "1536x1536",
+          4
+        ],
+        [
+          "1536x1536",
+          6
+        ],
+        [
+          "1536x1536",
+          6
+        ],
+        [
+          "1536x1536",
+          4
+        ]
+      ],
+      "rank0_owner": {
+        "unit": [
+          1536,
+          4608
+        ],
+        "matrices": 2
+      }
+    },
+    "dense_plan": {
+      "chunks": 64,
+      "chunk_elements": 7077888,
+      "matches_control_order": true
+    },
+    "packed_sync_step_smoke": {
+      "muon_grads_in_packed_views": true,
+      "matrices_with_gradient": 130,
+      "small_group_grads_kept": 17,
+      "reduce_scatter_input_elements": 905969664,
+      "owner_master_max_update": 0.000881195068359375,
+      "note": "stand-in collectives (rank 0 of 64); not device evidence"
+    },
+    "memory_bytes": {
+      "muon_live_fp32": 3340763136,
+      "muon_grads_buf_fp32": 3623878656,
+      "owner_state_fp32": 226492416,
+      "control_muon_live_fp32": 1811939328,
+      "control_muon_grads_buf_fp32": 1811939328,
+      "control_owner_state_fp32": 113246208
+    },
+    "passed": true
+  },
+  "memory": {
+    "parameters": 1182850610,
+    "control_parameters": 800589362,
+    "expert_parameters": 509607936,
+    "router_parameters": 55296,
+    "active_parameters_per_token": 800644658,
+    "moe_layers": 9,
+    "training_mlp_rows_vs_dense": 1.125,
+    "estimates_per_rank_MiB_vs_42": {
+      "persistent_extra": 3658,
+      "muon_live_extra": 1458,
+      "muon_grads_buf_extra": 1728,
+      "saved_activation_extra": 929,
+      "end_of_forward_extra": 4587,
+      "per_layer_saved_MiB": {
+        "dense": 48,
+        "moe": 151
+      }
+    },
+    "basis": "analytic from shapes and the chunk plan. 42's own peak is 23.71 GiB of 24 per core (sysfs high-water mark), so this is a lower bound on the new peak; allocator, compiler scratchpad and fragmentation unmeasured."
+  },
+  "eager_eval": {
+    "passed": true,
+    "causal_max_abs_diff": 0.0,
+    "changed_position": 64,
+    "batch_independence_max_abs_diff": 1.6391277313232422e-07,
+    "batch_independent_routing": true,
+    "deterministic_bitwise": true,
+    "routed_tokens_per_expert_all_layers": [
+      795,
+      903,
+      916,
+      842
+    ],
+    "teardown_leaves_no_drop_path_only": true,
+    "returned_loss_equals_cross_entropy": true
+  },
+  "checkpoint": {
+    "passed": true,
+    "max_abs_logit_diff": 0.0,
+    "router_logit_effect": 0.09263764321804047,
+    "checkpoint_bytes": 4731442755,
+    "param_count": 1182850610,
+    "non_param_bytes": 40315,
+    "allowance_bytes": 1073741824,
+    "within_cap": true,
+    "dense_checkpoint_loads_with_defaults": true
+  },
+  "timing_seconds": {
+    "source": 0.5,
+    "config": 0.0,
+    "init": 2.0,
+    "routing_indices": 0.5,
+    "dispatch_emulation": 3.3,
+    "block_glue_emulation": 2.2,
+    "optimizer": 45.4,
+    "eager_eval": 4.1,
+    "checkpoint": 38.3,
+    "total": 132.3
+  },
+  "cpu_threads": 8
+}

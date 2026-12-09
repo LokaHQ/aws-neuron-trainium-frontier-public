@@ -1,0 +1,137 @@
+{
+  "attempt_id": "capture-01",
+  "kind": "unscored capture (support/flag_bisect.py; save_checkpoint disabled); 120 updates at device batch 16",
+  "run_at_utc": "2026-10-14T10:59:43Z to 11:03:33Z",
+  "log": "/mnt/frontier-data/frontier-attempts/49-fast16/capture-01/train.log",
+  "log_sha256": "4d5fe3c32ca5d343619d6e2c415fb9361fd6d7565a208cd7febd8cd097a2c086",
+  "gates": {
+    "update20_loss_within_0.01_of_33": false,
+    "update100_loss_within_0.02_of_33": false,
+    "mean_step_below_0.345_s": false,
+    "no_errors_other_than_the_capture_exit": true
+  },
+  "losses_and_steps": [
+    {
+      "update": 0,
+      "loss": 10.3971,
+      "loss_33": 10.3971,
+      "dt_s": 143.0,
+      "dt_33_s": 156.87
+    },
+    {
+      "update": 1,
+      "loss": 10.367,
+      "loss_33": 10.367,
+      "dt_s": 0.42,
+      "dt_33_s": 0.42
+    },
+    {
+      "update": 2,
+      "loss": 10.2989,
+      "loss_33": 10.2989,
+      "dt_s": 0.35,
+      "dt_33_s": 0.35
+    },
+    {
+      "update": 3,
+      "loss": 10.1512,
+      "loss_33": 10.1509,
+      "dt_s": 0.36,
+      "dt_33_s": 0.36
+    },
+    {
+      "update": 4,
+      "loss": 9.8528,
+      "loss_33": 9.8561,
+      "dt_s": 0.35,
+      "dt_33_s": 0.34
+    },
+    {
+      "update": 10,
+      "loss": 8.7232,
+      "loss_33": 8.1829,
+      "dt_s": 0.36,
+      "dt_33_s": 0.36
+    },
+    {
+      "update": 20,
+      "loss": 8.0537,
+      "loss_33": 6.7296,
+      "dt_s": 0.35,
+      "dt_33_s": 0.34
+    },
+    {
+      "update": 30,
+      "loss": 7.1594,
+      "loss_33": 6.0179,
+      "dt_s": 0.35,
+      "dt_33_s": 0.35
+    },
+    {
+      "update": 40,
+      "loss": 6.3697,
+      "loss_33": 5.4675,
+      "dt_s": 0.36,
+      "dt_33_s": 0.34
+    },
+    {
+      "update": 50,
+      "loss": 5.8322,
+      "loss_33": 5.1524,
+      "dt_s": 0.37,
+      "dt_33_s": 0.35
+    },
+    {
+      "update": 60,
+      "loss": 5.3352,
+      "loss_33": 4.8229,
+      "dt_s": 0.36,
+      "dt_33_s": 0.35
+    },
+    {
+      "update": 70,
+      "loss": 5.0138,
+      "loss_33": 4.5861,
+      "dt_s": 0.37,
+      "dt_33_s": 0.36
+    },
+    {
+      "update": 80,
+      "loss": 4.7667,
+      "loss_33": 4.3779,
+      "dt_s": 0.35,
+      "dt_33_s": 0.36
+    },
+    {
+      "update": 90,
+      "loss": 4.5741,
+      "loss_33": 4.2266,
+      "dt_s": 0.37,
+      "dt_33_s": 0.37
+    },
+    {
+      "update": 100,
+      "loss": 4.4253,
+      "loss_33": 4.0998,
+      "dt_s": 0.35,
+      "dt_33_s": 0.36
+    },
+    {
+      "update": 110,
+      "loss": 4.2063,
+      "loss_33": 3.9192,
+      "dt_s": 0.35,
+      "dt_33_s": 0.36
+    }
+  ],
+  "mean_step_updates_50_119": {
+    "49": 0.36,
+    "33_probe": 0.3586
+  },
+  "errors": {
+    "tracebacks": 65,
+    "all_tracebacks_are_the_capture_exit": true,
+    "note": "Every rank ends with RuntimeError 'No tail EMA samples; refuse an unaveraged result', the designed exit of a capture that stops before the late-EMA window, plus torchrun's ChildFailedError summary. The chain's first gate counted these as errors; that did not change the verdict, which the loss and step gates decided."
+  },
+  "verdict": "failed: early depth-16 instability pattern (loss 8.72 at update 10 and 8.05 at 20 vs 33's clean 6.73 at 20) and no speed-up (0.360 s vs 33's 0.345 s); probe not launched"
+}

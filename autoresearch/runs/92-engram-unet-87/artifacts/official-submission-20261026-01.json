@@ -1,0 +1,53 @@
+{
+  "run_id": "92-engram-unet-87",
+  "attempt_id": "official-20261026-01",
+  "source_sha256": "0eb640c3eb530e37b1b09cb228866b3875c2622d6b2c0a9a401b09b09767fe7f",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "submission_id": "sub-ffee0d51",
+  "status": "SCORED (BPB reported; CORE not yet reported)",
+  "status_note": "the collaborator reported the portal's val_bpb in the Claude Code session at about 2026-10-26T14:22Z. The board lists only each team's best entry; at API lastUpdated 2026-10-26T14:13:57.335152Z it still lists 75 (sub-b34e061a-rq1, 0.149002).",
+  "reported_at_utc": "2026-10-26T09:11:32+00:00",
+  "authorization": "the collaborator asked for the upload packages of 99 and 92 on 2026-10-25, submitted 92 through the portal and reported the ID in the Claude Code session on 2026-10-26.",
+  "provenance": "Submission ID as reported by the collaborator. The portal was not viewed from this server and the uploaded file's hash was not reported; the prepared archive below is the package the collaborator was given for the upload.",
+  "archive": {
+    "path": "autoresearch/runs/92-engram-unet-87/artifacts/submission-20261025-01.zip",
+    "bytes": 112974,
+    "sha256": "a429e9e4cbff5809a7e8622cb0e2838db7f1338c28f2db1b203a6b0cb3f915d6"
+  },
+  "package_receipt": "autoresearch/runs/92-engram-unet-87/artifacts/queue-package-20261025-01.json",
+  "local_result": {
+    "attempt": "autoresearch/runs/92-engram-unet-87/out/full/full-14400-01",
+    "val_bpb": 0.7152222220988067,
+    "core": 0.2998467201860993
+  },
+  "expectation": {
+    "board": "API 2026-10-26T08:53:21Z: composite = 0.981431911*BPB - 1.447862275*CORE - 0.128216503; ours (75) 0.149002, fifth 0.148154, fourth 0.131058",
+    "expected_official_composite": {
+      "old_offsets": 0.145,
+      "with_99_offsets": 0.1471
+    },
+    "p_beat_75": {
+      "old_offsets": 0.72,
+      "with_99_offsets": 0.61
+    },
+    "p_fifth": {
+      "old_offsets": 0.68,
+      "with_99_offsets": 0.56
+    },
+    "source": "autoresearch/runs/00-baseline/artifacts/candidates-2026-10-22.md (update for API 2026-10-26 08:53:21Z)"
+  },
+  "leaderboard_mapping": "Not added to graph/leaderboard.json: the runner requires a mapped submission to point at a recorded run budget, and 92 has no ledger row yet.",
+  "official_result": {
+    "val_bpb": 0.7151,
+    "val_bpb_precision": "four decimals, as reported",
+    "core": null,
+    "composite": null,
+    "reported_by": "the collaborator (portal), Claude Code session, 2026-10-26 ~14:22Z",
+    "official_minus_local_bpb": -0.00012,
+    "board_observation": "If 92's composite is already on the board, it is at least 0.149002 (75 still listed), so its official CORE is at most 0.29326, at least 0.0066 below local 0.29985. Not established: the portal may post CORE after BPB.",
+    "board_observation_20261026T2025Z": "Run 103 (sub-2a469d4b) is now our board entry at composite 0.140303. If 92 is scored, its composite is at least that, so its official CORE is at most 0.2993 at BPB 0.7151; the 0.29326 bound above holds only if 92 had been scored by 14:49:30Z."
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "checked_at_utc": "2026-10-13T09:02:33.284751+00:00",
+  "scope": "CPU only; no Neuron device, NKI kernel or compiled island executed",
+  "source": {
+    "change": "33-bigram-ve at DEPTH 19 and N_EMBD 1536 with width-1536 kernel fixes and 27-depth24-fast's Muon chunk search (CHANGES in this script)",
+    "replacements": 63,
+    "inference_identical_to_control": true,
+    "control_train_sha256": "68b55adb9e7f8bda1113bf8559457a27c2fe9d1f619faa5e16cbabe4c5bf8f98",
+    "train_sha256": "92954a7c8a3f299e6f1a7ba0e64e5507a082a95d679de198bc3fb237a59de25f",
+    "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+  },
+  "model": {
+    "passed": true,
+    "config_differs_only_in_depth_heads_width": true,
+    "parameters": {
+      "total": 800589362,
+      "tables": 352321536,
+      "non_table": 448267826
+    },
+    "control_parameters": {
+      "total": 402654252,
+      "tables": 234881024,
+      "non_table": 167773228
+    },
+    "init_loss": 10.40038013458252,
+    "params_without_grad_at_init": [],
+    "adamw_lr_ratio_vs_control": [
+      0.8164965809277261,
+      0.816496580927726,
+      0.8164965809277261,
+      1.0,
+      1.0
+    ],
+    "matrix_units": [
+      [
+        1536,
+        1536
+      ],
+      [
+        1536,
+        4608
+      ],
+      [
+        4608,
+        1536
+      ]
+    ],
+    "orthogonalized_matrices": 114,
+    "packed_chunks": 64,
+    "packed_chunk_elements": 7077888,
+    "grad_shard_dtype": "torch.float32",
+    "packed_tables": 7
+  },
+  "checkpoint": {
+    "passed": true,
+    "max_abs_logit_diff": 0.0,
+    "checkpoint_bytes": 3202381072,
+    "param_count": 800589362,
+    "non_param_bytes": 23624
+  }
+}

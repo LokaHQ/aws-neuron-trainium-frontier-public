@@ -1,0 +1,62 @@
+{
+  "run_id": "100-nativelay-backout-99",
+  "submission_id": "sub-64405c73",
+  "status": "SCORED",
+  "observed_at_utc": "2026-10-25T21:25:29.831Z",
+  "portal_submitted_display": "10/25/26, 5:10 PM Europe/local time",
+  "portal_url": "https://d3n62br6wsx257.cloudfront.net/",
+  "message": "Submitted sub-64405c73 — pipeline triggered; My Submissions confirms EXECUTING after REVIEWING and QUEUED.",
+  "authorization": "the user explicitly ordered: Bro let's submit the new 100 run on the leaderboard !",
+  "source_sha256": "67b4275f44f7806e64f330bc4b4183b5e36dbb119a9bb0134fd20d2dc2ce401b",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "files": {
+    "train.py": {
+      "sha256": "67b4275f44f7806e64f330bc4b4183b5e36dbb119a9bb0134fd20d2dc2ce401b",
+      "bytes": 813198
+    },
+    "inference.py": {
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "bytes": 3253
+    }
+  },
+  "package": {
+    "path": "autoresearch/runs/100-nativelay-backout-99/artifacts/submission-20261025-01.zip",
+    "bytes": 177194,
+    "sha256": "e200d2bff10da8f9984ab42e0cac422b682372a76976d1a7d4bd41832180cb38"
+  },
+  "preparation": "runs/100-nativelay-backout-99/artifacts/official-20261025-01.json",
+  "source_changes": "None: exact canonical source and full-14400-01 server preflight source.",
+  "status_history": [
+    "UPLOAD_PENDING",
+    "REVIEWING",
+    "QUEUED",
+    "EXECUTING",
+    "SCORED"
+  ],
+  "val_bpb": 0.7351616692938954,
+  "core": 0.25085650394192743,
+  "limitations": "Local full run and both pinned scorers complete; full checkpoint local/UI handoff pending. Official per-task scores and retraining timing not exposed.",
+  "verification": {
+    "check_layout100_cpu": "PASS; 34 checks",
+    "submission_cpu_contract": "PASS; nonzero backout/host/OM fixture, FP32, causality, statelessness, batch independence, worker metadata",
+    "prepare_check": "PASS",
+    "server_preflight_source_hashes": "PASS; read-only SSM export with per-file size/SHA verification",
+    "make_autoresearch_check": "PASS after graph refresh; initial stale-graph and report-link validation failures repaired",
+    "make_lint": "PASS",
+    "make_check": "PASS",
+    "report_evidence_links": "PASS; autoresearch runner validation",
+    "rendered_execution_screenshot": "PASS; visually inspected"
+  },
+  "monitoring": {
+    "automation_id": "watch-run-100-for-execution",
+    "interval_minutes": 5,
+    "stop_condition": "EXECUTING or terminal status",
+    "user_order": "Extend twenty-minute watch until execution, even if queue takes much longer.",
+    "status": "PAUSED",
+    "outcome": "EXECUTING visibly confirmed; queue watch completed and heartbeat paused",
+    "evidence": "runs/100-nativelay-backout-99/artifacts/official-monitor-20261025-01.json",
+    "elapsed_seconds": 148.743
+  },
+  "result_evidence": "runs/100-nativelay-backout-99/artifacts/official-result-20261025-01.json"
+}

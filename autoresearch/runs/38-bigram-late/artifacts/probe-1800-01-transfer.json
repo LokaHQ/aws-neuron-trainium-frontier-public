@@ -1,0 +1,340 @@
+{
+  "run_id": "38-bigram-late",
+  "attempt_id": "probe-1800-01",
+  "stage": "probe",
+  "instance_id": "i-REDACTED",
+  "server_checkout": "/home/ubuntu/aws-neuron-trainium-frontier",
+  "server_commit": "9888fe942415d7ee88a376c1489ed9f279bb17d7",
+  "exported_at_utc": "2026-10-13T05:54:39.274684+00:00",
+  "archive": {
+    "name": "probe-1800-01.tar.gz",
+    "bytes": 1501185578,
+    "sha256": "2a2fb5033e01df4a77b3236b4cf7245118f725c7e66ffeb82f4938c948c1821a"
+  },
+  "verified_at_utc": "2026-10-13T05:55:10.165780+00:00",
+  "transport": "Eight same-host loopback HTTP streams (127.0.0.1:17106-17113) served by the existing ssm_transfer_server.py on the instance itself; no SSM port-forwarding sessions were needed because this session runs on the server and the receiving checkout is the server checkout.",
+  "local_run_path": "autoresearch/runs/38-bigram-late",
+  "files": [
+    {
+      "path": "autoresearch/core-bundle.json",
+      "bytes": 828,
+      "sha256": "7db9bb10f0ff53f7da65ecb577b5633a732f2ecea8320460c75973ac4baf849c",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/server-records/autoresearch/core-bundle.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/artifacts/experiment-plan.json",
+      "bytes": 7269,
+      "sha256": "eca5cf7760081014c9331b705622b28c70bb6ebdcbb7d371b51456cc4523906a",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/server-records/autoresearch/runs/38-bigram-late/artifacts/experiment-plan.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/artifacts/local-checks.json",
+      "bytes": 1054,
+      "sha256": "82166a91487f896226419682b71b5d6fb9646d94e3fd2f62acbe6521eaf92b47",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/server-records/autoresearch/runs/38-bigram-late/artifacts/local-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/server-records/autoresearch/runs/38-bigram-late/inference.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/metrics.json",
+      "bytes": 205,
+      "sha256": "cda8b64ded8886232f3d155bc65416887d4cafd7b61ef33a1e3ba17f3fac8f33",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/server-records/autoresearch/runs/38-bigram-late/metrics.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/core-driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/core-driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/core-provenance.json",
+      "bytes": 1516,
+      "sha256": "7ff93ea282368b051829c7cc32d609e6d4813f4c737e7b8129629f1bd9d2c9e0",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/core-provenance.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/core-status.json",
+      "bytes": 101,
+      "sha256": "0cf638273c0cb457a789353f22c6dbb46261a8da13faff28edb238469c7299d3",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/core-status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/core.json",
+      "bytes": 2040,
+      "sha256": "cabaa76b81285aca146ad42da9e7b7edf6dbfebad0edc0ba79814dee93096956",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/core.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/core.log",
+      "bytes": 80953,
+      "sha256": "00924cb26f374d068e8299b8c24724ba6436911dcb02faa444c882b0905ce9d9",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/core.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "c4e9e35c04cc560ef12a4c865f4d10a209f6a184c212bc23e6faed514ecbb0ff",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/eval-public.log",
+      "bytes": 2254,
+      "sha256": "87ee3c4507e5040406c589f3ead94191063990d9bdaad3c9a9e32382e622a12d",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/eval-public.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/executed-control.sh",
+      "bytes": 4974,
+      "sha256": "655cb44c641c79fa34c3ff5d24f456a45863365ecab879508a399fffd832c7f2",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/final.pt",
+      "bytes": 1610637772,
+      "sha256": "459c526ae54e15e39e3a19444eeb91dc4fe1ff845288b3b04d49502201cd5d24",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/final.pt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/preflight.log",
+      "bytes": 5161,
+      "sha256": "b40e0d692b52a28ec42e942b20be11ea69d748bd3b14e77e3a3abcfe51982e9b",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/runtime-deps/tiktoken/__init__.py",
+      "bytes": 346,
+      "sha256": "3feb6a819185a05dc4112d0a826f16c92079eda97dd54b0982fb196ffce06f11",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/runtime-deps/tiktoken/__init__.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/runtime-deps/tiktoken/_educational.py",
+      "bytes": 8229,
+      "sha256": "4d414ea7c43dd568eb4ef18a842344cab86dbdaf365257a75df84fcbdcd2ed54",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/runtime-deps/tiktoken/_educational.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 3442848,
+      "sha256": "5f34748b2afcbb453d39a57ed12a53873f3ba4bfe4737f549456bcbdbcafb3fc",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/runtime-deps/tiktoken/core.py",
+      "bytes": 17601,
+      "sha256": "3c136f06b05992855dc329216dfa1fa5b6718cccd3d79f658262de8f871f45f0",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/runtime-deps/tiktoken/core.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/runtime-deps/tiktoken/load.py",
+      "bytes": 5887,
+      "sha256": "43c3cfb29dc48a74e70e0c85bb01cfd96a3de069a98de8778ccab7f72a2836cc",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/runtime-deps/tiktoken/load.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/runtime-deps/tiktoken/model.py",
+      "bytes": 4061,
+      "sha256": "779ee48b1b24b08bfa5444a77558ef9860518fc2eb485180c14095e7166dc519",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/runtime-deps/tiktoken/model.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/runtime-deps/tiktoken/py.typed",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/runtime-deps/tiktoken/py.typed",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/runtime-deps/tiktoken/registry.py",
+      "bytes": 3256,
+      "sha256": "edf92d65b27529c9bcb15c968047c8cbe6717d4bdc5eea4b50d5ca3df486c105",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/runtime-deps/tiktoken/registry.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "bytes": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "bytes": 6669,
+      "sha256": "d7f56e95481c32409b7159ed5e12b15176b82d36b680d17bd66c1350d6b59364",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "bytes": 1577,
+      "sha256": "aa52f6faae4417fa93a76040d1aa37613dc790cec8e63ebdacb478d3ef0ae4c5",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "bytes": 113,
+      "sha256": "a1480a2dc12a7f86f750de7133b0492aeecb253448c1098ffde146e52cc119a4",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "bytes": 1078,
+      "sha256": "418cb499b436128d653d79941333a5437b7be2ea9213dcc2f04d15d5d2c51d86",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "bytes": 22,
+      "sha256": "e781b931c7909ee0fb117be9ee3cc6c430daa40d623b0b21efb8e108df562a47",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/runtime-deps/tiktoken_ext/openai_public.py",
+      "bytes": 5613,
+      "sha256": "954392738e60d0fb6dca1dad80872efc47c8e2733babecbbf0a23970ed66c2cb",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/runtime-deps/tiktoken_ext/openai_public.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/status.json",
+      "bytes": 101,
+      "sha256": "46be9e7d40a3b2d2cc271a3059181add031f66032554025fed068bb8f201e4c7",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/steps.log",
+      "bytes": 24670,
+      "sha256": "08e7591df8b5e412f585605ce3c5e3007219b85dd090f668c21b229853a919f2",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/train.log",
+      "bytes": 145843,
+      "sha256": "161f5830add7c3ff746645ebe4e10d5ab742203ce2b6d3225561f1325a271890",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "47e2bc69cc3fd55144fd2a48b3c6fadcf223c2f6014adc86d5d9f58f5d7fa464",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/training-finished.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "e7273eba31c69ceec29eecf6bb1a9d219c9547b5755de007d1e10d4c56db4f0b",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/report.md",
+      "bytes": 1563,
+      "sha256": "b2753eb681f0eae39087978cf569438c8e35c1cd699c7056fd2683fb851d1823",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/server-records/autoresearch/runs/38-bigram-late/report.md",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/support/check_candidate.py",
+      "bytes": 7053,
+      "sha256": "4cadb05b2ab634035017ca8b188ff3c02b6b03cc12655b38c979936eeab56bcf",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/server-records/autoresearch/runs/38-bigram-late/support/check_candidate.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/support/evaluate_core.sh",
+      "bytes": 3461,
+      "sha256": "b75656159768f36244e99b1f83849485227958d7212020216afdd5b96f73f66e",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/server-records/autoresearch/runs/38-bigram-late/support/evaluate_core.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/support/plot_training.py",
+      "bytes": 5011,
+      "sha256": "c09d443fa3db90c82026311bd1c1f933361c3dce08e1f0b52c61fb943be66e0e",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/server-records/autoresearch/runs/38-bigram-late/support/plot_training.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/support/run_control.sh",
+      "bytes": 4974,
+      "sha256": "655cb44c641c79fa34c3ff5d24f456a45863365ecab879508a399fffd832c7f2",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/server-records/autoresearch/runs/38-bigram-late/support/run_control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/support/verify_corpus.py",
+      "bytes": 2618,
+      "sha256": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/server-records/autoresearch/runs/38-bigram-late/support/verify_corpus.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/38-bigram-late/train.py",
+      "bytes": 414625,
+      "sha256": "7f9ff56f144f8aeb1b473b3ab0151c0780f3379b1d02bd82aff2a895e3bfab23",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/server-records/autoresearch/runs/38-bigram-late/train.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs.jsonl",
+      "bytes": 201680,
+      "sha256": "32c4884c9b330eae421c7b414c48a24163886a591024988b2145416ec4b25c10",
+      "local_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/server-records/autoresearch/runs.jsonl",
+      "verified": true
+    }
+  ],
+  "server_copies_retained": true,
+  "ui_verification": "pending",
+  "reconciliation": "Divergent report/config/derived metrics and server ledger preserved in per-attempt server-records; local canonical records are updated from verified outputs.",
+  "receiving_checkout": "/home/ubuntu/aws-neuron-trainium-frontier (server checkout; out/ symlinks to /mnt/frontier-data/frontier-attempts)",
+  "off_server_copy": "pending: no laptop checkout reachable from this session; export retained at /mnt/frontier-data/frontier-exports/38-bigram-late-probe-1800-01-handoff-01 for a later SSM receive",
+  "export_directory": "/mnt/frontier-data/frontier-exports/38-bigram-late-probe-1800-01-handoff-01"
+}

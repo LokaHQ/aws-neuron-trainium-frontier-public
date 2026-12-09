@@ -1,0 +1,594 @@
+{
+  "run_id": "13-narrow-qk",
+  "attempt_id": "eval-repair-01",
+  "stage": "probe",
+  "instance_id": "i-REDACTED",
+  "server_checkout": "/home/ubuntu/aws-neuron-trainium-frontier",
+  "server_commit": "8248c5542cd9752b37f4bab9c1a1738cf4845e6f",
+  "exported_at_utc": "2026-10-11T05:29:37.990780+00:00",
+  "archive": {
+    "name": "eval-repair-01.tar.gz",
+    "bytes": 1723132,
+    "sha256": "246abd2e6713a175c751fb7cd3f282dab561727f914781c282e9f6376cbf68db"
+  },
+  "verified_at_utc": "2026-10-11T05:29:55.931767+00:00",
+  "transport": "Eight loopback HTTP streams through authenticated AWS SSM port-forwarding sessions.",
+  "local_run_path": "autoresearch/runs/13-narrow-qk",
+  "files": [
+    {
+      "path": "autoresearch/core-bundle.json",
+      "bytes": 828,
+      "sha256": "7db9bb10f0ff53f7da65ecb577b5633a732f2ecea8320460c75973ac4baf849c",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/core-bundle.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/artifacts/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/artifacts/.gitkeep",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/artifacts/device-harness-checks.json",
+      "bytes": 6784,
+      "sha256": "fae17fa125b17e8f25bc92637ac69d8c86c15cfaeef14cbdb9256de29311a358",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/artifacts/device-harness-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/artifacts/device-parity-observation.json",
+      "bytes": 6982,
+      "sha256": "a1c3a4eb2c05fd6ebfd6e90b8ecf133d96791d7cda1719822b9a908cd1d3715d",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/artifacts/device-parity-observation.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/artifacts/draft-checks.json",
+      "bytes": 2062,
+      "sha256": "a92b98d2d2f180e397625ccb3728af4a1e8d7ca2c78ecdd656db7faed5c7ecfb",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/artifacts/draft-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/artifacts/draft-device-harness-checks.json",
+      "bytes": 6784,
+      "sha256": "874e420526a28099c2693007f0a6a94ff2e3356a2aa8fecf03ebb6ccc82f122d",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/artifacts/draft-device-harness-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/artifacts/eval-repair-01-cpu-checks.json",
+      "bytes": 724,
+      "sha256": "17958f56f620f2b3c13ab64ee4589345348569585e71a0c21d0400151d47cdbc",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/artifacts/eval-repair-01-cpu-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/artifacts/eval-repair-01-plan.json",
+      "bytes": 3204,
+      "sha256": "9dab2c9366f01147c8ff42d9a527223dccd3418d599be9dedc54fd5a7533f1b2",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/artifacts/eval-repair-01-plan.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/artifacts/execution.json",
+      "bytes": 1616,
+      "sha256": "a19a231af0281c46318805cc7776adb553c64f81c2abacfd7b393b71a27134da",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/artifacts/execution.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/artifacts/experiment-plan.json",
+      "bytes": 23025,
+      "sha256": "b35c74e415dadc12f910803d8a4624dae8560f5abed833cdd1336bdc6be407d1",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/artifacts/experiment-plan.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/artifacts/local-checks.json",
+      "bytes": 2431,
+      "sha256": "acf77c5306bd5f3ddaadcbc3cade233b0bb2f1881763d64172f79e2e495784fb",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/artifacts/local-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/artifacts/narrow-qk-source-audit.json",
+      "bytes": 13274,
+      "sha256": "676c55a794e5e8e6f2b3b69bcee4c26b50986988c2e768a469a8382e3de826fa",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/artifacts/narrow-qk-source-audit.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/artifacts/probe-1800-01-analysis.json",
+      "bytes": 141180,
+      "sha256": "97e3369de9f1446ae2276f9d80e5d27342d92cdfec9fdfee64278e17b0a62fd0",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/artifacts/probe-1800-01-analysis.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/artifacts/probe-1800-01-evaluation-failure.json",
+      "bytes": 1712,
+      "sha256": "df4a3294095bd537b95acbefa39c431730e3bb4b5a3a37d7e128f9a470a11292",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/artifacts/probe-1800-01-evaluation-failure.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/artifacts/probe-1800-01-training.png",
+      "bytes": 159048,
+      "sha256": "4e02dd944c4946ecfd7ee85099bd12cc58b475c1757d872004640b504a5f9241",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/artifacts/probe-1800-01-training.png",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/artifacts/probe-1800-01-transfer.json",
+      "bytes": 24682,
+      "sha256": "c4018ea7d96588736011199e0f3d9321b1fdf6e23222f56ecc3f380c3128b5b9",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/artifacts/probe-1800-01-transfer.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/artifacts/server-stage.json",
+      "bytes": 13592,
+      "sha256": "58c600e438c5d1897ea6a41d48892f91b943a29adfe49fd6563f8b094292c2ed",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/artifacts/server-stage.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/artifacts/simulator-attempts/01/driver.log.txt",
+      "bytes": 1617,
+      "sha256": "b6918edf4e17490c3f7f23d253c6878fc2c28aafe1990252a33b56ec16080063",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/artifacts/simulator-attempts/01/driver.log.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/artifacts/simulator-attempts/01/kernels.py.txt",
+      "bytes": 29210,
+      "sha256": "e21e36ceda30a0fec0075a36154612a4b5783592791ae245b543cd43127b48b3",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/artifacts/simulator-attempts/01/kernels.py.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/artifacts/simulator-attempts/01/parent-helpers.py.txt",
+      "bytes": 947,
+      "sha256": "37cb381efee95398fda9d4b2200426428c5222f99c63236226e82d000d37ae9a",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/artifacts/simulator-attempts/01/parent-helpers.py.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/artifacts/simulator-attempts/01/receipt.json",
+      "bytes": 1572,
+      "sha256": "bc7c7723b39b869092b12f06c9c8c2b7d6464259061dd983cf9341b4104ac3ec",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/artifacts/simulator-attempts/01/receipt.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/artifacts/simulator-attempts/01/simulate_check.py.txt",
+      "bytes": 4065,
+      "sha256": "13741b78af551cafb85a1f64ae5d562c6ab302542c3d29052c317bb97f9a6091",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/artifacts/simulator-attempts/01/simulate_check.py.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/artifacts/simulator-attempts/01/simulator-result.json",
+      "bytes": 661,
+      "sha256": "11447bdfb5ffc83d6c941aaa448118e99f23249838ade43e48a535976dccdf8c",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/artifacts/simulator-attempts/01/simulator-result.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/artifacts/simulator-attempts/02/driver.log.txt",
+      "bytes": 1616,
+      "sha256": "2d4774727941cba20939879a735a01d3cea6b10c81b36ffd3a108914d453b558",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/artifacts/simulator-attempts/02/driver.log.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/artifacts/simulator-attempts/02/kernels.py.txt",
+      "bytes": 29210,
+      "sha256": "e21e36ceda30a0fec0075a36154612a4b5783592791ae245b543cd43127b48b3",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/artifacts/simulator-attempts/02/kernels.py.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/artifacts/simulator-attempts/02/parent-helpers.py.txt",
+      "bytes": 947,
+      "sha256": "37cb381efee95398fda9d4b2200426428c5222f99c63236226e82d000d37ae9a",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/artifacts/simulator-attempts/02/parent-helpers.py.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/artifacts/simulator-attempts/02/receipt.json",
+      "bytes": 1419,
+      "sha256": "d571b5cf8145e85c659d3505b3f70ca83f728f9019b27a1d9a56c4da2cd1fc80",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/artifacts/simulator-attempts/02/receipt.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/artifacts/simulator-attempts/02/simulate_check.py.txt",
+      "bytes": 4189,
+      "sha256": "586ec0d97ec848c4a92ca9d0cab2d5e5d7f542610ec0046809d5313f94247145",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/artifacts/simulator-attempts/02/simulate_check.py.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/artifacts/simulator-attempts/02/simulator-result.json",
+      "bytes": 660,
+      "sha256": "4be53df27acf48b3691403368704c51bda5598ae40025dafb8fcbb9007754a9e",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/artifacts/simulator-attempts/02/simulator-result.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/inference.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/metrics.json",
+      "bytes": 203,
+      "sha256": "ce78b0da2efa92211695839e2af404a7b962821cafc3e3df6663790deeb641b3",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/metrics.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/out/probe/eval-repair-01/core-driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/core-driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/out/probe/eval-repair-01/core-provenance.json",
+      "bytes": 1890,
+      "sha256": "a43a5adbe6ef0d2c24739a63fcf7bba391ef87156a26c219c9bbc4f8178c0536",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/core-provenance.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/out/probe/eval-repair-01/core-status.json",
+      "bytes": 101,
+      "sha256": "e1ac7ae3cf4bd0db1c5636a4e63683a49f07da4ad9562e3112138441f25e9912",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/core-status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/out/probe/eval-repair-01/core.json",
+      "bytes": 2059,
+      "sha256": "1c0726dd31fb3d51adf262fcfa37dfa33a87d74cadb09e0f52a7939fcf9a6263",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/core.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/out/probe/eval-repair-01/core.log",
+      "bytes": 80991,
+      "sha256": "c62512a9653127caa6ce7f645e72024adeeed4f85d2b0934430c9a49b0f84fa4",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/core.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/out/probe/eval-repair-01/driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/out/probe/eval-repair-01/eval-public.log",
+      "bytes": 2277,
+      "sha256": "ed7b80f2473e287fdb2a39347a28b98599cda8cc82a9d1e6a22ad43c52f5d1f6",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/eval-public.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/out/probe/eval-repair-01/evaluation-driver.log",
+      "bytes": 924,
+      "sha256": "37c8bca91f8789a0fd358fcfb1b41c4f9a8121c2209d66b2f2483f100db97e6a",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/evaluation-driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/out/probe/eval-repair-01/evaluation-finished.txt",
+      "bytes": 21,
+      "sha256": "e6d682e7ec0cc123c70e321850d1bfc3d5871523228886dda28ca596b73c55e9",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/evaluation-finished.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/out/probe/eval-repair-01/evaluation-started.txt",
+      "bytes": 21,
+      "sha256": "b9e6a8beefe4af383ec8ba72d8159d8e2179148670272b7d0dc8301018d02dcf",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/evaluation-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/out/probe/eval-repair-01/executed-evaluation.sh",
+      "bytes": 1247,
+      "sha256": "46eef0b4fb4671f11865648ac495000180d202e5bfa6adab29b75b14b1567897",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/executed-evaluation.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/out/probe/eval-repair-01/preflight.log",
+      "bytes": 2343,
+      "sha256": "037da291aa22f0a26c0e2a93fa8772039df9a7b92d7da0566941965d5f78abb5",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/out/probe/eval-repair-01/runtime-deps/tiktoken/__init__.py",
+      "bytes": 346,
+      "sha256": "3feb6a819185a05dc4112d0a826f16c92079eda97dd54b0982fb196ffce06f11",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/runtime-deps/tiktoken/__init__.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/out/probe/eval-repair-01/runtime-deps/tiktoken/_educational.py",
+      "bytes": 8229,
+      "sha256": "4d414ea7c43dd568eb4ef18a842344cab86dbdaf365257a75df84fcbdcd2ed54",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/runtime-deps/tiktoken/_educational.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/out/probe/eval-repair-01/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 3442848,
+      "sha256": "5f34748b2afcbb453d39a57ed12a53873f3ba4bfe4737f549456bcbdbcafb3fc",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/out/probe/eval-repair-01/runtime-deps/tiktoken/core.py",
+      "bytes": 17601,
+      "sha256": "3c136f06b05992855dc329216dfa1fa5b6718cccd3d79f658262de8f871f45f0",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/runtime-deps/tiktoken/core.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/out/probe/eval-repair-01/runtime-deps/tiktoken/load.py",
+      "bytes": 5887,
+      "sha256": "43c3cfb29dc48a74e70e0c85bb01cfd96a3de069a98de8778ccab7f72a2836cc",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/runtime-deps/tiktoken/load.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/out/probe/eval-repair-01/runtime-deps/tiktoken/model.py",
+      "bytes": 4061,
+      "sha256": "779ee48b1b24b08bfa5444a77558ef9860518fc2eb485180c14095e7166dc519",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/runtime-deps/tiktoken/model.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/out/probe/eval-repair-01/runtime-deps/tiktoken/py.typed",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/runtime-deps/tiktoken/py.typed",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/out/probe/eval-repair-01/runtime-deps/tiktoken/registry.py",
+      "bytes": 3256,
+      "sha256": "edf92d65b27529c9bcb15c968047c8cbe6717d4bdc5eea4b50d5ca3df486c105",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/runtime-deps/tiktoken/registry.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/out/probe/eval-repair-01/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "bytes": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/out/probe/eval-repair-01/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "bytes": 6669,
+      "sha256": "d7f56e95481c32409b7159ed5e12b15176b82d36b680d17bd66c1350d6b59364",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/out/probe/eval-repair-01/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "bytes": 1577,
+      "sha256": "aa52f6faae4417fa93a76040d1aa37613dc790cec8e63ebdacb478d3ef0ae4c5",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/out/probe/eval-repair-01/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "bytes": 113,
+      "sha256": "a1480a2dc12a7f86f750de7133b0492aeecb253448c1098ffde146e52cc119a4",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/out/probe/eval-repair-01/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "bytes": 1078,
+      "sha256": "418cb499b436128d653d79941333a5437b7be2ea9213dcc2f04d15d5d2c51d86",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/out/probe/eval-repair-01/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "bytes": 22,
+      "sha256": "e781b931c7909ee0fb117be9ee3cc6c430daa40d623b0b21efb8e108df562a47",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/out/probe/eval-repair-01/runtime-deps/tiktoken_ext/openai_public.py",
+      "bytes": 5613,
+      "sha256": "954392738e60d0fb6dca1dad80872efc47c8e2733babecbbf0a23970ed66c2cb",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/runtime-deps/tiktoken_ext/openai_public.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/out/probe/eval-repair-01/status.json",
+      "bytes": 228,
+      "sha256": "74a398432aec1b47d051a97101b3e4d73f1e2937b5c06f0b1ba987e5ea6fc060",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/report.md",
+      "bytes": 6440,
+      "sha256": "860e37b0ab46d4b170a6dd73c78827ebe0565a930f82defaba609f6861af1388",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/report.md",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/support/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/support/.gitkeep",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/support/check_candidate.py",
+      "bytes": 1613,
+      "sha256": "b0ada758fc90bd17dca2e65e611f58bf3c485560208daa1cdfb54141f9f015a3",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/support/check_candidate.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/support/check_device_harness.py",
+      "bytes": 10860,
+      "sha256": "a9eb6adaaf84007f3ff0baab35479416ac1a39ef7e6db8c2cd46fa1229557a06",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/support/check_device_harness.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/support/check_draft.py",
+      "bytes": 16733,
+      "sha256": "801a24db0223dc3c0051a7260bcf594eb846e8c02350fcf5b91dd2b22771fb69",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/support/check_draft.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/support/check_kernels.py",
+      "bytes": 13445,
+      "sha256": "3863e63e990dbd8d725ff57072a89c3f6af8aa639d2cd660a99a988afd76fdc4",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/support/check_kernels.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/support/device_check.py",
+      "bytes": 16915,
+      "sha256": "a4866113ec4a4503e1b3d93973edb4e33f67d0e88fe9659be1767a1e4a6e1e43",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/support/device_check.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/support/eval-repair-01/check_repair.py",
+      "bytes": 3214,
+      "sha256": "df7079b577ef31189eabdd69903a391ee2e6c367a2098deeb84efd6490e7337c",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/support/eval-repair-01/check_repair.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/support/eval-repair-01/evaluate_core.sh",
+      "bytes": 3970,
+      "sha256": "8513ee784580bcebd1f588208a54d708f9472445271010ff8749d3f823c3f867",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/support/eval-repair-01/evaluate_core.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/support/eval-repair-01/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/support/eval-repair-01/inference.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/support/eval-repair-01/run_evaluation.sh",
+      "bytes": 1247,
+      "sha256": "46eef0b4fb4671f11865648ac495000180d202e5bfa6adab29b75b14b1567897",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/support/eval-repair-01/run_evaluation.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/support/eval-repair-01/score.sh",
+      "bytes": 3119,
+      "sha256": "765adcc60e8683c7f247b9b017e56c46877e8da0ddecc9bc0263ff503e847ed0",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/support/eval-repair-01/score.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/support/eval-repair-01/train.py",
+      "bytes": 406822,
+      "sha256": "1cd482a66d20a1b952f9417906cd1e4b106fb52b63dfc5b50b7be8e46e8faff7",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/support/eval-repair-01/train.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/support/evaluate_core.sh",
+      "bytes": 3455,
+      "sha256": "e3d43971955041ef3cd3fccdbcb903079ac4ba2fa4b960714ab1894272d2dffd",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/support/evaluate_core.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/support/kernels.py",
+      "bytes": 29210,
+      "sha256": "e21e36ceda30a0fec0075a36154612a4b5783592791ae245b543cd43127b48b3",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/support/kernels.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/support/render_candidate.py",
+      "bytes": 6867,
+      "sha256": "a3bd2e0e2ca3bfd8cbb01c721139467ec44a9363a3e09c76e0453902e2038d7c",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/support/render_candidate.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/support/run_control.sh",
+      "bytes": 4508,
+      "sha256": "d0321f53518f02c0ddc4495a4c08ff78a2ffac750e8b4679644589526b84dbdc",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/support/run_control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/support/simulate_check.py",
+      "bytes": 4189,
+      "sha256": "586ec0d97ec848c4a92ca9d0cab2d5e5d7f542610ec0046809d5313f94247145",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/support/simulate_check.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/support/verify_corpus.py",
+      "bytes": 2618,
+      "sha256": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/support/verify_corpus.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/15-narrow-qk/train.py",
+      "bytes": 406735,
+      "sha256": "bc3a79f0cf2029054ebec3828f8bf2965e8f4bbcced16772568bc135c74c9b10",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs/15-narrow-qk/train.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs.jsonl",
+      "bytes": 58168,
+      "sha256": "b91b6f4fe08ab48d0af190a85d9f108bd60e470dd8d9dc80e5507045085360c1",
+      "local_path": "autoresearch/runs/13-narrow-qk/out/probe/eval-repair-01/server-records/autoresearch/runs.jsonl",
+      "verified": true
+    }
+  ],
+  "server_copies_retained": true,
+  "ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T05:33:18.718705+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "Allthree budgets:1800s BPB0.8443/CORE0.1751;600/14400 unmeasured",
+      "Parent06 deltas+0.0031BPB/-0.0077CORE,6441updates/6753878016tokens/280ms/-6.8%aggregate throughput",
+      "Rendered original failed evaluation and separately pinned repair/lineage/evidence/report inspected",
+      "Training figure scrolled into view, loaded1458px; loss and sampledstep units inspected"
+    ]
+  },
+  "reconciliation": "Divergent report/config/derived metrics and server ledger preserved in per-attempt server-records; local canonical records are updated from verified outputs.",
+  "local_handoff": "complete: original65files plus evaluation80files checksum verified and localUI inspected",
+  "historical_run_id": "15-narrow-qk"
+}

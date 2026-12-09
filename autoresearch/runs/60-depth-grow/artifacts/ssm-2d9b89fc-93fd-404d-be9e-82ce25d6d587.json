@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-15T17:38:11.498Z",
+  "ExecutionElapsedTime": "PT0.069S",
+  "ExecutionEndDateTime": "2026-10-15T17:38:11.498Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "{\"observed_at_utc\": \"2026-10-15T17:38:11.561242+00:00\", \"device_jobs\": 65, \"job_sample\": [{\"pid\": \"102613\", \"argv\": [\"/home/ubuntu/workspace/native_venv/bin/python3\", \"/home/ubuntu/workspace/native_venv/bin/torchrun\", \"--standalone\", \"--nproc_per_node=64\", \"autoresearch/runs/60-depth-grow/out/probe/probe-600-08/executed-profile-wrapper.py\", \"autoresearch/runs/60-depth-grow/train.py\", \"--\", \"--device-type\"]}], \"free_bytes\": 390185721856}\ncoordination  15:01Z shows device-memory OOM (TDRV tensor_allocate) before that, but please check any of your writes after ~15:00Z. I will not retry the 59 handoff until disk is sufficient ===\n",
+  "StandardErrorContent": ""
+}

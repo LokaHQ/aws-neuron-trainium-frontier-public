@@ -1,0 +1,52 @@
+{
+  "run_id": "110-moe-steptime-104",
+  "recorded_at_utc": "2026-10-27T09:12:07+00:00",
+  "attempt": "c124-01",
+  "started_utc": "2026-10-27T08:44:01Z",
+  "finished_utc": "2026-10-27T08:59:37Z",
+  "source_sha256": "81cd922211ba56e7076243ae46d742b4da1c5425d3046f0168c0c9793e63c3a7",
+  "settings": "NUM_STEPS=700, MAX_TRAIN_SECONDS=1800 (104's schedule), probe110.sh environment",
+  "status": "rc=0 finished=2026-10-27T08:59:37Z",
+  "control": "104-moe-ep4-92 out/probe/probe-1800-03",
+  "evaluation": {
+    "attempt": "c124-01",
+    "logged_common": 74,
+    "identical": 6,
+    "first_difference_at": 10,
+    "lr_one_common": 74,
+    "d_loss_300_690": -0.00119,
+    "median_update": 0.81665,
+    "ref_median_update": 0.85577,
+    "gain_s": 0.03912,
+    "checks": {
+      "complete_finite": true,
+      "bitwise": false,
+      "equivalent_300_690": true,
+      "median_update_gain_ge_0.01": true
+    },
+    "pass": true
+  },
+  "windows": {
+    "0-99": {
+      "loss_minus_104": -0.00137,
+      "median_update": 0.79956,
+      "median_update_104": 0.85855
+    },
+    "100-299": {
+      "loss_minus_104": -0.00635,
+      "median_update": 0.81356,
+      "median_update_104": 0.85935
+    },
+    "300-499": {
+      "loss_minus_104": -0.00036,
+      "median_update": 0.82341,
+      "median_update_104": 0.8577
+    },
+    "500-699": {
+      "loss_minus_104": -0.00202,
+      "median_update": 0.82055,
+      "median_update_104": 0.85059
+    }
+  },
+  "outcome": "positive: equivalent trajectory (not bitwise from update 10) and 0.039 s faster per update; C1, C2 and C4 kept"
+}

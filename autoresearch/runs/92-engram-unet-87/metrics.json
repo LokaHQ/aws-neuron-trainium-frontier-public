@@ -1,0 +1,91 @@
+{
+  "generated_from": "runs.jsonl",
+  "run_id": "92-engram-unet-87",
+  "budget_results": {
+    "600": null,
+    "1800": null,
+    "14400": {
+      "attempt_id": "full-14400-01",
+      "schedule_kind": "standalone",
+      "results": {
+        "val_bpb": {
+          "value": 0.7152222220988067,
+          "unit": "bits/byte",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "prepare.py@41ad52d6; neuron/b1/s1024/t2097152"
+        },
+        "core": {
+          "value": 0.2998467201860993,
+          "unit": "decimal",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "core_eval.score@ef1cd0f7; pinned 22 tasks; 64 ranks/s1024"
+        },
+        "steps": {
+          "value": 18220,
+          "unit": "updates",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "Consecutive prepare.record_step_boundary log 0..18219"
+        },
+        "step_ms": {
+          "value": 780.0,
+          "unit": "ms",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "Median train.log dt after update 300, rounded to 0.01s"
+        },
+        "total_tokens": {
+          "value": 19105054720,
+          "unit": "tokens",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "Completed updates * 1,048,576 tokens"
+        }
+      },
+      "evidence": [
+        "runs/92-engram-unet-87/artifacts/full-14400-01.json",
+        "runs/92-engram-unet-87/artifacts/full-14400-01-evidence-20261023.json",
+        "runs/92-engram-unet-87/artifacts/full-14400-01-logs-20261023.json"
+      ]
+    }
+  },
+  "results": {
+    "val_bpb": {
+      "value": 0.7152222220988067,
+      "unit": "bits/byte",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "prepare.py@41ad52d6; neuron/b1/s1024/t2097152"
+    },
+    "core": {
+      "value": 0.2998467201860993,
+      "unit": "decimal",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "core_eval.score@ef1cd0f7; pinned 22 tasks; 64 ranks/s1024"
+    },
+    "steps": {
+      "value": 18220,
+      "unit": "updates",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "Consecutive prepare.record_step_boundary log 0..18219"
+    },
+    "step_ms": {
+      "value": 780.0,
+      "unit": "ms",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "Median train.log dt after update 300, rounded to 0.01s"
+    },
+    "total_tokens": {
+      "value": 19105054720,
+      "unit": "tokens",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "Completed updates * 1,048,576 tokens"
+    }
+  }
+}

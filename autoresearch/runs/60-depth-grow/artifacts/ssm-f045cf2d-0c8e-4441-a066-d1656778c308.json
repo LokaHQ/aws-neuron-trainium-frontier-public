@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-15T13:19:04.647Z",
+  "ExecutionElapsedTime": "PT0.062S",
+  "ExecutionEndDateTime": "2026-10-15T13:19:04.647Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "active_jobs 65\n[{\"pid\": \"2071904\", \"argv\": [\"/home/ubuntu/workspace/native_venv/bin/python3\", \"/home/ubuntu/workspace/native_venv/bin/torchrun\", \"--standalone\", \"--nproc_per_node=64\", \"autoresearch/runs/59-hostmem-ema05/train.py\", \"--device-type\", \"neuron\", \"--expected-world-size\"]}]\n59-hostmem-ema05 not yet complete\n60-depth-grow not yet complete\nallocate nrt tensor UNNAMED\n2026-Oct-15 13:18:59.294457 2072021:2074302 ERROR   NRT:nrt_tensor_allocate                     Failed to allocate nrt tensor UNNAMED\n2026-Oct-15 13:18:59.303746 2071979:2073879 ERROR   NRT:nrt_tensor_allocate                     Failed to allocate nrt tensor UNNAMED\n2026-Oct-15 13:18:59.309460 2071972:2073025 ERROR   NRT:nrt_tensor_allocate                     Failed to allocate nrt tensor UNNAMED\n2026-Oct-15 13:18:59.394212 2072023:2073585 ERROR   NRT:nrt_tensor_allocate                     Failed to allocate nrt tensor UNNAMED\nlate_ema: samples=181 start_fraction=0.9 half_life_fraction=0.02 period=10 blend=0.65\n\nrun60 driver {\"waiting_for\": \"run59 training and both scorers\", \"active_jobs\": 65}\n\nreservation present True\nsubsequent notices \n\n",
+  "StandardErrorContent": ""
+}

@@ -1,0 +1,46 @@
+{
+  "run_id": "92-engram-unet-87",
+  "submission_id": "sub-a4b008eb",
+  "status": "REVIEWING",
+  "observed_at_utc": "2026-10-23T21:02:43.612236+00:00",
+  "portal_submitted_display": "10/23/26, 11:01 PM Europe/local time",
+  "portal_url": "https://d3n62br6wsx257.cloudfront.net/",
+  "message": "Submitted sub-a4b008eb — pipeline triggered. View status in My Submissions.",
+  "authorization": "the user explicitly requested queuing Run 92 again after the first attempt failed.",
+  "retry_of": "sub-d669de8e",
+  "previous_status": "INFRA_FAILED",
+  "previous_error": "INFRA_NEURON_DRIVER: The Neuron runtime could not start: Failed to initialize Neuron Runtime",
+  "previous_failure_evidence": "runs/92-engram-unet-87/artifacts/official-failure-20261023-01.json",
+  "source_sha256": "0eb640c3eb530e37b1b09cb228866b3875c2622d6b2c0a9a401b09b09767fe7f",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "files": {
+    "train.py": {
+      "sha256": "0eb640c3eb530e37b1b09cb228866b3875c2622d6b2c0a9a401b09b09767fe7f",
+      "bytes": 570866
+    },
+    "inference.py": {
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "bytes": 3253
+    }
+  },
+  "package": {
+    "path": "autoresearch/runs/92-engram-unet-87/artifacts/submission-20261023-01.zip",
+    "bytes": 112825,
+    "sha256": "8017cf82cdb443e89b6f32e7f71548670fbda65e59ba5493cebb37a32b30e410"
+  },
+  "preparation": "runs/92-engram-unet-87/artifacts/official-20261023-01.json",
+  "source_changes": "None. Reused the original validated upload snapshot; canonical, snapshot and ZIP bytes reverified equal.",
+  "val_bpb": null,
+  "core": null,
+  "limitations": "Accepted and REVIEWING; QUEUED, execution and scoring not yet observed. No new local device execution, automatic monitor or source changes. Original source validation retained; full checkpoint handoff still pending.",
+  "verification": {
+    "source_snapshot_zip_hashes": "PASS; identical to original validated submission",
+    "retry_screenshot_checksums": "PASS",
+    "run92_report_budget_and_links": "PASS",
+    "make_lint": "PASS via make autoresearch-check",
+    "make_check": "PASS via make autoresearch-check",
+    "make_autoresearch_check": "BLOCKED: pre-existing run directories missing matching ledger rows, unchanged from original submission",
+    "graph": "Ledger projection refreshed; full layout validation and graph UI blocked by unrelated incomplete experiment records"
+  }
+}

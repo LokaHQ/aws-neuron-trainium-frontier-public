@@ -1,0 +1,35 @@
+{
+  "run_id": "99-ctxqa-98",
+  "files": [
+    {
+      "path": "autoresearch/runs/99-ctxqa-98/artifacts/submission-20261025-01.zip",
+      "bytes": 159597,
+      "sha256": "ef48886044e8af0da1c33f6f60bf499c35ad752818662761850e91484dbc9d7f"
+    },
+    {
+      "path": "autoresearch/runs/99-ctxqa-98/support/check_ctxqa99.py",
+      "bytes": 16018,
+      "sha256": "a451545812bd3347006fa3f5a416de6892ca4e72e003b2f404de98baf9145b6c"
+    }
+  ],
+  "local_only_profiling_files": [],
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "archive": {
+    "bytes": 166845,
+    "sha256": "436be90b3748240dae2064cc1ece472cf095284f77da931add64cc0eb287c325"
+  },
+  "parts": [
+    {
+      "name": "repository-evidence-20261105-complete.tar.gz.part-000",
+      "bytes": 166845,
+      "sha256": "436be90b3748240dae2064cc1ece472cf095284f77da931add64cc0eb287c325"
+    }
+  ],
+  "restore": "Concatenate parts in listed order, verify the concatenated SHA256, extract gzip tar, then verify each file against _repository-manifest.json.",
+  "raw_snapshot": {
+    "path": "autoresearch/runs/99-ctxqa-98/out/import-20261105-complete/server-snapshot-20261105-complete.tar.gz",
+    "bytes": 167815,
+    "sha256": "6e4236e046048ac5c1555b8dcc7cbb0408d6e9420a19fcda469a603a527c164f",
+    "storage": "Local ignored output; complete source snapshot including large historical profiles."
+  }
+}

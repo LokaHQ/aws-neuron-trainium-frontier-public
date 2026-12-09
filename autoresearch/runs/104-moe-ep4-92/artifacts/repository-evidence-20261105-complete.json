@@ -1,0 +1,45 @@
+{
+  "run_id": "104-moe-ep4-92",
+  "files": [
+    {
+      "path": "autoresearch/runs/104-moe-ep4-92/report.md",
+      "bytes": 18145,
+      "sha256": "8d36ee49715ecc31a9c24412fc592cda1c1d7db76773dfbc49d2f59f585c3bc5"
+    },
+    {
+      "path": "autoresearch/runs/104-moe-ep4-92/artifacts/staging-owner.json",
+      "bytes": 44,
+      "sha256": "dd94b24d871a98460730d6fe8c930c1de3c027a89359443b9bb0dd1e22dd715d"
+    },
+    {
+      "path": "autoresearch/runs/104-moe-ep4-92/artifacts/controller.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "autoresearch/runs/104-moe-ep4-92/artifacts/final-pt-sha256-probe-1800-03.txt",
+      "bytes": 118,
+      "sha256": "15954fdc42de5ea6016f5688fdfbf3400601db53a02ee84634187fbb9dcf20cf"
+    }
+  ],
+  "local_only_profiling_files": [],
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "archive": {
+    "bytes": 8671,
+    "sha256": "f11ede41a40b0e2a16aa49c4cbfd60fec30a0b92c8813bdfa0577362830a181b"
+  },
+  "parts": [
+    {
+      "name": "repository-evidence-20261105-complete.tar.gz.part-000",
+      "bytes": 8671,
+      "sha256": "f11ede41a40b0e2a16aa49c4cbfd60fec30a0b92c8813bdfa0577362830a181b"
+    }
+  ],
+  "restore": "Concatenate parts in listed order, verify the concatenated SHA256, extract gzip tar, then verify each file against _repository-manifest.json.",
+  "raw_snapshot": {
+    "path": "autoresearch/runs/104-moe-ep4-92/out/import-20261105-complete/server-snapshot-20261105-complete.tar.gz",
+    "bytes": 9745,
+    "sha256": "d46dc37993719f93e8625048d28ad636cc06bf0fd45e8f385c2d73f45a31bbb1",
+    "storage": "Local ignored output; complete source snapshot including large historical profiles."
+  }
+}

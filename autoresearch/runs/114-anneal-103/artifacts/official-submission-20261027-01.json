@@ -1,0 +1,57 @@
+{
+  "run_id": "114-anneal-103",
+  "attempt_id": "official-blind-01",
+  "source_sha256": "855d46891fe1e003fc54ef0ce892590b16466468c5dacde090a4c78c3ec71ed1",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "submission_id": "sub-dd22c259",
+  "status": "SCORED (portal val_bpb; CORE not shown)",
+  "status_note": "Scored on the portal: val BPB 0.7202, +0.0044 against 103's official 0.715791. Not listed on the board (103 is still our entry), so its composite is not below 103's: negative by the predeclared criterion.",
+  "reported_at_utc": "2026-10-27T12:31:34+00:00",
+  "authorization": "the collaborator asked to use blind submissions (2026-10-27), received the recommendation of 114's prepared package, submitted it through the portal and reported the ID in the session: \"Submitted 114, with id sub-dd22c259\".",
+  "provenance": "Submission ID as reported by the collaborator. The portal was not viewed from this server and the uploaded file's hash was not reported; the prepared archive below is the package built for the upload.",
+  "archive": {
+    "path": "autoresearch/runs/114-anneal-103/artifacts/submission-20261027-01.zip",
+    "bytes": 141628,
+    "sha256": "06639e2a969b277dd9ae0fea1483143643f2d09623943356c1175c13ac18d106"
+  },
+  "package_receipt": "autoresearch/runs/114-anneal-103/artifacts/queue-package-20261027-01.json",
+  "blind": true,
+  "local_evidence": {
+    "kind": "none of this source: CPU checks only (artifacts/local-checks.json); the package's evidence attempt is run 103's four-hour attempt (same model, checkpoint and inference code)",
+    "parent_official": {
+      "submission_id": "sub-2a469d4b",
+      "val_bpb": 0.715791,
+      "core": 0.299739,
+      "composite": 0.140309
+    }
+  },
+  "decision_criteria": "predeclared in artifacts/experiment-plan.json official_attempts: positive if this entry replaces 103 as our board entry (official composite below 0.140309), then report its CORE and BPB against 103's; otherwise negative, with the portal's BPB bounding its CORE from above",
+  "leaderboard_mapping": "Not added to graph/leaderboard.json: 114 has no ledger row on this branch yet.",
+  "official_result": {
+    "val_bpb": 0.7202,
+    "val_bpb_precision": "four decimals, as reported by the collaborator from the portal",
+    "reported_at_utc": "2026-10-27T22:42:25+00:00",
+    "reported_by": "the collaborator: \"Submission id sub-dd22c259 got 0.7202 val_bpb\"",
+    "core": null,
+    "composite": null,
+    "versus_103_official": {
+      "val_bpb": 0.0044
+    },
+    "decision": "negative by the predeclared criterion: the entry did not replace 103 as our board entry (the boards of 20:19Z to 22:09Z still list 103). To break even it needed CORE at least 0.3027 (103's 0.299739 plus 0.678 times its +0.0044 BPB).",
+    "board_bound": {
+      "board": "autoresearch/runs/103-layouts-noom-97/artifacts/leaderboard-20261027-07.json",
+      "api_last_updated": "2026-10-27T22:09:02.959466+00:00",
+      "listed_entry": "sub-2a469d4b (run 103), composite 0.141030 under the fit of 16:31Z",
+      "core_upper_bound": 0.3027,
+      "core_upper_bound_by_bpb": {
+        "0.72015": 0.302689,
+        "0.72020": 0.302723,
+        "0.72025": 0.302756
+      },
+      "note": "Weak: a BPB this far above 103's leaves room for any CORE up to 0.3027, so the board does not show whether the anneal raised or lowered official CORE. The local 1,800 s pair lowered it by 0.0098."
+    }
+  }
+}

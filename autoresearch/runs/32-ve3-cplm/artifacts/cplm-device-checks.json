@@ -1,0 +1,16 @@
+{
+  "scope": "one LNC2 core, unscored, no training",
+  "script": "support/device_check_cplm.py",
+  "result": {
+    "ab_vs_fp32_max_abs": 4.7651701606810093e-07,
+    "ab_vs_fp32_max_rel_of_max": 0.0019556221086531878,
+    "ab_vs_bwd3_dense_bitwise": true,
+    "ab_vs_bwd3_target_max_abs": 0.0,
+    "eval_logp_max_abs": 0.0151519775390625,
+    "eval_prob_max_abs": 2.2727996110916138e-05,
+    "eval_mass_dev": 3.3974647521972656e-05,
+    "eval_nll_cpu": 9.917612075805664,
+    "eval_nll_dev": 9.917585372924805
+  },
+  "passed": true
+}

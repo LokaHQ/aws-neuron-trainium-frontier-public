@@ -1,0 +1,48 @@
+/path/to/aws-neuron-trainium-frontier/autoresearch/runs/101-speed-100/support/check_layout100.py:218: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  m0.backout_raw is None and m1.backout_raw is not None and float(m1.backout_raw.abs().max()) == 0.0
+PASS defaults: backout, native layouts, harvest, answer weights, row fit, one-closer, long repeat, interior cloze all on
+PASS quotas: native categories merged into the relay table and below 5% of tokens in total: native 0.0290
+PASS mc: one block, key B, verbatim slice, only the key line weighed: [(' B) Carbon dioxide', 8.0)]
+PASS mc: context weight 1 for harvested documents
+PASS mc: no key line -> no block
+PASS mc: a key beyond the options is rejected
+PASS yn: same-line pair, tag yes, only the yes word weighed: [('h in autumn? Answer:', 0.0), (' Yes', 8.0), (', they do fly south.', 0.0), ('\n\n', 0.0)]
+PASS yn: next-line FAQ and Q:/A: forms
+PASS yn: non-yes/no answers ignored
+PASS ctx_ext: only the verbatim-in-passage answer is weighed, first-token emphasis: [('ken here?\nA:', 0.0), (' p3 p4', (12.0, 6.0)), ('\n\n', 0.0)]
+PASS ctx_later: windows start after the first CTX_MAX_PAIRS pairs, earlier pairs are context
+PASS worked: a long number-heavy line returns at once: 0.001s
+PASS worked: results weighed, rest context: [('So 4 x 4 =', 0.0), (' 16', 8.0), (' and 400 x 0.77 =', 0.0), (' 308', 8.0), ('\n\n', 0.0)]
+PASS worked: REPL output lines weighed
+PASS worked: stated longest-common-subsequence result weighed
+PASS langid: 3 lines re-laid under the label, names weighed
+PASS langid: two names only -> nothing
+PASS answer_pieces: pieces concatenate to the document, answers carry AW_WEIGHT, the rest weighs 1
+PASS answer_pieces: taper scale 0 -> every weight 1
+PASS answer_pieces: no pair -> None
+PASS dyck: one-closer targets are eligible (1..6 closers): [1, 2, 3, 4]
+PASS repeat: long (16-96 word) and short (1-8 word) items both occur: 92/74
+PASS cloze: interior windows with first-token weights: {(12.0, 6.0)} 302
+PASS packer: row-fit loses no weighted token to a row edge, without it some are lost: with fit 0, without 83
+PASS packer: native items are placed (yn bundles, mc, science_mc ...): {'yn': 24, 'science_mc': 35}
+PASS packer: shapes
+PASS packer: answer weights occur (answer-weighted documents and native blocks): 2800 tokens with weights [3.0, 8.0]
+PASS packer: weighted targets are the documents' own answers:  Yes No No A) Algae A very long answer with several words No, it is not A) Algae
+PASS packer: BOS targets weigh 0
+PASS backout: parameter exists only with the flag, starts at exactly 0
+PASS backout: zero-init forward is bitwise the no-backout forward
+PASS backout: head input is norm(x_last - lambda * x_mid), x_mid after block n_layer // 2: lambda 0.2, max diff 0.00e+00
+PASS backout: gradient reaches the scalar (finite, nonzero): grad -9.800e-06
+PASS backout: in exactly one optimizer group, the aux-scalar rate: groups [4]
+PASS backout: state dict and config round-trip
+info label 'Tongue:': 0 whole-word occurrences in the 22 task files (new in 100)
+info label 'Next:': 291 whole-word occurrences in the 22 task files (inherited (98))
+info label 'Sequence:': 1 whole-word occurrences in the 22 task files (inherited)
+info label 'Closing:': 14 whole-word occurrences in the 22 task files (inherited)
+info label 'Prompt:': 1 whole-word occurrences in the 22 task files (inherited)
+info label 'Response:': 1 whole-word occurrences in the 22 task files (inherited)
+info label 'Cue:': 0 whole-word occurrences in the 22 task files (inherited)
+info label 'Rest:': 22 whole-word occurrences in the 22 task files (inherited)
+info label 'Phrase:': 0 whole-word occurrences in the 22 task files (inherited)
+ALL CHECKS PASSED

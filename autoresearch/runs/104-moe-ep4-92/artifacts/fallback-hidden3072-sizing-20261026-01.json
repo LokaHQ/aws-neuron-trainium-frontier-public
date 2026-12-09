@@ -1,0 +1,328 @@
+{
+  "observed_at_utc": "2026-10-26T16:09:59.248621+00:00",
+  "source_sha256": "0fbb0d256bb0ecd25d0c447b2608bc8db8a418866966bb879e988d9689ed22a3",
+  "torch": "2.14.0+cpu",
+  "scope": "CPU meta construction of actual GPT.setup_optimizer/PackedAnvil allocations, plus exact tensor-shape arithmetic; no device imports/jobs, real HBM, or throughput measurement",
+  "construction": "All model tensors constructed under torch.device(meta); actual setup_optimizer executed with rank/world query stubs DP64/EP4/expertDP16. Storage identities deduplicated by meta storage handle, including parameter views and optimizer scratch aliases. Explicit host-only tensors excluded.",
+  "persistent_scope": "After optimizer construction, before first backward/step. Model parameters/buffers and all optimizer referenced tensors counted once. Lazy small-Adam moments and parameter .grad tensors are excluded; their shapes are unchanged by hidden width. FP8 prep cache is separately listed, not included in constructor total.",
+  "sample_rank_roles": {
+    "0": "shared Muon owner + expert Muon owner",
+    "47": "shared Muon idle + expert Muon owner",
+    "63": "shared Muon idle + expert Muon idle"
+  },
+  "variants": {
+    "4608": {
+      "samples": {
+        "0": {
+          "local_parameters": 800706379,
+          "local_expert_parameters": 268959744,
+          "shared_parameters": 531746635,
+          "consolidated_parameters_excluding_external_host_memory": 1607585611,
+          "actual_model_and_optimizer_unique_storage_bytes": 7104129036,
+          "shared": {
+            "world": 64,
+            "rank": 0,
+            "chunk_elements": 7077888,
+            "live_chunks": 26,
+            "tensor_bytes": {
+              "live": 736100352,
+              "grads_buf": 1811939328,
+              "grad": 28311552,
+              "idle_out": 14155776,
+              "lr": 16,
+              "master": 28311552,
+              "velocity": 56623104,
+              "second": 18432
+            },
+            "muon_unique_storage_bytes": 2675460112,
+            "optimizer_and_referenced_parameters_unique_storage_bytes": 4173301064
+          },
+          "expert": {
+            "world": 16,
+            "rank": 0,
+            "chunk_elements": 21233664,
+            "live_chunks": 14,
+            "tensor_bytes": {
+              "live": 1189085184,
+              "grads_buf": 1358954496,
+              "grad": 84934656,
+              "idle_out": 42467328,
+              "lr": 16,
+              "master": 84934656,
+              "velocity": 169869312,
+              "second": 55296
+            },
+            "muon_unique_storage_bytes": 2930300944,
+            "optimizer_and_referenced_parameters_unique_storage_bytes": 2930300948
+          }
+        },
+        "47": {
+          "local_parameters": 800706379,
+          "local_expert_parameters": 268959744,
+          "shared_parameters": 531746635,
+          "consolidated_parameters_excluding_external_host_memory": 1607585611,
+          "actual_model_and_optimizer_unique_storage_bytes": 7019175948,
+          "shared": {
+            "world": 64,
+            "rank": 47,
+            "chunk_elements": 7077888,
+            "live_chunks": 26,
+            "tensor_bytes": {
+              "live": 736100352,
+              "grads_buf": 1811939328,
+              "grad": 28311552,
+              "idle_out": 14155776,
+              "lr": 16
+            },
+            "muon_unique_storage_bytes": 2590507024,
+            "optimizer_and_referenced_parameters_unique_storage_bytes": 4088347976
+          },
+          "expert": {
+            "world": 16,
+            "rank": 11,
+            "chunk_elements": 21233664,
+            "live_chunks": 14,
+            "tensor_bytes": {
+              "live": 1189085184,
+              "grads_buf": 1358954496,
+              "grad": 84934656,
+              "idle_out": 42467328,
+              "lr": 16,
+              "master": 84934656,
+              "velocity": 169869312,
+              "second": 55296
+            },
+            "muon_unique_storage_bytes": 2930300944,
+            "optimizer_and_referenced_parameters_unique_storage_bytes": 2930300948
+          }
+        },
+        "63": {
+          "local_parameters": 800706379,
+          "local_expert_parameters": 268959744,
+          "shared_parameters": 531746635,
+          "consolidated_parameters_excluding_external_host_memory": 1607585611,
+          "actual_model_and_optimizer_unique_storage_bytes": 6764316684,
+          "shared": {
+            "world": 64,
+            "rank": 63,
+            "chunk_elements": 7077888,
+            "live_chunks": 26,
+            "tensor_bytes": {
+              "live": 736100352,
+              "grads_buf": 1811939328,
+              "grad": 28311552,
+              "idle_out": 14155776,
+              "lr": 16
+            },
+            "muon_unique_storage_bytes": 2590507024,
+            "optimizer_and_referenced_parameters_unique_storage_bytes": 4088347976
+          },
+          "expert": {
+            "world": 16,
+            "rank": 15,
+            "chunk_elements": 21233664,
+            "live_chunks": 14,
+            "tensor_bytes": {
+              "live": 1189085184,
+              "grads_buf": 1358954496,
+              "grad": 84934656,
+              "idle_out": 42467328,
+              "lr": 16
+            },
+            "muon_unique_storage_bytes": 2675441680,
+            "optimizer_and_referenced_parameters_unique_storage_bytes": 2675441684
+          }
+        }
+      },
+      "fp8_expert_weight_preps_bytes": 537919488,
+      "transient_bf16_hidden_r_bytes": 169869312,
+      "transient_bf16_hidden_dh_bytes": 169869312,
+      "transient_fp32_pair_weight_gradients_bytes": 56623104,
+      "bf16_received_input_per_layer_bytes": 56623104,
+      "bf16_received_input_all19layers_bytes": 1075838976,
+      "source_router_saved_input_all19layers_bytes": 956301312,
+      "source_gated_output_all19layers_bytes": 956301312,
+      "all_to_all_buffer_bytes": 56623104,
+      "fresh_external_host_parameter_count_unchanged": 34359738368
+    },
+    "3072": {
+      "samples": {
+        "0": {
+          "local_parameters": 711053131,
+          "local_expert_parameters": 179306496,
+          "shared_parameters": 531746635,
+          "consolidated_parameters_excluding_external_host_memory": 1248972619,
+          "actual_model_and_optimizer_unique_storage_bytes": 6127362060,
+          "shared": {
+            "world": 64,
+            "rank": 0,
+            "chunk_elements": 7077888,
+            "live_chunks": 26,
+            "tensor_bytes": {
+              "live": 736100352,
+              "grads_buf": 1811939328,
+              "grad": 28311552,
+              "idle_out": 14155776,
+              "lr": 16,
+              "master": 28311552,
+              "velocity": 56623104,
+              "second": 18432
+            },
+            "muon_unique_storage_bytes": 2675460112,
+            "optimizer_and_referenced_parameters_unique_storage_bytes": 4173301064
+          },
+          "expert": {
+            "world": 16,
+            "rank": 0,
+            "chunk_elements": 14155776,
+            "live_chunks": 14,
+            "tensor_bytes": {
+              "live": 792723456,
+              "grads_buf": 905969664,
+              "grad": 56623104,
+              "idle_out": 28311552,
+              "lr": 16,
+              "master": 56623104,
+              "velocity": 113246208,
+              "second": 36864
+            },
+            "muon_unique_storage_bytes": 1953533968,
+            "optimizer_and_referenced_parameters_unique_storage_bytes": 1953533972
+          }
+        },
+        "47": {
+          "local_parameters": 711053131,
+          "local_expert_parameters": 179306496,
+          "shared_parameters": 531746635,
+          "consolidated_parameters_excluding_external_host_memory": 1248972619,
+          "actual_model_and_optimizer_unique_storage_bytes": 6042408972,
+          "shared": {
+            "world": 64,
+            "rank": 47,
+            "chunk_elements": 7077888,
+            "live_chunks": 26,
+            "tensor_bytes": {
+              "live": 736100352,
+              "grads_buf": 1811939328,
+              "grad": 28311552,
+              "idle_out": 14155776,
+              "lr": 16
+            },
+            "muon_unique_storage_bytes": 2590507024,
+            "optimizer_and_referenced_parameters_unique_storage_bytes": 4088347976
+          },
+          "expert": {
+            "world": 16,
+            "rank": 11,
+            "chunk_elements": 14155776,
+            "live_chunks": 14,
+            "tensor_bytes": {
+              "live": 792723456,
+              "grads_buf": 905969664,
+              "grad": 56623104,
+              "idle_out": 28311552,
+              "lr": 16,
+              "master": 56623104,
+              "velocity": 113246208,
+              "second": 36864
+            },
+            "muon_unique_storage_bytes": 1953533968,
+            "optimizer_and_referenced_parameters_unique_storage_bytes": 1953533972
+          }
+        },
+        "63": {
+          "local_parameters": 711053131,
+          "local_expert_parameters": 179306496,
+          "shared_parameters": 531746635,
+          "consolidated_parameters_excluding_external_host_memory": 1248972619,
+          "actual_model_and_optimizer_unique_storage_bytes": 5872502796,
+          "shared": {
+            "world": 64,
+            "rank": 63,
+            "chunk_elements": 7077888,
+            "live_chunks": 26,
+            "tensor_bytes": {
+              "live": 736100352,
+              "grads_buf": 1811939328,
+              "grad": 28311552,
+              "idle_out": 14155776,
+              "lr": 16
+            },
+            "muon_unique_storage_bytes": 2590507024,
+            "optimizer_and_referenced_parameters_unique_storage_bytes": 4088347976
+          },
+          "expert": {
+            "world": 16,
+            "rank": 15,
+            "chunk_elements": 14155776,
+            "live_chunks": 14,
+            "tensor_bytes": {
+              "live": 792723456,
+              "grads_buf": 905969664,
+              "grad": 56623104,
+              "idle_out": 28311552,
+              "lr": 16
+            },
+            "muon_unique_storage_bytes": 1783627792,
+            "optimizer_and_referenced_parameters_unique_storage_bytes": 1783627796
+          }
+        }
+      },
+      "fp8_expert_weight_preps_bytes": 358612992,
+      "transient_bf16_hidden_r_bytes": 113246208,
+      "transient_bf16_hidden_dh_bytes": 113246208,
+      "transient_fp32_pair_weight_gradients_bytes": 37748736,
+      "bf16_received_input_per_layer_bytes": 56623104,
+      "bf16_received_input_all19layers_bytes": 1075838976,
+      "source_router_saved_input_all19layers_bytes": 956301312,
+      "source_gated_output_all19layers_bytes": 956301312,
+      "all_to_all_buffer_bytes": 56623104,
+      "fresh_external_host_parameter_count_unchanged": 34359738368
+    }
+  },
+  "savings_old_minus_new": {
+    "fp8_expert_weight_preps_bytes": 179306496,
+    "transient_bf16_hidden_r_bytes": 56623104,
+    "transient_bf16_hidden_dh_bytes": 56623104,
+    "transient_fp32_pair_weight_gradients_bytes": 18874368,
+    "bf16_received_input_per_layer_bytes": 0,
+    "bf16_received_input_all19layers_bytes": 0,
+    "source_router_saved_input_all19layers_bytes": 0,
+    "source_gated_output_all19layers_bytes": 0,
+    "all_to_all_buffer_bytes": 0,
+    "fresh_external_host_parameter_count_unchanged": 0,
+    "per_rank_model_optimizer_storage_bytes": {
+      "0": 976766976,
+      "47": 976766976,
+      "63": 891813888
+    },
+    "per_rank_expert_muon_storage_bytes": {
+      "0": 976766976,
+      "47": 976766976,
+      "63": 891813888
+    },
+    "local_parameters": 89653248,
+    "consolidated_parameters": 358612992
+  },
+  "kernel_shape_compatibility": {
+    "backbone_width": 1536,
+    "expert_hidden": 3072,
+    "expert_capacity": 18432,
+    "source_capacity": 4608,
+    "nki_grid": 2,
+    "rows_per_program": 9216,
+    "rows_per_program_div128": true,
+    "width_and_hidden_div512": true,
+    "double_row_K_blocks_even": true,
+    "kernel_shapes_derived_from_actual_weights": true,
+    "native_compilation_still_required": true
+  },
+  "native_harness": "check_native104.model_layer and rank_zero_checks derive hidden from t.build_config().moe_hidden_dim; old35.N/C/H overridden before item_kernels. The current harness therefore follows a future MOE_HIDDEN_DIM=3072 change, while fixed tolerance constants remain unchanged. Source-hash pins in wrapper/controller/plan must be refreshed only after authorized edit and fresh CPU/native proof.",
+  "tradeoff": "Expert parameters, weight preps, hidden outputs and MLP GEMM arithmetic fall by one third. Dispatch traffic, router storage, attention, values, host memory and width1536 activations are unchanged. Token-rate impact is unmeasured: less GEMM work may help, but communication/launch cost stays, and the new GEMM/compiler shape needs measurement. No quality forecast.",
+  "safest_fallback": "If the current router lifetime fix still fails, change only MOE_HIDDEN_DIM 4608->3072, preserving 19x1536 backbone, batch16, sequence1024, world64 LNC2, EP4, capacity18432, data/loss/scorers/bounds. Re-run CPU integration, both fixed native parity modes/full expert shape, then full-model compile-only with allocator telemetry before considering training.",
+  "limitations": [
+    "Meta storage sizes exclude allocator rounding/cache, compiler/NEFF memory, runtime collectives and temporary liveness. Savings are exact allocated tensor-shape deltas, not guaranteed HBM peak reductions.",
+    "No final checkpoint is built. Consolidated parameter counts exclude unchanged external host-memory tables; their parameter count is separately listed.",
+    "Actual peak/lifetime of r, dh and GEMM scratch depends on the device schedule."
+  ]
+}

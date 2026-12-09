@@ -1,0 +1,66 @@
+--- 113/train.py
++++ 117/train.py
+@@ -11366,6 +11366,29 @@
+ _EDU_START = re.compile(r"^(chapter\s+\d|lesson\s+\d|unit\s+\d|course unit|module\s+\d|introduction\s*:)", re.I)
+ 
+ 
++def _r117_rng(rank=0):
++    """Use independent data randomness without advancing the model RNG."""
++    import numpy as np
++    return np.random.default_rng(np.random.SeedSequence([42, int(rank)]))
++
++
++def _r117_units(tokens, rng, weights=None):
++    """Retain short documents, or two disjoint source spans totaling 2048 tokens."""
++    if not tokens:
++        raise ValueError("Expected a nonempty BOS-prefixed source document")
++    if weights is not None and len(tokens) != len(weights):
++        raise ValueError("Source token/weight length mismatch")
++    if len(tokens) <= 2048:
++        yield tokens, weights
++        return
++    body = len(tokens) - 1
++    for part in range(2):
++        lo, hi = part * body // 2, (part + 1) * body // 2
++        start = int(rng.integers(lo, hi - 1023 + 1)) + 1
++        unit = [tokens[0]] + list(tokens[start:start + 1023])
++        selected = None if weights is None else [0.0] + list(weights[start:start + 1023])
++        yield unit, selected
++
+ def _select_documents(docs):
+     """(kept documents, textbook-style documents among them) under the fixed text rule above."""
+     kept, edu = [], []
+@@ -12144,6 +12167,7 @@
+     (The first version of this packer retried every waiting bundle with a fresh encode at one position per iteration; its cost
+     grew with the queue and stalled the probes of 2026-10-25 from update ~600.)"""
+     cap = seq_len + 1
++    _r117_source_rng = _r117_rng(get_dist_info()[1])
+     stream: list[int] = []
+     wstream: list[float] = []
+     cstream: list[int] = []        # absolute stream offset of the answer's example start, -1 elsewhere
+@@ -12340,16 +12364,18 @@
+         enc_flat = iter(tokenizer.encode(flat, num_threads=tokenizer_threads) if flat else [])
+         for pl in plan:
+             if pl is None:
+-                toks = next(enc_plain)
+-                append_unit(toks, [0.0 if t == bos else 1.0 for t in toks], None)
++                _r117_tokens = next(enc_plain)
++                _r117_weights = [0.0 if t == bos else 1.0 for t in _r117_tokens]
+             else:
+-                stream.append(bos)
+-                wstream.append(0.0)
+-                cstream.append(-1)
+-                total[0] += 1
++                _r117_tokens, _r117_weights = [bos], [0.0]
+                 for _, w in pl:
+                     toks = next(enc_flat)
+-                    append_unit(toks, _piece_weights(w, len(toks)), None)
++                    _r117_tokens.extend(toks)
++                    _r117_weights.extend(_piece_weights(w, len(toks)))
++            for _r117_unit, _r117_w in _r117_units(
++                    _r117_tokens, _r117_source_rng,
++                    _r117_weights):
++                append_unit(_r117_unit, _r117_w, None)
+             try_place()
+ 
+     def add_ordinary(token_lists, cat=None):

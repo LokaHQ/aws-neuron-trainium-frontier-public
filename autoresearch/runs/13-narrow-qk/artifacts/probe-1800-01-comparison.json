@@ -1,0 +1,127 @@
+{
+  "candidate": "13-narrow-qk/probe-1800-01",
+  "control": "06-norm-restore/probe-1800-01",
+  "quality": {
+    "val_bpb": {
+      "parent": 0.8412059308205347,
+      "candidate": 0.8442806992191211,
+      "delta": 0.003074768398586336
+    },
+    "core": {
+      "parent": 0.18274235237076927,
+      "candidate": 0.17506033391134126,
+      "delta": -0.007682018459428008
+    }
+  },
+  "criterion_passed": false,
+  "selected_provisional_parent": "06-norm-restore",
+  "decision": "pending",
+  "full_validation_required": true,
+  "charged_tokens_per_second_parent": 4055535.7059614523,
+  "charged_tokens_per_second_candidate": 3780959.7938259845,
+  "throughput_relative_change": -0.06770398093939944,
+  "optimizer_updates": 6441,
+  "global_tokens_including_startup": 6753878016,
+  "curve_windows": {
+    "06-norm-restore": [
+      {
+        "update_fraction": [
+          0.25,
+          0.5
+        ],
+        "median_sampled_ema": 2.9617
+      },
+      {
+        "update_fraction": [
+          0.5,
+          0.75
+        ],
+        "median_sampled_ema": 2.8494
+      },
+      {
+        "update_fraction": [
+          0.75,
+          1.0
+        ],
+        "median_sampled_ema": 2.7621
+      }
+    ],
+    "13-narrow-qk": [
+      {
+        "update_fraction": [
+          0.25,
+          0.5
+        ],
+        "median_sampled_ema": 2.9748
+      },
+      {
+        "update_fraction": [
+          0.5,
+          0.75
+        ],
+        "median_sampled_ema": 2.8627
+      },
+      {
+        "update_fraction": [
+          0.75,
+          1.0
+        ],
+        "median_sampled_ema": 2.7717
+      }
+    ]
+  },
+  "device_fixture_status": "passed",
+  "checkpoint_weights_finite": true,
+  "evaluation_retry": {
+    "attempt_id": "eval-repair-01",
+    "source_directory": "autoresearch/runs/13-narrow-qk/support/eval-repair-01",
+    "source_sha256": "1cd482a66d20a1b952f9417906cd1e4b106fb52b63dfc5b50b7be8e46e8faff7",
+    "original_failed_status": {
+      "phase": "public-bpb",
+      "exit_code": 1,
+      "finished_at_utc": "2026-10-11T05:07:58.037587+00:00"
+    },
+    "actual_provenance": {
+      "bundle_url": "https://karpathy-public.s3.us-west-2.amazonaws.com/eval_bundle.zip",
+      "bundle_sha256": "90a7c19e28ee7a52b4f6e1f87658deb9fde7f63deba2379045bdb1fe9ea5d200",
+      "repository_bundle_pin": {
+        "schema_version": 1,
+        "url": "https://karpathy-public.s3.us-west-2.amazonaws.com/eval_bundle.zip",
+        "sha256": "90a7c19e28ee7a52b4f6e1f87658deb9fde7f63deba2379045bdb1fe9ea5d200",
+        "archive_bytes": 26060410,
+        "task_count": 22,
+        "nanochat_commit": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+        "source_reference": "https://github.com/karpathy/nanochat/blob/92d63d4e8bb4df75c3b71618f31ddde2378b2bcd/scripts/base_eval.py#L39",
+        "organizer_clarification": "Official-channel clarification supplied in the conversation on 2026-10-10 identifies the standard nanochat CORE bundle.",
+        "checksum_origin": "Computed locally from the HTTPS-downloaded upstream archive; independently published competition SHA256 remains unavailable.",
+        "organizer_published_sha256": null,
+        "verified_at_utc": "2026-10-10T12:30:09.412000+00:00"
+      },
+      "world_size": 64,
+      "lnc": 2,
+      "timeout_seconds": 3600,
+      "setup_timeout_seconds": 3600,
+      "total_wall_limit_seconds": 7500,
+      "evaluation_attempt_id": "eval-repair-01",
+      "training_attempt_id": "probe-1800-01",
+      "checkpoint_lineage": "59a5415d6b73c95bf3bd09bcb8ee5761faaa6870630bdc8933529956565071bd",
+      "evaluation_model_sources": {
+        "autoresearch/runs/13-narrow-qk/support/eval-repair-01/train.py": "1cd482a66d20a1b952f9417906cd1e4b106fb52b63dfc5b50b7be8e46e8faff7"
+      },
+      "sources": {
+        "core_eval/score.py": "ef1cd0f757af14e084f3e22bffaa37346ed507fda73bfcf0960d4dc89923841d",
+        "core_eval/evaluator.py": "7c86e2c9c399c9d3a930c6b809fff7ae2a9735b44d85624e4b11a4e07d71c105",
+        "autoresearch/runs/13-narrow-qk/support/eval-repair-01/inference.py": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+      }
+    },
+    "assessment_wall_seconds": 384.59,
+    "original_failed_bpb_process_wall_seconds": 28.48,
+    "no_retraining": true
+  },
+  "limitations": [
+    "Single seed42 probe; no full-horizon extrapolation or normalized joint score",
+    "Architecture/init change: aggregate fixed-budget throughput is not equivalent-work speed evidence",
+    "Rankzero native fixture only; no64rankgradient/hash/peakmemory evidence",
+    "Original evaluator dispatch failed; repaired eager inference sources and raw paths explicitly pinned, no retraining"
+  ]
+}

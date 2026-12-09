@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "checked_at_utc": "2026-10-26T15:16:34.312199+00:00",
+  "scope": "CPU/disposable telemetry/process fixtures; no deviceexecution",
+  "command": "uv run --locked python autoresearch/runs/104-moe-ep4-92/support/check_control104.py",
+  "source_hashes": {
+    "train.py": "45767c123c25a628b25654e0f9b551f91b472060b507fae891c88609f44e7c7f",
+    "support/run_control.py": "2f148c73db101e75d6d597bb2bafd58cd806a3acc357d1b56746fd15409953d4",
+    "support/check_control104.py": "66263cdfb7c1838cfe57f7c1c3ba1e9274bdf0aa049f588c01dc9e31e87dd44a"
+  },
+  "checks": [
+    "ExacttelemetryPID/birth/exe/SHA/FDfingerprintaccepted",
+    "PIDreuse,wrongexe/SHA/comm,changedFDmode/extraFD,expiredgrant,unknownholderandactiveCORErejected",
+    "Allpriorbudget/proof/scorer/staging/owned-cleanupchecksretained"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "run_id": "141-wd075-119",
+  "attempt_id": "official-blind-01",
+  "source_sha256": "342d05e65355977667b90459685d77dc22fbce2596b5fb44c1bf76bd084814c2",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "submission_id": "sub-69569500",
+  "status": "SUBMITTED",
+  "status_note": "Awaiting the official result. The portal shows val_bpb and CORE per submission; the board lists only the team best.",
+  "reported_at_utc": "2026-10-31T11:25:11+00:00",
+  "authorization": "the collaborator, 2026-10-31: \"Sounds good. Go along with everything!\"; then \"Submitted 141, with id sub-69569500\".",
+  "provenance": "Submission ID as reported by the collaborator. The portal was not viewed from this server and the uploaded file's hash was not reported; the prepared archive below is the package built for the upload (checksum re-verified at recording).",
+  "archive": {
+    "path": "autoresearch/runs/141-wd075-119/artifacts/submission-20261031-04.zip",
+    "bytes": 159347,
+    "sha256": "0252ff8c61d8e9c0d239fe634ee1f186b452fae0c6a1da7041a977c0b8a1637c"
+  },
+  "package_receipt": "autoresearch/runs/141-wd075-119/artifacts/local-checks-submission-20261031-04.json",
+  "queue_receipt": "autoresearch/runs/141-wd075-119/artifacts/queue-package-20261031-04.json",
+  "blind": true,
+  "configuration": "sub-38a38700's train.py (the maxcore-04 package) with WEIGHT_DECAY 0.0299 -> 0.022425 (x0.75)",
+  "reference": {
+    "submission_id": "sub-38a38700",
+    "note": "same source except the declared change; its portal BPB is the comparison"
+  },
+  "decision_criteria": "against sub-38a38700's portal BPB: lower by >= 0.0008 positive; higher by >= 0.0008 negative; between inconclusive; board composite reported alongside",
+  "official_result": null
+}

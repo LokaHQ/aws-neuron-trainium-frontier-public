@@ -1,0 +1,44 @@
+{
+  "phase": "training",
+  "exit_code": 1,
+  "finished_at_utc": "2026-10-12T11:13:45.560569+00:00",
+  "stopped_by": "trainer bad-loss guard (RuntimeError: bad loss detected: nan, first raised on rank 50)",
+  "completed_updates": 304,
+  "last_logged_step": 300,
+  "checkpoint_produced": false,
+  "early_losses_vs_control_26_probe_1800_02": {
+    "4": [
+      9.8011,
+      9.8841
+    ],
+    "10": [
+      8.6713,
+      8.2441
+    ],
+    "20": [
+      8.2309,
+      6.7561
+    ],
+    "30": [
+      8.1682,
+      6.0333
+    ],
+    "40": [
+      8.3511,
+      5.499
+    ],
+    "50": [
+      7.648,
+      5.1941
+    ],
+    "100": [
+      5.7392,
+      4.1481
+    ],
+    "300": [
+      3.7746,
+      3.4133
+    ]
+  },
+  "reason": "The logged loss left the healthy depth-16 trajectory between updates 4 and 10 (update 10: 8.6713 vs 8.2441 for 26; update 20: 8.2309 vs 6.7561) and rose again to 8.3511 at update 40, then recovered only slowly until the loss became NaN after update 303. This is the early blow-up signature of 26 probe-1800-01 (update 10: 9.9969), which 26 traced to a near-rank-1 owner gradient whose device Anvil update diverged. The fp32 Muon-gradient repair is present here, so it does not remove every trigger; a 25% lower matrix rate cannot by itself explain a divergence. The LR hypothesis is untested."
+}

@@ -1,0 +1,58 @@
+{
+  "run_id": "108-heads10-103",
+  "created_at_utc": "2026-10-26T22:18:00+00:00",
+  "phase": "phase2",
+  "latest_launch_utc": "2026-11-03T18:00:00Z",
+  "authorization": "the collaborator, 2026-10-26 in the Claude Code session: the collaborator leads device use this week; keep experimenting along the optimization path and redirect follow-ups as results and official scores come in.",
+  "idea": "Run 85's two 5-gram heads (run 105's heads 6 and 7) added to run 103's eight hashed host-memory heads as heads 8 and 9, instead of replacing the trigram heads: orders 2, 2, 4, 4, 3, 3, 3, 3, 5, 5. Candidate 7 of the 2026-10-22 candidates note in its revised form. More heads at 67M rows have never been tested cleanly (the 12-head run planned on 2026-10-14 never ran; run 61's 16 heads changed many other things), while each of the four teams ahead on the board lists 20-33 multiples of our head's parameter count against our 8. The row-crowding diagnostic puts recurring order-5 contexts at about 16% of positions; the order-4 swap gave -0.0027 BPB officially (75 against 62) with about twice that share.",
+  "hypothesis": "Two more memory heads at order 5 lower loss at matched updates without slowing the update. Falsifier for the screen: mean logged loss over updates 1,500-1,999 not at least 0.002 below run 103's control probe ctl-01, or a median update time more than 0.01 s above the control's.",
+  "parent_provenance": {
+    "selected_parent": "103-layouts-noom-97 (four-hour result BPB 0.715926 / CORE 0.302289; official sub-2a469d4b 0.715791 / 0.299739)",
+    "parent_source_sha256": "f10fa954244ac6312db740433ff8cc28aa68c50a4f67e087b1263316ff64333a",
+    "source_changes": "One statement, HOSTMEM_HEADS (and its comment): run 85's 5-gram multipliers appended as heads 8 and 9 (105-orders5-103/train.py heads 6 and 7, source d2d76e5b...)."
+  },
+  "source_sha256": "7eedf3327c56096c6c9b7b589d6395f66438b0aa77f7968ff858da3ef3c65205",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "grad_accumulation": 1,
+  "sequence_length": 1024,
+  "training_shards": "all 6,500 permitted shards 00000-06499, verified before each probe; run 103's data order and re-laid lanes",
+  "cost": {
+    "dev_shm": "10 tables x 67,108,864 rows x 64 values at 10 bytes per value (fp32 master, bf16 moments, bf16 copy): about 429 GB, 86 GB more than run 103's 344 GB; the launcher still requires 800 GB free",
+    "checkpoint": "two more bf16 [67,108,864, 64] tables: about 17.2 GB more than run 103's 71.9 GB",
+    "finalization": "run 103 used 64.9 s of its 90 s reserve (charged 14,376.5 s, training 14,311.6 s); scaled by checkpoint bytes about 80 s, inside the reserve. A four-hour run of this source alone keeps 75 s; baked into 106 it falls under 106's 240 s count-memory reserve.",
+    "host_work": "run 103 logged per update (8 heads): gather 413 ms and wait 155 ms on the training thread, aggregate 95 ms and apply 343 ms on the update thread, at a 0.76 s update that the device sets. Two more heads add about a quarter to each; whether it still fits inside the update is what the probe's update time measures.",
+    "device": "a 640-column memory vector instead of 512 (gated value columns of the blocks after layer 2, the value embeddings of layers 0-2): new graph shapes, so a fresh compile inside the startup allowance"
+  },
+  "checks": "artifacts/local-checks.json (support/check_108.py)",
+  "probe_plan": {
+    "launcher": "support/probe108.sh (run 107's checkpoint-free probe launcher with this run's paths): no checkpoint, no scorer owed",
+    "budget": "NUM_STEPS=2000 on the four-hour schedule horizon (MAX_TRAIN_SECONDS=14400), about 1,600 s of training",
+    "attempts": [
+      {
+        "attempt_id": "heads10-01",
+        "switches": "none (source defaults)",
+        "control": "103-layouts-noom-97 out/short/ctl-01 (run 103's source, defaults, same launcher settings)"
+      }
+    ],
+    "decision_criteria": "heads10-01 minus 103's ctl-01, mean logged loss over updates 1,500-1,999: at most -0.002 and a median update time (updates 50+) no more than 0.01 s above the control's: positive. Otherwise not pursued in this form.",
+    "against_orders5": "105's orders5-01 edits the same statement, so 106 takes at most one of them: heads10 when both screens are positive and heads10's loss difference is at least as negative as orders5's, otherwise the positive one."
+  },
+  "full_run": {
+    "attempt_id": "none planned in this directory",
+    "launch": "A passing screen enters the next four-hour run (106) as a default; this directory keeps the screen and its checks."
+  },
+  "compliance": {
+    "trained_parameters": "As in run 103: zero-initialized host-memory rows changed only by the gradients of the model's own output loss; the two added tables are initialized and updated exactly like the other eight (eligible trained parameters, about 8.6 GB each in bf16).",
+    "stored_data": "As in run 103 (about 43 KB of non-parameter bytes); the added heads store no tags, counts or statistics.",
+    "fitted_values": "None.",
+    "hyperparameters": "Run 85's predeclared multipliers (random.Random(85)); the head count follows the candidates note; nothing chosen from CORE.",
+    "training_text": "Run 103's: permitted shards with run 97's re-laid lanes (see run 103's compliance note)."
+  },
+  "attempts": []
+}

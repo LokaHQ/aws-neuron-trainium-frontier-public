@@ -1,0 +1,282 @@
+{
+  "source_sha256": "99b6d00ee65296c5f7eb58d400815172e48ee76a28f0497d4f4d1bef4a4af3f2",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "grad_accumulation": 1,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": 55000,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "Planning extrapolation from measured01 batch16; not a full result"
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "run_id": "09-xsa-strength",
+  "created_at_utc": "2026-10-11T01:35:06.494851+00:00",
+  "phase": "complete",
+  "control": {
+    "run_id": "06-norm-restore",
+    "attempt_id": "probe-1800-repair-01",
+    "budget_seconds": 1800
+  },
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "hypothesis": "Learning head-specific projection removal may preserve useful value-aligned information while retaining XSA where it helps.",
+  "evidence_basis": [
+    "User idea6; pinned PR264 source audit",
+    "CPU FP64/instruction oracle, wrapper stand-ins, two-rank Gloo/reference Adam, learned checkpoint and causal/stateless tests",
+    "Prepared full-shape device fixture is inside selected-tier startup, no synthetic optimizer updates; not yet hardware validated"
+  ],
+  "prediction": "Strictly lower BPB than 0.8412059308205347 and CORE at least 0.18274235237076927 at1800s, with device parity and all correctness/budget gates.",
+  "primary_criterion": {
+    "val_bpb": "strictly lower than matched1800s control",
+    "core": "no decrease relative to matched1800s control",
+    "tolerance": 0.0,
+    "interpretation": "Observed seed42 probe evidence only. Repeat or mark inconclusive if noise/comparability obscures direction; no minimum percentage gain and no raw-metric averaging."
+  },
+  "falsifier": "Either quality criterion fails, output/gradient or checkpoint/causality/scorer/budget/size gates fail, or device compilation cannot fit the selected tier. Tradeoffs remain inconclusive; no automatic full queue.",
+  "intended_differences": [
+    "24 FP32 learned scalars for 3 layers x 8 heads, zero initialized without changing shared parameter initialization or RNG. Zero gate intentionally changes internal attention behavior; initial shared gradients need not match parent.",
+    "Add scalars to existing scalar Adam group at selected parent every-batch cadence; all existing optimizer groups/LRs/schedules unchanged.",
+    "Clone selected standalone xsa_merge_fwd_pm/bwd_pm; runtime FP32 per-head tanh coefficient, per-token gate partials/B,T reduction; originals untouched.",
+    "Backward denominator derivative is explicitly masked below the unchanged squared-norm clamp, matching mathematical clamp autograd. Original fixed-strength kernel is untouched; no identical clamped-regime derivative claim.",
+    "Preserve parent PROJ8_PM=False, ATTN_PM=True and separate unchanged BF16 compiled output projection. Require this actual dispatch before fixture/training; no output-projection precision switch.",
+    "Hold selected parent architecture otherwise fixed, batch16/rank/global1048576/accum1, full64-rank LNC2/fresh seed42/full6500, EMA/globalnorm/15s reserve/50% cooldown/20-update warmup/inference bytes."
+  ],
+  "matched_conditions": "06-norm-restore full64LNC2/native/freshseed42/full6500/batch16/global1048576/accum1, unchanged optimizer groups/EMA/globalnorm/15sreserve/50%cooldown; only learned XSA and declared startup checks differ.",
+  "parity_tolerances": {
+    "cpu_instruction_oracle": "FP64 reference: forward rtol/atol3e-6; dy/dv rtol2e-5, atol max(2e-5,1e-6*reference maximum); gate partial sums rtol/atol3e-5. Includes zero/positive/negative/unit coefficients and ordinary/zero/clamped norms.",
+    "cpu_wrapper": "Actual _GatedXsaMergePM with FP32 stand-ins, standalone BF16 projection unchanged; dy/dv/raw-tanh rtol/atol3e-6.",
+    "distributed": "Actual two-rank Gloo gate synchronization and reference Adam weights/moments rtol/atol2e-6; Gloo AVG uses SUM/world adapter.",
+    "checkpoint": "Exact CPU learned-gate checkpoint logits at CPU evaluator dtype; causal/batch-invariant/stateless adapter checks.",
+    "device": "Prepared, NOT executed: B16/H8/T1024/D128, BF16 y/v/dout, FP32 gates, LNC2 grid2. Four zero/unit/tanh-mixed/clamped cases. BF16 merge relativeL2<=0.006/scaledMax<=0.012; dy/dv and FP32 per-token gate partials <=0.015/0.025 against FP64 XSA using BF16 merged-layout upstream gradient. Ordinary/zero/clamped norms checked separately. Original standalone zero/unit merge endpoints exact. Actual custom wrapper out/dy/dv/raw-tanh gradients <=1e-5/1e-5 against direct same-device kernels. Analytic summed gate residual <=0.03*abs(referenceSum)+0.02*sum(abs(referencePartials))/sqrt(B*T)+1e-7. BF16 output projection remains original parent code."
+  },
+  "cost": {
+    "training_budget_seconds": 1800,
+    "training_startup_cap_seconds": 1800,
+    "training_hang_limit_seconds": 5400,
+    "bpb_timeout_seconds": 1200,
+    "core_scoring_cap_seconds": 3600,
+    "core_compile_cap_seconds": 3600,
+    "total_expected_minutes": "50\u2013100 allowing full-shape parity startup,1800s,both scorers/export/UI; hard deadline reserve required.",
+    "learned_xsa_cost": {
+      "tier_seconds": 1800,
+      "new_parameters": 24,
+      "parameter_bytes_fp32": 96,
+      "additional_gate_partial_output_bytes_per_xsa_layer_per_rank": 524288,
+      "estimate_basis": "B16 x T1024 x H8 x FP32; three layers emit these buffers during backward. Lifetime, compiler temporaries and actual peak memory unmeasured.",
+      "additional_work": "FP32 gate broadcast/scaling in standalone PM merge, norm-clamp mask, per-token gate output, device B/T sum and tanh chain; tiny scalar gradients join existing rank reduction.",
+      "startup": "Embedded rank-zero full-shape device parity runs after compiled islands are installed and before the first real optimizer boundary. Other ranks wait in one status allreduce. No optimizer updates or training RNG advance in the fixture. All compilation, fixture/reference work and synchronization remain within launch-to-fifth-boundary startup, capped at1800s; excess is charged by the unchanged trainer clock. No separate device job or hidden budget. Keep15s finalization reserve. Reserve worst-case startup cap plus selected1800s, scoring, export and deadline margin.",
+      "wall_reserve": "Implementation, startup,1800s,both scorers,checksum export/UI must fit before October11 15:00UTC with reserve."
+    }
+  },
+  "horizon_mapping": {
+    "1800": {
+      "warmup_steps": 20,
+      "cooldown_start_seconds": 900,
+      "cooldown_end_seconds": 1800,
+      "floor": 0.02,
+      "levels": 32,
+      "momentum_warmup_steps": 240,
+      "momentum_tail_updates": 50,
+      "ema_start_seconds": 1620.0,
+      "ema_half_life_seconds": 36.0,
+      "xsa_gate_placement_zero_based": [
+        6,
+        7,
+        8
+      ],
+      "xsa_raw_gate_initial": 0,
+      "xsa_gate_peak_lr": 0.25,
+      "device_fixture": "Same full per-rank B16/H8/T1024/D128 once before first real optimizer boundary; zero fixture optimizer updates; startup cap/excess accounting unchanged"
+    },
+    "14400": {
+      "warmup_steps": 20,
+      "cooldown_start_seconds": 7200,
+      "cooldown_end_seconds": 14400,
+      "floor": 0.02,
+      "levels": 32,
+      "momentum_warmup_steps": 240,
+      "momentum_tail_updates": 50,
+      "ema_start_seconds": 12960.0,
+      "ema_half_life_seconds": 288.0,
+      "xsa_gate_placement_zero_based": [
+        6,
+        7,
+        8
+      ],
+      "xsa_raw_gate_initial": 0,
+      "xsa_gate_peak_lr": 0.25,
+      "device_fixture": "Same full per-rank B16/H8/T1024/D128 once before first real optimizer boundary; zero fixture optimizer updates; startup cap/excess accounting unchanged"
+    },
+    "policy": "Keep fractional cooldown and step-based warmup/tails unchanged. Do not scale peak LRs. No four-hour run queued automatically; review this probe first."
+  },
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-repair-01",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "device_batch_size": 16,
+      "global_batch_tokens": 1048576,
+      "cooldown_start_seconds": 900,
+      "cooldown_end_seconds": 1800,
+      "training_hang_limit_seconds": 5400,
+      "phase": "complete",
+      "launched_at_utc": "2026-10-11T01:37:53.955198+00:00",
+      "launch_ssm_command_id": "b844f7f2-8591-4d54-b7dd-cc933ccfd568"
+    }
+  ],
+  "local_handoff": "complete: all55files checksum verified and local UI inspected",
+  "decision_policy": "Probe remains inconclusive/probe/pending. Strict lower BPB and no CORE decline for provisional parent selection. Full fresh14400s and confirmed joint scoring required for KEEP; no automatic full queue.",
+  "campaign_deadline_utc": "2026-10-11T15:00:00Z",
+  "averaging": {
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "start_fraction": 0.9,
+    "half_life_fraction": 0.02,
+    "period_updates": 10,
+    "blend": 0.65,
+    "norm_restoration": true,
+    "ema_buffer_bytes_per_rank_est": 4194304,
+    "checkpoint_finalization_reserve_seconds": 15,
+    "extra_reserve_vs_parent_seconds": 0,
+    "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+    "extra_reserve_vs_retained01_seconds": 10
+  },
+  "norm_restoration": {
+    "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "terminal_all_reduce_payload_bytes": 16,
+    "zero_current_norm": "leave unchanged",
+    "norm_ratio_dtype": "float32",
+    "whole_matrix_not_per_shard": true,
+    "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+    "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+  },
+  "learned_xsa": {
+    "mechanism": "Replace fixed unit XSA removal on the existing last three layers with a per-layer/per-head tanh(raw_alpha) coefficient. Preserve XSA placement. Initialize raw_alpha to zero following pinned PR264, so those sites initially perform ordinary attention. Negative gates can add the value-aligned component. No token-dependent gates or broader XSA placement.",
+    "source": {
+      "url": "https://github.com/KellerJordan/modded-nanogpt/pull/264/files",
+      "head_commit": "6b313f216983cb45fff1d840fb3358847ad95c36",
+      "base_commit": "cfab12b70ca34f796003414d9b0cc894a6c91829",
+      "train_sha256": "85e663ce851bb95f611068a2a23d7feee86cc7c33b8033d842ef971be825dd2b",
+      "pinned_file_url": "https://raw.githubusercontent.com/KellerJordan/modded-nanogpt/6b313f216983cb45fff1d840fb3358847ad95c36/train_gpt.py",
+      "lines": "1127-1134,1269-1270,1361-1364,1830",
+      "upstream": "tanh per-layer/head coefficient, zero initialization, six non-paired layers, normalized-value epsilon 1e-4; registered Adam group betas (0.9,0.95), lr_mul 1, wd_mul 0.",
+      "adaptation": "Keep local last-three-layer placement, algebraic squared-norm clamp 1e-24 and full-MHA layout; use existing local scalar Adam LR0.25/betas(0.9,0.95)/eps1e-10/zero decay. These differ from the complete upstream recipe. No placement expansion, extra attention gates or other upstream bundle changes."
+    },
+    "cost": {
+      "tier_seconds": 1800,
+      "new_parameters": 24,
+      "parameter_bytes_fp32": 96,
+      "additional_gate_partial_output_bytes_per_xsa_layer_per_rank": 524288,
+      "estimate_basis": "B16 x T1024 x H8 x FP32; three layers emit these buffers during backward. Lifetime, compiler temporaries and actual peak memory unmeasured.",
+      "additional_work": "FP32 gate broadcast/scaling in standalone PM merge, norm-clamp mask, per-token gate output, device B/T sum and tanh chain; tiny scalar gradients join existing rank reduction.",
+      "startup": "Embedded rank-zero full-shape device parity runs after compiled islands are installed and before the first real optimizer boundary. Other ranks wait in one status allreduce. No optimizer updates or training RNG advance in the fixture. All compilation, fixture/reference work and synchronization remain within launch-to-fifth-boundary startup, capped at1800s; excess is charged by the unchanged trainer clock. No separate device job or hidden budget. Keep15s finalization reserve. Reserve worst-case startup cap plus selected1800s, scoring, export and deadline margin.",
+      "wall_reserve": "Implementation, startup,1800s,both scorers,checksum export/UI must fit before October11 15:00UTC with reserve."
+    },
+    "device_parity_integration": {
+      "helper": "device_check.py",
+      "cpu_harness_check": "device-harness-checks.json",
+      "integration": "Self-contained functions embedded by renderer; all64 initialized ranks call once after install_compiled_islands and before train loader/optimizer/first boundary. Rank0 executes original and gated full-shape kernels; MAX failure flag aborts all ranks. No standalone device launch.",
+      "output": "out/{stage}/{attempt}/xsa-device-parity.json retained by export, including wall timing and per-case errors/failure. Existing output rejected, not replaced.",
+      "fixture_rng": "Independent local CPU generator seed42; CPU stand-ins prove global training RNG unchanged. No synthetic optimizer updates.",
+      "reference_scope": "FP64 standalone XSA derivatives driven directly by BF16 merged-layout upstream gradient; real PM merge addresses checked. Rank0 fixture does not establish64-rank agreement.",
+      "status": "CPU harness orchestration passed; NKI compilation/device parity unmeasured. Failures must be handed off under their attempt identity.",
+      "contract_review": "Fail-fast selected parent flags before device fixture. Learned dispatch replaces standalone PM merge only; BF16 output projection and original fused FP8 branch remain unchanged."
+    },
+    "placement_zero_based": [
+      6,
+      7,
+      8
+    ],
+    "raw_initial": 0,
+    "effective_gate": "tanh(raw_alpha)",
+    "new_parameters": 24,
+    "gate_lr": 0.25,
+    "gate_betas": [
+      0.9,
+      0.95
+    ],
+    "gate_epsilon": 1e-10,
+    "gate_weight_decay": 0
+  },
+  "repair_of": "09-xsa-strength/probe-1800-repair-01; historical failed source untouched; corrected parent dispatch under new identity",
+  "local_checks": {
+    "status": "passed",
+    "evidence": [
+      "artifacts/local-checks.json",
+      "artifacts/device-harness-checks.json"
+    ],
+    "limitations": "CPU stand-ins/dispatch and Gloo only; new standalone PM device parity still pending inside selected tier."
+  },
+  "execution_support_sha256": {
+    "support/verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+    "support/render_candidate.py": "7009e98e6f6f5d50640a70d6e235e5ead13e496ba9989e5319c51d497005a65b",
+    "support/check_draft.py": "05149fdd72bad8d63cd7ab94c7b476b65abaf01f9d13508da930e84453f6d041",
+    "support/check_candidate.py": "f65d6739a3bacec7053d4d4c941182920f3581631bbd655c328517dae162a0cd",
+    "support/run_control.sh": "76810ad01f244ab7ad8e300a6351626077f65b5c99fb8fc2deb41c82ded0ae5e",
+    "support/evaluate_core.sh": "32901c69f69a9e7f0899d04f51d85aa948e5cd2d1607405048b1a8020db93618",
+    "support/device_check.py": "c9224a404d1cb81c33bb2199ec06d6f16f25deeb9b2bb7569ae17911ba904498",
+    "support/check_device_harness.py": "b481861be76dec38ac65bff99aaee6a258cb57327205b45f7cc9609e5f8acbdb"
+  },
+  "execution": "artifacts/execution.json",
+  "provisional_result": {
+    "criterion": "failed",
+    "selected_parent": "06-norm-restore",
+    "comparison": "artifacts/probe-1800-repair-01-comparison.json",
+    "decision": "pending",
+    "full_validation_required": true
+  },
+  "ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T02:21:57.546331+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "All three budget slots;1800s BPB/CORE and matched06 deltas",
+      "Rendered report/source/evidence links and retained06 criterion",
+      "Loaded training figure; curve and sampled-step units inspected"
+    ]
+  }
+}

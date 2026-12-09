@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-15T16:54:07.991Z",
+  "ExecutionElapsedTime": "PT0.045S",
+  "ExecutionEndDateTime": "2026-10-15T16:54:07.991Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "claude-the collaborator: 1 windows (created Sun Oct 11 14:56:21 2026) (attached)\nfrontier-60-depth-grow-probe-600-07: 1 windows (created Thu Oct 15 16:53:24 2026)\n\n/home/ubuntu/frontier-60-depth-grow-probe-600-07-driver.log 0 \n/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/60-depth-grow/out/probe/probe-600-07/native-check.log 77726 .cc:104 CCOM WARN OFI plugin initNet() failed is EFA enabled?\n2026-Oct-15 16:53:53.0455 4097234:4097234 [45] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):273 CCOM WARN NET/OFI Fai2026-Oct-15 16:53:53.0455 4097235:4097235 [46] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):273 CCOM WARN NET/OFI Failed to initialize rdma protocol\nled to initialize rdma protocol\n2026-Oct-15 16:53:53.0455 4097234:4097234 [45] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):416 CCOM WARN NET/OFI aws-ofi-nccl initialization failed\n2026-Oct-15 16:53:53.0457 4097235:4097235 [46] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):416 CCOM WARN NET/OFI aws-ofi-nccl initialization failed\n2026-Oct-15 16:53:53.0459 4097234:4097234 [45] ncclResult_t nccl_net_ofi_init(ncclDebugLogger_t):78 CCOM WARN NET/OFI Initializing plugin failed\n2026-Oct-15 16:53:53.0461 4097235:4097235 [46] ncclResult_t nccl_net_ofi_init(ncclDebugLogger_t):78 CCOM WARN NET/OFI Initializing plugin failed\n2026-Oct-15 16:53:53.0463 4097234:4097234 [45] net_plugin.cc:104 CCOM WARN OFI plugin initNet() failed is EFA enabled?\n2026-Oct-15 16:53:53.0465 4097235:4097235 [46] net_plugin.cc:104 CCOM WARN OFI plugin initNet() failed is EFA enabled?\n/home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.\n  return func(*args, **kwargs)\n\n/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/60-depth-grow/artifacts/cleanup-ir-restoration.log 59 Waiting for exact original IR from07 synthetic compilation\n\n",
+  "StandardErrorContent": ""
+}

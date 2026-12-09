@@ -1,0 +1,30 @@
+{
+  "run_id": "05-late-ema",
+  "attempt_id": "probe-1800-01",
+  "stage": "probe",
+  "budget_seconds": 1800,
+  "launched_at_utc": "2026-10-10T22:20:31Z",
+  "launch_ssm_command_id": "4ff53444-571c-4839-afb6-93582be5f8a9",
+  "tmux_session": "frontier-05-late-ema",
+  "driver_log": "/home/ubuntu/frontier-05-late-ema-probe-1800-01-driver.log",
+  "latest_check_ssm_command_id": "b02c112c-3efa-4ef1-bce7-e38ec4bf1a67",
+  "observed_at_utc": "2026-10-10T23:03:18.750715+00:00",
+  "latest_observation": {
+    "phase": "training-and-evaluations-complete",
+    "completed_optimizer_steps_observed": 6907,
+    "training_shard_count": 6500,
+    "public_bpb": 0.841220796094414,
+    "core": 0.17770912968035388,
+    "core_tasks": 22,
+    "status": {
+      "phase": "complete",
+      "exit_code": 0,
+      "finished_at_utc": "2026-10-10T22:58:34.447822+00:00"
+    },
+    "ema_samples": 65,
+    "charged_seconds_est": 1785.6,
+    "training_finished_at_utc": "2026-10-10T22:52:41Z"
+  },
+  "training_start_notification_delivered": true,
+  "local_handoff": "complete: all55files checksum verified and local UI inspected"
+}

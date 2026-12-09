@@ -1,0 +1,26 @@
+{
+  "run_id": "baseline",
+  "attempt_id": "probe-600-02",
+  "budget_seconds": 600,
+  "schedule_kind": "standalone",
+  "phase": "failed-preflight",
+  "status": {
+    "phase": "preflight",
+    "exit_code": 1,
+    "finished_at_utc": "2026-10-10T13:17:19.190965+00:00"
+  },
+  "training_started": false,
+  "checkpoint_produced": false,
+  "results": {
+    "val_bpb": null,
+    "core": null
+  },
+  "failure": "Graph snapshot stale after new per-attempt files were created; no graph refresh preceded validation.",
+  "fix": "Refresh graph before validation and reject existing output directories. Restart fresh as probe-600-03.",
+  "source_sha256": "102d8eb70247a333e716e2fffb9875437207b4546b2f915de5e3ee94a855e008",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "wrapper_snapshot": "out/probe/probe-600-02/executed-control.sh",
+  "local_transfer": "artifacts/probe-600-02-transfer.json",
+  "matching_sequence": "out/campaign-full-corpus-02/status.json",
+  "preserved_original_attempt": "probe-600-01"
+}

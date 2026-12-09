@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-10-11T04:54:35.102562+00:00",
+  "parents": [
+    "06-norm-restore",
+    "15-narrow-qk"
+  ],
+  "checks": [
+    "Int32 overflow/original-ID bigram-trigram hashes/short contexts/reserved rows/collisions/batch isolation/causal prefix",
+    "Table/projection/scale FP64 forward+gradients2e-6 including repeated rows",
+    "Exact initial FP32/BF16 shared weights/RNG/logits and common gradients2e-6; zero-table learns immediately",
+    "Actual two-rank Gloo SUM/world dense sync/referenceAdam weights+moments/ANVIL matrix gathers",
+    "Unique optimizer ownership; learned-model gradients/exact checkpoint/official causal-batch-stateless adapter"
+  ],
+  "limitations": "CPU only. No native hash/projection compilation/new-shape embedding backward/norm-smear integration/device gradients/rank hashes/peak memory/speed/quality. Full-shape device gate is prepared and CPU-harness checked separately; native execution remains pending before canonical16. No registration or launch."
+}

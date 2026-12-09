@@ -1,0 +1,31 @@
+{
+  "run_id": "143-lrpair-140",
+  "attempt_id": "official-blind-01",
+  "source_sha256": "f0dfcbad9de45c35233a7a3d5d18feb2a2909aecef74a4082d76cdb8bac9f6a4",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "submission_id": "sub-3f3a20d1",
+  "status": "SUBMITTED",
+  "status_note": "Awaiting the official result. The portal shows val_bpb and CORE per submission; the board lists only the team best.",
+  "reported_at_utc": "2026-11-01T00:58:52+00:00",
+  "authorization": "the collaborator, 2026-10-31: \"Sounds good. Go along with everything!\" (package built 2026-11-01); then \"Submitted 143, with id sub-3f3a20d1\".",
+  "provenance": "Submission ID as reported by the collaborator. The portal was not viewed from this server and the uploaded file's hash was not reported; the prepared archive below is the package built for the upload (checksum re-verified at recording).",
+  "archive": {
+    "path": "autoresearch/runs/143-lrpair-140/artifacts/submission-20261101-01.zip",
+    "bytes": 159362,
+    "sha256": "94776b0caddda60c91cf37b1cde7071e638dc7d75d75f39fade0726779b8f72b"
+  },
+  "package_receipt": "autoresearch/runs/143-lrpair-140/artifacts/local-checks-submission-20261101-01.json",
+  "queue_receipt": "autoresearch/runs/143-lrpair-140/artifacts/queue-package-20261101-01.json",
+  "blind": true,
+  "configuration": "sub-38a38700's train.py (the maxcore-04 package) with SCALAR_LR 0.25 -> 0.125 (x0.5) and MATRIX_LR 0.04375 -> 0.0328125 (x0.75)",
+  "reference": {
+    "submission_id": "sub-38a38700",
+    "note": "same source except the declared change; its portal BPB is the comparison",
+    "also": "sub-e2fa2e01 (run 140, SCALAR_LR x0.5 alone: BPB 0.715540, CORE 0.338368): decides whether MATRIX_LR x0.75 adds"
+  },
+  "decision_criteria": "against sub-38a38700's portal BPB: lower by >= 0.0008 positive; higher by >= 0.0008 negative; between inconclusive; board composite reported alongside",
+  "official_result": null
+}

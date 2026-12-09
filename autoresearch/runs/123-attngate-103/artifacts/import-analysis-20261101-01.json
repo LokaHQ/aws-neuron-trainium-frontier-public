@@ -1,0 +1,68 @@
+{
+  "run_id": "123-attngate-103",
+  "imported_at_utc": "2026-11-01T02:04:17.039998+00:00",
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-gate12-01",
+      "stage": "probe",
+      "status": {
+        "phase": "training",
+        "exit_code": 1,
+        "finished_at_utc": "2026-10-28T19:45:44.150308+00:00"
+      },
+      "source_sha256": "43eb61670101e7a9c6321b92d22477c6828de85244492d32ceb0d472c2870d5b",
+      "step_boundaries": 3,
+      "training_started_at_utc": "2026-10-28T19:38:37Z",
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {
+        "hostmem": "update -1 | aggregate 0.0 ms | apply 0.0 ms | busy max 0.0 ms | gather 7230.1 ms | wait 0.0 ms | rows/owner 0",
+        "python3": "/opt/workspace/KaenaRuntime/tdrv/db.c:235: db_physical_core_get_mla_and_tpb: Assertion `m->is_used == true && m->tpb_map.map[pcore->device_tpb_idx] != 0' failed."
+      },
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/123-attngate-103/out/probe/probe-1800-gate12-01/preflight.log",
+          "local_path": "autoresearch/runs/123-attngate-103/out/probe/probe-1800-gate12-01/preflight.log",
+          "bytes": 3017,
+          "sha256": "6e20895309619a8bbdec62a65c47fe944c801f3abb59f7e41742608513d398db"
+        },
+        {
+          "path": "autoresearch/runs/123-attngate-103/out/probe/probe-1800-gate12-01/train.log",
+          "local_path": "autoresearch/runs/123-attngate-103/out/probe/probe-1800-gate12-01/train.log",
+          "bytes": 538832,
+          "sha256": "ee8748a31636de86037491e3aa3fed8a372ffee5468698ce16c0d1e285765d2c"
+        },
+        {
+          "path": "autoresearch/runs/123-attngate-103/out/probe/probe-1800-gate12-01/status.json",
+          "local_path": "autoresearch/runs/123-attngate-103/out/probe/probe-1800-gate12-01/status.json",
+          "bytes": 101,
+          "sha256": "1aa5bddc2612ab9b82a45a34f2541fd2c8acc65a150ed4bb265179dceada0f5b"
+        },
+        {
+          "path": "autoresearch/runs/123-attngate-103/out/probe/probe-1800-gate12-01/executed-control.sh",
+          "local_path": "autoresearch/runs/123-attngate-103/out/probe/probe-1800-gate12-01/executed-control.sh",
+          "bytes": 5151,
+          "sha256": "c937cf63815771bf0f7e52ef606544245675608209f214a9076b1750b4795d33"
+        },
+        {
+          "path": "autoresearch/runs/123-attngate-103/out/probe/probe-1800-gate12-01/steps.log",
+          "local_path": "autoresearch/runs/123-attngate-103/out/probe/probe-1800-gate12-01/steps.log",
+          "bytes": 6,
+          "sha256": "b78a1987bcbdc0903ba6ba29ee3e1f4e7cc1ca868a60889beb141e26e06cb005"
+        }
+      ]
+    }
+  ],
+  "canonical_source_sha256": "43eb61670101e7a9c6321b92d22477c6828de85244492d32ceb0d472c2870d5b",
+  "selection_rule": "Latest finished complete paired pinned-scorer attempt per budget; incomplete and seed43 attempts are retained without selection.",
+  "execution": "No training or evaluation was launched during this handoff."
+}

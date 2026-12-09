@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-10-11T05:33:34.143013+00:00",
+  "parents": [
+    "06-norm-restore",
+    "15-narrow-qk"
+  ],
+  "checks": [
+    "Int32 overflow/original-ID bigram-trigram hashes/short contexts/reserved rows/collisions/batch isolation/causal prefix",
+    "Table/projection/scale FP64 forward+gradients2e-6 including repeated rows",
+    "Exact initial FP32/BF16 shared weights/RNG/logits and common gradients2e-6; zero-table learns immediately",
+    "Actual two-rank Gloo SUM/world dense sync/referenceAdam weights+moments/ANVIL matrix gathers",
+    "Unique optimizer ownership; learned-model gradients/exact checkpoint/official causal-batch-stateless adapter",
+    "Registered source equals exact render; inference unchanged; hardware validation pending"
+  ],
+  "limitations": "CPU only. No native hash/projection compilation/new-shape embedding backward/norm-smear integration/device gradients/rank hashes/peak memory/speed/quality. Full-shape device gate is prepared and CPU-harness checked separately; native execution remains pending before canonical16. No registration or launch.",
+  "source_sha256": "95719d8749af252911c92b3cbcbd9924156584f7f5b824eb169aef288e29b0b4",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "command": "uv run --locked python autoresearch/runs/14-ngram-embeddings/support/check_candidate.py"
+}

@@ -1,0 +1,72 @@
+{
+  "generated_from": "runs.jsonl",
+  "run_id": "38-bigram-late",
+  "budget_results": {
+    "600": null,
+    "1800": {
+      "attempt_id": "probe-1800-01",
+      "schedule_kind": "standalone",
+      "results": {
+        "val_bpb": {
+          "value": 0.8246575125072974,
+          "unit": "bits/byte",
+          "stage": "probe",
+          "budget_seconds": 1800,
+          "evaluator": "prepare.py@41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f; public_val6542; neuron/b1/s1024/t2097152"
+        },
+        "core": {
+          "value": 0.2061519775291383,
+          "unit": "decimal",
+          "stage": "probe",
+          "budget_seconds": 1800,
+          "evaluator": "core_eval.score:63c9a9825fafeb5b2e5ee82c1722e55fdf907d464dd80e3ed469df0f213def78"
+        },
+        "step_ms": {
+          "value": 340.0,
+          "unit": "ms",
+          "stage": "probe",
+          "budget_seconds": 1800,
+          "evaluator": "baseline train.log median sampled synchronized dt; 0.01s rounding; control readback excluded"
+        },
+        "tokens_per_second": {
+          "value": 3025890.742857143,
+          "unit": "tok/s",
+          "stage": "probe",
+          "budget_seconds": 1800,
+          "evaluator": "baseline trainer charged-clock estimate: (updates-5)*1048576/training_seconds; rounded seconds"
+        },
+        "loss": {
+          "value": 2.6272,
+          "unit": "nats/token",
+          "stage": "probe",
+          "budget_seconds": 1800,
+          "evaluator": "baseline rank0 bias-corrected EMA; last logged sample at step5150, not final raw loss"
+        },
+        "steps": {
+          "value": 5156,
+          "unit": "updates",
+          "stage": "probe",
+          "budget_seconds": 1800,
+          "evaluator": "prepare.record_step_boundary; consecutive zero-based steps.log"
+        },
+        "total_tokens": {
+          "value": 5406457856,
+          "unit": "tokens",
+          "stage": "probe",
+          "budget_seconds": 1800,
+          "evaluator": "completed optimizer updates * global token batch; includes first five startup updates"
+        }
+      },
+      "evidence": [
+        "runs/38-bigram-late/artifacts/probe-1800-01.json",
+        "runs/38-bigram-late/artifacts/probe-1800-01-analysis.json",
+        "runs/38-bigram-late/artifacts/probe-1800-01-transfer.json"
+      ]
+    },
+    "14400": null
+  },
+  "results": {
+    "val_bpb": null,
+    "core": null
+  }
+}

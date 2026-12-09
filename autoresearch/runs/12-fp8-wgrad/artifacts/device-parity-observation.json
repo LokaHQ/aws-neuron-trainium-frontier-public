@@ -1,0 +1,34 @@
+{
+  "scope": "Read-only observation; original device JSON remains on server until stoppedattempt export; not64rankgradienthash/memory/speed/quality",
+  "observation": {
+    "observed_at_utc": "2026-10-11T12:29:30.253509+00:00",
+    "tmux_active": true,
+    "data-inventory.json": {
+      "training_shard_count": 6500,
+      "inventory_metadata_sha256": "298e07c2711780975bd6fab1d2f707b14c91a2a20216bc5184cb09a20b81a2ed"
+    },
+    "fp8-wgrad-device-parity.json": {
+      "status": "passed",
+      "started_at_utc": "2026-10-11T12:27:16.175541+00:00",
+      "finite_byte_roundtrip": {
+        "encodings": 240,
+        "exact": true,
+        "signed_zero_subnormals_extremes": true
+      },
+      "wall_seconds": 125.26951829300378
+    },
+    "training-started.txt": "2026-10-11T12:26:43Z",
+    "tail": [
+      "training target=1000000 steps max_seconds=1800 official_budget=14400s",
+      "model_config={'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 9, 'n_head': 8, 'n_embd': 1024, 'use_bigram_hash': False, 'bigram_vocab_size': 3072, 'bigram_dim': 128, 'xsa_last_n': 3, 'use_smear': True, 'use_value_residual': False, 'use_ortho_init': True, 'value_embeds': 1}",
+      "num_params=195,036,182",
+      "compiled islands enabled: per-block attention, per-block MLP, loss tail",
+      "micro_tokens=1,048,576 grad_accum_steps=1",
+      "anvil group 1024x1024: 36 matrices -> 1 per rank (64 ranks, 28 padded), 1 local grad copies",
+      "anvil group 1024x3072: 9 matrices -> 1 per rank (64 ranks, 55 padded), 1 local grad copies",
+      "anvil group 3072x1024: 9 matrices -> 1 per rank (64 ranks, 55 padded), 1 local grad copies"
+    ],
+    "last_sample": null
+  },
+  "ssm_command_id": "52e2a92b-0b97-4648-be9e-c84ef343351c"
+}

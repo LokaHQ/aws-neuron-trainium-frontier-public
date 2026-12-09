@@ -1,0 +1,76 @@
+{
+  "generated_from": "runs.jsonl",
+  "run_id": "99-ctxqa-98",
+  "budget_results": {
+    "600": null,
+    "1800": null,
+    "14400": {
+      "attempt_id": "full-14400-01",
+      "schedule_kind": "standalone",
+      "results": {
+        "val_bpb": {
+          "value": 0.7175877778002506,
+          "unit": "bits/byte",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "prepare.py@41ad52d6; neuron/b1/s1024/t2097152"
+        },
+        "core": {
+          "value": 0.3028341130312975,
+          "unit": "decimal",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "core_eval.score@ef1cd0f7; pinned 22 tasks; 64 ranks/s1024"
+        },
+        "steps": {
+          "value": 17721,
+          "unit": "updates",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "Consecutive prepare.record_step_boundary log 0..17720"
+        },
+        "total_tokens": {
+          "value": 18581815296,
+          "unit": "tokens",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "Completed updates * 1,048,576 tokens"
+        }
+      },
+      "evidence": [
+        "runs/99-ctxqa-98/artifacts/full-14400-01.json",
+        "runs/99-ctxqa-98/artifacts/full-14400-01-evidence-20261025.json"
+      ]
+    }
+  },
+  "results": {
+    "val_bpb": {
+      "value": 0.7175877778002506,
+      "unit": "bits/byte",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "prepare.py@41ad52d6; neuron/b1/s1024/t2097152"
+    },
+    "core": {
+      "value": 0.3028341130312975,
+      "unit": "decimal",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "core_eval.score@ef1cd0f7; pinned 22 tasks; 64 ranks/s1024"
+    },
+    "steps": {
+      "value": 17721,
+      "unit": "updates",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "Consecutive prepare.record_step_boundary log 0..17720"
+    },
+    "total_tokens": {
+      "value": 18581815296,
+      "unit": "tokens",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "Completed updates * 1,048,576 tokens"
+    }
+  }
+}

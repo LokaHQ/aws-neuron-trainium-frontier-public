@@ -1,0 +1,79 @@
+{
+ "run_id": "90-depth20-memroutes",
+ "created_at_utc": "2026-10-23T01:29:29Z",
+ "phase": "phase2",
+ "authorization": "the user, 2026-10-22 ~22:05Z: build run 90 (depth 20, bounded learnable scalars, run 89 guards, memory -> MLP / LM head / all heads, FP8 checkpoint, ~150B compact memory) one feature at a time on short probes, then a 4 h run if good. 2026-10-23 ~01:25Z: 'do whatever you think it's the best and launch a 4h run directly'.",
+ "idea": "Run 89 attempt 05's source (77B host rows, per-head memory gains, gradient guard and commit bound, HBM levers) at 20 x 1536 blocks, with the frozen residual scale replaced by bounded learnable scalars: s0 = 0.25 + 1.35 sigmoid(3a) in [0.25, 1.6], s1 = 2 tanh(b/2) in [-2, 2], memory gains 50 tanh(c/50).",
+ "hypothesis": "Bounded scalars remove the s0 drift without forcing s1/gains to blow up (run 89: s1 ~36, gains ~200); at 20 blocks the model runs ~0.88 s/update and learns at least as much per update as run 87 (bounded-02: 3.2587 vs run 87 3.2592 mean loss at updates 200-400; base-01 without bounds 3.2682).",
+ "parent_provenance": {
+  "selected_parent": "89-depth24-scalefix",
+  "parent_attempt": "full-14400-05",
+  "parent_source_sha256": "3ed922bc4790a298888d95d2cf24c01704667fbaabd38fe3e2d1e90b8329b822",
+  "probe_equivalence": "support/check_same_as_probe.py: the four-hour source gives bitwise the same loss and all parameter gradients as the bounded-02 probe source (90ede59b...) under bounded-02's R90 switches (server CPU, 2026-10-23)"
+ },
+ "source_sha256": "3ef16d950eecbed6acaca35122beda790e5bc1039d050a1622c0306d0c962af4",
+ "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+ "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+ "seed": 42,
+ "world_size": 64,
+ "lnc": 2,
+ "sequence_length": 1024,
+ "device_batch_size": 16,
+ "grad_accumulation": 1,
+ "global_batch_tokens": 1048576,
+ "training_shards": "00000-06499 (all 6,500)",
+ "evaluation_only_shards": "06500-06542",
+ "latest_launch_utc": "2026-11-03T18:00:00Z",
+ "instance_end": "2026-11-04T11:00:00Z (termination begins)",
+ "changes": {
+  "depth": "DEPTH 20 (89: 24)",
+  "bounded_scalars": "BOUNDED_SCALARS: raw block_scales / memory gains mapped through the bounded functions above in training and scoring (config.bounded_scalars, config.scalar_bounds)",
+  "unchanged_from_89": "77B rows (8 x 149,118,000 x 64), per-head gains, GRAD_GUARD and ANVIL_MAX_STEP commit bound, ATTN_RECOMPUTE_T, NORM_RECOMPUTE, HEAD_CHUNKS 4, learning rates, schedule, data selection, fp32-master host state, bf16 checkpoint",
+  "off_in_this_source": "memory -> attention/MLP/LM-head routes, context-gated memory (A), skip weights (B), compact host state, 150B rows, FP8 checkpoint, gated-memory kernel: all switchable for probes only (R90_*), all off here; run_control refuses R90_* in the environment"
+ },
+ "short_probe": {
+  "script": "support/probe90.sh",
+  "updates": 400,
+  "results_mean_loss_200_400": {
+   "run87": 3.2592,
+   "run89": 3.2619,
+   "base-01": 3.2682,
+   "bounded-02": 3.2587,
+   "attn-01": 3.2573,
+   "head-01": 3.2589,
+   "mlp-01": 3.2977,
+   "compact-01": 3.2583,
+   "rows150-01": 3.2568,
+   "ideas-03 (A+B)": 3.3512
+  },
+  "median_update_s": {
+   "run87": 0.74,
+   "run89": 1.02,
+   "base-01": 0.88,
+   "bounded-02": 0.88,
+   "attn-01": 0.94,
+   "head-01": 0.92,
+   "mlp-01": 0.96,
+   "compact-01": 0.88,
+   "rows150-01": 0.87,
+   "ideas-03": 0.9
+  },
+  "failed_or_stopped": "bounded-01 stopped (per-block bound launches, 0.94 s; fixed in bounded-02, same losses); levers-01/02 HBM out of memory; ideas-01 HBM out of memory; ideas-02 stopped at 3.07 s/update (XLA paths, replaced by NKI kernels)"
+ },
+ "compliance": {
+  "trained_parameters": "~0.76B dense backbone (gradient-trained, fresh seed 42) plus 76,348,416,000 zero-initialized host-memory row values trained only by the model's backpropagated output loss (unchanged from 87-89)",
+  "checkpoint": "~152.7 GB bf16 rows + ~3 GB fp32 backbone, within trained-parameter bytes + 1 GiB",
+  "stored_data_bytes": "Unchanged (~27-37 KB of buffers/metadata)",
+  "fitted_values": "None; bounds and probe choices are hand-set hyperparameters selected on training-loss probes",
+  "training_text": "Run 62/75's document selection on shards 00000-06499 unchanged"
+ },
+ "full_run": {
+  "attempt_id": "full-14400-01",
+  "budget_seconds": 14400,
+  "launch": "support/run_control.sh 14400 01 (no R90_* switches; HEALTH_TRACE_EVERY 100; GRAD_GUARD and ANVIL_MAX_STEP on), then both pinned scorers",
+  "expected_updates": "~16,000 at ~0.88 s",
+  "criterion": "Local public BPB below run 87 full-14400-01 (0.714920); CORE reported against run 87 (0.291853); submission is the user’s decision",
+  "risks": "s1 sits near its +2 bound from update ~300 in probes; bounded behaviour beyond 400 updates unmeasured; 20 blocks at 0.88 s/update trains ~16% fewer updates than run 87"
+ },
+ "attempts": []
+}

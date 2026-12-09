@@ -1,0 +1,77 @@
+{
+  "cpu_direct_registry_and_padding": "pass",
+  "meta_plan": {
+    "shape": {
+      "width": 1536,
+      "expert_hidden": 4608,
+      "layers": 19
+    },
+    "shared_dp64": {
+      "world": 64,
+      "muon_chunks": 26,
+      "muon_chunk_elements": 7077888,
+      "muon_padding_ranges": [
+        [
+          179306496,
+          184025088
+        ]
+      ],
+      "muon_gradient_buffer_bytes": 1811939328,
+      "muon_live_buffer_bytes": 736100352,
+      "muon_owned_master_bytes": 28311552,
+      "muon_velocity_bytes": 56623104,
+      "muon_second_bytes": 18432,
+      "zero_table_count": 7,
+      "persistent_model_and_optimizer_bytes": 4174249900,
+      "first_step_small_adam_state_bytes": 948836
+    },
+    "expert_dp16": {
+      "world": 16,
+      "muon_chunks": 14,
+      "muon_chunk_elements": 21233664,
+      "muon_padding_ranges": [
+        [
+          134479872,
+          148635648
+        ],
+        [
+          283115520,
+          297271296
+        ]
+      ],
+      "muon_gradient_buffer_bytes": 1358954496,
+      "muon_live_buffer_bytes": 1189085184,
+      "muon_owned_master_bytes": 84934656,
+      "muon_velocity_bytes": 169869312,
+      "muon_second_bytes": 55296,
+      "zero_table_count": 0,
+      "persistent_model_and_optimizer_bytes": 2930300948,
+      "first_step_small_adam_state_bytes": 0
+    },
+    "same_expert_bank_dp64_comparison": {
+      "world": 64,
+      "muon_chunks": 38,
+      "muon_chunk_elements": 7077888,
+      "muon_padding_ranges": [],
+      "muon_gradient_buffer_bytes": 1811939328,
+      "muon_live_buffer_bytes": 1075838976,
+      "muon_owned_master_bytes": 28311552,
+      "muon_velocity_bytes": 56623104,
+      "muon_second_bytes": 18432,
+      "zero_table_count": 0,
+      "persistent_model_and_optimizer_bytes": 3015198740,
+      "first_step_small_adam_state_bytes": 0
+    },
+    "local_persistent_model_and_optimizer_bytes": 7104550848,
+    "excludes": [
+      "activations",
+      "FP8 caches",
+      "temporary compiler/runtime workspaces",
+      "late EMA shards",
+      "host-memory system",
+      "post-step publication temporaries",
+      "model rotary buffers"
+    ]
+  },
+  "source_sha256": "45767c123c25a628b25654e0f9b551f91b472060b507fae891c88609f44e7c7f"
+}

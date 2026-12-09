@@ -1,0 +1,275 @@
+{
+ "run_id": "89-depth24-scalefix",
+ "created_at_utc": "2026-10-22T09:45:00Z",
+ "phase": "completed",
+ "authorization": "the user, 2026-10-22 ~09:40Z: new run with 24 blocks and F1 (freeze the residual scale s0), tried first on a small probe. No four-hour run, push or submission is implied.",
+ "idea": "Run 88's source (77B host-memory rows, per-head memory gains, HBM levers) with the cause of its NaN removed: each block's residual scale s0 in r = s0*(x + skip) + s1*x0 is fixed at 1, and the backbone is 24 x 1536 (918,554,348 dense parameters).",
+ "hypothesis": "With s0 fixed the residual stream no longer grows geometrically over depth and updates (nan28-01: 2.6-8x per block from block 9, ~20% per update, NaN at update 229), so the deep backbone trains stably; at 24 blocks the update is faster than run 88's 1.04 s.",
+ "parent_provenance": {
+  "selected_parent": "88-hostmem-77b",
+  "parent_attempt": "full-14400-01 (failed: NaN at update 12,960)",
+  "parent_source_sha256": "811f19cf83418ba5439b95749dd9302a180e3c6fa2b6f8dc8a04045c2ea090e8",
+  "diagnosis": "88 nan28-01 (28-block copy of 88 source 50ba9a44, trace from update 200)"
+ },
+ "source_sha256": "3ed922bc4790a298888d95d2cf24c01704667fbaabd38fe3e2d1e90b8329b822",
+ "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+ "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+ "seed": 42,
+ "world_size": 64,
+ "lnc": 2,
+ "sequence_length": 1024,
+ "device_batch_size": 16,
+ "grad_accumulation": 1,
+ "global_batch_tokens": 1048576,
+ "training_shards": {
+  "first": 0,
+  "last": 6499,
+  "count": 6500,
+  "reduced_prefix_allowed": false
+ },
+ "evaluation_only_shards": {
+  "first": 6500,
+  "last": 6542
+ },
+ "latest_launch_utc": "2026-11-04T03:00:00Z",
+ "instance_end": "Capacity block cr-REDACTED ends 2026-11-04T11:30Z; termination starts 11:00Z",
+ "changes": {
+  "depth": "DEPTH 24 (88: 26)",
+  "resid_scale_frozen": "RESID_SCALE_FROZEN: the forward uses s0 = 1; block_scales[:, 0] stays in the checkpoint at its initial 1.0 with no gradient (AdamW group weight decay 0); s1 stays learned",
+  "unchanged_from_88": "77B rows, per-head gains, ATTN_RECOMPUTE_T, NORM_RECOMPUTE, HEAD_CHUNKS 4, PREWARM_COLLECTIVES, env-gated NAN_TRACE",
+  "attempt_02": {
+   "HORIZON_LR_FACTOR": 0.5,
+   "MATRIX_LR": "0.04375 -> 0.021875",
+   "WEIGHT_DECAY": "0.0299 -> 0.01495",
+   "SCALAR_LR": "0.25 -> 0.125 (s1, value-embedding lambdas, per-head memory gains)",
+   "unchanged": "embedding 0.5625, unembedding 0.0075, value-table 0.1875, aux-scalar 0.0625, host-memory row optimizer, schedule (warmup 20, cooldown 50%)",
+   "provenance": "hand-set hyperparameters: Li, Bu and Xu (arXiv:2607.27731) 1/sqrt(T) horizon rule taken halfway (full rule x0.35 from the 1800 s tuning horizon), plus Adam's ~LR-per-update moves on the memory gains",
+   "HEALTH_TRACE_EVERY": "100: rank 0 prints residual max per block, Muon gradient/weight max per owner chunk, s1 range and the largest memory gain every 100th update (~0.07 s each)"
+  },
+  "attempt_03": {
+   "MATRIX_LR": "0.021875 (x0.5)",
+   "WEIGHT_DECAY": "0.01495 (x0.5)",
+   "SCALAR_LR": "0.25 (unchanged; attempt 02's x0.5 diverged)",
+   "HEALTH_TRACE_EVERY": 100
+  },
+  "attempt_04": {
+   "learning_rates": "attempt 01's (MATRIX_LR 0.04375, WEIGHT_DECAY 0.0299, SCALAR_LR 0.25)",
+   "GRAD_GUARD": "non-finite gradient values zeroed inside the compiled optimizer graphs (Muon owner core, table AdamW, small AdamW) and on the host-memory update thread; Muon owner state and table state snapshotted before the update and restored per matrix/table if non-finite afterwards (separate compiled graphs); counts printed every 100 updates",
+   "diagnostics_env_gated": "NAN_TRACE, NAN_DUMP_STEP, NAN_OPT_FROM (unset in the four-hour run)",
+   "HEALTH_TRACE_EVERY": 100
+  },
+  "attempt_05": {
+   "ANVIL_MAX_STEP": "4.0: per Muon matrix, an update moving any element by more than 4 x lr x sqrt(3) (0.303 at full LR; normal steps <= ~0.02) is restored like a non-finite one, in the separate commit graph",
+   "unchanged_from_04": "learning rates, gradient guard, snapshot/restore, health trace; expected bitwise equal to attempts 01/04 until the bound first binds"
+  }
+ },
+ "short_probe": {
+  "attempt": "d24fix-long-01",
+  "script": "support/probe89.sh",
+  "updates": 900,
+  "trace": "NAN_TRACE=200 (per-block residual max, Muon gradient/weight max per owner chunk)",
+  "pass": "no non-finite value; per-block residual max bounded and not growing across updates 200-900; losses reported at matched updates against 88 big-long-01 (19 blocks), d26-long-02 (26 blocks) and 87c allc-long-01",
+  "result": {
+   "attempt": "d24fix-long-01",
+   "completed_utc": "2026-10-22T10:03Z",
+   "updates": 890,
+   "end": "expected short-probe EMA refusal (No tail EMA samples)",
+   "non_finite": 0,
+   "failed_hbm_allocations": 0,
+   "median_update_s_50_199": 0.99,
+   "residual_last_block_max": {
+    "200": 32600.0,
+    "299": 63200.0,
+    "399": 97800.0,
+    "499": 128000.0,
+    "599": 168000.0,
+    "699": 207000.0,
+    "799": 246000.0,
+    "899": 264000.0
+   },
+   "residual_middle_blocks_max": "~1e3 at update 200, flat ~3.2e3 from update 799",
+   "min_muon_chunk_grad": "2.2e-5 to 4.4e-5 over updates 200-899 (nan28-01: 4e-15 before NaN)",
+   "loss_5pt_means_vs": {
+    "300": {
+     "87c": 3.2646,
+     "88-19": 3.2624,
+     "88-26": 3.2697,
+     "89": 3.2687
+    },
+    "500": {
+     "87c": 3.0546,
+     "88-19": 3.0533,
+     "88-26": 3.0542,
+     "89": 3.0584
+    },
+    "700": {
+     "87c": 2.9391,
+     "88-19": 2.9371,
+     "88-26": 2.9447,
+     "89": 2.9394
+    }
+   },
+   "note": "from update ~800 the probe's time-based schedule cools down (lrm 0.969 at 800, 0.663 at 890) while the references stay at 1.0, so later rows are not comparable"
+  }
+ },
+ "compliance": {
+  "trained_parameters": "918,554,348 dense backbone parameters (gradient-trained; 24 block s0 values fixed at 1.0 and unused) plus 76,348,416,000 zero-initialized gradient-trained host-memory row values (8 x 149,118,000 x 64)",
+  "checkpoint": "~156.4 GB (bf16 rows 152.7 GB + fp32 backbone ~3.7 GB), within trained-parameter bytes + 1 GiB",
+  "stored_data_bytes": "Unchanged (~27 KB)",
+  "fitted_values": "None",
+  "training_text": "Run 75's document selection on shards 00000-06499 unchanged"
+ },
+ "attempts": [
+  {
+   "attempt_id": "d24fix-long-01",
+   "stage": "short",
+   "updates": 890,
+   "phase": "completed"
+  },
+  {
+   "attempt_id": "full-14400-01",
+   "stage": "full",
+   "budget_seconds": 14400,
+   "phase": "stopped",
+   "launched_utc": "2026-10-22T10:05:55Z",
+   "stopped_utc": "2026-10-22T11:57:58Z",
+   "source_sha256": "16da2788d1c06894fa89aacb22585b6441e795f0a01d3b9161838cc12a5fdb45",
+   "reason": "Stopped by the user’s order after loss spikes at full LR: update 5,480 2.59 -> 11.69 (recovered to ~2.6 by 5,790), update 5,800 2.51 -> 10.56 (4.84 at 6,300 when stopped). Runs 82, 87 and 88 trained on the same batches (same seed and data order) without spikes; their shared data bumps at 5,040 and 11,200 are +0.27 in every run including 89. No checkpoint, no scores.",
+   "before_spikes": "same-update 5-point means vs run 87: -0.004 (1,000), -0.012 (2,000), -0.016 (3,000), -0.019 (4,000), -0.017 (5,000); 500 s windows vs run 87 between +0.055 and -0.005"
+  },
+  {
+   "attempt_id": "full-14400-02",
+   "stage": "full",
+   "budget_seconds": 14400,
+   "phase": "failed",
+   "source_sha256": "3dbdb3effa0c8fd4784b0bc8be81a2a39f4e4b3cd430870ac1c2c10c7ed154ce",
+   "launched_utc": "2026-10-22T11:59:35Z",
+   "stopped_utc": "2026-10-22T12:14:02Z",
+   "reason": "Diverged from update ~10 (loss 8.85 at 10, 9.20 at 20, ~8.3 at 50-90, 5.67 at 420; health trace: memory gains 3.7/17/29 and last-block residual ~3e6 at updates 100/200/300). Stopped by us on the user’s fix-the-bugs order. No checkpoint, no scores."
+  },
+  {
+   "attempt_id": "diagA-01",
+   "stage": "short",
+   "updates": 70,
+   "phase": "completed",
+   "source": "attempt 02 source with HEALTH_TRACE_EVERY 0 (server diagnostic copy, sha256 cdde4025...)",
+   "result": "bitwise equal to attempt 02 (9.2043 at update 20, 8.2590 at 60): the health trace is inert and the constants cause the divergence"
+  },
+  {
+   "attempt_id": "diagB-01",
+   "stage": "short",
+   "updates": 40,
+   "phase": "completed",
+   "source": "attempt 02 source with SCALAR_LR 0.25 and HEALTH_TRACE_EVERY 0 (sha256 039812f4...)",
+   "result": "trains normally: 8.1493 / 6.6894 / 6.0011 at updates 10/20/30 (attempt 01: 8.0942 / 6.6385 / 5.9350): halving SCALAR_LR caused the divergence"
+  },
+  {
+   "attempt_id": "full-14400-03",
+   "stage": "full",
+   "budget_seconds": 14400,
+   "phase": "failed",
+   "source_sha256": "653dc74a091009403792bbd138769b645dd727915b269b08b708b33214a32142",
+   "launched_utc": "2026-10-22T12:31:48Z",
+   "finished_utc": "2026-10-22T12:46:38Z",
+   "reason": "bad loss detected: nan on all 64 ranks between updates 411 and 419 (update 410 loss 3.0852); health trace at update 400 finite and bounded (last-block residual ~1.1e4, smallest Muon chunk gradient ~1e-4, memory gains ~15). No checkpoint, no scores."
+  },
+  {
+   "attempt_id": "nan03-01",
+   "stage": "short",
+   "updates": 417,
+   "phase": "completed",
+   "result": "reproduced attempt 03 bitwise; NaN first in the last block's output at update 416 on 61 of 64 ranks"
+  },
+  {
+   "attempt_id": "dump03-01",
+   "stage": "short",
+   "phase": "completed",
+   "result": "saved block 23 inputs at update 416 (output non-finite); one-core replay stopped after 25 min of cold compilation"
+  },
+  {
+   "attempt_id": "dump03-02",
+   "stage": "short",
+   "phase": "completed",
+   "result": "in-process op stats at update 416: every block-23 op input finite except mlp.c_fc.weight, entirely NaN (7,077,888 values)"
+  },
+  {
+   "attempt_id": "guard03-01",
+   "stage": "short",
+   "phase": "completed",
+   "result": "eager gradient guard: bitwise equal to attempt 03 through update 410, 1.47 s/update, still NaN after 410"
+  },
+  {
+   "attempt_id": "opt03-01",
+   "stage": "short",
+   "phase": "completed",
+   "result": "owner rank 23: block 23 c_fc gradient finite (max 0.013, grew 5x over updates 410-415), master all NaN after the compiled Anvil core at update 415; the saved inputs replay finite on CPU (replay_core89.py)"
+  },
+  {
+   "attempt_id": "guard03-02",
+   "stage": "short",
+   "phase": "completed",
+   "result": "skip on non-finite orthogonalization inside the core: still NaN after update 410"
+  },
+  {
+   "attempt_id": "guard03-03",
+   "stage": "short",
+   "phase": "completed",
+   "result": "snapshot/commit outside the core: 1 matrix update restored on rank 23 (update 415), no NaN, 1.0 s/update; loss rose from update ~465 to ln(32768) by ~500 (residual overflow) with the halved matrix LR"
+  },
+  {
+   "attempt_id": "full-14400-04",
+   "stage": "full",
+   "budget_seconds": 14400,
+   "phase": "stopped",
+   "source_sha256": "2e4931982ec848e9ce4dcabd564ccf9fb07eda3832a0eda7db2a22f6cd6a9567",
+   "launched_utc": "2026-10-22T15:16:35Z",
+   "stopped_utc": "2026-10-22T17:13:20Z",
+   "reason": "Bitwise equal to attempt 01 (same-update losses identical through 5,470); deterministic spike at 5,480 (2.5925 -> 9.0711 -> 11.6877), recovered by 5,730, second spike under way at 6,430 (9.71) when stopped on the user’s order. Health trace: Muon chunk 12 (blocks 0-1 mlp.c_fc) max weight 3.75 -> 18.2 between updates 5,400 and 5,500, block 0/1 outputs 570/1.5e3 -> 7.6e5/1.4e8; memory gains unchanged (203); no guard activation (all values finite). No checkpoint, no scores."
+  },
+  {
+   "attempt_id": "full-14400-05",
+   "stage": "full",
+   "budget_seconds": 14400,
+   "phase": "completed",
+   "source_sha256": "3ed922bc4790a298888d95d2cf24c01704667fbaabd38fe3e2d1e90b8329b822",
+   "launched_utc": "2026-10-22T17:15:20Z",
+   "training_finished_utc": "2026-10-22T21:23:22Z",
+   "finished_utc": "2026-10-22T21:46:24Z",
+   "result": {
+    "val_bpb": 0.7186494366214349,
+    "core": 0.28769054331039184,
+    "updates": 13947,
+    "median_update_s": 1.02,
+    "checkpoint_bytes": 156371086779,
+    "non_param_bytes": 37419,
+    "guard": "Muon commit restored 1 update on rank 12 (chunk 12, blocks 0-1 mlp.c_fc) by update 5,500 and 47 more in updates 9,600-9,800; no spike, NaN or other guard event"
+   },
+   "record": "artifacts/full-14400-05.json",
+   "evidence": "artifacts/full-14400-05-evidence-20261022.json"
+  }
+ ],
+ "full_run": {
+  "attempt_id": "full-14400-05",
+  "budget_seconds": 14400,
+  "authorization": "the user, 2026-10-22 ~11:57Z: stop attempt 01, fix the learning rate and weight decay (with the arXiv:2607.27731 tuning) and start the run again; ~12:30Z: fix the bugs and run it (attempt 03 = diagB-01's constants); ~15:10Z: \"let's fix this\" -> attempt 04 with attempt 01's rates and the guards; ~17:10Z: stop attempt 04 and launch the fixed attempt 05",
+  "gate": "d24fix-long-01 passed: no non-finite value, residual bounded with decelerating growth, no HBM failures",
+  "launch": "support/run_control.sh 14400 05 (diagnostics unset; HEALTH_TRACE_EVERY 100; GRAD_GUARD and ANVIL_MAX_STEP on), then both pinned scorers",
+  "expected_updates": "~14,400 at ~0.99 s",
+  "criterion": "Local public BPB below run 87 full-14400-01 (0.714920), CORE reported against run 87 (0.291853); submission is the user’s decision",
+  "risk": "lower LR may cost per-update progress; if a spike recurs the health trace localizes it"
+ },
+ "execution_support_sha256": {
+  "run_control.sh": "c3eab71f4286b5bf67b1c0f464b41f70515185cd2d0b31c4ca5783fb7cc6f319",
+  "evaluate_core.sh": "a084a65519ae876c9608bb9806ad857e6e20d42ce4e0a039fc9c08ae64557b62",
+  "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420"
+ },
+ "source_sha256_attempt_01": "16da2788d1c06894fa89aacb22585b6441e795f0a01d3b9161838cc12a5fdb45",
+ "source_sha256_attempt_02": "3dbdb3effa0c8fd4784b0bc8be81a2a39f4e4b3cd430870ac1c2c10c7ed154ce",
+ "source_sha256_attempt_03": "653dc74a091009403792bbd138769b645dd727915b269b08b708b33214a32142",
+ "source_sha256_attempt_04": "2e4931982ec848e9ce4dcabd564ccf9fb07eda3832a0eda7db2a22f6cd6a9567",
+ "outcome": {
+  "decision": "reject",
+  "summary": "Attempt 05 completed: local public BPB 0.718649 / CORE 0.287691 against run 87's 0.714920 / 0.291853. The 24-block backbone learned more per update (-0.019 to -0.021 at updates 4,000-5,400) but trained ~27% fewer updates (13,947 vs 19,059) and lost 48 guarded updates in blocks 0-1; it does not beat run 87 and is not a submission candidate.",
+  "official": "sub-2d001e8a (attempt 01 source 16da2788, no guards) submitted by another the user session at 10:33Z; last observed REVIEWING"
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "attempt": "full-14400-01",
+ "handoff": "partial",
+ "verified_files": [
+  {
+   "path": "core-driver.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "core-provenance.json",
+   "bytes": 1520,
+   "sha256": "bd16dec438d24398bf7a9ab1d9e8b63dc54d4087cda2f5ed053e0e3abad6da47"
+  },
+  {
+   "path": "core-status.json",
+   "bytes": 101,
+   "sha256": "4fa5d5d115152ad6280277d150620f89bee338336c2a3873a80f8c0892700625"
+  },
+  {
+   "path": "core.json",
+   "bytes": 2028,
+   "sha256": "80fcc5e6d414846101056eb0254793bb6b03aff8ed243f70aad3504b143f44cc"
+  },
+  {
+   "path": "core.log",
+   "bytes": 80953,
+   "sha256": "f68f865b4b7752d2cac4c6da800a21716432e9e618e6fc83460ecdb5d3cce33e"
+  },
+  {
+   "path": "data-inventory.json",
+   "bytes": 930268,
+   "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+  },
+  {
+   "path": "data-verification.log",
+   "bytes": 666,
+   "sha256": "73da85a688bb2e01d6c98d51d72cc7646ec36cf5ad76cf2d857f3847bb513577"
+  },
+  {
+   "path": "eval-public.log",
+   "bytes": 2273,
+   "sha256": "5e7b11d6aa5f59bc98673dd4c6e5b4c10518a7e38242c90b7fec4831bfe10e99"
+  },
+  {
+   "path": "executed-control.sh",
+   "bytes": 6372,
+   "sha256": "aec42325f56f3322e18c2eeba37eba2096f80dabae5459d17634c21181e35a53"
+  },
+  {
+   "path": "preflight.log",
+   "bytes": 4963,
+   "sha256": "7ba54e9163964832d683b40f12ba3d85b7af07a296083ef372d059eed302e1fe"
+  },
+  {
+   "path": "status.json",
+   "bytes": 101,
+   "sha256": "576314d83bcdaab9b492a65a1893c6756478d0b1e3d14a97a65e031bd2e18984"
+  },
+  {
+   "path": "steps.log",
+   "bytes": 101492,
+   "sha256": "b0179e4a5025abfef72717f3fcab1aaae99123089052649eb23f5d13af8185d1"
+  },
+  {
+   "path": "train.log",
+   "bytes": 890049,
+   "sha256": "f351ba7f7c5c4cf2372d519fada75506343f5f98dca5363963287532cd427bcd"
+  },
+  {
+   "path": "training-finished.txt",
+   "bytes": 21,
+   "sha256": "d83f135bb55129187d5383fa11b10d5873aae50cbf334d25007c23c3c02405e0"
+  },
+  {
+   "path": "training-started.txt",
+   "bytes": 21,
+   "sha256": "1ee20d4616a19fe687fdc84ea29cfcc2c6ed9f999aa1d4385e4a3a0c63faca0a"
+  }
+ ],
+ "verification": "small outputs tarred on the server and received through SSM; tarball sha256 815a63ab1e51e34a3b420e56386e4490b8c47785dde72d2c18407bc7a73f8d79 matched locally; per-file sha256 computed from the extracted copies",
+ "checkpoint_on_server": {
+  "path": "/mnt/frontier-data/frontier-attempts/55-hostmem-77b/full/full-14400-01/final.pt",
+  "bytes": 155899216224,
+  "sha256": "e64a26c60665b0593b5457f6358570abb44b0fd63950e4d50624d973edd51cad",
+  "status": "kept on the server, not transferred (155.9 GB); transfer or deletion awaits the user"
+ },
+ "excluded": [
+  "final.pt",
+  "runtime-deps"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "source_sha256": "92113eaa41a8e38771686ff7c75841d0b864dfa4bffe5f973d919530ef33ed0f",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checked_at_utc": "2026-10-28T16:08:44+00:00",
+  "seconds": 13.8,
+  "checks": {
+    "source": "train.py = run 103 + 2 port126 edits; inference.py = run 103's",
+    "defaults": "R126 unset: run 103's kept (5060) and textbook (40) lists on 6500 documents",
+    "selection": "keeps 1934/5060 length-rule survivors; second half 0.400 kept (target 0.429), 0.294 of them from the band (target 0.333); 7 bins, 5 with a band; 0.450 ms per raw document",
+    "prepare.py check": "check passed (prepare.check_submission, lifted without torch)",
+    "ruff": "All checks passed!"
+  },
+  "not_checked": "The device path: the loader thread's extra reading (about 2.3 raw documents per kept one) and the distinctness pass on 64 ranks, which the probe's update count measures."
+}

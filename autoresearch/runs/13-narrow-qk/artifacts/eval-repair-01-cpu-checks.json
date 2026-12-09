@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "scope": "CPU exact branch/AST/logits/gradients; no native device proof yet",
+  "dtype_checks": [
+    "torch.float32",
+    "torch.bfloat16"
+  ],
+  "original_Neuron_false_flag_failure_reproduced": true,
+  "repaired_false_flag_dispatch_exact": true,
+  "training_source_unchanged": "bc3a79f0cf2029054ebec3828f8bf2965e8f4bbcced16772568bc135c74c9b10",
+  "full_checkpoint": {
+    "bytes": 761284307,
+    "sha256": "59a5415d6b73c95bf3bd09bcb8ee5761faaa6870630bdc8933529956565071bd",
+    "strict_load": true,
+    "all_weights_finite": true,
+    "original_repaired_logits_exact": true,
+    "short_context_causal_batch_stateless": true,
+    "official_full_native_checks": "pending trusted CORE scorer",
+    "reproduce_command": "PYTHONPATH=. uv run --locked python autoresearch/runs/13-narrow-qk/artifacts/eval-repair-01-checkpoint-check.py.txt",
+    "check_source_sha256": "aa16cbfd4a97f379a6e61644612ad9753a52b43746aabd5a8f8bf057c4107f31"
+  }
+}

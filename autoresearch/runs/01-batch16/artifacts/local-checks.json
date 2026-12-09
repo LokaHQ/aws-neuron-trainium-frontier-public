@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-10-10T18:46:16.285772+00:00",
+  "command": "uv run --locked python autoresearch/runs/001-batch16/support/check_candidate.py",
+  "source_sha256": "102d8eb70247a333e716e2fffb9875437207b4546b2f915de5e3ee94a855e008",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checks": [
+    "Unchanged training/inference source bytes",
+    "64-rank batch16/accumulation1 resolution",
+    "Unchanged warmup/cooldown endpoints",
+    "Tiny CPU checkpoint and scorer inference contract"
+  ],
+  "limitations": "Tiny CPU fixture; no hardware, gradient parity, trained-checkpoint or peak-memory claim."
+}

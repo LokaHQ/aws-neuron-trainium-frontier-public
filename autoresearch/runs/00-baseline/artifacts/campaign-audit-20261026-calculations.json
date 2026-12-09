@@ -1,0 +1,105 @@
+{
+  "leaderboard_last_updated": "2026-10-26T08:53:21.801190+00:00",
+  "fit": {
+    "bpb": 0.9814319111947882,
+    "core": -1.4478622754740065,
+    "intercept": -0.1282165027362991,
+    "max_abs_residual": 8.131516293641283e-17
+  },
+  "third": {
+    "teamId": "team-477ffee4",
+    "teamName": "Eldrun",
+    "valBpb": 0.687353903538907,
+    "submissionId": "sub-b206db29",
+    "submittedAt": "2026-10-22T02:57:23.446839+00:00",
+    "rank": 3,
+    "core": 0.30005365980328363,
+    "composite": 0.11193817783400278,
+    "checkpointBytes": 93462402739,
+    "paramCount": 86491182599
+  },
+  "thresholds": [
+    {
+      "core": 0.287,
+      "maximum_bpb_to_tie_third": 0.6680964274262369
+    },
+    {
+      "core": 0.2924,
+      "maximum_bpb_to_tie_third": 0.6760628041033937
+    },
+    {
+      "core": 0.3,
+      "maximum_bpb_to_tie_third": 0.6872747416490219
+    },
+    {
+      "core": 0.30257993188009924,
+      "maximum_bpb_to_tie_third": 0.6910807989005545
+    },
+    {
+      "core": 0.31,
+      "maximum_bpb_to_tie_third": 0.7020272910511642
+    },
+    {
+      "core": 0.32,
+      "maximum_bpb_to_tie_third": 0.7167798404533066
+    },
+    {
+      "core": 0.33,
+      "maximum_bpb_to_tie_third": 0.7315323898554489
+    },
+    {
+      "core": 0.34,
+      "maximum_bpb_to_tie_third": 0.7462849392575912
+    }
+  ],
+  "target_scenarios": [
+    {
+      "bpb": 0.705,
+      "core": 0.32,
+      "estimated_composite": 0.10037706650434447,
+      "ahead_of_current_third": true
+    },
+    {
+      "bpb": 0.705,
+      "core": 0.34,
+      "estimated_composite": 0.07141982099486432,
+      "ahead_of_current_third": true
+    },
+    {
+      "bpb": 0.69,
+      "core": 0.31,
+      "estimated_composite": 0.10013421059116273,
+      "ahead_of_current_third": true
+    },
+    {
+      "bpb": 0.69,
+      "core": 0.33,
+      "estimated_composite": 0.07117696508168259,
+      "ahead_of_current_third": true
+    },
+    {
+      "bpb": 0.715,
+      "core": 0.319,
+      "estimated_composite": 0.11163924789176632,
+      "ahead_of_current_third": true
+    },
+    {
+      "bpb": 0.728845629920956,
+      "core": 0.30257993188009924,
+      "estimated_composite": 0.14900178811830372,
+      "ahead_of_current_third": false
+    }
+  ],
+  "moe_capacity": {
+    "width": 1536,
+    "layers": 19,
+    "experts": 4,
+    "baseline_block_matrix_params": 448266240,
+    "baseline_mlp_params": 268959744,
+    "extra_expert_params": 806879232,
+    "proposed_block_matrix_params": 1255145472,
+    "matrix_capacity_ratio": 2.8,
+    "expected_rows_per_expert_per_rank": 16384,
+    "initial_capacity_rows": 18432
+  }
+}

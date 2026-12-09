@@ -1,0 +1,32 @@
+{
+  "all_weights_finite": true,
+  "learned_ngram_tensors": {
+    "ngram.scale": {
+      "shape": [
+        1
+      ],
+      "l2": 0.023073170334100723,
+      "max_abs": 0.023073170334100723,
+      "nonzero": 1
+    },
+    "ngram.embed.weight": {
+      "shape": [
+        8192,
+        128
+      ],
+      "l2": 12964.178226624012,
+      "max_abs": 121.85552978515625,
+      "nonzero": 1048576
+    },
+    "ngram.proj.weight": {
+      "shape": [
+        1024,
+        256
+      ],
+      "l2": 84.80265470290315,
+      "max_abs": 1.0746493339538574,
+      "nonzero": 262144
+    }
+  },
+  "scope": "Consolidated CPU checkpoint values only; not64rank gradient/hash agreement or peakmemory"
+}

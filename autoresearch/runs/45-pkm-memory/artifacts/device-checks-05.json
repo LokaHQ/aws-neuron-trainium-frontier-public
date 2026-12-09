@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "bounds": {
+    "device_output_relative_l2_lte": 0.02,
+    "device_gradient_relative_l2_lte": 0.03,
+    "routing_set_overlap_gte": 0.98,
+    "causality_atol": 1e-06,
+    "batch_independence_atol": 1e-06,
+    "checkpoint_roundtrip_atol": 0.0
+  },
+  "relative_l2_errors": {
+    "route_scores": 1.6115545075963976e-06,
+    "hidden_grad": 0.0016578962476343675,
+    "query_grad": 1.6717203260619347e-06,
+    "key_a_grad": 1.6915860509754517e-06,
+    "key_b_grad": 1.6830767429918872e-06,
+    "pool_output": 9.195037505031768e-08,
+    "pool_value_grad": 0.0,
+    "pool_score_grad": 9.642255365572343e-08,
+    "projection_output": 0.002885243044724124,
+    "projection_hidden_grad": 0.0042148526646207315,
+    "projection_pooled_grad": 0.0033535636633365254,
+    "projection_weight_grad": 0.003328804339397202,
+    "swilu_weight_grad": 0.0034987690542317984
+  },
+  "routing_set_overlap": 1.0,
+  "wall_seconds": 38.0401739969966,
+  "scope": "Full production token batch through512-token compiled routing tiles; full key banks/projection/value rows/local columns; full request volume and collectives need64-rank smoke"
+}

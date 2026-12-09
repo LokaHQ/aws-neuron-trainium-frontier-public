@@ -1,0 +1,44 @@
+{
+  "date": "2026-10-15",
+  "scope": "investigation; CPU only",
+  "audit_command": "uv run --locked --no-sync python autoresearch/runs/46-hostmem-rows67m/support/investigate_scaling_exponents.py --source-dir /tmp/frontier-scaling-exponents-20261015",
+  "source_audit": "PASS",
+  "report_local_links_and_code_fences": "PASS",
+  "source_archive_integrity_and_all_25_input_hashes": "PASS",
+  "make_lint": "PASS",
+  "make_check": "PASS",
+  "make_autoresearch_check": {
+    "status": "FAIL",
+    "reason": "pre-existing stale autoresearch/graph/graph.json; unrelated dirty graph/layout preserved",
+    "passed_stages": [
+      "lint",
+      "root submission check"
+    ],
+    "subsequent_stages_run_directly": {
+      "baseline_submission_check": "PASS",
+      "baseline_check_phase2": "PASS"
+    }
+  },
+  "make_variable_override": "UV_RUN='uv run --locked --no-sync '",
+  "training_launched": false,
+  "device_validation": "not performed",
+  "scorers_executed": "not performed; existing measurements inspected",
+  "artifacts": {
+    "artifacts/scaling-exponents-audit.json": {
+      "sha256": "3bb15f07839c5dc9dc725cb5c88afc7f3878967f7834c6f9b096399417b1a870",
+      "bytes": 3591
+    },
+    "artifacts/scaling-exponents-sources.zip": {
+      "sha256": "e016002544df0746cbc922705952044b6d144c55b09e6ad5a1936f57227da4bd",
+      "bytes": 189057
+    },
+    "support/investigate_scaling_exponents.py": {
+      "sha256": "55db861bd3c0b11c20bdaa41400290b5cdbe9cc00b4de27c9585bb12297c06c9",
+      "bytes": 9318
+    },
+    "scaling-exponents-leaderboard.json": {
+      "sha256": "b3e51fea9d3589c2331ea8f22249089a400f7aa1f4725b2203d78ba3d88f315a",
+      "bytes": 2784
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+ "attempt": "probe-1800-01",
+ "stage": "probe",
+ "source_sha256": "685ebf9ae31fe8ac452f83cd48ee31c484d3e13d43a2069ca9d0207b16b1a130",
+ "started_utc": "2026-10-14T00:02:34Z",
+ "stopped_utc": "2026-10-14T00:10Z (SIGTERM, exit 143)",
+ "last_logged_update": 160,
+ "outcome": "diverged: loss 11.90 at update 20 (gate: at most 7.5), 8.89 at update 40, 12.93 at 50, 17.06 at 60, 18.17 at 70, about 18 at 100, 12.4 at 150; no NaN. 48 was 4.76 at update 60.",
+ "median_update_seconds": 0.78,
+ "cause": "not isolated. Hypothesis: the identity-initialized value projection adds the raw 512-wide memory rows (first-touch Adam steps of about 2.8 x the learning rate on 67M-row tables, larger than on 45's frequent rows) straight into the residual stream at blocks 2 and 9, with no normalization.",
+ "fix": "attempt 02: value projection initialized to zero (the branch starts off and the model equals 48 at initialization); nothing else changes. Source hash changes; attempt 01 outputs are kept unchanged.",
+ "handoff": {
+  "files": [
+   {
+    "path": "data-inventory.json",
+    "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+   },
+   {
+    "path": "data-verification.log",
+    "sha256": "c1e420f8113100cd7a35935cd97f67a898e20df352fbe86f42b5d88bec365968"
+   },
+   {
+    "path": "executed-control.sh",
+    "sha256": "8d8be04dc8228f945dd41e8aa19fea812d0199435ffd0fbdffb46fa33ee4d607"
+   },
+   {
+    "path": "preflight.log",
+    "sha256": "6946e4a1bcf4fc4f05d84a4f910887a7ea651b30ff216d95335c4973d696daae"
+   },
+   {
+    "path": "status.json",
+    "sha256": "e83093b7075b885f24421fd17bfc623d423db6b8220dec5e9d7dc3d34ef1cc0b"
+   },
+   {
+    "path": "steps.log",
+    "sha256": "8cb25552c6ff442b08e85718686dec10382057055c5d6317d26348439ca0ed5d"
+   },
+   {
+    "path": "train.log",
+    "sha256": "f76fd09dd6a29671a4083b5c049bce7970ab5749fb8e5cc3415a3064d10d823f"
+   },
+   {
+    "path": "training-started.txt",
+    "sha256": "908c1b8cced752ccc1200004789d79200a6fdd96fd11e31ba0d35fcc9dd8f346"
+   }
+  ],
+  "method": "tar.gz over SSM, archive sha256 e922d28f...c764 equal on both sides; no checkpoint produced"
+ }
+}

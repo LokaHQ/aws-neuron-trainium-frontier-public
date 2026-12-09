@@ -1,0 +1,48 @@
+{
+  "run_id": "11-architectural-gates",
+  "attempt_id": "probe-1800-01",
+  "stage": "probe",
+  "phase": "failed-training",
+  "budget_seconds": 1800,
+  "budget_completed": false,
+  "status": {
+    "phase": "training",
+    "exit_code": 1,
+    "finished_at_utc": "2026-10-11T03:18:52.295974+00:00"
+  },
+  "source_sha256": "2589b56301f78313c41f3dc8f587eaef56a4e20639f9ebca7692712d68c142fb",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "training_started_at_utc": "2026-10-11T03:15:01Z",
+  "completed_optimizer_updates": 56,
+  "last_completed_boundary": 55,
+  "executed_global_tokens_per_update": 1048576,
+  "executed_global_tokens": 58720256,
+  "tokens_scope": "Executed optimizer boundaries times executed globalbatch, including first5startup boundaries. Failed boundary is present in steps.log; no completed trainer token summary.",
+  "checkpoint": null,
+  "results": {
+    "val_bpb": null,
+    "core": null
+  },
+  "reason": "Trainer synchronized bad-loss guard aborted after56 optimizer boundaries; NaN reported on multiple ranks. No checkpoint was saved.",
+  "training_shard_count": 6500,
+  "training_launcher_wall_time_text": "3:50.84",
+  "transfer_files": 42,
+  "local_handoff": "complete: all42files checksum verified and local UI inspected",
+  "diagnosis": {
+    "observed": "Logged EMA6.3960 atstep40 rises to6.6573 atstep50, then NaN guard. Post-startup sampled dt750ms; incomplete few samples, no aggregate throughput.",
+    "unresolved": "Unconstrained raw-residual U-skip coefficients, learnedscale and gradient path may destabilize training; no saved gate/gradient/activation state distinguishes learning instability from native compiled-gradient issues. CPU identity/gradient checks do not establish device gradients.",
+    "decision": "Declared stability falsifier triggered. Retain06; do not stack12 or silently clamp/changeLR. Preserve measuredsources. Next independent FP8wgrad idea13 uses06 after complete local/UI handoff.",
+    "device_gradients_rank_hashes_peak_memory": "Unmeasured"
+  },
+  "scorer_status": "Inapplicable: no checkpoint. Success-only record_control.py requires complete status/checkpoint/both scores; failure recorded directly, no fabricated successful budget slot.",
+  "ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T03:22:27.968931+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "Failed12,56optimizerboundaries,no checkpoint/BPB/CORE;allthreebudgetslotsnull and06parent",
+      "Renderedfailure/uncertainmechanism/source/evidence/receiptlinks",
+      "Loaded1458x1023trainingfigure; sampledEMAupturn andtiminginspected"
+    ]
+  }
+}

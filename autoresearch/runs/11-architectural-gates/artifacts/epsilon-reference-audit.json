@@ -1,0 +1,18 @@
+{
+  "classification": "fixture-reference epsilon mismatch",
+  "established": "Selected unchanged native MixNorm/AddNorm use RMS_EPS=2^-23; new20 native fixture independently used1e-6 twice. Zero residual exposes different backward gain; CPU harness arithmetic stand-ins copied fixture1e-6, so did not detect the contract mismatch.",
+  "actual_RMS_EPS": 1.1920928955078125e-07,
+  "fixture_RMS_EPS": 1e-06,
+  "native_completed_cases": [
+    "initial",
+    "learned"
+  ],
+  "raw_error": "AssertionError(('zero', 'x', '(7.216464325091444, 7.197530864197531, 0.025, 0.05)'))",
+  "zero_chain_gain_formula": "(1 + .07/sqrt(eps))*(1 + .05/sqrt(eps)); BF16 upstream rounding changes exact observed ratio",
+  "zero_FP64_native_chain_gain": 29708.68512508881,
+  "zero_FP64_fixture_chain_gain": 3621.0,
+  "training_math_change_needed": false,
+  "fixed_bounds_changed": false,
+  "repair_requirement": "Separate identified retry must fix reference and CPU stand-in epsilon to the selected kernel constant, assert extracted literal/policy agreement, preserve frozen20 source/support/output and exact numeric bounds. Native corrected proof/training still unmeasured.",
+  "NaN_cause_proven": false
+}

@@ -1,0 +1,1 @@
+# Device-check copy of submission-none--01: + R119_HOSTMEM_RESERVE='100', R119_NGRAM_BUILD_AT='0.83', R153_SAVE_FIXED='0', R153_SAVE_SAFETY='0.5', R154_FREEZE_AT='0.80' (probe-reserve values / check-only knobs). Device check only. Never submit.

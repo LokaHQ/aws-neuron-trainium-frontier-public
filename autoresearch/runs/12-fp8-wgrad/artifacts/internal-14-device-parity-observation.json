@@ -1,0 +1,159 @@
+{
+  "observed_at_utc": "2026-10-11T03:43:45.944412+00:00",
+  "ssm_command_id": "98c22bec-79e5-4b10-8cc8-17cc1e6e101a",
+  "original_path": "out/probe/probe-1800-01/fp8-wgrad-device-parity.json",
+  "scope": "Observation only; original server JSON remains authoritative and will be checksum exported after stop",
+  "fixture": {
+    "status": "passed",
+    "started_at_utc": "2026-10-11T03:41:36.680380+00:00",
+    "shape_nch": [
+      16384,
+      1024,
+      3072
+    ],
+    "kernel_grid": 2,
+    "fixture_rank": 0,
+    "optimizer_updates": 0,
+    "timing_scope": "Before first optimizer boundary; existing startup cap and excess charging apply",
+    "limitations": "Rank-zero device fixture, not64-rank gradient/hash agreement, peak memory or speed evidence",
+    "cases": [
+      {
+        "name": "random",
+        "errors": {
+          "scales": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "post": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dw1_quantized": {
+            "relative_l2": 0.0006179014485466728,
+            "scaled_max": 0.006289308176100629
+          },
+          "dw1_unquantized": {
+            "relative_l2": 0.0374722355125539,
+            "scaled_max": 0.037444234868989894
+          },
+          "dw2_quantized": {
+            "relative_l2": 0.0007424214008750127,
+            "scaled_max": 0.003067484662576687
+          },
+          "dw2_unquantized": {
+            "relative_l2": 0.037392191053538276,
+            "scaled_max": 0.033935333321677606
+          }
+        },
+        "wall_seconds": 26.13043620299868
+      },
+      {
+        "name": "zero",
+        "errors": {
+          "scales": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "post": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dw1_quantized": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dw1_unquantized": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dw2_quantized": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dw2_unquantized": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          }
+        },
+        "wall_seconds": 10.044401150997146
+      },
+      {
+        "name": "structured",
+        "errors": {
+          "scales": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "post": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dw1_quantized": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dw1_unquantized": {
+            "relative_l2": 3.051850947599719e-05,
+            "scaled_max": 3.051850947599719e-05
+          },
+          "dw2_quantized": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dw2_unquantized": {
+            "relative_l2": 0.006944444444444444,
+            "scaled_max": 0.006944444444444444
+          }
+        },
+        "wall_seconds": 11.074268256001233
+      }
+    ],
+    "wrapper": {
+      "scales": {
+        "relative_l2": 0.0,
+        "scaled_max": 0.0
+      },
+      "post": {
+        "relative_l2": 0.0,
+        "scaled_max": 0.0
+      },
+      "dw1_quantized": {
+        "relative_l2": 0.0006046623588278011,
+        "scaled_max": 0.004291845493562232
+      },
+      "dw1_unquantized": {
+        "relative_l2": 0.03747085947483964,
+        "scaled_max": 0.041590848552870804
+      },
+      "dw2_quantized": {
+        "relative_l2": 0.0006222010409994081,
+        "scaled_max": 0.004291845493562232
+      },
+      "dw2_unquantized": {
+        "relative_l2": 0.03719255763325557,
+        "scaled_max": 0.036678159363620885
+      },
+      "wrapper_forward": {
+        "relative_l2": 0.0,
+        "scaled_max": 0.0
+      },
+      "wrapper_dx": {
+        "relative_l2": 0.0,
+        "scaled_max": 0.0
+      },
+      "wrapper_residual": {
+        "relative_l2": 0.0,
+        "scaled_max": 0.0
+      },
+      "wrapper_dw1": {
+        "relative_l2": 0.0,
+        "scaled_max": 0.0
+      },
+      "wrapper_dw2": {
+        "relative_l2": 0.0,
+        "scaled_max": 0.0
+      }
+    },
+    "wall_seconds": 74.3930540529982
+  }
+}

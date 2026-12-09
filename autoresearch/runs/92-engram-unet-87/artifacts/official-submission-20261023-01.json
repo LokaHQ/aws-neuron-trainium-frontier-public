@@ -1,0 +1,56 @@
+{
+  "run_id": "92-engram-unet-87",
+  "submission_id": "sub-d669de8e",
+  "status": "REVIEWING",
+  "observed_at_utc": "2026-10-23T20:40:24.542758+00:00",
+  "portal_submitted_display": "10/23/26, 10:38 PM Europe/local time",
+  "portal_url": "https://d3n62br6wsx257.cloudfront.net/",
+  "message": "Submitted sub-d669de8e — pipeline triggered. View status in My Submissions.",
+  "authorization": "the user explicitly ordered Run 92 submission and requested the side browser on October 23, 2026.",
+  "source_sha256": "0eb640c3eb530e37b1b09cb228866b3875c2622d6b2c0a9a401b09b09767fe7f",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "measured_attempt": "full-14400-01",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "package": {
+    "path": "autoresearch/runs/92-engram-unet-87/artifacts/submission-20261023-01.zip",
+    "bytes": 112825,
+    "sha256": "8017cf82cdb443e89b6f32e7f71548670fbda65e59ba5493cebb37a32b30e410"
+  },
+  "files": {
+    "train.py": {
+      "sha256": "0eb640c3eb530e37b1b09cb228866b3875c2622d6b2c0a9a401b09b09767fe7f",
+      "bytes": 570866
+    },
+    "inference.py": {
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "bytes": 3253
+    }
+  },
+  "preparation": "runs/92-engram-unet-87/artifacts/official-20261023-01.json",
+  "val_bpb": null,
+  "core": null,
+  "source_changes": "None; byte-identical canonical source and inference match the completed full-14400-01 preflight.",
+  "local_val_bpb": 0.7152222220988067,
+  "local_core": 0.2998467201860993,
+  "limitations": "Official scores pending. Full checkpoint local/UI handoff pending. No new device run, push or monitor.",
+  "verification": {
+    "passed": [
+      "check_92.py (CPU)",
+      "prepare_submission.py official-20261023-01 (tiny checkpoint roundtrip, fp32 linear inputs/outputs/logits, live gains/gates/skip gradients, official causality/batch/determinism/state checks, worker contract, prepare.py check)",
+      "make lint (via make autoresearch-check)",
+      "make check (via make autoresearch-check)",
+      "baseline prepare.py check",
+      "check_phase2.py",
+      "12 raw evidence/log files: exact server/local SHA256 and size verification",
+      "64-rank pinned full 22-task CORE provenance; canonical hashes match device preflight",
+      "git diff --check",
+      "Run 92 budget/report validation, package/snapshot/canonical hash equality, screenshots and 12 received files rehashed; changed documentation links verified",
+      "Ledger graph projection refreshed with exactly one Run 92 node"
+    ],
+    "blocked": {
+      "command": "UV_NO_SYNC=1 make autoresearch-check",
+      "reason": "Concurrent 90-depth20-memroutes, 93-rowopt-fused-92, 94-countmem-93 and 95-countgate-94 directories lack matching local ledger rows; unrelated work untouched."
+    },
+    "graph": "Ledger projection refreshed; full layout validation and graph UI inspection remain blocked by incomplete unrelated experiment records. Official portal acceptance and REVIEWING visually verified."
+  }
+}

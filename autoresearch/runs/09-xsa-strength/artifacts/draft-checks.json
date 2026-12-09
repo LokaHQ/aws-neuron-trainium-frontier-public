@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-10-11T01:33:35.216406+00:00",
+  "parents": [
+    "06-norm-restore"
+  ],
+  "checks": [
+    "Rendered XSA ISA equations interpreted on CPU vs FP64 autograd at gate0/1/negative/positive, regular/zero/clamped norms; fwd3e-6;dy/dv rtol2e-5 with atol max(2e-5,1e-6*reference max),da3e-5",
+    "Shared parent parameters and RNG exact; zero gate intentionally disables existing XSA sites initially",
+    "Correct layer/head count, complete unique optimizer assignment and scalar group policy",
+    "Actualtwo-rank Gloo learned gate gradients, rankAVG/referenceAdam weights and moments2e-6",
+    "Actual autograd wrapper with FP32 stand-ins: dy/dv/dw/raw-tanh chain and partial-gate reduction3e-6; FP8/PM DMA unmeasured",
+    "Learned coefficients finite/nonzero gradients after nonzero output projections, causal/batch-invariant CPU logits, exact checkpoint roundtrip, official stateless adapter"
+  ],
+  "limitations": "Instruction oracle is a narrow NumPy interpretation, NOT NKI simulator or compiler/device validation. FP8 projection and PM DMA/partition addressing are not interpreted. Device compilation/gradient/rankhash/peakmemory/speed/quality unmeasured. Gloo AVG uses SUM/world. Registered-source checks needed after parent selection."
+}

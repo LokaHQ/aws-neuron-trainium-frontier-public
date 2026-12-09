@@ -1,0 +1,1441 @@
+{
+  "run_id": "45-pkm-memory",
+  "attempt_id": "probe-1800-01",
+  "stage": "probe",
+  "instance_id": "i-REDACTED",
+  "server_checkout": "/home/ubuntu/aws-neuron-trainium-frontier",
+  "server_commit": "4b49fe67377a082c23ddb6715ffa177849872a73",
+  "exported_at_utc": "2026-10-13T21:16:37.755031+00:00",
+  "archive": {
+    "name": "probe-1800-01.tar.gz",
+    "bytes": 11018052718,
+    "sha256": "eb61920ad4352775eeb44bb7d9c6f3054a373be90523220bc8630236a10d0966"
+  },
+  "verified_at_utc": "2026-10-13T22:27:21.102185+00:00",
+  "transport": "Authenticated AWS SSM loopback HTTP; immutable byte-range resume of two incomplete chunks; unchanged receive_control verification/reconciliation over verified local chunk cache.",
+  "local_run_path": "autoresearch/runs/45-pkm-memory",
+  "files": [
+    {
+      "path": "autoresearch/core-bundle.json",
+      "bytes": 828,
+      "sha256": "7db9bb10f0ff53f7da65ecb577b5633a732f2ecea8320460c75973ac4baf849c",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/core-bundle.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/devcheck-01-environment.log",
+      "bytes": 2902,
+      "sha256": "384d0d04ee1b5604e080696692f34ce26913471ac91ac1944e558b290a6eb959",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/devcheck-01-environment.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/devcheck-01-exit.txt",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/devcheck-01-exit.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/devcheck-01-preparation.tar.gz",
+      "bytes": 111335,
+      "sha256": "7cee3381fb8d413984e3bcd4a79b20aa710bb3ded58f6a42c9d5f17581157c35",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/devcheck-01-preparation.tar.gz",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/devcheck-02-environment.log",
+      "bytes": 2902,
+      "sha256": "45b5fbf6e6ac2463e0317b3de45e4afbc4802204d9aa128dd8fc221b89565ae9",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/devcheck-02-environment.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/devcheck-02-exit.txt",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/devcheck-02-exit.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/devcheck-02-preparation.tar.gz",
+      "bytes": 110742,
+      "sha256": "f576b5718c84d48e2d6b9d1f5142040a7e80259d97fcf804dc2965ae3708d64d",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/devcheck-02-preparation.tar.gz",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/devcheck-03-environment.log",
+      "bytes": 2902,
+      "sha256": "8d34bff07783f4f535a242071c96de8f948453ae29788bd729aa0692036bd533",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/devcheck-03-environment.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/devcheck-03-interrupted.json",
+      "bytes": 117,
+      "sha256": "c9bb0e7341d65ff94b8ecd2f4bdf5314400699434815d9aacc4937b9b6ffc7db",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/devcheck-03-interrupted.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/devcheck-03-preparation.tar.gz",
+      "bytes": 112907,
+      "sha256": "2881ed3b0332e74806714be020a210b8c3ee9c2e2f695e99f8123029fe0733a2",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/devcheck-03-preparation.tar.gz",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/devcheck-04-environment.log",
+      "bytes": 2902,
+      "sha256": "9d17bf3a58c93c202af9e98b6997c15a63dfbe90f8ddc30d9a432fb2a27c5c34",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/devcheck-04-environment.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/devcheck-04-interrupted.json",
+      "bytes": 125,
+      "sha256": "368738cfade55c024b08cbf0fe583cd631a0e28ad0f1730c124c95c836ea5ce4",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/devcheck-04-interrupted.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/devcheck-04-preparation.tar.gz",
+      "bytes": 114276,
+      "sha256": "1ca8a8d849ed41435a8a42ce7138c2585d34803a6e27186831e1147ecea36dc0",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/devcheck-04-preparation.tar.gz",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/devcheck-05-environment.log",
+      "bytes": 2902,
+      "sha256": "00deb92a76f4806164dc96bdce3d147a7d076850678eed6d528be83b40ab0fe8",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/devcheck-05-environment.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/devcheck-05-interrupted.json",
+      "bytes": 127,
+      "sha256": "9a5391366ded43b7c6c69562f573b3cf373740b5764347e3e32fc22d61f8b9a0",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/devcheck-05-interrupted.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/devcheck-05-preparation.tar.gz",
+      "bytes": 114785,
+      "sha256": "d86019cc03676424a1ebaabdae983ebc4f4f89dae8fa7a1f4221d5b56a9c1f8f",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/devcheck-05-preparation.tar.gz",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/devcheck-06-driver.log",
+      "bytes": 351,
+      "sha256": "b5648f98b8c0249730873d4b0c53e0999a5870a48d96d5b05a27be09fa11da9f",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/devcheck-06-driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/devcheck-06-environment.log",
+      "bytes": 2902,
+      "sha256": "86e982de370e68a512ee939ff1e16c9da1aeacc3625b63c5c2c0af1ca5982f82",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/devcheck-06-environment.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/devcheck-06-exit.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/devcheck-06-exit.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/device-checks-02-interrupted.json",
+      "bytes": 5400,
+      "sha256": "4168ad50076f4180e7e38587a102c5ef19aed6eccc7f8c4196e49d5f170dc10e",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/device-checks-02-interrupted.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/device-checks-02.log",
+      "bytes": 609,
+      "sha256": "d18b2e9606d2e53f83bf70c51b885b23c5967fecb98ebff7bd29927269528895",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/device-checks-02.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/device-checks-03-interrupted.json",
+      "bytes": 5429,
+      "sha256": "b2ec1042acae6f05fcb1bdb560f10b5c55a0a5ac48dcd7cbf1a4358d492bcf4b",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/device-checks-03-interrupted.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/device-checks-03.log",
+      "bytes": 951,
+      "sha256": "c6ee0892a795556541d0619f7e92379da87e2b9cdb5d0232c0fc542b608e76c5",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/device-checks-03.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/device-checks-04-interrupted.json",
+      "bytes": 5450,
+      "sha256": "22a2066ecaff4eaa07fb73382f86295df7ff185c567832386a11ed67afeaa1b3",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/device-checks-04-interrupted.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/device-checks-04.log",
+      "bytes": 1010,
+      "sha256": "ab51cbd39f43e28efbe7905a179f8537c8174c84d6c05e38782ab22fead6b5e9",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/device-checks-04.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/device-checks-05.json",
+      "bytes": 1135,
+      "sha256": "b4b6dd9cbad2d1bb26fa9d17228546eef67d853cd5777592b8c01e90320b5fa0",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/device-checks-05.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/device-checks-05.log",
+      "bytes": 2508,
+      "sha256": "e353f5c3b77a1e720eb2e2c2e1a983c09bc90f521997c6c280f43ac87be0712c",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/device-checks-05.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank00.json",
+      "bytes": 182,
+      "sha256": "b918d76b7cb5601cf92c3e96617ccbc02d05b6136865dde8d8d3e75eebe386b0",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank00.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank01.json",
+      "bytes": 182,
+      "sha256": "65d1b4db9d269e46913ee76c6686dda48bff5cc7864b4b4934e2ce2ec1b185a4",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank01.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank02.json",
+      "bytes": 182,
+      "sha256": "e462c3da89675f0433cd2ec53ffc6af22db009954ac293af21d3d91f6b3d3458",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank02.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank03.json",
+      "bytes": 181,
+      "sha256": "046fd924330d226e8196c4549eae76d4ad1f483cffc9df2c2191b9e044cccd8f",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank03.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank04.json",
+      "bytes": 182,
+      "sha256": "c93e267ce0819b25a65bec1dc38932e0f684f4728d5ff9c5c5e9628b05988ee9",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank04.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank05.json",
+      "bytes": 182,
+      "sha256": "b538411ad8411e28afd00adaab201d3329fa4897a8dac3e3f38ad1bc40d84185",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank05.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank06.json",
+      "bytes": 181,
+      "sha256": "bbca8f73265ee0bb49e1bb721be795f79d8c48f0582e35b553812fa437dbe84a",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank06.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank07.json",
+      "bytes": 181,
+      "sha256": "7a872f85508c1b7e8454fb8f6f2db09ea79311135f7a57c7418a136fe26f5421",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank07.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank08.json",
+      "bytes": 181,
+      "sha256": "15b2b53dc8176285f3a60c677e8db7a130de09e6e44a9e83d93a69261f6174c7",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank08.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank09.json",
+      "bytes": 182,
+      "sha256": "eee18fc93b66c7c7faccf56ecfa61fa8174a854aff5ad9d926f6c293ce70dc91",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank09.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank10.json",
+      "bytes": 183,
+      "sha256": "6cd3eceb748c378153dcf740d8f4f4a1a36cf8a05269fd965996ce1c108f267d",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank10.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank11.json",
+      "bytes": 180,
+      "sha256": "b248828d488d65788e2bdee4b4d8204ea2008a7a02d394a88e801302d60e8767",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank11.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank12.json",
+      "bytes": 182,
+      "sha256": "1113e0798ce1d0e5889adefa152f7c3915e8af0288b807ceb4e341f57204100e",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank12.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank13.json",
+      "bytes": 183,
+      "sha256": "bce96d5ff294f33c6e0e5c71e7d8d1cda86769cbb02661ab9216c2fcc050e0e0",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank13.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank14.json",
+      "bytes": 183,
+      "sha256": "d3c4180f4559e4ce36eeed8c2562995ab8f072928b6f6c9274f6ced6a9ad8f63",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank14.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank15.json",
+      "bytes": 183,
+      "sha256": "9e9018dffb0bf9ef9980f80d55b31275778a264993f302ce2b9e3aea7a655de3",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank15.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank16.json",
+      "bytes": 183,
+      "sha256": "40b12b944a34e5035b174f9919c64e8aee29ae085950f714d58cd084b11c882c",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank16.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank17.json",
+      "bytes": 183,
+      "sha256": "3f955e134093237148f83c41056923391b9d4d31da443e27fe96fcc0b1fab38d",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank17.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank18.json",
+      "bytes": 182,
+      "sha256": "0e928a283e24fe7bb649173ece0d9c00f9a25157e3ae5150152c4ec96806549f",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank18.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank19.json",
+      "bytes": 183,
+      "sha256": "3e4a07ca868d7cbf856499554bcbb676239703a2adeeba9f22a43d5fc7508c80",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank19.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank20.json",
+      "bytes": 183,
+      "sha256": "34606aa9a2de2df181a5b1228705212d69fb5d9056f53187cf7aef83a8e40d39",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank20.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank21.json",
+      "bytes": 182,
+      "sha256": "ff99507e4e51f7af6e03fea9bb6804ac170e4ea7c101af3a9dca998363ac841b",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank21.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank22.json",
+      "bytes": 183,
+      "sha256": "62f0068caa2d3e8f2487d442a72ff55ac8d7fc3e22180c7c7ba6b1bb558bd99a",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank22.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank23.json",
+      "bytes": 182,
+      "sha256": "c3363fe6bebb2a20f11f81f28010cf3770f8eb6244c5a86536b549a06cf925ff",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank23.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank24.json",
+      "bytes": 182,
+      "sha256": "9577b88e2496cb2d281810c42380c48469a6cf4dd4ba8e8d768705e074bdf227",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank24.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank25.json",
+      "bytes": 183,
+      "sha256": "c6f278335af5bd8c30cc4dec5c346e7fc054358c8ea704f1f28691d0730c6fd6",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank25.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank26.json",
+      "bytes": 183,
+      "sha256": "b83f3edada92705997ab56d75ed32c304bd454c4993950f32b40bdc0d0adf528",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank26.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank27.json",
+      "bytes": 181,
+      "sha256": "78824f7b665e4d353f98b76f83ee8ef7a807c97f9fcd26598cd4d11270a7143e",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank27.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank28.json",
+      "bytes": 183,
+      "sha256": "ae2b1317838b6d4dddd2a029a920096d94a5e396a87ff6e886c15ffc706cd71f",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank28.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank29.json",
+      "bytes": 183,
+      "sha256": "a8abcc47a826fa3f0bf1c63ed7a27d4f9263b94fbf024b4a59db7a2ccb3b7989",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank29.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank30.json",
+      "bytes": 183,
+      "sha256": "b5e8b92bf0da77bfa75998872c1ee0720a9ce55c9a5e342ae6e524de326e7f1b",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank30.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank31.json",
+      "bytes": 183,
+      "sha256": "945e952cfc35a3c71f705ef257b6d2a1c60b43e63fec91c2c08e0b2495f611be",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank31.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank32.json",
+      "bytes": 181,
+      "sha256": "58d69c8e70aef91cce4802598a8b4ab83917dc2a9fd9ad39d01a33ba9294b487",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank32.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank33.json",
+      "bytes": 182,
+      "sha256": "928fdb1bdf4bccc19a80fc9df64252abf5c6195f15d24d59b39ee09455deafbd",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank33.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank34.json",
+      "bytes": 182,
+      "sha256": "22c07964b513fcce5e04619102bec7b6f81637da6ecc3091a381ad2ec8e2a1d1",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank34.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank35.json",
+      "bytes": 182,
+      "sha256": "b24e9178dc777eb249bf9b1949848fb560d11255afee6d795171fe2c26ea100f",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank35.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank36.json",
+      "bytes": 182,
+      "sha256": "274f4f7f5befdc128d6bb38e80a93db78b11b33170a03be80670c4a856e1414d",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank36.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank37.json",
+      "bytes": 181,
+      "sha256": "79efab3f51574f87537a392338721c05e122503dfb47acc44aef8ef5933baec1",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank37.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank38.json",
+      "bytes": 183,
+      "sha256": "d0da9759df01e165a1b15ca49b669bb82aade157e005a0b7c00c18bdbc095542",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank38.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank39.json",
+      "bytes": 183,
+      "sha256": "c07048794a16bfaa814513879def29b6093e506aa1afef5e84e1a348cda899cc",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank39.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank40.json",
+      "bytes": 181,
+      "sha256": "d026551bccd1ea47036d11c9441efd379aede37937083074d00f23ee218890f3",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank40.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank41.json",
+      "bytes": 183,
+      "sha256": "bbc4b7528c985e6fd64d587a3493121e1cab48f0730e92dcb1b114850b2ef3bb",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank41.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank42.json",
+      "bytes": 182,
+      "sha256": "105becf4d1a58f2b999506faf1321de7a774064a007bb09436be679fcf28c6ff",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank42.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank43.json",
+      "bytes": 182,
+      "sha256": "fdb2e05f5337f4ac2e9fde5da1e536b29726c27db75c29f9a8e3c6909f7ab3ea",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank43.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank44.json",
+      "bytes": 182,
+      "sha256": "9e2ffecda67c83a1ef8222375ae3655a0d7193154fc822c691369a6223bb6040",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank44.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank45.json",
+      "bytes": 183,
+      "sha256": "1bf1bf434c3c39ac34d4a434a5da6bd47594807718510314cb1fe769f1fdf69f",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank45.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank46.json",
+      "bytes": 183,
+      "sha256": "e28ec7a2ae96a5095bb3f55fbfd0320b9b5824e96a9d2f503cd68570771d9259",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank46.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank47.json",
+      "bytes": 183,
+      "sha256": "94c52269d96d8985f658aab76f32cf40904bce61993ca637d165281c60bb667b",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank47.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank48.json",
+      "bytes": 182,
+      "sha256": "3cf778e41734150fd189728b315cf8e411ccd0dc479f48674519f8a398a1e9ef",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank48.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank49.json",
+      "bytes": 183,
+      "sha256": "ae79bcd7dd9f9644de5c9ef6c0293d6d8a2ba3d3b700b6084ba874c0571a27da",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank49.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank50.json",
+      "bytes": 183,
+      "sha256": "e8a4684af933d3d0784f66a5a4e3628396981518ad110512ba3face85756f9b6",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank50.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank51.json",
+      "bytes": 183,
+      "sha256": "ff3091ca2d5d7e96373a8730087d03afec0f944d3f5072eeef106c927fa11166",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank51.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank52.json",
+      "bytes": 183,
+      "sha256": "ceb8f0a2d43b94cb118e12b2ef05c249e4eef548bfbab178cab2e164c3f977d9",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank52.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank53.json",
+      "bytes": 183,
+      "sha256": "4f2589e305f6c49e773b199d2eeb134d4e75abe844264eaad7fd355312ad016e",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank53.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank54.json",
+      "bytes": 182,
+      "sha256": "03f8fd4c97392c1d08b2075060cbeb5f2a878b8d7e7217fae383e9a603161d40",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank54.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank55.json",
+      "bytes": 183,
+      "sha256": "9b90e49332a5622ccea0f1c24327c4d62d53b03fc81a94db1705d2a27e6edc08",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank55.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank56.json",
+      "bytes": 183,
+      "sha256": "662e6ca46d9296c628577423d3e58a2adef5d8fa69b76e0d212593ef60008c17",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank56.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank57.json",
+      "bytes": 182,
+      "sha256": "9dab854b83875527f1688f721d4302d18bf56b114874df237fd9229ee0d78ec8",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank57.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank58.json",
+      "bytes": 183,
+      "sha256": "13566a57206d75ece0d522cb753afef1bca6f70c310aab75c19c799ce9dacab9",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank58.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank59.json",
+      "bytes": 183,
+      "sha256": "6eef841fe827bbeb1e45c837232dfd23a39077a0f05dc316c501cf8fc9464dc4",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank59.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank60.json",
+      "bytes": 183,
+      "sha256": "802da2d7e87733fa728c4be60250fed60db23667632bacb870eb70cdb365f49f",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank60.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank61.json",
+      "bytes": 183,
+      "sha256": "04406902ba48a054a8481701731a6570b2defc6b383ed3585b704b1ecfc81b76",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank61.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank62.json",
+      "bytes": 182,
+      "sha256": "cb11d3478104c5bbf83c1d7977fa374ce3d2e29c66e0bc51ba1f7aeec56090dd",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank62.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank63.json",
+      "bytes": 183,
+      "sha256": "8205d070a9a3e72373b608e78cb0894de8bf1064bf0fb9e5af1f0657de265feb",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05-rank63.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/exchange-05.log",
+      "bytes": 77480,
+      "sha256": "adeceb8b16055490cf478fde6fab115955b7ec5892c08252dbf9f7ae229b2694",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/exchange-05.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/experiment-plan.json",
+      "bytes": 13957,
+      "sha256": "0b6da1b581d49389a0aaa8bad37cb12379eddb5217870dbd77bd7a58442c547e",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/experiment-plan.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/local-checks.json",
+      "bytes": 1267,
+      "sha256": "ad1f1d8b0339330b5a09d2aed344c2bbf8bdcf223334a39b7721ad51782d939c",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/local-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/native-integration-06-summary.json",
+      "bytes": 2358,
+      "sha256": "34538356eea92ccffe15dba9f92492e6730af12536acd3726f72e6fcc8ae8258",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/native-integration-06-summary.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/probe-1800-01-startup-observation.json",
+      "bytes": 3259,
+      "sha256": "8aa72e0cf0a49237252f64770b953a4aa4670ef1c20d3be01940ef82b9f55890",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/probe-1800-01-startup-observation.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/profile-schema-speed-01.json",
+      "bytes": 178,
+      "sha256": "eeab4a6f0c5b9311e70fb971e3051e58ca41ba6766b2841cc792f27c30e3fcf9",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/profile-schema-speed-01.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/profile-schema-speed-01.yaml",
+      "bytes": 161,
+      "sha256": "27da0c7a114a623b3109562256ecf2cc675a10d8d2b97abbdfd62e8b022af0cc",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/profile-schema-speed-01.yaml",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/scatter-01-exit.txt",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/scatter-01-exit.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/scatter-01-kernel.py",
+      "bytes": 5377,
+      "sha256": "8e3bf3416036a391f7a69205af8598cc4d1b717984e3f7e18cb12cbfdf87eebf",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/scatter-01-kernel.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/scatter-01-plan.json",
+      "bytes": 465,
+      "sha256": "22e084de9179596dd711888ea5ae28dd1f7ac7c0206be8e1828ca2eb9f7fb9a0",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/scatter-01-plan.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/scatter-01.json",
+      "bytes": 2254,
+      "sha256": "176c95195fa66c3f3374ba7301a2b86e47d3358069516fafe67ceec66102c339",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/scatter-01.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/scatter-01.log",
+      "bytes": 6669,
+      "sha256": "a87258fe9cce42a9b36351e1cdd945fafb3752066badac53ad18ba4bfd197c48",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/scatter-01.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/scatter-02-exit.txt",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/scatter-02-exit.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/scatter-02-kernel.py",
+      "bytes": 5377,
+      "sha256": "c012ad0f138b9696030480297a11ace04fe2fe3c6788d8c5a7a6c3d3a893d114",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/scatter-02-kernel.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/scatter-02-plan.json",
+      "bytes": 243,
+      "sha256": "27e2410cac3f5c13e7348cf85f477774a3039955cd9a204277cc88831ddc073c",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/scatter-02-plan.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/scatter-02.json",
+      "bytes": 2238,
+      "sha256": "88e749a288fbae88068b8924b62726f16bbc7083a1e3a38783ec5f8ca801d700",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/scatter-02.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/scatter-02.log",
+      "bytes": 6984,
+      "sha256": "7c3492259c0ee3a50f3cbae75bc8c1f8bfa95a696d5340ad2a0b1d96f3935b95",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/scatter-02.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/scatter-03-exit.txt",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/scatter-03-exit.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/scatter-03-kernel.py",
+      "bytes": 5397,
+      "sha256": "314c906e6db61b1be79bf8d644cbd82e8e4414be9c2b0cd1238bc64d013d059f",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/scatter-03-kernel.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/scatter-03-plan.json",
+      "bytes": 243,
+      "sha256": "859ab1765ec0798a46484e5290620886ca8c079693176f57f179f477bda319cb",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/scatter-03-plan.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/scatter-03.json",
+      "bytes": 2027,
+      "sha256": "57da7643bc1ae8ee52de54bfd1bf61cc932e5a3275570786163ad1e0284d587d",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/scatter-03.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/scatter-03.log",
+      "bytes": 7445,
+      "sha256": "9ce0034475a62496ebe1d1a395a773347f277687a866b8acb21be0e9406683ff",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/scatter-03.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/scatter-04-checker.py",
+      "bytes": 2729,
+      "sha256": "8e2e2fd1febcd5d9a6d4de1d3335280bac4b401c5e66a77d8be17a461748fe07",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/scatter-04-checker.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/scatter-04-exit.txt",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/scatter-04-exit.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/scatter-04-kernel.py",
+      "bytes": 5527,
+      "sha256": "3e37632fd1b2f4c2ffe94e7f297098cad3e6259c07d2473730f8f52e7e21f725",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/scatter-04-kernel.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/scatter-04-plan.json",
+      "bytes": 243,
+      "sha256": "780f604ce1945d9515b92c04b5eda2f4601502733a9a750d0f55ffe03df1509b",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/scatter-04-plan.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/scatter-04.json",
+      "bytes": 1213,
+      "sha256": "28ff2327e3267b95ab86cc0e506d79d5c932587856b944db5ce1d83b99c7e7ed",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/scatter-04.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/scatter-04.log",
+      "bytes": 3788,
+      "sha256": "616c866dc6fc2b1350c7205fc42683fa6f217665de133d831ce9d850d5fd63c5",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/scatter-04.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/scatter-05-exit.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/scatter-05-exit.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/scatter-05-plan.json",
+      "bytes": 243,
+      "sha256": "6b941de98a9c565586fa40294aab459d774ed41df5c968d2defa2887c2509590",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/scatter-05-plan.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/scatter-05.json",
+      "bytes": 812,
+      "sha256": "a28a608701b87dd81ed7affee52e105d28e2eab6524e477f3223b7d20624b585",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/scatter-05.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/scatter-05.log",
+      "bytes": 1934,
+      "sha256": "9ee8f09b8fe44101fdf78e908a97ce346f34e5258d5f1640594b813515d92f75",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/scatter-05.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/scoring-capacity-05.json",
+      "bytes": 291,
+      "sha256": "6205c0f7eb4e8080b90e1272c46942d013067f486a4c6e351422f3a97d546652",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/scoring-capacity-05.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/scoring-capacity-05.log",
+      "bytes": 900,
+      "sha256": "a7e1990c03d8cce674d90c17e1c605fd59223cbb6437b6a953e20735d8db68ae",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/scoring-capacity-05.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/server-cpu-checks-01.log",
+      "bytes": 6149,
+      "sha256": "666245ef86f2fee84d7e0e8a41b78a38901e6c0e2f601ee76d6452c065b06d33",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/server-cpu-checks-01.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/server-cpu-checks-02.log",
+      "bytes": 1838,
+      "sha256": "4c1e0f8b444be3cc7a88d7911bd4ebbea18fe959d3d5670a9de2205ec64add7d",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/server-cpu-checks-02.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/server-cpu-checks-03.log",
+      "bytes": 1838,
+      "sha256": "b4010be25f23121f6896f3a961562079aad232240787c171e261c062fcc593d2",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/server-cpu-checks-03.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/server-cpu-checks-04.log",
+      "bytes": 1876,
+      "sha256": "142d25ebb0fb24c81344845b6076be5bd94895a70e23fccf5b2ec22ffa829455",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/server-cpu-checks-04.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/server-cpu-checks-05.log",
+      "bytes": 1876,
+      "sha256": "2fde0e20fb6ee14c77b1a6bf3fb5ef3651b194ce1913bc5d20bd74a138c0c197",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/server-cpu-checks-05.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/smoke-05-preflight.log",
+      "bytes": 2422,
+      "sha256": "431f7e0037e65db451a23906e143785e2b0fc49015c1ac12b3ce63e2e7ece0df",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/smoke-05-preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/smoke-05-train.log",
+      "bytes": 80722,
+      "sha256": "b6330b2c75c00486377bfc7aeeae3bb4a62dfe23c48f351dbafef46f08e401f6",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/smoke-05-train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/source-render.json",
+      "bytes": 290,
+      "sha256": "733ea6c034a9ee7237a0e8904d007383834fd6056d6d53f2541ba67db7b67f04",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/source-render.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/speed-analysis.md",
+      "bytes": 4004,
+      "sha256": "6c7c88990abc5ab09b3d30f7d96b335e34908e6953ec32e2f17ef1c3f9576cd5",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/speed-analysis.md",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/speed-cpu-checks-01.json",
+      "bytes": 295,
+      "sha256": "e502f6c4ce85726f24a0851bcd75f8dd6a3f502599b99cf835ed97d62563c0a3",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/speed-cpu-checks-01.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/speed-plan-01.json",
+      "bytes": 3364,
+      "sha256": "0c619a00b5755872876f26f5369824b146f5aab2412115f9919b12efd284fdc3",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/speed-plan-01.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/artifacts/user-stop-01.json",
+      "bytes": 688,
+      "sha256": "020cea20724356113e1ae109791102f74523ce68dbc45bd60ed4ab082a1bfa46",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/artifacts/user-stop-01.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/inference.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/metrics.json",
+      "bytes": 204,
+      "sha256": "baf061c0ca3fd5bffd91b43753731d55805ee0aaf4f3cbe0ccbc44e9174b5f13",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/metrics.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/core-driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/core-driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/core-provenance.json",
+      "bytes": 1515,
+      "sha256": "7fda689d500b443148f7b7e8bec27beb51236bd010ba1e1bc3eda5db3564932c",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/core-provenance.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/core-status.json",
+      "bytes": 101,
+      "sha256": "df34ca820936d8f2c53a151489e4c941636a01b7bb8259587cd07c3194d9df7d",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/core-status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/core.json",
+      "bytes": 2003,
+      "sha256": "cbfad6f8c1d995ffff7917620effcc8e7d5153c8f022ea39b9a0184aa9eb316d",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/core.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/core.log",
+      "bytes": 382607,
+      "sha256": "aa66f1160e5a5567be9bc0b393cece05751719a8f15ae6e93d475ad80da4f21c",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/core.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "1ba4d2f0be639eddf31d6a3e923c4a05147010910826ef891efeca82e598bd3a",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/driver.log",
+      "bytes": 351,
+      "sha256": "b5648f98b8c0249730873d4b0c53e0999a5870a48d96d5b05a27be09fa11da9f",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/eval-public.log",
+      "bytes": 2261,
+      "sha256": "4256b40c3842800f3d8758872c3d071f395d69734d7f0ee3370e70259e9dbdbf",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/eval-public.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/executed-control.sh",
+      "bytes": 4848,
+      "sha256": "9070744dad17f481c132b3d0d91da4d320a41dca70b1c5d8c1843808e10facba",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/final.pt",
+      "bytes": 18800994618,
+      "sha256": "2168fcd1a468e9ac11984e546277c75676df8c9f515637f020e78c524652cf20",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/final.pt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/preflight.log",
+      "bytes": 4341,
+      "sha256": "6ecc656d7bc8162358fb824f78fb33a1a70c66ce7154ff670aa2b7eadc344186",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/runtime-deps/tiktoken/__init__.py",
+      "bytes": 346,
+      "sha256": "3feb6a819185a05dc4112d0a826f16c92079eda97dd54b0982fb196ffce06f11",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/runtime-deps/tiktoken/__init__.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/runtime-deps/tiktoken/_educational.py",
+      "bytes": 8229,
+      "sha256": "4d414ea7c43dd568eb4ef18a842344cab86dbdaf365257a75df84fcbdcd2ed54",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/runtime-deps/tiktoken/_educational.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 3442848,
+      "sha256": "5f34748b2afcbb453d39a57ed12a53873f3ba4bfe4737f549456bcbdbcafb3fc",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/runtime-deps/tiktoken/core.py",
+      "bytes": 17601,
+      "sha256": "3c136f06b05992855dc329216dfa1fa5b6718cccd3d79f658262de8f871f45f0",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/runtime-deps/tiktoken/core.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/runtime-deps/tiktoken/load.py",
+      "bytes": 5887,
+      "sha256": "43c3cfb29dc48a74e70e0c85bb01cfd96a3de069a98de8778ccab7f72a2836cc",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/runtime-deps/tiktoken/load.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/runtime-deps/tiktoken/model.py",
+      "bytes": 4061,
+      "sha256": "779ee48b1b24b08bfa5444a77558ef9860518fc2eb485180c14095e7166dc519",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/runtime-deps/tiktoken/model.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/runtime-deps/tiktoken/py.typed",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/runtime-deps/tiktoken/py.typed",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/runtime-deps/tiktoken/registry.py",
+      "bytes": 3256,
+      "sha256": "edf92d65b27529c9bcb15c968047c8cbe6717d4bdc5eea4b50d5ca3df486c105",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/runtime-deps/tiktoken/registry.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "bytes": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "bytes": 6669,
+      "sha256": "d7f56e95481c32409b7159ed5e12b15176b82d36b680d17bd66c1350d6b59364",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "bytes": 1577,
+      "sha256": "aa52f6faae4417fa93a76040d1aa37613dc790cec8e63ebdacb478d3ef0ae4c5",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "bytes": 113,
+      "sha256": "a1480a2dc12a7f86f750de7133b0492aeecb253448c1098ffde146e52cc119a4",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "bytes": 1078,
+      "sha256": "418cb499b436128d653d79941333a5437b7be2ea9213dcc2f04d15d5d2c51d86",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "bytes": 22,
+      "sha256": "e781b931c7909ee0fb117be9ee3cc6c430daa40d623b0b21efb8e108df562a47",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/runtime-deps/tiktoken_ext/openai_public.py",
+      "bytes": 5613,
+      "sha256": "954392738e60d0fb6dca1dad80872efc47c8e2733babecbbf0a23970ed66c2cb",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/runtime-deps/tiktoken_ext/openai_public.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/status.json",
+      "bytes": 101,
+      "sha256": "410d59c0c1b92054960a41309e35651543caffb5fffe8a027e6390bde232d4ee",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/steps.log",
+      "bytes": 203,
+      "sha256": "b2ae5cd7ff9fc912f7afa58bc0bbfe9c56dbfe5163780290e56d9dc02b86f8f9",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/train.log",
+      "bytes": 82744,
+      "sha256": "008517b1b40e0de1dbfddfb7fd03f3e4e8e5c05514043571975d5b72942ac580",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "24ac38eac948142272398f483faec636ef2ec4ce94aa8823cf23e89c39073d3b",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/training-finished.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "1e72e50ca2e30f7cfd47f04f109764e2740604c1d022705aa98f738a9d26dbd4",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/report.md",
+      "bytes": 5644,
+      "sha256": "16066fc07e7ae0efd56b0c758c6b6b52fa6e3daa4acdf17ef1b4bca1cf2d0f45",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/report.md",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/support/benchmark_memory_speed.py",
+      "bytes": 4538,
+      "sha256": "599b191fb955d71c8ccf2b8a37e4613b3114a581ba5d8da7e91336a9f192f5ae",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/support/benchmark_memory_speed.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/support/bringup.sh",
+      "bytes": 2253,
+      "sha256": "af1e1b937991105a56e844d001643ca78475608af01837185b712926bcae05f2",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/support/bringup.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/support/check_candidate.py",
+      "bytes": 7914,
+      "sha256": "5950a3800e116d0b7707af271f869ae7835fd30f74c960b2bee834e99c7750f9",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/support/check_candidate.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/support/check_fast_candidates.py",
+      "bytes": 7563,
+      "sha256": "519da02715edddd7ee8cbf478bae24d371e1825744d63ba0c3b1dde5729b7d51",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/support/check_fast_candidates.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/support/check_idle.py",
+      "bytes": 963,
+      "sha256": "ad8196ca4911e0f30361a0c50fc530ac78e919f266a0cf882b663c045a790711",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/support/check_idle.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/support/check_speed_preparation.py",
+      "bytes": 2575,
+      "sha256": "9f4721585274c6aaf6b9c2a9f77ae3a1e5291e2e3b98ece0363dd9d1ad3a5c12",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/support/check_speed_preparation.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/support/device_check_capacity.py",
+      "bytes": 2144,
+      "sha256": "a80bc4955dd5a4d4a620bff73fea2df4920f6ae92f7d7816507268f015faaa34",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/support/device_check_capacity.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/support/device_check_exchange.py",
+      "bytes": 3010,
+      "sha256": "7312ff44749f7bd455e8360874ea8ca9aa0e5b623224f0d5253f1d7c89b6e0ae",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/support/device_check_exchange.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/support/device_check_memory.py",
+      "bytes": 7642,
+      "sha256": "ea95ae61546248ac0258b47aad44fee9b42bd27524e1264763368830243fa003",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/support/device_check_memory.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/support/device_check_scatter.py",
+      "bytes": 2729,
+      "sha256": "ac8b142b3b181bd62f08197bdfae36efec7a0574bd4e5f2ee1d03c6332ed3b6a",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/support/device_check_scatter.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/support/evaluate_core.sh",
+      "bytes": 3458,
+      "sha256": "382aff75459cf0fcaf1442be7c68d4c531b80513907499513c299df4110c45f5",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/support/evaluate_core.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/support/memory_adamw_fast_nki.py",
+      "bytes": 3356,
+      "sha256": "ad75f336c1d2fff0be0a2912879124ce7c1fb2556f675f4506112a93ad4c87de",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/support/memory_adamw_fast_nki.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/support/memory_layer.py",
+      "bytes": 10678,
+      "sha256": "af872dec8511e5d46ecc6d76864bd2e06c9381b044ffe30b05eedf7a8bb620ae",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/support/memory_layer.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/support/memory_optimizer.py",
+      "bytes": 2121,
+      "sha256": "d40fd71a32547be2db85b4a1919ba5aa6d8ae0d8496e9e9d51a71ba017a897a1",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/support/memory_optimizer.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/support/memory_scatter_fast_nki.py",
+      "bytes": 4957,
+      "sha256": "eafc03f74727b8b951c0bf30d2202ce3deba369bc49915d7d5f6d164f208f70d",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/support/memory_scatter_fast_nki.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/support/memory_scatter_nki.py",
+      "bytes": 5688,
+      "sha256": "306f1bfe9bd2e2c1d46d7f7f0cf8b822bf9e532630d8f0e9065f03f8ac068ca7",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/support/memory_scatter_nki.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/support/plot_training.py",
+      "bytes": 4969,
+      "sha256": "cecdde2bc73cb557f1bb763061d4d24da739afa90c9f9b8fdf0b91e2d9d2adec",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/support/plot_training.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/support/profile_memory_step.py",
+      "bytes": 6775,
+      "sha256": "82baef5a4bf8c4a019e8b91099d181b72cc7aa43e6b5ac27d103274900193050",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/support/profile_memory_step.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/support/render_candidate.py",
+      "bytes": 8526,
+      "sha256": "6448bb02689fb952fd138e0818c9ab9ffefe022bf05b11148af4811087b84805",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/support/render_candidate.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/support/run_control.sh",
+      "bytes": 4848,
+      "sha256": "9070744dad17f481c132b3d0d91da4d320a41dca70b1c5d8c1843808e10facba",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/support/run_control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/support/scatter-01.sh",
+      "bytes": 784,
+      "sha256": "80d8c465bd7e540b6c9b91d8648d460f445426e89ea2db2f090e758afa784550",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/support/scatter-01.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/support/scatter-02.sh",
+      "bytes": 784,
+      "sha256": "ff21e6afcb87a1b2803fef5dd4f95d8e5a4997f8cfd116603daa3296077d6ce5",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/support/scatter-02.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/support/scatter-03.sh",
+      "bytes": 784,
+      "sha256": "a167650446f5bb7c13318c6311d628487bd771d70286c3492e000f85dc729417",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/support/scatter-03.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/support/scatter-04.sh",
+      "bytes": 784,
+      "sha256": "e6a7991c8908ed5e6f185d06d40eb13a2d3c4482ec4b56492e36ce67e0176e73",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/support/scatter-04.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/support/scatter-05.sh",
+      "bytes": 784,
+      "sha256": "98a70743ae749f94e586e9331185849f529f4f26ea4c0310bca42674b3b7e313",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/support/scatter-05.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/support/smoke.sh",
+      "bytes": 2383,
+      "sha256": "4c3b5e27c1f28d48059047d2f38d9a2f1078d4eb9a3bb0a6f82562931989fc74",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/support/smoke.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/support/speed_check_idle.py",
+      "bytes": 733,
+      "sha256": "d0668abd58c0870d39d44e16015e2e5f97543561264409720d64eb48e54a2e9b",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/support/speed_check_idle.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/support/verify_corpus.py",
+      "bytes": 2618,
+      "sha256": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/support/verify_corpus.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/45-pkm-memory/train.py",
+      "bytes": 437139,
+      "sha256": "cfa357e3244efccda2d05a6b11d6bafa953b50779cbb54d474e1144fc1000ba9",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs/45-pkm-memory/train.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs.jsonl",
+      "bytes": 226894,
+      "sha256": "5bd8787c2405e9497448e62b91628b04d4d60168b201974558f140cea58d1908",
+      "local_path": "autoresearch/runs/45-pkm-memory/out/probe/probe-1800-01/server-records/autoresearch/runs.jsonl",
+      "verified": true
+    }
+  ],
+  "server_copies_retained": true,
+  "ui_verification": "pending",
+  "reconciliation": "Divergent report/config/derived metrics and server ledger preserved in per-attempt server-records; local canonical records are updated from verified outputs.",
+  "resume_transport": {
+    "previous_staging_preserved": "/tmp/frontier-46-handoff-01",
+    "record": "/tmp/frontier-46-handoff-02/resume-transport.json",
+    "downloaded_bytes": 1285458204
+  }
+}

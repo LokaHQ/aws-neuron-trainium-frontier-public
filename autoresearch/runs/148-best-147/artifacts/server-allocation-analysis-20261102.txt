@@ -1,0 +1,162 @@
+FILE /mnt/frontier-data/frontier-tmp/150-speed/stalls/RESULT.md
+# Run 150 speed: the ~2.0 s all-rank stalls (stalls agent, 2026-11-02)
+
+## Result in one paragraph
+
+**Cause.** Every ~2 s stall is a device HBM out-of-memory recovery on **one rank**. The failing request is always a
+512 MiB bucket of the **packed Muon gradient reduce-scatter**:
+`sync_gradients` -> `dist.reduce_scatter_tensor(mu["grad"], mu["grads_buf"], op=avg)`, with a 2.42 GB fp32 input.
+
+1. torch-neuronx's split path (`NeuronBackend::ReduceScatterSubmit`, `COLLECTIVE_BUCKETSIZE_IN_MB` = 512) builds
+   **4 x 512 MiB + 1 x 256 MiB fresh `torch::cat` buffers on every update**. It keeps them alive until the
+   collective completes.
+2. During the backward, activations split the cached 512 MiB segments; the backward is the allocated peak,
+   +14.8 GiB above the loop base. By the time the reduce-scatter runs, no contiguous 512 MiB free block may be left.
+   HBM is full (reserved 20.5-22 GiB), so `nrt_tensor_allocate` fails.
+3. A failed 512 MiB `nrt_tensor_allocate` takes about 1 s inside libnrt: 0.72-0.85 s measured on an idle core,
+   1.00-1.05 s in training.
+4. torch-neuronx parks the request until the stream drains, retries, and fails again (~1 s). Then
+   `ErrorRecovery::AttemptOOMRecovery` empties the segment cache, and the third try succeeds.
+5. The other 63 ranks wait ~2 s at the next collective.
+
+**Fix (R150_RS_STAGE=1, default off).** I run the same bucketed reduce-scatter in Python, with the same bucket geometry,
+slices, order, AVG op and bucket shapes, so the same NEFFs run. Each bucket is staged in the fp32 `live` weight buffer
+instead of a fresh tensor. `live` is dead from the end of the backward to the optimizer's `live.copy_(gathered)`.
+This removes the 2.25 GiB of per-update transient allocations entirely.
+
+**Real-run stakes are smaller than the screens suggest.** The allocator layout settles during the first ~1,000 updates.
+Run 148's four-hour log has, after the startup cluster, only 5 events in 15,257 updates (about 10 s). With the 2-3
+charged warm-up events (updates 7 and 14 in every screen), that is **~15-16 s per 4-hour run (~0.1 %, ~1 ms/update)**.
+The 600-update screens measure only the settling phase, so they inflate it to 14-25 ms/update.
+
+## Evidence
+
+1. **Each stall matches an allocation failure, one to one.** I mapped the `TDRV:dmem_alloc_internal ... 536870912 bytes`
+   lines (timestamp, pid) onto `step-times.txt` with `tools/map_oom_steps.py` (copy of the scratch script below):
+   - ctl-01 stalls (dt > 1.3 s) at 1,2,4,5,6,7,9,10,12,13,14,16,28,31,70,126,141,172,358. The OOM updates are the
+     same list, one rank (2 failure lines) per late event.
+   - s1-01 stalls at 1,2,4,7,14,61,81,95,421. The OOM updates are the same list.
+   - s2-01 OOM at 41,51,119,296. Those are exactly its +2.0 s stalls. Its two +1.2 s steps (100, 429) are a
+     different cause: the PYPROF dump.
+   - s3-01: OOM only at 0,1,2,4,7,14. Its only stalls are 1,2,4,7,14. It has no late events in 580 updates.
+   - fuse-mem fm1-01 (00:28Z): OOM at 0,1,2,4,7,9,14,16. Its stalls are 1,2,4,7,9,14,16.
+   - m1-01 (my diagnostic): OOM at 0,1,2,4,7,9,14.
+   - The warm-up events at updates 2, 7 and 14 hit 12-63 ranks in every screen, so they are deterministic. Updates
+     7 and 14 fall on the charged clock (the runner excludes boundaries 0-4).
+2. **Where in the update.** Every late event's first failure is 0.81-0.86 s after the previous boundary. That is the
+   last ~60-70 ms of device work in a 0.89 s update: optimizer step, weight/table all-gathers, table unpack, FP8 prep,
+   next-batch H2D. The second failure follows 1.00-1.05 s later. The boundary comes about 1.07 s after that. Stall
+   = 2 x ~1.0 s.
+3. **Which phase grows (R150_TIMING, s1-01).** At update 61 and update 421, all 64 ranks show
+   `pre` = 2.07-2.16 s, against ~0.08 s normally. That is the device wait at the end of the update (with LOSS_NB on,
+   the loss copy is the synchronization). fwdbwd/sync/opt/next do not change. So the time is spent on the device /
+   collective side, as the lead found.
+4. **Allocator counters (R119_HBM_REPORT).** Rank 0: `alloc retries 2 ... deferred 2` by update 1. Allocated peak
+   19.6-20.3 GiB, reserved current 20.5 GiB, reserved peak 21.9-22.0 GiB. HBM is about full, so a fresh 512 MiB
+   segment does not fit. The run-75 allocator config `kMaxSplitSizeBytes=512 MiB, kMaxNonSplitRoundingBytes=64 MiB`
+   lets smaller requests split a free 512 MiB block. It also lets a 512 MiB request reject a larger free block when
+   the waste is above 64 MiB.
+5. **Failure cost, one core (bench_oom, logical core 48, shared lock).** I filled HBM with 512 MiB `nrt_tensor_allocate`
+   calls (47 fit, 0.065 ms each). The next 512 MiB call failed in 804 / 776 / 746 ms. With OOM_LOG=1: 844 / 822 / 758.
+   With MIN_MEM_ERROR_INTERVAL=0: 849 / 767 / 745. With MIN_MEM_ERROR_INTERVAL=100000: 809 / 755 / 722. A 64 MiB
+   request still fit (0.16 ms). Raw: out/bench_oom.log.
+6. **Code path (torch-neuronx, /home/ubuntu/workspace/torch_neuron_eager):**
+   - `NeuronSegmentPool::Allocate` -> `AllocateSegment` -> `nrt_tensor_allocate` fails with NRT_RESOURCE.
+   - `OperationExecutionEngine::ScheduleAllocOperation` -> `StreamImpl::TryDeferAlloc` parks the request until the
+     stream drains (`num_alloc_deferred`). The retry fails again and throws.
+   - `ErrorRecovery::AttemptOOMRecovery` runs `triggerShelvesCleanup` + `emptyNrtBufferCache` (=
+     `NeuronSegmentPool::EmptyCache`, `num_alloc_retries`), and the next try succeeds.
+   - None of this is configurable without rebuilding torch-neuronx, which is not allowed.
+
+## Identification (memory-history diagnostic, m1-01)
+
+`R150_MEMHIST=0` records the caching allocator's events with Python stacks on rank 0 (diagnostic; 18 updates;
+out/screen-14400-m1-01/memhist-rank0.pickle, analysed with tools/memhist.py).
+
+- Every 536,870,912 B `alloc` / `segment_alloc` comes from `reduce_scatter_tensor <- sync_gradients@train.py:20079
+  <- main`. Each update makes the same group: 4 x 512 MiB + 1 x 268,435,456 B (= the 2.42 GB fp32 `grads_buf` in
+  `COLLECTIVE_BUCKETSIZE_IN_MB` = 512 buckets: pick = 2,097,152 elements per rank, 4 full buckets + a 1,048,576 tail).
+- The 4 `alloc_deferred` -> `alloc_drain_retry_fail` -> `alloc_cache_drain_retry` sequences in the trace
+  (updates 1, 2, 7, 14) are all on these buckets.
+- Allocated-memory timeline per update (relative to the loop base): backward peak +14.82 GiB (`backward@6906`),
+  reduce-scatter +2.47 GiB. The reduce-scatter is not the allocated peak. It fails on contiguity: the 512 MiB
+  segments it reserves are split by the next backward's activations (segments up to kMaxSplitSizeBytes = 512 MiB are
+  splittable), and HBM has no room for a fresh one.
+- `R119_SPDA_RS=whole` (one unsplit in-NEFF reduce-scatter, no buckets) would avoid the buffers, but it fails to
+  load at this size. The tail agent's t1-01 hit "Failed to load model with collectives, Failed to allocate resource".
+
+## Fix: R150_RS_STAGE=1
+
+`_rs_stage150(output, input, stage, op)` mirrors `NeuronBackend::ReduceScatterSubmit`:
+- bucket_bytes = COLLECTIVE_BUCKETSIZE_IN_MB (default 512) MiB
+- pick = (bucket_bytes / 4) / world
+- buckets = slices [r * per_block + c * pick, +pick) for r = 0..world-1
+- output narrow at the running offset, and a remainder bucket
+
+It copies each bucket into `mu["live"]`'s first world x k elements and calls `dist.reduce_scatter_tensor` on that view.
+The backend does not split it again: the bucket is not larger than one bucket. So it is the same in-NEFF collective
+on the same bytes and shape. It falls back to the plain call (nothing changes) when any of these holds:
+- the backend would not split (NEURON_USE_SPLIT_REDUCE_SCATTER != 1 / host CC)
+- the input fits one bucket
+- the dtypes differ
+- the stage buffer is too small
+
+CPU check: tests/test_rs_stage.py transcribes the C++ split path. The staged buckets are identical (bytes, output
+slices, order, op) for 64 x 147,456 / 1 MiB, 8 x 1,000,003, 4 x 131,072 and 3 x 1,048,576 / 2 MiB. The run-150 plan
+is 5 buckets, pick 2,097,152, last 1,048,576. The fall-backs also pass: PASS (tests/test_rs_stage.log).
+
+## Device screen y1-01 (S3 + R150_RS_STAGE=1, 300 updates, 00:54-01:07Z)
+
+source 5d55b381, env f118a03c (s3.env + R150_RS_STAGE='1'), rc 0. The log prints
+`R150_RS_STAGE=1: Muon reduce-scatter in 5 buckets of 64 x 2097152 (last 1048576)`.
+
+| | s3-01 (65e6de73) | y1-01 (fix) |
+|---|---|---|
+| 512 MiB `dmem_alloc_internal` failures | 463 lines (updates 0,1,2,4,7,14) | **0** |
+| rank-0 allocator at update 100 | retries 3, deferred 2, reserved current 21.105 GiB | **retries 0, deferred 0**, 21.902 GiB |
+| updates 1-4 (excluded) | 12.94 s | **5.37 s** |
+| updates 5-19 (charged warm-up) | 18.46 s (7: 3.72 s, 14: 3.05 s) | **13.53 s** (max 0.952 s over the whole screen) |
+| median dt, updates 100-299 | **0.8933** | 0.9084 (+15.1 ms) |
+| mean dt, updates 100-299 | **0.8966** | 0.9106 |
+| mean dt, updates 5-299 | 0.9133 | **0.9099** |
+| logged losses | | **34 logged steps bitwise equal** to s3-01 (tools/dtstat.py) |
+
+**Verdict: the stall cause is confirmed and removed, bitwise. But this implementation costs +15 ms/update in steady
+state, so it is NOT a net gain as is.** The cost appears as about +30 ms of rank-0 `syncdev` (device time) at
+updates 100 and 200. Host phases do not change. The likely culprit is the strided
+`buf.view(64, k).copy_(src[:, start:start+k])`. The C++ path builds the same bytes with `torch::cat` of 64
+contiguous slices. A 15 ms/update loss is about 240 s per four-hour run, against about 15 s of stalls saved.
+
+**Do not adopt R150_RS_STAGE=1.** The next step is the same staging with `torch.cat(slices, 0, out=buf)`: the exact
+op of the C++ path, written into the dead buffer. tools/bench_stage.py compares fresh cat, strided copy_ and cat(out=)
+on one core. It did NOT run: the 600 s wait for the shared lock timed out behind fuse-mem fm2-01, so no claim was made.
+To run it: `flock -s ... NEURON_RT_VISIBLE_CORES=48 python3 tools/bench_stage.py` (about 2 min). If cat(out=) matches fresh cat, staging with it should
+give s3's median plus no stalls.
+
+## What it is worth
+
+- **Screens.** Each 600-update screen loses ~5 s at the charged warm-up updates 7 and 14. ctl/s1/s2 lost another
+  4-7 events x 2 s, which is +14 to +25 ms/update on the mean. The median is unaffected.
+- **Four-hour run.** About 15 s per run: ~0.1 %, about 16 updates, about 1 ms/update on the mean. The median does not
+  move.
+- So this is a reliability/tail fix. The 2.25 GiB of per-update transient allocation also goes away, which gives
+  headroom for the HBM-hungry switches (MIX_KEEP=all, HEAD_DX, ...).
+
+## Loop overhead (area 2)
+
+Not attacked beyond reading the lead's findings: dispatch 0.14-0.22 s hidden, push 25 ms after the boundary
+(64-rank D2H contention), non-blocking D2H synchronizes, and side-stream copies never overlap compute. I spent the
+time on the stall root cause instead. Thread-affinity work was not started.
+
+## Files
+
+- patch_stalls.py (applies to 65e6de73 only, asserts the hash) -> **src/train_150y.py, sha256
+  5d55b381865cfcb2d1654688f7516962ecb2f1ae78580ad7e8c4a35826b52519**; diff: src/train_150y.patch.
+  Switches: R150_RS_STAGE (the fix), R150_MEMHIST / R150_MEMHIST_STEP (diagnostic). All default off: the off path is
+  the unchanged `dist.reduce_scatter_tensor` call.
+  (src/train_150x.py 694414e0 = the diagnostic-only intermediate used by m1-01.)
+- env line for S3 + fix: `R150_RS_STAGE='1'` (envs/y1.env = s3.env + R150_RS_STAGE='1', R149_SCREEN_STEPS='300')
+- tools/bench_oom.py, bench_oom_job.sh, out/bench_oom.log
+- tools/memhist.py (allocation-history analysis), run_screen.sh / inner_job.sh (copies of the lead's launcher)
+
+150_dirs ['150-fast-148']

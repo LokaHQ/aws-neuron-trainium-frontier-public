@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "source_sha256": "f10fa954244ac6312db740433ff8cc28aa68c50a4f67e087b1263316ff64333a",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checked_at_utc": "2026-10-26T09:39:49+00:00",
+  "checks": {
+    "source": "PASS: run 97's source plus exactly the two declared edits; inference.py identical",
+    "check_103.py defaults (CPU)": "PASS: OM_ORDERS () , layouts on (brackets, relay, Q&A repeat), no masking/best-fit/canonical ids, count orders (), row optimizer global, reserve 75.0 s",
+    "prepare.py check": "check passed (prepare.check_submission, lifted without torch)",
+    "ruff": "All checks passed!"
+  },
+  "not_checked": "No device check: the device graph is run 93's (no OM columns), and the loader-side layouts are run 97's, which ran four hours on the device."
+}

@@ -1,0 +1,225 @@
+{
+  "run_id": "38-bigram-late",
+  "attempt_id": "probe-1800-01",
+  "phase": "complete",
+  "budget_seconds": 1800,
+  "schedule_kind": "standalone",
+  "seed": 42,
+  "source_sha256": "7f9ff56f144f8aeb1b473b3ab0151c0780f3379b1d02bd82aff2a895e3bfab23",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "results": {
+    "val_bpb": {
+      "value": 0.8246575125072974,
+      "unit": "bits/byte",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "evaluator": "prepare.py@41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f; public_val6542; neuron/b1/s1024/t2097152"
+    },
+    "core": {
+      "value": 0.2061519775291383,
+      "unit": "decimal",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "evaluator": "core_eval.score:63c9a9825fafeb5b2e5ee82c1722e55fdf907d464dd80e3ed469df0f213def78"
+    },
+    "step_ms": {
+      "value": 340.0,
+      "unit": "ms",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "evaluator": "baseline train.log median sampled synchronized dt; 0.01s rounding; control readback excluded"
+    },
+    "tokens_per_second": {
+      "value": 3025890.742857143,
+      "unit": "tok/s",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "evaluator": "baseline trainer charged-clock estimate: (updates-5)*1048576/training_seconds; rounded seconds"
+    },
+    "loss": {
+      "value": 2.6272,
+      "unit": "nats/token",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "evaluator": "baseline rank0 bias-corrected EMA; last logged sample at step5150, not final raw loss"
+    },
+    "steps": {
+      "value": 5156,
+      "unit": "updates",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "evaluator": "prepare.record_step_boundary; consecutive zero-based steps.log"
+    },
+    "total_tokens": {
+      "value": 5406457856,
+      "unit": "tokens",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "evaluator": "completed optimizer updates * global token batch; includes first five startup updates"
+    }
+  },
+  "predeclared_plan": "artifacts/experiment-plan.json",
+  "executed_configuration": {
+    "attempt_id": "probe-1800-01",
+    "stage": "probe",
+    "phase": "planned",
+    "budget_seconds": 1800
+  },
+  "checkpoint": {
+    "path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/final.pt",
+    "bytes": 1610637772,
+    "sha256": "459c526ae54e15e39e3a19444eeb91dc4fe1ff845288b3b04d49502201cd5d24",
+    "official_size_check": {
+      "allowance_bytes": 1073741824,
+      "checkpoint_bytes": 1610637772,
+      "headroom_bytes": 1073721060,
+      "non_param_bytes": 20764,
+      "param_bytes": 1610617008,
+      "param_count": 402654252,
+      "within_cap": true
+    }
+  },
+  "training": {
+    "late_ema": "samples=49 start_fraction=0.9 half_life_fraction=0.02 period=10 blend=0.65",
+    "checkpoint_path": "autoresearch/runs/38-bigram-late/out/probe/probe-1800-01/final.pt",
+    "training_seconds": "1785.0",
+    "budget_seconds": "14400",
+    "target_steps": "1000000",
+    "max_train_seconds": "1800",
+    "startup_allowance_est": "190.0",
+    "charged_seconds_est": "1786.3",
+    "over_budget": "False",
+    "total_seconds": "1937.7",
+    "num_steps": "5156",
+    "world_size": "64",
+    "lnc": "2",
+    "seq_len": "1024",
+    "xsa_last_n": "3",
+    "bigram_vocab_dim": "3072x128",
+    "ngram_tables": "2 hashed bigram tables on every value-embedding layer",
+    "compiled": "False"
+  },
+  "public_bpb": {
+    "checkpoint_size": {
+      "allowance_bytes": 1073741824,
+      "checkpoint_bytes": 1610637772,
+      "headroom_bytes": 1073721060,
+      "non_param_bytes": 20764,
+      "param_bytes": 1610617008,
+      "param_count": 402654252,
+      "within_cap": true
+    },
+    "eval_over_timeout": false,
+    "eval_seconds": 126.21254322800087,
+    "eval_timeout": 1200,
+    "num_bytes": 9850713,
+    "num_tokens": 2097152,
+    "total_nats": 5630756.5,
+    "val_bpb": 0.8246575125072974
+  },
+  "core": {
+    "centered_results": {
+      "agi_eval_lsat_ar": 0.048913043478260865,
+      "arc_challenge": 0.11035267349260525,
+      "arc_easy": 0.48540965207631875,
+      "bigbench_cs_algorithms": 0.4409090909090909,
+      "bigbench_dyck_languages": 0.095,
+      "bigbench_language_identification": 0.17271727172717272,
+      "bigbench_operators": 0.1761904761904762,
+      "bigbench_qa_wikidata": 0.3831504355100635,
+      "bigbench_repeat_copy_logic": 0.03125,
+      "boolq": -0.07355544825366167,
+      "commonsense_qa": 0.14619164619164618,
+      "copa": 0.28,
+      "coqa": 0.2170863084053614,
+      "hellaswag": 0.24503750912832767,
+      "hellaswag_zeroshot": 0.2515435172276439,
+      "jeopardy": 0.036372224846480866,
+      "lambada_openai": 0.38133126334174267,
+      "openbook_qa": 0.11200000000000003,
+      "piqa": 0.4232861806311208,
+      "squad": 0.27057710501419113,
+      "winograd": 0.22344322344322354,
+      "winogrande": 0.07813733228097863
+    },
+    "compile_seconds": 9.11550002999138,
+    "core_metric": 0.2061519775291383,
+    "eval_seconds": 246.48378907100414,
+    "results": {
+      "agi_eval_lsat_ar": 0.2391304347826087,
+      "arc_challenge": 0.33276450511945393,
+      "arc_easy": 0.6140572390572391,
+      "bigbench_cs_algorithms": 0.4409090909090909,
+      "bigbench_dyck_languages": 0.095,
+      "bigbench_language_identification": 0.248,
+      "bigbench_operators": 0.1761904761904762,
+      "bigbench_qa_wikidata": 0.3831504355100635,
+      "bigbench_repeat_copy_logic": 0.03125,
+      "boolq": 0.5920489296636086,
+      "commonsense_qa": 0.31695331695331697,
+      "copa": 0.64,
+      "coqa": 0.2170863084053614,
+      "hellaswag": 0.43377813184624575,
+      "hellaswag_zeroshot": 0.4386576379207329,
+      "jeopardy": 0.036372224846480866,
+      "lambada_openai": 0.38133126334174267,
+      "openbook_qa": 0.334,
+      "piqa": 0.7116430903155604,
+      "squad": 0.27057710501419113,
+      "winograd": 0.6117216117216118,
+      "winogrande": 0.5390686661404893
+    },
+    "setup_timeout_seconds": 3600,
+    "timeout_seconds": 3600,
+    "wall_seconds": 255.59928910099552,
+    "worker_count": 64,
+    "world_size": 64
+  },
+  "core_protocol": {
+    "sources": {
+      "core_eval/score.py": "ef1cd0f757af14e084f3e22bffaa37346ed507fda73bfcf0960d4dc89923841d",
+      "core_eval/evaluator.py": "7c86e2c9c399c9d3a930c6b809fff7ae2a9735b44d85624e4b11a4e07d71c105",
+      "autoresearch/runs/38-bigram-late/inference.py": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    },
+    "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+    "bundle_sha256": "90a7c19e28ee7a52b4f6e1f87658deb9fde7f63deba2379045bdb1fe9ea5d200",
+    "sequence_length": 1024,
+    "world_size": 64,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600
+  },
+  "training_started_at_utc": "2026-10-13T05:12:11Z",
+  "training_finished_at_utc": "2026-10-13T05:45:13Z",
+  "timing_seconds": {
+    "startup_allowance_trainer_est": 190.0,
+    "training_before_checkpoint_trainer_est": 1785.0,
+    "charged_including_checkpoint_trainer_est": 1786.3,
+    "checkpoint_and_barrier_est": 1.3,
+    "training_launcher_wall": 1982.63,
+    "public_bpb_scoring": 126.21254322800087,
+    "public_bpb_process_wall": 161.77,
+    "core_scoring": 246.48378907100414,
+    "core_compilation": 9.11550002999138,
+    "core_scorer_wall": 255.59928910099552,
+    "core_process_wall": 285.64
+  },
+  "core_protocol_id": "core_eval.score:63c9a9825fafeb5b2e5ee82c1722e55fdf907d464dd80e3ed469df0f213def78",
+  "core_examples": 91037,
+  "execution_support_sha256": {
+    "run_control.sh": "655cb44c641c79fa34c3ff5d24f456a45863365ecab879508a399fffd832c7f2",
+    "evaluate_core.sh": "b75656159768f36244e99b1f83849485227958d7212020216afdd5b96f73f66e",
+    "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420"
+  },
+  "inventory_metadata_sha256": "298e07c2711780975bd6fab1d2f707b14c91a2a20216bc5184cb09a20b81a2ed",
+  "verification": "Transferred sizes/SHA256, sources, consecutive boundaries, timing, size cap and all 22 CORE task scores verified locally.",
+  "local_handoff": "checksums verified; UI review pending",
+  "limitations": [
+    "Seed42 standalone schedule; no official hidden evaluation or normalized score.",
+    "Metadata fingerprint is not a corpus content checksum.",
+    "Peak device memory, finite-gradient audit and rank parameter hash parity unmeasured.",
+    "Trainer timing estimates are not organizer runner timing; sampled dt omits control readback.",
+    "Bundle SHA256 is a local pin; independently published competition digest unverified."
+  ]
+}

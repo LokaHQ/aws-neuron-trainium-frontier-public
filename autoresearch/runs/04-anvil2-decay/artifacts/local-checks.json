@@ -1,0 +1,109 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-10-10T21:30:55.763951+00:00",
+  "command": "uv run --locked python autoresearch/runs/04-anvil2-decay/support/check_candidate.py",
+  "source_sha256": "bd97802d0aba909361f6f44fb7f8cf05246bf981ce4379296824819a1bfb08cd",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checks": [
+    "Only declared matrix decay difference",
+    "Peak update parity",
+    "Analytic lower-LR decay delta",
+    "Identical rail/equalizer states",
+    "Finite CPU updates",
+    "CPU checkpoint/causality/stateless inference",
+    "64-rank batch resolution and probe/full horizon mapping"
+  ],
+  "optimizer_observations": [
+    {
+      "shape": [
+        2,
+        8,
+        16
+      ],
+      "lr_fraction": 0.0,
+      "max_delta_error": 0.0
+    },
+    {
+      "shape": [
+        2,
+        8,
+        16
+      ],
+      "lr_fraction": 0.02,
+      "max_delta_error": 1.0787698556669056e-07
+    },
+    {
+      "shape": [
+        2,
+        8,
+        16
+      ],
+      "lr_fraction": 0.25,
+      "max_delta_error": 1.0756775736808777e-07
+    },
+    {
+      "shape": [
+        2,
+        8,
+        16
+      ],
+      "lr_fraction": 0.5,
+      "max_delta_error": 1.9773142412304878e-07
+    },
+    {
+      "shape": [
+        2,
+        8,
+        16
+      ],
+      "lr_fraction": 1.0,
+      "max_delta_error": 0.0
+    },
+    {
+      "shape": [
+        2,
+        16,
+        8
+      ],
+      "lr_fraction": 0.0,
+      "max_delta_error": 0.0
+    },
+    {
+      "shape": [
+        2,
+        16,
+        8
+      ],
+      "lr_fraction": 0.02,
+      "max_delta_error": 1.1530937626957893e-07
+    },
+    {
+      "shape": [
+        2,
+        16,
+        8
+      ],
+      "lr_fraction": 0.25,
+      "max_delta_error": 1.7683487385511398e-07
+    },
+    {
+      "shape": [
+        2,
+        16,
+        8
+      ],
+      "lr_fraction": 0.5,
+      "max_delta_error": 1.0943040251731873e-07
+    },
+    {
+      "shape": [
+        2,
+        16,
+        8
+      ],
+      "lr_fraction": 1.0,
+      "max_delta_error": 0.0
+    }
+  ],
+  "limitations": "CPU fixtures only; device gradient audit, memory and learning quality remain unmeasured."
+}

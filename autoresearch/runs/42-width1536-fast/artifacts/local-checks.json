@@ -1,0 +1,31 @@
+{
+  "checked_at_utc": "2026-10-13T13:16:44.310721+00:00",
+  "scope": "CPU only; no Neuron device, NKI kernel or compiled island executed",
+  "source": {
+    "change": "41-width1536 plus step-time changes (CHANGES in this script)",
+    "replacements": 52,
+    "inference_identical_to_control": true,
+    "control_train_sha256": "92954a7c8a3f299e6f1a7ba0e64e5507a082a95d679de198bc3fb237a59de25f",
+    "train_sha256": "280ede52ae8dd43cf69259a7a5f1354f2dc88e10f7078c24848a3355f6a00080",
+    "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+  },
+  "model": {
+    "passed": true,
+    "config_identical": true,
+    "init_bitwise_equal": true,
+    "cpu_loss_and_grads_bitwise_equal": true,
+    "parameters": 800589362
+  },
+  "ngram_compact": {
+    "passed": true,
+    "tables": 2,
+    "compact_rows": 16384,
+    "uid_of_inverse_reproduces_hashed_ids": true
+  },
+  "checkpoint": {
+    "passed": true,
+    "max_abs_logit_diff": 0.0,
+    "checkpoint_bytes": 3202381136,
+    "param_count": 800589362
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-15T13:34:04.447Z",
+  "ExecutionElapsedTime": "PT0.07S",
+  "ExecutionEndDateTime": "2026-10-15T13:34:04.447Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "active_jobs 0\n[]\n59-hostmem-ema05 {\n  \"phase\": \"complete\",\n  \"exit_code\": 0,\n  \"finished_at_utc\": \"2026-10-15T13:33:58.136923+00:00\"\n}\n\ncore.log t autoresearch/runs/59-hostmem-ema05/out/full/full-14400-01/core.json\"\n\tUser time (seconds): 33188.82\n\tSystem time (seconds): 11665.43\n\tPercent of CPU this job got: 7284%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 10:15.79\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 71793216\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 4619\n\tMinor (reclaiming a frame) page faults: 1819265425\n\tVoluntary context switches: 172187287\n\tInvoluntary context switches: 343870\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 1824\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n\ncore-driver.log \n60-depth-grow not yet complete\nrun60 driver {\"waiting_for\": \"run59 training and both scorers\", \"active_jobs\": 65}\n\nreservation present True\nsubsequent notices \n\n",
+  "StandardErrorContent": ""
+}

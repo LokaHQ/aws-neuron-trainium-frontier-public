@@ -1,0 +1,40 @@
+{
+  "run_id": "09-xsa-strength",
+  "attempt_id": "probe-1800-repair-01",
+  "stage": "probe",
+  "budget_seconds": 1800,
+  "launched_at_utc": "2026-10-11T01:37:53.955198+00:00",
+  "launch_ssm_command_id": "b844f7f2-8591-4d54-b7dd-cc933ccfd568",
+  "tmux_session": "frontier-09-xsa-strength",
+  "driver_log": "/home/ubuntu/frontier-09-xsa-strength-probe-1800-repair-01-driver.log",
+  "latest_observation": {
+    "phase": "training-and-evaluations-complete",
+    "completed_optimizer_steps_observed": 6871,
+    "training_shard_count": 6500,
+    "public_bpb": 0.8426092712570898,
+    "core": 0.18094335271403314,
+    "core_tasks": 22,
+    "device_parity": "Original selected standalonePM rankzero fixture passed; no64-rank agreement claim",
+    "status": {
+      "phase": "complete",
+      "exit_code": 0,
+      "finished_at_utc": "2026-10-11T02:16:49.408654+00:00"
+    }
+  },
+  "training_start_notification_delivered": true,
+  "latest_check_ssm_command_id": "cc49a834-702b-409d-9aa0-5b4c844b58e9",
+  "observed_at_utc": "2026-10-11T02:20:41.978424+00:00",
+  "training_start_notification_at_utc": "2026-10-11T01:42:13.210032+00:00",
+  "estimated_training_finish_utc": "2026-10-11T02:11:00+00:00",
+  "ui_inspection": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T02:21:57.546331+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "All three budget slots;1800s BPB/CORE and matched06 deltas",
+      "Rendered report/source/evidence links and retained06 criterion",
+      "Loaded training figure; curve and sampled-step units inspected"
+    ]
+  },
+  "local_handoff": "complete: all55files checksum/UI verified"
+}

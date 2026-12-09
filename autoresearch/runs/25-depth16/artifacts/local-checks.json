@@ -1,0 +1,83 @@
+{
+  "checked_at_utc": "2026-10-12T02:01:22.100345+00:00",
+  "scope": "CPU only; no Neuron device, NKI kernel or compiled island executed",
+  "source": {
+    "changed_lines": [
+      "-DEPTH = 9",
+      "+DEPTH = 16"
+    ],
+    "inference_identical_to_parent": true,
+    "parent_train_sha256": "0615588fe0b43a7baaad9f4c6dff0152111951b22137d5e1b6a035e4dc8d84d2",
+    "train_sha256": "e4abf2c7624b444f38e1e17b585cd04160b8ac952e4c550ed56086cc62a7a86e",
+    "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+  },
+  "config": {
+    "passed": true,
+    "candidate": {
+      "sequence_len": 1024,
+      "vocab_size": 32768,
+      "n_layer": 16,
+      "n_head": 8,
+      "n_embd": 1024,
+      "use_bigram_hash": false,
+      "bigram_vocab_size": 3072,
+      "bigram_dim": 128,
+      "xsa_last_n": 3,
+      "use_smear": true,
+      "use_value_residual": false,
+      "use_ortho_init": true,
+      "value_embeds": 1
+    },
+    "only_difference": "n_layer 9 -> 16"
+  },
+  "model": {
+    "passed": true,
+    "parameters": 268436516,
+    "parent_parameters": 195036182,
+    "added_parameters": 73400334,
+    "per_block_parameters": 10485760,
+    "block_matrices": {
+      "1024x1024": 64,
+      "1024x3072": 16,
+      "3072x1024": 16
+    },
+    "parent_block_matrices": {
+      "1024x1024": 36,
+      "1024x3072": 9,
+      "3072x1024": 9
+    },
+    "anvil_matrices_per_rank_at_64": {
+      "1024x1024": 1,
+      "1024x3072": 1,
+      "3072x1024": 1
+    },
+    "xsa_layers": [
+      13,
+      14,
+      15
+    ],
+    "value_embed_layers": {
+      "0": 0,
+      "15": 0
+    },
+    "skip_pairs": 7,
+    "init_loss": 10.398828506469727,
+    "params_without_grad": [],
+    "new_block_params_without_grad": []
+  },
+  "checkpoint": {
+    "passed": true,
+    "max_abs_logit_diff": 0.0,
+    "loaded_n_layer": 16,
+    "checkpoint_bytes": 1073764596,
+    "size_report": {
+      "checkpoint_bytes": 1073764596,
+      "param_bytes": 1073746064,
+      "param_count": 268436516,
+      "non_param_bytes": 18532,
+      "allowance_bytes": 1073741824,
+      "headroom_bytes": 1073723292,
+      "within_cap": true
+    }
+  }
+}

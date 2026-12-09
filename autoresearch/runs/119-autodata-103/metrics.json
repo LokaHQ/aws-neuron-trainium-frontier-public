@@ -1,0 +1,69 @@
+{
+  "generated_from": "runs.jsonl",
+  "run_id": "119-autodata-103",
+  "budget_results": {
+    "600": null,
+    "1800": {
+      "attempt_id": "probe-1800-xolt4g-lr0p002-01",
+      "schedule_kind": "standalone",
+      "results": {
+        "val_bpb": {
+          "value": 0.8258359699089609,
+          "unit": "bits/byte",
+          "stage": "probe",
+          "evaluator": "prepare.py eval-public",
+          "budget_seconds": 1800
+        },
+        "core": {
+          "value": 0.23978676350256717,
+          "unit": "score",
+          "stage": "probe",
+          "evaluator": "pinned CORE22; 90a7c19e28ee7a52",
+          "budget_seconds": 1800
+        }
+      },
+      "evidence": [
+        "runs/119-autodata-103/artifacts/import-analysis-20261101-01.json"
+      ]
+    },
+    "14400": {
+      "attempt_id": "full-14400-fp8x2ng-01",
+      "schedule_kind": "standalone",
+      "results": {
+        "val_bpb": {
+          "value": 0.7115277255581537,
+          "unit": "bits/byte",
+          "stage": "full",
+          "evaluator": "prepare.py eval-public",
+          "budget_seconds": 14400
+        },
+        "core": {
+          "value": 0.352221593631292,
+          "unit": "score",
+          "stage": "full",
+          "evaluator": "pinned CORE22; 90a7c19e28ee7a52",
+          "budget_seconds": 14400
+        }
+      },
+      "evidence": [
+        "runs/119-autodata-103/artifacts/import-analysis-20261101-01.json"
+      ]
+    }
+  },
+  "results": {
+    "val_bpb": {
+      "value": 0.7115277255581537,
+      "unit": "bits/byte",
+      "stage": "full",
+      "evaluator": "prepare.py eval-public",
+      "budget_seconds": 14400
+    },
+    "core": {
+      "value": 0.352221593631292,
+      "unit": "score",
+      "stage": "full",
+      "evaluator": "pinned CORE22; 90a7c19e28ee7a52",
+      "budget_seconds": 14400
+    }
+  }
+}

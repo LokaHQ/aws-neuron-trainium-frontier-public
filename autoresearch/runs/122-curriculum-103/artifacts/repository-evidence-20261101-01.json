@@ -1,0 +1,115 @@
+{
+  "run_id": "122-curriculum-103",
+  "files": [
+    {
+      "path": "autoresearch/runs/122-curriculum-103/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    },
+    {
+      "path": "autoresearch/runs/122-curriculum-103/report.md",
+      "bytes": 3084,
+      "sha256": "df443927e3e9e54626a8939fd81a9d6eae4f77ad87fd12a7d00f4f8b0a9968ae"
+    },
+    {
+      "path": "autoresearch/runs/122-curriculum-103/train.py",
+      "bytes": 682953,
+      "sha256": "42d764ee5759087f08795f7f6eaa16eca639b8091654f74bc9c7b9117e76cbfe"
+    },
+    {
+      "path": "autoresearch/runs/122-curriculum-103/artifacts/experiment-plan.json",
+      "bytes": 4101,
+      "sha256": "2da89e07a0c376681235c764837c0a9e1a740fcb84b2ac575069d78253126823"
+    },
+    {
+      "path": "autoresearch/runs/122-curriculum-103/artifacts/local-checks.json",
+      "bytes": 939,
+      "sha256": "523c882f6f29bb3793c8aacb650a397fd51c542ef4ff53d1a86299c4b3162a68"
+    },
+    {
+      "path": "autoresearch/runs/122-curriculum-103/support/run_probe.sh",
+      "bytes": 5234,
+      "sha256": "97ff909213c044183476db482b51bba19bd88665eeae40cdeb8bbcd18a1cf51c"
+    },
+    {
+      "path": "autoresearch/runs/122-curriculum-103/support/evaluate_core.sh",
+      "bytes": 3473,
+      "sha256": "313a0a0ca5906d12de31f01edcdb46579efa2cdf22db32e5309cf94fa679db60"
+    },
+    {
+      "path": "autoresearch/runs/122-curriculum-103/support/check_122.py",
+      "bytes": 6119,
+      "sha256": "91b60ee6cc4368554b948862b2889e64b1eb144093a82c874af644b4d7c26ce5"
+    },
+    {
+      "path": "autoresearch/runs/122-curriculum-103/support/port122.py",
+      "bytes": 4164,
+      "sha256": "6200d2b4e6b83a3b34f20912483ed422d53c662529ecadb94afa5f186c821d21"
+    },
+    {
+      "path": "autoresearch/runs/122-curriculum-103/support/verify_corpus.py",
+      "bytes": 2618,
+      "sha256": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420"
+    },
+    {
+      "path": "autoresearch/runs/122-curriculum-103/out/probe/probe-1800-flesch45-until040-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/122-curriculum-103/out/probe/probe-1800-flesch45-until040-01/preflight.log",
+      "bytes": 3051,
+      "sha256": "404c089834052b48d2df0f54a0bd61b1b1845eb1c83b252c360bfec30d19043b"
+    },
+    {
+      "path": "autoresearch/runs/122-curriculum-103/out/probe/probe-1800-flesch45-until040-01/train.log",
+      "bytes": 717894,
+      "sha256": "cbbc88517cd7d1efb855c9a07f3e6ec003e7b36ecfb14249edf4fa082d1b7871"
+    },
+    {
+      "path": "autoresearch/runs/122-curriculum-103/out/probe/probe-1800-flesch45-until040-01/status.json",
+      "bytes": 101,
+      "sha256": "f1d7e884e8710fce92a0ff513c44cc137587ae0511083becbed5b4d713c0cda9"
+    },
+    {
+      "path": "autoresearch/runs/122-curriculum-103/out/probe/probe-1800-flesch45-until040-01/executed-control.sh",
+      "bytes": 5234,
+      "sha256": "97ff909213c044183476db482b51bba19bd88665eeae40cdeb8bbcd18a1cf51c"
+    },
+    {
+      "path": "autoresearch/runs/122-curriculum-103/out/probe/probe-1800-flesch45-until040-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "c4ed1057df243c6377ca5d878850d3ce893252664f9c8da188f66c3d54397a00"
+    },
+    {
+      "path": "autoresearch/runs/122-curriculum-103/out/probe/probe-1800-flesch45-until040-01/steps.log",
+      "bytes": 2470,
+      "sha256": "183f1b1123ca9001b7375995957367219d747ac0e4431944342530377102266a"
+    },
+    {
+      "path": "autoresearch/runs/122-curriculum-103/out/probe/probe-1800-flesch45-until040-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "7d7ea136dc5433c52a94ea2b80fa923f8a024674094ceb3163b12c17ee43e716"
+    }
+  ],
+  "local_only_profiling_files": [],
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "archive": {
+    "bytes": 254256,
+    "sha256": "13aa62dc7b2c4b84dbde8622cb5736fd82cd420675b0a3aa03182c779a96dd9e"
+  },
+  "parts": [
+    {
+      "name": "repository-evidence-20261101-01.tar.gz.part-000",
+      "bytes": 254256,
+      "sha256": "13aa62dc7b2c4b84dbde8622cb5736fd82cd420675b0a3aa03182c779a96dd9e"
+    }
+  ],
+  "restore": "Concatenate parts in listed order, verify the concatenated SHA256, extract gzip tar, then verify each file against _repository-manifest.json.",
+  "raw_snapshot": {
+    "path": "autoresearch/runs/122-curriculum-103/out/import-20261101-01/server-snapshot-20261101-01.tar.gz",
+    "bytes": 317604,
+    "sha256": "28b79f8f4ce77ce9674a80781fd9fe4299bf1f94b20adff39fa8cf26e50fc688",
+    "storage": "Local ignored output; complete source snapshot including large historical profiles."
+  }
+}

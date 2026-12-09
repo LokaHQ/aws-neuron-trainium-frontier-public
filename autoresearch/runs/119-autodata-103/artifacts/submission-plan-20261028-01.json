@@ -1,0 +1,32 @@
+{
+  "run_id": "119-autodata-103",
+  "authority": "the user explicitly requested pulling and submitting run 119, then monitoring until official execution starts, on October 28, 2026.",
+  "source_sha256": "fffc813badb8988e4f49a8841eaba8ba9860117f57a44c7076fe865e405984ca",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "submission_source_sha256": "c395c142048f065e847e33dc3411fe51726a4c92f34e4a28fd24ddd96b675cf9",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "parent": "103-layouts-noom-97",
+  "budget_seconds": 14400,
+  "seed": 42,
+  "ranks": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "training_shards": "00000-06499",
+  "mechanism": "The canonical train.py with every R119_* environment read frozen to a constant (support/package_119.py EDITS): no selection mask, the bracket layout over far-end documents under Input:/Output: labels, lower-case yes/no and non-negated multiple-choice layouts, RELAID_EXTRA = 16. inference.py is run 103's byte for byte.",
+  "hypothesis": "Task-shaped layouts from permitted source text improve CORE at acceptable BPB cost under the same four-hour model/training budget.",
+  "success_failure": "Assess both official scores and current combined ranking; exact unmasked upload has no local device result. No validated-parent promotion before completed evidence.",
+  "compliance": {
+    "initialization_update_provenance": "No model/optimizer tensor changes from 103; fresh initialization and model-output-loss gradient updates remain unchanged.",
+    "stored_data": "No new checkpoint tensors or feature bank; parent103 nonparameter bytes 42765. Actual official checkpoint eligibility and bytes pending.",
+    "fitted_values": "No outside-run fitted values loaded; SELECT_MASK is frozen empty. All source scanning/layout construction occurs within timed training.",
+    "training_text": "Provided train-shard text only, extracted/reordered/repeated with fixed labels; yes/no words are case-folded, MC answers extracted using source answer key. Cloze/copy layouts are disabled.",
+    "hyperparameters": "Selected by related run119 experiments; no CORE content, prompts, examples, answers or derivatives enter training.",
+    "external_features": "AutoData feature-bank and masks are disabled in the uploaded source. Earlier feature-bank probes remain historical evidence, not a compliance basis for upload."
+  },
+  "limitations": [
+    "Blind: no device attempt of this exact configuration exists. The re-laid stack was measured once at 1,800 s (probe-1800-relaid-stack-bio-tmfix-01) on top of the core_gemini3pro_step93 selection, which this package cannot use; without the selection, the layouts draw on the far-end reader at the same dose.",
+    "Model, checkpoint and inference are run 103's, so run 103's four-hour checkpoint stands in for scorer compatibility, scoring time and stored data; its scores are run 103's, not this source's.",
+    "3 of 14 run-119 probes on run 103's architecture entered an unstable regime within 300 updates (health lines with negative s0/s1 minima); a four-hour run of this source should be watched there.",
+    "Compliance items for the user: the yes/no answer word is case-folded (Yes -> yes) and the answer's own text is placed before its question (reordering); both are on permitted-shard text with fixed labels."
+  ]
+}

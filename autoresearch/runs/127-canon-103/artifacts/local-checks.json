@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "source_sha256": "7d181b077ff248935f96025368e0d7c5f7d168e92c72c100e7c92115854b72d8",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checked_at_utc": "2026-10-28T16:09:52+00:00",
+  "seconds": 6.7,
+  "checks": {
+    "source": "train.py = run 103 + 1 port127 edits; inference.py = run 103's",
+    "switch": "unset: CANON off, hostmem_canon False; R127_CANON=1: CANON on, hostmem_canon True (memory heads True)",
+    "prepare.py check": "check passed (prepare.check_submission, lifted without torch)",
+    "ruff": "All checks passed!"
+  },
+  "not_checked": "The canonical hashing itself is run 103's code path, CPU-checked in run 97 and screened on the device in run 105's batch; this check only covers the switch."
+}

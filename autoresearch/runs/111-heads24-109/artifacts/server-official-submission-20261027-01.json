@@ -1,0 +1,70 @@
+{
+  "run_id": "111-heads24-109",
+  "attempt_id": "official-blind-01",
+  "source_sha256": "492da1910705dc05facaadc4eec41052f873f939efd80a2dc983f1ae6fb7248c",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "HOSTMEM_NATIVE_BUILD_ROOT=/tmp/frontier-code-cache NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "submission_id": "sub-a8667b40",
+  "status": "SCORED (portal val_bpb; CORE not shown)",
+  "status_note": "Scored on the portal (val BPB 0.7123). Not listed on the board at API lastUpdated 17:37:00Z, which still shows 103's sub-2a469d4b: if that board includes this entry, its CORE is at most 0.2974 and its composite is not better than 103's.",
+  "reported_at_utc": "2026-10-27T11:30:14+00:00",
+  "authorization": "the collaborator asked for blind candidates (2026-10-27, after fetching main), received the recommendation of 111's prepared package, submitted it through the portal and reported the ID in the session: \"Submitted 111, with id sub-a8667b40\".",
+  "provenance": "Submission ID as reported by the collaborator. The portal was not viewed from this server and the uploaded file's hash was not reported; the prepared archive below is the package built for the upload.",
+  "archive": {
+    "path": "autoresearch/runs/111-heads24-109/artifacts/submission-20261027-01.zip",
+    "bytes": 149675,
+    "sha256": "3e23f3da66da42ca7d62bf4f6ae5bee5b31cffb6e90e812bfc566c29642a799c"
+  },
+  "package_receipt": "autoresearch/runs/111-heads24-109/artifacts/queue-package-20261027-01.json",
+  "blind": true,
+  "local_evidence": {
+    "attempt": "autoresearch/runs/111-heads24-109/out/short/heads24-s01",
+    "kind": "2,000-update live-weight probe of the same source, both pinned scorers (not a four-hour result)",
+    "val_bpb": 0.8400695062622537,
+    "core": 0.18590931351005882,
+    "median_update_seconds": 0.895,
+    "control_median_update_seconds": 0.761
+  },
+  "decision_criteria": "predeclared in artifacts/experiment-plan.json official_attempts: official val BPB <= 0.712791 (103's official 0.715791 - 0.003): the 24 heads pay at four hours; >= 0.715791: negative; in between: inconclusive",
+  "leaderboard_mapping": "Not added to graph/leaderboard.json: 111 has no ledger row on this branch yet.",
+  "official_result": {
+    "val_bpb": 0.7123,
+    "val_bpb_precision": "four decimals, as reported by the collaborator from the portal",
+    "reported_at_utc": "2026-10-27T17:06:30+00:00",
+    "reported_by": "the collaborator: \"Submission ID sub-a8667b40 got 0.7123 val_bpb\"",
+    "core": null,
+    "composite": null,
+    "versus_103_official": {
+      "val_bpb": -0.0035
+    },
+    "decision": "positive by the predeclared criterion: official BPB <= 0.712791 (103's 0.715791 - 0.003); the 24 heads pay at four hours despite ~15% fewer updates",
+    "core_inference": "bounded from the 17:37:00Z board, which still lists 103: CORE <= 0.2974, so the composite is not better than 103's (see board_bound)",
+    "board_bound": {
+      "board": "autoresearch/runs/103-layouts-noom-97/artifacts/leaderboard-20261027-05.json",
+      "api_last_updated": "2026-10-27T17:37:00.470760+00:00",
+      "observed_at_utc": "2026-10-27T18:40:00+00:00",
+      "listed_entry": "sub-2a469d4b (run 103), composite 0.141030380, unchanged from the 16:58:10Z board; no team's entry changed",
+      "fit": "composite = 0.979868751*BPB - 1.447862275*CORE - 0.126370425 (unchanged since 16:31:13Z)",
+      "core_upper_bound": 0.2974,
+      "core_upper_bound_by_bpb": {
+        "0.71225": 0.297342,
+        "0.71230": 0.297376,
+        "0.71235": 0.29741
+      },
+      "versus_103_official_core": "at least 0.0023 below 103's 0.299739; composite not better than 103's",
+      "assumption": "the 17:37Z board already includes this scored entry (its portal BPB was visible by 17:06Z; Bagers' sub-163d4c8d appeared on the first board after its scoring). A later board that still lists 103 strengthens the bound; one that lists this entry replaces it with the official CORE.",
+      "later_boards": {
+        "api_last_updated": [
+          "2026-10-27T20:19:33.822225+00:00",
+          "2026-10-27T20:44:42.666637+00:00",
+          "2026-10-27T21:23:19.296486+00:00"
+        ],
+        "snapshot": "autoresearch/runs/103-layouts-noom-97/artifacts/leaderboard-20261027-06.json",
+        "listed_entry": "still sub-2a469d4b (run 103), fit unchanged",
+        "note": "Them Bones' sub-f1714ab9, submitted 16:08Z, was listed at 21:23Z (about 5.3 h from submission); this entry was submitted about 11:30Z and scored on the portal by 17:06Z, so these boards almost certainly include it."
+      }
+    }
+  }
+}

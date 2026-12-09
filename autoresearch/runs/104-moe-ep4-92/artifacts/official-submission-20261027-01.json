@@ -1,0 +1,54 @@
+{
+  "run_id": "104-moe-ep4-92",
+  "attempt_id": "official-20261027-01",
+  "submission_id": "sub-b1958898",
+  "status": "REVIEWING",
+  "observed_at_utc": "2026-10-27T02:01:43+00:00",
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "source_sha256": "669ee78ed4f6d4a081becd9f0eb28044285d05cbb81841e968ef553fce380532",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "authorization": "the user explicitly ordered run 104 competition submission in this chat on October 27, 2026, through the side panel.",
+  "files": {
+    "train.py": {
+      "bytes": 678839,
+      "sha256": "669ee78ed4f6d4a081becd9f0eb28044285d05cbb81841e968ef553fce380532"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "archive": {
+    "path": "autoresearch/runs/104-moe-ep4-92/artifacts/submission-20261027-01.zip",
+    "bytes": 145690,
+    "sha256": "53969a870770531b2cc6fa1615e35dfaad81fe9490f1bd3e533082682987d071"
+  },
+  "package_receipt": "artifacts/submission-package-20261027-01.json",
+  "submission_method": "Official Submit form in the visible Codex side-panel browser; one submission. My Submissions and Details both confirmed sub-b1958898 REVIEWING.",
+  "portal_displayed_submitted_at": "10/27/26, 3:00 AM (browser display; exact backend timestamp not exposed)",
+  "official_val_bpb": null,
+  "official_core": null,
+  "local_probe": {
+    "budget_seconds": 1800,
+    "val_bpb": 0.8338372218814187,
+    "core": 0.18478922697992584,
+    "core_wall_seconds": 872.5369031580049,
+    "checkpoint_size": {
+      "allowance_bytes": 1073741824,
+      "checkpoint_bytes": 72205395581,
+      "headroom_bytes": 1073665399,
+      "non_param_bytes": 76425,
+      "param_bytes": 72205319156,
+      "param_count": 35231198973,
+      "within_cap": true
+    }
+  },
+  "limitations": [
+    "No local four-hour result; organizer retrains fresh seed 42 for 14400 seconds.",
+    "The probe checkpoint remains server-only; this submission uploads source, not checkpoint weights.",
+    "The 5% routing-drop gate is the explicit prior user waiver retained in the exact scored source.",
+    "Probe scored behind the dense 1536x19 comparator; no parent promotion."
+  ]
+}

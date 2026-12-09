@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-10-11T10:41:50.552609+00:00",
+  "parents": [
+    "06-norm-restore",
+    "19-prefix-prediction-clock"
+  ],
+  "checks": [
+    "FP32 output/input/skip/W1/W2/bias/scale gradients versus independent FP64 within2e-6",
+    "Exact FP32/BF16 identity; shared initialization/RNG/logits/common gradients preserved",
+    "Four existing U-skips only; all parameters assigned once; separate generator Adam decay groups",
+    "Actual two-rank Gloo/referenceAdam weights and moments over four events",
+    "Real block.forward_glue CPU arithmetic stand-ins preserve gated skip/input/generator gradients",
+    "Learned generator finite/nonzero gradients; exact learned checkpoint roundtrip",
+    "Trusted CORE tensor digest succeeds for every learned nine-block state tensor; one-element scale",
+    "Causal/batch-invariant/stateless official adapter checks"
+  ],
+  "limitations": "CPU only. Gloo AVG uses SUM/world adapter. Neuron compiled gate/glue integration, device gradients/rank hashes, peak memory, speed/quality remain unmeasured. No20registration or launch; wait19verifiedhandoff/selection and native-harness preparation.",
+  "source_sha256": "9456508671f3f30999e8bba4d2ee1b23f9934c963384b3fa5f8244b9f9581886",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+}

@@ -1,0 +1,49 @@
+{
+  "recorded_at_utc": "2026-10-26T15:31:24.048401+00:00",
+  "scope": "Read-only source/proc diagnosis; no device execution, process attachment, signals or source edits",
+  "requested_pid": 1291638,
+  "observation": "Requested rank0 PID no longer existed when proc sample started; no live CPU utilization or actual Python phase was established",
+  "proc_inspection_ssm": {
+    "Comment": "",
+    "DocumentName": "AWS-RunShellScript",
+    "DocumentVersion": "$DEFAULT",
+    "PluginName": "aws:runShellScript",
+    "ResponseCode": 1,
+    "ExecutionStartDateTime": "2026-10-26T15:29:56.905Z",
+    "ExecutionElapsedTime": "PT0.1S",
+    "ExecutionEndDateTime": "2026-10-26T15:29:56.905Z",
+    "Status": "Failed",
+    "StatusDetails": "Failed",
+    "StandardOutputContent": "",
+    "StandardErrorContent": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/pathlib.py\", line 1021, in read_bytes\n    with self.open(mode='rb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1015, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/proc/1291638/cmdline'\nError in sys.excepthook:\nTraceback (most recent call last):\n  File \"/usr/lib/python3/dist-packages/apport_python_hook.py\", line 228, in partial_apport_excepthook\n    return apport_excepthook(binary, exc_type, exc_obj, exc_tb)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3/dist-packages/apport_python_hook.py\", line 114, in apport_excepthook\n    report[\"ExecutableTimestamp\"] = str(int(os.stat(binary).st_mtime))\n                                            ^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/var/snap/amazon-ssm-agent/13349/-c'\n\nOriginal exception was:\nTraceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/pathlib.py\", line 1021, in read_bytes\n    with self.open(mode='rb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1015, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/proc/1291638/cmdline'\nfailed to run commands: exit status 1"
+  },
+  "source_findings": {
+    "expert_checker": "autoresearch/runs/35-moe4/support/device_check_moe.py:item_kernels",
+    "expert_shape": [
+      18432,
+      1536,
+      4608
+    ],
+    "one_main_GEMM_flops": 260919263232,
+    "FP64_GEMMs": 25,
+    "FP64_flops_approx": 6522981580800,
+    "rowblock_reporting_recomputes_full_output_GEMM": 18,
+    "expert_emulation_main_GEMMs": 6,
+    "expert_emulation_flops_approx": 1565515579392,
+    "head_checker": "autoresearch/runs/88-hostmem-77b/support/check_88_device.py:head",
+    "head_shape": [
+      16384,
+      1536,
+      32768
+    ],
+    "head_FP64_forward_and_backward_GEMM_flops_approx": 4947802324992,
+    "head_FP64_logit_tensor_bytes": 4294967296,
+    "output_behavior": "No checker stage prints between distributed phase and inherited88 head completion. Native receipt is written only after rank0 references finish.",
+    "interpretation": "Serial CPU ground-truth arithmetic can explain many silent minutes. This is a source-based explanation, not proof of the completed attempt phase or outcome."
+  },
+  "source_sha256": {
+    "autoresearch/runs/104-moe-ep4-92/support/check_native104.py": "4a116e7319c829ab15514af153e46706bde4198835ee91187df275193b50432d",
+    "autoresearch/runs/35-moe4/support/device_check_moe.py": "62f034cff7fc14357fb3a8a825a447f5d6cf817163c83d265c4a526454287fc0",
+    "autoresearch/runs/88-hostmem-77b/support/check_88_device.py": "b96e28940afef73a200525187eaa3323d9af5af95817ea9d399cfa89441f8101"
+  }
+}

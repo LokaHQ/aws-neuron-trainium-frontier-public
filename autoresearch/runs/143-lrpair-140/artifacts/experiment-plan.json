@@ -1,0 +1,32 @@
+{
+ "run": "143-lrpair-140",
+ "declared_at_utc": "2026-11-01T01:30:00Z",
+ "authority": "the collaborator, 2026-11-01 ~01:05Z (session chat, before 8 hours away): \"Based on the results you get from the probes or other runs, try to derive more submissions and get them ready for m e in the morning. If the device is idle, be sure to run some of our blind submissions to understand their performance locally, what do you think?\" One four-hour local replay is declared below; further four-hour attempts wait for the collaborator.",
+ "mechanism": "Local replay of the blind upload sub-3f3a20d1 (sub-38a38700's train.py with SCALAR_LR x0.5 and MATRIX_LR x0.75). Purpose: per-task CORE and the training curve for the learning-rate pair (the portal reports only aggregate BPB and CORE), an independent check that the pair trains stably (the other pair on this base, sub-dfabca33, diverged), and the local-to-official gap for this source once its official score arrives.",
+ "parent": {
+  "run": "119-autodata-103",
+  "upload": "sub-38a38700 (artifacts/submission-20261029-05.zip, train.py 3e43ad09...)",
+  "matched_control": "119-autodata-103 full-14400-maxcore04-01 (18,518 updates, local BPB 0.718506, CORE 0.343839; official 0.720008 / 0.341636)"
+ },
+ "source": {
+  "zip": "artifacts/submission-20261101-01.zip",
+  "zip_sha256": "94776b0caddda60c91cf37b1cde7071e638dc7d75d75f39fade0726779b8f72b",
+  "upload_train_py_sha256": "f0dfcbad9de45c35233a7a3d5d18feb2a2909aecef74a4082d76cdb8bac9f6a4",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "note": "The runner extracts train.py and inference.py from the zip into the attempt and runs them as uploaded; every R119_* read is frozen in that train.py."
+ },
+ "attempts": [
+  {
+   "label": "lrpair",
+   "attempt": "full-14400-lrpair-01",
+   "command": "support/run_upload.sh lrpair 01",
+   "condition": "ordered (the collaborator, 2026-11-01 ~01:05Z, above); starts only after the other session's queue11 driver exits and the device has been idle for 120 s, and only if no other claim of the device has been posted since this run's claim"
+  }
+ ],
+ "topology": "64 ranks, LNC2, device batch 16, 1,048,576-token updates, seed 42, prepare's reader, all 6,500 permitted shards verified",
+ "budget": "14400 s, then both pinned scorers (public BPB at sequence length 1024, full 22-task CORE)",
+ "numerical_bounds": "the upload's own checks, unchanged (it stops on a non-finite loss)",
+ "cost": "about 4 h 50 min of device time (training, startup, BPB about 10 min, CORE about 15 min)",
+ "decision_criteria": "Descriptive: local BPB and CORE against full-14400-maxcore04-01 (BPB +/-0.0008; CORE differences below ~0.012 are single-run noise), per-task CORE deltas, updates and step time. The official result of sub-3f3a20d1 decides submissions; this replay explains it.",
+ "compliance": "The training text, model, stored data and inference are sub-38a38700's (run 103 architecture; stored-data receipt as for sub-38a38700). Two optimizer hyperparameters differ, chosen by experiment. No CORE content enters training."
+}

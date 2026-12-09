@@ -1,0 +1,48 @@
+{
+  "run_id": "92-engram-unet-87",
+  "attempt_id": "official-20261023-01",
+  "status": "prepared",
+  "prepared_at_utc": "2026-10-23T20:38:04.929797+00:00",
+  "source_sha256": "0eb640c3eb530e37b1b09cb228866b3875c2622d6b2c0a9a401b09b09767fe7f",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "source_changes": "None: upload bytes identical to canonical run 92.",
+  "measured_attempt": "full-14400-01",
+  "measured_evidence": "runs/92-engram-unet-87/artifacts/full-14400-01.json",
+  "local_val_bpb": 0.7152222220988067,
+  "local_core": 0.2998467201860993,
+  "local_core_wall_seconds": 729.6341608120129,
+  "source": "autoresearch/runs/92-engram-unet-87/out/full/official-20261023-01/train.py",
+  "inference": "autoresearch/runs/92-engram-unet-87/out/full/official-20261023-01/inference.py",
+  "budget_seconds": 14400,
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "files": {
+    "train.py": {
+      "sha256": "0eb640c3eb530e37b1b09cb228866b3875c2622d6b2c0a9a401b09b09767fe7f",
+      "bytes": 570866
+    },
+    "inference.py": {
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "bytes": 3253
+    }
+  },
+  "cpu_checks": {
+    "scope": "Disposable six-block CPU fixture; no new device execution",
+    "nonzero_memory_gains_receive_gradients": true,
+    "engram_gate_and_skip_weights_receive_gradients": true,
+    "checkpoint_roundtrip_logits_bitwise_equal": true,
+    "linear_inputs_outputs_and_logits_fp32": true,
+    "official_causality_batch_independence_determinism_state_checks": true,
+    "worker_contract": true,
+    "limitations": "CPU fixture does not establish device parity. Exact-source full-14400-01 completed both pinned scorers; CORE wall 729.64s. Full checkpoint remains on the server; local handoff pending."
+  },
+  "prepare_check": "check passed",
+  "archive": {
+    "path": "autoresearch/runs/92-engram-unet-87/artifacts/submission-20261023-01.zip",
+    "bytes": 112825,
+    "sha256": "8017cf82cdb443e89b6f32e7f71548670fbda65e59ba5493cebb37a32b30e410"
+  },
+  "preparation_metadata_correction": {
+    "original_measured_evidence": "runs/92-depth24-scalefix/artifacts/full-14400-01.json",
+    "reason": "Corrected inherited run-directory label; source, package, scores and checks unchanged."
+  }
+}

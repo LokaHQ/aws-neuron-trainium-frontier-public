@@ -1,0 +1,53 @@
+{
+  "run": "133-zloss-119",
+  "declared_at_utc": "2026-10-29T14:25:00Z",
+  "authority": "the collaborator, 2026-10-29: 'OK, plan everything, even the ideas that might seem very strange ... Every idea is worth to try if we have time, and, of course, results should also guide us.' (plan item A11, one-shot)",
+  "mechanism": "Auxiliary z-loss: the training loss becomes CE + c * mean(lse^2), lse = log(sum_j exp(10 * tanh(z_j / 10))) the log-partition of the softcapped logits whose softmax the CE uses, over the same tokens with the same weights (the fused head's plain mean over all N tokens; no ignored targets on this path). PaLM (Chowdhery et al. 2022, sec. 5, 'Training Instability') uses c = 1e-4 to keep log Z near 0 and reports it improves stability; the literature found no BPB gain at 1.4B scale, so this is a cheap stabilizer probe, not an expected win. Implementation without a kernel change: head_ce_fwd already returns lse; the forward adds c * mean(lse^2) in a compiled helper; the backward passes lse - log1p(2 c lse) to the unchanged softcap_ce_bwd3, whose p = exp(s - lse) then becomes (1 + 2 c lse) p, exactly the z-loss gradient added to the CE gradient (lse >= log 32768 - 10 > 0). Evaluation is untouched: scoring calls model(x) without targets and computes the trusted CE from the logits; inference.py is run 119's. Every other training head path refuses a non-zero switch.",
+  "parent": {
+    "run": "119-autodata-103",
+    "source": "/mnt/frontier-data/autodata-analysis/taskmix/train_v14.py",
+    "train_py_sha256_prefix": "f0bf1ecf",
+    "configuration": "maxcore02 (package_119.MAXCORE02_ENV), the configuration of 119 probe-1800-relaid-maxcore02-01",
+    "inference_py": "run 119's, unchanged"
+  },
+  "source": {
+    "train_py_sha256": "36addd23d77ead37140d692d94fbca2dbd1772d9dfcf2dbdb615118d710e73fe",
+    "generator": "support/port133.py (6 anchored edits)",
+    "switch": "R133_ZLOSS (default 0 = run 119's loss and gradient; the new branches are skipped)"
+  },
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "local_checks": "support/check_133.py passed (artifacts/local-checks.json)",
+  "topology": "64 ranks, LNC2, device batch 16, 1,048,576-token updates, seed 42, prepare's reader, all 6,500 permitted shards verified",
+  "attempts": [
+    {
+      "label": "zloss1e4",
+      "attempt": "probe-1800-zloss1e4-01",
+      "zloss": "1e-4",
+      "env": "R133_ZLOSS=1e-4 + maxcore02 switches"
+    }
+  ],
+  "budget": "1800 s, then both pinned scorers (support/run_probe.sh zloss1e4 1e-4)",
+  "control": {
+    "attempt": "119-autodata-103 probe-1800-relaid-maxcore02-01",
+    "updates": 2091,
+    "val_bpb": 0.81192,
+    "core": 0.2246,
+    "train_loss_at_updates": {"10": 7.9773, "100": 3.8909, "300": 3.1464, "500": 2.9964, "1000": 2.7017}
+  },
+  "logged_loss": "The logged training loss and the number the bad-loss check sees (NaN or > 100) are CE + c * mean(lse^2); at c = 1e-4 the added term is ~0.01 at initialization (lse = log 32768) and ~0.01-0.04 for lse 10-20, so training-loss comparisons with the control carry that offset; the decision uses val BPB and CORE only.",
+  "noise": "probe CORE SD ~0.0034 pooled; probe BPB between equivalent runs within ~0.0003",
+  "numerical_bounds": "unchanged from run 119/103; any non-finite loss or a loss above 100 stops the run",
+  "decision_criterion": {
+    "pass": "val BPB <= control - 0.0008 (<= 0.81112) at a similar update count AND CORE not below control - 0.010 (>= 0.2146); probe CORE can only veto",
+    "fail": "otherwise: close the z-loss line (no coefficient sweep)"
+  },
+  "compliance": {
+    "large_tensors": "unchanged from run 119/103: hashed memory tables start at zero and change only through gradients of the model's own loss (the z-term is part of the model's own output loss, computed from its logits)",
+    "remaining_checkpoint_bytes": "unchanged from run 103 (stored-data receipt of 103 full-14400-01); the switch adds no tensor",
+    "fitted_values": "none",
+    "hyperparameters": "c = 1e-4 from PaLM (Chowdhery et al. 2022), not tuned",
+    "training_text": "prepare's reader over shards 00000-06499 with maxcore02's re-laid layouts of the same text, as 119 probe-1800-relaid-maxcore02-01"
+  },
+  "risks": "Under the softcap lse cannot go below log V - 10 = 0.40, so the z-loss keeps pushing logits toward the -10 saturation of tanh; at c = 1e-4 its gradient is ~2c*lse = 0.2-0.4% of the softmax term, below one bf16 ulp per element of dz (it survives in aggregate through rounding, as CPU-tested). Two small extra compiled graphs ([N, 1] fp32) add seconds of first-step compile; no memory change.",
+  "cost": "about 1 device-hour (1,800 s training, public BPB, CORE)"
+}

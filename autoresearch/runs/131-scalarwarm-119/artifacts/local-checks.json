@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "source_sha256": "60c2b58fd6beaaa850c5ab1624513b5222b0af11154ee044429bd8ea073d36ad",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checked_at_utc": "2026-10-29T14:20:46+00:00",
+  "seconds": 6.6,
+  "checks": {
+    "source": "train.py = run 119 f0bf1ecf + 6 port131 edits; inference.py = run 119's",
+    "switch": "R131_SCALAR_WARMUP unset 0, 0 -> 0, 200 -> 200; key only on the two scalar groups",
+    "packed small AdamW (CPU)": {
+      "effective lr (per-update move, unit gradient)": {
+        "step 0": {
+          "lr_multiplier": 0.05,
+          "warmup": 0.005,
+          "scalar (0.25)": 6.249999440581252e-05,
+          "aux (0.0625)": 1.562499860145313e-05,
+          "unmarked (0.5)": 0.02499999701726686
+        },
+        "step 99": {
+          "lr_multiplier": 1.0,
+          "warmup": 0.5,
+          "scalar (0.25)": 0.1250000026741933,
+          "aux (0.0625)": 0.03125000066854833,
+          "unmarked (0.5)": 0.5000000106967732
+        },
+        "step 199": {
+          "lr_multiplier": 1.0,
+          "warmup": 1.0,
+          "scalar (0.25)": 0.2500000004405365,
+          "aux (0.0625)": 0.06250000011013412,
+          "unmarked (0.5)": 0.500000000881073
+        },
+        "step 500": {
+          "lr_multiplier": 0.02,
+          "warmup": 1.0,
+          "scalar (0.25)": 0.004999999887758122,
+          "aux (0.0625)": 0.0012499999719395305,
+          "unmarked (0.5)": 0.009999999775516244
+        }
+      },
+      "tolerance": "relative 1e-6 at every update 0..500",
+      "switch off": "bitwise the parent module's PackedAnvilAdamW._small_step over 501 updates",
+      "after warmup": "the on-device factor is exactly 1.0 from t = 199 (lrm * warm == lrm bitwise); moves at updates 200..500 equal the unwarmed path's to 1e-12"
+    },
+    "single-process AnvilAdamW (CPU)": "AnvilAdamW: warmed groups move by base*lrm*min(1,(s+1)/200), unmarked by base*lrm (float64, rel 1e-9, updates 0..500); switch off bitwise the parent over 501 updates",
+    "runner": "run_probe.sh exports the 21 maxcore02 switches exactly and R131_SCALAR_WARMUP from its argument",
+    "prepare.py check": "check passed (prepare.check_submission, lifted without torch)",
+    "ruff": "All checks passed!"
+  },
+  "not_checked": "The device path: the Neuron compile of the new small graph small_adamw_warm_* (same ops as _small_adamw_dev plus one clamp and one multiply on 0-d tensors) and the 64-rank run; setup_optimizer on the full model (the group marking is checked on the source text)."
+}

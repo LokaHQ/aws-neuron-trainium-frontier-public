@@ -1,0 +1,74 @@
+{
+ "run_id": "98-relaid2-97",
+ "created_at_utc": "2026-10-24T16:58:00Z",
+ "phase": "phase2",
+ "authorization": "the user, 2026-10-24: targets CORE >= 0.32 and BPB <= 0.69; 'consult again with codex to make the next job'; probe then 4 h.",
+ "idea": "Run 97 (1.0B-row tagged OM, no doc mask) with run 97's layouts replaced by answer-weighted re-laid permitted text (Codex consultation, artifacts in run 97): bracket closings from single real spans (2-6 real closers), native Q&A line pairs (half verbatim, half Prompt:/Response:), phrase repetition (1-8 words), cloze (64-192 words then the next 1-4), Q&A pages (>= 2 pairs) replayed 3 times (128/384/768 batches later); answers weight 8, setups/labels/separators and BOS targets 0, ordinary 1; answers supervised only with their setup in the row; quotas 0.5/0.75/0.125/0.375/1.25 % of tokens, tapered to a third over the last 10%.",
+ "hypothesis": "Run 97 4 h: dyck +0.117 and commonsense_qa +0.201 vs run 92 but squad -0.048 and BPB +0.0012 (re-laid tokens displaced natural text; copied recall gave easy tokens). Weighting only the answers and dropping copied recall should keep the CORE gains at lower BPB cost.",
+ "parent_provenance": {
+  "selected_parent": "97-omscale-93 full-14400-01 (0.716414 / 0.300605)",
+  "parent_source_sha256": "0b95fb15576605ae475ec70ebb2a8b03ec9340e1bdd9e8b7016896a2caef8c2b"
+ },
+ "source_sha256": "4117d99d56e025f1ff8eee75c88daede6fe42b75e81f0f0636249b7b1a19225d",
+ "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+ "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+ "seed": 42,
+ "world_size": 64,
+ "lnc": 2,
+ "sequence_length": 1024,
+ "device_batch_size": 16,
+ "grad_accumulation": 1,
+ "global_batch_tokens": 1048576,
+ "training_shards": "00000-06499 (all 6,500)",
+ "evaluation_only_shards": "06500-06542",
+ "latest_launch_utc": "2026-11-03T18:00:00Z",
+ "instance_end": "2026-11-04T11:00:00Z (termination begins)",
+ "probe_plan": {
+  "control_bpb97-04": {
+   "source": "0b95fb15 (exact run 97)",
+   "val_bpb": 0.9003399903119254,
+   "core": 0.13464853582344777
+  },
+  "bpb98-01": {
+   "source": "d31c8611 (functionally = b76bc6d3: + a scoring-only diagnostic switch, off)",
+   "val_bpb": 0.8983777741598732,
+   "core": 0.13981446737897146,
+   "per_task_vs_control": {
+    "dyck": 0.085,
+    "commonsense_qa": 0.056,
+    "qa_wikidata": 0.039,
+    "squad": 0.021,
+    "coqa": 0.016,
+    "copa": 0.04,
+    "operators": -0.048,
+    "cs_algorithms": -0.045,
+    "lambada": -0.031,
+    "lsat": -0.027
+   },
+   "verdict": "PASS: BPB -0.0020 and CORE +0.0052 vs the matched control (gates: BPB <= control + 0.0015, CORE up, gains spread)"
+  }
+ },
+ "compliance": {
+  "trained_parameters": "as run 96: backbone, 8 hashed heads (34.36B), OM rows (1,006,632,960 x 64 bf16 = 64.4B parameters) and 4 OM gains; zero/constant/random init, changed only by backpropagated next-token loss; OM row claims decided by tags and a training-only count scratch, never reset or count-initialized",
+  "stored_data": "OM tags 1,006,632,960 uint8 bytes + ~27 KB (+131 KB if CANON were on) < 1,073,741,824",
+  "training_text": "run 62/75 selection on shards 00000-06499; re-laid examples contain only permitted text (masked, truncated, reordered, repeated, whitespace-separated) and our fixed labels Sequence:/Closing:/Prompt:/Response:/Phrase:/Twice:/Three times:/Four times:/Next:; native Q&A pairs are the documents' own question and answer lines; no generated or computed text, no CORE content or CORE label words. Loss weights only scale the model's own next-token loss (masking is permitted). Label wording to be confirmed with AWS before any submission.",
+  "constants": "codebook and hash multipliers from fixed seeds; no fitted values from outside the run"
+ },
+ "full_run": {
+  "attempt_id": "full-14400-02",
+  "budget_seconds": 14400,
+  "launch": "support/run_control.sh 14400 02, only on the user’s explicit go",
+  "recipe": "run 98 weighted re-laid text (WEIGHTED), output memory (4 tagged heads), int8 host tables with one-byte Adam moments (TABLE_INT8 + TABLE_MOM8, P3: bpb98-04 0.854466 at 1600 updates), fp8 checkpoint tables (TABLE_SAVE_FP8, lossless in diag-quant-02), native C++ host update; speed: early snapshot, int8 H2D, GIL 0.5 ms, CE_ROW_SCALE, pre-wait addressing (prof98-06 792.1 ms/update vs 811.7). Rejected: P4/P5 tiers, P6 OM values, ASYNC_PUSH, WGRAD8, NKI dequant.",
+  "reserve_seconds": "15 + 330 (probes: 188-200 s from the last update to the written checkpoint)",
+  "criterion": "vs run 92 (0.715222 / 0.299847) and run 97 (0.716414 / 0.300605); targets CORE >= 0.32, BPB <= 0.69",
+  "risks": "fp8 checkpoint tables and native host update new at full length; CE_ROW_SCALE and the native kernel are not bitwise to the probed P3 source (small numeric differences); 1 GiB allocation retries recur through a four-hour run (no off-thread device access in this source)"
+ },
+ "attempts": [
+  {
+   "attempt_id": "full-14400-01",
+   "launched_utc": "2026-10-24T16:56:00Z",
+   "source_sha256": "b76bc6d3d629b4be11a769bc2e88b3907d5586b94d1ef97d2227b34025a7fdbf",
+   "outcome": "stopped by the user’s order at 16:58Z during startup (no training step; status exit 1, phase training) to run the one-byte table diagnostic first; next attempt must be full-14400-02"
+  }
+ ]
+}

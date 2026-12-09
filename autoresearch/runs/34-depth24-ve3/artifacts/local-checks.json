@@ -1,0 +1,46 @@
+{
+  "checked_at_utc": "2026-10-12T22:50:01.896704+00:00",
+  "scope": "CPU only; no Neuron device, NKI kernel or compiled island executed",
+  "source": {
+    "change": "33-bigram-ve plus exactly the 26 -> 27 change (DEPTH 24, MUON_CHUNK_MAX_MULTIPLE owner chunks)",
+    "changed_lines_vs_33": 40,
+    "same_change_as_26_to_27": true,
+    "inference_identical_to_control": true,
+    "control_train_sha256": "68b55adb9e7f8bda1113bf8559457a27c2fe9d1f619faa5e16cbabe4c5bf8f98",
+    "source_train_sha256": "68b55adb9e7f8bda1113bf8559457a27c2fe9d1f619faa5e16cbabe4c5bf8f98",
+    "train_sha256": "8317a7620131331441ab48bbaa1b5982cc4db9e30393419e75511634d52281fb",
+    "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+  },
+  "model": {
+    "passed": true,
+    "depth": 24,
+    "config_identical_to_control_except_depth": true,
+    "depth16_build_equals_33": true,
+    "depth16_plan_chunks": 54,
+    "ve_layers": [
+      0,
+      1,
+      2,
+      21,
+      22,
+      23
+    ],
+    "xsa_layers": [
+      21,
+      22,
+      23
+    ],
+    "packed_chunks": 40,
+    "chunk_elements": 6291456,
+    "zero_tables": 7,
+    "parameters": 486540348,
+    "ngram_tables": 2,
+    "init_loss": 10.400373458862305
+  },
+  "checkpoint": {
+    "passed": true,
+    "max_abs_logit_diff": 0.0,
+    "checkpoint_bytes": 1946190007,
+    "non_param_bytes": 28615
+  }
+}

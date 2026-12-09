@@ -1,0 +1,11 @@
+{
+ "status": "passed",
+ "source_sha256": "0b95fb15576605ae475ec70ebb2a8b03ec9340e1bdd9e8b7016896a2caef8c2b",
+ "checked_at_utc": "2026-10-24T09:45:00Z",
+ "checks": {
+  "check_97.py (CPU)": "PASS: defaults, no OM == run 95 (count_orders=()) exactly, zero OM rows == no OM, codebook, first-write sign, fused-head math, HostMemory claim/train/export parity with bf16 OM state (and with canonical ids), bracket closings exact, recall rests follow cues, repetitions repeat real runs, Q&A-layout detection",
+  "check_head97.py (device)": "PASS head97-01 (1536 + 256 columns)",
+  "prepare.py check": "check passed",
+  "ruff": "All checks passed"
+ }
+}

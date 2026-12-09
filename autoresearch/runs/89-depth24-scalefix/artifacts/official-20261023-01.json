@@ -1,0 +1,43 @@
+{
+  "run_id": "89-depth24-scalefix",
+  "attempt_id": "official-20261023-01",
+  "status": "prepared",
+  "prepared_at_utc": "2026-10-22T22:08:28.279277+00:00",
+  "source_sha256": "3ed922bc4790a298888d95d2cf24c01704667fbaabd38fe3e2d1e90b8329b822",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "source_changes": "None: upload bytes identical to canonical run 89.",
+  "measured_attempt": "full-14400-05",
+  "measured_evidence": "runs/89-depth24-scalefix/artifacts/full-14400-05.json",
+  "local_val_bpb": 0.7186494366214349,
+  "local_core": 0.28769054331039184,
+  "local_core_wall_seconds": 1021.8468668580026,
+  "source": "autoresearch/runs/89-depth24-scalefix/out/full/official-20261023-01/train.py",
+  "inference": "autoresearch/runs/89-depth24-scalefix/out/full/official-20261023-01/inference.py",
+  "budget_seconds": 14400,
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "files": {
+    "train.py": {
+      "sha256": "3ed922bc4790a298888d95d2cf24c01704667fbaabd38fe3e2d1e90b8329b822",
+      "bytes": 568750
+    },
+    "inference.py": {
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "bytes": 3253
+    }
+  },
+  "cpu_checks": {
+    "scope": "Disposable six-block CPU fixture; no new device execution",
+    "nonzero_memory_gains_receive_gradients": true,
+    "checkpoint_roundtrip_logits_bitwise_equal": true,
+    "linear_inputs_outputs_and_logits_fp32": true,
+    "official_causality_batch_independence_determinism_state_checks": true,
+    "worker_contract": true,
+    "limitations": "CPU fixture does not establish device parity. Exact-source full-14400-05 completed both pinned scorers; CORE wall 1021.85s. Full checkpoint remains on the server; local handoff pending."
+  },
+  "prepare_check": "check passed",
+  "archive": {
+    "path": "autoresearch/runs/89-depth24-scalefix/artifacts/submission-20261023-01.zip",
+    "bytes": 113023,
+    "sha256": "853b78830947704449208f8d89dd80f44e64f462cb5ed86b194e665753a4040d"
+  }
+}

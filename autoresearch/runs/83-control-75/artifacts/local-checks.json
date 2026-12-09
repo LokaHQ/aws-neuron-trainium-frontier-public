@@ -1,0 +1,47 @@
+{
+  "run_id": "83-control-75",
+  "checked_at_utc": "2026-10-21T13:18:18+00:00",
+  "checks": {
+    "plan_hashes": true,
+    "train_equals_submitted_package": true,
+    "inference_equals_submitted_package": true,
+    "inference_equals_parent": true,
+    "diff_is_exactly_packaging_edits": true,
+    "launch_command_matches_package": true,
+    "prepare_check_passed": true
+  },
+  "source_sha256": "b68fea87f8a4d0a7ac4ac0950da4be0cfb64810f9c851a565f44355c3bab0648",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "package_sha256": "29ba957e4cba1744c8105278d833063ad9c162a2e523edaca34d0d63c654cb9d",
+  "package_launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "diff_vs_canonical_parent": {
+    "parent_source_sha256": "0a87bcc3393eac659da33c0036f63c081cc7848bfa0b4377d84cd5845185590a",
+    "removed_lines": [
+      "    COMPUTE_DTYPE = compute_dtype_for(device)",
+      "DEVICE_BATCH_SIZE = 32",
+      "TOTAL_BATCH_SIZE = 2_097_152"
+    ],
+    "added_lines": [
+      "",
+      "    \"kMaxSplitSizeBytes=536870912,kMaxNonSplitRoundingBytes=67108864\"",
+      "    COMPUTE_DTYPE = EVAL_COMPUTE_DTYPE",
+      "    os.environ.get(\"NEURON_CC_FLAGS\", \"\") + \" --logical-nc-config=2\"",
+      "# Frozen inference precision; training retains compute_dtype_for unchanged.",
+      "# Run 75 launch configuration, applied before Neuron runtime imports.",
+      ")",
+      ").strip()",
+      "DEVICE_BATCH_SIZE = 16",
+      "EVAL_COMPUTE_DTYPE = torch.float32",
+      "TOTAL_BATCH_SIZE = 1_048_576",
+      "os.environ[\"NEURON_CC_FLAGS\"] = (",
+      "os.environ[\"TORCH_NEURONX_SEGMENT_ALLOCATOR_CONFIG\"] = ("
+    ]
+  },
+  "prepare_check": {
+    "returncode": 0,
+    "stdout": "check passed\n",
+    "stderr_tail": "[W1021 13:18:20.369445898 OperatorEntry.cpp:208] Warning: Warning only once for all operators,  other operators may also be overridden.\n  Overriding a previously registered kernel for the same operator and the same dispatch key\n  operator: aten::gather.out(Tensor self, int dim, Tensor index, *, bool sparse_grad=False, Tensor(a!) out) -> Tensor(a!)\n    registered at /pytorch/build/aten/src/ATen/RegisterSchema.cpp:6\n  dispatch key: PrivateUse1\n  previous kernel: registered at /pytorch/build/aten/src/ATen/RegisterCPU_3.cpp:7637\n       new kernel: registered at NeuronDispatcher.cpp:0 (function operator())\n"
+  },
+  "status": "passed"
+}

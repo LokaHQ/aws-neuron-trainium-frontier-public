@@ -1,0 +1,1 @@
+# Pkgtest copy of submission-p1--01: + R119_HOSTMEM_RESERVE='100', R119_NGRAM_BUILD_AT='0.83' (q2's probe values). 1800 s promo probe (section 21), paired with the f7b device check pkgcheck-1800-f7b-probe--01-01. Never submit.

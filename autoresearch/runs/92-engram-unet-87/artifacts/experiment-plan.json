@@ -1,0 +1,82 @@
+{
+ "run_id": "92-engram-unet-87",
+ "created_at_utc": "2026-10-23T08:52:23Z",
+ "phase": "phase2",
+ "authorization": "the user, 2026-10-23 ~07:45Z: Engram (DeepSeek) on run 87 plus the U-net skip weights, s0/s1 unbounded, fast NKI kernels, small probe first. ~08:50Z: stop eu-03 and launch the four-hour run without the scale normalization.",
+ "idea": "Run 87c's source with a per-token context gate on its memory value path, gate_k(t) = 2 sigmoid(c_k cos(x_t[k], mem_k(t)) + d_k) per memory head, and learned U-net skip weights r = s0 (x + w skip) + s1 x0; s0, s1, memory gains and w unbounded.",
+ "hypothesis": "The gate lets each token suppress hash-collided or irrelevant memory rows and the skip weights let decoder blocks choose how much encoder state to reuse; eu-02 (600 updates) was 0.004-0.006 below run 87's loss at updates 300-600 and widening, at 0.77 s/update.",
+ "parent_provenance": {
+  "selected_parent": "87-hostmem-out",
+  "parent_attempt": "full-14400-01 (BPB 0.714920, CORE 0.291853)",
+  "parent_source_sha256": "52454414b8099c4b034e9cc8dd407092bb16bf6d4d1177ae0d6bc1a44633a7ed"
+ },
+ "source_sha256": "0eb640c3eb530e37b1b09cb228866b3875c2622d6b2c0a9a401b09b09767fe7f",
+ "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+ "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+ "seed": 42,
+ "world_size": 64,
+ "lnc": 2,
+ "sequence_length": 1024,
+ "device_batch_size": 16,
+ "grad_accumulation": 1,
+ "global_batch_tokens": 1048576,
+ "training_shards": "00000-06499 (all 6,500)",
+ "evaluation_only_shards": "06500-06542",
+ "latest_launch_utc": "2026-11-03T18:00:00Z",
+ "instance_end": "2026-11-04T11:00:00Z (termination begins)",
+ "changes": {
+  "engram_gate": "ENGRAM_GATE: per block with a memory gain, [ve +] pad(g * 2 sigmoid(c_k cos_k + d_k) * mem_k) on memgate_fwd/memgate_bwd; (c, d) zero-initialized, AUX_SCALAR_LR; x read without a gradient into it",
+  "skip_weights": "SKIP_WEIGHTS: one unbounded w per decoder block (init 1, AUX_SCALAR_LR) inside mix_norm_fwd_w / mix_norm_bwd4w",
+  "constant_lambda_qkv": "from 88: constant (1, 1) lambda saves no value input (eu-01 ran out of HBM without it)",
+  "grad_guard": "from 89: GRAD_GUARD and ANVIL_MAX_STEP commit bound",
+  "norm_scales": "implemented, OFF in this source (the user’s decision after eu-03)",
+  "unchanged_from_87": "19 blocks, 8 x 67,108,864 x 64 host rows, scalar gains, LRs, schedule, data selection, checkpoint format"
+ },
+ "short_probe": {
+  "script": "support/probe92.sh",
+  "eu-01": "600 updates: HBM out of memory at update 0 (per-block gated values saved by the QKV backward)",
+  "eu-02": {
+   "updates": 600,
+   "median_update_s": 0.77,
+   "loss_vs_run87": {
+    "0-100": -0.001,
+    "100-200": 0.002,
+    "200-300": -0.002,
+    "300-400": -0.004,
+    "400-500": -0.004,
+    "500-600": -0.006
+   },
+   "health_500": "s0 0.37..11.5, s1 0.90..10.5 (drifting), gain max 12.8, gate c -5.2..4.8 d -2.2..7.0, skip w 0.11..0.45 with two at about -0.2"
+  },
+  "eu-03": {
+   "updates": "1,290 of 2,000 (stopped by the user)",
+   "schedule_horizon_s": 14400,
+   "median_update_s": 0.79,
+   "norm_scales": true,
+   "loss_vs_run87": {
+    "0-100": 0.025,
+    "100-200": -0.044,
+    "200-300": -0.03,
+    "300-400": -0.008,
+    "400-800": "0.000 to +0.003",
+    "800-1300": "+0.001 to +0.002"
+   }
+  }
+ },
+ "compliance": {
+  "trained_parameters": "~0.69B dense backbone plus 34,359,738,368 zero-initialized host-memory row values trained only by the model's backpropagated output loss (unchanged from 87); new: 16 x 16 gate scalars and 9 skip weights, zero/one-initialized, gradient-trained",
+  "checkpoint": "~72 GB as run 87 (bf16 rows), within trained-parameter bytes + 1 GiB",
+  "stored_data_bytes": "Unchanged from 87 (tens of KB of buffers/metadata)",
+  "fitted_values": "None; probe choices are hand-set and selected on training loss",
+  "training_text": "Run 62/75's document selection on shards 00000-06499 unchanged"
+ },
+ "full_run": {
+  "attempt_id": "full-14400-01",
+  "budget_seconds": 14400,
+  "launch": "support/run_control.sh 14400 01 (no R92_* switches), then both pinned scorers",
+  "expected_updates": "~18,000 at ~0.79 s",
+  "criterion": "Local public BPB below run 87 full-14400-01 (0.714920) and CORE reported against 0.291853; submission is the user’s decision",
+  "risks": "raw s0/s1 drift (eu-02: ~11 by update 500) is unbounded over 18k updates (the guard does not cap it); HBM headroom thin (startup allocation retries in eu-02/eu-03); eu-03's normalized variant was level with run 87 after update 400"
+ },
+ "attempts": []
+}

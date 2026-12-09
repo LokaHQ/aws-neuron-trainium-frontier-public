@@ -1,0 +1,21 @@
+{
+  "nki_version": "0.5.0+28631259367.ga768afa6",
+  "signatures": {
+    "dma_copy": "(dst, src, priority=None, oob_mode=<oob_mode.error: 0>, dge_mode=<dge_mode.unknown: 0>, engine=<engine.unknown: 0>, name=None)",
+    "tensor_tensor": "(dst, data1, data2, op, engine=<engine.unknown: 0>, name=None)",
+    "tensor_scalar": "(dst, data, op0, operand0, reverse0=False, op1=None, operand1=None, reverse1=False, engine=<engine.unknown: 0>, name=None)",
+    "scalar_tensor_tensor": "(dst, data, op0, operand0, op1, operand1, reverse0=False, reverse1=False, name=None)",
+    "activation": "(dst, op, data, bias=None, scale=1.0, reduce_op=None, reduce_res=None, reduce_cmd=<reduce_cmd.idle: 0>, name=None)",
+    "activation_reduce": "(dst, op, data, reduce_op, reduce_res, bias=None, scale=1.0, name=None)",
+    "tensor_reduce": "(dst, op, data, axis, negate=False, keepdims=False, name=None)",
+    "iota": "(dst, pattern, offset=0, channel_multiplier=0, name=None)"
+  },
+  "dtype": "float32",
+  "device_work": false,
+  "ssm_command_id": "7d2dd222-df2f-4ec2-b5cb-733ff4d848d9",
+  "official_docs": [
+    "https://awsdocs-neuron.readthedocs-hosted.com/en/v2.31.1/nki/api/generated/nki.isa.scalar_tensor_tensor.html",
+    "https://awsdocs-neuron.readthedocs-hosted.com/en/v2.31.1/nki/api/generated/nki.isa.tensor_scalar.html"
+  ],
+  "audit": "Scalar tensor tensor operand0 is a scalar or partition vector [P,1]; operand1 is full data shape. Use separate tensor_tensor multiply/add for full tile coefficient in forward, tensor_scalar for mask times runtime partition vector. Public signatures match installed NKI0.5. Original parent CE patterns retained."
+}

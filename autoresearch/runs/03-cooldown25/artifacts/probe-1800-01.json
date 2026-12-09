@@ -1,0 +1,50 @@
+{
+  "run_id": "003-cooldown25",
+  "attempt_id": "probe-1800-01",
+  "phase": "failed-startup",
+  "budget_seconds": 1800,
+  "status": {
+    "phase": "training",
+    "exit_code": 1,
+    "finished_at_utc": "2026-10-10T20:29:30.755570+00:00"
+  },
+  "source_sha256": "a416aece6d7cec5d7c191950f1b5cca1fcfe7981579fa3dc7e552c507ccc1824",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "executed_configuration": {
+    "attempt_id": "probe-1800-01",
+    "stage": "probe",
+    "budget_seconds": 1800,
+    "schedule_kind": "standalone",
+    "fresh_initialization": true,
+    "device_batch_size": 16,
+    "global_batch_tokens": 1048576,
+    "cooldown_start_seconds": 1350,
+    "cooldown_end_seconds": 1800,
+    "training_hang_limit_seconds": 5400,
+    "phase": "failed-startup",
+    "failure": "NKI tempfile ENOSPC before first optimizer update; no checkpoint or scores",
+    "launch_ssm_command_id": "0e30a3ef-16a4-432f-b136-3ac8172c36f5",
+    "finished_at_utc": "2026-10-10T20:29:30.755570+00:00"
+  },
+  "training_started_at_utc": "2026-10-10T20:28:27Z",
+  "completed_optimizer_updates": 0,
+  "checkpoint": null,
+  "results": {
+    "val_bpb": null,
+    "core": null
+  },
+  "reason": "Host/tmpfilesystem ENOSPC during NKI compilation",
+  "transfer_files": 37,
+  "diagnosis": "artifacts/storage-diagnosis.json",
+  "local_handoff": "complete",
+  "ui_verification": {
+    "status": "passed",
+    "verified_at_utc": "2026-10-10T20:32:46.228597+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "Failed01 and zero checkpoints/scores accurately shown",
+      "All three budget slots remain unmeasured; prior results unchanged",
+      "Report and raw failure/diagnosis/transfer links visible"
+    ]
+  }
+}

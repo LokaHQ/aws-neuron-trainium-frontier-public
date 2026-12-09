@@ -1,0 +1,17 @@
+{
+  "run_id": "151-stack-150",
+  "train_sha256": "2c45d208c38d1f06ef3d877f95a51fd1b5714d7538e3fcd4c9942e3370f654eb",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "primitive_globals_compared": 445,
+  "cpu_decorator_fixture": true,
+  "checks": [
+    "source/env/upload SHA256",
+    "Python 3.11 syntax",
+    "model and training configuration equality",
+    "screen/diagnostic flags disabled",
+    "official static check",
+    "trusted CPU inference contract",
+    "active v2+prev store and FP8 host: causal, batch-independent, FP32, state-preserving"
+  ],
+  "limitations": "CPU checks here; server package device check changes reserve/build-point for a 1200s budget. Exact four-hour upload has no completed native run."
+}

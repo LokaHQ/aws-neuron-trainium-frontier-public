@@ -1,0 +1,50 @@
+{
+  "run_id": "18-sampled-softmax",
+  "attempt_id": "probe-1800-01",
+  "stage": "probe",
+  "budget_seconds": 1800,
+  "launched_at_utc": "2026-10-11T16:37:43.545866+00:00",
+  "launch_method": "Local tmux on the server (session runs on the instance itself; no SSM command)",
+  "tmux_session": "frontier-18-sampled-softmax",
+  "driver_log": "/home/ubuntu/frontier-18-sampled-softmax-probe-1800-01-driver.log",
+  "source_sha256": "859c18f691a4718bac807dcedca3d3ddc4a036ce1ec99d97eaa1cf7a52fe6f41",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prelaunch_idle_check": {
+    "observed_at_utc": "2026-10-11T16:37:34+00:00",
+    "accelerator_processes": "none (no train.py/core_eval/torchrun/eval-public processes)",
+    "neuron_ls": "16 devices, no owning PIDs",
+    "predecessor": "17-document-copy-cache/probe-1800-01 stopped: status phase=core exit_code=1 at 2026-10-11T16:36:51Z; public BPB 0.8458400884174324 already above 06 criterion; CORE unmeasured (no core.json)"
+  },
+  "parent_selection": "06-norm-restore retained: 17 failed strict BPB criterion (0.8458400884174324 >= 0.8412059308205347)",
+  "observations": {
+    "native_gate_passed_at_utc": "2026-10-11T16:38:40Z",
+    "native_gate_seconds": 15.7,
+    "first_optimizer_boundary_observed_at_utc": "2026-10-11T16:40:51Z",
+    "switch_to_full_softmax": {
+      "step": 3924,
+      "charged_progress": 0.5001,
+      "observed_at_utc": "2026-10-11T16:55:46Z"
+    },
+    "training_finished": "2026-10-11T17:10:32Z (training-finished.txt)",
+    "status": {
+      "phase": "complete",
+      "exit_code": 0,
+      "finished_at_utc": "2026-10-11T17:16:22.392420+00:00"
+    },
+    "optimizer_updates": 7338,
+    "public_bpb": 0.8401701214657513,
+    "core": 0.1786992726982997,
+    "core_tasks": 22
+  },
+  "post_run_idle_check": "2026-10-11T17:16:37Z: tmux session exited; no train.py/core_eval/torchrun/eval-public processes",
+  "driver_log_copied_to_out": "out/probe/probe-1800-01/driver.log (byte-identical to the original driver log, which is retained)",
+  "export_directory": "/mnt/frontier-data/frontier-exports/18-sampled-softmax-probe-1800-01-handoff-01",
+  "transfer_staging": "/mnt/frontier-data/frontier-transfer-18-sampled-softmax-probe-1800-01",
+  "local_handoff": "50 files received off-server over8authenticatedSSMtunnels and verified; server originals/same-host receipt preserved in immutable source records",
+  "ui_verification": {
+    "status": "verified",
+    "at_utc": "2026-10-11T17:52:10.882922+00:00",
+    "detail": "Rendered local canonicalUI, correct3budgetrows/parentcomparison/report and900x640loadedfigure inspected."
+  },
+  "coordination": "Status, hashes and idle confirmation reported to the campaign owner in /tmp/frontier-collaborator-coordination.txt"
+}

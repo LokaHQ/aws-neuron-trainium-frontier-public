@@ -1,0 +1,33 @@
+{
+  "checked_at_utc": "2026-10-13T05:06:11.620378+00:00",
+  "scope": "CPU only; no Neuron device, NKI kernel or compiled island executed",
+  "source": {
+    "change": "bigram sum added to the value embeddings of layers 13-15 too (33: layers 0-2 only)",
+    "inference_identical_to_control": true,
+    "control_train_sha256": "68b55adb9e7f8bda1113bf8559457a27c2fe9d1f619faa5e16cbabe4c5bf8f98",
+    "train_sha256": "7f9ff56f144f8aeb1b473b3ab0151c0780f3379b1d02bd82aff2a895e3bfab23",
+    "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+  },
+  "model": {
+    "passed": true,
+    "config_identical_to_control": true,
+    "init_bitwise_equal_to_control": true,
+    "initial_logits_bitwise_equal_to_control": true,
+    "value_embedding_layers": [
+      0,
+      1,
+      2,
+      13,
+      14,
+      15
+    ],
+    "bigram_table_gradient_differs_from_33": true,
+    "packed_chunks": 54,
+    "zero_tables": 7
+  },
+  "checkpoint": {
+    "passed": true,
+    "max_abs_logit_diff": 0.0,
+    "checkpoint_bytes": 1610637644
+  }
+}

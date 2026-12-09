@@ -1,0 +1,31 @@
+{
+ "train_py": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/99-ctxqa-98/train.py",
+ "source_sha256": "921e40719bdc5945248a29053df2de0c618f3f36e0d172eeca84a390a6caa5f6",
+ "build_root": "/tmp/frontier-code-cache",
+ "tag": "4ae55a7f98ce",
+ "built_from_scratch": true,
+ "seconds": 15.3,
+ "loaded": true,
+ "entry_points": {
+  "update_mom8": true,
+  "update_mv": true,
+  "update_lite": true,
+  "gather_dequant": true,
+  "gather_quant": true
+ },
+ "built_files": [
+  ".ninja_deps",
+  ".ninja_log",
+  "build.ninja",
+  "hostmem98_4ae55a7f98ce.so",
+  "main.cpp",
+  "main.o"
+ ],
+ "toolchain": {
+  "g++": "/usr/bin/g++",
+  "ninja": "/home/ubuntu/workspace/native_venv/bin/ninja",
+  "torch": "2.11.0+cpu"
+ },
+ "neuron_modules_loaded": [],
+ "passed": true
+}

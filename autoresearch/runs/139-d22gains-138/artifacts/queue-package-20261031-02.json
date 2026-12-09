@@ -1,0 +1,124 @@
+{
+  "run_id": "139-d22gains-138",
+  "source_sha256": "10602de488e7279259ed41a787fcff2842614b048c4841cf3d0a3ce7d35d997e",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "files": {
+    "train.py": {
+      "bytes": 972690,
+      "sha256": "10602de488e7279259ed41a787fcff2842614b048c4841cf3d0a3ce7d35d997e"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "label": "20261031-02",
+  "status": "submitted",
+  "prepared_at_utc": "2026-10-31T11:09:16+00:00",
+  "canonical_source_sha256": "14971a54e05e197afa9f2c05df7949ac471e833dc098d2dae7b1bee5de025363",
+  "env": {
+    "R119_BRACKET_ALL": "1",
+    "R119_BRACKET_LABELS": "Input:|Output:",
+    "R119_BRACKET_FULL": "1",
+    "R119_BVALID": "1",
+    "R119_CLEAN": "1",
+    "R119_TASKMIX": "1",
+    "R119_TASKMIX_KINDS": "yesno,mc,shortqa,extqa,qa2,arith",
+    "R119_YESNO_LOWER": "1",
+    "R119_MC_NO_NEGATED": "1",
+    "R119_TASKMIX_DROPPED_BYTE": "128",
+    "R119_RELAID_EXTRA": "16",
+    "R119_RELAID_EXTRA_PROC": "1",
+    "R119_YESNO_NATURAL": "1",
+    "R119_YESNO_NOECHO": "1",
+    "R119_MIXED": "qa2short:0.65,qa2longx:0.10,yesno:0.25",
+    "R119_MC_FORMS": "1",
+    "R119_MC_ROTATE": "1",
+    "R119_QA_LABELLED": "1",
+    "R119_EXTQA_EXACT": "1",
+    "R119_LANE_CAPS": "mixedqa:0.035,arith:0.002,qa2long:0",
+    "R119_BRACKET_TRAIL": "1",
+    "R119_BVALID_MID": "1",
+    "R119_MINER_NICE": "5",
+    "R119_QA2LONG_EXACT": "1",
+    "R119_ANS_CASE": "2",
+    "R119_ANS_SPAN": "2",
+    "R119_ANS_SPAN_KEEP": "112",
+    "R119_ANS_TRIM": "1",
+    "R119_ANS_STOP": "1",
+    "R119_BRACKET_NEST": "1",
+    "R119_MC_LETTERSESS": "1",
+    "R119_MC_ALLROT": "1",
+    "R119_MC_LETTER_IID": "1",
+    "R119_DEPTH": "22",
+    "R119_MATRIX_LR_MULT": "0.75",
+    "R119_SCALAR_LR_MULT": "0.5",
+    "R119_SPD1_KEEP_R": "all",
+    "R119_SPD1_WGRAD_ROWS": "4096",
+    "R119_SPD2_SCHED_NB": "1",
+    "R119_SPD2_H2D": "nb",
+    "R119_SPD2_EARLY_PREP": "1",
+    "R119_SPDC_WGRAD_INTO": "1",
+    "R119_SPDC_PROJ_INTO": "1",
+    "R119_HBM_ATTN_T": "1",
+    "R119_HBM_CE_INPLACE": "1",
+    "R119_HBM_HEAD_SCRATCH": "1",
+    "R119_HBM_MIX_RECOMPUTE": "1",
+    "R119_HBM_REPORT": "1",
+    "R119_MEM_HASH": "xor",
+    "R119_CANON_FULL": "1",
+    "R119_MEM_SPAN": "7",
+    "R119_MEM_SPAN_PREV": "7",
+    "R119_MASK": ""
+  },
+  "source_changes": "The canonical train.py (train_lanes4.py 14971a54) with every R119_* environment read redirected to one constant table (support/package_139.py ENV: xolt_probe.sh's gains-only lane line and d22x's model, HBM and speed switches, without R119_XOLT); unset switches keep their defaults. inference.py is run 103's byte for byte.",
+  "checks": {
+    "package_checks": {
+      "receipt": "autoresearch/runs/139-d22gains-138/artifacts/local-checks-submission-20261031-02.json",
+      "status": "passed",
+      "names": [
+        "source",
+        "provenance",
+        "base",
+        "parity",
+        "constants",
+        "diff",
+        "loader_speed"
+      ]
+    },
+    "prepare_check": "check passed (prepare.check_submission, lifted without torch)",
+    "upload_settings": "each present exactly once"
+  },
+  "evidence": {
+    "attempt": "autoresearch/runs/119-autodata-103/out/full/full-14400-d22x-04-01",
+    "blind": true,
+    "status": {
+      "phase": "complete",
+      "exit_code": 0,
+      "finished_at_utc": "2026-10-31T07:12:49.553595+00:00"
+    },
+    "core": 0.33401024659548567,
+    "core_wall_seconds": 774.7868738999823,
+    "stored_data": {
+      "receipt": "autoresearch/runs/139-d22gains-138/artifacts/stored-data-full-14400-d22x-04-01.json",
+      "non_parameter_bytes": 180369,
+      "allowance_bytes": 1073741824,
+      "fits": true
+    }
+  },
+  "limitations": [
+    "Blind: no device attempt of this exact configuration exists. Its model ran four hours in full-14400-d22x-04-01 (train_lanes12.py b5f4f60b, local BPB 0.715719, CORE 0.334010, 16,720 updates at 0.850 s) and its source (train_lanes4.py) ran the same model in probe-1800-d22z-04-02 (BPB 0.809267, CORE 0.2409); the gains-only lanes ran only with R119_XOLT added (probe-1800-xolt4g-*).",
+    "The CORE gain is an expectation, not a measurement: the d22x tasks that lost (BoolQ, CoQA, CS-algorithms) are assumed to come back with their lane switches off, as maxcore-04's scores on them suggest.",
+    "R119_HBM_REPORT=1 prints device memory reports; R119_SPD2_H2D=nb and R119_SPD1_KEEP_R=all are device-path speed switches device-checked bitwise by the other session.",
+    "R119_RELAID_EXTRA_PROC=1 mines in a forked process per rank, reniced by R119_MINER_NICE=5, as in sub-38a38700.",
+    "hostmem_canon_ids (128 KB int32, from the tokenizer only) is the one persistent buffer; it counts as stored data."
+  ],
+  "submission": "Submitted by the collaborator as sub-e08c10aa (2026-10-31). sub-e08c10aa failed on platform infrastructure; resubmitted by the collaborator as sub-82c029db (2026-11-01).",
+  "archive": {
+    "path": "autoresearch/runs/139-d22gains-138/artifacts/submission-20261031-02.zip",
+    "bytes": 202021,
+    "sha256": "0e9dcc610bd13ed64dcbc080c17c4cba63bcdc903582347581cc4da876b35243"
+  }
+}

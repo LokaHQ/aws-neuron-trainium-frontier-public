@@ -1,0 +1,42 @@
+{
+  "checked_at_utc": "2026-10-14T08:08:34.752029+00:00",
+  "scope": "CPU only; no Neuron device, NKI kernel or compiled island executed",
+  "source": {
+    "change": "COOLDOWN_FRACTION 0.50 -> 0.25 in 33-bigram-ve's source (plus a comment)",
+    "inference_identical_to_control": true,
+    "control_train_sha256": "68b55adb9e7f8bda1113bf8559457a27c2fe9d1f619faa5e16cbabe4c5bf8f98",
+    "train_sha256": "8928af2c798cc7a41dc4920471fbebfbb1b2570dad5c67d28e49ad6104d177b0",
+    "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+  },
+  "knob": {
+    "cooldown_starts_at_progress": 0.75,
+    "flat_until_0.75": true,
+    "floor": 0.02,
+    "same_shape_over_window": true,
+    "warmup_identical": true,
+    "lr_at_progress": {
+      "0.5": 1.0,
+      "0.8": 0.57125,
+      "0.9": 0.23437499999999997,
+      "0.95": 0.111875,
+      "1.0": 0.02
+    },
+    "control_lr_at_progress": {
+      "0.5": 1.0,
+      "0.8": 0.23437499999999997,
+      "0.9": 0.111875,
+      "0.95": 0.08125,
+      "1.0": 0.02
+    }
+  },
+  "model": {
+    "config_identical_to_control": true,
+    "init_bitwise_equal_to_control": true,
+    "parameters": 402654252
+  },
+  "checkpoint": {
+    "passed": true,
+    "max_abs_logit_diff": 0.0,
+    "checkpoint_bytes": 1610637644
+  }
+}

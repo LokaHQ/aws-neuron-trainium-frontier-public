@@ -1,0 +1,56 @@
+{
+  "run_id": "13-narrow-qk",
+  "attempt_id": "probe-1800-01",
+  "training_status": "complete",
+  "evaluation_status": "failed-before-metrics",
+  "original_status": {
+    "phase": "public-bpb",
+    "exit_code": 1,
+    "finished_at_utc": "2026-10-11T05:07:58.037587+00:00"
+  },
+  "completed_optimizer_updates": 6441,
+  "training": {
+    "late_ema": "samples=61 start_fraction=0.9 half_life_fraction=0.02 period=10 blend=0.65",
+    "checkpoint_path": "autoresearch/runs/13-narrow-qk/out/probe/probe-1800-01/final.pt",
+    "training_seconds": "1784.9",
+    "budget_seconds": "14400",
+    "target_steps": "1000000",
+    "max_train_seconds": "1800",
+    "startup_allowance_est": "254.2",
+    "charged_seconds_est": "1785.6",
+    "over_budget": "False",
+    "total_seconds": "1903.0",
+    "num_steps": "6441",
+    "world_size": "64",
+    "lnc": "2",
+    "seq_len": "1024",
+    "xsa_last_n": "3",
+    "bigram_vocab_dim": "3072x128",
+    "compiled": "False"
+  },
+  "checkpoint": {
+    "bytes": 761284307,
+    "sha256": "59a5415d6b73c95bf3bd09bcb8ee5761faaa6870630bdc8933529956565071bd",
+    "strict_load": true,
+    "all_weights_finite": true,
+    "original_repaired_logits_exact": true,
+    "short_context_causal_batch_stateless": true,
+    "official_full_native_checks": "pending trusted CORE scorer"
+  },
+  "public_bpb": null,
+  "core": null,
+  "failure": "Fresh evaluation model leaves use_nki_merge false; narrowQK eager_forward wrongly required the training-only path on all Neuron inputs. Original source/log/status preserved.",
+  "transfer_receipt": "probe-1800-01-transfer.json",
+  "repair": "eval-repair-01-plan.json",
+  "local_handoff": "complete: all65 original-attempt files checksum verified and localUI inspected; both scores pending separate evaluation",
+  "ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T05:23:16.545666+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "Original failed evaluation: all three quality slots null, parent06 comparison and6441updates/checkpoint retained",
+      "Rendered failure/repair report and sources inspected",
+      "Lazy training figure scrolled into view, loaded1458px and curve/timing units inspected"
+    ]
+  }
+}

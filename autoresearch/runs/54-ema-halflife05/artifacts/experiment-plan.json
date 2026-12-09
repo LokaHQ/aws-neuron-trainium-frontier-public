@@ -1,0 +1,166 @@
+{
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": null,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "Same model and step time as 33; the fractional time schedule needs no update estimate."
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "global_batch_tokens": 1048576,
+  "averaging": {
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "start_fraction": 0.9,
+    "half_life_fraction": 0.02,
+    "period_updates": 10,
+    "blend": 0.65,
+    "norm_restoration": true,
+    "ema_buffer_bytes_per_rank_est": 4194304,
+    "checkpoint_finalization_reserve_seconds": 15,
+    "extra_reserve_vs_parent_seconds": 0,
+    "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+    "extra_reserve_vs_retained01_seconds": 10
+  },
+  "norm_restoration": {
+    "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "terminal_all_reduce_payload_bytes": 16,
+    "zero_current_norm": "leave unchanged",
+    "norm_ratio_dtype": "float32",
+    "whole_matrix_not_per_shard": true,
+    "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+    "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+  },
+  "horizon_mapping": {
+    "probe_seconds": 1800,
+    "full_seconds": 14400,
+    "depth": "unchanged across horizons"
+  },
+  "latest_launch_utc": "2026-10-16T06:00:00Z",
+  "instance_end": "Capacity block ends 2026-10-16T11:30Z; export required artifacts before 11:00Z",
+  "device_sharing": "Launch only with no train/eval/CORE process or frontier-* tmux session active, after a CLAIM line in /tmp/frontier-collaborator-coordination.txt",
+  "device_batch_size": 16,
+  "grad_accumulation": 1,
+  "run_id": "54-ema-halflife05",
+  "created_at_utc": "2026-10-14T08:06:31.166652+00:00",
+  "phase": "probe-complete",
+  "source_sha256": "70cf575039858e27b0cd8453b0a5dd10c337180e169d7ed15f0d0fc1276f1498",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "execution_support_sha256": {
+    "run_control.sh": "3683dfb280453fcc934aecbf3d0249579a8d6fd939e246801a68668d001930b5",
+    "evaluate_core.sh": "3a5b9306dfd913a6adebb0eaa05aec4646cd389024623aa3a521224f4c37d52a",
+    "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+    "check_candidate.py": "8af4adc735131cb4f4f96a7140ba4ff6036a3abbe599d0898c6498845a22ff4c"
+  },
+  "control": {
+    "run_id": "33-bigram-ve",
+    "attempt_id": "probe-1800-01",
+    "budget_seconds": 1800,
+    "source_sha256": "68b55adb9e7f8bda1113bf8559457a27c2fe9d1f619faa5e16cbabe4c5bf8f98",
+    "recorded": {
+      "val_bpb": 0.8210576264782301,
+      "core": 0.20537805503713288,
+      "optimizer_updates": 5163
+    },
+    "recorded_from": "raw outputs of 33 probe-1800-01 (status complete; eval-public.log; core.json; steps.log)"
+  },
+  "idea": {
+    "title": "Longer late-EMA half-life: 5% of the budget",
+    "source": "the collaborator’s order of 2026-10-14 ~00:25Z (knobs ranked by device time), recreated as 50-54 after the 06:18Z removal of unscored runs"
+  },
+  "hypothesis": "Average the token embedding and output head over a longer window. The late EMA starts at 90% of the charged budget, samples every 10 updates and is blended 65% into the final checkpoint. Its half-life is 2% of the budget: 36 s at 1800 s and 288 s at 4 hours. A half-life of 5% weights the whole final 10% almost evenly. [05-late-ema](../05-late-ema/report.md) found the 2% EMA neutral at 1800 s on the 9-block model, so this probe has the weakest prior of the four. It tests whether more averaging moves CORE, which counts about 1.9 times as much as BPB on the current fit.",
+  "purpose": "Evidence for the four-hour configuration; a 14400 s run needs a separate decision.",
+  "primary_criterion": {
+    "val_bpb_strict_upper_bound": 0.8210576264782301,
+    "core_inclusive_lower_bound": 0.19537805503713288,
+    "early_loss_update20_max": 7.5,
+    "requires_both_scorers": true,
+    "composite_fit_reported_not_decisive": {
+      "val_bpb": 2.76207,
+      "core": -5.18899,
+      "intercept": -0.29366,
+      "snapshot": "graph/leaderboard.json fetched 2026-10-13T22:24Z"
+    },
+    "basis": "BPB-primary at 1800 s against 33 probe-1800-01: BPB strictly below 33's, CORE at least 33 - 0.01, healthy start. Noise calibration: an identical repeat of 42's probe (2026-10-14) moved BPB +0.0013 and CORE -0.0068. Declared before launch.",
+    "interpretation": "Single seed-42 probe; provisional; KEEP needs 14400 s."
+  },
+  "falsifier": "BPB not below 33's, CORE below 33 - 0.01, early divergence, or any corpus/evaluator/checkpoint/handoff failure.",
+  "parent_provenance": {
+    "selected_parent": "33-bigram-ve",
+    "parent_attempt_id": "probe-1800-01",
+    "parent_source_sha256": "68b55adb9e7f8bda1113bf8559457a27c2fe9d1f619faa5e16cbabe4c5bf8f98",
+    "parent_inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+    "parent_handoff": "33 is the user-selected probe parent (2026-10-12) and the best four-hour run",
+    "source_lineage": "LateGroupEMA half_life_fraction 0.02 -> 0.05 in 33-bigram-ve's source (default used by the trainer)",
+    "selectable_as_parent": "Only by explicit decision."
+  },
+  "intended_differences": [
+    "LateGroupEMA half_life_fraction default = 0.05 (was 0.02)"
+  ],
+  "numerical_changes": "The final checkpoint's token embedding and output head are 0.65 x an EMA with a 5% half-life plus 0.35 x the final iterate (33: 2% half-life). Training itself is 33's, bitwise: the EMA only changes the saved weights.",
+  "model_scale": {
+    "depth": 16,
+    "parameters": 402654252,
+    "control_parameters": 402654252,
+    "zero_tables": "7 x (32768, 1024): wte, lm_head, 3 value tables, 2 bigram tables",
+    "packed_comm": {
+      "chunks": 54,
+      "chunk_elements": 3145728
+    }
+  },
+  "costs": {
+    "device_time_estimate_minutes": 55,
+    "memory": "As 33 or less (18.04 GiB max per core in 33's capture)"
+  },
+  "unique_parameters": 402654252,
+  "local_checks": "artifacts/local-checks.json",
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "phase": "complete",
+      "budget_seconds": 1800
+    }
+  ]
+}

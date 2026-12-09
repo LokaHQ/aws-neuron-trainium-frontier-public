@@ -1,0 +1,37 @@
+{
+  "run_id": "12-fp8-wgrad",
+  "attempt_id": "probe-1800-repair-01",
+  "phase": "failed",
+  "stage": "probe",
+  "budget_seconds": 1800,
+  "source_sha256": "f9ba24c3279b3d34a2baa87c0c767d05f423c550f32943ac9d5d332ebf875be0",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "finished_at_utc": "2026-10-11T11:36:46.866299+00:00",
+  "completed_optimizer_updates": 0,
+  "checkpoint": null,
+  "results": {
+    "val_bpb": null,
+    "core": null
+  },
+  "native_gate": {
+    "status": "failed",
+    "started_at_utc": "2026-10-11T11:36:41.661903+00:00",
+    "shape_nch": [
+      16384,
+      1024,
+      3072
+    ],
+    "kernel_grid": 2,
+    "fixture_rank": 0,
+    "transport": "uint8 storage view, legacy FP8 consumer view",
+    "optimizer_updates": 0,
+    "timing_scope": "Before first optimizer boundary; existing startup cap and excess charging apply",
+    "limitations": "Rank-zero device fixture, not64-rank gradient/hash agreement, peak memory or speed evidence",
+    "cases": [],
+    "error": "AssertionError('Legacy byte transport changed encoding')",
+    "wall_seconds": 2.709108972005197
+  },
+  "reason": "Exact all240 legacy byte encoding check failed before numerical cases/loader/optimizer. No checkpoint; scorers/analyze_control/record_control inapplicable. Actual changed encodings not saved; root cause unresolved.",
+  "local_handoff": "All62files size/SHA256 verified; ownedHTTP/eighttunnels stopped; failedstatus/null3budgetslots/06parent/report/nativefailure inspected",
+  "ui_verification": "verified"
+}

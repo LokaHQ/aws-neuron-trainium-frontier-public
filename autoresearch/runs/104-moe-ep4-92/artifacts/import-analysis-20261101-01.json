@@ -1,0 +1,2112 @@
+{
+  "run_id": "104-moe-ep4-92",
+  "imported_at_utc": "2026-11-01T02:00:28.399266+00:00",
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "attempts": [
+    {
+      "attempt_id": "compile-01",
+      "stage": "probe",
+      "status": {
+        "phase": "synthetic-step",
+        "exit_code": 1,
+        "finished_at_utc": "2026-10-26T15:46:07.344083+00:00",
+        "controller_seconds": 151.45286143099656
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {
+        "python3": "/opt/workspace/KaenaRuntime/tdrv/db.c:235: db_physical_core_get_mla_and_tpb: Assertion `m->is_used == true && m->tpb_map.map[pcore->device_tpb_idx] != 0' failed."
+      },
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-01/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-01/train.log",
+          "bytes": 302804,
+          "sha256": "0983fc80faabdc9b696a95f915dd3168db3f48a37a40a73539bcc4f7b0b9ae54"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-01/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-01/status.json",
+          "bytes": 151,
+          "sha256": "d75aca568e7a65475a9e5db921387f61df8f2c05663502791cb820eb687eb61a"
+        }
+      ]
+    },
+    {
+      "attempt_id": "compile-02",
+      "stage": "probe",
+      "status": {
+        "phase": "synthetic-step",
+        "exit_code": 1,
+        "finished_at_utc": "2026-10-26T16:16:14.834941+00:00",
+        "controller_seconds": 264.4144769659615
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-02/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-02/train.log",
+          "bytes": 2146937,
+          "sha256": "72fd658fdd2b243c91f88cd0c294144c8aa5a25055b79d5fa2dfbbf637521036"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-02/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-02/status.json",
+          "bytes": 150,
+          "sha256": "e56193572172fb03ee4cce37ad5904562cca68a6b94b566686a605d27aa96aa3"
+        }
+      ]
+    },
+    {
+      "attempt_id": "compile-03",
+      "stage": "probe",
+      "status": {
+        "phase": "synthetic-step",
+        "exit_code": 1,
+        "finished_at_utc": "2026-10-26T16:32:39.772495+00:00",
+        "controller_seconds": 159.9812003460247
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-03/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-03/train.log",
+          "bytes": 644895,
+          "sha256": "6b41704ad0bc43cbe87f160ffde375867b068d07ba9e4e195395eae6fd793b66"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-03/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-03/status.json",
+          "bytes": 150,
+          "sha256": "0d87433b58657755b667e63e4d14e1d388ea9c403f3b9d122b4ddbf718e3dd04"
+        }
+      ]
+    },
+    {
+      "attempt_id": "compile-04",
+      "stage": "probe",
+      "status": {
+        "phase": "synthetic-step",
+        "exit_code": 1,
+        "finished_at_utc": "2026-10-26T16:58:28.156476+00:00",
+        "note": "Interrupted by Claude session after ~11 min deadlock: 63 ranks logged device allocation failures (16:47-16:49Z), the rest waited in CCOM kangaring exchange retries; controller SIGTERM killed it before cleanup; workers then terminated by pattern. No optimizer boundary or checkpoint."
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-04/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-04/train.log",
+          "bytes": 482863,
+          "sha256": "9fed48cec4c138191a863661d9b7fd4d4187aa821a8059c54f354494b5623087"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-04/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-04/status.json",
+          "bytes": 402,
+          "sha256": "329ded1a71670e55c1be3d38a276506180427473c5dac8b72643d36c4fe7dd19"
+        }
+      ]
+    },
+    {
+      "attempt_id": "compile-05",
+      "stage": "probe",
+      "status": {
+        "phase": "synthetic-step",
+        "exit_code": 1,
+        "finished_at_utc": "2026-10-26T18:12:02.095731+00:00",
+        "controller_seconds": 246.27481069799978
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-05/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-05/train.log",
+          "bytes": 827032,
+          "sha256": "e3cf35274eb1b42424d7a05291f877fc41683e96df6c03a59364ff50547676f6"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-05/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-05/status.json",
+          "bytes": 151,
+          "sha256": "824de104407d23ce9668109fc98af70c1f6467289ab5bc42815d1825b8e6686c"
+        }
+      ]
+    },
+    {
+      "attempt_id": "compile-06",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T18:23:35.974484+00:00",
+        "controller_seconds": 267.35961533000227
+      },
+      "source_sha256": null,
+      "step_boundaries": 1,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-06/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-06/train.log",
+          "bytes": 79083,
+          "sha256": "ad256f3a325d31b26cfd59fe54595fc009164ff16fd1547254f0b45a106dc3ad"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-06/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-06/status.json",
+          "bytes": 145,
+          "sha256": "b286439a893306766254b2331f0808c33760a36a7a4c7e7a7493ba479aba257f"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-06/steps.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-06/steps.log",
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      ]
+    },
+    {
+      "attempt_id": "compile-07",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T18:27:53.270465+00:00",
+        "controller_seconds": 221.27527470700443
+      },
+      "source_sha256": null,
+      "step_boundaries": 1,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-07/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-07/train.log",
+          "bytes": 79281,
+          "sha256": "039d9f20f199b93369e4b0dccfd579ec372fc7f34965f9b6c15234fa7838dff9"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-07/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-07/status.json",
+          "bytes": 145,
+          "sha256": "82b21bb170040e75ace94a097573a37d1660439528061ee73f59a0b8a0073735"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-07/steps.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-07/steps.log",
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      ]
+    },
+    {
+      "attempt_id": "compile-08",
+      "stage": "probe",
+      "status": {
+        "phase": "synthetic-step",
+        "exit_code": 1,
+        "finished_at_utc": "2026-10-26T18:41:30.869101+00:00",
+        "controller_seconds": 111.76103944401257
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-08/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-08/train.log",
+          "bytes": 107182,
+          "sha256": "14cc9ea170137abd2b7900be5914318ad5548b6e0c788650d4b1b649d205c6e2"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-08/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-08/status.json",
+          "bytes": 151,
+          "sha256": "da2baed2d7432fbb74be90281cd92244c3289101cc6fc90790de6fb39a7e70bf"
+        }
+      ]
+    },
+    {
+      "attempt_id": "compile-09",
+      "stage": "probe",
+      "status": {
+        "phase": "synthetic-step",
+        "exit_code": 1,
+        "finished_at_utc": "2026-10-26T18:52:21.090473+00:00",
+        "controller_seconds": 237.81575746298768
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-09/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-09/train.log",
+          "bytes": 629776,
+          "sha256": "06b8a3bb9cdc18fd17cf3c0ad3471c29f3a01a3d53c71c3db9777e59697d5f71"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-09/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-09/status.json",
+          "bytes": 151,
+          "sha256": "a2b635d6fa78779ae95598bf5114e1ea8b5f7daff878ec3c6985af9c66044f20"
+        }
+      ]
+    },
+    {
+      "attempt_id": "compile-10",
+      "stage": "probe",
+      "status": {
+        "phase": "synthetic-step",
+        "exit_code": 1,
+        "finished_at_utc": "2026-10-26T18:54:55.365836+00:00",
+        "note": "Stopped by Claude session: depth-18 probe ran on a source without collective prewarm; superseded by prewarm source. No optimizer boundary."
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-10/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-10/train.log",
+          "bytes": 89896,
+          "sha256": "c86aa8e4d7819f0342deed787db7f05087bf3810cbb9e57063c82cf99818b761"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-10/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-10/status.json",
+          "bytes": 258,
+          "sha256": "bcd0387893ba641a88de745647481f5b1b9631a29b4c0f5444176284bfc1cec6"
+        }
+      ]
+    },
+    {
+      "attempt_id": "compile-13",
+      "stage": "probe",
+      "status": {
+        "phase": "synthetic-step",
+        "exit_code": 1,
+        "finished_at_utc": "2026-10-26T19:04:18.900598+00:00",
+        "note": "watchdog: allocation/collective-load failure at depth 17, no cache trim; workers terminated"
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-13/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-13/train.log",
+          "bytes": 616826,
+          "sha256": "a2bed79b4339eb344ec96c00332835b06bc17b37e892637bd2600630bf893b43"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-13/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-13/status.json",
+          "bytes": 211,
+          "sha256": "29bdfb94d1fba5f74e7e1b81a16dfb7fa95f0993cc200aaf786b6d794d9769bb"
+        }
+      ]
+    },
+    {
+      "attempt_id": "compile-14",
+      "stage": "probe",
+      "status": {
+        "phase": "synthetic-step",
+        "exit_code": 1,
+        "finished_at_utc": "2026-10-26T19:13:44.275052+00:00",
+        "note": "watchdog: allocation/collective-load failure at depth 17, no cache trim; workers terminated"
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-14/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-14/train.log",
+          "bytes": 701532,
+          "sha256": "f47445c8c496a0b1b3246088d65398e9b370900b5451e9d43a8155676694014b"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-14/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-14/status.json",
+          "bytes": 211,
+          "sha256": "2e44d19f5fa8ce6d0451794a332ab4ecda96b0b002f9aa89e65cf489c1c47e96"
+        }
+      ]
+    },
+    {
+      "attempt_id": "compile-15",
+      "stage": "probe",
+      "status": {
+        "phase": "synthetic-step",
+        "exit_code": 1,
+        "finished_at_utc": "2026-10-26T19:16:18.289878+00:00",
+        "note": "Stopped by Claude session on the user order (cache trim rejected for throughput); depth-17 trim-2 probe interrupted before completion."
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-15/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-15/train.log",
+          "bytes": 89896,
+          "sha256": "d11b8f85f09d40bc20637ec88623e3a539d2a9469538c82e08debae2f35d5346"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-15/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-15/status.json",
+          "bytes": 255,
+          "sha256": "f35737049cac20b805b5681fd3c549aca2ccacd6e39feac6aefdbaab54ab9945"
+        }
+      ]
+    },
+    {
+      "attempt_id": "compile-16",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T19:26:39.681010+00:00",
+        "controller_seconds": 292.04195638600504
+      },
+      "source_sha256": null,
+      "step_boundaries": 1,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-16/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-16/train.log",
+          "bytes": 79369,
+          "sha256": "d0b48b9e3bfd8f9546dc7a931a9289b8b084a46dc57ae66f8094a3c231fccbc6"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-16/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-16/status.json",
+          "bytes": 145,
+          "sha256": "3329b6d026abfd8d30ae47136d8fa4676431744836cefc65afec788c994397f7"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-16/steps.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-16/steps.log",
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      ]
+    },
+    {
+      "attempt_id": "compile-17",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T19:46:59.771725+00:00",
+        "controller_seconds": 220.36329269700218
+      },
+      "source_sha256": null,
+      "step_boundaries": 1,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-17/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-17/train.log",
+          "bytes": 79369,
+          "sha256": "eb8f1077f57e7639e5f8bbbc9f430a4b61ce2f66e2fb1c5a9abe3efa9d122b35"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-17/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-17/status.json",
+          "bytes": 145,
+          "sha256": "59ff63aee0b9f492d081a3170cf1213a4893ce71870830cb5a2596c38585ed9e"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-17/steps.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-17/steps.log",
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      ]
+    },
+    {
+      "attempt_id": "compile-18",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T20:28:11.166718+00:00",
+        "controller_seconds": 282.0662502939813
+      },
+      "source_sha256": null,
+      "step_boundaries": 1,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-18/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-18/train.log",
+          "bytes": 79369,
+          "sha256": "a8f3d9be098768a3097f658bc6ba25a90025f3e00485d5b45f2a23821354901a"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-18/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-18/status.json",
+          "bytes": 144,
+          "sha256": "f2e633241f415d30073e9b67943994ee8fec6e38d8e39f3bb58cf4ee9d49db92"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-18/steps.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-18/steps.log",
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      ]
+    },
+    {
+      "attempt_id": "compile-19",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T20:54:02.766122+00:00",
+        "controller_seconds": 211.18200345599325
+      },
+      "source_sha256": null,
+      "step_boundaries": 1,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-19/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-19/train.log",
+          "bytes": 79369,
+          "sha256": "309d8879bceba25227ba3d6dd228c80ae1fb903bf0c191387aec84bcc077c320"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-19/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-19/status.json",
+          "bytes": 145,
+          "sha256": "363e4af43cc50abc44b350ca2fc59c4d5cab50e1adbdd00d32e920bc8c3fb41e"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-19/steps.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-19/steps.log",
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      ]
+    },
+    {
+      "attempt_id": "compile-20",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T21:13:39.368464+00:00",
+        "controller_seconds": 211.13277230900712
+      },
+      "source_sha256": null,
+      "step_boundaries": 1,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-20/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-20/train.log",
+          "bytes": 79369,
+          "sha256": "1d950241264fafd2e73fb14b8986f221f023ea868a3cb4a8f1801af2597c3d32"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-20/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-20/status.json",
+          "bytes": 145,
+          "sha256": "c02a0b095b353851d13ccc33a1dfd1999bb594e718fb755295d74d937c8d110b"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-20/steps.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-20/steps.log",
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      ]
+    },
+    {
+      "attempt_id": "compile-23",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T21:39:27.057757+00:00",
+        "controller_seconds": 278.70542421902064
+      },
+      "source_sha256": null,
+      "step_boundaries": 1,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-23/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-23/train.log",
+          "bytes": 79369,
+          "sha256": "8578b4ecf8e5e6cb46ef4f80c785f9184ad6042247125321aecad5b0aa869e96"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-23/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-23/status.json",
+          "bytes": 145,
+          "sha256": "4c6fa94646ca02e41abad61b345a022995eb6ca80a6476f4a2734c0ebf98b7b3"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-23/steps.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-23/steps.log",
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      ]
+    },
+    {
+      "attempt_id": "compile-24",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T22:12:48.995180+00:00",
+        "controller_seconds": 279.6102046419983
+      },
+      "source_sha256": null,
+      "step_boundaries": 1,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-24/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-24/train.log",
+          "bytes": 79369,
+          "sha256": "8b5b6d20e2fc6c1ca84967bace9f8363f471a91402acc1fe59a711f269117bd8"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-24/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-24/status.json",
+          "bytes": 144,
+          "sha256": "4e95b1a6fd6173432b4b768d3f9d7ec8e92abcc0e758a108915ebb7497d8fe38"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-24/steps.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-24/steps.log",
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      ]
+    },
+    {
+      "attempt_id": "compile-25",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T22:34:44.546350+00:00",
+        "controller_seconds": 281.68104607902933
+      },
+      "source_sha256": null,
+      "step_boundaries": 1,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-25/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-25/train.log",
+          "bytes": 78345,
+          "sha256": "655ea8466c3adc63bac43d2ba5590af27cc7e1410721fd9ca5d317bd7a92fde0"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-25/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-25/status.json",
+          "bytes": 145,
+          "sha256": "8957624a3f8d6000d706fdde8d9eb94555e7d574fe94f5f2743d55fec6df7ee1"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-25/steps.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-25/steps.log",
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      ]
+    },
+    {
+      "attempt_id": "compile-26",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T23:11:23.537632+00:00",
+        "controller_seconds": 304.6378210980329
+      },
+      "source_sha256": null,
+      "step_boundaries": 1,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-26/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-26/train.log",
+          "bytes": 78857,
+          "sha256": "c12948649eb613c0fca80d25df58587d60242bddc3abae861a088139797515c6"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-26/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-26/status.json",
+          "bytes": 144,
+          "sha256": "8a8b92d5c79523a10846c11daa504dec8ace8f8901a8e0e7f873ed32de07e151"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-26/steps.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-26/steps.log",
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      ]
+    },
+    {
+      "attempt_id": "native-01",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T15:27:08.821468+00:00",
+        "controller_seconds": 403.8211189060239
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-01/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-01/status.json",
+          "bytes": 144,
+          "sha256": "df8b161bedf19a564827bbbb591994c6619966f4619b9185e59d0cb33d1344c6"
+        }
+      ]
+    },
+    {
+      "attempt_id": "native-02",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T16:09:53.302266+00:00",
+        "controller_seconds": 352.07483599398984
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-02/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-02/status.json",
+          "bytes": 145,
+          "sha256": "340997edeceaf7ea26bd04605a09c482bb254730faa25e710061d8aa5d2d26cc"
+        }
+      ]
+    },
+    {
+      "attempt_id": "native-03",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T16:27:24.642208+00:00",
+        "controller_seconds": 278.11658186797285
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-03/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-03/status.json",
+          "bytes": 145,
+          "sha256": "6cddb8201cfc0eddb03935447e715a78c078ecf914c431fb52626419862e7c71"
+        }
+      ]
+    },
+    {
+      "attempt_id": "native-04",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T16:44:44.531712+00:00",
+        "controller_seconds": 252.10998756298795
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-04/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-04/status.json",
+          "bytes": 145,
+          "sha256": "a69467502a6866e827b45006f4f8ea6e12a5d38f15752b94ea0765dc87c8f26b"
+        }
+      ]
+    },
+    {
+      "attempt_id": "native-05",
+      "stage": "probe",
+      "status": {
+        "phase": "native-numerics",
+        "exit_code": 1,
+        "finished_at_utc": "2026-10-26T17:40:03.145581+00:00",
+        "controller_seconds": 287.65511926898034
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-05/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-05/status.json",
+          "bytes": 152,
+          "sha256": "c3c6949ec195ac5fca5390c0e0837be0ee63f17085e5a26e8e25fc1e953f7f7f"
+        }
+      ]
+    },
+    {
+      "attempt_id": "native-06",
+      "stage": "probe",
+      "status": {
+        "phase": "native-numerics",
+        "exit_code": 1,
+        "finished_at_utc": "2026-10-26T17:50:35.601481+00:00",
+        "controller_seconds": 287.01928418298485
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-06/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-06/status.json",
+          "bytes": 152,
+          "sha256": "2204d62d724742136085ca3c138b287cc2f2d14b50572bc2ab8a646887732f5c"
+        }
+      ]
+    },
+    {
+      "attempt_id": "native-07",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T18:07:43.308098+00:00",
+        "controller_seconds": 280.0266817920492
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-07/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-07/status.json",
+          "bytes": 144,
+          "sha256": "42f47d35af6e30069224ba173faa1aaf7f0f5306b97469e69bf6e126b5db8ca4"
+        }
+      ]
+    },
+    {
+      "attempt_id": "native-08",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T18:33:15.345041+00:00",
+        "controller_seconds": 244.09982380602742
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-08/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-08/status.json",
+          "bytes": 145,
+          "sha256": "f9a5fb81bd7824702f007837a842afdece8c3451dff590e9041a15a70b15a597"
+        }
+      ]
+    },
+    {
+      "attempt_id": "native-09",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T18:39:24.992583+00:00",
+        "controller_seconds": 290.56762371899094
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-09/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-09/status.json",
+          "bytes": 145,
+          "sha256": "bc82625d78613fbe8aa51dbfeef56ce829fb944426bd25e7537e46de75796397"
+        }
+      ]
+    },
+    {
+      "attempt_id": "native-10",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T18:48:19.832182+00:00",
+        "controller_seconds": 293.9987575819832
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-10/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-10/status.json",
+          "bytes": 144,
+          "sha256": "7f6228eef63fed34dfb99d7efbcd98e4a55aaf78a96c5089e5d6b07f4c01f012"
+        }
+      ]
+    },
+    {
+      "attempt_id": "native-11",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T19:01:11.614660+00:00",
+        "controller_seconds": 288.0755959060043
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-11/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-11/status.json",
+          "bytes": 144,
+          "sha256": "7c11a7c33f002adefac0bcf0161ee1145270ee7a1567295b8bd8eac9c1a9506d"
+        }
+      ]
+    },
+    {
+      "attempt_id": "native-12",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T19:08:53.602571+00:00",
+        "controller_seconds": 239.22420084499754
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-12/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-12/status.json",
+          "bytes": 145,
+          "sha256": "ad123b055e05bab4d4a56f9ab9ed3cb25534c79a130188d3bbd75939bce4d8fd"
+        }
+      ]
+    },
+    {
+      "attempt_id": "native-13",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T19:21:43.681635+00:00",
+        "controller_seconds": 240.07971473201178
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-13/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-13/status.json",
+          "bytes": 145,
+          "sha256": "ce23dec948f8c118d609c512048a8180d45d87dff0b55881cd1f608909f614ae"
+        }
+      ]
+    },
+    {
+      "attempt_id": "native-14",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T19:43:15.239877+00:00",
+        "controller_seconds": 242.73794054001337
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-14/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-14/status.json",
+          "bytes": 145,
+          "sha256": "785671eca5dfc420839892e18c274ce4e758d619ea60f60a0d5146bc7d4fa6ee"
+        }
+      ]
+    },
+    {
+      "attempt_id": "native-15",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T20:23:25.970777+00:00",
+        "controller_seconds": 290.42615226097405
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-15/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-15/status.json",
+          "bytes": 145,
+          "sha256": "e52e62ffa94af35d1bb18197d48d8a5deb1243528290169f7630e783abb0af17"
+        }
+      ]
+    },
+    {
+      "attempt_id": "native-16",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T20:50:28.189887+00:00",
+        "controller_seconds": 240.27724620699883
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-16/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-16/status.json",
+          "bytes": 145,
+          "sha256": "8a50b9efbdb3735a6c1b7de0104ad2590a28b032c044c1cb9edb029bd585453f"
+        }
+      ]
+    },
+    {
+      "attempt_id": "native-17",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T21:10:06.419499+00:00",
+        "controller_seconds": 244.2301755680237
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-17/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-17/status.json",
+          "bytes": 144,
+          "sha256": "5ac1cd1deb9f704574df0708a2589dec1f9ab3289ebb2812b27be19d15adcabc"
+        }
+      ]
+    },
+    {
+      "attempt_id": "native-18",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T21:27:45.681957+00:00",
+        "controller_seconds": 239.66753766400507
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-18/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-18/status.json",
+          "bytes": 145,
+          "sha256": "44d158f13239e15d1ca17ebba0d31bb9959afde607dcf916f7443f44285e36fb"
+        }
+      ]
+    },
+    {
+      "attempt_id": "native-19",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T21:34:43.466596+00:00",
+        "controller_seconds": 289.57052027602913
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-19/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-19/status.json",
+          "bytes": 145,
+          "sha256": "a644115641fe98587c417b9c12d951ba548c6b39675436c3b411884e4e5e6664"
+        }
+      ]
+    },
+    {
+      "attempt_id": "native-20",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T22:08:06.758127+00:00",
+        "controller_seconds": 292.1724928659969
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-20/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-20/status.json",
+          "bytes": 144,
+          "sha256": "8090740c755d0fe3b6c68f5e661c06b97ef9800f8193cfba2e83764a78b53c87"
+        }
+      ]
+    },
+    {
+      "attempt_id": "native-21",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T22:29:59.623007+00:00",
+        "controller_seconds": 294.4618241949938
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-21/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-21/status.json",
+          "bytes": 144,
+          "sha256": "d9a406399ccfc750b709c4d02bcf1d776270f60552edaf406c8e5e0e23251c51"
+        }
+      ]
+    },
+    {
+      "attempt_id": "native-22",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T23:06:17.419344+00:00",
+        "controller_seconds": 295.37833344901446
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-22/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/native-22/status.json",
+          "bytes": 145,
+          "sha256": "8e578f8b0eea3ba38568ce1c848c8a8fadcd82e6fe1ddf16421aea060658c3f6"
+        }
+      ]
+    },
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "status": {
+        "phase": "probe-validation-and-scoring",
+        "exit_code": 1,
+        "finished_at_utc": "2026-10-26T22:20:27.337465+00:00",
+        "controller_seconds": 446.9394412689726
+      },
+      "source_sha256": null,
+      "step_boundaries": 166,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {
+        "hostmem": "update 98 | aggregate 118.8 ms | apply 515.5 ms | busy max 1015.9 ms | gather 29.9 ms | wait 0.0 ms | rows/owner 92395"
+      },
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/probe-1800-01/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/probe-1800-01/train.log",
+          "bytes": 118520,
+          "sha256": "3c25445f1f4959acd400518224937f4a0ad3ac75f3fc6def4b84c77d62865dd6"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/probe-1800-01/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/probe-1800-01/status.json",
+          "bytes": 164,
+          "sha256": "a82520068e1f742746c84e284dee7b85045314c5754c8727c0825b1ee3ada11b"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/probe-1800-01/steps.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/probe-1800-01/steps.log",
+          "bytes": 554,
+          "sha256": "251142ce8c5a0e43c8369f5b01a772757aab0018e97744aee0c5107a2f4a18c9"
+        }
+      ]
+    },
+    {
+      "attempt_id": "probe-1800-02",
+      "stage": "probe",
+      "status": {
+        "phase": "probe-validation-and-scoring",
+        "exit_code": 1,
+        "finished_at_utc": "2026-10-26T22:51:46.383906+00:00",
+        "controller_seconds": 894.0098002729937
+      },
+      "source_sha256": null,
+      "step_boundaries": 702,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {
+        "hostmem": "update 698 | aggregate 113.1 ms | apply 518.9 ms | busy max 725.4 ms | gather 29.6 ms | wait 0.0 ms | rows/owner 92262"
+      },
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/probe-1800-02/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/probe-1800-02/train.log",
+          "bytes": 147212,
+          "sha256": "d40b339b2bfac0b83785ce31d91ab05bb269547dbc2bd7c9c026766a5052890a"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/probe-1800-02/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/probe-1800-02/status.json",
+          "bytes": 164,
+          "sha256": "851b8d6ef4b7f08029ab45242b38fc061662d2d38c301830bce9b771f28e8302"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/probe-1800-02/steps.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/probe-1800-02/steps.log",
+          "bytes": 2698,
+          "sha256": "d88a41dcf181b54e66a0f9aa44d33642e200a40e44eae608ce4d8001cdabcd4c"
+        }
+      ]
+    },
+    {
+      "attempt_id": "probe-1800-03",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-27T00:09:03.325250+00:00",
+        "controller_seconds": 3451.2000468950137
+      },
+      "source_sha256": null,
+      "step_boundaries": 1946,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": 0.8338372218814187,
+        "core": 0.18478922697992584
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {
+        "hostmem": "8 x 67108864x64 host tables (34359.7M parameters), 1946 updates",
+        "late_ema": "samples=6 start_fraction=0.9 half_life_fraction=0.05 period=10 blend=0.65",
+        "checkpoint_path": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/104-moe-ep4-92/out/probe/probe-1800-03/final.pt",
+        "training_seconds": "1686.0",
+        "budget_seconds": "14400",
+        "target_steps": "1000000",
+        "max_train_seconds": "1800",
+        "startup_allowance_est": "274.8",
+        "charged_seconds_est": "1766.4",
+        "over_budget": "False",
+        "total_seconds": "1933.1",
+        "num_steps": "1946",
+        "world_size": "64",
+        "lnc": "2",
+        "seq_len": "1024",
+        "xsa_last_n": "3",
+        "bigram_vocab_dim": "3072x128",
+        "ngram_tables": "2 hashed bigram tables on layers 0-2",
+        "compiled": "False"
+      },
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/probe-1800-03/core-provenance.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/probe-1800-03/core-provenance.json",
+          "bytes": 1516,
+          "sha256": "2372bb6c0f5c033360120b04ff0fb57a0c0a5781b7b759106db629d3261a10da"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/probe-1800-03/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/probe-1800-03/train.log",
+          "bytes": 413526,
+          "sha256": "80aa367815c376a5e45a3bfe4a153ab03cfc44bde31dae4f6c7c10d24371f8c0"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/probe-1800-03/core.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/probe-1800-03/core.json",
+          "bytes": 2041,
+          "sha256": "54762aff1f72ecd55ebdc5964dc58eed1a2e41e211b8cf599365260a8e8d0b4f"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/probe-1800-03/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/probe-1800-03/status.json",
+          "bytes": 145,
+          "sha256": "685fc5b2587c176a7c71f4f7581dba777685f69c78ca8b2e37b5bf5085cdad81"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/probe-1800-03/core-status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/probe-1800-03/core-status.json",
+          "bytes": 101,
+          "sha256": "d99fa885d8e8c8d15daf6044c6ac37fdea6da0d70bcbde36256cc78b4fba4b8c"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/probe-1800-03/eval-public.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/probe-1800-03/eval-public.log",
+          "bytes": 1272,
+          "sha256": "9a468ed898581dd359fc046860bf0623f0886352e0374a648654c0e8533622ce"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/probe-1800-03/steps.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/probe-1800-03/steps.log",
+          "bytes": 8620,
+          "sha256": "1e0f765a1ab055cd2b0e9e57bc3595b50f888777bca7f87424b537f9a92b2aa3"
+        }
+      ]
+    },
+    {
+      "attempt_id": "screen-300-01",
+      "stage": "probe",
+      "status": {
+        "phase": "screen-validation",
+        "exit_code": 1,
+        "finished_at_utc": "2026-10-26T19:27:53.855847+00:00",
+        "controller_seconds": 51.80947772297077
+      },
+      "source_sha256": null,
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-01/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-01/train.log",
+          "bytes": 250504,
+          "sha256": "8df8aa2b67796ef4dce22769acf50a14174cfd92cc2bc4b633a621ca294799ae"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-01/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-01/status.json",
+          "bytes": 153,
+          "sha256": "9fe6d8de1594b25d66534a7abf26ee360e8118ae3c0f3380465ecc42f7bae2bd"
+        }
+      ]
+    },
+    {
+      "attempt_id": "screen-300-02",
+      "stage": "probe",
+      "status": {
+        "phase": "screen-validation",
+        "exit_code": 1,
+        "finished_at_utc": "2026-10-26T19:35:33.212566+00:00",
+        "controller_seconds": 297.5726233559544
+      },
+      "source_sha256": null,
+      "step_boundaries": 6,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {
+        "hostmem": "update -1 | aggregate 0.0 ms | apply 0.0 ms | busy max 0.0 ms | gather 637.9 ms | wait 0.0 ms | rows/owner 0"
+      },
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-02/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-02/train.log",
+          "bytes": 80516,
+          "sha256": "4454fc356cfe15a9696840ec07ecefc696f9a99ce462c3866ac1e1aa10802420"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-02/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-02/status.json",
+          "bytes": 153,
+          "sha256": "4905653269ed087acaba399d30c00161508dd5cf0ea6479734ae030b5252cd4e"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-02/steps.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-02/steps.log",
+          "bytes": 12,
+          "sha256": "9d6093db34ed3db1834973eb10698ddb099971d39ac0e4707485d5f5aa5b0595"
+        }
+      ]
+    },
+    {
+      "attempt_id": "screen-300-03",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T19:57:08.247126+00:00",
+        "controller_seconds": 597.4358406050014
+      },
+      "source_sha256": null,
+      "step_boundaries": 315,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {
+        "hostmem": "update 298 | aggregate 131.3 ms | apply 520.5 ms | busy max 724.7 ms | gather 46.3 ms | wait 0.0 ms | rows/owner 92367"
+      },
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-03/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-03/train.log",
+          "bytes": 85392,
+          "sha256": "76666433be95cf4943a1139dc77834e4d9ca84b50c8ddc786c1db02d496ebfc0"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-03/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-03/status.json",
+          "bytes": 144,
+          "sha256": "f219f4c506e1ab1e0210e7f701c0fcad49d23c28768de4bb505ef750b2e9cc3d"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-03/steps.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-03/steps.log",
+          "bytes": 1150,
+          "sha256": "56b9cb78334e275dbd245b8934d9f07b0e76a5d8572d3e77364eb12167270516"
+        }
+      ]
+    },
+    {
+      "attempt_id": "screen-300-04",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T20:38:12.553172+00:00",
+        "controller_seconds": 590.2440131040057
+      },
+      "source_sha256": null,
+      "step_boundaries": 335,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {
+        "hostmem": "update 298 | aggregate 113.0 ms | apply 520.4 ms | busy max 704.9 ms | gather 28.4 ms | wait 0.0 ms | rows/owner 92367"
+      },
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-04/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-04/train.log",
+          "bytes": 85641,
+          "sha256": "d7b99836a1a34628f9f6170a5aa8a872b5516c0431bf67315c9e45d170a7b37f"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-04/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-04/status.json",
+          "bytes": 144,
+          "sha256": "6b4f70b114f28c119784baf5cecf58c96f60d19e59c85386f5cd5bbdfe46eb37"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-04/steps.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-04/steps.log",
+          "bytes": 1230,
+          "sha256": "ec410f99deb7d259052beb83c2516fe1d9dd620bbc0e2d9520c93af60e879e13"
+        }
+      ]
+    },
+    {
+      "attempt_id": "screen-300-05",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T21:04:10.427396+00:00",
+        "controller_seconds": 594.3626117469976
+      },
+      "source_sha256": null,
+      "step_boundaries": 336,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {
+        "hostmem": "update 298 | aggregate 114.0 ms | apply 520.8 ms | busy max 690.4 ms | gather 28.2 ms | wait 0.0 ms | rows/owner 92367"
+      },
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-05/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-05/train.log",
+          "bytes": 85641,
+          "sha256": "09b218253b1cb18f5ec18678085482cfe1e6468d6475f24f18e3c25c732ef592"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-05/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-05/status.json",
+          "bytes": 144,
+          "sha256": "68fc10998bdac93cc4b4cc92c2f7e62681afaa2fb3d5e6385a1f3027ae75bdf1"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-05/steps.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-05/steps.log",
+          "bytes": 1234,
+          "sha256": "23c0f84416949b9a969051f59646aa24fb51da8956bf4786bc7815b6d6acba8c"
+        }
+      ]
+    },
+    {
+      "attempt_id": "screen-300-06",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T21:23:41.063063+00:00",
+        "controller_seconds": 588.7018812269671
+      },
+      "source_sha256": null,
+      "step_boundaries": 335,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {
+        "hostmem": "update 298 | aggregate 115.6 ms | apply 522.6 ms | busy max 708.5 ms | gather 28.8 ms | wait 0.0 ms | rows/owner 92367"
+      },
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-06/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-06/train.log",
+          "bytes": 85642,
+          "sha256": "399bf71bd4acf1be7083d179fe0b9a04f87e65de7d3e0ec5da43cf8cde69de5f"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-06/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-06/status.json",
+          "bytes": 144,
+          "sha256": "f142dcddbbf20e567bb4e2b5878aeaaafdff0c77761a923abd60997b1254df0e"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-06/steps.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-06/steps.log",
+          "bytes": 1230,
+          "sha256": "ec410f99deb7d259052beb83c2516fe1d9dd620bbc0e2d9520c93af60e879e13"
+        }
+      ]
+    },
+    {
+      "attempt_id": "screen-300-07",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T21:49:27.330749+00:00",
+        "controller_seconds": 595.9286763580167
+      },
+      "source_sha256": null,
+      "step_boundaries": 242,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {
+        "hostmem": "update 198 | aggregate 98.5 ms | apply 455.9 ms | busy max 641.4 ms | gather 30.6 ms | wait 0.0 ms | rows/owner 92162"
+      },
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-07/train.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-07/train.log",
+          "bytes": 84121,
+          "sha256": "4082e02e580302c46cf11618e2e194b0f5845046fb42e91e33fecbf9f25522ae"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-07/status.json",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-07/status.json",
+          "bytes": 144,
+          "sha256": "aa9e0d7ecb8b9d3e490f0fc954384dec93ef0d1e03c26c20fae97fa3aa8de857"
+        },
+        {
+          "path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-07/steps.log",
+          "local_path": "autoresearch/runs/104-moe-ep4-92/out/probe/screen-300-07/steps.log",
+          "bytes": 858,
+          "sha256": "c5dedb62456874a1861599d7ff125095a0da0020d65fd46964e41230c4f855d9"
+        }
+      ]
+    }
+  ],
+  "canonical_source_sha256": "669ee78ed4f6d4a081becd9f0eb28044285d05cbb81841e968ef553fce380532",
+  "selection_rule": "Latest finished complete paired pinned-scorer attempt per budget; incomplete and seed43 attempts are retained without selection.",
+  "execution": "No training or evaluation was launched during this handoff."
+}

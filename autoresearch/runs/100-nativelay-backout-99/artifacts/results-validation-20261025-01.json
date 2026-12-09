@@ -1,0 +1,15 @@
+{
+  "scope": "Run100 result import and graph snapshot from all registered ledger entries; unregistered run101 directory left untouched.",
+  "source_hashes_all_registered_runs": "PASS",
+  "run100_report_structure_and_evidence_links": "PASS",
+  "raw_result_files": "16 size/SHA256 verified",
+  "graph_snapshot": "Generated with existing graph_data, metrics_snapshot and write_json helpers; local run100 and official scores verified separately.",
+  "full_workspace_validation": "BLOCKED: concurrent untracked 101-speed-100 directory lacks report and ledger row. No unrelated files changed to suppress this.",
+  "full_checkpoint_handoff": "Pending; final.pt remains server-only.",
+  "make_lint": "PASS",
+  "make_check": "PASS",
+  "make_autoresearch_check": "BLOCKED by pre-existing incomplete/unregistered101-speed-100",
+  "run100_rendered_ui": "PASS: local and official scores, reject status, report and links inspected in saved-snapshot viewer",
+  "report_file_links_checked": 25,
+  "raw_files_rehashed": 16
+}

@@ -1,0 +1,52 @@
+{
+  "run_id": "79-hostmem-4gram-77b",
+  "attempt_id": "official-20261017-01",
+  "submission_id": "sub-e059d68a",
+  "status": "REVIEWING",
+  "observed_at_utc": "2026-10-17T19:33:43.339320+00:00",
+  "submitted_at_portal": "10/17/26, 9:33 PM",
+  "portal_display_timezone": "Europe/local time",
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "provenance": "Authenticated in-app browser upload confirmation and My Submissions detail card",
+  "workspace_head": "6dc373e22724ec413893f55b9f1fde479f2eb85e",
+  "source_commit_note": "Run79 preparation was uncommitted at submission; exact source hashes and preserved package identify upload.",
+  "canonical_source_sha256": "1b083c5d5406903a4eb79fd0a977e43089e2a7635bf73ef2ff9f090d4dcd591c",
+  "source_sha256": "418e0884dc96ad6620296ab9ee2da0d19e149ada65e85480bdc3b608a32da15c",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "package_receipt": "autoresearch/runs/79-hostmem-4gram-77b/artifacts/queue-package-20261017-01.json",
+  "archive": {
+    "path": "autoresearch/runs/79-hostmem-4gram-77b/artifacts/submission-20261017-01.zip",
+    "bytes": 99700,
+    "sha256": "60e4c16d7152c633526c7dea249eb7d105ed14083cfc8c2cde5f6547d2ee4589"
+  },
+  "evidence": {},
+  "validation": {
+    "upload_hashes": "PASS",
+    "cpu_checks": {
+      "scope": "CPU small fixture; no new device run or local full training",
+      "training_bf16_loss_and_all_gradients_bitwise": true,
+      "config_and_data_selection_unchanged": true,
+      "fp32_logits_bitwise_equal_to_canonical_cpu_eval": true,
+      "all_linear_inputs_outputs_fp32": true,
+      "causality_batch_independence_determinism_state_invariance": true,
+      "official_worker_contract": true,
+      "core_time_reference": {
+        "run": "57-inference-precision",
+        "variant": "fp32",
+        "seconds": 612.574247311044,
+        "limit_seconds": 3600,
+        "scope": "Existing run46 checkpoint, same inference architecture; run79 full-score timing unmeasured"
+      }
+    },
+    "checks_rerun_before_submission": [
+      "make autoresearch-check (includes make lint and make check)",
+      "Exact ZIP/upload/canonical SHA256 checks",
+      "Standalone preparation cpu_checks()"
+    ]
+  },
+  "val_bpb": null,
+  "core": null,
+  "limitations": "Official scores and run79 device timing pending. No local training or checkpoint. Chrome uploads failed; successful upload used the in-app browser."
+}

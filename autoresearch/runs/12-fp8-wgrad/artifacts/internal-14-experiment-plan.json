@@ -1,0 +1,341 @@
+{
+  "source_sha256": "7c4690371223f391465bbda38eb6f43a25aa28f36c612e314fd1c2229d1b4942",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "grad_accumulation": 1,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": 55000,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "Planning extrapolation from measured01 batch16; not a full result"
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "run_id": "14-fp8-wgrad-internal",
+  "created_at_utc": "2026-10-11T03:36:03.948098+00:00",
+  "phase": "complete",
+  "control": {
+    "run_id": "06-norm-restore",
+    "attempt_id": "probe-1800-01",
+    "budget_seconds": 1800
+  },
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "hypothesis": "FP8 MLP weight-gradient contractions improve fixed-budget quality through more optimizer updates while keeping quantization error within predeclared device bounds.",
+  "evidence_basis": [
+    "User idea 9; pinned PR344 and imported Triton implementation audit",
+    "CPU instruction interpretation, small-shape NKI simulation with explicit simulator return recast, full-shape CPU harness only; native device proof pending"
+  ],
+  "prediction": "BPB strictly below 0.8412059308205347 AND CORE at least 0.18274235237076927 at 1800s; device parity and finite stability must pass.",
+  "primary_criterion": {
+    "val_bpb": "strictly lower than matched1800s control",
+    "core": "no decrease relative to matched1800s control",
+    "tolerance": 0.0,
+    "interpretation": "Observed seed42 probe evidence only. Repeat or mark inconclusive if noise/comparability obscures direction; no minimum percentage gain and no raw-metric averaging.",
+    "val_bpb_strict_upper_bound": 0.8412059308205347,
+    "core_inclusive_lower_bound": 0.18274235237076927,
+    "device_fixture_required": "passed"
+  },
+  "falsifier": "Device fixture/compilation or finite stability fails; either quality criterion fails; missing corpus/output/scorer evidence or budget violation. Fixed device bounds may not be loosened after observation.",
+  "intended_differences": {
+    "scope": "Only MLP weight-gradient operands become FP8. Forward/dgrad/model/optimizer AST remain identical; inference adapter unchanged. This is a precision/learning1800s probe, not an equivalence or speed-only600s claim.",
+    "quantization": "BF16 x,dy,dh and BF16 post=r*r each use exact-current per-tensor multiplier240/max(abs(operand),1e-12). Quantize with legacy nl.float8_e4m3, packed256-token contraction, FP32 accumulation, inverse product dequantization and BF16 output rounding before FP32 master gradient. Zero operands remainzero.",
+    "upstream_differences": "Current scales for all four operands instead of lagged/floored upstream input/post/dpre statistics; max240 versus upstream OCP448; NKI FP32 accumulation rather than Triton fast_accum=False flag. No full recipe parity.",
+    "selected_shapes": {
+      "tokens": 16384,
+      "channels": 1024,
+      "hidden": 3072,
+      "dw1": [
+        3072,
+        1024
+      ],
+      "dw2": [
+        1024,
+        3072
+      ],
+      "grid": 2,
+      "rejected_tails": "Tokensmultiple256; quantizedfeaturemultiple512; matmulleftfeaturemultiple256/rightfeaturemultiple512. Exact selected shape supported by assertions; no dropped tails."
+    },
+    "tiling": "Private left quantization128x128, private right128x512; same128outputrowsx512columns/packed256token contraction. Each program owns fulltoken contraction for outputrowshard.",
+    "scale_policy_fixed_across_budgets": true,
+    "unchanged_horizon": "Preserve selected-parent cooldown/warmup/batch/data/EMA window fractions and15s final reserve. Matched parent06 and numeric thresholds declared in canonical14 plan.",
+    "integration_repair": "Each output-gradient kernel quantizes its owned left-feature columns and complete right operand into nl.private_hbm, then contracts all tokens for its disjoint output rows. No cross-program producer/consumer dependency or barrier. Right operand duplicated across two programs. Only FP32 gradient returns to framework. Same legacyquantization/scale/packedcontraction/BF16rounding."
+  },
+  "matched_conditions": "06-norm-restore: full64-rank LNC2/native/freshseed42/full6500/batch16/global1048576/accum1; unchanged forward/dgrad/model/optimizer/data/inference/EMAglobalnorm/15sreserve/50%cooldown/20-stepwarmup. Only MLP weight-gradient quantization/contraction and accounted startup correctness fixture differ.",
+  "parity_tolerances": {
+    "scale_relative_l2": 1e-05,
+    "scale_scaled_max": 1e-05,
+    "unquantized_wgrad_relative_l2": 0.08,
+    "unquantized_wgrad_scaled_max": 0.15,
+    "wrapper_forward_dx_residual_dw_repeat": 0,
+    "post_rounding": 0,
+    "finite": "Every compared tensor must be finite; zero reference must produce zero.",
+    "quantized_wgrad_relative_l2": 0.005,
+    "quantized_wgrad_scaled_max": 0.012
+  },
+  "cost": {
+    "training_budget_seconds": 1800,
+    "training_startup_cap_seconds": 1800,
+    "training_hang_limit_seconds": 5400,
+    "bpb_timeout_seconds": 1200,
+    "core_scoring_cap_seconds": 3600,
+    "core_compile_cap_seconds": 3600,
+    "total_expected_minutes": "60\u2013120 including full-shape device fixture compilation/reference/startup,1800s,bothscorers/export/UI; current03:37UTC leaves over11hours before15:00UTC. Latestlaunch12:00UTC reserves180min.",
+    "fp8_wgrad": {
+      "quantized_hbm_operands_bytes_per_layer_rank": null,
+      "quantized_hbm_operands_mib_per_layer_rank": null,
+      "additional_peak_memory": "Unmeasured.80MiB/112MiB are per-call private operands across bothprograms; compiler lifetime/possiblecall overlap/scratch and parentbuffers unknown.",
+      "explicit_tile_storage_estimate": "Quantize192KiB SBUF; matmul544KiB SBUF plus256KiB PSUM per program, excluding compiler temporaries/unrolled liveness.",
+      "logical_hbm_traffic_estimate_mib_per_layer_rank": 1560,
+      "traffic_scope": "384MiB BF16 quantization reads+192MiB privateFP8 writes+960MiB tiled FP8 contraction reads+24MiBFP32 outputs. Right operands duplicated across2programs; estimates exclude scale prep/compilertraffic. Two kernelcalls replace six; no speedclaim.",
+      "speed_claim": "None. Scale reductions, duplicated private quantization and HBM materialization/reuse can erase TensorE gains. Report actual fixed-budget tokens/updates and matched whole-step timings if claiming speed.",
+      "startup": "All new shapes must execute within first5real boundaries under unchanged1800s startup cap/excess charging. Future device fixture contributes startup wall time; no hidden optimizer updates.",
+      "private_buffers_all_programs_per_call_mib": {
+        "dw1": 80,
+        "dw2": 112
+      }
+    }
+  },
+  "horizon_mapping": {
+    "1800": {
+      "warmup_steps": 20,
+      "cooldown_start_seconds": 900,
+      "cooldown_end_seconds": 1800,
+      "floor": 0.02,
+      "levels": 32,
+      "momentum_warmup_steps": 240,
+      "momentum_tail_updates": 50,
+      "ema_start_seconds": 1620.0,
+      "ema_half_life_seconds": 36.0,
+      "fp8_wgrad_scale_max": 240,
+      "fp8_wgrad_scale_floor": 1e-12,
+      "fp8_wgrad_scale_policy": "exact-current per-tensor",
+      "checkpoint_reserve_seconds": 15
+    },
+    "14400": {
+      "warmup_steps": 20,
+      "cooldown_start_seconds": 7200,
+      "cooldown_end_seconds": 14400,
+      "floor": 0.02,
+      "levels": 32,
+      "momentum_warmup_steps": 240,
+      "momentum_tail_updates": 50,
+      "ema_start_seconds": 12960.0,
+      "ema_half_life_seconds": 288.0,
+      "fp8_wgrad_scale_max": 240,
+      "fp8_wgrad_scale_floor": 1e-12,
+      "fp8_wgrad_scale_policy": "exact-current per-tensor",
+      "checkpoint_reserve_seconds": 15
+    },
+    "policy": "Keep fractional cooldown and step-based warmup/tails unchanged. Do not scale peak LRs. No four-hour run queued automatically; review this probe first. FP8 scale/precision/tiling and device bounds fixed across budgets; fractional EMA/cooldown and fixed20-stepwarmup retained. All device fixture compilation/CPU references/sync count in existing startup cap/excess; no extra optimizer update."
+  },
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "device_batch_size": 16,
+      "global_batch_tokens": 1048576,
+      "cooldown_start_seconds": 900,
+      "cooldown_end_seconds": 1800,
+      "training_hang_limit_seconds": 5400,
+      "phase": "complete",
+      "launched_at_utc": "2026-10-11T03:40:57.320346+00:00",
+      "launch_ssm_command_id": "271df91c-4c11-46fc-8e0c-ce615cac762d",
+      "device_fixture_status": "passed",
+      "latest_observation": "artifacts/execution.json"
+    }
+  ],
+  "local_handoff": "complete: all59files checksum verified and local UI inspected",
+  "decision_policy": "Probe remains inconclusive/probe/pending. Strict lower BPB and no CORE decline for provisional parent selection. Full fresh14400s and confirmed joint scoring required for KEEP; no automatic full queue.",
+  "campaign_deadline_utc": "2026-10-11T15:00:00Z",
+  "averaging": {
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "start_fraction": 0.9,
+    "half_life_fraction": 0.02,
+    "period_updates": 10,
+    "blend": 0.65,
+    "norm_restoration": true,
+    "ema_buffer_bytes_per_rank_est": 4194304,
+    "checkpoint_finalization_reserve_seconds": 15,
+    "extra_reserve_vs_parent_seconds": 0,
+    "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+    "extra_reserve_vs_retained01_seconds": 10
+  },
+  "norm_restoration": {
+    "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "terminal_all_reduce_payload_bytes": 16,
+    "zero_current_norm": "leave unchanged",
+    "norm_ratio_dtype": "float32",
+    "whole_matrix_not_per_shard": true,
+    "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+    "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+  },
+  "fp8_wgrad": {
+    "source": {
+      "pull_request": "https://github.com/KellerJordan/modded-nanogpt/pull/344",
+      "head": "c4c209d1a4715f1835710936e846344dc6287651",
+      "files": {
+        "train-344.py": {
+          "bytes": 118098,
+          "sha256": "4f6ea018f36ca6fb5463087ccba15e9ae1d6403a45719851a8e02075c3ff8979"
+        },
+        "triton_kernels.py": {
+          "bytes": 90524,
+          "sha256": "537d5931c8d13205af941afef4b993b596272cf4df68543b6ae0aa55f43850b4"
+        }
+      },
+      "implementation": "triton_kernels.py FusedFP8MLPFunction lines1848\u20131947; train imports the implementation, so train alone is insufficient provenance."
+    },
+    "upstream_mechanism": "FP8 MLP projections and four backward GEMMs. dW2=post_f8_transpose@grad_f8; dW1=dpre_f8_transpose@x_f8. BF16 output, fast_accum=False for gradients. Output gradient scale exact-current amax/448; input/post/dpre scales lagged and floored. Upstream also changes attention widths/packing and architecture; those are excluded.",
+    "adaptation": {
+      "scope": "Only MLP weight-gradient operands become FP8. Forward/dgrad/model/optimizer AST remain identical; inference adapter unchanged. This is a precision/learning1800s probe, not an equivalence or speed-only600s claim.",
+      "quantization": "BF16 x,dy,dh and BF16 post=r*r each use exact-current per-tensor multiplier240/max(abs(operand),1e-12). Quantize with legacy nl.float8_e4m3, packed256-token contraction, FP32 accumulation, inverse product dequantization and BF16 output rounding before FP32 master gradient. Zero operands remainzero.",
+      "upstream_differences": "Current scales for all four operands instead of lagged/floored upstream input/post/dpre statistics; max240 versus upstream OCP448; NKI FP32 accumulation rather than Triton fast_accum=False flag. No full recipe parity.",
+      "selected_shapes": {
+        "tokens": 16384,
+        "channels": 1024,
+        "hidden": 3072,
+        "dw1": [
+          3072,
+          1024
+        ],
+        "dw2": [
+          1024,
+          3072
+        ],
+        "grid": 2,
+        "rejected_tails": "Tokensmultiple256; quantizedfeaturemultiple512; matmulleftfeaturemultiple256/rightfeaturemultiple512. Exact selected shape supported by assertions; no dropped tails."
+      },
+      "tiling": "Private left quantization128x128, private right128x512; same128outputrowsx512columns/packed256token contraction. Each program owns fulltoken contraction for outputrowshard.",
+      "scale_policy_fixed_across_budgets": true,
+      "unchanged_horizon": "Preserve selected-parent cooldown/warmup/batch/data/EMA window fractions and15s final reserve. Matched parent06 and numeric thresholds declared in canonical14 plan.",
+      "integration_repair": "Each output-gradient kernel quantizes its owned left-feature columns and complete right operand into nl.private_hbm, then contracts all tokens for its disjoint output rows. No cross-program producer/consumer dependency or barrier. Right operand duplicated across two programs. Only FP32 gradient returns to framework. Same legacyquantization/scale/packedcontraction/BF16rounding."
+    },
+    "device_fixture": {
+      "source": "device_check.py",
+      "cpu_orchestration": "device-harness-checks.json",
+      "selected_shape_nch": [
+        16384,
+        1024,
+        3072
+      ],
+      "rank": 0,
+      "grid": 2,
+      "cases": [
+        "random BF16 operands",
+        "all-zero operands",
+        "structured token/feature patterns",
+        "actual _Fp8Mlp wrapper using unchanged real forward/dgrad controls"
+      ],
+      "native_handoff": "Only supported FP32 gradients returned; legacy FP8 buffers remain private inside eachNKI program, no dtype cast/interpretation at framework boundary.",
+      "references": "Same fixed independent FP64 quantized and unquantized wgrad references, scale/post/control checks; internal quantized tensors do not escape and cannot be separately observed ondevice. CPU instruction oracle verifies rounding/ownership.",
+      "tolerances": {
+        "scale_relative_l2": 1e-05,
+        "scale_scaled_max": 1e-05,
+        "unquantized_wgrad_relative_l2": 0.08,
+        "unquantized_wgrad_scaled_max": 0.15,
+        "wrapper_forward_dx_residual_dw_repeat": 0,
+        "post_rounding": 0,
+        "finite": "Every compared tensor must be finite; zero reference must produce zero.",
+        "quantized_wgrad_relative_l2": 0.005,
+        "quantized_wgrad_scaled_max": 0.012
+      },
+      "tolerance_basis": "Quantized-reference limits retain the draft0.5% L2 bound and allow BF16 output rounding/FP32 contraction order. Unquantized limits predeclared before device work:8% L2/15% max versus CPU full-shape random observed~3.75% L2 and~4.05% max; FP8 changes learning, so this is an error cap rather than equivalence. No post-device loosening.",
+      "accounting": "Embedded after compiled islands and before data loader/first optimizer boundary. All fixture compilation, host references and MAX failure synchronization contribute launch-to-fifth-boundary startup; existing1800s cap/excess charging unchanged. No optimizer update or global CPU RNG advance. Full shape consumes host/device memory; peak unmeasured.",
+      "failure": "Exclusive original JSON receipt, repeat-failure separate receipt; all64 ranks participate in MAX status before abort. Export fp8-wgrad-device-parity.json and all failed outputs.",
+      "scope": "Rank-zero device correctness only when executed; not64-rank gradient/hash agreement or memory/speed/quality evidence."
+    },
+    "limitations": "CPU instruction oracle/full-shape CPU stand-ins and small-shape preciseTrn2LNC2 NKI CPU simulation passed. InternallegacyFP8/FP32output removes unsupportedframeworkdtype return. No full-shape devicecompile/gradient/rankhash/peakmemory/speed/quality claim."
+  },
+  "execution_support_sha256": {
+    "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+    "render_candidate.py": "04ad1068bae80508c822d4dc8bd7e388b4fb3518479f355442279ebfbef1655e",
+    "check_draft.py": "1e55f5f6c1e4cbef539e9094fbb6da3b86b44b6d8897004095de5341af44b0d8",
+    "check_candidate.py": "a7de5e15591a7e70383fd8038f05904369ac5a8a433ac7f29c721dfcbf231634",
+    "kernels.py": "ac121d570107c14930839447faa0b34e4413efe5e362cd10fb5e36161c8fc7fe",
+    "device_check.py": "cdb4e70ad415e5b3e7adf08b19615dd3668ac1eb7e585a3c3416cb38321ff1db",
+    "check_device_harness.py": "52471dd8d542f75941515999113833e923dc0ac469c4f2dc5738fca02cb95e42",
+    "run_control.sh": "84250316457e01a6259976b3f957a1c4cab2d5ed3ab7737c961ed1cc2ed95169",
+    "evaluate_core.sh": "7c6dd7bf71e960c518da3381106daa9b650e8a3bf9c42dca72ce174294e548f6"
+  },
+  "local_checks": "artifacts/local-checks.json",
+  "device_harness_checks": "artifacts/device-harness-checks.json",
+  "repair_of": {
+    "run_id": "13-fp8-wgrad",
+    "attempt_id": "probe-1800-01",
+    "cause": "Unsupported legacy FP8 framework return dtype",
+    "change": "Private internal FP8 operands; supported FP32 outputs. No runtime/scaling/precision/tolerance change."
+  },
+  "prelaunch_ui_verification": {
+    "status": "verified",
+    "at_utc": "2026-10-11T03:40:00Z",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "Planned14, all3budgetslots unmeasured, parent06 and null deltas",
+      "Rendered report/source hashes/CPU evidence/fixed device bounds/private-buffer cost and limitations inspected"
+    ]
+  },
+  "execution": "artifacts/execution.json",
+  "device_parity_observation": "artifacts/device-parity-observation.json",
+  "provisional_result": {
+    "criterion": "failed",
+    "selected_parent": "06-norm-restore",
+    "comparison": "artifacts/probe-1800-01-comparison.json",
+    "decision": "pending",
+    "full_validation_required": true
+  },
+  "ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T04:28:56.362428+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "All three budget slots;1800s BPB/CORE and matched06 deltas",
+      "Rendered report/source/evidence links and retained06 criterion",
+      "Loaded training figure; curve and sampled-step units inspected"
+    ]
+  }
+}

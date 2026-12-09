@@ -1,0 +1,208 @@
+{
+  "run_id": "121-tailavg-103",
+  "imported_at_utc": "2026-11-01T02:04:07.210067+00:00",
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-ema-matrices-01",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-28T19:36:33.652455+00:00"
+      },
+      "source_sha256": "b1183ffeb0e254e8494e8d31a98b3966ed7ab4ed449100bbce2b027adbc5b472",
+      "step_boundaries": 2229,
+      "training_started_at_utc": "2026-10-28T18:42:43Z",
+      "training_finished_at_utc": "2026-10-28T19:18:50Z",
+      "results": {
+        "val_bpb": 0.8058200617005161,
+        "core": 0.19537062752053372
+      },
+      "validation": {
+        "both_pinned_scorers_verified": true,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {
+        "hostmem": "8 x 67108864x64 host tables (34359.7M parameters), 0 count heads, 2229 updates",
+        "late_ema": "samples=13 start_fraction=0.9 half_life_fraction=0.02 period=10 blend=0.65",
+        "checkpoint_path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-ema-matrices-01/final.pt",
+        "training_seconds": "1712.5",
+        "budget_seconds": "14400",
+        "target_steps": "1000000",
+        "max_train_seconds": "1800",
+        "startup_allowance_est": "381.5",
+        "charged_seconds_est": "1781.2",
+        "over_budget": "False",
+        "total_seconds": "2047.1",
+        "num_steps": "2229",
+        "world_size": "64",
+        "lnc": "2",
+        "seq_len": "1024",
+        "xsa_last_n": "3",
+        "bigram_vocab_dim": "3072x128",
+        "ngram_tables": "2 hashed bigram tables on layers 0-2",
+        "compiled": "False"
+      },
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-ema-matrices-01/preflight.log",
+          "local_path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-ema-matrices-01/preflight.log",
+          "bytes": 3023,
+          "sha256": "bbf85b98a2b7ec54c921afe146cc8d586700e4313f27eae45ba6c41a79817f8b"
+        },
+        {
+          "path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-ema-matrices-01/core-provenance.json",
+          "local_path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-ema-matrices-01/core-provenance.json",
+          "bytes": 1517,
+          "sha256": "9d5bcb248fa2e5392a3b54f7457d2578cefed2ed6e28043af7803cf05167965d"
+        },
+        {
+          "path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-ema-matrices-01/train.log",
+          "local_path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-ema-matrices-01/train.log",
+          "bytes": 744378,
+          "sha256": "7eb25784809cb797cbd608d2f60b3819dde68c6acc38e8f6a42fc1d893070d0b"
+        },
+        {
+          "path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-ema-matrices-01/core.json",
+          "local_path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-ema-matrices-01/core.json",
+          "bytes": 2017,
+          "sha256": "47fab758aa277626556adc41a94f131fdc1d51b202131f6388a1cd0041b04429"
+        },
+        {
+          "path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-ema-matrices-01/status.json",
+          "local_path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-ema-matrices-01/status.json",
+          "bytes": 101,
+          "sha256": "273b73058c0ccdb991f99c13bcb80d8e880976c2a111e36680f3ac26971fa424"
+        },
+        {
+          "path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-ema-matrices-01/executed-control.sh",
+          "local_path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-ema-matrices-01/executed-control.sh",
+          "bytes": 5281,
+          "sha256": "4e484e163ec1389e42d23460f8618a56f2b5b6aa25f5da146f8916f0c93eb4c8"
+        },
+        {
+          "path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-ema-matrices-01/core-status.json",
+          "local_path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-ema-matrices-01/core-status.json",
+          "bytes": 101,
+          "sha256": "5f8f976f5271a04772ff3fd8e01ba1119a7e199cd7ad592cfdf71dca20be4dae"
+        },
+        {
+          "path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-ema-matrices-01/eval-public.log",
+          "local_path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-ema-matrices-01/eval-public.log",
+          "bytes": 2276,
+          "sha256": "17950847d7f7d83facf2d982f34ea300955d7e8db12f7dcc9d54aba27c8810c2"
+        },
+        {
+          "path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-ema-matrices-01/steps.log",
+          "local_path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-ema-matrices-01/steps.log",
+          "bytes": 10035,
+          "sha256": "c70f55ff4e711f48baeba6309e04cb66fcade253221a3d426800ce28b5484399"
+        }
+      ]
+    },
+    {
+      "attempt_id": "probe-1800-floor08-ema-matrices-01",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-28T22:34:10.622498+00:00"
+      },
+      "source_sha256": "b1183ffeb0e254e8494e8d31a98b3966ed7ab4ed449100bbce2b027adbc5b472",
+      "step_boundaries": 2228,
+      "training_started_at_utc": "2026-10-28T21:40:23Z",
+      "training_finished_at_utc": "2026-10-28T22:16:16Z",
+      "results": {
+        "val_bpb": 0.8052460277993392,
+        "core": 0.19631980119961473
+      },
+      "validation": {
+        "both_pinned_scorers_verified": true,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {
+        "hostmem": "8 x 67108864x64 host tables (34359.7M parameters), 0 count heads, 2228 updates",
+        "late_ema": "samples=13 start_fraction=0.9 half_life_fraction=0.02 period=10 blend=0.65",
+        "checkpoint_path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-floor08-ema-matrices-01/final.pt",
+        "training_seconds": "1712.5",
+        "budget_seconds": "14400",
+        "target_steps": "1000000",
+        "max_train_seconds": "1800",
+        "startup_allowance_est": "371.4",
+        "charged_seconds_est": "1777.0",
+        "over_budget": "False",
+        "total_seconds": "2025.9",
+        "num_steps": "2228",
+        "world_size": "64",
+        "lnc": "2",
+        "seq_len": "1024",
+        "xsa_last_n": "3",
+        "bigram_vocab_dim": "3072x128",
+        "ngram_tables": "2 hashed bigram tables on layers 0-2",
+        "compiled": "False"
+      },
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-floor08-ema-matrices-01/preflight.log",
+          "local_path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-floor08-ema-matrices-01/preflight.log",
+          "bytes": 3047,
+          "sha256": "675c76a1f66bb758863e0ab4a82c620883039948822787ea80773b6e1a080f29"
+        },
+        {
+          "path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-floor08-ema-matrices-01/core-provenance.json",
+          "local_path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-floor08-ema-matrices-01/core-provenance.json",
+          "bytes": 1517,
+          "sha256": "9d5bcb248fa2e5392a3b54f7457d2578cefed2ed6e28043af7803cf05167965d"
+        },
+        {
+          "path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-floor08-ema-matrices-01/train.log",
+          "local_path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-floor08-ema-matrices-01/train.log",
+          "bytes": 746343,
+          "sha256": "d2ae7b1a63bb6e1d67cfdb27ca3a5b751cf5d0810e000e0ad867a53004c46f31"
+        },
+        {
+          "path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-floor08-ema-matrices-01/core.json",
+          "local_path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-floor08-ema-matrices-01/core.json",
+          "bytes": 2019,
+          "sha256": "9ae09f7b917b091b6361d7cff49dc4ca320d5292be29cda8643f46dd39506827"
+        },
+        {
+          "path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-floor08-ema-matrices-01/status.json",
+          "local_path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-floor08-ema-matrices-01/status.json",
+          "bytes": 101,
+          "sha256": "ea09aad857d179c29991a8d09f8b0d1cf8088a42f7c0aa6a7735e208e857672a"
+        },
+        {
+          "path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-floor08-ema-matrices-01/executed-control.sh",
+          "local_path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-floor08-ema-matrices-01/executed-control.sh",
+          "bytes": 5281,
+          "sha256": "4e484e163ec1389e42d23460f8618a56f2b5b6aa25f5da146f8916f0c93eb4c8"
+        },
+        {
+          "path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-floor08-ema-matrices-01/core-status.json",
+          "local_path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-floor08-ema-matrices-01/core-status.json",
+          "bytes": 101,
+          "sha256": "d31d53c10c00fc51d0a46f33ffcaa67739843c47b8b31dda5f615e89c27259d2"
+        },
+        {
+          "path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-floor08-ema-matrices-01/eval-public.log",
+          "local_path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-floor08-ema-matrices-01/eval-public.log",
+          "bytes": 2284,
+          "sha256": "4cfe88b6754f581a1b23ef43ff194b1437d9a31e334742cc24f7ff7fecc4f249"
+        },
+        {
+          "path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-floor08-ema-matrices-01/steps.log",
+          "local_path": "autoresearch/runs/121-tailavg-103/out/probe/probe-1800-floor08-ema-matrices-01/steps.log",
+          "bytes": 10030,
+          "sha256": "43eea40c8f12b2aad8a74674bb4b08b5f467737f5b3c7fec5218f0ceb6503c1b"
+        }
+      ]
+    }
+  ],
+  "canonical_source_sha256": "b1183ffeb0e254e8494e8d31a98b3966ed7ab4ed449100bbce2b027adbc5b472",
+  "selection_rule": "Latest finished complete paired pinned-scorer attempt per budget; incomplete and seed43 attempts are retained without selection.",
+  "execution": "No training or evaluation was launched during this handoff."
+}

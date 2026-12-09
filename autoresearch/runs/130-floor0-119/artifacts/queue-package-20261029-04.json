@@ -1,0 +1,58 @@
+{
+  "run_id": "130-floor0-119",
+  "source_sha256": "28f84b1c3248398a371614003d75d5c6aebc27677fa83c3b425c0a1609fbca0c",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "files": {
+    "train.py": {
+      "bytes": 743691,
+      "sha256": "28f84b1c3248398a371614003d75d5c6aebc27677fa83c3b425c0a1609fbca0c"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "label": "20261029-04",
+  "status": "prepared_not_submitted",
+  "prepared_at_utc": "2026-10-29T14:05:26+00:00",
+  "base_package": {
+    "path": "autoresearch/runs/119-autodata-103/artifacts/submission-20261029-01.zip",
+    "train_py_sha256": "812e468d66900ed718801d09dd0f2eab846ec0fd59e8c913bb8c5aeb48e4b320",
+    "submission_id": "sub-58984305"
+  },
+  "canonical_source_sha256": "9ee1a9612ab567b1321bac8b0af1d7903b656d494eac8f9e7344434c998eaeb6",
+  "source_changes": "sub-58984305's train.py with COOLDOWN_FLOOR 0.02 -> 0.0 (1-sqrt cooldown straight to zero)",
+  "checks": {
+    "package_checks": {
+      "receipt": "autoresearch/runs/130-floor0-119/artifacts/local-checks-submission-20261029-04.json",
+      "status": "passed",
+      "names": [
+        "base",
+        "diff",
+        "canonical",
+        "value",
+        "inference",
+        "upload_settings",
+        "prepare"
+      ]
+    }
+  },
+  "evidence": {
+    "blind": true,
+    "configuration_evidence": "119 full-14400-maxcore02-01 (local BPB 0.719571, CORE 0.316530)",
+    "variant_evidence": "none on the device"
+  },
+  "limitations": [
+    "Blind: no device attempt of this exact source exists; it is the maxcore02 upload (sub-58984305, whose configuration scored local BPB 0.719571 and CORE 0.316530 at four hours) with one constant changed.",
+    "Model, checkpoint and inference are run 103's; run 103's four-hour checkpoint stands in for scorer compatibility, scoring time and stored data, as for sub-58984305.",
+    "The last updates run at learning rate 0; the late EMA is unchanged."
+  ],
+  "submission": "Not submitted. The user decides, through the portal.",
+  "archive": {
+    "path": "autoresearch/runs/130-floor0-119/artifacts/submission-20261029-04.zip",
+    "bytes": 157873,
+    "sha256": "da5c3781af4ac0cddd28c8f75b73b53b60db4592512b32296b46df62245a60b4"
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "grad_accumulation": 1,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": null,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "Unmeasured for 16 layers; the fractional time schedule needs no update estimate and the 1,000,000 step ceiling is not reached."
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "averaging": {
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "start_fraction": 0.9,
+    "half_life_fraction": 0.02,
+    "period_updates": 10,
+    "blend": 0.65,
+    "norm_restoration": true,
+    "ema_buffer_bytes_per_rank_est": 4194304,
+    "checkpoint_finalization_reserve_seconds": 15,
+    "extra_reserve_vs_parent_seconds": 0,
+    "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+    "extra_reserve_vs_retained01_seconds": 10
+  },
+  "norm_restoration": {
+    "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "terminal_all_reduce_payload_bytes": 16,
+    "zero_current_norm": "leave unchanged",
+    "norm_ratio_dtype": "float32",
+    "whole_matrix_not_per_shard": true,
+    "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+    "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+  },
+  "run_id": "25-depth16",
+  "created_at_utc": "2026-10-12T01:27:00.446358+00:00",
+  "phase": "predeclared",
+  "source_sha256": "e4abf2c7624b444f38e1e17b585cd04160b8ac952e4c550ed56086cc62a7a86e",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "execution_support_sha256": {
+    "run_control.sh": "06284170eb5939af759e95b7579aa05e55aaae2fd3dbd033efadb7b1c0c0fd08",
+    "evaluate_core.sh": "5b1054932c948767efcc85109d570f8cf1f1274da3a6eb1bf349803cfe03220f",
+    "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+    "check_candidate.py": "b6f097988e8e9e2166b307e6f0cc660762967cbdf7dffd263f6d90c08b01fc78"
+  },
+  "control": {
+    "run_id": "06-norm-restore",
+    "attempt_id": "probe-1800-01",
+    "budget_seconds": 1800
+  },
+  "idea": {
+    "title": "Deeper model: 16 transformer blocks",
+    "source": "Model-scale analysis of the 00-baseline 600/1800/14400 s controls (no archived idea-list entry)"
+  },
+  "hypothesis": "The official budget is 4 h and the 9-block model (94.4M block parameters) is far past compute-optimal token counts at 1800 s and 14400 s. Adding 7 identical blocks (167.8M block parameters) lowers loss per token enough to beat the parent at a matched 1800 s budget despite fewer updates, and the advantage should grow with the budget.",
+  "evidence_basis": {
+    "baseline_curve": {
+      "model": "00-baseline, 9 blocks, global batch 2,097,152 tokens",
+      "points": [
+        {
+          "budget_s": 600,
+          "tokens": 2627731456,
+          "val_bpb": 0.8834110795697409
+        },
+        {
+          "budget_s": 1800,
+          "tokens": 8145338368,
+          "val_bpb": 0.8422101789288063
+        },
+        {
+          "budget_s": 14400,
+          "tokens": 65949138944,
+          "val_bpb": 0.807846791676645
+        }
+      ],
+      "fit": "val_bpb = E + B * (tokens/1e9)^-beta through all three points: beta ~0.515, B ~0.154, E ~0.790",
+      "implication": "At 14400 s the data term is ~0.018 BPB, so +26% tokens is worth ~0.002 BPB; most of the remaining gap is model-size limited."
+    },
+    "compute_optimal_heuristic": "20-40 training tokens per parameter puts the compute-optimal block-parameter count near 130-190M at 1800 s (16 blocks = 167.8M) and 370-520M at 14400 s.",
+    "parent_tokens_per_block_parameter_1800s": 76.8
+  },
+  "prediction": "Step time 1.4-1.6x the parent (~0.36-0.42 s; 4,300-5,000 updates) with lower BPB and no CORE decline at 1800 s. Training EMA loss should cross below the parent's at matched charged time before the end.",
+  "primary_criterion": {
+    "val_bpb_strict_upper_bound": 0.8412059308205347,
+    "core_inclusive_lower_bound": 0.18274235237076927,
+    "requires_both_scorers": true,
+    "interpretation": "Observed seed-42 probe evidence only; probe success stays provisional and KEEP needs fresh 14400 s validation."
+  },
+  "falsifier": "Device OOM/compile failure, NaN or instability, BPB not strictly below the parent, CORE below the parent, or any corpus/evaluator/checkpoint/handoff failure.",
+  "parent_provenance": {
+    "selected_parent": "06-norm-restore",
+    "parent_attempt_id": "probe-1800-01",
+    "parent_source_sha256": "0615588fe0b43a7baaad9f4c6dff0152111951b22137d5e1b6a035e4dc8d84d2",
+    "parent_inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+    "parent_handoff": "verified both scorers/checksum/UI",
+    "selection": "Retained provisional parent named in autoresearch/AGENTS.md with an existing matched 1800 s control; avoids a new control run."
+  },
+  "intended_differences": [
+    "DEPTH 9 -> 16 (one source line); every other source byte and the inference adapter are identical"
+  ],
+  "numerical_changes": "None per layer: the same kernels, islands and shapes run 16 times instead of 9.",
+  "model_scale": {
+    "depth": 16,
+    "parent_depth": 9,
+    "parameters": 268436516,
+    "parent_parameters": 195036182,
+    "added_parameters": 73400334,
+    "per_block_parameters": 10485760,
+    "block_parameters": 167772160,
+    "parent_block_parameters": 94371840,
+    "anvil_groups": {
+      "1024x1024": 64,
+      "1024x3072": 16,
+      "3072x1024": 16
+    },
+    "anvil_matrices_per_rank_at_64": {
+      "1024x1024": 1,
+      "1024x3072": 1,
+      "3072x1024": 1
+    },
+    "xsa_layers": [
+      13,
+      14,
+      15
+    ],
+    "value_embed_layers": {
+      "0": 0,
+      "15": 0
+    },
+    "skip_pairs": 7
+  },
+  "costs": {
+    "extra_parameters": 73400334,
+    "checkpoint_bytes_cpu_check": 1073764596,
+    "checkpoint_change": "fp32 checkpoint 0.78 GB -> 1.07 GB; non-parameter bytes unchanged and within the 1 GiB allowance",
+    "inference_change": "none (byte-identical adapter; model_config in the checkpoint carries n_layer=16)",
+    "optimizer": "Anvil groups stay at one matrix per rank (1024x1024 group fills all 64 slots exactly); no extra Newton-Schulz per rank",
+    "memory": "Activations ~16/9 of the parent per rank; peak device memory unmeasured (OOM is a falsifier)",
+    "startup": "Same island and kernel shapes; compile time unmeasured, inside the existing startup allowance/excess accounting",
+    "device_time_estimate_minutes": 50
+  },
+  "horizon_mapping": {
+    "probe_seconds": 1800,
+    "full_seconds": 14400,
+    "depth": "unchanged across horizons"
+  },
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "phase": "planned",
+      "budget_seconds": 1800
+    }
+  ],
+  "latest_launch_utc": "2026-10-16T06:00:00Z",
+  "instance_end": "Capacity block ends 2026-10-16T11:30Z; export required artifacts before 11:00Z",
+  "device_sharing": "Launch only with no train/eval/CORE process or frontier-* tmux session active, after a CLAIM line in /tmp/frontier-collaborator-coordination.txt",
+  "unique_parameters": 268436516,
+  "local_checks": "artifacts/local-checks.json"
+}

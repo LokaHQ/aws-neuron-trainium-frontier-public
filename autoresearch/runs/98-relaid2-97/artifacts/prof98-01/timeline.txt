@@ -1,0 +1,232 @@
+# join: exec_id = (nrt_sequence_id mod 2**48) -1: 2272 of 2272 execs joined, 0 NEFFs with more than one cache key
+# /mnt/frontier-data/frontier-attempts/98-relaid2-97/short/prof98-01/analysis/rank00-sys.json: core 4 of [4, 5]; 2272 hardware execs; 0 unjoined; backward threads [167681]
+
+== ProfilerStep#300: host window 792.4 ms; device span 730.5 ms, busy 668.8 ms, idle 61.7 ms (8.4%), 568 execs
+   by kind (ms): nki 436.2, compiled 165.6, collective 38.7, eager 28.3
+   device idle before this window (previous window's last exec -> first exec): nan ms; launch gaps < 200 us: 543 totalling 22.25 ms (median 43 us)
+   phase                     start      end     busy  idle-in gap-before execs
+   fwd:blocks                 0.00    16.46     8.77     7.69       0.00     5
+   fwd:embed                 16.50    21.94     4.93     0.51       0.04    13
+   fwd:blocks                21.98   184.61   138.17    24.45       0.04   133
+   fwd:head                 184.65   200.96    16.22     0.10       0.04     3
+   fwd:blocks               201.00   201.01     0.01     0.00       0.04     1
+   bwd:head                 201.75   244.45    42.00     0.70       0.73     3
+   bwd:blocks               244.50   630.18   371.14    14.55       0.05   364
+   bwd:embed                630.23   661.31    30.32     0.76       0.04    19
+   sync:RS                  661.35   681.53    11.08     9.10       0.04     7
+   sync:pack                681.79   683.40     1.61     0.00       0.26     1
+   sync:RS                  683.45   687.93     4.49     0.00       0.05     1
+   sync:pack                687.97   689.63     1.65     0.00       0.04     1
+   sync:RS                  689.67   693.52     3.85     0.00       0.05     1
+   sync:pack                693.57   695.16     1.59     0.00       0.04     1
+   sync:RS                  695.21   698.97     3.76     0.00       0.05     1
+   sync:pack                699.01   699.63     0.62     0.00       0.04     1
+   sync:RS                  699.68   701.13     1.46     0.00       0.05     1
+   sync:pack                701.58   701.70     0.12     0.00       0.44     1
+   sync:AR-small            702.25   702.39     0.15     0.00       0.55     1
+   opt:anvil-owner          703.36   707.78     4.42     0.00       0.96     1
+   opt:AG                   707.83   717.46     9.63     0.01       0.05     2
+   opt:small-adamw          717.50   718.04     0.54     0.00       0.05     1
+   opt:AG                   718.08   722.41     4.32     0.00       0.04     2
+   opt:small-adamw          722.45   722.72     0.23     0.04       0.04     2
+   opt:live-copy+unpack     722.76   730.49     7.70     0.03       0.04     2
+   phase totals (exec ms, count): fwd:embed 4.9/13, fwd:blocks 147.0/139, fwd:head 16.2/3, bwd:head 42.0/3, bwd:blocks 371.1/364, bwd:embed 30.3/19, sync:pack 5.6/5, sync:RS 24.6/11, sync:AR-small 0.1/1, opt:anvil-owner 4.4/1, opt:AG 13.9/4, opt:small-adamw 0.8/3, opt:live-copy+unpack 7.7/2
+   collectives:
+   op                                               MB  dev ms  cc_run barrier enc_bar    gap   GB/s overlap  queued  phase
+   reduce_scatter_tensor[50331648]:Float         201.3    1.42    0.75    0.03    0.13   0.04  141.6    0.00    9.08  sync:RS
+   reduce_scatter_tensor[50331648]:Float         201.3    1.54    0.88    0.18    0.50   0.91  130.9    0.00    0.71  sync:RS
+   reduce_scatter_tensor[50331648]:Float         201.3    1.60    0.96    0.23    1.34   1.56  125.7    0.00    1.41  sync:RS
+   reduce_scatter_tensor[50331648]:Float         201.3    1.43    0.77    0.06    1.08   1.23  141.1    0.00    1.13  sync:RS
+   reduce_scatter_tensor[50331648]:Float         201.3    1.70    1.05    0.38    0.33   0.49  118.5    0.00    0.38  sync:RS
+   reduce_scatter_tensor[50331648]:Float         201.3    1.81    1.15    0.44    1.99   2.16  111.2    0.00    2.04  sync:RS
+   reduce_scatter_tensor[50331648]:Float         201.3    1.58    0.94    0.23    2.56   2.74  127.4    0.00    2.61  sync:RS
+   reduce_scatter_tensor[134217728]:Float        536.9    4.49    2.77    1.03    1.14   0.05  119.6    0.00    1.67  sync:RS
+   reduce_scatter_tensor[134217728]:Float        536.9    3.85    2.16    0.26    0.44   0.05  139.3    0.00    6.53  sync:RS
+   reduce_scatter_tensor[134217728]:Float        536.9    3.76    2.03    0.16    0.31   0.05  142.8    0.00   11.36  sync:RS
+   reduce_scatter_tensor[50331648]:Float         201.3    1.46    0.79    0.07    0.13   0.05  138.1    0.00   14.21  sync:RS
+   all_reduce[1871]:Float                          0.0    0.15    0.02    0.08    0.57   0.55    0.1    0.00    0.66  sync:AR-small
+   allgather                                       0.0    6.94    1.25    4.24    2.00   0.05    0.0    0.00    4.48  opt:AG
+   allgather                                       0.0    2.69    1.24    0.03    0.21   0.01    0.0    0.00    9.20  opt:AG
+   allgather                                       0.0    2.18    1.01    0.05    0.46   0.04    0.0    0.00   12.00  opt:AG
+   allgather                                       0.0    2.13    1.00    0.03    0.42   0.00    0.0    0.00   13.54  opt:AG
+   idle gaps >= 200 us (24, 39.47 ms):
+       7525 us at   25.78 ms  after nki:mix_norm_fwd             before nki:lin8rope_fwd_pm          [_Fp8QkvRopePM] (fwd:blocks)
+       6690 us at    1.17 ms  after aten::zero_                  before compiled-graph               [Torch-Compiled Region: 0/0] (fwd:blocks)
+       2740 us at  677.21 ms  after reduce_scatter_tensor[503316 before reduce_scatter_tensor[503316 [c10d::_reduce_scatter_base_] (sync:RS)
+       2545 us at   60.13 ms  after aten::contiguous             before nki:lin8rope_gate_fwd_pm     [_Fp8QkvRopeGatePM] (fwd:blocks)
+       2305 us at   35.65 ms  after nki:fa_attn_fwd_pm           before nki:proj_addnorm_pm_fwd      [_ProjAddNormMlp] (fwd:blocks)
+       2163 us at  673.23 ms  after reduce_scatter_tensor[503316 before reduce_scatter_tensor[503316 [c10d::_reduce_scatter_base_] (sync:RS)
+       1887 us at   23.48 ms  after aten::add.Tensor             before nki:mix_norm_fwd             [_MixNorm] (fwd:blocks)
+       1869 us at   43.10 ms  after nki:mix_norm_fwd             before nki:lin8rope_fwd_pm          [_Fp8QkvRopePM] (fwd:blocks)
+       1557 us at  665.22 ms  after reduce_scatter_tensor[503316 before reduce_scatter_tensor[503316 [c10d::_reduce_scatter_base_] (sync:RS)
+       1231 us at  668.38 ms  after reduce_scatter_tensor[503316 before reduce_scatter_tensor[503316 [c10d::_reduce_scatter_base_] (sync:RS)
+        963 us at  702.39 ms  after all_reduce[1871]:Float       before compiled-graph               [Torch-Compiled Region: 10/0] (opt:anvil-owner)
+        939 us at   38.69 ms  after nki:proj_addnorm_pm_fwd      before nki:mlp8_fwd_y               [_ProjAddNormMlp] (fwd:blocks)
+        933 us at    0.18 ms  after aten::zero_                  before aten::zero_                  [aten::zero_] (fwd:blocks)
+        915 us at  662.77 ms  after reduce_scatter_tensor[503316 before reduce_scatter_tensor[503316 [c10d::_reduce_scatter_base_] (sync:RS)
+        736 us at   46.32 ms  after nki:lin8rope_fwd_pm          before nki:fa_attn_fwd_pm           [_FastAttentionPM] (fwd:blocks)
+        732 us at  201.01 ms  after aten::ones_like              before aten::div.out                [_HeadCEOMBackward < bwd:_HeadCEOMBackward] (bwd:head)
+        732 us at   52.55 ms  after nki:mix_norm_fwd             before nki:lin8rope_fwd_pm          [_Fp8QkvRopePM] (fwd:blocks)
+        667 us at  201.77 ms  after aten::div.out                before nki:softcap_ce_bwd3          [_HeadCEOMBackward < bwd:_HeadCEOMBackward] (bwd:head)
+        550 us at  701.70 ms  after aten::cat                    before all_reduce[1871]:Float       [c10d::allreduce_] (sync:AR-small)
+        494 us at  671.04 ms  after reduce_scatter_tensor[503316 before reduce_scatter_tensor[503316 [c10d::_reduce_scatter_base_] (sync:RS)
+        445 us at  701.13 ms  after reduce_scatter_tensor[503316 before aten::cat                    [aten::cat] (sync:pack)
+        379 us at   54.63 ms  after nki:lin8rope_fwd_pm          before nki:fa_attn_fwd_pm           [_FastAttentionPM] (fwd:blocks)
+        264 us at  681.53 ms  after reduce_scatter_tensor[503316 before aten::cat                    [c10d::_reduce_scatter_base_] (sync:pack)
+        212 us at  629.26 ms  after aten::add.out                before aten::constant_pad_nd        [bwd:ConstantPadNdBackward0] (bwd:blocks)
+   host-blocking calls on the training thread (>= 0.5 ms; host ms from window start):
+     at     2.32 blocked    15.83 ms  aten::copy_
+     at    11.14 blocked     6.93 ms  aten::copy_
+     at    18.38 blocked    21.88 ms  aten::item
+     at    35.88 blocked     4.34 ms  aten::to
+     at   228.89 blocked     1.70 ms  c10d::_reduce_scatter_base_
+     at   232.23 blocked     0.51 ms  c10d::_allgather_base_ (inside Optimizer.step)
+     at   233.07 blocked     0.52 ms  c10d::_allgather_base_ (inside Optimizer.step)
+     at   394.21 blocked     2.94 ms  aten::to
+     at   525.91 blocked   261.42 ms  aten::copy_
+
+== ProfilerStep#301: host window 807.3 ms; device span 745.4 ms, busy 681.7 ms, idle 63.7 ms (8.5%), 568 execs
+   by kind (ms): nki 444.1, compiled 172.6, collective 36.8, eager 28.2
+   device idle before this window (previous window's last exec -> first exec): 60.93 ms; launch gaps < 200 us: 544 totalling 22.55 ms (median 43 us)
+   phase                     start      end     busy  idle-in gap-before execs
+   fwd:blocks                 0.00    15.49     8.78     6.71       0.00     5
+   fwd:embed                 15.53    21.05     4.80     0.72       0.04    13
+   fwd:blocks                21.09   185.19   139.26    24.85       0.04   133
+   fwd:head                 185.24   202.30    16.97     0.10       0.04     3
+   fwd:blocks               202.34   202.35     0.01     0.00       0.04     1
+   bwd:head                 208.05   250.16    41.74     0.37       5.70     3
+   bwd:blocks               250.20   649.62   384.63    14.78       0.05   364
+   bwd:embed                649.66   680.73    30.31     0.76       0.04    19
+   sync:RS                  680.77   697.59    10.48     6.34       0.04     7
+   sync:pack                697.87   699.47     1.60     0.00       0.28     1
+   sync:RS                  699.52   703.29     3.77     0.00       0.05     1
+   sync:pack                703.33   704.94     1.61     0.00       0.04     1
+   sync:RS                  704.99   708.90     3.91     0.00       0.05     1
+   sync:pack                708.94   710.54     1.61     0.00       0.04     1
+   sync:RS                  710.59   714.37     3.78     0.00       0.05     1
+   sync:pack                714.41   715.03     0.62     0.00       0.04     1
+   sync:RS                  715.08   716.56     1.48     0.00       0.05     1
+   sync:pack                716.91   717.03     0.12     0.00       0.35     1
+   sync:AR-small            717.69   717.82     0.13     0.00       0.65     1
+   opt:anvil-owner          719.02   723.38     4.36     0.00       1.20     1
+   opt:AG                   723.43   732.36     8.93     0.01       0.05     2
+   opt:small-adamw          732.41   732.94     0.54     0.00       0.04     1
+   opt:AG                   732.99   737.30     4.31     0.00       0.04     2
+   opt:small-adamw          737.34   737.62     0.24     0.04       0.04     2
+   opt:live-copy+unpack     737.66   745.38     7.69     0.03       0.04     2
+   phase totals (exec ms, count): fwd:embed 4.8/13, fwd:blocks 148.0/139, fwd:head 17.0/3, bwd:head 41.7/3, bwd:blocks 384.6/364, bwd:embed 30.3/19, sync:pack 5.6/5, sync:RS 23.4/11, sync:AR-small 0.1/1, opt:anvil-owner 4.4/1, opt:AG 13.2/4, opt:small-adamw 0.8/3, opt:live-copy+unpack 7.7/2
+   collectives:
+   op                                               MB  dev ms  cc_run barrier enc_bar    gap   GB/s overlap  queued  phase
+   reduce_scatter_tensor[50331648]:Float         201.3    1.43    0.76    0.03    0.14   0.04  140.9    0.00    9.09  sync:RS
+   reduce_scatter_tensor[50331648]:Float         201.3    1.58    0.93    0.23    0.77   1.12  127.3    0.00    0.93  sync:RS
+   reduce_scatter_tensor[50331648]:Float         201.3    1.44    0.79    0.07    0.65   0.82  139.5    0.00    0.71  sync:RS
+   reduce_scatter_tensor[50331648]:Float         201.3    1.66    1.01    0.30    1.73   1.91  121.4    0.00    1.81  sync:RS
+   reduce_scatter_tensor[50331648]:Float         201.3    1.41    0.77    0.05    0.49   0.69  142.6    0.00    0.55  sync:RS
+   reduce_scatter_tensor[50331648]:Float         201.3    1.42    0.76    0.04    0.55   0.72  141.8    0.00    0.60  sync:RS
+   reduce_scatter_tensor[50331648]:Float         201.3    1.53    0.88    0.17    0.90   1.07  131.4    0.00    0.95  sync:RS
+   reduce_scatter_tensor[134217728]:Float        536.9    3.77    2.05    0.41    1.01   0.05  142.4    0.00    1.65  sync:RS
+   reduce_scatter_tensor[134217728]:Float        536.9    3.91    2.19    0.40    0.44   0.05  137.3    0.00    5.86  sync:RS
+   reduce_scatter_tensor[134217728]:Float        536.9    3.78    2.06    0.22    0.30   0.05  142.0    0.00   10.71  sync:RS
+   reduce_scatter_tensor[50331648]:Float         201.3    1.48    0.81    0.14    0.33   0.05  135.7    0.00   14.66  sync:RS
+   all_reduce[1871]:Float                          0.0    0.13    0.02    0.07    0.65   0.65    0.1    0.00    0.77  sync:AR-small
+   allgather                                       0.0    6.22    1.25    3.53    1.13   0.05    0.0    0.00    4.42  opt:AG
+   allgather                                       0.0    2.71    1.25    0.05    0.32   0.01    0.0    0.00    9.31  opt:AG
+   allgather                                       0.0    2.18    1.00    0.05    0.21   0.04    0.0    0.00   11.98  opt:AG
+   allgather                                       0.0    2.13    1.00    0.03    0.36   0.00    0.0    0.00   13.75  opt:AG
+   idle gaps >= 200 us (23, 41.16 ms):
+       5697 us at  202.35 ms  after aten::ones_like              before aten::div.out                [_HeadCEOMBackward < bwd:_HeadCEOMBackward] (bwd:head)
+       4916 us at   43.65 ms  after nki:mix_norm_fwd             before nki:lin8rope_fwd_pm          [_Fp8QkvRopePM] (fwd:blocks)
+       4453 us at   24.86 ms  after nki:mix_norm_fwd             before nki:lin8rope_fwd_pm          [_Fp8QkvRopePM] (fwd:blocks)
+       3992 us at   55.26 ms  after aten::contiguous             before nki:lin8rope_gate_fwd_pm     [_Fp8QkvRopeGatePM] (fwd:blocks)
+       3648 us at    3.24 ms  after aten::zero_                  before compiled-graph               [Torch-Compiled Region: 0/0] (fwd:blocks)
+       2952 us at    0.05 ms  after aten::zero_                  before aten::zero_                  [aten::zero_] (fwd:blocks)
+       2364 us at   66.63 ms  after aten::contiguous             before nki:lin8rope_gate_fwd_pm     [_Fp8QkvRopeGatePM] (fwd:blocks)
+       1910 us at  687.17 ms  after reduce_scatter_tensor[503316 before reduce_scatter_tensor[503316 [c10d::_reduce_scatter_base_] (sync:RS)
+       1832 us at   21.35 ms  after aten::add.Tensor             before aten::contiguous             [aten::contiguous] (fwd:blocks)
+       1199 us at  717.82 ms  after all_reduce[1871]:Float       before compiled-graph               [Torch-Compiled Region: 10/0] (opt:anvil-owner)
+       1124 us at  682.20 ms  after reduce_scatter_tensor[503316 before reduce_scatter_tensor[503316 [c10d::_reduce_scatter_base_] (sync:RS)
+       1071 us at  694.99 ms  after reduce_scatter_tensor[503316 before reduce_scatter_tensor[503316 [c10d::_reduce_scatter_base_] (sync:RS)
+       1068 us at   98.90 ms  after aten::contiguous             before nki:lin8rope_gate_fwd_pm     [_Fp8QkvRopeGatePM] (fwd:blocks)
+        824 us at  684.91 ms  after reduce_scatter_tensor[503316 before reduce_scatter_tensor[503316 [c10d::_reduce_scatter_base_] (sync:RS)
+        724 us at  692.84 ms  after reduce_scatter_tensor[503316 before reduce_scatter_tensor[503316 [c10d::_reduce_scatter_base_] (sync:RS)
+        691 us at  690.74 ms  after reduce_scatter_tensor[503316 before reduce_scatter_tensor[503316 [c10d::_reduce_scatter_base_] (sync:RS)
+        653 us at  717.03 ms  after aten::cat                    before all_reduce[1871]:Float       [c10d::allreduce_] (sync:AR-small)
+        570 us at   36.20 ms  after nki:mix_norm_fwd             before nki:lin8rope_fwd_pm          [_Fp8QkvRopePM] (fwd:blocks)
+        353 us at  716.56 ms  after reduce_scatter_tensor[503316 before aten::cat                    [aten::cat] (sync:pack)
+        338 us at  208.06 ms  after aten::div.out                before nki:softcap_ce_bwd3          [_HeadCEOMBackward < bwd:_HeadCEOMBackward] (bwd:head)
+        277 us at  697.59 ms  after reduce_scatter_tensor[503316 before aten::cat                    [c10d::_reduce_scatter_base_] (sync:pack)
+        255 us at  648.64 ms  after aten::add.out                before aten::constant_pad_nd        [bwd:ConstantPadNdBackward0] (bwd:blocks)
+        249 us at   16.25 ms  after aten::embedding              before nki:norm_smear_fwd           [_NormSmear] (fwd:embed)
+   host-blocking calls on the training thread (>= 0.5 ms; host ms from window start):
+     at     0.17 blocked    22.66 ms  aten::copy_
+     at     7.36 blocked    15.43 ms  aten::copy_
+     at    24.29 blocked     5.29 ms  aten::to
+     at    30.19 blocked     3.46 ms  aten::to
+     at    34.43 blocked     1.28 ms  aten::to
+     at    35.75 blocked     0.92 ms  aten::to
+     at   243.67 blocked     5.54 ms  c10d::_reduce_scatter_base_
+     at   255.44 blocked     0.79 ms  c10d::_allgather_base_ (inside Optimizer.step)
+     at   256.63 blocked     0.70 ms  c10d::_allgather_base_ (inside Optimizer.step)
+     at   487.01 blocked     1.85 ms  aten::to
+     at   584.40 blocked   216.68 ms  aten::copy_
+     at   802.79 blocked     0.72 ms  aten::copy_
+     at   803.57 blocked     0.54 ms  aten::copy_
+
+== ProfilerStep#302: host window 816.3 ms; device span 772.6 ms, busy 691.9 ms, idle 80.7 ms (10.4%), 568 execs
+   by kind (ms): nki 442.4, compiled 175.1, collective 46.1, eager 28.3
+   device idle before this window (previous window's last exec -> first exec): 44.92 ms; launch gaps < 200 us: 539 totalling 22.45 ms (median 43 us)
+   phase                     start      end     busy  idle-in gap-before execs
+   fwd:blocks                 0.00    14.55     8.77     5.78       0.00     5
+   fwd:embed                 14.59    20.49     4.88     1.02       0.04    13
+   fwd:blocks                20.53   203.73   138.69    44.51       0.04   133
+   fwd:head                 203.77   220.78    16.92     0.09       0.04     3
+   fwd:blocks               220.83   220.84     0.01     0.00       0.04     1
+   bwd:head                 221.73   264.00    41.70     0.57       0.90     3
+   bwd:blocks               264.04   665.01   386.08    14.88       0.05   364
+   bwd:embed                665.05   696.13    30.32     0.75       0.04    19
+   sync:RS                  696.86   722.01    18.97     6.18       0.73     7
+   sync:pack                722.34   723.94     1.60     0.00       0.33     1
+   sync:RS                  725.45   730.37     4.93     0.00       1.51     1
+   sync:pack                730.41   732.07     1.65     0.00       0.04     1
+   sync:RS                  732.11   735.85     3.74     0.00       0.05     1
+   sync:pack                735.89   737.52     1.63     0.00       0.04     1
+   sync:RS                  737.57   741.30     3.73     0.00       0.05     1
+   sync:pack                741.34   741.96     0.62     0.00       0.04     1
+   sync:RS                  742.00   743.51     1.51     0.00       0.05     1
+   sync:pack                744.26   744.38     0.12     0.00       0.75     1
+   sync:AR-small            744.71   745.14     0.43     0.00       0.33     1
+   opt:anvil-owner          746.68   751.04     4.36     0.00       1.54     1
+   opt:AG                   751.08   759.60     8.51     0.01       0.05     2
+   opt:small-adamw          759.64   760.18     0.54     0.00       0.05     1
+   opt:AG                   760.23   764.54     4.31     0.00       0.05     2
+   opt:small-adamw          764.58   764.86     0.23     0.04       0.04     2
+   opt:live-copy+unpack     764.90   772.62     7.69     0.03       0.04     2
+   phase totals (exec ms, count): fwd:embed 4.9/13, fwd:blocks 147.5/139, fwd:head 16.9/3, bwd:head 41.7/3, bwd:blocks 386.1/364, bwd:embed 30.3/19, sync:pack 5.6/5, sync:RS 32.9/11, sync:AR-small 0.4/1, opt:anvil-owner 4.4/1, opt:AG 12.8/4, opt:small-adamw 0.8/3, opt:live-copy+unpack 7.7/2
+   collectives:
+   op                                               MB  dev ms  cc_run barrier enc_bar    gap   GB/s overlap  queued  phase
+   reduce_scatter_tensor[50331648]:Float         201.3   10.14    1.30    8.79    9.62   0.73   19.9    0.00    9.76  sync:RS
+   reduce_scatter_tensor[50331648]:Float         201.3    1.65    1.01    0.32    1.18   1.81  121.9    0.00    1.42  sync:RS
+   reduce_scatter_tensor[50331648]:Float         201.3    1.42    0.77    0.04    0.52   0.81  141.6    0.00    0.61  sync:RS
+   reduce_scatter_tensor[50331648]:Float         201.3    1.51    0.86    0.18    0.97   1.17  133.1    0.00    1.03  sync:RS
+   reduce_scatter_tensor[50331648]:Float         201.3    1.42    0.76    0.05    0.67   0.88  142.1    0.00    0.75  sync:RS
+   reduce_scatter_tensor[50331648]:Float         201.3    1.41    0.75    0.04    0.54   0.73  142.7    0.00    0.59  sync:RS
+   reduce_scatter_tensor[50331648]:Float         201.3    1.41    0.77    0.06    0.58   0.78  142.3    0.00    0.64  sync:RS
+   reduce_scatter_tensor[134217728]:Float        536.9    4.93    3.24    1.44    2.96   1.51  109.0    0.00    3.11  sync:RS
+   reduce_scatter_tensor[134217728]:Float        536.9    3.74    2.05    0.21    0.41   0.05  143.6    0.00    6.39  sync:RS
+   reduce_scatter_tensor[134217728]:Float        536.9    3.73    2.03    0.16    0.34   0.05  143.8    0.00   11.19  sync:RS
+   reduce_scatter_tensor[50331648]:Float         201.3    1.51    0.83    0.13    0.56   0.05  133.6    0.00   15.04  sync:RS
+   all_reduce[1871]:Float                          0.0    0.43    0.02    0.36    0.30   0.33    0.0    0.00    0.43  sync:AR-small
+   allgather                                       0.0    5.81    1.25    3.13    1.20   0.05    0.0    0.00    4.41  opt:AG
+   allgather                                       0.0    2.70    1.25    0.04    0.25   0.01    0.0    0.00    8.74  opt:AG
+   allgather                                       0.0    2.18    1.01    0.04    0.28   0.05    0.0    0.00   11.43  opt:AG
+   allgather                                       0.0    2.13    1.01    0.03    0.32   0.00    0.0    0.00   13.11  opt:AG
+   idle gaps >= 200 us (28, 58.23 ms):
+      11295 us at   26.54 ms  after nki:mix_norm_fwd             before nki:lin8rope_fwd_pm          [_Fp8QkvRopePM] (fwd:blocks)
+       9047 us at   64.55 ms  after aten::contiguous             before nki:lin8rope_gate_fwd_pm     [_Fp8QkvRopeGatePM] (fwd:blocks)
+       5656 us at    0.30 ms  after aten::zero_                  before compiled-graph               [Torch-Compiled Region: 0/0] (fwd:blocks)
+       4082 us at   20.90 ms  after aten::contiguous             before aten::constant_pad_nd        [aten::constant_pad_nd] (fwd:blocks)
+       4020 us at   47.02 ms  after nki:lin8rope_fwd_pm          before nki:fa_attn_fwd_pm           [_FastAttentionPM] (fwd:blocks)
+       3226 us at   89.89 ms  after aten::contiguous             before nki:lin8rope_gate_fwd_pm     [_Fp8QkvRopeGatePM] (fwd:blocks)
+       1805 us at  707.00 ms  after reduce_scatter_tensor[503316 before reduce_scatter_tensor[503316 [c10d::_reduce_scatter_base_] (sync:RS)
+       1672 us at   56.32 ms  after nki:mix_norm_fwd             before nki:lin8rope_fwd_pm          [_Fp8QkvRopePM] (fwd:blocks)
+       1666 us at  109.48 ms  after aten::contiguous             before nki:lin8ro--output truncated--

@@ -1,0 +1,49 @@
+{
+  "status": "passed",
+  "source_sha256": "174e2642908f3d8260d03a04b2844e79aa227a377e597ee5f4c7d5ade15228fd",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checked_at_utc": "2026-10-29T14:22:37+00:00",
+  "seconds": 59.1,
+  "checks": {
+    "source": "train.py = run 119 f0bf1ecf (train_v14.py) + 3 port136 edits; inference.py = run 119's",
+    "unset": "R136_BOS_DROP unset: 40 batches of 16 x 1024 identical to the parent's (inputs, targets, epoch, compact and n-gram ids) under maxcore02",
+    "set": {
+      "R136_BOS_DROP": 0.25,
+      "batches": 40,
+      "parent_stream_tokens": 655361,
+      "complete_documents": 879,
+      "ordinary_documents": 796,
+      "ordinary_bos_removed": 197,
+      "ordinary_removed_fraction": 0.2478,
+      "layout_documents": 83,
+      "layout_bos_removed": 0,
+      "hash_rule_mismatches": 0,
+      "first_document_bos_kept": true,
+      "bos_tokens_parent_vs_child_same_text": [
+        880,
+        682
+      ],
+      "note": "the child stream equals the parent's with exactly these BOS removed; layout documents (texts the parent's _select_documents never returned) are token-identical with their BOS; shapes 16 x 1024 int32 and the one-token row overlap hold for both"
+    },
+    "loader_speed": {
+      "seconds_per_16x1024_batch_parent": {
+        "mean": 0.46,
+        "mean_after_first": 0.3054
+      },
+      "seconds_per_16x1024_batch_unset": {
+        "mean": 0.4655,
+        "mean_after_first": 0.3167
+      },
+      "seconds_per_16x1024_batch_bosdrop025": {
+        "mean": 0.4466,
+        "mean_after_first": 0.306
+      },
+      "note": "one rank's loader on CPU (4 tokenizer threads, niced); the first batch includes the far-end miner's start; the three passes ran one after another on a shared, busy host; training step ~0.77 s"
+    },
+    "runner": "run_probe.sh exports the 21 maxcore02 switches exactly and R136_BOS_DROP from VALUE; budget 1800",
+    "prepare.py check": "check passed (prepare.check_submission, lifted without torch)",
+    "ruff": "All checks passed!"
+  },
+  "device_evidence": "none: CPU checks only (the loader runs on the host in training too)",
+  "not_checked": "The device path (unchanged: the loader's tensors keep their shapes and dtypes); 64-rank sharding (the rule is per document, so every rank applies it alike)."
+}

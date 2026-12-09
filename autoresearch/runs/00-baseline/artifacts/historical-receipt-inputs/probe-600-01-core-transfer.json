@@ -1,0 +1,87 @@
+{
+  "run_id": "baseline",
+  "attempt_id": "probe-600-01",
+  "evaluation_id": "core-01",
+  "instance_id": "i-REDACTED",
+  "server_checkout": "/home/ubuntu/aws-neuron-trainium-frontier",
+  "server_commit": "8248c5542cd9752b37f4bab9c1a1738cf4845e6f",
+  "exported_at_utc": "2026-10-10T12:36:21.103856+00:00",
+  "status": {
+    "phase": "complete",
+    "exit_code": 0,
+    "finished_at_utc": "2026-10-10T12:35:13.483472+00:00"
+  },
+  "files": [
+    {
+      "path": "autoresearch/runs/baseline/out/probe/probe-600-01/core-bundle.log",
+      "bytes": 663,
+      "sha256": "b910fee245e755c9fa574c8e3546b8f0a596d46d5c673e711e2e11b518542676",
+      "local_path": "autoresearch/runs/baseline/out/probe/probe-600-01/core-bundle.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/baseline/out/probe/probe-600-01/core-driver.log",
+      "bytes": 88,
+      "sha256": "2c4cf6ee3fb84976c844e0c6002b84fb287a30845e628c228ba12ddf533560d9",
+      "local_path": "autoresearch/runs/baseline/out/probe/probe-600-01/core-driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/baseline/out/probe/probe-600-01/core-provenance.json",
+      "bytes": 1510,
+      "sha256": "092445d63640496a0d151e17ffed16c2cd02c0b731c159f73bcb392070d0acbf",
+      "local_path": "autoresearch/runs/baseline/out/probe/probe-600-01/core-provenance.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/baseline/out/probe/probe-600-01/core-status.json",
+      "bytes": 101,
+      "sha256": "171b0bc09e29bf31a33da1331afefdccc58c0bb7fb4f95489ac9a2a44e3d307a",
+      "local_path": "autoresearch/runs/baseline/out/probe/probe-600-01/core-status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/baseline/out/probe/probe-600-01/core.json",
+      "bytes": 2047,
+      "sha256": "9b62b201fd4e758c865e7cffc38f89dfeafed059a3549cfc5e768e4f80eff5c3",
+      "local_path": "autoresearch/runs/baseline/out/probe/probe-600-01/core.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/baseline/out/probe/probe-600-01/core.log",
+      "bytes": 80429,
+      "sha256": "b0a35e4c8dbbf06de538c1d5a6e91af7f257f4cfdbc1cb133a271a8da63504dd",
+      "local_path": "autoresearch/runs/baseline/out/probe/probe-600-01/core.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/core-bundle.json",
+      "bytes": 828,
+      "sha256": "7db9bb10f0ff53f7da65ecb577b5633a732f2ecea8320460c75973ac4baf849c",
+      "local_path": "autoresearch/core-bundle.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/baseline/support/evaluate_core.sh",
+      "bytes": 3442,
+      "sha256": "aff34d2318da90cb5b94544fbfb4678cea65560b9a4910e5466fb06a2aa8b2dd",
+      "local_path": "autoresearch/runs/baseline/support/evaluate_core.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/baseline/support/handoff_core.py",
+      "bytes": 5640,
+      "sha256": "ebe8b94910a191be52d820332f79ca472fd2fc848a308e3c57b16825eb664910",
+      "local_path": "autoresearch/runs/baseline/support/handoff_core.py",
+      "verified": true
+    }
+  ],
+  "archive": {
+    "name": "probe-600-01-core.tar.gz",
+    "bytes": 10824,
+    "sha256": "232f7b00e8df9e159269ba1ce2a591c63c85356742ab20ade907d51174c40cb9"
+  },
+  "verified_at_utc": "2026-10-10T12:36:21.882897+00:00",
+  "transport": "Checksum-verified gzip payload through authenticated AWS SSM Run Command",
+  "server_copies_retained": true
+}

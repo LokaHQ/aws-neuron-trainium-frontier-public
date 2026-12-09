@@ -1,0 +1,186 @@
+{
+  "source": "runs/00-baseline/artifacts/research-program.md",
+  "campaign_status": "active_user_directed",
+  "automatic_continuation": false,
+  "working_parent": "82-mega-fused remains previously measured; 87 local scoring complete, checkpoint handoff pending; no new validated parent promotion",
+  "next_run": "89-depth24-scalefix full-14400-01 already running since 2026-10-22T10:05:55Z; decide next experiment after its result",
+  "execution_order": [
+    "A-count-like-row-optimizer (probe)",
+    "B-low-order-heads (probe)",
+    "best of A/B (4 h)",
+    "C-weight-decay-horizon (4 h)",
+    "D-matrix-lr-horizon (4 h, only if C helps)",
+    "E-scale-trained-tables-1byte (after A/B)",
+    "F-87c-step-cost (engineering)",
+    "G-early-hbm-stalls (engineering)",
+    "H-local-run75-control (optional)"
+  ],
+  "ideas": [
+    {
+      "id": "A",
+      "name": "count-like row optimizer",
+      "change": "Host-memory rows updated by row-wise SGD with step proportional to 1/(times the row was updated), so each row is the running average of its gradients",
+      "evidence": "Run 80's counted tables gave official BPB -0.057 but are stored data; gradient rows learn too slowly with small Adam steps (55/79: 2x rows gave ~0)",
+      "expected": "-0.005 to -0.02 BPB if rows learn count-like statistics; uncertain",
+      "test": "900-update probe vs 87c at matched updates, then 4 h if lower after update 600",
+      "cost": "~0 step time (CPU-side update)",
+      "compliance": "Rows zero-initialized and changed only by gradients of the model's loss; the visit counter is unsaved optimizer state. Oct 21 text: 'Any update rule is fine'. Ask AWS before submitting (draft question in the chat of 2026-10-21)"
+    },
+    {
+      "id": "B",
+      "name": "low-order memory heads",
+      "change": "Heads at orders 2-6 instead of 2,2,4,4,3,3,3,3, gated in every block as 87c",
+      "evidence": "Run 81 proxy: low orders give the most gain per entry; long-context gradient memory failed (rows overwritten)",
+      "expected": "-0.002 to -0.008 BPB",
+      "test": "900-update probe vs 87c",
+      "cost": "~0",
+      "compliance": "As 87c"
+    },
+    {
+      "id": "C",
+      "name": "weight-decay horizon scaling",
+      "change": "Matrix WEIGHT_DECAY 0.0299 -> ~0.0106 (1/sqrt(T), arXiv 2607.27731), nothing else",
+      "evidence": "WD never tuned at 14400 s; the paper's rule says longer runs want less",
+      "expected": "-0.001 to -0.005 BPB, or a loss",
+      "test": "4 h only (short probes cannot test horizon effects)",
+      "cost": "4.5 h device",
+      "compliance": "Hand-set hyperparameter"
+    },
+    {
+      "id": "D",
+      "name": "matrix-LR horizon scaling",
+      "change": "MATRIX_LR x ~0.35-0.5, only if C helps",
+      "evidence": "1800 s sweep (runs 51/56): 0.75x worse, 1.25x tie; the rule predicts a lower optimum at 4 h",
+      "expected": "uncertain",
+      "test": "4 h",
+      "cost": "4.5 h",
+      "compliance": "Hand-set hyperparameter"
+    },
+    {
+      "id": "E",
+      "name": "scale trained tables toward the leader, 1-byte storage",
+      "change": "Gradient-trained rows toward ~77B parameters, saved as int8/fp8",
+      "evidence": "Leader's checkpoint profile (~1.1B fp32 + tens of B 1-byte); only pays if A/B show rows learn",
+      "expected": "unknown until A/B",
+      "test": "4 h after A/B",
+      "cost": "~760 GB /dev/shm, ~80-150 GB checkpoint, longer save",
+      "compliance": "Gradient-trained tensors are unlimited; checkpoint dtype is free"
+    },
+    {
+      "id": "F",
+      "name": "win back 87c's step cost",
+      "change": "Lighter fused kernel path for the memory mix on the 13 non-value-embedding layers",
+      "evidence": "87c 739 ms vs 87a 716 ms median per update",
+      "expected": "+2-3% updates (~-0.0005 BPB)",
+      "test": "Bitwise device check + short probe",
+      "cost": "engineering",
+      "compliance": "No change"
+    },
+    {
+      "id": "G",
+      "name": "remove the early ~2.4 s stalls",
+      "change": "Lower HBM pressure or pre-reserve the 512 MiB blocks that fail to allocate",
+      "evidence": "~400 failed 512 MiB allocations per run (TDRV:dmem_alloc_internal); stalls cluster in the first few hundred updates",
+      "expected": "~0.5-1% of a 4 h run",
+      "test": "Short probe, count stalls",
+      "cost": "engineering",
+      "compliance": "No change"
+    },
+    {
+      "id": "H",
+      "name": "local run 75 control (optional)",
+      "change": "Run 75's exact source for 4 h on this host",
+      "evidence": "Calibrates local vs official CORE; run 83's control was stopped at update 941",
+      "expected": "no score gain",
+      "test": "4 h",
+      "cost": "4.5 h",
+      "compliance": "No change"
+    }
+  ],
+  "updated_at_utc": "2026-10-22T10:33:38.932218+00:00",
+  "prepared_by_collaborator": {
+    "note": "the collaborator’s session prepared these on 2026-10-21 under an autonomous queue (its campaign_status 'autonomous', automatic_continuation true). the user’s instruction of 2026-10-21 (experiment by experiment, because results may change the base) supersedes that queue: none of these runs is queued; each needs the user’s explicit order and an agreed device window.",
+    "the collaborator_queue_as_committed": {
+      "campaign_status": "autonomous",
+      "automatic_continuation": true,
+      "device_policy": "the collaborator, 2026-10-21 ~14:00 UTC: the user leads device use; this session launches only after ~30 min of continuous device idleness, accepts stop notices and relaunches later under a new attempt id.",
+      "working_parent": "75-hostmem-4gram",
+      "next_run": "83-control-75 (attempt full-14400-02)",
+      "execution_order": [
+        "83-control-75 full-14400-02 (waiter armed under the 30-min idle rule)",
+        "84-casemem-75 probe-600-01, then full-14400-01 if the probe gate passes",
+        "85-orders-5gram full-14400-01",
+        "backbone 22x1536 at device batch 16 (memory engineering, 2-3 days hard stop; number claimed when the source exists)",
+        "candidates from the per-task CORE review of 83"
+      ],
+      "process": [
+        "Four-hour runs with both scorers decide memory-related changes; 1800 s probes mis-ranked them before.",
+        "Fold run 82 speed gains into the parent only above 3% with bitwise-equal numerics.",
+        "Submission stays a user decision; candidates that beat 83 locally are proposed for the organizer queue.",
+        "Final submission in the queue by November 1-2; export checkpoints before November 4 11:00 UTC."
+      ]
+    },
+    "ideas": [
+      {
+        "id": "83-control-75",
+        "status": "attempt 01 interrupted at update 941; attempt 02 armed under the idle rule",
+        "budget_s": 14400,
+        "purpose": "Local four-hour baseline, per-task CORE and timing of the official rank-2 entry on this host",
+        "decision": "Control: records offsets against official 0.728845630 / 0.302579932; no parent change"
+      },
+      {
+        "id": "84-casemem-75",
+        "status": "prepared 2026-10-21 (CPU checks and a two-rank CPU end-to-end training passed); probe first",
+        "budget_s": 14400,
+        "purpose": "Run 78's all-head ASCII-case key sharing rebuilt on run 75's submitted package; a 600 s probe first reproduces or clears run 77's bad-loss failure",
+        "gate": "Update-20 loss within the parent guard and host-memory order intact in the 600 s probe, then four hours",
+        "decision": "Lower composite than 83 on the local fit with CORE not below 83 by more than noise"
+      },
+      {
+        "id": "85-orders-5gram",
+        "status": "prepared 2026-10-21 (CPU checks passed); number claimed",
+        "budget_s": 14400,
+        "purpose": "Heads 6 and 7 become 5-gram heads on run 75's package (orders 2,2,4,4,3,3,5,5); the 4-gram heads were the largest official CORE gain among memory variants",
+        "decision": "Lower composite than 83 on the local fit with CORE not below 83 by more than 0.007"
+      },
+      {
+        "id": "backbone 22x1536 at batch 16",
+        "status": "engineering (the collaborator, 2026-10-21: two to three days, hard stop)",
+        "budget_s": 14400,
+        "purpose": "Keep tokens per update and device batch 16 while adding three blocks: free 3-4 GiB of HBM per core (Muon packing, saved activations, chunked head) per the feasibility analysis",
+        "gate": "CPU exactness of each memory change, one-core device numerics checks, then a 600 s probe showing fit with peak below ~21 GiB and step time within +16%; else stop",
+        "decision": "CORE at least +0.01 against 83 with BPB within noise",
+        "evidence": "runs/00-baseline/artifacts/backbone-feasibility-2026-10-21.md"
+      }
+    ]
+  },
+  "current_run": {
+    "run_id": "89-depth24-scalefix",
+    "attempt_id": "full-14400-01",
+    "status": "running",
+    "budget_seconds": 14400,
+    "source_sha256": "16da2788d1c06894fa89aacb22585b6441e795f0a01d3b9161838cc12a5fdb45",
+    "local_scores": null,
+    "official_submission": {
+      "id": "sub-2d001e8a",
+      "status": "REVIEWING"
+    }
+  },
+  "completed_since_previous_update": [
+    {
+      "run_id": "87-hostmem-out",
+      "local_bpb": 0.7149203764883141,
+      "local_core": 0.29185254911280606,
+      "official_submission_id": "sub-01e484d0",
+      "official_bpb": 0.7122125923712616,
+      "official_core": 0.2870777688751747,
+      "checkpoint_handoff": "pending"
+    },
+    {
+      "run_id": "88-hostmem-77b",
+      "status": "failed",
+      "reason": "NaN at update 12960; no checkpoint or scores"
+    }
+  ],
+  "execution_order_status": "Historical candidate ideas only. None is armed; reassess after 89. No autonomous queue."
+}

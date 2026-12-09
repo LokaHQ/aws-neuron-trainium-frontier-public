@@ -1,0 +1,61 @@
+{
+  "head_ce_fwd_simulate": {
+    "tool": "nki.simulate, trn2 target, NKI_PRECISE_FP=1, CPU only (server)",
+    "shape": "N=4096 C=1024 V=4096 grid=2",
+    "logits_max_abs_err": 0.028501571156084538,
+    "logits_max_abs": 8.285196256823838,
+    "lse_max_abs_err": 6.372693732714652e-07
+  },
+  "head_bwd_cpu_autograd": {
+    "tool": "support/check_head_bwd.py",
+    "dx_rel": 0.005780346691608429,
+    "dw_rel": 0.0006345177534967661,
+    "loss_abs": 9.5367431640625e-07
+  },
+  "inherited": "18-async-loader check_packed.py and check_loader.py (unchanged optimizer and loader)",
+  "device_validation": "Kernels validated on device standalone; first in-training execution is this attempt.",
+  "passed": true,
+  "compile_check": {
+    "tool": "support/compile_check.py, CHECK_NEFF=1: TorchNeuronNKIKernelV3 BIR + neuronx-cc backend to NEFF (trn2, LNC2), CPU only",
+    "shapes": "head_ce_fwd xn[16384,1024] wT[1024,32768]; softcap_ce_bwd2 logits[16384,32768]",
+    "head_ce_fwd": "ok (52 s)",
+    "softcap_ce_bwd2": "ok (10 s)",
+    "calibration_production_softcap_ce_bwd": "ok",
+    "reproduces": [
+      "tensor_scalar divide (frontend)",
+      "tensor_scalar power (backend)"
+    ]
+  },
+  "kernel_profiles_standalone_ms": {
+    "parent_compiled_head_plus_ce_fwd": 14.8,
+    "parent_softcap_ce_bwd": 10.43,
+    "head_ce_fwd": {
+      "total": 7.19,
+      "pe": 7.14,
+      "act": 6.99,
+      "dve": 4.66,
+      "dma": 4.1
+    },
+    "softcap_ce_bwd3_chunk2048": {
+      "total": 8.17,
+      "act": 5.38,
+      "dve": 6.62,
+      "dma": 7.78
+    },
+    "rejected": {
+      "head_ce_fwd_reciprocal_form": 16.8,
+      "softcap_ce_bwd2_reciprocal_form": 17.8,
+      "softcap_ce_bwd3_chunk4096": 10.31
+    }
+  },
+  "device_check": {
+    "tool": "support/device_check.py, one LNC2 core",
+    "N": 4096,
+    "V": 32768,
+    "fwd_logits_max_abs_err": 0.03125,
+    "fwd_logits_absmax": 13.92,
+    "fwd_lse_max_abs_err": 2.93e-06,
+    "bwd3_vs_production_kernel_max_rel": 0.0,
+    "bwd3_vs_reference_max_rel": 0.00195
+  }
+}

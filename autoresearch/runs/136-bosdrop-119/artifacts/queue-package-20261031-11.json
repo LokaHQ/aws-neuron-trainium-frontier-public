@@ -1,0 +1,58 @@
+{
+  "run_id": "136-bosdrop-119",
+  "source_sha256": "ef48bf274372474eecea61c3dfc0d21de232bca83df0768d2a3a47b59216c836",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "files": {
+    "train.py": {
+      "bytes": 751076,
+      "sha256": "ef48bf274372474eecea61c3dfc0d21de232bca83df0768d2a3a47b59216c836"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "label": "20261031-11",
+  "status": "submitted",
+  "prepared_at_utc": "2026-10-31T11:14:39+00:00",
+  "base_package": {
+    "path": "autoresearch/runs/119-autodata-103/artifacts/submission-20261029-05.zip",
+    "train_py_sha256": "3e43ad0925f0e46aec0ce2c3cc71f957c47781c7c848a2f87a935984cc7f0a6f",
+    "submission_id": "sub-38a38700"
+  },
+  "source_changes": "sub-38a38700's train.py with run 136's port (support/port136.py, applied to v16 7cd4167d): the BOS left out before a hash-chosen 25% of ordinary documents",
+  "checks": {
+    "package_checks": {
+      "receipt": "autoresearch/runs/136-bosdrop-119/artifacts/local-checks-submission-20261031-11.json",
+      "status": "passed",
+      "names": [
+        "base",
+        "reads",
+        "diff",
+        "values",
+        "stream",
+        "inference",
+        "upload_settings",
+        "prepare"
+      ]
+    }
+  },
+  "evidence": {
+    "blind": true,
+    "configuration_evidence": "sub-38a38700 (official BPB 0.720008, CORE 0.341636)",
+    "variant_evidence": "none on the device; the port's CPU checks ran on v14 (artifacts/local-checks.json)"
+  },
+  "limitations": [
+    "Blind: the change has never run on the device; it was prepared for a 1,800 s probe on maxcore02 (v14).",
+    "The value is the probe's predeclared value, not tuned.",
+    "Model, checkpoint and inference are run 103's; run 103's four-hour checkpoint stands in for scorer compatibility, scoring time and stored data, as for sub-38a38700."
+  ],
+  "submission": "Submitted by the collaborator as sub-278d2858 (2026-11-01).",
+  "archive": {
+    "path": "autoresearch/runs/136-bosdrop-119/artifacts/submission-20261031-11.zip",
+    "bytes": 160207,
+    "sha256": "0febb0447568271819e47f683d1f03d57e8949bab11c9511a78425f49be1e9a5"
+  }
+}

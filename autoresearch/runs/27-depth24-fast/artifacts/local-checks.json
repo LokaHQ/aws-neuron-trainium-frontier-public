@@ -1,0 +1,161 @@
+{
+  "checked_at_utc": "2026-10-12T09:10:51.849114+00:00",
+  "scope": "CPU only; no Neuron device, NKI kernel or compiled island executed",
+  "source": {
+    "changed_lines": [
+      "-DEPTH = 9",
+      "+DEPTH = 24",
+      "+# Owner chunks may hold up to this many of the largest Muon matrices when one per rank does not fit.",
+      "+MUON_CHUNK_MAX_MULTIPLE = 4",
+      "+# Muon gradients also reduce-scatter in fp32: the Anvil maps orthogonalize near-low-rank early",
+      "+# gradients and amplify bf16 rounding of the rank sum into full-rank noise; at 16 blocks one owner",
+      "+# update diverged on device (26-depth16-fast probe-1800-01). Weights still all-gather in COMM_DTYPE.",
+      "+MUON_GRAD_DTYPE = torch.float32",
+      "-    \"\"\"Anvil update of this rank's owned chunk from a COMM_DTYPE gradient; returns the chunk in COMM_DTYPE.\"\"\"",
+      "+    \"\"\"Anvil update of this rank's owned chunk from a MUON_GRAD_DTYPE gradient; returns the chunk in COMM_DTYPE.\"\"\"",
+      "-    \"\"\"Flatten owner-ordered gradients into one COMM_DTYPE reduce-scatter input.\"\"\"",
+      "-    parts = [g.reshape(-1).to(COMM_DTYPE) for g in grads]",
+      "+    \"\"\"Flatten owner-ordered gradients into one MUON_GRAD_DTYPE reduce-scatter input.\"\"\"",
+      "+    parts = [g.reshape(-1).to(MUON_GRAD_DTYPE) for g in grads]",
+      "-        parts.append(torch.zeros(pad, dtype=COMM_DTYPE, device=grads[0].device))",
+      "-    parts.append(torch.zeros(tail, dtype=COMM_DTYPE, device=grads[0].device))",
+      "+        parts.append(torch.zeros(pad, dtype=MUON_GRAD_DTYPE, device=grads[0].device))",
+      "+    parts.append(torch.zeros(tail, dtype=MUON_GRAD_DTYPE, device=grads[0].device))",
+      "-    of its chunk only. Gradients are reduce-scattered and updated weights",
+      "-    all-gathered in COMM_DTYPE; every rank's live weights are the COMM_DTYPE-rounded",
+      "+    of its chunk only. Gradients are reduce-scattered in MUON_GRAD_DTYPE and updated",
+      "+    weights all-gathered in COMM_DTYPE; every rank's live weights are the COMM_DTYPE-rounded",
+      "-        chunk = max(p.numel() for _, p, _, _ in units)",
+      "+        largest = max(p.numel() for _, p, _, _ in units)",
+      "-        chunks = []       # (unit, [(group, param, split)], trailing pad units)",
+      "-        for unit in sorted(by_unit, key=lambda u: (-u[0] * u[1], u)):",
+      "-            per = unit[0] * unit[1]",
+      "-            if chunk % per:",
+      "-                raise ValueError(f\"unit {unit} does not tile chunk {chunk}\")",
+      "-            cur, used = [], 0",
+      "-            # Largest first, so whole-chunk matrices never strand a partial chunk.",
+      "-            for group, param, split in sorted(by_unit[unit], key=lambda e: -e[1].numel()):",
+      "-                if used + param.numel() > chunk:",
+      "+        # Smallest whole multiple of the largest matrix whose owner chunks fit on the ranks",
+      "+        # (one matrix-sized chunk up to 19 blocks; deeper models give each owner several).",
+      "+        for multiple in range(1, MUON_CHUNK_MAX_MULTIPLE + 1):",
+      "+            chunk = largest * multiple",
+      "+            chunks = []       # (unit, [(group, param, split)], trailing pad units)",
+      "+            for unit in sorted(by_unit, key=lambda u: (-u[0] * u[1], u)):",
+      "+                per = unit[0] * unit[1]",
+      "+                if chunk % per:",
+      "+                    raise ValueError(f\"unit {unit} does not tile chunk {chunk}\")",
+      "+                cur, used = [], 0",
+      "+                # Largest first, so whole-chunk matrices never strand a partial chunk.",
+      "+                for group, param, split in sorted(by_unit[unit], key=lambda e: -e[1].numel()):",
+      "+                    if used + param.numel() > chunk:",
+      "+                        chunks.append((unit, cur, (chunk - used) // per))",
+      "+                        cur, used = [], 0",
+      "+                    cur.append((group, param, split))",
+      "+                    used += param.numel()",
+      "+                if cur:",
+      "-                    cur, used = [], 0",
+      "-                cur.append((group, param, split))",
+      "-                used += param.numel()",
+      "-            if cur:",
+      "-                chunks.append((unit, cur, (chunk - used) // per))",
+      "+            if len(chunks) <= world:",
+      "+                break",
+      "-                 \"grad\": torch.zeros(chunk, dtype=COMM_DTYPE, device=p0.device),",
+      "+                 \"grad\": torch.zeros(chunk, dtype=MUON_GRAD_DTYPE, device=p0.device),"
+    ],
+    "inference_identical_to_parent_and_control": true,
+    "parent_train_sha256": "8982db426ad340f9b3e07562befb057d00edaba8a44642586a6ae02ee7766f14",
+    "control_train_sha256": "d77676d12583ce30b09646b390cfcb3c74befc09ec56893eae21ef661aeaee56",
+    "train_sha256": "fa14fa4dcc3224c9fa7d0a08e8539d9bc7dc915b5946f1e4663abff7a8182b9a",
+    "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+  },
+  "config": {
+    "passed": true,
+    "candidate": {
+      "sequence_len": 1024,
+      "vocab_size": 32768,
+      "n_layer": 24,
+      "n_head": 8,
+      "n_embd": 1024,
+      "use_bigram_hash": false,
+      "bigram_vocab_size": 3072,
+      "bigram_dim": 128,
+      "xsa_last_n": 3,
+      "use_smear": true,
+      "use_value_residual": false,
+      "use_ortho_init": true,
+      "value_embeds": 1
+    },
+    "only_difference_from_parent": "n_layer 9 -> 24",
+    "only_difference_from_control": "n_layer 16 -> 24"
+  },
+  "model": {
+    "passed": true,
+    "parameters": 352322612,
+    "parent_parameters": 195036182,
+    "control_parameters": 268436516,
+    "per_block_parameters": 10485760,
+    "skip_pairs": 11,
+    "tensors_shared_with_control": 69,
+    "block_matrices": {
+      "1024x1024": 96,
+      "1024x3072": 24,
+      "3072x1024": 24
+    },
+    "parent_block_matrices": {
+      "1024x1024": 36,
+      "1024x3072": 9,
+      "3072x1024": 9
+    },
+    "xsa_layers": [
+      21,
+      22,
+      23
+    ],
+    "value_embed_layers": {
+      "0": 0,
+      "23": 0
+    },
+    "init_loss": 10.395746231079102,
+    "control_init_loss_same_batch": 10.398828506469727,
+    "params_without_grad": []
+  },
+  "packed_comm": {
+    "passed": true,
+    "candidate": {
+      "chunks": 40,
+      "chunk_elements": 6291456,
+      "packed_tensors": 96,
+      "tail_pad_elements": 0,
+      "ranks": 64,
+      "grad_shard_dtype": "torch.float32",
+      "grad_dtype": "torch.float32",
+      "weight_dtype": "torch.bfloat16"
+    },
+    "parent": {
+      "chunks": 30,
+      "chunk_elements": 3145728,
+      "packed_tensors": 36,
+      "tail_pad_elements": 0,
+      "ranks": 64,
+      "grad_shard_dtype": "torch.bfloat16"
+    },
+    "note": "Owner chunks must not exceed 64 ranks; only the last chunk may be padded (enforced by the trainer)."
+  },
+  "checkpoint": {
+    "passed": true,
+    "max_abs_logit_diff": 0.0,
+    "loaded_n_layer": 24,
+    "checkpoint_bytes": 1409316887,
+    "size_report": {
+      "checkpoint_bytes": 1409316887,
+      "param_bytes": 1409290448,
+      "param_count": 352322612,
+      "non_param_bytes": 26439,
+      "allowance_bytes": 1073741824,
+      "headroom_bytes": 1073715385,
+      "within_cap": true
+    }
+  }
+}

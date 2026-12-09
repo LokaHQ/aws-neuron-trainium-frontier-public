@@ -1,0 +1,207 @@
+{
+  "run_id": "111-heads24-109",
+  "recorded_at_utc": "2026-10-27T15:23:39+00:00",
+  "comparison": "held-out pair at matched updates: 2,000 updates on the four-hour schedule horizon, live weights (R97_PROBE_SAVE=1), public val BPB (prepare.py eval-public) and CORE (core_eval.score), both pinned scorers; same seed, data order and launcher settings; update time = 1,048,576 tokens / logged tok/s, updates 50+",
+  "attempts": {
+    "heads24-s01": {
+      "attempt_id": "heads24-s01",
+      "storage": "/mnt/frontier-data/frontier-attempts/111-heads24-109/short/heads24-s01",
+      "source_sha256": "492da1910705dc05facaadc4eec41052f873f939efd80a2dc983f1ae6fb7248c",
+      "switches": [],
+      "settings": "NUM_STEPS=2000 MAX_TRAIN_SECONDS=14400 R97_PROBE_SAVE=1 (live-weight checkpoint)",
+      "status": "rc=0 phase=complete finished=2026-10-27T10:02:09Z",
+      "update_boundaries": 2000,
+      "corpus": "Complete permitted corpus verified: 6500 training shards",
+      "median_update_seconds_from_tok_s": 0.89767,
+      "last_logged": [
+        1990,
+        2.7388
+      ],
+      "non_finite_losses": 0,
+      "hostmem_last_report": "hostmem: update 1899 | aggregate 234.5 ms | apply 140.6 ms | busy max 492.2 ms | gather 617.6 ms | wait 0.0 ms | rows/owner 306260 | detail gather: addr 27.9 read 65.2 h2d 551.5 push 59.4; update: part 27.2 barA 45.6 agg 161.8 waitB 56.8 barB 58.1 apply 104.6 barC 36.0",
+      "checkpoint": {
+        "bytes": 106281624553,
+        "sha256": "523657027df46a4a73f4496de1a16e76387c89e1e2f359668ab6fd02184d3d43"
+      },
+      "val_bpb": 0.8400695062622537,
+      "core": 0.18590931351005882,
+      "core_19_stable_share": 0.183259,
+      "core_centered_by_task": {
+        "agi_eval_lsat_ar": 0.043478,
+        "arc_challenge": 0.078498,
+        "arc_easy": 0.468013,
+        "bigbench_cs_algorithms": 0.431061,
+        "bigbench_dyck_languages": 0.087,
+        "bigbench_language_identification": 0.179428,
+        "bigbench_operators": 0.080952,
+        "bigbench_qa_wikidata": 0.391861,
+        "bigbench_repeat_copy_logic": 0.03125,
+        "boolq": -0.190246,
+        "commonsense_qa": 0.161548,
+        "copa": 0.26,
+        "coqa": 0.203558,
+        "hellaswag": 0.228175,
+        "hellaswag_zeroshot": 0.236274,
+        "jeopardy": 0.038734,
+        "lambada_openai": 0.343683,
+        "openbook_qa": 0.128,
+        "piqa": 0.399347,
+        "squad": 0.203595,
+        "winograd": 0.223443,
+        "winogrande": 0.062352
+      },
+      "scorer_wall_clock": {
+        "eval-public": "5:10.68",
+        "core": "16:32.49"
+      }
+    },
+    "onebyte-s01": {
+      "attempt_id": "onebyte-s01",
+      "storage": "/mnt/frontier-data/frontier-attempts/109-onebyte-103/short/onebyte-s01",
+      "source_sha256": "3c17a6dac283b119a59b3e8bf95e8fb7bc423a7b1dc978f301ebdc9097de212c",
+      "switches": [],
+      "settings": "NUM_STEPS=2000 MAX_TRAIN_SECONDS=14400 R97_PROBE_SAVE=1 (live-weight checkpoint)",
+      "status": "rc=0 phase=complete finished=2026-10-27T15:21:49Z",
+      "update_boundaries": 2000,
+      "corpus": "Complete permitted corpus verified: 6500 training shards",
+      "median_update_seconds_from_tok_s": 0.76183,
+      "last_logged": [
+        1990,
+        2.7587
+      ],
+      "non_finite_losses": 0,
+      "hostmem_last_report": "hostmem: update 1899 | aggregate 79.0 ms | apply 58.0 ms | busy max 259.7 ms | gather 585.6 ms | wait 0.0 ms | rows/owner 92252 | detail gather: addr 7.5 read 22.8 h2d 562.3 push 14.3; update: part 7.1 barA 13.7 agg 58.2 waitB 103.1 barB 47.2 apply 34.1 barC 23.9",
+      "checkpoint": {
+        "bytes": 37562139897,
+        "sha256": "d1da8bf07fc0c2f34c3c493a2fbd50fedad24288c275f1705adfa652cfe53e8e"
+      },
+      "val_bpb": 0.843435062850861,
+      "core": 0.1904333487075399,
+      "core_19_stable_share": 0.181463,
+      "core_centered_by_task": {
+        "agi_eval_lsat_ar": 0.076087,
+        "arc_challenge": 0.094425,
+        "arc_easy": 0.48092,
+        "bigbench_cs_algorithms": 0.390152,
+        "bigbench_dyck_languages": 0.142,
+        "bigbench_language_identification": 0.175248,
+        "bigbench_operators": 0.095238,
+        "bigbench_qa_wikidata": 0.344865,
+        "bigbench_repeat_copy_logic": 0.0,
+        "boolq": -0.12667,
+        "commonsense_qa": 0.182023,
+        "copa": 0.28,
+        "coqa": 0.197044,
+        "hellaswag": 0.228175,
+        "hellaswag_zeroshot": 0.238797,
+        "jeopardy": 0.03401,
+        "lambada_openai": 0.361731,
+        "openbook_qa": 0.106667,
+        "piqa": 0.392818,
+        "squad": 0.197256,
+        "winograd": 0.260073,
+        "winogrande": 0.038674
+      },
+      "scorer_wall_clock": {
+        "eval-public": "4:52.01",
+        "core": "10:32.27"
+      }
+    }
+  },
+  "windows": {
+    "0-99": {
+      "logged_updates": 14,
+      "heads24_loss": 7.08313,
+      "onebyte_loss": 7.08819,
+      "loss_diff": -0.00506,
+      "heads24_update_s": 0.9934,
+      "onebyte_update_s": 0.8009,
+      "update_diff_s": 0.1925
+    },
+    "100-249": {
+      "logged_updates": 15,
+      "heads24_loss": 3.56571,
+      "onebyte_loss": 3.57212,
+      "loss_diff": -0.00641,
+      "heads24_update_s": 0.9408,
+      "onebyte_update_s": 0.7889,
+      "update_diff_s": 0.152
+    },
+    "250-499": {
+      "logged_updates": 25,
+      "heads24_loss": 3.13932,
+      "onebyte_loss": 3.14661,
+      "loss_diff": -0.00729,
+      "heads24_update_s": 0.899,
+      "onebyte_update_s": 0.7612,
+      "update_diff_s": 0.1378
+    },
+    "500-749": {
+      "logged_updates": 25,
+      "heads24_loss": 2.92853,
+      "onebyte_loss": 2.94388,
+      "loss_diff": -0.01534,
+      "heads24_update_s": 0.8872,
+      "onebyte_update_s": 0.7586,
+      "update_diff_s": 0.1285
+    },
+    "750-999": {
+      "logged_updates": 25,
+      "heads24_loss": 2.82722,
+      "onebyte_loss": 2.84479,
+      "loss_diff": -0.01757,
+      "heads24_update_s": 0.8985,
+      "onebyte_update_s": 0.7596,
+      "update_diff_s": 0.1389
+    },
+    "1000-1249": {
+      "logged_updates": 25,
+      "heads24_loss": 2.79357,
+      "onebyte_loss": 2.81289,
+      "loss_diff": -0.01932,
+      "heads24_update_s": 0.8972,
+      "onebyte_update_s": 0.7615,
+      "update_diff_s": 0.1357
+    },
+    "1250-1499": {
+      "logged_updates": 25,
+      "heads24_loss": 2.73434,
+      "onebyte_loss": 2.75484,
+      "loss_diff": -0.0205,
+      "heads24_update_s": 0.8916,
+      "onebyte_update_s": 0.762,
+      "update_diff_s": 0.1296
+    },
+    "1500-1749": {
+      "logged_updates": 25,
+      "heads24_loss": 2.69828,
+      "onebyte_loss": 2.71692,
+      "loss_diff": -0.01864,
+      "heads24_update_s": 0.8946,
+      "onebyte_update_s": 0.7633,
+      "update_diff_s": 0.1313
+    },
+    "1750-1999": {
+      "logged_updates": 25,
+      "heads24_loss": 2.69422,
+      "onebyte_loss": 2.71401,
+      "loss_diff": -0.01979,
+      "heads24_update_s": 0.8946,
+      "onebyte_update_s": 0.7614,
+      "update_diff_s": 0.1332
+    }
+  },
+  "decision": {
+    "criterion": "111 plan (amended 2026-10-27T05:39:54Z, before any device work): positive if (a) val BPB at least 0.003 lower with a median update at most 0.03 s slower, or (b) at least 0.0015 lower with at most 0.01 s; heads16-s01 only if heads24-s01 gains at least 0.003 BPB but fails the update-time bound; CORE is reported, not judged",
+    "val_bpb_diff": -0.003366,
+    "update_diff_s": 0.13584,
+    "core_diff": -0.004524,
+    "core_19_stable_share_diff": 0.001796,
+    "train_loss_diff_1500_1999": -0.01921,
+    "train_loss_diff_paired_se": 0.00072,
+    "rule_a": false,
+    "rule_b": false,
+    "positive": false,
+    "heads16_s01_next": true
+  }
+}

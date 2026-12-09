@@ -1,0 +1,435 @@
+{
+  "run_id": "60-depth-grow",
+  "attempt_id": "probe-600-01",
+  "stage": "probe",
+  "instance_id": "i-REDACTED",
+  "server_checkout": "/home/ubuntu/aws-neuron-trainium-frontier",
+  "server_commit": "4b49fe67377a082c23ddb6715ffa177849872a73",
+  "exported_at_utc": "2026-10-15T13:50:12.546144+00:00",
+  "archive": {
+    "name": "probe-600-01.tar.gz",
+    "bytes": 1709470,
+    "sha256": "b22d08ecc9dacc23c527c5aa4b8ffd4f62cbb0e842398a1f8d336642cc8caf88"
+  },
+  "verified_at_utc": "2026-10-15T13:52:16.366061+00:00",
+  "transport": "Eight loopback HTTP streams through authenticated AWS SSM port-forwarding sessions.",
+  "local_run_path": "autoresearch/runs/60-depth-grow",
+  "files": [
+    {
+      "path": "autoresearch/core-bundle.json",
+      "bytes": 828,
+      "sha256": "7db9bb10f0ff53f7da65ecb577b5633a732f2ecea8320460c75973ac4baf849c",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/server-records/autoresearch/core-bundle.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-02.log",
+      "bytes": 2574,
+      "sha256": "07f300a93c72583ca2a76abdb9b3a9ccb0b13fed57bd86ab36dd1e4359ba2934",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/server-records/autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-02.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-03.log",
+      "bytes": 2574,
+      "sha256": "07f300a93c72583ca2a76abdb9b3a9ccb0b13fed57bd86ab36dd1e4359ba2934",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/server-records/autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-03.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-04.log",
+      "bytes": 2574,
+      "sha256": "07f300a93c72583ca2a76abdb9b3a9ccb0b13fed57bd86ab36dd1e4359ba2934",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/server-records/autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-04.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check.log",
+      "bytes": 10002,
+      "sha256": "0f6b6223a1bde35127955e192c31bd30e7bfe1aac22ff9fa2fe81bf63edca733",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/server-records/autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/experiment-plan.json",
+      "bytes": 82324,
+      "sha256": "4f4d09c7d79358036637e9373b409f4361f43b6fc6ab62fbb1ba0ba4f5050be7",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/server-records/autoresearch/runs/60-depth-grow/artifacts/experiment-plan.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/library-review.json",
+      "bytes": 1163,
+      "sha256": "5d535d71b87525f1ed0a86f11ef18f456ccc8d657e44254666e0fe0ba9407e12",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/server-records/autoresearch/runs/60-depth-grow/artifacts/library-review.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/local-checks.json",
+      "bytes": 623,
+      "sha256": "2e6b62b3e5c214d89e8be8f92f8cd0569175bba29be93b6d19f33bd51fcae170",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/server-records/autoresearch/runs/60-depth-grow/artifacts/local-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/staged-files.json",
+      "bytes": 2660,
+      "sha256": "b7904d8af6d9894aeabefa4e15b467a58ba0469ca7c3e4d0824e9c88ec1324f3",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/server-records/autoresearch/runs/60-depth-grow/artifacts/staged-files.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/server-records/autoresearch/runs/60-depth-grow/inference.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/metrics.json",
+      "bytes": 204,
+      "sha256": "4f26de6161948605b778330494697540f7f6b86bad422ae461d28e34b2bb54dc",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/server-records/autoresearch/runs/60-depth-grow/metrics.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/compile-low.log",
+      "bytes": 225057,
+      "sha256": "229fa331ec2e923b15d6f9b517cea8dcddba14b087c394bed2a57947f8877cf1",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/compile-low.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "bbe66410ad672f537475fd2d0673aba87e7f512e2a1e7c3d2340ca13327c9e51",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/driver.log",
+      "bytes": 90,
+      "sha256": "f46cb207aea03c22a1282c089c83e32f3a02c3c928acab4ecc0e2d6a03ef6be9",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/executed-control.sh",
+      "bytes": 7389,
+      "sha256": "2cd75ca863cffb5cdb8f1214b3a9431d81cc083f492ec6959d193efed9085c63",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/executed-native-check.py",
+      "bytes": 2626,
+      "sha256": "aca220dcbdd4eccacf43429b3478afaa126db0a951eda76c5135ff806c495221",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/executed-native-check.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/executed-probe-check.py",
+      "bytes": 2743,
+      "sha256": "853e0fb48a01c5d1d68af71016cbf1e639fb771fc7b3ebdab6fa404c87140939",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/executed-probe-check.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/experiment-plan.json",
+      "bytes": 82324,
+      "sha256": "4f4d09c7d79358036637e9373b409f4361f43b6fc6ab62fbb1ba0ba4f5050be7",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/experiment-plan.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/inference.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/native-check.json",
+      "bytes": 690,
+      "sha256": "6a36bd799b9194c6740a4ecfc683050f7b51652698f6e39465bcffa01cdf26d1",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/native-check.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/native-check.log",
+      "bytes": 87577,
+      "sha256": "94f53e794f28aed2ab14cb27bf6afaa870dbf4e021363bd9eb87f230ffec3ddd",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/native-check.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/preflight.log",
+      "bytes": 2720,
+      "sha256": "5c1403edf78c3fef9feace2001ac5fd14c79f51edb007af19b96aa5252c5fee9",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/runtime-deps/tiktoken/__init__.py",
+      "bytes": 346,
+      "sha256": "3feb6a819185a05dc4112d0a826f16c92079eda97dd54b0982fb196ffce06f11",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/runtime-deps/tiktoken/__init__.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/runtime-deps/tiktoken/_educational.py",
+      "bytes": 8229,
+      "sha256": "4d414ea7c43dd568eb4ef18a842344cab86dbdaf365257a75df84fcbdcd2ed54",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/runtime-deps/tiktoken/_educational.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 3442848,
+      "sha256": "5f34748b2afcbb453d39a57ed12a53873f3ba4bfe4737f549456bcbdbcafb3fc",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/runtime-deps/tiktoken/core.py",
+      "bytes": 17601,
+      "sha256": "3c136f06b05992855dc329216dfa1fa5b6718cccd3d79f658262de8f871f45f0",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/runtime-deps/tiktoken/core.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/runtime-deps/tiktoken/load.py",
+      "bytes": 5887,
+      "sha256": "43c3cfb29dc48a74e70e0c85bb01cfd96a3de069a98de8778ccab7f72a2836cc",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/runtime-deps/tiktoken/load.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/runtime-deps/tiktoken/model.py",
+      "bytes": 4061,
+      "sha256": "779ee48b1b24b08bfa5444a77558ef9860518fc2eb485180c14095e7166dc519",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/runtime-deps/tiktoken/model.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/runtime-deps/tiktoken/py.typed",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/runtime-deps/tiktoken/py.typed",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/runtime-deps/tiktoken/registry.py",
+      "bytes": 3256,
+      "sha256": "edf92d65b27529c9bcb15c968047c8cbe6717d4bdc5eea4b50d5ca3df486c105",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/runtime-deps/tiktoken/registry.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "bytes": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "bytes": 6669,
+      "sha256": "d7f56e95481c32409b7159ed5e12b15176b82d36b680d17bd66c1350d6b59364",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "bytes": 1577,
+      "sha256": "aa52f6faae4417fa93a76040d1aa37613dc790cec8e63ebdacb478d3ef0ae4c5",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "bytes": 113,
+      "sha256": "a1480a2dc12a7f86f750de7133b0492aeecb253448c1098ffde146e52cc119a4",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "bytes": 1078,
+      "sha256": "418cb499b436128d653d79941333a5437b7be2ea9213dcc2f04d15d5d2c51d86",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "bytes": 22,
+      "sha256": "e781b931c7909ee0fb117be9ee3cc6c430daa40d623b0b21efb8e108df562a47",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/runtime-deps/tiktoken_ext/openai_public.py",
+      "bytes": 5613,
+      "sha256": "954392738e60d0fb6dca1dad80872efc47c8e2733babecbbf0a23970ed66c2cb",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/runtime-deps/tiktoken_ext/openai_public.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/status.json",
+      "bytes": 104,
+      "sha256": "32b85a352490bf6a29a99c8f3d07e4733722c3a19bbd603fbf1878dfedc93220",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/train.py",
+      "bytes": 511766,
+      "sha256": "8c5df539bd5041a4c77fda991823d980b5c6a33fc16be19ab3596d7f45c22f76",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/train.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/report.md",
+      "bytes": 6248,
+      "sha256": "23eb920fc840d1e931ff3efcb71dabd465d3e1dbf1b70fe38c704baf4947ec1e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/server-records/autoresearch/runs/60-depth-grow/report.md",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/campaign.sh",
+      "bytes": 547,
+      "sha256": "0dde0848fde38de075b3678dfce80481eeb4e141d9f88cdf13c929bda15aca75",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/server-records/autoresearch/runs/60-depth-grow/support/campaign.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/catalog_profile.py",
+      "bytes": 3102,
+      "sha256": "e82d5ddddf7b51eccb2011e18c6c3285d2523ba3bc59094556e8378a6d51d846",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/server-records/autoresearch/runs/60-depth-grow/support/catalog_profile.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/check_candidate.py",
+      "bytes": 8851,
+      "sha256": "e1f851eb8c482a8e9f684a08fb5812591d2156bb2cb68cc5d8085480e470d7ee",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/server-records/autoresearch/runs/60-depth-grow/support/check_candidate.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/check_native.py",
+      "bytes": 2626,
+      "sha256": "aca220dcbdd4eccacf43429b3478afaa126db0a951eda76c5135ff806c495221",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/server-records/autoresearch/runs/60-depth-grow/support/check_native.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/check_probe.py",
+      "bytes": 2743,
+      "sha256": "853e0fb48a01c5d1d68af71016cbf1e639fb771fc7b3ebdab6fa404c87140939",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/server-records/autoresearch/runs/60-depth-grow/support/check_probe.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/evaluate_core.sh",
+      "bytes": 3458,
+      "sha256": "5890643680387ce6dc2602d0f7fcc4980cc31019d2801d4e42d7f3bc86be4d1a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/server-records/autoresearch/runs/60-depth-grow/support/evaluate_core.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/inspect_library.sh",
+      "bytes": 1458,
+      "sha256": "4351ad9ffd949ff67110b5f14b9a6f5a4dadb1d2c4550408d6b0ea11a4338d3c",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/server-records/autoresearch/runs/60-depth-grow/support/inspect_library.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/inspect_profiler.sh",
+      "bytes": 445,
+      "sha256": "24a279dbc97183c9d251a458dc324124ab3b4c6413f285e31696511514c7efcf",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/server-records/autoresearch/runs/60-depth-grow/support/inspect_profiler.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/launch_campaign.py",
+      "bytes": 2072,
+      "sha256": "50b54f30b073f5bb670062fd76288c25b50df2d081ee7e9d2f5f7e85f6c6bcc4",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/server-records/autoresearch/runs/60-depth-grow/support/launch_campaign.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/profile_training.py",
+      "bytes": 7542,
+      "sha256": "0d125e192f0f679a08bc9fb13a950371fc9dc4d568f9772cdfb60fc63c7c99c2",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/server-records/autoresearch/runs/60-depth-grow/support/profile_training.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/read_mlp_pattern.sh",
+      "bytes": 801,
+      "sha256": "3471bb035e36d0e56b87d95dfdc2b215114403f170f3330984be3c685a974f77",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/server-records/autoresearch/runs/60-depth-grow/support/read_mlp_pattern.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/remote.py",
+      "bytes": 4521,
+      "sha256": "983ffdb0de1402c859668228c05b3ff4d65163ba17e1faba4bfd98cdd74097f4",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/server-records/autoresearch/runs/60-depth-grow/support/remote.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/render_candidate.py",
+      "bytes": 20952,
+      "sha256": "97ae75d4ec061a4bd9dbfbd9d91e98cc706b8cd05914aebac3838f1d96183d9d",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/server-records/autoresearch/runs/60-depth-grow/support/render_candidate.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/run_control.sh",
+      "bytes": 7389,
+      "sha256": "2cd75ca863cffb5cdb8f1214b3a9431d81cc083f492ec6959d193efed9085c63",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/server-records/autoresearch/runs/60-depth-grow/support/run_control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/verify_corpus.py",
+      "bytes": 2618,
+      "sha256": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/server-records/autoresearch/runs/60-depth-grow/support/verify_corpus.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/wait_slot.py",
+      "bytes": 2615,
+      "sha256": "eb13fe1e09451260af37f08e0409c25361d6974179c2df2d7c468782569e7a9e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/server-records/autoresearch/runs/60-depth-grow/support/wait_slot.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/train.py",
+      "bytes": 511766,
+      "sha256": "8c5df539bd5041a4c77fda991823d980b5c6a33fc16be19ab3596d7f45c22f76",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/server-records/autoresearch/runs/60-depth-grow/train.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs.jsonl",
+      "bytes": 279357,
+      "sha256": "bfba47508bf3a9e49aeeec742ecb126fed5f6e2ddc77b5ac7eeed232ee62fef6",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-01/server-records/autoresearch/runs.jsonl",
+      "verified": true
+    }
+  ],
+  "server_copies_retained": true,
+  "ui_verification": "PASS: rendered run60 report, failure/repair/source provenance and handoff link inspected; linked receipt bytes match local SHA256",
+  "reconciliation": "Divergent report/config/derived metrics and server ledger preserved in per-attempt server-records; local canonical records are updated from verified outputs."
+}

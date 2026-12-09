@@ -1,0 +1,757 @@
+{
+  "run_id": "154-stack-153",
+  "scope": "Recovered server observations only; no new training/scoring. Existing selected measurements are preserved.",
+  "canonical_source_sha256": "c4b3b11c804d9e448449fa8c473efc7e688b5adfde1209c7ff2991e320c01fbb",
+  "attempts": [
+    {
+      "attempt_id": "full-14400-c315-20261104-01-01",
+      "output_kind": "full",
+      "stage": "full",
+      "status": {
+        "phase": "training",
+        "exit_code": 1,
+        "attempt": "full-14400-c315-20261104-01-01",
+        "mode": "full",
+        "budget_seconds": 14400,
+        "train_py_sha256": "66918b5bbce8fdbc2d66315ed5e11bc2daeea59a72aa980a846aa3e2b6b47542",
+        "env_sha256": "none",
+        "training": {
+          "start_epoch": 1793775061.0641034,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "public_bpb": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "core": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "finished_at_utc": "2026-11-04T06:51:31.359101+00:00"
+      },
+      "source_sha256": "66918b5bbce8fdbc2d66315ed5e11bc2daeea59a72aa980a846aa3e2b6b47542",
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": false,
+        "core_all22_tasks": false,
+        "core_process_exit0": false,
+        "controller_exit0": false,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/154-stack-153/out/full/full-14400-c315-20261104-01-01"
+    },
+    {
+      "attempt_id": "full-14400-c315m-20261104-01-01",
+      "output_kind": "full",
+      "stage": "full",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "attempt": "full-14400-c315m-20261104-01-01",
+        "mode": "full",
+        "budget_seconds": 14400,
+        "train_py_sha256": "111fd4169a47ec0141a103c73e4f035ebe95e2dd68f73343b758f52ac82c37d8",
+        "env_sha256": "none",
+        "training": {
+          "start_epoch": 1793778816.4576905,
+          "end_epoch": 1793793137.7379732,
+          "wall_seconds": 14321.3
+        },
+        "public_bpb": {
+          "start_epoch": 1793793148.7235456,
+          "end_epoch": 1793793488.1266327,
+          "wall_seconds": 339.4
+        },
+        "core": {
+          "start_epoch": 1793793488.9764202,
+          "end_epoch": 1793794524.5671918,
+          "wall_seconds": 1035.6
+        },
+        "finished_at_utc": "2026-11-04T12:15:25.439806+00:00"
+      },
+      "source_sha256": "111fd4169a47ec0141a103c73e4f035ebe95e2dd68f73343b758f52ac82c37d8",
+      "results": {
+        "val_bpb": 0.6957348000065494,
+        "core": 0.35531407814143773
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": true,
+        "core_all22_tasks": true,
+        "core_process_exit0": true,
+        "controller_exit0": true,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/154-stack-153/out/full/full-14400-c315m-20261104-01-01"
+    },
+    {
+      "attempt_id": "full-14400-f5e-20261104-01-01",
+      "output_kind": "full",
+      "stage": "full",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "attempt": "full-14400-f5e-20261104-01-01",
+        "mode": "full",
+        "budget_seconds": 14400,
+        "train_py_sha256": "39fe8b8be18b5029ca48d7bfd5025c9f927e7e02af36520868302a6fbd877b34",
+        "env_sha256": "none",
+        "training": {
+          "start_epoch": 1793795639.4171126,
+          "end_epoch": 1793809968.312488,
+          "wall_seconds": 14328.9
+        },
+        "public_bpb": {
+          "start_epoch": 1793809979.9939833,
+          "end_epoch": 1793810321.8989265,
+          "wall_seconds": 341.9
+        },
+        "core": {
+          "start_epoch": 1793810322.762278,
+          "end_epoch": 1793811355.9297037,
+          "wall_seconds": 1033.2
+        },
+        "finished_at_utc": "2026-11-04T16:55:56.825284+00:00"
+      },
+      "source_sha256": "39fe8b8be18b5029ca48d7bfd5025c9f927e7e02af36520868302a6fbd877b34",
+      "results": {
+        "val_bpb": 0.6975687207899498,
+        "core": 0.3590805854820167
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": true,
+        "core_all22_tasks": true,
+        "core_process_exit0": true,
+        "controller_exit0": true,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/154-stack-153/out/full/full-14400-f5e-20261104-01-01"
+    },
+    {
+      "attempt_id": "full-14400-none-20261104-01-01",
+      "output_kind": "full",
+      "stage": "full",
+      "status": {
+        "phase": "training",
+        "exit_code": 1,
+        "attempt": "full-14400-none-20261104-01-01",
+        "mode": "full",
+        "budget_seconds": 14400,
+        "train_py_sha256": "8ace1fb21d1a511acb17f29dbe9ffc96988601b7ab71471159c8f5541f7e05e9",
+        "env_sha256": "none",
+        "training": {
+          "start_epoch": 1793773059.8240933,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "public_bpb": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "core": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "finished_at_utc": "2026-11-04T06:49:43.499499+00:00"
+      },
+      "source_sha256": "8ace1fb21d1a511acb17f29dbe9ffc96988601b7ab71471159c8f5541f7e05e9",
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": false,
+        "core_all22_tasks": false,
+        "core_process_exit0": false,
+        "controller_exit0": false,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/154-stack-153/out/full/full-14400-none-20261104-01-01"
+    },
+    {
+      "attempt_id": "pkgcheck-1800-f5rm-smoke2-20261104-01-01",
+      "output_kind": "pkgcheck",
+      "stage": "probe",
+      "status": {
+        "phase": "complete-core-deferred",
+        "exit_code": 0,
+        "attempt": "pkgcheck-1800-f5rm-smoke2-20261104-01-01",
+        "mode": "pkgcheck",
+        "budget_seconds": 1800,
+        "train_py_sha256": "8b66b8bc8f96ad55e2adb4b4951cf449413404cc65ec11a66cda7e1ae4ff2873",
+        "env_sha256": "none",
+        "training": {
+          "start_epoch": 1793776691.1003656,
+          "end_epoch": 1793778299.4444177,
+          "wall_seconds": 1608.3
+        },
+        "public_bpb": {
+          "start_epoch": 1793778310.9377747,
+          "end_epoch": 1793778660.1993084,
+          "wall_seconds": 349.3
+        },
+        "core": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "finished_at_utc": "2026-11-04T07:51:01.076865+00:00"
+      },
+      "source_sha256": "8b66b8bc8f96ad55e2adb4b4951cf449413404cc65ec11a66cda7e1ae4ff2873",
+      "results": {
+        "val_bpb": 0.840015610490948,
+        "core": null
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": false,
+        "core_all22_tasks": false,
+        "core_process_exit0": false,
+        "controller_exit0": true,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/154-stack-153/out/pkgcheck/pkgcheck-1800-f5rm-smoke2-20261104-01-01"
+    },
+    {
+      "attempt_id": "pkgcheck-1800-none-probe-20261104-01-01",
+      "output_kind": "pkgcheck",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "attempt": "pkgcheck-1800-none-probe-20261104-01-01",
+        "mode": "pkgcheck",
+        "budget_seconds": 1800,
+        "train_py_sha256": "fff503787524d3c3c8171a10254c9d8879eb30cb97b6e2b567fd0553ac0fbdb1",
+        "env_sha256": "none",
+        "training": {
+          "start_epoch": 1793769382.2332528,
+          "end_epoch": 1793771505.247208,
+          "wall_seconds": 2123.0
+        },
+        "public_bpb": {
+          "start_epoch": 1793771516.7248905,
+          "end_epoch": 1793771861.4906156,
+          "wall_seconds": 344.8
+        },
+        "core": {
+          "start_epoch": 1793771862.3087974,
+          "end_epoch": 1793772900.5664823,
+          "wall_seconds": 1038.3
+        },
+        "finished_at_utc": "2026-11-04T06:15:01.434553+00:00"
+      },
+      "source_sha256": "fff503787524d3c3c8171a10254c9d8879eb30cb97b6e2b567fd0553ac0fbdb1",
+      "results": {
+        "val_bpb": 0.7976167738136116,
+        "core": 0.2500678387243748
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": true,
+        "core_all22_tasks": true,
+        "core_process_exit0": true,
+        "controller_exit0": true,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/154-stack-153/out/pkgcheck/pkgcheck-1800-none-probe-20261104-01-01"
+    },
+    {
+      "attempt_id": "pkgcheck-900-f5rm-smoke-20261104-01-01",
+      "output_kind": "pkgcheck",
+      "stage": "probe",
+      "status": {
+        "phase": "training",
+        "exit_code": 1,
+        "attempt": "pkgcheck-900-f5rm-smoke-20261104-01-01",
+        "mode": "pkgcheck",
+        "budget_seconds": 900,
+        "train_py_sha256": "05ee8659fc03fae7f565f7ae6f8dffb22c28955b053cc18726acd20ef99b81ea",
+        "env_sha256": "none",
+        "training": {
+          "start_epoch": 1793776465.1082203,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "public_bpb": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "core": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "finished_at_utc": "2026-11-04T07:15:09.636763+00:00"
+      },
+      "source_sha256": "05ee8659fc03fae7f565f7ae6f8dffb22c28955b053cc18726acd20ef99b81ea",
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": false,
+        "core_all22_tasks": false,
+        "core_process_exit0": false,
+        "controller_exit0": false,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/154-stack-153/out/pkgcheck/pkgcheck-900-f5rm-smoke-20261104-01-01"
+    },
+    {
+      "attempt_id": "probe-1800-f7bp-g315c-01",
+      "output_kind": "probe",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "attempt": "probe-1800-f7bp-g315c-01",
+        "mode": "probe",
+        "budget_seconds": 1800,
+        "train_py_sha256": "b4b10d086348e59835a862feba36abc3a68b257c3d6e68785338f8302538c458",
+        "env_sha256": "1ff5be50bd2e61509ca6f63089db47486c416cb8689563727e0af93e904fa82c",
+        "training": {
+          "start_epoch": 1793765638.1493137,
+          "end_epoch": 1793767861.2755706,
+          "wall_seconds": 2223.1
+        },
+        "public_bpb": {
+          "start_epoch": 1793767872.76505,
+          "end_epoch": 1793768221.4230163,
+          "wall_seconds": 348.7
+        },
+        "core": {
+          "start_epoch": 1793768222.284564,
+          "end_epoch": 1793769258.6466205,
+          "wall_seconds": 1036.4
+        },
+        "finished_at_utc": "2026-11-04T05:14:19.522982+00:00"
+      },
+      "source_sha256": "b4b10d086348e59835a862feba36abc3a68b257c3d6e68785338f8302538c458",
+      "results": {
+        "val_bpb": 0.7987027443142436,
+        "core": 0.24994960538428848
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": true,
+        "core_all22_tasks": true,
+        "core_process_exit0": true,
+        "controller_exit0": true,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/154-stack-153/out/probe/probe-1800-f7bp-g315c-01"
+    },
+    {
+      "attempt_id": "probe-1800-f7bp-g411c-01",
+      "output_kind": "probe",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "attempt": "probe-1800-f7bp-g411c-01",
+        "mode": "probe",
+        "budget_seconds": 1800,
+        "train_py_sha256": "b4b10d086348e59835a862feba36abc3a68b257c3d6e68785338f8302538c458",
+        "env_sha256": "27b1b432e03a864338cdab6c7ed4bb723c98aa76921619a5550d6233bd0b72e8",
+        "training": {
+          "start_epoch": 1793761965.3615475,
+          "end_epoch": 1793764179.936705,
+          "wall_seconds": 2214.6
+        },
+        "public_bpb": {
+          "start_epoch": 1793764191.2644005,
+          "end_epoch": 1793764531.9211888,
+          "wall_seconds": 340.7
+        },
+        "core": {
+          "start_epoch": 1793764532.7798035,
+          "end_epoch": 1793765571.3028162,
+          "wall_seconds": 1038.5
+        },
+        "finished_at_utc": "2026-11-04T04:12:52.188782+00:00"
+      },
+      "source_sha256": "b4b10d086348e59835a862feba36abc3a68b257c3d6e68785338f8302538c458",
+      "results": {
+        "val_bpb": 0.7987332803694536,
+        "core": 0.2463780154637558
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": true,
+        "core_all22_tasks": true,
+        "core_process_exit0": true,
+        "controller_exit0": true,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/154-stack-153/out/probe/probe-1800-f7bp-g411c-01"
+    },
+    {
+      "attempt_id": "probe-1800-f7bp-late3-01",
+      "output_kind": "probe",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "attempt": "probe-1800-f7bp-late3-01",
+        "mode": "probe",
+        "budget_seconds": 1800,
+        "train_py_sha256": "d864d9a829a298491d7fa05fa84b4fc03e72636cbdd84ab1a0ff1e164258a51b",
+        "env_sha256": "78bc165b2155b9b44bc1c0deeb2ee4e625f0da24656075c5086bd612138d7cce",
+        "training": {
+          "start_epoch": 1793755418.4298663,
+          "end_epoch": 1793757634.4468915,
+          "wall_seconds": 2216.0
+        },
+        "public_bpb": {
+          "start_epoch": 1793757645.7066934,
+          "end_epoch": 1793757998.8567505,
+          "wall_seconds": 353.2
+        },
+        "core": {
+          "start_epoch": 1793757999.7324367,
+          "end_epoch": 1793759037.7401776,
+          "wall_seconds": 1038.0
+        },
+        "finished_at_utc": "2026-11-04T02:23:58.623677+00:00"
+      },
+      "source_sha256": "d864d9a829a298491d7fa05fa84b4fc03e72636cbdd84ab1a0ff1e164258a51b",
+      "results": {
+        "val_bpb": 0.7986837050472062,
+        "core": 0.2504134685747942
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": true,
+        "core_all22_tasks": true,
+        "core_process_exit0": true,
+        "controller_exit0": true,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/154-stack-153/out/probe/probe-1800-f7bp-late3-01"
+    },
+    {
+      "attempt_id": "screen-14400-f7b-g315c-screen-01",
+      "output_kind": "screen",
+      "stage": "probe",
+      "status": {
+        "phase": "launch-guards",
+        "exit_code": 143,
+        "attempt": "screen-14400-f7b-g315c-screen-01",
+        "mode": "screen",
+        "budget_seconds": 14400,
+        "train_py_sha256": "d864d9a829a298491d7fa05fa84b4fc03e72636cbdd84ab1a0ff1e164258a51b",
+        "env_sha256": "c5624be52d791b8e2776b508c038a1d965e9ac108f20b9f42eb7c87892235ab8",
+        "training": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "public_bpb": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "core": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "finished_at_utc": "2026-11-04T01:22:11.973654+00:00"
+      },
+      "source_sha256": "d864d9a829a298491d7fa05fa84b4fc03e72636cbdd84ab1a0ff1e164258a51b",
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": false,
+        "core_all22_tasks": false,
+        "core_process_exit0": false,
+        "controller_exit0": false,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/154-stack-153/out/screen/screen-14400-f7b-g315c-screen-01"
+    },
+    {
+      "attempt_id": "screen-14400-f7b-g315c-screen-02",
+      "output_kind": "screen",
+      "stage": "probe",
+      "status": {
+        "phase": "complete-screen",
+        "exit_code": 0,
+        "attempt": "screen-14400-f7b-g315c-screen-02",
+        "mode": "screen",
+        "budget_seconds": 14400,
+        "train_py_sha256": "b4b10d086348e59835a862feba36abc3a68b257c3d6e68785338f8302538c458",
+        "env_sha256": "c5624be52d791b8e2776b508c038a1d965e9ac108f20b9f42eb7c87892235ab8",
+        "training": {
+          "start_epoch": 1793760095.1659126,
+          "end_epoch": 1793760925.07067,
+          "wall_seconds": 829.9
+        },
+        "public_bpb": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "core": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "finished_at_utc": "2026-11-04T02:55:36.401794+00:00"
+      },
+      "source_sha256": "b4b10d086348e59835a862feba36abc3a68b257c3d6e68785338f8302538c458",
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": false,
+        "core_all22_tasks": false,
+        "core_process_exit0": false,
+        "controller_exit0": true,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/154-stack-153/out/screen/screen-14400-f7b-g315c-screen-02"
+    },
+    {
+      "attempt_id": "screen-14400-f7b-g411-screen-01",
+      "output_kind": "screen",
+      "stage": "probe",
+      "status": {
+        "phase": "training",
+        "exit_code": 1,
+        "attempt": "screen-14400-f7b-g411-screen-01",
+        "mode": "screen",
+        "budget_seconds": 14400,
+        "train_py_sha256": "15c00e3c7fd0758faca126957aa0c2ffa9a2320b8054c61e2055d14962a60b7a",
+        "env_sha256": "a12f53a8ad259037676bda68a4349a78c1bf1de469fc5da4578ff83af34b60ec",
+        "training": {
+          "start_epoch": 1793754466.9142525,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "public_bpb": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "core": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "finished_at_utc": "2026-11-04T01:13:35.239707+00:00"
+      },
+      "source_sha256": "15c00e3c7fd0758faca126957aa0c2ffa9a2320b8054c61e2055d14962a60b7a",
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": false,
+        "core_all22_tasks": false,
+        "core_process_exit0": false,
+        "controller_exit0": false,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/154-stack-153/out/screen/screen-14400-f7b-g411-screen-01"
+    },
+    {
+      "attempt_id": "screen-14400-f7b-g411-screen-02",
+      "output_kind": "screen",
+      "stage": "probe",
+      "status": {
+        "phase": "complete-screen",
+        "exit_code": 0,
+        "attempt": "screen-14400-f7b-g411-screen-02",
+        "mode": "screen",
+        "budget_seconds": 14400,
+        "train_py_sha256": "b4b10d086348e59835a862feba36abc3a68b257c3d6e68785338f8302538c458",
+        "env_sha256": "a12f53a8ad259037676bda68a4349a78c1bf1de469fc5da4578ff83af34b60ec",
+        "training": {
+          "start_epoch": 1793761002.4361339,
+          "end_epoch": 1793761887.6241364,
+          "wall_seconds": 885.2
+        },
+        "public_bpb": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "core": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "finished_at_utc": "2026-11-04T03:11:39.467022+00:00"
+      },
+      "source_sha256": "b4b10d086348e59835a862feba36abc3a68b257c3d6e68785338f8302538c458",
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": false,
+        "core_all22_tasks": false,
+        "core_process_exit0": false,
+        "controller_exit0": true,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/154-stack-153/out/screen/screen-14400-f7b-g411-screen-02"
+    },
+    {
+      "attempt_id": "screen-14400-f7b-g411c-screen-01",
+      "output_kind": "screen",
+      "stage": "probe",
+      "status": {
+        "phase": "training",
+        "exit_code": 1,
+        "attempt": "screen-14400-f7b-g411c-screen-01",
+        "mode": "screen",
+        "budget_seconds": 14400,
+        "train_py_sha256": "d864d9a829a298491d7fa05fa84b4fc03e72636cbdd84ab1a0ff1e164258a51b",
+        "env_sha256": "fbda4061319b79d1661540ffcec069d6697c778ab4b546408c2cd3bdcde35684",
+        "training": {
+          "start_epoch": 1793754918.607356,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "public_bpb": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "core": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "finished_at_utc": "2026-11-04T01:21:06.761878+00:00"
+      },
+      "source_sha256": "d864d9a829a298491d7fa05fa84b4fc03e72636cbdd84ab1a0ff1e164258a51b",
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": false,
+        "core_all22_tasks": false,
+        "core_process_exit0": false,
+        "controller_exit0": false,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/154-stack-153/out/screen/screen-14400-f7b-g411c-screen-01"
+    },
+    {
+      "attempt_id": "screen-14400-f7b-g411c-screen-02",
+      "output_kind": "screen",
+      "stage": "probe",
+      "status": {
+        "phase": "complete-screen",
+        "exit_code": 0,
+        "attempt": "screen-14400-f7b-g411c-screen-02",
+        "mode": "screen",
+        "budget_seconds": 14400,
+        "train_py_sha256": "b4b10d086348e59835a862feba36abc3a68b257c3d6e68785338f8302538c458",
+        "env_sha256": "fbda4061319b79d1661540ffcec069d6697c778ab4b546408c2cd3bdcde35684",
+        "training": {
+          "start_epoch": 1793759138.8004146,
+          "end_epoch": 1793760017.5951605,
+          "wall_seconds": 878.8
+        },
+        "public_bpb": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "core": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "finished_at_utc": "2026-11-04T02:40:29.245183+00:00"
+      },
+      "source_sha256": "b4b10d086348e59835a862feba36abc3a68b257c3d6e68785338f8302538c458",
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": false,
+        "core_all22_tasks": false,
+        "core_process_exit0": false,
+        "controller_exit0": true,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/154-stack-153/out/screen/screen-14400-f7b-g411c-screen-02"
+    },
+    {
+      "attempt_id": "screen-14400-f7b-gp-screen-01",
+      "output_kind": "screen",
+      "stage": "probe",
+      "status": {
+        "phase": "training",
+        "exit_code": 1,
+        "attempt": "screen-14400-f7b-gp-screen-01",
+        "mode": "screen",
+        "budget_seconds": 14400,
+        "train_py_sha256": "b4b10d086348e59835a862feba36abc3a68b257c3d6e68785338f8302538c458",
+        "env_sha256": "e9ee4b9bc5348c77f0f92b725eadfd9a8ab8e4f3d6e62e3530192cffc5ab9ef3",
+        "training": {
+          "start_epoch": 1793775849.7135818,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "public_bpb": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "core": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "finished_at_utc": "2026-11-04T07:10:41.535035+00:00"
+      },
+      "source_sha256": "b4b10d086348e59835a862feba36abc3a68b257c3d6e68785338f8302538c458",
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": false,
+        "core_all22_tasks": false,
+        "core_process_exit0": false,
+        "controller_exit0": false,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/154-stack-153/out/screen/screen-14400-f7b-gp-screen-01"
+    }
+  ],
+  "checkpoint_policy": "Excluded under prior user order.",
+  "selection": "No automatic budget selection or source/parent promotion. Failed controller validation remains visible even when scorers produced values."
+}

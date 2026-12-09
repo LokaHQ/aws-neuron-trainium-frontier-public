@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "source_sha256": "3e680a0a9be7e48cd242d6296e03dd6eec99c62d52bec11859571e1c0867ba8e",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checked_at_utc": "2026-10-28T16:02:52+00:00",
+  "seconds": 15.5,
+  "checks": {
+    "source": "train.py = run 103 + 8 port124 edits; inference.py = run 103's",
+    "defaults": "residual off: run 103's parameters and bitwise logits/loss (memory loss 10.3985, no memory loss 10.3985)",
+    "residual": "zero lambda = identity (bitwise); block 0's QKV grad unchanged; memory: lambda grads on blocks [1, 2, 3, 4, 5]; no memory: lambda grads on blocks [1, 4, 5]",
+    "optim": "lambdas in the value-mix scalar AdamW group (lr 0.25)",
+    "reload": "reload: config.value_residual True, logits max diff 0.0e+00",
+    "prepare.py check": "check passed (prepare.check_submission, lifted without torch)",
+    "ruff": "All checks passed!"
+  },
+  "not_checked": "The device path: the residual through the fused QKV kernels' value input on 64 ranks, its step-time cost and the trajectory, which the probe measures."
+}

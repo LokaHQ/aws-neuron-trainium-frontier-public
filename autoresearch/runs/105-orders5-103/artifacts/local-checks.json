@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "source_sha256": "d2d76e5b61969804b45e0a4635e6291ae1a1ad5ffaeee6846ce914276847e8a3",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checked_at_utc": "2026-10-26T11:52:27+00:00",
+  "checks": {
+    "source": "PASS: run 103's source plus exactly the HOSTMEM_HEADS edit; inference.py identical",
+    "check_105.py defaults (CPU)": "PASS: head orders (2, 2, 4, 4, 3, 3, 5, 5), heads 0-5 as run 103, multipliers in [prime/8, prime), no OM heads, layouts on, global row optimizer, reserve 75.0 s",
+    "check_105.py rows (CPU)": "PASS: 5-gram rows exact from position 4, reserved rows rows-1-p before, all in range; heads 0-5 unchanged",
+    "prepare.py check": "check passed (prepare.check_submission, lifted without torch)",
+    "ruff": "All checks passed!"
+  },
+  "not_checked": "No device check: the device graph and host work are run 103's (same head count, rows and dimensions); only the multipliers of heads 6 and 7 differ."
+}

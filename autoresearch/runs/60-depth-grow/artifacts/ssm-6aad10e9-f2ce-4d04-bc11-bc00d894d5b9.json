@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-15T15:44:02.100Z",
+  "ExecutionElapsedTime": "PT0.031S",
+  "ExecutionEndDateTime": "2026-10-15T15:44:02.100Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "[rank50]:     if bad or e>bound:raise RuntimeError(f'Fixed native numerical bound failed: {name}: {rows[name]}')\n[rank50]: RuntimeError: Fixed native numerical bound failed: mix_fp32_dscale: {'relative_rms_error_worst_rank': 0.02761920355260372, 'bound': 0.0001, 'finite': True}\n[rank4]:     if bad or e>bound:raise RuntimeError(f'Fixed native numerical bound failed: {name}: {rows[name]}')\n[rank4]: RuntimeError: Fixed native numerical bound failed: mix_fp32_dscale: {'relative_rms_error_worst_rank': 0.02761920355260372, 'bound': 0.0001, 'finite': True}\n[rank9]:     if bad or e>bound:raise RuntimeError(f'Fixed native numerical bound failed: {name}: {rows[name]}')\n[rank9]: RuntimeError: Fixed native numerical bound failed: mix_fp32_dscale: {'relative_rms_error_worst_rank': 0.02761920355260372, 'bound': 0.0001, 'finite': True}\nOOMcount 0\n",
+  "StandardErrorContent": ""
+}

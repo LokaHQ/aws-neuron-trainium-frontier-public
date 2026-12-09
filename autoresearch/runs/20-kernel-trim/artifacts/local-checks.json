@@ -1,0 +1,41 @@
+{
+  "check_compact": {
+    "batches": 40,
+    "loader_identical": true,
+    "compact_map_valid": true,
+    "expand_max_abs_err": 0.0,
+    "overflow_falls_back": true
+  },
+  "unique_ids_per_rank_batch": {
+    "min": 3001,
+    "median": 4147,
+    "max": 4472,
+    "batches": 100,
+    "ranks": [
+      0,
+      17,
+      40,
+      63
+    ]
+  },
+  "device_check_emb": {
+    "tool": "support/device_check_emb.py, one LNC2 core",
+    "bitwise_equal_to_full_kernel": true,
+    "full_ms": 4.202,
+    "compact_plus_scatter_ms": 1.665
+  },
+  "production_kernel_profiles_ms": {
+    "fa_attn_bwd_pm2": 1.84,
+    "mlp8_fwd": 1.44,
+    "mlp8_bwd": 1.43,
+    "embedding_bwd8": 4.11,
+    "ropenorm_bwd2_pm": 0.84,
+    "lin8rope_fwd_pm": 0.75,
+    "fa_attn_fwd_pm": 0.67,
+    "mix_norm_bwd4": 0.64,
+    "lin8_bwd": 0.67,
+    "xsa_merge_bwd_pm": 0.85,
+    "norm_smear_bwd": 0.71
+  },
+  "passed": true
+}

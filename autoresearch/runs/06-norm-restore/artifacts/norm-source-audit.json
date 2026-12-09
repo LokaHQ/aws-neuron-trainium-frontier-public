@@ -1,0 +1,57 @@
+{
+  "idea_number": 3,
+  "state": "draft-not-registered-not-launched",
+  "prepared_at_utc": "2026-10-10T22:25:23.074406+00:00",
+  "next_run_prefix": "06",
+  "matched_control": "05-late-ema/probe-1800-01 after both scorers and verified local/UI handoff",
+  "working_parent_policy": "Keep01 unless05 passes declared criterion.06 must improve its matched05 control; if05fails,also dominate retained01 before provisional parent selection. A relative rescue that still loses to retained01 does not replace01.",
+  "mechanism": "After the same tail EMA blend,restore each selected matrix to the global Frobenius norm of its unaveraged final iterate. Sum squared norms of owned disjoint row shards across ranks,apply one FP32 scale per whole matrix,cast once to stored dtype,then gather. This preserves a global matrix norm,not independent per-shard norms.",
+  "hypothesis": "Averaging can contract parameter norms; restoring scale may preserve useful output/embedding magnitude while retaining averaged direction.",
+  "prediction": "Strictly lower BPB and no CORE decrease relative to completed05 at1800s,plus required retained-parent guard if05fails. Numeric thresholds are filled only from verified05evidence.",
+  "falsifier": "Quality criterion fails,zero/nonfinite/incorrect restoration or causality/checkpoint/scorer/budget/size gate fails. Tradeoffs inconclusive under unresolved joint scoring.",
+  "source": {
+    "url": "https://github.com/KellerJordan/modded-nanogpt/pull/360/files",
+    "commit": "4f5270e5753b432a10d012bef3b2c4ca2d933707",
+    "file_sha256": "c6da246b1d87a525c0130f212d40e9a32e7eba01738e97686011d0854dd6945a",
+    "lines": "3268\u20133269 and4911\u20134933 in pinned train_gpt.py",
+    "adaptation": "Same pre-ship Frobenius target and zero-current-norm rule. Use disjoint shard norm reduction and dynamic FP32 tensor ratios before gather; upstream computes full replicated norms after gather and uses Python-float ratios."
+  },
+  "intended_differences": "Only terminal norm restoration and its first-real-step exact-copy shape priming. Match05selectedgroups,EMAwindow/half-life/cadence/blend,15scheckpointreserve,source/inference except declared helper,seed42/full64-rankLNC2/batch16/global1048576/accum1/optimizer/data.",
+  "tier_seconds": 1800,
+  "horizons": {
+    "1800": {
+      "ema_start_seconds": 1620,
+      "ema_half_life_seconds": 36
+    },
+    "14400": {
+      "ema_start_seconds": 12960,
+      "ema_half_life_seconds": 288
+    }
+  },
+  "cost": {
+    "extra_terminal_collective": "One SUM all-reduce of four FP32 scalars (16-byte payload),before the two existing selected-group gathers",
+    "extra_compute": "Owned live and blended shard FP32 squared-norm reductions;FP32 rescaling and one dtype store",
+    "timing": "Additional first-step priming within existing5-boundary startup allowance; final transformation charged. Keep05reserve15s unchanged to isolate restoration; actual cost and budget verified before claiming result.",
+    "memory": "Reduction intermediates and shard products required;peak device memory unmeasured",
+    "wall_reserve": "Launch only if implementation/startup/1800s/both scorers/export/UI fit beforeOctober11 15:00UTC"
+  },
+  "parity_tolerances": {
+    "fp32_norm_relative": 2e-06,
+    "bf16_norm_relative": 0.005,
+    "prime": "Exact-copy CPU parameter equality",
+    "checkpoint": "Exact CPU logits after round trip",
+    "device": "No Neuron gradient/rank hashes or quality evidence yet"
+  },
+  "checks": "local-checks.json",
+  "pending_before_launch": [
+    "05bothscorers/checksumUIhandoffandcriterionreview",
+    "Create06canonicalsource/inference/support,sourcehashes,numericcriteria/falsifier/cost",
+    "RuncanonicalCPUchecks,requiredprojectchecks,verifiedstaging",
+    "Verifyfull6500corpus,mount,noactiveaccelerator,deadlinefeasibility"
+  ],
+  "helper_sha256": {
+    "norm_restore.py": "e557b81e7a2e334fae823c95ce065b4cfab751544820c35f8b0eee32a4c3c142",
+    "render_candidate.py": "443fe6f2f88ea65f5c45f52f7d03ce20ad749f52d0159e9fb659be6540d8f56e",
+    "check_draft.py": "05e440f13538dd92ea921474f6f58fb5cd3df7e7fa981a2d96274adc5ba59cf0"
+  }
+}

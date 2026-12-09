@@ -1,0 +1,17 @@
+{
+  "nki_version": "0.5.0+28631259367.ga768afa6",
+  "nc_matmul": "(dst, stationary, moving, is_stationary_onezero=False, is_moving_onezero=False, is_transpose=False, accumulate=None, tile_position=(), tile_size=(), perf_mode=<matmul_perf_mode.none: 'none'>, name=None)",
+  "activation": "(dst, op, data, bias=None, scale=1.0, reduce_op=None, reduce_res=None, reduce_cmd=<reduce_cmd.idle: 0>, name=None)",
+  "dma_copy": "(dst, src, priority=None, oob_mode=<oob_mode.error: 0>, dge_mode=<dge_mode.unknown: 0>, engine=<engine.unknown: 0>, name=None)",
+  "float8": "float8_e4m3",
+  "double_row": "matmul_perf_mode.double_row",
+  "ssm_command_id": "1425b82d-c623-4e0d-b95f-45728df3c4e1",
+  "inspected_at_utc": "2026-10-11T02:42:08.329860+00:00",
+  "device_work": false,
+  "source_urls": [
+    "https://awsdocs-neuron.readthedocs-hosted.com/en/v2.31.1/nki/api/generated/nki.isa.nc_matmul.html",
+    "https://awsdocs-neuron.readthedocs-hosted.com/en/v2.31.1/nki/api/generated/nki.language.float8_e4m3.html",
+    "https://awsdocs-neuron.readthedocs-hosted.com/en/v2.31.1/nki/guides/nki_simulator.html"
+  ],
+  "contract": "Trn2 FP8 double_row contraction128x2, stationary free128, moving free512, FP32 PSUM. First contraction overwrites, later tiles accumulate. LNC2grid2 preserved."
+}

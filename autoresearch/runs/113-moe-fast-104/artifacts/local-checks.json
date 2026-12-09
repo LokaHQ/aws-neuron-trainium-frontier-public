@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "source_sha256": "4626ac02b7729a48ba6787f76f3bc0be094fa8b3510203f79a439ba73f2325e6",
+  "checked_utc": "2026-10-27T10:26:29Z",
+  "environment": "server CPU (native venv, TORCH_DEVICE_BACKEND_AUTOLOAD=0), disposable fixtures; no device",
+  "checks": {
+    "check_optimizer104.py": "passed",
+    "check_moe104.py --worlds 4,8": "passed"
+  },
+  "artifacts": [
+    "cpu-optimizer-20261027-01.txt",
+    "cpu-moe-20261027-01.json"
+  ]
+}

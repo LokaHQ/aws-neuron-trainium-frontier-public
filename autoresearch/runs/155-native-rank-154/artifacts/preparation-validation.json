@@ -1,0 +1,43 @@
+{
+  "status": "PASS_PREPARATION_ONLY",
+  "validated_at": "2026-11-04T16:53:59.693056+00:00",
+  "run": "155-native-rank-154",
+  "source_sha256": "185c712a8ec819f2fc60bff34e79be0d67c22fce8c0a31381810dd9b26e819e6",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "authority": "CREATION ONLY; no155/156 launch, probe, queue, full run, push or submission",
+  "checks": {
+    "local_cpu": "PASS",
+    "make_lint": "PASS",
+    "make_check": "PASS",
+    "make_autoresearch_check": "PASS",
+    "organizer_package_check": "PASS",
+    "source_manifest": "PASS",
+    "server_copy_manifest": "PASS",
+    "report_links": "PASS",
+    "graph": "one planned entry, no metrics",
+    "layout_unchanged_sha256": "0d29f2bf1075c37d7552e54cb6e57493854f26e7b12c0120d1df12b9d01b5293"
+  },
+  "server_actions": "Copy/extract files, update only planned155/156 ledger records, verify hashes; no training/benchmark modules imported",
+  "current_source_executed_on_server": false,
+  "device_execution": false,
+  "probe_started": false,
+  "queue_created": false,
+  "production_checkpoint_created": false,
+  "submission_created": false,
+  "native_device_evidence": "NOT RUN",
+  "scores": {
+    "bpb": null,
+    "core": null
+  },
+  "browser_rendering": "Not retried after prior browser permission denial; graph/report source structure verified",
+  "server_global_ledger": "Preexisting legacy omissions left untouched; only155/156 planned records updated",
+  "server_handoff_sha256": "575512621966ce20f91bf7d1d353a68afc28f0ee9397fef55857187a769c3671",
+  "commands_ran_locally": [
+    "TORCH_DEVICE_BACKEND_AUTOLOAD=0 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python autoresearch/runs/155-native-rank-154/support/check_cpu.py",
+    "UV_CACHE_DIR=/tmp/frontier-uv-cache make autoresearch-check UV_RUN=\"uv run --locked --no-sync \"",
+    "UV_CACHE_DIR=/tmp/frontier-uv-cache uv run --locked --no-sync python prepare.py check --train-py autoresearch/runs/155-native-rank-154/train.py --inference-py autoresearch/runs/155-native-rank-154/inference.py --launch-command \"NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 autoresearch/runs/155-native-rank-154/train.py --device-type neuron --expected-world-size 64 --device-batch-size 16 --global-batch-tokens 1048576 --max-train-seconds 1800\"",
+    "python3 autoresearch/runner.py graph"
+  ],
+  "nki_simulator_evidence": "Prior3d57source CPU simulator reused by exact unchanged kernel AST proof; no new simulator/server run",
+  "zero_sample_ema": "Actual folded fallback branch fixed and directly checked; historical source/proofs retained"
+}

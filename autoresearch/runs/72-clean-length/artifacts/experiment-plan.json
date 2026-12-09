@@ -1,0 +1,70 @@
+{
+  "run_id": "72-clean-length",
+  "created_at_utc": "2026-10-16T13:14:20+00:00",
+  "phase": "predeclared",
+  "authorization": "the user explicitly requested creation and direct official submission of run72 on 2026-10-16; no server access until next Wednesday, no local device run.",
+  "control": {
+    "run_id": "62-data-select",
+    "source_sha256": "a69fcc0056f05a6b590b6655ccf282d7648fc2cccbd498dca091806e19808dd1",
+    "official_submission_id": "sub-04a4a74c"
+  },
+  "source_sha256": "77eec4a6d94ef9341f1ec49b2fcdc5a98cb3af9e2b3645c6b960e1af01db8d22",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "mechanism": "Run62 length selection and delayed textbook repeats, preceded by run63 structural junk checks; no educational/commercial keyword scoring.",
+  "selection": {
+    "min_words": 100,
+    "half_keep_below_words": 250,
+    "hash": "first BLAKE2b digest_size=1 byte <128",
+    "mean_word_length_inclusive": [
+      3,
+      10
+    ],
+    "min_fraction_words_with_letter": 0.8,
+    "min_english_stopword_occurrences": 2,
+    "max_ellipsis_line_fraction": 0.3,
+    "min_unique_nonempty_line_fraction": 0.7,
+    "textbook_repeat_delay_batches": 50
+  },
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "sequence_length": 1024,
+  "budget_seconds": 14400,
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "schedule": {
+    "warmup_steps": 20,
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "ema_start_fraction": 0.9,
+    "ema_half_life_fraction": 0.05,
+    "checkpoint_reserve_seconds": 90
+  },
+  "numerical_checks": "Unchanged parent guards, including update20 loss max7.5. Submission packager requires bitwise CPU training loss/gradients, FP32 scoring, causality/batch independence/state invariance and official worker metadata.",
+  "decision_criterion": "Both official BPB and CORE complete within organizer limits; lower official composite than sub-04a4a74c in the same snapshot. Report individual metric tradeoff; no parent promotion from loss alone.",
+  "costs": {
+    "allocation": "One organizer full-server four-hour execution",
+    "parameters": 35160327730,
+    "checkpoint_bytes_reference": 71921860960,
+    "host_ram_reference_gb": 344,
+    "selection_cpu_seconds": null,
+    "retention_on_corpus": null
+  },
+  "risks": [
+    "No new Trainium run or real-corpus scan available",
+    "Structural English-prose gate can discard valid math, code, multilingual or dialogue content",
+    "Unfiltered held-out BPB can worsen; lower selected training loss need not improve capability",
+    "Extra CPU document scans could reduce training throughput"
+  ],
+  "evidence_exclusions": "No CORE bundle, questions, answers, task identifiers or held-out documents used to design or tune selection."
+}

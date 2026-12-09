@@ -1,0 +1,45 @@
+{
+  "run_id": "140-scalarlr-119",
+  "attempt_id": "official-blind-01",
+  "source_sha256": "2ca515d8e3763d5969071771e4fef42d47a050711930b719e14e5d644f6ae41b",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "submission_id": "sub-e2fa2e01",
+  "status": "SCORED",
+  "status_note": "Official result reported by the collaborator from the portal.",
+  "reported_at_utc": "2026-10-31T11:23:01+00:00",
+  "authorization": "the collaborator, 2026-10-31: \"Sounds good. Go along with everything!\"; then \"Submitted 140, with id sub-e2fa2e01\".",
+  "provenance": "Submission ID as reported by the collaborator. The portal was not viewed from this server and the uploaded file's hash was not reported; the prepared archive below is the package built for the upload (checksum re-verified at recording).",
+  "archive": {
+    "path": "autoresearch/runs/140-scalarlr-119/artifacts/submission-20261031-03.zip",
+    "bytes": 159347,
+    "sha256": "a12e7ff4d11c134afb9a800af4feb0e647f13845a0b22beb3d43eca18a59cbdd"
+  },
+  "package_receipt": "autoresearch/runs/140-scalarlr-119/artifacts/local-checks-submission-20261031-03.json",
+  "queue_receipt": "autoresearch/runs/140-scalarlr-119/artifacts/queue-package-20261031-03.json",
+  "blind": true,
+  "configuration": "sub-38a38700's train.py (the maxcore-04 package) with SCALAR_LR 0.25 -> 0.125 (x0.5)",
+  "reference": {
+    "submission_id": "sub-38a38700",
+    "note": "same source except the declared change; its portal BPB is the comparison"
+  },
+  "decision_criteria": "against sub-38a38700's portal BPB: lower by >= 0.0008 positive; higher by >= 0.0008 negative; between inconclusive; board composite reported alongside",
+  "official_result": {
+    "val_bpb": 0.7155403390277907,
+    "core": 0.3383675119573062,
+    "composite_oct31_fit": 0.11303813311998469,
+    "reported_by": "the collaborator, 2026-11-01: \"sub-e2fa2e01 got val_bpb=0.7155403390277907 core=0.3383675119573062\"",
+    "recorded_at_utc": "2026-11-01T00:52:51+00:00",
+    "comparison": {
+      "reference": "sub-38a38700 (BPB 0.720008, CORE 0.341636, composite 0.112922)",
+      "delta_val_bpb": -0.004467729991065705,
+      "delta_core": -0.0032686976693057646,
+      "delta_composite_oct31_fit": 0.00011631226104868997,
+      "bpb_verdict": "positive",
+      "composite": "worse",
+      "note": "Predeclared BPB rule (+/-0.0008). Single-run CORE differences below ~0.012 are within noise. Composite fit: 0.97425493*BPB - 1.36721737*CORE - 0.12145863 (board API lastUpdated 2026-10-31T10:47:08Z)."
+    }
+  }
+}

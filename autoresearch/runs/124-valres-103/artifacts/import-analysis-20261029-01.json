@@ -1,0 +1,44 @@
+{
+  "run_id": "124-valres-103",
+  "imported_at_utc": "2026-10-29T19:19:58.594138+00:00",
+  "status": "inconclusive",
+  "decision": "reject",
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-vres-01",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-28T20:42:05.231898+00:00"
+      },
+      "results": {
+        "val_bpb": 0.8482584414709301,
+        "core": 0.1600887652456754
+      },
+      "evidence": [
+        "runs/124-valres-103/out/probe/probe-1800-vres-01/status.json",
+        "runs/124-valres-103/out/probe/probe-1800-vres-01/train.log",
+        "runs/124-valres-103/out/probe/probe-1800-vres-01/preflight.log",
+        "runs/124-valres-103/out/probe/probe-1800-vres-01/executed-control.sh",
+        "runs/124-valres-103/out/probe/probe-1800-vres-01/eval-public.log",
+        "runs/124-valres-103/out/probe/probe-1800-vres-01/core.json",
+        "runs/124-valres-103/out/probe/probe-1800-vres-01/core-provenance.json",
+        "runs/124-valres-103/out/probe/probe-1800-vres-01/core-status.json"
+      ],
+      "validation": {
+        "bundle_pin_matches": true,
+        "scorer_sources_match": true,
+        "core_tasks": 22,
+        "core_eval_seconds": 683.7454836630495,
+        "checkpoint_not_imported_by_user_order": true
+      }
+    }
+  ],
+  "selected_attempt": "probe-1800-vres-01",
+  "selection_rule": "Latest finished scored attempt; every prior attempt retained without choosing a different budget.",
+  "checkpoint_policy": "Excluded by the user on 2026-10-29; no checkpoint contents read or transferred.",
+  "execution_validation": "Imported and statically verified evidence; no new training, evaluation or hardware checks run.",
+  "source_sha256": "3e680a0a9be7e48cd242d6296e03dd6eec99c62d52bec11859571e1c0867ba8e",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+}

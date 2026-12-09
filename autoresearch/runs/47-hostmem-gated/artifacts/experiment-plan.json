@@ -1,0 +1,202 @@
+{
+ "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+ "training_shards": {
+  "first": 0,
+  "last": 6499,
+  "count": 6500,
+  "reduced_prefix_allowed": false
+ },
+ "evaluation_only_shards": {
+  "first": 6500,
+  "last": 6542
+ },
+ "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+ "seed": 42,
+ "world_size": 64,
+ "lnc": 2,
+ "sequence_length": 1024,
+ "step_ceiling": 1000000,
+ "schedule_policy": {
+  "warmup_steps": 20,
+  "warmup_policy": "Keep step based; do not scale peak learning rates.",
+  "cooldown_fraction": 0.5,
+  "cooldown_floor": 0.02,
+  "cooldown_levels": 32,
+  "momentum_levels": 8,
+  "momentum_warmup_steps": 240,
+  "momentum_tail_updates": 50,
+  "full_estimated_updates": null,
+  "step_ceiling_sufficient": true,
+  "full_estimate_basis": "42 plus 40's host-memory pipeline (cost measured by an unscored capture first); the fractional time schedule needs no update estimate."
+ },
+ "public_bpb": {
+  "tokens": 2097152,
+  "batch_size": 1,
+  "seq_len": 1024,
+  "timeout_seconds": 1200
+ },
+ "core": {
+  "tasks": 22,
+  "max_per_task": -1,
+  "timeout_seconds": 3600,
+  "setup_timeout_seconds": 3600,
+  "bundle_pin": "autoresearch/core-bundle.json"
+ },
+ "global_batch_tokens": 1048576,
+ "averaging": {
+  "groups": [
+   "transformer.wte.weight",
+   "lm_head.weight"
+  ],
+  "start_fraction": 0.9,
+  "half_life_fraction": 0.02,
+  "period_updates": 10,
+  "blend": 0.65,
+  "norm_restoration": true,
+  "ema_buffer_bytes_per_rank_est": 4194304,
+  "checkpoint_finalization_reserve_seconds": 15,
+  "extra_reserve_vs_parent_seconds": 0,
+  "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+  "extra_reserve_vs_retained01_seconds": 10
+ },
+ "norm_restoration": {
+  "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+  "groups": [
+   "transformer.wte.weight",
+   "lm_head.weight"
+  ],
+  "terminal_all_reduce_payload_bytes": 16,
+  "zero_current_norm": "leave unchanged",
+  "norm_ratio_dtype": "float32",
+  "whole_matrix_not_per_shard": true,
+  "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+  "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+ },
+ "horizon_mapping": {
+  "probe_seconds": 1800,
+  "full_seconds": 14400,
+  "depth": "unchanged across horizons"
+ },
+ "latest_launch_utc": "2026-10-16T06:00:00Z",
+ "instance_end": "Capacity block ends 2026-10-16T11:30Z; export required artifacts before 11:00Z",
+ "device_sharing": "Launch only with no train/eval/CORE process or frontier-* tmux session active, after a CLAIM line in /tmp/frontier-collaborator-coordination.txt",
+ "device_batch_size": 16,
+ "grad_accumulation": 1,
+ "run_id": "47-hostmem-gated",
+ "created_at_utc": "2026-10-13T23:40:54.511456+00:00",
+ "phase": "predeclared",
+ "source_sha256": "b84b569a90bb7321ff3d7d9bff265d428014311b3770d35a7026f050aa7503f2",
+ "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+ "execution_support_sha256": {
+  "run_control.sh": "0ae48ae20223488f258d6d864747b524fba22fc7cea043ddb1467341603ea42f",
+  "evaluate_core.sh": "fd9ef21b29e33ead03345325963d55b4973e81f38a4806f7601718e055eb09a0",
+  "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+  "check_candidate.py": "623889fd26d3d7eca9964944e4b39531c86c795e62371fdd58908d3ec3f231bf"
+ },
+ "control": {
+  "run_id": "46-hostmem-rows67m",
+  "attempt_id": "probe-1800-01",
+  "budget_seconds": 1800,
+  "source_sha256": "379e5ac66f5c4b5b385e7a5a39f23358ea03c77ab6e11699d781c6967e2b2b81",
+  "recorded": {
+   "val_bpb": 0.8190776159342931,
+   "core": 0.19210987331961915,
+   "optimizer_updates": 2121
+  },
+  "recorded_from": "48 ledger record (probe-1800-01); the exact parent: same backbone, rows, heads and pipeline without the gated residual"
+ },
+ "also_compare": {
+  "run_id": "42-width1536-fast",
+  "attempt_id": "probe-1800-02",
+  "budget_seconds": 1800,
+  "source_sha256": "280ede52ae8dd43cf69259a7a5f1354f2dc88e10f7078c24848a3355f6a00080",
+  "recorded": {
+   "val_bpb": 0.8146238187785995,
+   "core": 0.2036536855159647,
+   "optimizer_updates": 2483
+  },
+  "recorded_from": "42 ledger record (probe-1800-02): the same backbone without host memory"
+ },
+ "idea": {
+  "title": "Use the host memory through a gate and a projection, not only as added attention values",
+  "source": "49 showed that longer n-gram contexts add nothing over 48 at matched updates, so the way the memory enters the network is the next variable. 45 tested a gated projected residual on a 2.15B table with the value path removed and failed, but at that size most rows are frequent. With 67M rows per head most rows are rare and noisy, which is where a hidden-state-conditioned gate should matter (Engram, DeepSeek 2026). Nothing about the leader's method is public; this is one hypothesis."
+ },
+ "hypothesis": "Adding 45's gated projected residual (an identity-initialized key projection, a zero-initialized value projection, sigmoid gate from the hidden state, after block 2) on top of 48's value injection lowers the training loss below 48 at matched updates and improves BPB by at least 0.003, because the gate can suppress noisy rare-row vectors and give the memory a direct path into the residual stream.",
+ "purpose": "Screen a second way of using the memory; candidate component for a four-hour run. A 14400 s run needs a separate order.",
+ "precheck_capture": null,
+ "device_gates_before_probe": {
+  "stages": [
+   "CPU checks on the server",
+   "live screen on probe-1800-01"
+  ],
+  "update20_loss_max": 7.5,
+  "step_time": "median update 100-290 at most 0.90 s",
+  "finalization": "within 15 + 75 s"
+ },
+ "primary_criterion": {
+  "val_bpb_strict_upper_bound": 0.8160776159342931,
+  "core_inclusive_lower_bound": 0.18710987331961915,
+  "early_loss_update20_max": 7.5,
+  "requires_both_scorers": true,
+  "basis": "Against 48 probe-1800-01 (the exact parent): BPB at least 0.003 lower and CORE not below 48 minus 0.005, with a healthy start. 42 (0.814624 / 0.203654) is reported as a second comparison.",
+  "interpretation": "Single seed-42 probe; provisional. KEEP needs a fresh 14400 s run under a separate order."
+ },
+ "falsifier": "Update-20 loss above 7.5, the early screen failing, BPB not at least 0.003 below 48, CORE below 48 minus 0.005, median update above 0.90 s, or any corpus/evaluator/checkpoint/handoff failure.",
+ "parent_provenance": {
+  "selected_parent": "46-hostmem-rows67m",
+  "parent_attempt_id": "probe-1800-01",
+  "parent_source_sha256": "379e5ac66f5c4b5b385e7a5a39f23358ea03c77ab6e11699d781c6967e2b2b81",
+  "parent_inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "parent_handoff": "48 failed its own criterion; used as the exact source for a single declared change, not as a selected parent",
+  "source_lineage": "46-hostmem-rows67m plus 10 replacements in support/check_candidate.py CHANGES",
+  "selectable_as_parent": "Only by explicit decision."
+ },
+ "intended_differences": [
+  "ENGRAM_LAYERS (2,): one EngramGate module (key and value projections 1536 x 512, key projection identity-initialized on the first 512 rows, value projection zero-initialized (attempt 02)) add a gated memory residual after that block",
+  "the projections are AdamW parameters at lr 0.001 x dmodel scale, betas (0.9, 0.95), no weight decay (45's values)",
+  "48's value injection is kept"
+ ],
+ "numerical_changes": "New trainable parameters: 2 matrices of 1536 x 512 (1,572,864). The forward differs by the residual branch; the optimizer, host pipeline and schedule are 48's.",
+ "model_scale": {
+  "backbone_parameters": 802162226,
+  "host_memory_parameters": 34359738368,
+  "total_parameters": 35161900594
+ },
+ "costs": {
+  "host_ram": "~344 GB /dev/shm as 48",
+  "checkpoint": "71.9 GB as 48 plus 6.3 MB; reserve 15 + 75 s",
+  "device": "one extra compiled branch (two 1536 x 512 projections on 16K tokens); step time measured by the screen"
+ },
+ "attempts": [
+  {
+   "attempt": "probe-1800-01",
+   "status": "failed",
+   "detail": "artifacts/probe-1800-01-failure.json",
+   "source_sha256": "685ebf9ae31fe8ac452f83cd48ee31c484d3e13d43a2069ca9d0207b16b1a130"
+  },
+  {
+   "attempt": "probe-1800-02",
+   "status": "failed",
+   "detail": "artifacts/probe-1800-02-failure.json",
+   "source_sha256": "0632b0ff00aa1d3a5bd2c562780d05987000f93f3c3f1d39db89b7e50974090a"
+  },
+  {
+   "attempt": "probe-1800-03",
+   "status": "planned",
+   "change": "one gated branch after block 2 (was blocks 2 and 9); value projection zero-initialized",
+   "source_sha256": "b84b569a90bb7321ff3d7d9bff265d428014311b3770d35a7026f050aa7503f2"
+  }
+ ],
+ "unique_parameters": 35161900594,
+ "local_checks": "artifacts/local-checks.json",
+ "screen": {
+  "rule": "At update 1000 compare the mean logged loss over updates 600-1000 with 48's 2.9518. Stop the run (recorded as interrupted by its own rule) unless 50 is at least 0.005 lower; stop at once on a pipeline error or a median update above 0.90 s over updates 100-290.",
+  "reference_48_mean_loss": {
+   "300-600": 3.1403,
+   "600-1000": 2.9518,
+   "1000-1300": 2.8759
+  },
+  "screen_threshold_600_1000": 2.9468,
+  "why": "Loss gaps against 48 at matched updates and schedule decide whether a probe is worth finishing; they transfer to BPB only partly."
+ }
+}

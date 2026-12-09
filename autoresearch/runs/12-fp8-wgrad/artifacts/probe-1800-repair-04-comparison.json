@@ -1,0 +1,30 @@
+{
+  "candidate": "12-fp8-wgrad/probe-1800-repair-04",
+  "control": "06-norm-restore/probe-1800-01",
+  "quality": {
+    "val_bpb": {
+      "parent": 0.8412059308205347,
+      "candidate": 0.8459980411058925,
+      "delta": 0.0047921102853577535
+    },
+    "core": {
+      "parent": 0.18274235237076927,
+      "candidate": 0.16946375439469855,
+      "delta": -0.013278597976070727
+    }
+  },
+  "criterion_passed": false,
+  "selected_provisional_parent": "06-norm-restore",
+  "decision": "pending",
+  "full_validation_required": true,
+  "charged_tokens_per_second_parent": 4055535.7059614523,
+  "charged_tokens_per_second_candidate": 3392831.9139399375,
+  "throughput_relative_change": -0.16340721425467186,
+  "optimizer_updates": 5780,
+  "global_tokens_including_startup": 6060769280,
+  "limitations": [
+    "Single seed42 precision probe; no fullbudget/jointscore",
+    "Rankzero nativefixture is not64rankgradient/hash agreement orpeakmemory",
+    "Sampledstep and chargedclock estimates; no uninstrumentedwholestep speedproof"
+  ]
+}

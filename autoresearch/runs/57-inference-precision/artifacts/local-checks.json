@@ -1,0 +1,24 @@
+{
+  "scope": "CPU only; no Neuron device executed",
+  "source": {
+    "replacements": 2,
+    "train_sha256": "502d6b75f0a467ba341e4a23802e7446dbc8cd96661edfe79aabdd31032aac5b",
+    "parent_sha256": "379e5ac66f5c4b5b385e7a5a39f23358ea03c77ab6e11699d781c6967e2b2b81",
+    "inference_identical_to_46": true,
+    "eval_precision_mentions": 6
+  },
+  "tiny_model": {
+    "bf16": {
+      "bit_identical_to_46": true,
+      "max_abs_diff": 0.0
+    },
+    "head32": {
+      "bit_identical_to_46": true,
+      "max_abs_diff": 0.0
+    },
+    "fp32": {
+      "bit_identical_to_46": true,
+      "max_abs_diff": 0.0
+    }
+  }
+}

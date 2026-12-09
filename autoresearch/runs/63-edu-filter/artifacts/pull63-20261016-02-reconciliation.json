@@ -1,0 +1,40 @@
+{
+  "changes": [
+    {
+      "path": "train.py",
+      "previous_sha256": "02dd70f54830b1d80b3a569c5749efdf804829e4a71032bb386306fc06772272",
+      "local_sha256": "b705b8de5681310d63942383291ccf79f4cba31d3ef29abd16ce12a5c36de000"
+    },
+    {
+      "path": "report.md",
+      "previous_sha256": "626e0f53a3145c9af23178860b7570a0d7e81c12671ee9987075667bb68bcf47",
+      "local_sha256": "a20ff53d21e8d764401404b100253d4d760bec1f02b304b217af3883e38d9968"
+    },
+    {
+      "path": "support/check_candidate.py",
+      "previous_sha256": "a0820398c89c02b6814862f9c6375524f4d6f65f0166e18d00391bd758043910",
+      "local_sha256": "5bcdb1f3342ac9ef7532bb01d0613da205d5909d3d62a4e7b30e1c7a26552076"
+    }
+  ],
+  "provisional_ledger_preserved": "out/backup/pull63-20261016-02/local-before-reconciliation/local-provisional-ledger.json",
+  "source_and_inference_match_server": true,
+  "normalizations": [
+    "Replaced provisional local ledger with matching server63 row only; other run rows unchanged.",
+    "Clarified CPU checks use20480 sampled documents, not a full-corpus scan.",
+    "Annotated inherited plan fields without altering raw plan.",
+    "Normalized created_at_source to actual October16 server predeclaration timestamp."
+  ],
+  "not_performed": [
+    "No device job, submission or rerun of the server-only corpus checks."
+  ],
+  "verification": {
+    "report_links_checked": 6,
+    "required_project_checks": "make autoresearch-check (includes lint/check/baseline CPU): PASS",
+    "run63_static_submission_check": "PASS",
+    "source_and_inference_pin_match": "PASS",
+    "server_cpu_checks": "Retrieved; sampled-corpus/loader checks not rerun locally.",
+    "ui": "Rendered report and source hash inspected; linked bytes verified.",
+    "owned_tunnels_cleaned": 8,
+    "owned_http_pid_terminated": 2430405
+  }
+}

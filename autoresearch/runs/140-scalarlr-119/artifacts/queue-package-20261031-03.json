@@ -1,0 +1,58 @@
+{
+  "run_id": "140-scalarlr-119",
+  "source_sha256": "2ca515d8e3763d5969071771e4fef42d47a050711930b719e14e5d644f6ae41b",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "files": {
+    "train.py": {
+      "bytes": 748278,
+      "sha256": "2ca515d8e3763d5969071771e4fef42d47a050711930b719e14e5d644f6ae41b"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "label": "20261031-03",
+  "status": "submitted",
+  "prepared_at_utc": "2026-10-31T11:07:42+00:00",
+  "base_package": {
+    "path": "autoresearch/runs/119-autodata-103/artifacts/submission-20261029-05.zip",
+    "train_py_sha256": "3e43ad0925f0e46aec0ce2c3cc71f957c47781c7c848a2f87a935984cc7f0a6f",
+    "submission_id": "sub-38a38700"
+  },
+  "canonical_source_sha256": "3043f3ba32fa6c7c50736e829d6169195b95acfb6736e7199f5f9befb10a0d2c",
+  "source_changes": "sub-38a38700's train.py (the maxcore-04 package) with SCALAR_LR 0.25 -> 0.125 (x0.5)",
+  "checks": {
+    "package_checks": {
+      "receipt": "autoresearch/runs/140-scalarlr-119/artifacts/local-checks-submission-20261031-03.json",
+      "status": "passed",
+      "names": [
+        "base",
+        "diff",
+        "canonical",
+        "value",
+        "inference",
+        "upload_settings",
+        "prepare"
+      ]
+    }
+  },
+  "evidence": {
+    "blind": true,
+    "configuration_evidence": "sub-38a38700 (official BPB 0.720008, CORE 0.341636)",
+    "variant_evidence": "none on the device"
+  },
+  "limitations": [
+    "Blind: no device attempt of this source exists; it is sub-38a38700's upload (official BPB 0.720008, CORE 0.341636) with one constant changed.",
+    "Evidence for the step: the d22x recipe's scalar LR x0.5 (full-14400-d22x-04-01, with MATRIX_LR x0.75 and 22 blocks), never tested alone.",
+    "Model, checkpoint and inference are run 103's; run 103's four-hour checkpoint stands in for scorer compatibility, scoring time and stored data, as for sub-38a38700."
+  ],
+  "submission": "Submitted by the collaborator as sub-e2fa2e01 (2026-10-31).",
+  "archive": {
+    "path": "autoresearch/runs/140-scalarlr-119/artifacts/submission-20261031-03.zip",
+    "bytes": 159347,
+    "sha256": "a12e7ff4d11c134afb9a800af4feb0e647f13845a0b22beb3d43eca18a59cbdd"
+  }
+}

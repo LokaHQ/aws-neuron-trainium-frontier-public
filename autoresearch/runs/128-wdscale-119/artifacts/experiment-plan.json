@@ -1,0 +1,72 @@
+{
+  "run": "128-wdscale-119",
+  "declared_at_utc": "2026-10-29T14:01:00Z",
+  "authority": "the collaborator, 2026-10-29 (session chat), answering 'Can I start the weight-decay x0.5 run once the device frees up, and run the rest in order as results come in?': '1. Yes, you can.'; then, on basing the four-hour arms on maxcore02: 'Got it, let's do it like that.'",
+  "mechanism": "Anvil applies a decoupled, cautious matrix weight decay lr*WEIGHT_DECAY*w (masked where the momentum and the weight disagree in sign). At WEIGHT_DECAY 0.0299 and matrix LR 0.04375 the per-update decay at peak LR is ~1.3e-3: a timescale near 765 updates, about 4% of a four-hour run, before the mask. The AdamW timescale fit of Bergsma et al. (Power Lines, via a citing paper) gives ~15% of training at our ~40 tokens/parameter; Semenov et al. find smaller decay better for longer runs; decay acts late (its loss effect appears after ~80% of training), so only four-hour runs decide it. Literature report: reports/BPB CORE and training practices.md, item 1.",
+  "parent": {
+    "run": "119-autodata-103",
+    "train_py_sha256_prefix": "f0bf1ecf",
+    "configuration": "maxcore02 (package_119.MAXCORE02_ENV), the configuration of 119 full-14400-maxcore02-01 and blind sub-58984305",
+    "inference_py": "run 119's (run 103's), unchanged"
+  },
+  "source": {
+    "train_py_sha256": "2fe2ae2a293f290dfb25481b6fbb5f5406ac7c59e0e0c4eb1b530d0afb074b18",
+    "generator": "support/port128.py (1 anchored edit)"
+  },
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "local_checks": "support/check_128.py passed (artifacts/local-checks.json)",
+  "topology": "64 ranks, LNC2, device batch 16, 1,048,576-token updates, seed 42, prepare's reader, all 6,500 permitted shards verified",
+  "attempts": [
+    {
+      "label": "wd050",
+      "attempt": "full-14400-wd050-01",
+      "env": "R128_WD_MULT=0.5 + maxcore02 switches"
+    },
+    {
+      "label": "wd150",
+      "attempt": "full-14400-wd150-01",
+      "env": "R128_WD_MULT=1.5 + maxcore02 switches",
+      "condition": "only if wd050 is worse on BPB by at least 0.0008"
+    }
+  ],
+  "budget": "14400 s each, then both pinned scorers (support/run_full.sh LABEL WD_MULT)",
+  "control": {
+    "attempt": "119-autodata-103 full-14400-maxcore02-01",
+    "updates": 17971,
+    "val_bpb": 0.7195710836019442,
+    "core": 0.31653
+  },
+  "noise": "four-hour CORE binomial SE ~0.0063 (a change is real beyond ~+/-0.012); BPB between equivalent runs within ~0.0003",
+  "numerical_bounds": "unchanged from run 119/103; any non-finite loss stops the run",
+  "decision_criterion": {
+    "pass": "val BPB at least 0.0008 below the control's AND CORE not more than 0.006 below it",
+    "fail_worse": "BPB at least 0.0008 above the control's: run wd150",
+    "fail_flat": "within +/-0.0008: close the decay line"
+  },
+  "compliance": {
+    "large_tensors": "unchanged from run 119/103: hashed memory tables start at zero and change only through gradients of the model's own loss",
+    "remaining_checkpoint_bytes": "unchanged from run 103 (stored-data receipt of 103 full-14400-01)",
+    "fitted_values": "none",
+    "hyperparameters": "R128_WD_MULT 0.5 from the literature timescale argument; 1.5 as the symmetric follow-up",
+    "training_text": "prepare's reader over shards 00000-06499 with maxcore02's re-laid layouts of the same text, as 119 full-14400-maxcore02-01 (its first-365-shard audit passed: artifacts/audit-first-shards-maxcore02.json in run 119)"
+  },
+  "cost": "about 5 device-hours per attempt (14,400 s training, public BPB, CORE)",
+  "result": {
+    "full-14400-wd050-01": {
+      "status": "stopped",
+      "stopped_at_utc": "2026-10-29T14:29:13Z",
+      "phase": "training",
+      "exit_code": 1,
+      "last_logged_update": 1100,
+      "reason": "stopped by the ubuntu-ae session (SIGTERM to the training timeout wrapper), relaying the collaborator’s direct order in that session: 'stop run 128, this is our priority the maxcore-03'",
+      "checkpoint": null,
+      "losses": {
+        "10": 7.9765,
+        "100": 3.8954,
+        "300": 3.1487,
+        "500": 2.9952
+      },
+      "next": "relaunch under a new attempt identity (full-14400-wd050-02) when the collaborator orders it"
+    }
+  }
+}

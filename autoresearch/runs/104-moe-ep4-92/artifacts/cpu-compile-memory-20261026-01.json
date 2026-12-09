@@ -1,0 +1,19 @@
+{
+  "observed_at_utc": "2026-10-26T15:30:35.159288+00:00",
+  "passed": true,
+  "scope": "disposable CPU mocks only; no HBM measurements or device imports",
+  "command": "uv run --no-sync python autoresearch/runs/104-moe-ep4-92/support/check_compile_memory104.py",
+  "checks": [
+    "compile-only CLI",
+    "public API hook ordering",
+    "one original fence/boundary",
+    "exclusive evidence",
+    "original/telemetry exception preservation"
+  ],
+  "ruff": "passed for compile_memory104.py and check_compile_memory104.py",
+  "source_sha256": "45767c123c25a628b25654e0f9b551f91b472060b507fae891c88609f44e7c7f",
+  "support_sha256": {
+    "compile_memory104.py": "d3fa3db1225c61218d32d75e11e1f7032b98fa877c84e6293ed52527d2a9164a",
+    "check_compile_memory104.py": "8c0ae0186b9271bd56de176f54f1020040cc5ee4d6b78c5492668e94fe89ac38"
+  }
+}

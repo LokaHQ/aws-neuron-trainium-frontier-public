@@ -1,0 +1,11 @@
+{
+  "phase": "training",
+  "exit_code": 1,
+  "finished_at_utc": "2026-10-12T06:44:39.200685+00:00",
+  "stopped_by": "operator",
+  "stopped_at_utc": "2026-10-12T06:44:37Z",
+  "completed_updates": 1365,
+  "last_logged_step": 1360,
+  "checkpoint_produced": false,
+  "reason": "From update 5 the logged loss diverged from the architecturally identical control 25-depth16 (step 10: 9.9969 vs 8.2446; mean gap +0.107 nats over steps 800-1000) and stayed above the 9-block 06-norm-restore at matched steps (+0.091), while the same 23-proj-fused kernels track 06 at 9 blocks (step 10: 8.2342 vs 8.2351). The run could no longer meet its criterion, so it was stopped before any checkpoint to free the device for a defect diagnosis (support/device_check_depth16.py)."
+}

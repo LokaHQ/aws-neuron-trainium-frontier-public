@@ -1,0 +1,96 @@
+{
+  "run_id": "80-count-memory",
+  "created_at_utc": "2026-10-18T21:30:00+00:00",
+  "phase": "predeclared",
+  "authorization": "the user ordered on 2026-10-19 that the fix of the failed first attempt lives in run 80 itself. CPU work only; no server access. A new upload needs the user’s explicit order.",
+  "control": {
+    "run_id": "75-hostmem-4gram",
+    "source_sha256": "0a87bcc3393eac659da33c0036f63c081cc7848bfa0b4377d84cd5845185590a",
+    "official_submission": {
+      "sub-b34e061a-rq1": {
+        "val_bpb": 0.728845629920956,
+        "core": 0.30257993188009924,
+        "composite_at_2026-10-18T15:32Z": 0.3820442324169649,
+        "rank": 3
+      }
+    }
+  },
+  "source_sha256": "14a4c578e826565b7ba8ce1279a843939bd443210f5f925d98336362616fb978",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "packaged_source_sha256": "8c61b3ef3a2a40bacfc45a130627e9847eb3bdeabccd61cdf49d3aee3b6dbc2c",
+  "mechanism": "Run 75 plus an exact n-gram count memory. Three int32 tables (context orders 6, 12 and 24; 17,179,869,143 slots each, packed tag 13 | token 15 | count 3) are filled online by every rank from its own training batches, lock-free in shared memory. Each batch's contexts are looked up before the batch is inserted, so a lookup only sees earlier data. The looked-up (candidate token, count) selects a learned row of three extra host-memory heads (key = token * 8 + count, 64 values, the same host Adam pipeline); a miss reads zeros. Scoring reads the finished tables, which are int32 parameters of the checkpoint. Everything else is run 75's source. Revision (2026-10-19): Run 80's source with two edits. (1) The finalization reserve is 600 s (was 360 s). (2) save_checkpoint writes final.pt.partial and renames it to final.pt only after torch.save returns, so an interrupted save leaves no final.pt. Review qualification: interrupted serialization is plausible; the organizer checkpoint/logs were unavailable, so missing-record count, write rate, deadline or disk failure and completed training duration are unverified.",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "sequence_length": 1024,
+  "budget_seconds": 14400,
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "schedule": {
+    "warmup_steps": 20,
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "ema_start_fraction": 0.9,
+    "ema_half_life_fraction": 0.05,
+    "checkpoint_reserve_seconds": 615,
+    "note": "finalization reserve 15 s + 600 s (run 80: 375 s; run 75: 90 s); training ends at about 95.7% of the budget"
+  },
+  "evidence": {
+    "proxy": "Local 59M-parameter proxy, 150M training tokens, table from 64 other shards, public dev shard for measurement (untracked tmp/ directory): val BPB 1.2530 without memory; 1.2166 with five orders through the value embeddings (gain 0.0364); 1.2180 through the residual stream (0.0350); 1.2192 with orders 6,12,24 through both paths (0.0338, no step-time cost). A fixed post-hoc mixture of the same features gains 0.0452 on the held-out half of the dev shard.",
+    "not_measured": [
+      "CORE",
+      "step time and host CPU load on the trn2.48xlarge",
+      "gain on the 800M-parameter model at about 20B tokens"
+    ]
+  },
+  "decision_criterion": "A complete final.pt that loads, both official scores, and a lower official composite than sub-b34e061a-rq1 (run 75) in the same snapshot. A BPB gap under 0.0015 or a CORE gap under 0.0064 is within single-run noise.",
+  "costs": {
+    "allocation": "One organizer full-server four-hour execution",
+    "parameters": 86750266930,
+    "checkpoint_bytes_estimate": 278180954528,
+    "shared_memory_gb_estimate": "344 (host tables, as run 46) + 206 (count tables, allocated as filled)",
+    "count_table_bytes": 206158430208,
+    "finalization": "Approximately278GB to write, plus drain, EMA and table copies;600s host reserve plus15s checkpoint reserve. Organizer write throughput is unmeasured.",
+    "host_cpu": "observe about 5-7 ms per order per batch on one desktop core with 8 GB tables (loader thread); host update entries +37% (11 heads against 8); unmeasured on the server"
+  },
+  "risks": [
+    "No local Trainium run or organizer training log for this source; loader load, step time, host CPU and completed training duration remain unverified. The first attempt failed checkpoint validation.",
+    "The615s total reserve is an estimate. A slower disk, insufficient capacity or another interruption can still prevent a complete final.pt; atomic rename prevents publishing the partial write.",
+    "A longer reserve ends training earlier (about 95.7% of the budget instead of 97.4%), so the learning-rate multiplier at the stop is about 0.04 instead of 0.03 and about 2% fewer updates are run.",
+    "The 278 GB checkpoint has not been read back by the official scorers (BPB 20 min, CORE 60 min); cold page-cache reads may be slow.",
+    "Eligibility: a user-supplied relay of an AWS DM (2026-10-17, not independently verified) classifies corpus-derived context-to-next-token counts as stored data under the 1 GiB allowance even as parameters (see run 80's official-submission-20261018-01.json). The save fix does not change this; the checkpoint may be ruled ineligible once it loads."
+  ],
+  "evidence_exclusions": "No CORE bundle, questions, answers, task identifiers or held-out documents were used. The local proxy used only training shards and the public dev shard for measurement.",
+  "memory": {
+    "orders": [
+      6,
+      12,
+      24
+    ],
+    "slots_per_order": 17179869143,
+    "chunk_bits": 31,
+    "tags": 8191,
+    "seed": 80,
+    "learned_rows_per_head": 262144,
+    "injection": "value embeddings of layers 0-2 (unchanged host-memory path)"
+  },
+  "revision": "2026-10-19: the finalization fix after the first official attempt failed; the first plan is kept as experiment-plan-20261018-01.json",
+  "first_attempt": {
+    "official_submission": "sub-eaed3336",
+    "status": "FAILED",
+    "detail": "USER_CHECKPOINT_BAD_LAYOUT: final.pt must load with torch.load(weights_only=True): RuntimeError: PytorchStreamReader failed locating file data/124: file not found",
+    "canonical_source_sha256": "25b8b7c4dbfd516530a80c54ad9a5c5fd1c653abe99de7dd79815a3c0def54b1",
+    "packaged_source_sha256": "64a7c831c4f5f5cf95be95bdee1c90ad1febbf46213f9adb46059ca316134806",
+    "package": "artifacts/submission-20261018-01.zip"
+  }
+}

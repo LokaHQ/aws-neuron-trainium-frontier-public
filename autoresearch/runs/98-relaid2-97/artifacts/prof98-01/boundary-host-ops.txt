@@ -1,0 +1,60 @@
+# join: exec_id = (nrt_sequence_id mod 2**48) -1: 2272 of 2272 execs joined, 0 NEFFs with more than one cache key
+== ProfilerStep#301 window host [0,807.3] ms
+  prev device last exec end (device clock rel first exec): 60.93 ms before; first exec host launch at 40.51 ms
+      0.17 +  22.66  aten::copy_
+      7.36 +  15.43  aten::copy_
+     24.29 +   5.29  aten::to
+     24.29 +   5.28  aten::_to_copy
+     30.19 +   3.46  aten::to
+     30.19 +   3.46  aten::_to_copy
+     34.43 +   1.28  aten::to
+     34.44 +   1.27  aten::_to_copy
+     35.75 +   0.92  aten::to
+     35.75 +   0.91  aten::_to_copy
+     37.78 +   0.41  aten::to
+     37.78 +   0.41  aten::_to_copy
+     40.39 +   0.49  aten::zero_
+     41.99 +   4.30  Torch-Compiled Region: 0/0
+     43.51 +   1.27  aten::empty
+     46.93 +   7.05  _NormSmear
+     50.35 +   3.36  aten::empty_like
+     55.82 +   0.43  _MixNorm
+     56.34 +   3.97  _Fp8QkvRopePM
+     60.35 +   0.48  _FastAttentionPM
+     63.37 +   4.15  _Fp8QkvRopePM
+     63.52 +   3.78  aten::empty
+     67.58 +   0.41  _FastAttentionPM
+     68.82 +   5.24  _Fp8QkvRopeGatePM
+     74.46 +   0.45  _ProjAddNormMlp
+     75.38 +   4.64  _Fp8QkvRopeGatePM
+  -- last 150 ms of window:
+== ProfilerStep#302 window host [0,816.3] ms
+  prev device last exec end (device clock rel first exec): 44.92 ms before; first exec host launch at 21.85 ms
+      0.14 +  20.74  aten::copy_
+      6.64 +  14.21  aten::copy_
+     22.78 +   3.20  Torch-Compiled Region: 0/0
+     26.43 +   1.28  _NormSmear
+     28.13 +   4.25  _HashEmbeddingNki
+     28.16 +   4.12  aten::to
+     28.16 +   4.11  aten::_to_copy
+     35.06 +   3.41  _MixNorm
+     38.57 +   0.40  _Fp8QkvRopePM
+     40.92 +   4.71  _ProjAddNormMlp
+     46.13 +   1.54  _Fp8QkvRopeGatePM
+     48.09 +   3.70  _ProjAddNormMlp
+     52.41 +   1.43  _Fp8QkvRopeGatePM
+     54.29 +   0.41  _ProjAddNormMlp
+     55.08 +   4.49  _Fp8QkvRopeGatePM
+     55.11 +   3.16  aten::contiguous
+     55.16 +   3.04  aten::as_strided
+     60.03 +   0.45  _ProjAddNormMlp
+     60.85 +   4.42  _Fp8QkvRopeGatePM
+     67.26 +   0.60  _MixNorm
+     67.96 +   1.62  _Fp8QkvRopeGatePM
+     69.97 +   0.49  _ProjAddNormMlp
+     70.90 +   4.21  _Fp8QkvRopeGatePM
+     75.13 +   0.45  _FastAttentionPM
+     76.42 +   1.12  _Fp8QkvRopeGatePM
+     78.58 +   1.07  _Fp8QkvRopeGatePM
+  -- last 150 ms of window:
+

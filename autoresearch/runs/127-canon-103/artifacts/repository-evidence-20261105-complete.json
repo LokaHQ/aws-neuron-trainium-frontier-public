@@ -1,0 +1,30 @@
+{
+  "run_id": "127-canon-103",
+  "files": [
+    {
+      "path": "autoresearch/runs/127-canon-103/report.md",
+      "bytes": 2656,
+      "sha256": "8c6c45584a9a1e33eaeebe6d7d078899a50d3535f0bc12a42daccd8ad585274f"
+    }
+  ],
+  "local_only_profiling_files": [],
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "archive": {
+    "bytes": 1859,
+    "sha256": "c19eae26c6559a86c39e67c6c2e062441434b72134631583cc96f659168a38d3"
+  },
+  "parts": [
+    {
+      "name": "repository-evidence-20261105-complete.tar.gz.part-000",
+      "bytes": 1859,
+      "sha256": "c19eae26c6559a86c39e67c6c2e062441434b72134631583cc96f659168a38d3"
+    }
+  ],
+  "restore": "Concatenate parts in listed order, verify the concatenated SHA256, extract gzip tar, then verify each file against _repository-manifest.json.",
+  "raw_snapshot": {
+    "path": "autoresearch/runs/127-canon-103/out/import-20261105-complete/server-snapshot-20261105-complete.tar.gz",
+    "bytes": 2044,
+    "sha256": "0dd128163d16a934fcd68301650c90f5944c4be0f49d101fce582dcfd576e5a6",
+    "storage": "Local ignored output; complete source snapshot including large historical profiles."
+  }
+}

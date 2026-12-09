@@ -1,0 +1,1181 @@
+{
+  "run_id": "90-depth20-memroutes",
+  "files": [
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/train.py",
+      "bytes": 641321,
+      "sha256": "3ef16d950eecbed6acaca35122beda790e5bc1039d050a1622c0306d0c962af4"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/artifacts/experiment-plan.json",
+      "bytes": 4937,
+      "sha256": "2cc1ea5306dfbb659b8057076c377d125015341b7aa783f6e73a7ac60c8ef794"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/artifacts/local-checks.json",
+      "bytes": 756,
+      "sha256": "6e0dfb3adbf84ed4e5917e412b813cf7701bde017582c10594b71fd08e3bc2d3"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/artifacts/staged-files.json",
+      "bytes": 2136,
+      "sha256": "9c54297d6562fe95f76ad980d6bce017484547ee5c7fdb3aeb99bb88dbe71fef"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/support/check_same_as_probe.py",
+      "bytes": 3374,
+      "sha256": "20ef2747ad525338c195e8444fb593ad51f1e0621d1a2a299176243c6bbfa7d2"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/support/postprocess_profile.sh",
+      "bytes": 3985,
+      "sha256": "89a8a34eb6cb0a929d0ae28a3136516ba6cd7689022f524dcce70d9275d88437"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/support/check_mlp8m.py",
+      "bytes": 4883,
+      "sha256": "a164b0af5b1886a8251c8e1d419fd09fa24bf65058cd875f7d23071328ce6ac0"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/support/check_memgate.py",
+      "bytes": 4374,
+      "sha256": "3458afac13fc436f7f18dcb3c44e4b2368cd33b7e5ecbb72e09f743896c4701a"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/support/compare_probes.py",
+      "bytes": 2007,
+      "sha256": "fcfd10287aad0666ea7a03987f9cb1eeeff2953b7ad8728d93a30c4c3ba61d3b"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/support/check_90.py",
+      "bytes": 17899,
+      "sha256": "6ef148be3eee5c854fdf320803027c1cb6b9720c6918213f9eb31cdc2560bca4"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/support/remote.py",
+      "bytes": 5550,
+      "sha256": "0271e2986e45a5f1c8426288226f0b2802ad4d79dab2ca44177ec4dccf05e358"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/support/fp8_table_probe.py",
+      "bytes": 5018,
+      "sha256": "65af35de0009510d50fc17a741d8b49f896a761d66bf8ec89b6ea7d579380941"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/support/evaluate_core.sh",
+      "bytes": 3479,
+      "sha256": "b87c5152973f0ee943d862f0dbd08360202946fc338c67ce3d3cc4caffe48740"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/support/check_mixw.py",
+      "bytes": 4733,
+      "sha256": "d8965b7576a137566d375cf73ee334cf3328a15c4772efb6e23215b5cdba76e6"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/support/export_evidence.py",
+      "bytes": 3754,
+      "sha256": "a73bc794673cf60069e59aafc84a6f15bfd979d2053ff328760ba86182d4754d"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/support/probe90.sh",
+      "bytes": 5259,
+      "sha256": "43805cc0db619f94b1c31655f5b788038f5431bd2e22dd26faee7b8c3258befb"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/support/bench_ideas.py",
+      "bytes": 4606,
+      "sha256": "386faef64fcb7fbbbc288f1846bf4ddf34fe17fe1a73050b79ecab97803c005e"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/support/profile_wrapper.py",
+      "bytes": 8804,
+      "sha256": "5340ab6037baa621cdafaff1e776590b22063017b54e708d71af863daa51d008"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/support/run_control.sh",
+      "bytes": 7770,
+      "sha256": "35c4ace36b471ce0e64ba4d5118b470acfc471a488bf673b2400d8e9b8bbfadc"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/support/analyze_profile.py",
+      "bytes": 23754,
+      "sha256": "21a7c273c7eda0e0ce54e4a623ad273955e140e60da0273743e82071c0bdfef7"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/support/verify_corpus.py",
+      "bytes": 2618,
+      "sha256": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/support/check_hostmem90.py",
+      "bytes": 6369,
+      "sha256": "430eef3648ef6074df4d5e15eff43c9bc7bad0d8b8edb959f23363bc4ed7e4c2"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/preflight.log",
+      "bytes": 3417,
+      "sha256": "2f653b0dae6c523d0ba2167c20fd6e69247ebbab66dc717c2005d7d26becd025"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/core-provenance.json",
+      "bytes": 1522,
+      "sha256": "c09bcf748595584287236f69066097f6ad82c84621d6d7c097a3475a47192b3c"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/core-driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/train.log",
+      "bytes": 746322,
+      "sha256": "886a3f1994c02b705c757338c7a0b2d7135be5cbc0488ec44890e377a81c8e6f"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/core.json",
+      "bytes": 2046,
+      "sha256": "f04c1c666c4ca0166c1e716715d31ded7363a9176829846a0931f3727f2bfc3d"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/status.json",
+      "bytes": 101,
+      "sha256": "3fc92afdc087c389256456e446e041e2b0b1002394699ee5ca0e84dc605b9879"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/core.log",
+      "bytes": 80983,
+      "sha256": "8c85a2c9b2b413f9694ad5160b3701743d633bb9fb7ce1520e276be6bd480ad5"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/executed-control.sh",
+      "bytes": 7770,
+      "sha256": "35c4ace36b471ce0e64ba4d5118b470acfc471a488bf673b2400d8e9b8bbfadc"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/core-status.json",
+      "bytes": 101,
+      "sha256": "deaa48c2877916057edc501b2c2f5498e3cf066c85f929eaf7e978a446fbc783"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "2f5b0775d669d336b98bad9e978263aaeb5638f76f8c266586f5d9e70e69931e"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/eval-public.log",
+      "bytes": 2288,
+      "sha256": "ae482d660eccc9e39cd411686009dc06136f64c3e4cddc79045071cb205877f8"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/steps.log",
+      "bytes": 85604,
+      "sha256": "f1b5d2938dc25927f6b8bcbef1113388a7e61f6b7418b67cd0459c3da4e7d505"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "9fd097b99041a712e386ff9f2059ea6996692dbfff0ee156796891f7938b4986"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "0b2b7652d46fda0cf375dc349ea81b92f3ef8fc2db30173f11f84b4c2b065416"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-03/train.py",
+      "bytes": 640896,
+      "sha256": "86a2dcab10f1a4192db3fc2e5b44461928638d4df58f4b4a00aab75de0c15294"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-03/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-03/preflight.log",
+      "bytes": 1473,
+      "sha256": "d5547d03c76179a11acf41da28196314af3ab8dd532b8b576715efdf3d6c8499"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-03/status.txt",
+      "bytes": 35,
+      "sha256": "bc38d33c99bea609269dd99c3327b51d8cafd7dfadb5f0c8f567721242165a85"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-03/train.log",
+      "bytes": 226763,
+      "sha256": "4e74cf22b7bf0286e8412800ae71e0937b94247cbba7e98d8b7b295f29ac5eef"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-03/probe90.sh",
+      "bytes": 5259,
+      "sha256": "43805cc0db619f94b1c31655f5b788038f5431bd2e22dd26faee7b8c3258befb"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-03/analyze_profile.py",
+      "bytes": 23754,
+      "sha256": "21a7c273c7eda0e0ce54e4a623ad273955e140e60da0273743e82071c0bdfef7"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-03/expected-exit.txt",
+      "bytes": 55,
+      "sha256": "7a4552ee4325c1be50c39ae16d3d4da02a7b5df277a8994ef7c60bf8b58940a4"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-03/profile_wrapper.py",
+      "bytes": 8804,
+      "sha256": "5340ab6037baa621cdafaff1e776590b22063017b54e708d71af863daa51d008"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-03/data-verification.log",
+      "bytes": 666,
+      "sha256": "bc5514258f2a1b975af14f989322d646091e2231dedb4131dc51681d856a4a82"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-03/steps.log",
+      "bytes": 1490,
+      "sha256": "f6e4afb059e380478c07254b5171dd2aeb6f87abcf46814cfbbfdb3175af3936"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-03/postprocess.log",
+      "bytes": 8080,
+      "sha256": "d303c877accf0c5420c012f096c41b3f8b4b9926cb9d9e8d610aac26b1272550"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-03/training-finished.txt",
+      "bytes": 21,
+      "sha256": "2c99029294b7c8d53a5e5f58df4ab02303a1d0f7cc8134f55b994f6aabd21115"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-03/training-started.txt",
+      "bytes": 21,
+      "sha256": "b9dcbec8789db6c2855b8ad01201b90d8078381016140c6f0d0d18934e266c93"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-03/postprocess_profile.sh",
+      "bytes": 3985,
+      "sha256": "89a8a34eb6cb0a929d0ae28a3136516ba6cd7689022f524dcce70d9275d88437"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-03/analysis/explorer-version.txt",
+      "bytes": 89,
+      "sha256": "6b3f39e150c8e5ae03752f743066c078504f1ee4a5c15cfb353dba570a5a0e58"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-03/analysis/rank00-view.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-03/analysis/summary.json",
+      "bytes": 75478,
+      "sha256": "f93363e5c21f7dd6c72b0db0b4783d380e47be348739a78f97e83862fd348d92"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-03/analysis/update-times.txt",
+      "bytes": 362,
+      "sha256": "ad4e8e2c78e5b79d8aa8d41d4fbec6fc92b169aec096c1aa6e4e4800c3444242"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-03/analysis/timeline.txt",
+      "bytes": 65559,
+      "sha256": "813e4d9c704f76c309607ca376947d589489c94371fb57f7f7d4057e5103ffa2"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/attn-01/train.py",
+      "bytes": 606255,
+      "sha256": "90ede59bd662d918499afece6ef64a459d63a918bf0de216c0a4006c3fc445ae"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/attn-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/attn-01/preflight.log",
+      "bytes": 1429,
+      "sha256": "7ad2811819146623724e86f04a9fb8869dc4a8e7c00ab6532f6c22ade551615b"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/attn-01/status.txt",
+      "bytes": 35,
+      "sha256": "903532cdc5514054f378b470b61ae186b2b7a4e62d7c9647ea01e43c8d148d28"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/attn-01/train.log",
+      "bytes": 225686,
+      "sha256": "821dabf4194509f9ae2eee2366c63a901507763cc259c54c44f38701c3ae15ea"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/attn-01/probe90.sh",
+      "bytes": 5259,
+      "sha256": "43805cc0db619f94b1c31655f5b788038f5431bd2e22dd26faee7b8c3258befb"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/attn-01/analyze_profile.py",
+      "bytes": 23754,
+      "sha256": "21a7c273c7eda0e0ce54e4a623ad273955e140e60da0273743e82071c0bdfef7"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/attn-01/expected-exit.txt",
+      "bytes": 55,
+      "sha256": "7a4552ee4325c1be50c39ae16d3d4da02a7b5df277a8994ef7c60bf8b58940a4"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/attn-01/profile_wrapper.py",
+      "bytes": 8804,
+      "sha256": "5340ab6037baa621cdafaff1e776590b22063017b54e708d71af863daa51d008"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/attn-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "8e57c68247897b96a9f3bfcc44aa8f8bd000cc6fe5a580130228b90f75ddf801"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/attn-01/steps.log",
+      "bytes": 1490,
+      "sha256": "f6e4afb059e380478c07254b5171dd2aeb6f87abcf46814cfbbfdb3175af3936"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/attn-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "0498ede376c2b697884dbf19e07905363e11dac7fdb44629bc4b20fcb245a65f"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/attn-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "c3f138d0f9e0618436d64487b638cb3b0fee6a1ace773f93bd66155cabf51924"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/attn-01/postprocess_profile.sh",
+      "bytes": 3985,
+      "sha256": "89a8a34eb6cb0a929d0ae28a3136516ba6cd7689022f524dcce70d9275d88437"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/bounded-01/train.py",
+      "bytes": 605145,
+      "sha256": "d83772ae3f3dad31d1fdfb0686e45c315270bb2f0dea02ec0b22ed7c4d6711ee"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/bounded-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/bounded-01/preflight.log",
+      "bytes": 1444,
+      "sha256": "3a021fc5f68eeca59a2057ca4891db88a2546693b8bad71a3a6cd02f6199257e"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/bounded-01/status.txt",
+      "bytes": 37,
+      "sha256": "164e5764dcdd845ede3c67960eacdfeba1d49eea89c91cf7e71f45805b73d929"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/bounded-01/train.log",
+      "bytes": 136184,
+      "sha256": "394b496f8dcbc27e8be84eb4b5e8aff48bda17ac8ffd36aa79b0d16d2b6efd83"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/bounded-01/probe90.sh",
+      "bytes": 5259,
+      "sha256": "43805cc0db619f94b1c31655f5b788038f5431bd2e22dd26faee7b8c3258befb"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/bounded-01/analyze_profile.py",
+      "bytes": 23754,
+      "sha256": "21a7c273c7eda0e0ce54e4a623ad273955e140e60da0273743e82071c0bdfef7"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/bounded-01/profile_wrapper.py",
+      "bytes": 8804,
+      "sha256": "5340ab6037baa621cdafaff1e776590b22063017b54e708d71af863daa51d008"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/bounded-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "da43c4e85c71dc70c0eeb0bdbe0a374432dfcd661cc4a7c8bad72c45a42ed0eb"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/bounded-01/steps.log",
+      "bytes": 1022,
+      "sha256": "1cb1ffbf1bea12f2dcdb8ab33d7f31b541328a2d6fb7a15c6df9c0377a950905"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/bounded-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "4245feb6d864df3ccb0bfd86503de81d3efdcc12b0f1f8f0f0b4bd902da74439"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/bounded-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "3e45a32626fb50840c11bf3a6fa962c89b1f7a130888d49e17d3bae86e486425"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/bounded-01/postprocess_profile.sh",
+      "bytes": 3985,
+      "sha256": "89a8a34eb6cb0a929d0ae28a3136516ba6cd7689022f524dcce70d9275d88437"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/rows150-01/train.py",
+      "bytes": 606957,
+      "sha256": "2fc7c917394bcf7e5101a212f5505d9f8566194c2e82f2050debfee0eaf4a028"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/rows150-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/rows150-01/preflight.log",
+      "bytes": 1444,
+      "sha256": "0c624daa5519fcd8df511c85744f077914cdbb270fa10b614cc9d0dffa828765"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/rows150-01/status.txt",
+      "bytes": 35,
+      "sha256": "e57f2e1b92baf09242a2a317d3fc40dfe100a1e3befec7ec310d88f8fef0a6f6"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/rows150-01/train.log",
+      "bytes": 226345,
+      "sha256": "be86558ae8933969f7d56cd5f284e43a3f75e53b8bbf1cf4eee6df1e38d21299"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/rows150-01/probe90.sh",
+      "bytes": 5259,
+      "sha256": "43805cc0db619f94b1c31655f5b788038f5431bd2e22dd26faee7b8c3258befb"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/rows150-01/analyze_profile.py",
+      "bytes": 23754,
+      "sha256": "21a7c273c7eda0e0ce54e4a623ad273955e140e60da0273743e82071c0bdfef7"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/rows150-01/expected-exit.txt",
+      "bytes": 55,
+      "sha256": "7a4552ee4325c1be50c39ae16d3d4da02a7b5df277a8994ef7c60bf8b58940a4"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/rows150-01/profile_wrapper.py",
+      "bytes": 8804,
+      "sha256": "5340ab6037baa621cdafaff1e776590b22063017b54e708d71af863daa51d008"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/rows150-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "1ed378a83fb50aedbfd42edff87327d73ead7683cd0a9e7131169e5473d7ce46"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/rows150-01/steps.log",
+      "bytes": 1490,
+      "sha256": "f6e4afb059e380478c07254b5171dd2aeb6f87abcf46814cfbbfdb3175af3936"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/rows150-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "a419b0d4772d125d47b2c735dda066129466359d7360626fc40433d1a804a8ed"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/rows150-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "4761e06cb352b2b8d55ddd2ab94297915a1567574775e9201201bd6f47258732"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/rows150-01/postprocess_profile.sh",
+      "bytes": 3985,
+      "sha256": "89a8a34eb6cb0a929d0ae28a3136516ba6cd7689022f524dcce70d9275d88437"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/mlp-01/train.py",
+      "bytes": 606957,
+      "sha256": "2fc7c917394bcf7e5101a212f5505d9f8566194c2e82f2050debfee0eaf4a028"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/mlp-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/mlp-01/preflight.log",
+      "bytes": 1424,
+      "sha256": "57d2a04cdd5b47f0fc39b17dab3fe43c9e8ee4ee2a9cbc4494ce715be1f6cfaf"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/mlp-01/status.txt",
+      "bytes": 35,
+      "sha256": "0189a52b36c4de6f303a5e272910855f53428d2c88bff79fa9e84f36e706ab66"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/mlp-01/train.log",
+      "bytes": 235107,
+      "sha256": "6253fa235572b6b2a8d7afb07d0a6eb95a80353ea4ea3e96f3424aea62fe6f75"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/mlp-01/probe90.sh",
+      "bytes": 5259,
+      "sha256": "43805cc0db619f94b1c31655f5b788038f5431bd2e22dd26faee7b8c3258befb"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/mlp-01/analyze_profile.py",
+      "bytes": 23754,
+      "sha256": "21a7c273c7eda0e0ce54e4a623ad273955e140e60da0273743e82071c0bdfef7"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/mlp-01/expected-exit.txt",
+      "bytes": 55,
+      "sha256": "7a4552ee4325c1be50c39ae16d3d4da02a7b5df277a8994ef7c60bf8b58940a4"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/mlp-01/profile_wrapper.py",
+      "bytes": 8804,
+      "sha256": "5340ab6037baa621cdafaff1e776590b22063017b54e708d71af863daa51d008"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/mlp-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "bd7af6482f77ca3acc31d69e5f1ee95e09872250c49961ed64bc93d4fc11a548"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/mlp-01/steps.log",
+      "bytes": 1490,
+      "sha256": "f6e4afb059e380478c07254b5171dd2aeb6f87abcf46814cfbbfdb3175af3936"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/mlp-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "f1a62d40b2cf62b9987eaca2f83662b4f01f1da93943efa066ccc942f6b4a5d3"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/mlp-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "f6dc385cd0b7662d7cd37c4e0b09367149323e75f1ef7ef7135a8e756648b019"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/mlp-01/postprocess_profile.sh",
+      "bytes": 3985,
+      "sha256": "89a8a34eb6cb0a929d0ae28a3136516ba6cd7689022f524dcce70d9275d88437"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/bounded-02/train.py",
+      "bytes": 606255,
+      "sha256": "90ede59bd662d918499afece6ef64a459d63a918bf0de216c0a4006c3fc445ae"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/bounded-02/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/bounded-02/preflight.log",
+      "bytes": 1444,
+      "sha256": "e12d1714157e47e94a13805f02073c430040882e43880ec0f6c797d7885c9893"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/bounded-02/status.txt",
+      "bytes": 35,
+      "sha256": "b41cf03372a15adf03b096877a591c502b10ec02176a3a3b3aee2e72af100b3a"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/bounded-02/train.log",
+      "bytes": 226214,
+      "sha256": "b14b079c5374e3c8a46c3997da8655a13f9c7b8c7b06f57dffafa22852673028"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/bounded-02/probe90.sh",
+      "bytes": 5259,
+      "sha256": "43805cc0db619f94b1c31655f5b788038f5431bd2e22dd26faee7b8c3258befb"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/bounded-02/analyze_profile.py",
+      "bytes": 23754,
+      "sha256": "21a7c273c7eda0e0ce54e4a623ad273955e140e60da0273743e82071c0bdfef7"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/bounded-02/expected-exit.txt",
+      "bytes": 55,
+      "sha256": "7a4552ee4325c1be50c39ae16d3d4da02a7b5df277a8994ef7c60bf8b58940a4"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/bounded-02/profile_wrapper.py",
+      "bytes": 8804,
+      "sha256": "5340ab6037baa621cdafaff1e776590b22063017b54e708d71af863daa51d008"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/bounded-02/data-verification.log",
+      "bytes": 666,
+      "sha256": "2e071c896012067e29cc57059722b9b68b70e29ca29d3518554d4f87ab0caaf0"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/bounded-02/steps.log",
+      "bytes": 1490,
+      "sha256": "f6e4afb059e380478c07254b5171dd2aeb6f87abcf46814cfbbfdb3175af3936"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/bounded-02/training-finished.txt",
+      "bytes": 21,
+      "sha256": "9bdeea2bad0368252c606a72f988b98175d18b96db2a25299a574d3513e8e32e"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/bounded-02/training-started.txt",
+      "bytes": 21,
+      "sha256": "a83562cc894406e0f34dd76e96fc2b1e678a75125b95680786ffa420c1910ad0"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/bounded-02/postprocess_profile.sh",
+      "bytes": 3985,
+      "sha256": "89a8a34eb6cb0a929d0ae28a3136516ba6cd7689022f524dcce70d9275d88437"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/levers-01/train.py",
+      "bytes": 607043,
+      "sha256": "dd68c7a2e450ab2edbb459c674b0e52c5c71f9a5678d487121b477239da72eeb"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/levers-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/levers-01/preflight.log",
+      "bytes": 1452,
+      "sha256": "f66bec252d654b0728afa8350fa870e96f6463aac9cf07da5ae4595919beb404"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/levers-01/status.txt",
+      "bytes": 35,
+      "sha256": "a4b1863e8463ed324a6319d7081d1b77a2fbe546702964f1aa9f72f4a2bb290b"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/levers-01/train.log",
+      "bytes": 333215,
+      "sha256": "17fd720e1caeb4884ed0fa4cb02adfc247f2e4a2430c104af68f1a6115370c17"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/levers-01/probe90.sh",
+      "bytes": 5259,
+      "sha256": "43805cc0db619f94b1c31655f5b788038f5431bd2e22dd26faee7b8c3258befb"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/levers-01/analyze_profile.py",
+      "bytes": 23754,
+      "sha256": "21a7c273c7eda0e0ce54e4a623ad273955e140e60da0273743e82071c0bdfef7"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/levers-01/profile_wrapper.py",
+      "bytes": 8804,
+      "sha256": "5340ab6037baa621cdafaff1e776590b22063017b54e708d71af863daa51d008"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/levers-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "8e9ef89eefa3e46487c4942724c66f874e46b87c0127c75a405bd6571a793490"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/levers-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "2f0cc8b9657b9619ff5c9021cc97ff2c70d8528413215653d67f85fb8caebe21"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/levers-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "9e3c15ed79cc94098e481264869473cd18c00bcb2e37766a256be68cb9f17b7c"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/levers-01/postprocess_profile.sh",
+      "bytes": 3985,
+      "sha256": "89a8a34eb6cb0a929d0ae28a3136516ba6cd7689022f524dcce70d9275d88437"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/compact-01/train.py",
+      "bytes": 606957,
+      "sha256": "2fc7c917394bcf7e5101a212f5505d9f8566194c2e82f2050debfee0eaf4a028"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/compact-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/compact-01/preflight.log",
+      "bytes": 1444,
+      "sha256": "2fed81fdd98c36549dd54a75c07e8b716c069866519f798a5be0d81bc40b6f15"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/compact-01/status.txt",
+      "bytes": 35,
+      "sha256": "19fdc66117160a911ec3e70aa872fe0a4a4010ddbf616a95daefebd04ab71d1a"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/compact-01/train.log",
+      "bytes": 226043,
+      "sha256": "7fcba835e1862e5aa0acc89185df83c8a2a008996ba1a44b6184b1ead4264e17"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/compact-01/probe90.sh",
+      "bytes": 5259,
+      "sha256": "43805cc0db619f94b1c31655f5b788038f5431bd2e22dd26faee7b8c3258befb"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/compact-01/analyze_profile.py",
+      "bytes": 23754,
+      "sha256": "21a7c273c7eda0e0ce54e4a623ad273955e140e60da0273743e82071c0bdfef7"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/compact-01/expected-exit.txt",
+      "bytes": 55,
+      "sha256": "7a4552ee4325c1be50c39ae16d3d4da02a7b5df277a8994ef7c60bf8b58940a4"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/compact-01/profile_wrapper.py",
+      "bytes": 8804,
+      "sha256": "5340ab6037baa621cdafaff1e776590b22063017b54e708d71af863daa51d008"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/compact-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "5af7564f29116c000e2b49360d6200296bf0cecd56b70a857388981e51a7633c"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/compact-01/steps.log",
+      "bytes": 1490,
+      "sha256": "f6e4afb059e380478c07254b5171dd2aeb6f87abcf46814cfbbfdb3175af3936"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/compact-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "027c6bde6b8024377a2066dcd91a881ee01719a98be0e7c7d4f2823b17ecf306"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/compact-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "8c45261ed0063173c762d35b2289e7195304c66aeca94340bdfa388e3911ee73"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/compact-01/postprocess_profile.sh",
+      "bytes": 3985,
+      "sha256": "89a8a34eb6cb0a929d0ae28a3136516ba6cd7689022f524dcce70d9275d88437"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-02/train.py",
+      "bytes": 617713,
+      "sha256": "f06d6ca29fbc6e9692763a3c58414ee3da344aa78f9be9f29762a23cad8fb5e8"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-02/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-02/preflight.log",
+      "bytes": 1473,
+      "sha256": "7092d735de5375e22448924faec135c982c38394065a17855ae29c89ecf166bb"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-02/status.txt",
+      "bytes": 35,
+      "sha256": "55913ade1eb15e6ecaa0a10268ebe287bbbc632a4ffcb2492d08e202e630545d"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-02/train.log",
+      "bytes": 118085,
+      "sha256": "47dd220f9bb4661fae7898ece85bc464ef8dee4d8f5586376891254922328b2b"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-02/probe90.sh",
+      "bytes": 5259,
+      "sha256": "43805cc0db619f94b1c31655f5b788038f5431bd2e22dd26faee7b8c3258befb"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-02/analyze_profile.py",
+      "bytes": 23754,
+      "sha256": "21a7c273c7eda0e0ce54e4a623ad273955e140e60da0273743e82071c0bdfef7"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-02/profile_wrapper.py",
+      "bytes": 8804,
+      "sha256": "5340ab6037baa621cdafaff1e776590b22063017b54e708d71af863daa51d008"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-02/data-verification.log",
+      "bytes": 666,
+      "sha256": "d65e97cac63d5221ae82a0e08659a565761d4bd2b5e2bd06179adb321528093d"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-02/steps.log",
+      "bytes": 218,
+      "sha256": "7c0c106075864527c1111ccc108e540035ad9e0f932c8e1a74c4a5afd2bb42cc"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-02/training-finished.txt",
+      "bytes": 21,
+      "sha256": "1989bf127a8a4a347692412e83a446b27681e947365d0f01f938937d3a90a864"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-02/training-started.txt",
+      "bytes": 21,
+      "sha256": "4b498cf4c39d2015f1696799568bf63acdccf5757357ca730437725f6016f846"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-02/postprocess_profile.sh",
+      "bytes": 3985,
+      "sha256": "89a8a34eb6cb0a929d0ae28a3136516ba6cd7689022f524dcce70d9275d88437"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/levers-02/train.py",
+      "bytes": 608192,
+      "sha256": "9e42275448386319e4a9f535093d5e646ed78b44a303ef8689ef4fe2e9fc953d"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/levers-02/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/levers-02/preflight.log",
+      "bytes": 1471,
+      "sha256": "bcc57de666a748ce91c3e46254dc49b6dac1a562824683128038d0a0c7ceaa22"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/levers-02/status.txt",
+      "bytes": 35,
+      "sha256": "fefd5d9e80d2434055cae091fe51b4868c784fa98f8eb874795f021e215a314e"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/levers-02/train.log",
+      "bytes": 559339,
+      "sha256": "d277490674a923e7f3c801a1190a6c11088b4b96675ebebd2e8925ce9fbb0d93"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/levers-02/probe90.sh",
+      "bytes": 5259,
+      "sha256": "43805cc0db619f94b1c31655f5b788038f5431bd2e22dd26faee7b8c3258befb"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/levers-02/analyze_profile.py",
+      "bytes": 23754,
+      "sha256": "21a7c273c7eda0e0ce54e4a623ad273955e140e60da0273743e82071c0bdfef7"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/levers-02/profile_wrapper.py",
+      "bytes": 8804,
+      "sha256": "5340ab6037baa621cdafaff1e776590b22063017b54e708d71af863daa51d008"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/levers-02/data-verification.log",
+      "bytes": 666,
+      "sha256": "3a1f8986075909c184a017411979e629ec37d8f18ef406bf7663f0f409562128"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/levers-02/steps.log",
+      "bytes": 4,
+      "sha256": "82c1315e6c757f33c4a77ca58b2a184f5a88614470c05ec77f3d28918db6b8ae"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/levers-02/training-finished.txt",
+      "bytes": 21,
+      "sha256": "e59b173a34fe6d5f434363cf6bc606fa6e1b9af14ec2514df24437f12d454df3"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/levers-02/training-started.txt",
+      "bytes": 21,
+      "sha256": "5376ac1682f748af3ef4e8b8fb58b32f3f7ffcb4fb1e3934340fd5e49d082719"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/levers-02/postprocess_profile.sh",
+      "bytes": 3985,
+      "sha256": "89a8a34eb6cb0a929d0ae28a3136516ba6cd7689022f524dcce70d9275d88437"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/base-01/train.py",
+      "bytes": 568725,
+      "sha256": "bb6cda9ecd8bdd058a07844fb10186b5f9c9c4a307c36c5615ce3a9fa655edf2"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/base-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/base-01/preflight.log",
+      "bytes": 1328,
+      "sha256": "e35fc92c50f862d119bc173be57f29addcbefc6ed379827a98afc06a1b41864f"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/base-01/status.txt",
+      "bytes": 35,
+      "sha256": "e4dcbff714c1262fa5d91ef925f4750011a135f1408bfffedc5e82c241324560"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/base-01/train.log",
+      "bytes": 225509,
+      "sha256": "779c38cc494680ff3daf3769c98aa8093a44a0387be9cad31055127c76c8173f"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/base-01/probe90.sh",
+      "bytes": 5132,
+      "sha256": "8c4b19ef927e3486ebad84b79375119f3172a489d546b305b5c9728e09adb8bc"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/base-01/analyze_profile.py",
+      "bytes": 23754,
+      "sha256": "21a7c273c7eda0e0ce54e4a623ad273955e140e60da0273743e82071c0bdfef7"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/base-01/profile_wrapper.py",
+      "bytes": 8804,
+      "sha256": "5340ab6037baa621cdafaff1e776590b22063017b54e708d71af863daa51d008"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/base-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "d1b639bd13cd84822cd49b58e508e8e2e0c0400bc04b6102d8256b0a78617321"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/base-01/steps.log",
+      "bytes": 1490,
+      "sha256": "f6e4afb059e380478c07254b5171dd2aeb6f87abcf46814cfbbfdb3175af3936"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/base-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "7f8e514bf5ed0ed4d7decc54f1b47856e9cb6f99aab5e10ae6e5f8d8d2bd883a"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/base-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "ad55ee007bdf24a1af42dd129a09a1c033d7657a35d4d92e2d6116e8489e04c4"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/base-01/postprocess_profile.sh",
+      "bytes": 3985,
+      "sha256": "89a8a34eb6cb0a929d0ae28a3136516ba6cd7689022f524dcce70d9275d88437"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-01/train.py",
+      "bytes": 612519,
+      "sha256": "9224781d21fbfb559d80826178acdd107105d109c47d27eabe4eed7a831ca84f"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-01/preflight.log",
+      "bytes": 1473,
+      "sha256": "0c31387a94fdbfa3c35df45b4655fd080044e85695968a002c1f7d7d01eaf85c"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-01/status.txt",
+      "bytes": 35,
+      "sha256": "9cef29d1bee28b145b8b5a329b4d54960c176759556817ab147f0c9afc27b17d"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-01/train.log",
+      "bytes": 186258,
+      "sha256": "e28827c5dc6f562939836ea32cd889513c0842ad3a384f098fc78c93aa25ccaf"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-01/probe90.sh",
+      "bytes": 5259,
+      "sha256": "43805cc0db619f94b1c31655f5b788038f5431bd2e22dd26faee7b8c3258befb"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-01/analyze_profile.py",
+      "bytes": 23754,
+      "sha256": "21a7c273c7eda0e0ce54e4a623ad273955e140e60da0273743e82071c0bdfef7"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-01/profile_wrapper.py",
+      "bytes": 8804,
+      "sha256": "5340ab6037baa621cdafaff1e776590b22063017b54e708d71af863daa51d008"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "bce39d55e4c7e805fd6789d816135d40bf79e3b6d2e0fbae69a8091b7f8983f0"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-01/steps.log",
+      "bytes": 10,
+      "sha256": "026d8ad3dfa1f2aa9da7964947ddedd4e83c6fc008206ebf898699dea80f9804"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "0998751a7867e26f63d91eeb8935cf62b660e7f8605103be69ffbbc05ef90681"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "09ef24399c06cf2a077490518ad0e2bad1846b2ccef0f5ccc06cdba994a1a760"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-01/postprocess_profile.sh",
+      "bytes": 3985,
+      "sha256": "89a8a34eb6cb0a929d0ae28a3136516ba6cd7689022f524dcce70d9275d88437"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/head-01/train.py",
+      "bytes": 606957,
+      "sha256": "2fc7c917394bcf7e5101a212f5505d9f8566194c2e82f2050debfee0eaf4a028"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/head-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/head-01/preflight.log",
+      "bytes": 1429,
+      "sha256": "dd89eadee7edf05d901404f98940a792976919e16bb07a65d0e211a9f094514a"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/head-01/status.txt",
+      "bytes": 35,
+      "sha256": "23cfd3d56d6cd7df697316e1b0c236b58ad086ca2d7b28d338464603af7f842b"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/head-01/train.log",
+      "bytes": 225677,
+      "sha256": "646db877e323e46aa6570ed4e7251677632186539b956af7f29111d0ab4ec97c"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/head-01/probe90.sh",
+      "bytes": 5259,
+      "sha256": "43805cc0db619f94b1c31655f5b788038f5431bd2e22dd26faee7b8c3258befb"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/head-01/analyze_profile.py",
+      "bytes": 23754,
+      "sha256": "21a7c273c7eda0e0ce54e4a623ad273955e140e60da0273743e82071c0bdfef7"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/head-01/expected-exit.txt",
+      "bytes": 55,
+      "sha256": "7a4552ee4325c1be50c39ae16d3d4da02a7b5df277a8994ef7c60bf8b58940a4"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/head-01/profile_wrapper.py",
+      "bytes": 8804,
+      "sha256": "5340ab6037baa621cdafaff1e776590b22063017b54e708d71af863daa51d008"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/head-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "c4207939f0767af0d0dd2878f318f89ba45f1d58bede18ffec6724326ad4ef41"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/head-01/steps.log",
+      "bytes": 1490,
+      "sha256": "f6e4afb059e380478c07254b5171dd2aeb6f87abcf46814cfbbfdb3175af3936"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/head-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "a60c227c7dca77908c97b7afbfaeadfa67f417899acd8c6ac961c33637815155"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/head-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "a6ce25034118ca6303a11c0b352b0a86a50b57797bc54ff9a16d380078817b8c"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/head-01/postprocess_profile.sh",
+      "bytes": 3985,
+      "sha256": "89a8a34eb6cb0a929d0ae28a3136516ba6cd7689022f524dcce70d9275d88437"
+    }
+  ],
+  "local_only_profiling_files": [
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-03/profile/rank00/profile-window.json",
+      "bytes": 23771,
+      "sha256": "d2c157e42b968c7e4e694dd7906c67f2d36ba333c82915f15412f2c7723ee9e7"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-03/profile/rank00/i-077b9b01b63c9ecae_pid_1050076/1792718358363106743/ntrace.pb",
+      "bytes": 47957354,
+      "sha256": "f8b1d815fa02f3089196f5d3a7e996dc818ca3b8e902f8e8b6021dd4066ddeac"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-03/profile/rank00/i-077b9b01b63c9ecae_pid_1050076/1792718358363106743/cpu_util.pb",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-03/profile/rank00/i-077b9b01b63c9ecae_pid_1050076/1792718358363106743/key_averages.txt",
+      "bytes": 11957,
+      "sha256": "5816a226d0450c8fb7e98a9fbd77e7d23ef8b169678fb9d35b1f91a344a2095f"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-03/profile/rank00/i-077b9b01b63c9ecae_pid_1050076/1792718358363106743/host_mem.pb",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-03/profile/rank00/i-077b9b01b63c9ecae_pid_1050076/1792718358363106743/trace.json",
+      "bytes": 28004075,
+      "sha256": "4e3b6f73bbbad16cb2e1a286b9bcfff1ebc35001f09ff68854ec1b46a711081e"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-03/profile/rank00/i-077b9b01b63c9ecae_pid_1050076/1792718358363106743/trace_info.pb",
+      "bytes": 9025,
+      "sha256": "ccc1a068ef244fbcdb415cb242172a23c69205d7945774ff378debb114fe1018"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-02/profile/rank00/profile-window.json",
+      "bytes": 4846,
+      "sha256": "9cdefab936e11efa105348a6b177f13ca19d46d74e25d9cf4c39f8a7c5289b75"
+    },
+    {
+      "path": "autoresearch/runs/90-depth20-memroutes/out/short/ideas-03/analysis/rank00-sys.json",
+      "bytes": 235118558,
+      "sha256": "ed325830fe052747765128a4dc1142680eba271287759540a773e6e4de4f351b"
+    }
+  ],
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "archive": {
+    "bytes": 3028967,
+    "sha256": "29b0803fe6a4191a6a26796b928719d3ce48431041391625ce1bd5fd2618e18d"
+  },
+  "parts": [
+    {
+      "name": "repository-evidence-20261101-01.tar.gz.part-000",
+      "bytes": 1000000,
+      "sha256": "b40580cb80d77336dfe4e9e9c193b3d4335f6378be9ba7d4979390d00193a559"
+    },
+    {
+      "name": "repository-evidence-20261101-01.tar.gz.part-001",
+      "bytes": 1000000,
+      "sha256": "02b1a9bf631853406ce9912a67e8b10ed28188695317ad70c37fd5a8acd8f777"
+    },
+    {
+      "name": "repository-evidence-20261101-01.tar.gz.part-002",
+      "bytes": 1000000,
+      "sha256": "a764f0953f32bb0d77a4cb2adf187b119ed5c18fe29bb9c051aacfbd2489cb69"
+    },
+    {
+      "name": "repository-evidence-20261101-01.tar.gz.part-003",
+      "bytes": 28967,
+      "sha256": "a43a2536ef7062b82c282e22edc57ccdd2b62fadf6978f2c4cde663a18ceb0ed"
+    }
+  ],
+  "restore": "Concatenate parts in listed order, verify the concatenated SHA256, extract gzip tar, then verify each file against _repository-manifest.json.",
+  "raw_snapshot": {
+    "path": "autoresearch/runs/90-depth20-memroutes/out/import-20261101-01/server-snapshot-20261101-01.tar.gz",
+    "bytes": 39803362,
+    "sha256": "415932e858900e9f573f206c7ed46eaa18e5a5d3ca64609fe54e8fa46a969d81",
+    "storage": "Local ignored output; complete source snapshot including large historical profiles."
+  }
+}

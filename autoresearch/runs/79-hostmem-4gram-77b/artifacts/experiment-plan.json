@@ -1,0 +1,104 @@
+{
+  "run_id": "79-hostmem-4gram-77b",
+  "created_at_utc": "2026-10-17T20:30:00+00:00",
+  "phase": "predeclared",
+  "authorization": "the user asked on 2026-10-17 for a run 75 based experiment with a larger parameter count, numbered 79, to submit on the leaderboard. CPU work only; no server access and no submission by Claude. The upload needs the user’s explicit order.",
+  "control": {
+    "run_id": "75-hostmem-4gram",
+    "source_sha256": "0a87bcc3393eac659da33c0036f63c081cc7848bfa0b4377d84cd5845185590a",
+    "official_submission": {
+      "sub-b34e061a-rq1": {
+        "val_bpb": 0.728845629920956,
+        "core": 0.30257993188009924,
+        "composite_at_2026-10-17T18:13Z": 0.4670355597523799
+      }
+    },
+    "parent_run": "62-data-select",
+    "parent_source_sha256": "a69fcc0056f05a6b590b6655ccf282d7648fc2cccbd498dca091806e19808dd1",
+    "parent_official_submission": {
+      "sub-04a4a74c": {
+        "val_bpb": 0.7315859086986743,
+        "core": 0.28987338478177016
+      }
+    }
+  },
+  "source_sha256": "1b083c5d5406903a4eb79fd0a977e43089e2a7635bf73ef2ff9f090d4dcd591c",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "d7bc442fc37951ef57a279c556f59a815a88a5ddcabbf0f1fc3a614181f6c400",
+  "mechanism": "Run 75's head orders (2,2,4,4,3,3,3,3) on run 62 with run 55's table size: 149,118,000 rows per head (prime 149,117,959, fresh random.Random(79) multipliers), 8 heads x 64 values = 76,348,416,000 table parameters, 77,149,005,362 in total, finalization reserve 200 s. The hash function, document selection, schedule, optimizer and inference are run 62's.",
+  "selection": {
+    "min_words": 100,
+    "half_keep_below_words": 250,
+    "hash": "first BLAKE2b digest_size=1 byte <128",
+    "textbook_repeat_delay_batches": 50,
+    "unchanged_from": "62-data-select"
+  },
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "sequence_length": 1024,
+  "budget_seconds": 14400,
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "schedule": {
+    "warmup_steps": 20,
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "ema_start_fraction": 0.9,
+    "ema_half_life_fraction": 0.05,
+    "checkpoint_reserve_seconds": 90
+  },
+  "numerical_checks": "Unchanged parent guards, including update20 loss max7.5. Submission packager requires bitwise CPU training loss/gradients, FP32 scoring, causality/batch independence/state invariance and official worker metadata.",
+  "decision_criterion": "Both official BPB and CORE complete within organizer limits; a lower official composite than sub-b34e061a-rq1 (run 75) in the same leaderboard snapshot, with the individual BPB and CORE tradeoff reported. A CORE gap under 0.0064 or a BPB gap under 0.0015 is within single-run noise and is not a win by itself.",
+  "costs": {
+    "allocation": "One organizer full-server four-hour execution",
+    "parameters": 77149005362,
+    "checkpoint_bytes_reference": 155899216224,
+    "host_ram_reference_gb": 763,
+    "reference_run": "55-hostmem-77b: same table size, 14,373.5 s charged of 14,400, BPB scoring 196 s, CORE 728 s, startup estimate 455 s",
+    "selection_cpu_seconds": null,
+    "retention_on_corpus": null
+  },
+  "risks": [
+    "No Trainium run of this exact source; the table size and finalization reserve were exercised by run 55 only with bigram/trigram heads",
+    "Run 55 doubled the rows of bigram and trigram heads and gained nothing measurable (BPB +0.0007, CORE -0.0059, inside the single-run noise); the same may hold for 4-gram heads, so the expected gain over run 75 is small",
+    "Unique rows per global step are 5.96M and 5.87M on two measured steps (shard 100 tokens, CPU hashing of the exact source) against run 62's 4.91M and 4.81M, about 21% more owner-update work. Run 75 has the same orders and completed officially; the table size itself does not change per-step work (run 55 vs run 46 median update 0.75 s vs 0.76 s)",
+    "A 156 GB checkpoint and 763 GB of /dev/shm are required on the organizer host; leaderboard entries with 255-310 GB checkpoints suggest this is available but it is not confirmed",
+    "Official CORE noise between identical run 62 submissions was 0.0064, so a CORE difference below that is not evidence"
+  ],
+  "evidence_exclusions": "No CORE bundle, questions, answers, task identifiers or held-out documents used to design or tune selection or heads. The local proxy analyses in an untracked directory used only training shards and the public dev shard for measurement.",
+  "memory": {
+    "orders": [
+      2,
+      2,
+      4,
+      4,
+      3,
+      3,
+      3,
+      3
+    ],
+    "rows_per_head": 149118000,
+    "prime": 149117959,
+    "dimension": 64,
+    "table_parameters": 76348416000,
+    "total_parameters_reference": 77149005362,
+    "host_shm_gb_reference": 763,
+    "checkpoint_bytes_reference": 155899216224
+  },
+  "execution_support_sha256": {
+    "render_candidate.py": "74cc164290b660a82929d864bb37c8d7e093f5d89c3229e3891cf4abeeff4d95",
+    "check_candidate.py": "415936fcef927396c4ffaf890a2f9030a692386bfe1835941fb893e6b8912626",
+    "prepare_submission.py": "d7bc442fc37951ef57a279c556f59a815a88a5ddcabbf0f1fc3a614181f6c400",
+    "build_queue_package.py": "03bb6f82dc9e4bb1a17233c000ee95b92e88c121f4b6ae4ed635f08bc27495a8"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "run_id": "90-depth20-memroutes",
+  "imported_at_utc": "2026-11-01T01:52:12.468115+00:00",
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "attempts": [
+    {
+      "attempt_id": "full-14400-01",
+      "stage": "full",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-23T05:58:53.165923+00:00"
+      },
+      "source_sha256": "3ef16d950eecbed6acaca35122beda790e5bc1039d050a1622c0306d0c962af4",
+      "step_boundaries": 16119,
+      "training_started_at_utc": "2026-10-23T01:30:05Z",
+      "training_finished_at_utc": "2026-10-23T05:36:48Z",
+      "results": {
+        "val_bpb": 0.7210942981928846,
+        "core": 0.2865932487567132
+      },
+      "validation": {
+        "both_pinned_scorers_verified": true,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {
+        "hostmem": "8 x 149118000x64 host tables (76348.4M parameters), 16119 updates",
+        "late_ema": "samples=140 start_fraction=0.9 half_life_fraction=0.02 period=10 blend=0.65",
+        "checkpoint_path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/final.pt",
+        "training_seconds": "14213.2",
+        "budget_seconds": "14400",
+        "target_steps": "1000000",
+        "max_train_seconds": "14400",
+        "startup_allowance_est": "444.3",
+        "charged_seconds_est": "14350.2",
+        "over_budget": "False",
+        "total_seconds": "14598.0",
+        "num_steps": "16119",
+        "world_size": "64",
+        "lnc": "2",
+        "seq_len": "1024",
+        "xsa_last_n": "3",
+        "bigram_vocab_dim": "3072x128",
+        "ngram_tables": "2 hashed bigram tables on layers 0-2",
+        "compiled": "False"
+      },
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/preflight.log",
+          "local_path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/preflight.log",
+          "bytes": 3417,
+          "sha256": "2f653b0dae6c523d0ba2167c20fd6e69247ebbab66dc717c2005d7d26becd025"
+        },
+        {
+          "path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/core-provenance.json",
+          "local_path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/core-provenance.json",
+          "bytes": 1522,
+          "sha256": "c09bcf748595584287236f69066097f6ad82c84621d6d7c097a3475a47192b3c"
+        },
+        {
+          "path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/train.log",
+          "local_path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/train.log",
+          "bytes": 746322,
+          "sha256": "886a3f1994c02b705c757338c7a0b2d7135be5cbc0488ec44890e377a81c8e6f"
+        },
+        {
+          "path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/core.json",
+          "local_path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/core.json",
+          "bytes": 2046,
+          "sha256": "f04c1c666c4ca0166c1e716715d31ded7363a9176829846a0931f3727f2bfc3d"
+        },
+        {
+          "path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/status.json",
+          "local_path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/status.json",
+          "bytes": 101,
+          "sha256": "3fc92afdc087c389256456e446e041e2b0b1002394699ee5ca0e84dc605b9879"
+        },
+        {
+          "path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/executed-control.sh",
+          "local_path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/executed-control.sh",
+          "bytes": 7770,
+          "sha256": "35c4ace36b471ce0e64ba4d5118b470acfc471a488bf673b2400d8e9b8bbfadc"
+        },
+        {
+          "path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/core-status.json",
+          "local_path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/core-status.json",
+          "bytes": 101,
+          "sha256": "deaa48c2877916057edc501b2c2f5498e3cf066c85f929eaf7e978a446fbc783"
+        },
+        {
+          "path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/eval-public.log",
+          "local_path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/eval-public.log",
+          "bytes": 2288,
+          "sha256": "ae482d660eccc9e39cd411686009dc06136f64c3e4cddc79045071cb205877f8"
+        },
+        {
+          "path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/steps.log",
+          "local_path": "autoresearch/runs/90-depth20-memroutes/out/full/full-14400-01/steps.log",
+          "bytes": 85604,
+          "sha256": "f1b5d2938dc25927f6b8bcbef1113388a7e61f6b7418b67cd0459c3da4e7d505"
+        }
+      ]
+    }
+  ],
+  "canonical_source_sha256": "3ef16d950eecbed6acaca35122beda790e5bc1039d050a1622c0306d0c962af4",
+  "selection_rule": "Latest finished complete paired pinned-scorer attempt per budget; incomplete and seed43 attempts are retained without selection.",
+  "execution": "No training or evaluation was launched during this handoff."
+}

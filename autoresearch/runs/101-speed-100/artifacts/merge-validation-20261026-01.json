@@ -1,0 +1,15 @@
+{
+  "scope": "Run100/101 result records and October26 top-three campaign direction; source/support and historical official receipts retained.",
+  "checks": {
+    "make_lint": "PASS",
+    "make_check": "PASS",
+    "make_autoresearch_check": "PASS",
+    "corepack_yarn_ui_build": "PASS; TypeScript and Vite; existing chunk-size warning only",
+    "run100_raw_evidence": "16 files reverified by size and SHA256",
+    "run101_raw_evidence": "491 files verified during results pull; unchanged",
+    "run101_check_layout100": "PASS during results pull; source unchanged"
+  },
+  "historical_blocker": "Run100 October25 validation receipt remains immutable; its unregistered101 blocker is now resolved.",
+  "excluded": "Graph layout edits, unrelated reading notes, local raw output trees and all checkpoints remain local/server-only as previously recorded.",
+  "authority": "the user explicitly ordered commit, push and merge to main on October26."
+}

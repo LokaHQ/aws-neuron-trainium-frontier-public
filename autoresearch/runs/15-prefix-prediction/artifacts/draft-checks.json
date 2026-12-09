@@ -1,0 +1,25 @@
+{
+  "status": "passed-CPU-only",
+  "variants": [
+    {
+      "parent": "06-norm-restore",
+      "render_sha256": "909b19c44fad1e927db0c550ae30c812c8942c93144939f353ccff31e6d0ddb4",
+      "instruction_cases": 24,
+      "max_loss_absolute": 2.6586953758567233e-06
+    },
+    {
+      "parent": "16-ngram-embeddings",
+      "render_sha256": "b2f5deb278fd8499ec21370eb7167f43a724811cc29ad3c3b344a17c8779f6f7",
+      "instruction_cases": 24,
+      "max_loss_absolute": 2.6586953758567233e-06
+    }
+  ],
+  "checks": [
+    "Actual original forward plus separate auxiliary instructions/address/ownership vsFP64; exact zero-weight arbitrary parent-result passthrough; weight0/.125/.25, invalid/duplicate targets, saturating logits, uneven LNC2tile shards",
+    "Unchanged original kernels/optimizer/load_for_eval AST; initial sharedweights/RNG/logits",
+    "Actual autograd wrapper with interpreted kernel launches, masked/duplicate corrections and saved runtime coefficient",
+    "Actual two-rank Gloo SUM/world synchronization, full-batch gradient and reference Adam weights/moments at three coefficients",
+    "Actual CPU model loss/common-gradient weightzero/checkpoint and official inference checks"
+  ],
+  "limitations": "NumPy instruction interpreter is not NKI simulation or device compilation; native fullshape/device gradients/rankhash/memory/speed/quality unmeasured"
+}

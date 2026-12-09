@@ -1,0 +1,56 @@
+{
+  "recorded_on": "2026-10-27",
+  "note": "300-update screens (prof113-01 and pyprof113-01: 262 updates with a runtime or Python profile) on 64 LNC2 ranks; baseline c11-01 is the source of probe-1800-01 with R110_HEAD_CHUNKS=1 R110_SAVE_HIDDEN=11 as environment switches",
+  "screens": {
+    "c11-01": {
+      "logged_points": 28,
+      "median_dt_s": 0.785,
+      "mean_dt_s": 0.7861,
+      "min": 0.77,
+      "max": 0.81,
+      "last_logged_update": 290,
+      "mean_loss_diff_vs_c11-01_updates_ge_50": 0.0,
+      "failed_allocation_lines": 0
+    },
+    "gil113-01": {
+      "logged_points": 28,
+      "median_dt_s": 0.79,
+      "mean_dt_s": 0.7907,
+      "min": 0.77,
+      "max": 0.81,
+      "last_logged_update": 290,
+      "mean_loss_diff_vs_c11-01_updates_ge_50": 0.0,
+      "failed_allocation_lines": 0
+    },
+    "memo113-01": {
+      "logged_points": 28,
+      "median_dt_s": 0.79,
+      "mean_dt_s": 0.7911,
+      "min": 0.77,
+      "max": 0.81,
+      "last_logged_update": 290,
+      "mean_loss_diff_vs_c11-01_updates_ge_50": 0.0,
+      "failed_allocation_lines": 0
+    },
+    "prof113-01": {
+      "logged_points": 25,
+      "median_dt_s": 0.79,
+      "mean_dt_s": 0.7864,
+      "min": 0.74,
+      "max": 0.81,
+      "last_logged_update": 260,
+      "mean_loss_diff_vs_c11-01_updates_ge_50": 0.0,
+      "failed_allocation_lines": 0
+    },
+    "pyprof113-01": {
+      "logged_points": 25,
+      "median_dt_s": 0.79,
+      "mean_dt_s": 0.7908,
+      "min": 0.77,
+      "max": 0.81,
+      "last_logged_update": 260,
+      "mean_loss_diff_vs_c11-01_updates_ge_50": 0.0,
+      "failed_allocation_lines": 0
+    }
+  }
+}

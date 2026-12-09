@@ -1,0 +1,49 @@
+{
+ "run_id": "118-dense-doccap-103",
+ "created_utc": "2026-10-27T22:35:00+00:00",
+ "authority": "the user asked in chat (2026-10-27) to run run 117's data change on the dense 19 x 1536 setup. Local preparation only; a device probe needs the user’s explicit order and a window agreed with the the collaborator session. No four-hour run, push or submission is authorized by this preparation.",
+ "source_sha256": "027d68a47e28233a2bdf07dc42e2509e0c559dbaf16f4ead36e81916ba7c410c",
+ "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+ "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+ "latest_launch_utc": "2026-11-03T18:00:00Z",
+ "parent": {
+  "run": "103-layouts-noom-97",
+  "source_sha256": "f10fa954",
+  "choice": "Best-scoring dense line (local BPB 0.715926 / CORE 0.302289; official 0.715791 / 0.299739). The cap-only port keeps its model, optimizer, host-memory heads, native layouts and inference unchanged."
+ },
+ "mechanism": [
+  "Change only _stream_rows: the documents kept by _select_documents (the first n_plain entries of each batch's list) pass through run 117's cap. A document of at most 2048 tokens stays whole; a longer one yields two disjoint 1023-token source spans, one from each half of its body, each led by the original BOS.",
+  "Run 97's bracket, recall and repetition layouts, the Q&A repeat and the delayed textbook repeat are appended after the kept documents and enter uncapped, as in run 117. Training and evaluation context stay 1024.",
+  "Span choice uses an independent per-rank numpy SeedSequence([42, rank]); the model RNG is not consumed. No quality arrays, embeddings, teacher or proxy weighting."
+ ],
+ "hypothesis": "At a fixed 1024 context, limiting long ordinary documents shows more distinct documents per trained token and improves BPB and learning speed. Run 117 applied the same cap to the MoE 113 and measured BPB 0.827693 against 113's 0.828757 (-0.0011), short of its -0.002 criterion; this run tests the dense parent, whose 1800 s probe has a matched control from the the collaborator session.",
+ "decision_criteria": {
+  "probe1800": "If separately authorized: both pinned scorers complete with no allocation failure and finite training; BPB <= 0.804055 (the the collaborator session's 114 probe-1800-ctl-01 on run 103's selection, 0.806055, minus 0.002) and CORE >= 0.1970 (that control's 0.2020 minus 0.005); report step time and updates. A single control run bounds attribution; a BPB gain below ~0.002 is not distinguishable from run-to-run variation.",
+  "full14400": "Needs a separate explicit order and an agreed device window; both pinned scorers. Report against run 103's local 0.715926 / 0.302289, target BPB <= 0.713926 and CORE >= 0.302289."
+ },
+ "budget": {
+  "probe_seconds": 1800,
+  "full_seconds": 14400,
+  "ranks": 64,
+  "lnc": 2,
+  "seed": 42,
+  "global_batch_tokens": 1048576,
+  "training_sequence_length": 1024,
+  "evaluation_sequence_length": 1024,
+  "training_shards": "00000-06499"
+ },
+ "compliance": {
+  "initialization_update_provenance": "Run 103's tensors unchanged: fresh seed 42, eligible parameters and zero-initialized host-memory rows start independently of training data and change only through the model's own output-loss gradients. No parameter or buffer is added.",
+  "non_parameter_bytes": "No new checkpoint state; span RNG and loader buffers are discarded. Run 103's checkpoint carried 42,765 non-parameter bytes (headroom 1,073,699,059); the actual 118 checkpoint must be re-checked against the 1 GiB allowance.",
+  "fitted_values": "None. The cap is a fixed rule on token counts applied during timed ingestion; tokenization and selection are charged to the run.",
+  "hyperparameter_provenance": "The 2048-token cap was chosen by local fresh 30M-parameter experiments on permitted training shards (held-out training-shard loss and trusted BPB) and measured on MoE run 117. No CORE example, prompt, answer or derivative was used.",
+  "training_text": "Only original provided source token spans and the original BOS; run 97's fixed-label layouts are as in run 103. No authored training text."
+ },
+ "limits": [
+  "The the collaborator session's five-shard estimate: 3.8% of kept documents exceed 2,048 tokens and the cap removes about 13% of ordinary tokens (~1.15x raw text per trained token); more tokenization per update may cost CPU time and throughput.",
+  "More raw batches per trained token advance run 97's batch-index replay and taper schedules sooner, so the downstream layout mixture is not identical to run 103's.",
+  "Run 117's MoE result was a small BPB gain (-0.0011) that failed its criterion; dense transfer is unmeasured and the matched control is a single probe from the the collaborator session whose artifacts live on the server.",
+  "Only local CPU checks exist; no device execution, checkpoint or server copy of 118 yet.",
+  "Attempts probe-1800-01 and -02 (source 874af2f9) stalled at the learning-rate ramp (loss 10.02 at step 10 against ~8.0) and attempt 01 died of a NaN loss near step 390; the stall reproduced bit for bit. Source 027d68a4 adds the diagnostic switch R118_CAP (default 2048 = the same behavior; 0 = cap off) used to bisect it."
+ ]
+}

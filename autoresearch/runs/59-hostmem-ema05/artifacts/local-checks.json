@@ -1,0 +1,16 @@
+{
+  "checked_at_utc": "2026-10-15T09:08:16.234644+00:00",
+  "scope": "CPU only; light checks",
+  "source": {
+    "parent_train_sha256": "379e5ac66f5c4b5b385e7a5a39f23358ea03c77ab6e11699d781c6967e2b2b81",
+    "train_sha256": "e8c5426ccc17ac699b419feb866ab1727466c8254586676fb6f98869e8d7dc6d",
+    "changes": 1,
+    "inference_identical_to_46": true
+  },
+  "config_identical_to_46": true,
+  "optimizer_identical_to_46": true,
+  "ema_half_life_fraction": 0.05,
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 NEURON_CC_FLAGS=--logical-nc-config=2 TORCH_NEURONX_SEGMENT_ALLOCATOR_CONFIG=kMaxSplitSizeBytes=536870912,kMaxNonSplitRoundingBytes=67108864 torchrun --nproc_per_node=64 train.py --device-batch-size 16 --global-batch 1048576",
+  "launch_command_chars": 251,
+  "prepare_check": "check passed"
+}

@@ -1,0 +1,39 @@
+{
+  "run_id": "148-best-147",
+  "created_at_utc": "2026-11-01T15:04:50Z",
+  "authorization": "User, 2026-11-01 ~13:25Z: three Opus 5.5 sub-agents (hm8 scaling, n-gram store, CORE traces) and then 'create me a probe that will be the best of the best'; mcspan approved ~14:18Z. One 1800 s probe; no 14400 s run, push or submission implied.",
+  "parent": "sub-411229e3 = run 119 full-14400-fp8x2ng-01 (official 0.708085 / 0.353620); probe parent = run 147 source 83ee874d with base/best-stack.env (= probe-1800-hm8x2ng-01, BPB 0.809499, CORE skipped)",
+  "source_sha256": "3f6ec9bdf3549c298ef8a73b74f29657fc1c1628a7350b981f53c65e82138b71",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "source_construction": "83ee874d + support/patches/patch148_dontfork.py (hm8 agent; MADV_DONTFORK on the private moments) -> a4accb75 + support/patches/patch_ngram2.py with ngram2_block.py (n-gram agent; store v2) -> 3f6ec9bd",
+  "env": "support/best-a.env sha256 07b835275bb5a3ec00206273a2739ff4f14862e9458d55a1c9a973ef6eb04a5f (+ support/best-a-probe.env R97_PROBE_SAVE=1: live weights only if no late-EMA sample lands)",
+  "changes_vs_parent": {
+    "hm8": "16 hashed heads (8 new: orders 5,5,2,2,3,3,3,3) x 3*2^26 rows = 206.2B table params, int8 + private one-byte moments, DONTFORK; probe reserve R119_HOSTMEM_RESERVE=100 (total 160 s)",
+    "ngram": "store v2: order 12, 4-byte entries (15-bit fingerprint, 15-bit token, 2-bit count code), 268M slots in 1,072,693,248 B, one candidate per context kept above half of its counted mass, counts permitted shards from 06499 downward (never the training stream), 4 fitted weights; probe-only R119_NGRAM_BUILD_AT=0.83",
+    "core": "R119_BVALID=0, R119_BVALID_MID=0, mcspan lane at a 1% cap"
+  },
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "sequence_length": 1024,
+  "training_shards": "00000-06499 verified; training stream unchanged (shards 00000 upward); the n-gram counter reads shards from 06499 downward inside the timed run",
+  "budget_seconds": 1800,
+  "scorers": [
+    "pinned prepare.py eval-public (2,097,152 tokens, 1200 s limit)",
+    "full 22-task CORE, pinned bundle, 3600 s limit"
+  ],
+  "compliance": {
+    "hm8 tables": "zero-init, changed only by host Adam on the model's own backpropagated loss gradients inside the run; eligible parameters (~206.2B, 1 B/param fp8 export)",
+    "ngram store v2": "count-derived stored data built inside the timed run from permitted shards only; non-parameter bytes must stay <= 1<<30 (n-gram agent CPU check: 1,073,217,792 incl. prepare margin)",
+    "lanes": "permitted shard text + fixed labels only; CORE-lane audit artifacts/checks/audit-best-a.json: no CORE-specific strings, 2 pre-existing qa2 13-gram overlaps; mcspan approved by the user",
+    "fitted values": "store weights fitted in-run; hyperparameters experiment-selected"
+  },
+  "expected": {
+    "probe_bpb_vs_0.809499": "store v2 counts only ~6.4B tokens in 1800 s (expected -0.0005..-0.0015); 16 heads + 3x rows lead training loss by -0.014..-0.025 nats in checkpoint-free screens (held-out transfer unknown); heads cost ~5% step time",
+    "four_hour": "official val_bpb ~0.700-0.704 (store -0.004..-0.006 measured on the 4 h checkpoint; tables -0.002..-0.006; overlap +0.001..+0.003); CORE ~+0.003 +- 0.005"
+  },
+  "decision_criterion": "Probe PASS (supports a 14400 s run, which still needs the user's explicit order): val_bpb <= 0.8075 (>= 0.002 below probe-1800-hm8x2ng-01's 0.809499), no NaN, stored data within the allowance, both scorers within limits, store log shows >= 5e9 tokens counted and finalize wait ~0. CORE at 1800 s is noise (+-0.01..0.019) and is recorded, not decisive.",
+  "numerical_bounds": "unchanged from the parent (bad-loss check, no loosened checks)"
+}

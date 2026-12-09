@@ -1,0 +1,93 @@
+{
+ "run_id": "95-countgate-94",
+ "created_at_utc": "2026-10-23T17:26:23Z",
+ "phase": "phase2",
+ "authorization": "the user, 2026-10-23 ~20:22Z: chose the recommendation (count gate + cooldown on the compacted tables) and 'After the code changes do 800 probe and if everything looks good, do 4h run directly'.",
+ "idea": "Run 94 with the three count heads also read through the per-token Engram gate: the gated blocks (after the first VALUE_EMBEDS) get all 11 memory heads' rows (8 hashed + 3 count), each with its own gate g_k * 2 sigmoid(c_k cos(h_k, m_k) + d_k). In 94 the count rows reached only layers 0-2 (through ng, as in 81); that route stays. (95b) The count scratch is compacted at 80% of the agreed training progress; the remaining ~20% (the late cooldown) looks up only the 940 MB compact tables, exactly as scoring does, and inserts nothing.",
+ "hypothesis": "The gate lets every gated block decide per token how much to trust the count candidate (high-count, long-context hits vs weak ones), as Engram does for its n-gram rows; deeper blocks gain the count signal that 94 gives only to layers 0-2. Run 94's training loss led run 92 by ~0.025 at matched updates but its BPB by only 0.0015: training read the ~206 GB scratch (order 12: 548M entries) while scoring reads the compaction (129M kept); training the cooldown on the scoring entry set should let the model recalibrate its count trust.",
+ "parent_provenance": {
+  "selected_parent": "94-countmem-93 (full-14400-01 in progress at creation; this run only proceeds if 94 is on a good way)",
+  "change": "COUNT_GATE (R95_COUNT_GATE, default on, stored as GPTConfig.count_gate): mem_ctx [2, hostmem_heads], mem_k = all heads' rows; lin8rope_gate_fwd_pm generalized from one 512-column V block (8 heads) to KD <= C in whole heads per block (11 heads = 704 columns over two V blocks). memgate_fwd/bwd/bwd_g3 and the eager path were already width-generic. COUNT_SWITCH (R95_COUNT_SWITCH, default 0.8 of synced progress; R95_COUNT_SWITCH_STEP for probes): HostMemory.switch_counts runs the collective compaction once (CountMemory.compact is idempotent), then CountMemory.observe uses count_compact_lookup; the host-memory report logs count hit rates per order.",
+  "parent_source_sha256": "e84f2ce090df27cc039c3d69bc1a17147ad272b8fff72b3ebac83762705a43a0"
+ },
+ "source_sha256": "31d6291d8471fa6afad060c0c4ca98fbf99dceeb37edaacc9e03ea2a54b8786d",
+ "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+ "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+ "seed": 42,
+ "world_size": 64,
+ "lnc": 2,
+ "sequence_length": 1024,
+ "device_batch_size": 16,
+ "grad_accumulation": 1,
+ "global_batch_tokens": 1048576,
+ "training_shards": "00000-06499 (all 6,500)",
+ "evaluation_only_shards": "06500-06542",
+ "latest_launch_utc": "2026-11-03T18:00:00Z",
+ "instance_end": "2026-11-04T11:00:00Z (termination begins)",
+ "probe_plan": {
+  "device_check": "fused95-01 PASS (one core): 8 and 11 heads, q/k/rstd bitwise, v rel <= 2.1e-3, memgate_bwd_g3 == memgate_bwd; fused 11-head forward 2.49 ms vs unfused 2.73 ms",
+  "bpb95-01": "NUM_STEPS=800 R95_COUNT_SWITCH_STEP=600 support/probe_bpb95.sh bpb95-01 (14400 s schedule, live-weight checkpoint, public BPB), launched 2026-10-23 20:29Z",
+  "criterion": "runs, switches and scores without error; val BPB <= 0.8965 (bpb94-01 0.895979 + 0.0005 noise allowance); median update <= 0.80 s. An 800-update probe cannot show the switch's benefit (no capacity drops that early); it checks the gate and the switch mechanics. On pass: full-14400-01 directly (the user’s order).",
+  "bpb95-01_result": {
+   "updates": 800,
+   "switch": "after update 599 (compaction 30.8 s; kept [1642341, 20629, 6068777], dropped 0, pruned [0, 304278, 152568])",
+   "val_bpb": 0.8964169493388737,
+   "vs_bpb94-01": 0.00044,
+   "median_update_s": 0.79,
+   "train_loss_vs_bpb94-01": "level (-0.001..+0.001 per 100-update window)",
+   "count_hit_rates_at_700-800": "0.016 / 0.000 / 0.001-0.002 (orders 6/8/12)",
+   "verdict": "PASS (no errors, BPB within 0.0005 allowance, 0.79 s <= 0.80 s)"
+  }
+ },
+ "compliance": {
+  "trained_parameters": "unchanged from 94: dense backbone, zero-initialized hashed and count-head host rows, gate scalars (now [2, 11] per gated block, zero-initialized) and skip weights, all changed only by the model's backpropagated loss",
+  "stored_data": "unchanged from 94: 940,000,000 bytes of compacted count tables plus small non-parameter bytes, within 1 GiB",
+  "scratch": "unchanged from 94 (count scratch and visit counters in /dev/shm, discarded)",
+  "fitted_values": "none from outside the run; the gate covers more heads, no new constants",
+  "training_text": "Run 62/75's document selection on shards 00000-06499 unchanged"
+ },
+ "full_run": {
+  "attempt_id": "full-14400-01",
+  "budget_seconds": 14400,
+  "launch": "support/run_control.sh 14400 01 (no R95_* switches), then both pinned scorers; only on the user’s order",
+  "criterion": "local public BPB and CORE against run 94 full-14400-01 and run 92 (0.715222 / 0.299847)",
+  "risks": "as 94 (startup HBM retries, /dev/shm peak); the switch costs one ~40 s collective compaction at 80% (charged); the end of training skips the compaction; a hit-rate drop at the switch may bump the loss before the cooldown recalibrates"
+ },
+ "attempts": [
+  {
+   "attempt_id": "full-14400-01",
+   "launched_utc": "2026-10-23T20:55:00Z",
+   "source_sha256": "31d6291d8471fa6afad060c0c4ca98fbf99dceeb37edaacc9e03ea2a54b8786d",
+   "authorization": "the user’s order: 4 h directly after a passing 800-update probe"
+  }
+ ],
+ "parent_run_94_result": {
+  "attempt": "full-14400-01",
+  "updates": 18200,
+  "val_bpb": 0.7137198042457071,
+  "core": 0.2972492355596915,
+  "count_compaction": {
+   "scanned": [
+    205370991,
+    21013245,
+    548138778
+   ],
+   "kept": [
+    84981018,
+    18075385,
+    128999999
+   ],
+   "dropped": [
+    120389973,
+    2937860,
+    419138779
+   ],
+   "pruned": [
+    0,
+    62257825,
+    49490008
+   ],
+   "seconds": 40.5
+  }
+ }
+}

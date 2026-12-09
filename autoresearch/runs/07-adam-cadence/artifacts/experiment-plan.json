@@ -1,0 +1,220 @@
+{
+  "source_sha256": "e8145b6e4a32a5bcd8707884f423072aff85c02b33de09ea9b1cdeee6ee99c2f",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "grad_accumulation": 1,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": 55000,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "Planning extrapolation from measured01 batch16; not a full result"
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "run_id": "07-adam-cadence",
+  "created_at_utc": "2026-10-10T23:49:23.342830+00:00",
+  "phase": "complete",
+  "control": {
+    "run_id": "06-norm-restore",
+    "attempt_id": "probe-1800-01",
+    "budget_seconds": 1800
+  },
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "hypothesis": "Half as many auxiliary Adam synchronization/update events may reduce whole-step cost enough to improve quality at the same charged time despite the changed optimizer trajectory.",
+  "evidence_basis": [
+    "User idea4; pinnedPR360 odd-step Adam cadence and summed local gradient audit",
+    "Actualtwo-rankGloo CPU accumulation/communication/reference optimizer moments and checkpoint adapter checks against both possible parents passed"
+  ],
+  "prediction": "Strictly lower BPB than 0.8412059308205347 and CORE at least 0.18274235237076927 at1800s, with complete correctness and budget gates.",
+  "primary_criterion": {
+    "val_bpb": "strictly lower than matched1800s control",
+    "core": "no decrease relative to matched1800s control",
+    "tolerance": 0.0,
+    "interpretation": "Observed seed42 probe evidence only. Repeat or mark inconclusive if noise/comparability obscures direction; no minimum percentage gain and no raw-metric averaging."
+  },
+  "falsifier": "Either quality criterion fails, finite/stability or scorer gates fail, required data/outputs are missing, or charged budget/size cap is exceeded. A quality tradeoff is inconclusive under unresolved joint normalization, never silently accepted.",
+  "intended_differences": [
+    "Only auxiliary Adam update/communication cadence and local gradient retention. Matrix groups update/synchronize each batch.",
+    "Current odd-step LR applies to each Adam event; peak LR, beta1/beta2, epsilon and per-event weight decay unchanged. Bias correction counts Adam events. Cumulative decay and momentum horizon per token change explicitly.",
+    "All selected-parent averaging/norm settings, batch16/rank/global1048576/accumulation1, model, inference, data order, full64-rankLNC2 and fresh seed42 unchanged.",
+    "No terminal Adam flush: an odd number of completed matrix steps leaves one unapplied local Adam gradient. Print matrix steps, Adam event count and pending-batch count. No extra training update or extra startup work."
+  ],
+  "matched_conditions": "06-norm-restore full64-rankLNC2/native runtime,fresh seed42,full6500 corpus,batch16/global1048576/accum1. Preserve all model/inference/optimizer coefficients/schedules/EMA/globalnorm settings except declared Adam cadence.",
+  "parity_tolerances": {
+    "cpu_optimizer_moments_and_weights": {
+      "relative": 2e-06,
+      "absolute": 2e-06
+    },
+    "skipped_adam_weights": "Exact equality",
+    "cpu_accumulated_fixture_gradients": "Exact equality to two-batch sum before rank averaging",
+    "checkpoint": "Exact CPU round-trip logits plus causal/stateless adapter checks",
+    "device": "Learning change; no unchanged-parent gradient parity or device parity/speed/memory/rank-hash claim"
+  },
+  "cost": {
+    "training_budget_seconds": 1800,
+    "training_startup_cap_seconds": 1800,
+    "training_hang_limit_seconds": 5400,
+    "bpb_timeout_seconds": 1200,
+    "core_scoring_cap_seconds": 3600,
+    "core_compile_cap_seconds": 3600,
+    "total_expected_minutes": "45\u201375 includingstartup/1800s/bothscorers/export/UI; reservebeforelaunch",
+    "cadence_cost": {
+      "communication": "Skip auxiliary Adam large/small gradient AVG collectives on even steps; matrix reduce-scatter/all-gather and health collective remain every step. No measured speed claim.",
+      "compute": "Half as many Adam events; retained-gradient autograd additions on odd steps introduce work. First five real boundaries exercise both paths and Adam state initialization under existing allowance.",
+      "memory": "Retain existing local Adam .grad across paired batches; no new explicit full gradient buffer. Device lifetime, compiler allocations and peak memory unmeasured.",
+      "checkpoint_reserve": "Preserve matched parent reserve: 5s for 01 or 15s for 06. No extra terminal work or flush.",
+      "wall_reserve": "Before launch verify implementation/startup/1800s/both scorers/export/UI can finish before 2026-10-11T15:00:00Z with reserve. Estimate 75min initially including compilation and handoff; revise using measured evidence."
+    }
+  },
+  "horizon_mapping": {
+    "1800": {
+      "warmup_steps": 20,
+      "cooldown_start_seconds": 900,
+      "cooldown_end_seconds": 1800,
+      "floor": 0.02,
+      "levels": 32,
+      "momentum_warmup_steps": 240,
+      "momentum_tail_updates": 50,
+      "ema_start_seconds": 1620.0,
+      "ema_half_life_seconds": 36.0,
+      "adam_every_matrix_steps": 2,
+      "warmup_adam_events": 10
+    },
+    "14400": {
+      "warmup_steps": 20,
+      "cooldown_start_seconds": 7200,
+      "cooldown_end_seconds": 14400,
+      "floor": 0.02,
+      "levels": 32,
+      "momentum_warmup_steps": 240,
+      "momentum_tail_updates": 50,
+      "ema_start_seconds": 12960.0,
+      "ema_half_life_seconds": 288.0,
+      "adam_every_matrix_steps": 2,
+      "warmup_adam_events": 10
+    },
+    "policy": "Keep fractional cooldown and step-based warmup/tails unchanged. Do not scale peak LRs. No four-hour run queued automatically; review this probe first."
+  },
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "device_batch_size": 16,
+      "global_batch_tokens": 1048576,
+      "cooldown_start_seconds": 900,
+      "cooldown_end_seconds": 1800,
+      "training_hang_limit_seconds": 5400,
+      "phase": "complete",
+      "launched_at_utc": "2026-10-10T23:52:47.546516+00:00",
+      "launch_ssm_command_id": "2d5fa407-19f7-4d5d-b2d6-a49af8c413da"
+    }
+  ],
+  "local_handoff": "complete: all49files checksum verified and local UI inspected",
+  "decision_policy": "Probe remains inconclusive/probe/pending. Strict lower BPB and no CORE decline for provisional parent selection. Full fresh14400s and confirmed joint scoring required for KEEP; no automatic full queue.",
+  "execution_support_sha256": {
+    "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+    "render_candidate.py": "602bd30d2b3e00fea25ea3e0e3c4ca6314f917be8d25c92aa0e08c496c2baf4c",
+    "check_draft.py": "dd33156f9f466ba350e6cd29c928b596cf4a958967862580b1868d715176e636",
+    "check_candidate.py": "8c282b4f9bc355f9c9950fa947fbe82166758d3b9136fded0b8bedf64e9ed030",
+    "run_control.sh": "150cc3c580c596e33624ee344f9b8c993544ce23f2182788e4386dc6ff044043",
+    "evaluate_core.sh": "d5578855a73a0e04235f72e910052e6e52cda0744a4977a95c7ea36ec94ec2b9"
+  },
+  "campaign_deadline_utc": "2026-10-11T15:00:00Z",
+  "averaging": {
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "start_fraction": 0.9,
+    "half_life_fraction": 0.02,
+    "period_updates": 10,
+    "blend": 0.65,
+    "norm_restoration": true,
+    "ema_buffer_bytes_per_rank_est": 4194304,
+    "checkpoint_finalization_reserve_seconds": 15,
+    "extra_reserve_vs_parent_seconds": 0,
+    "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update."
+  },
+  "norm_restoration": {
+    "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "terminal_all_reduce_payload_bytes": 16,
+    "zero_current_norm": "leave unchanged",
+    "norm_ratio_dtype": "float32",
+    "whole_matrix_not_per_shard": true,
+    "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+    "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+  },
+  "auxiliary_adam_cadence": {
+    "matrix_steps_per_adam_event": 2,
+    "first_event_zero_based_step": 1,
+    "accumulation": "Sum two local batch gradients, then rank AVG; no divide by two",
+    "bias_correction": "Count Adam events",
+    "lr": "Current odd-step scheduled LR; peak LR and betas/epsilon unchanged",
+    "weight_decay": "Same coefficient applied once per Adam event; fewer events change cumulative decay",
+    "terminal": "No flush; log one pending batch if total matrix steps odd",
+    "matrix_updates": "Every batch",
+    "startup": "Both branches and Adam-state initialization exercised within firstfive real boundaries; no extra update"
+  },
+  "local_checks": "artifacts/local-checks.json",
+  "timing_sampling_note": "Every10-step logs select even Adam-skip steps; median sampled dt is not full two-branch cadence latency. Compare aggregate charged throughput and actual updates/tokens, and measure both branches for a whole-step speed claim.",
+  "provisional_result": {
+    "criterion": "failed",
+    "selected_parent": "06-norm-restore",
+    "comparison": "artifacts/probe-1800-01-comparison.json",
+    "decision": "pending",
+    "full_validation_required": true
+  },
+  "ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T00:36:02.415802+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "30-minute BPB/CORE and matched06 deltas",
+      "All three budget slots",
+      "Rendered report and loaded1458x1023training figure",
+      "Source and evidence links; sampled skip-step timing caveat"
+    ]
+  }
+}

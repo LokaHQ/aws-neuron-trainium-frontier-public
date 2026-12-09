@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-10-10T23:49:45.124653+00:00",
+  "command": "uv run --locked python autoresearch/runs/07-adam-cadence/support/check_candidate.py",
+  "source_sha256": "e8145b6e4a32a5bcd8707884f423072aff85c02b33de09ea9b1cdeee6ee99c2f",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checks": [
+    "Exact isolated source render against06; unchanged inference",
+    "Actual two-rank Gloo local autograd sum and conditional large/small Adam sync",
+    "Reference Adam weights/moments/bias counts; matrix sync/update every batch",
+    "Five matrix/two Adam events/one unflushed terminal local gradient",
+    "Exact skipped weights and CPU checkpoint logits; causal/stateless adapter",
+    "Unchanged15s reserve/EMA/norm policy;1800/14400 horizon mapping"
+  ],
+  "limitations": "CPU Gloo AVG uses SUM/world adapter. No Neuron compilation, independent device gradient/rank hashes, peak memory, speed or quality claim."
+}

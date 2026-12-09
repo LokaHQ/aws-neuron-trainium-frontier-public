@@ -1,0 +1,81 @@
+{
+  "control": "01-batch16/probe-1800-01",
+  "candidate": "05-late-ema/probe-1800-01",
+  "quality": {
+    "val_bpb": {
+      "parent": 0.8412293637645808,
+      "candidate": 0.841220796094414,
+      "delta": -8.567670166770291e-06
+    },
+    "core": {
+      "parent": 0.17978836367677473,
+      "candidate": 0.17770912968035388,
+      "delta": -0.0020792339964208484
+    }
+  },
+  "criterion_passed": false,
+  "selected_provisional_parent": "01-batch16",
+  "decision": "pending",
+  "full_validation_required": true,
+  "timing": {
+    "throughput_parent": 4028265.8346333853,
+    "throughput_candidate": 4054721.021905989,
+    "throughput_relative_change": 0.006567388637848337,
+    "reserve_parent_seconds": 5,
+    "reserve_candidate_seconds": 15
+  },
+  "curve_windows": {
+    "parent": [
+      {
+        "update_fraction": [
+          0.25,
+          0.5
+        ],
+        "median_sampled_ema": 2.9633000000000003
+      },
+      {
+        "update_fraction": [
+          0.5,
+          0.75
+        ],
+        "median_sampled_ema": 2.8474
+      },
+      {
+        "update_fraction": [
+          0.75,
+          1.0
+        ],
+        "median_sampled_ema": 2.76165
+      }
+    ],
+    "candidate": [
+      {
+        "update_fraction": [
+          0.25,
+          0.5
+        ],
+        "median_sampled_ema": 2.9617
+      },
+      {
+        "update_fraction": [
+          0.5,
+          0.75
+        ],
+        "median_sampled_ema": 2.8487
+      },
+      {
+        "update_fraction": [
+          0.75,
+          1.0
+        ],
+        "median_sampled_ema": 2.7615
+      }
+    ]
+  },
+  "limitations": [
+    "Single seed42 observation,no repeat uncertainty interval or linear full-horizon extrapolation",
+    "Reserve explicitly differs by10s; compare allocated1800s and report actual charge/updates/tokens",
+    "No independent device gradient-finiteness,peak-memory or rank parameter-hash audit",
+    "No full-budget validation or confirmed normalized joint score"
+  ]
+}

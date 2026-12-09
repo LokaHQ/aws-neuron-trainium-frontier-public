@@ -1,0 +1,50 @@
+{
+  "run_id": "97-omscale-93",
+  "submission_id": "sub-2811e48b",
+  "status": "EXECUTING",
+  "observed_at_utc": "2026-10-24T15:39:08.103498+00:00",
+  "portal_submitted_display": "10/24/26, 5:37 PM Europe/local time",
+  "portal_url": "https://d3n62br6wsx257.cloudfront.net/",
+  "message": "Identical-source retry passed review and is EXECUTING in My Submissions.",
+  "authorization": "the user explicitly requested uploading run 97 again after its SIGBUS failure, suspecting organizer infrastructure.",
+  "source_sha256": "0b95fb15576605ae475ec70ebb2a8b03ec9340e1bdd9e8b7016896a2caef8c2b",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "files": {
+    "train.py": {
+      "sha256": "0b95fb15576605ae475ec70ebb2a8b03ec9340e1bdd9e8b7016896a2caef8c2b",
+      "bytes": 680970
+    },
+    "inference.py": {
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "bytes": 3253
+    }
+  },
+  "package": {
+    "path": "autoresearch/runs/97-omscale-93/artifacts/submission-20261024-01.zip",
+    "bytes": 139264,
+    "sha256": "a03de9fb21cacc9853a590b9d7a2ccb9618a8b9cd8130748f89e2248db89b222"
+  },
+  "preparation": "runs/97-omscale-93/artifacts/official-20261024-01.json",
+  "source_changes": "None; identical to completed full-14400-01 source.",
+  "status_history": [
+    "REVIEWING",
+    "EXECUTING"
+  ],
+  "val_bpb": null,
+  "core": null,
+  "limitations": "Organizer execution started; scores pending. First failure root cause unconfirmed. Original validated source/package reused without edits; no local device execution. Full checkpoint handoff pending.",
+  "verification": {
+    "check_97": "PASS",
+    "submission_cpu_contract": "PASS",
+    "make_lint": "PASS",
+    "make_check": "PASS",
+    "make_autoresearch_check": "BLOCKED: pre-existing run folders / ledger IDs mismatch",
+    "retry_source_snapshot_zip_hashes": "PASS; canonical, original snapshot and ZIP bytewise identical",
+    "retry_new_device_checks": "Not run; unchanged source validation reused"
+  },
+  "retry_of": "sub-9b081824",
+  "previous_status": "FAILED",
+  "previous_error": "USER_TRAINING_CRASHED: Rank 0 exited with code -7 without a Python traceback: Signal 7 (SIGBUS) received by PID 4028555",
+  "previous_failure_evidence": "runs/97-omscale-93/artifacts/official-failure-20261024-01.json"
+}

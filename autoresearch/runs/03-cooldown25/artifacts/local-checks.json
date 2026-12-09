@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-10-10T20:32:28.314174+00:00",
+  "command": "uv run --locked python autoresearch/runs/003-cooldown25/support/check_candidate.py",
+  "source_sha256": "a416aece6d7cec5d7c191950f1b5cca1fcfe7981579fa3dc7e552c507ccc1824",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checks": [
+    "Only cooldown fraction differs from measured parent; inference bytes identical",
+    "64-rank batch16/accumulation1 resolution",
+    "Monotone quantized schedule, fixed warmup/floor and probe/full time mapping",
+    "Tiny CPU checkpoint and scorer inference contract"
+  ],
+  "limitations": "Tiny CPU fixture; no hardware, gradient parity, trained-checkpoint or peak-memory claim."
+}

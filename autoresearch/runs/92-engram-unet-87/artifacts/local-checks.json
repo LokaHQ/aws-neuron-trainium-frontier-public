@@ -1,0 +1,11 @@
+{
+ "status": "passed",
+ "source_sha256": "0eb640c3eb530e37b1b09cb228866b3875c2622d6b2c0a9a401b09b09767fe7f",
+ "checked_at_utc": "2026-10-23T08:52:23Z",
+ "checks": {
+  "check_92.py (CPU)": "PASS: four-hour defaults; off == 87 exactly; on (raw scales) == 87 exactly at init; gate/skip gradients; aux group; normalization invariance; guard commit/zeroing; memgate and mix-norm-w reference math",
+  "check_memgate.py (device, one core)": "memgate-92-01: fwd/dmem rel err 1.7e-3, dg/dcd ~1e-6, 17 blocks 46 ms",
+  "mix-norm-w kernels": "identical to run 90's mixw-01 device check (bitwise at w = 1)",
+  "ruff": "All checks passed"
+ }
+}

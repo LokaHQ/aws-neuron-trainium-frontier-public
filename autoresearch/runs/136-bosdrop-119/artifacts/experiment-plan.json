@@ -1,0 +1,57 @@
+{
+  "run": "136-bosdrop-119",
+  "declared_at_utc": "2026-10-29T14:25:00Z",
+  "authority": "the collaborator, 2026-10-29: 'OK, plan everything, even the ideas that might seem very strange ... Every idea is worth to try if we have time, and, of course, results should also guide us.' Plan item A15 of reports/Experiment plan to Nov 4.md (strange: one shot). Number claimed in /tmp/frontier-collaborator-coordination.txt at 2026-10-29T14:12:55Z.",
+  "mechanism": "The CORE evaluator truncates about 27% of prompts from the left (SQuAD, BoolQ and language identification almost always), so those prompts start mid-text with no BOS and without their first few-shot examples, and the public BPB scorer cuts a BOS-joined stream into 1,024-token windows that mostly start mid-document. Language models concentrate attention on the first token or the BOS as an attention sink (Xiao et al. 2023, 'Efficient Streaming Language Models with Attention Sinks', arXiv:2309.17453), and how documents are joined in the packed stream changes what the model learns at boundaries (Zhao et al. 2024, 'Analysing The Impact of Sequence Composition on Language Model Pre-Training', arXiv:2402.13991). R136_BOS_DROP=0.25 removes the BOS before a fixed, hash-chosen quarter of the ordinary stream documents (BLAKE2b of the document's own text, person 'bosdrop136'; seed-, rank- and order-independent), so those documents start straight after the previous one with no separator, as in a plain concatenation, and the model sees more document starts that have no BOS. Re-laid layout documents (bracket, validity, recall, repetition and task items) and the stream's first document keep their BOS. Loss effect: the training loss is a plain mean over all targets (BOS targets are not excluded), so each dropped BOS removes one 'predict BOS' target at the end of the previous document, and the next document's first token becomes an ordinary target predicted from the previous document's text. The public BPB scorer gives BOS targets zero bytes (prepare.py token_bytes), so the lost BOS targets do not enter BPB. About 0.03% of the stream's tokens go (197 of 880 BOS in 655,361 CPU-check tokens); rows stay 16 x 1,024 with the one-token overlap.",
+  "parent": {
+    "run": "119-autodata-103",
+    "source_path": "/mnt/frontier-data/autodata-analysis/taskmix/train_v14.py",
+    "train_py_sha256_prefix": "f0bf1ecf",
+    "configuration": "maxcore02 (package_119.MAXCORE02_ENV), the configuration of 119 probe-1800-relaid-maxcore02-01",
+    "inference_py": "run 119's (run 103's), unchanged"
+  },
+  "source": {
+    "train_py_sha256": "174e2642908f3d8260d03a04b2844e79aa227a377e597ee5f4c7d5ade15228fd",
+    "generator": "support/port136.py (3 anchored edits: the switch and hash rule before _stream_rows, the ordinary-document marker after _select_documents, the encode step of the contiguous path)"
+  },
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "local_checks": "support/check_136.py passed (artifacts/local-checks.json), run through the CPU guard",
+  "topology": "64 ranks, LNC2, device batch 16, 1,048,576-token updates, seed 42, prepare's reader, all 6,500 permitted shards verified",
+  "attempts": [
+    {
+      "label": "bosdrop025",
+      "attempt": "probe-1800-bosdrop025-01",
+      "r136_bos_drop": "0.25",
+      "env": "R136_BOS_DROP=0.25 + maxcore02 switches",
+      "command": "bash autoresearch/runs/136-bosdrop-119/support/run_probe.sh bosdrop025 0.25"
+    }
+  ],
+  "budget": "1800 s, then both pinned scorers (public BPB 2,097,152 tokens at seq 1024; full 22-task CORE)",
+  "control": {
+    "attempt": "119-autodata-103 probe-1800-relaid-maxcore02-01",
+    "updates": 2091,
+    "val_bpb": 0.81192,
+    "core": 0.2246,
+    "train_loss_at_updates": {"10": 7.9773, "100": 3.8909, "300": 3.1464, "500": 2.9964, "1000": 2.7017},
+    "train_log": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-maxcore02-01/train.log"
+  },
+  "noise": "probe CORE SD ~0.0034 (pooled); probe BPB between equivalent runs within ~0.0003. Training losses are not directly comparable to the control's: the stream is shifted after the first dropped BOS and a quarter of the separator targets (easy, low-loss after a document's end) are gone.",
+  "numerical_bounds": "unchanged from run 119/103 (the bad-loss / non-finite abort as in the parent); any non-finite loss stops the run",
+  "decision_criterion": {
+    "pass": "val BPB <= control - 0.0008 (<= 0.811120) at a similar update count AND CORE not below control - 0.010 (>= 0.2146); probe CORE can only veto",
+    "fail": "otherwise; the line is closed (one shot). A CORE gain at flat BPB is recorded as a lead for the truncated tasks (squad, boolq, language identification per-task CORE) but does not pass."
+  },
+  "compliance": {
+    "large_tensors": "unchanged from run 119/103: hashed memory tables start at zero and change only through gradients of the model's own loss",
+    "remaining_checkpoint_bytes": "unchanged from run 103 (stored-data receipt of 103 full-14400-01); the change is in the loader only",
+    "fitted_values": "none",
+    "hyperparameters": "R136_BOS_DROP 0.25 chosen a priori (a quarter of the separators); the hash person tag is a fixed constant",
+    "training_text": "prepare's reader over shards 00000-06499 with maxcore02's re-laid layouts of the same text, as 119 probe-1800-relaid-maxcore02-01; the change only removes some of our own BOS separators (a fixed separator choice, allowed); no text added, no CORE content"
+  },
+  "risks": [
+    "The stream shifts after the first dropped BOS, so batches differ from the control's from the first update on (data-order noise is part of the measured effect).",
+    "Loader cost: measured equal to the parent on CPU (~0.31 s per 16 x 1,024 batch on a load-200 host, prefetched in a background thread; training step ~0.77 s).",
+    "3 of 14 run-119 probes on run 103's architecture entered an unstable regime within 300 updates; watch the health lines."
+  ],
+  "cost": "about 1 device-hour (1,800 s training plus compilation, public BPB and CORE)"
+}

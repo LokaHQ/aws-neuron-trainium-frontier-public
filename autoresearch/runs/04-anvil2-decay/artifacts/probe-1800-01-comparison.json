@@ -1,0 +1,79 @@
+{
+  "control": "01-batch16/probe-1800-01",
+  "candidate": "04-anvil2-decay/probe-1800-01",
+  "quality": {
+    "val_bpb": {
+      "parent": 0.8412293637645808,
+      "candidate": 0.8411765664125271,
+      "delta": -5.279735205365732e-05
+    },
+    "core": {
+      "parent": 0.17978836367677473,
+      "candidate": 0.1741868560705279,
+      "delta": -0.005601507606246836
+    }
+  },
+  "criterion_passed": false,
+  "selected_provisional_parent": "01-batch16",
+  "decision": "pending",
+  "full_validation_required": true,
+  "timing": {
+    "throughput_parent": 4028265.8346333853,
+    "throughput_candidate": 4056082.8837261125,
+    "throughput_relative_change": 0.0069054650896094305
+  },
+  "curve_windows": {
+    "parent": [
+      {
+        "update_fraction": [
+          0.25,
+          0.5
+        ],
+        "median_sampled_ema": 2.9633000000000003
+      },
+      {
+        "update_fraction": [
+          0.5,
+          0.75
+        ],
+        "median_sampled_ema": 2.8474
+      },
+      {
+        "update_fraction": [
+          0.75,
+          1.0
+        ],
+        "median_sampled_ema": 2.76165
+      }
+    ],
+    "candidate": [
+      {
+        "update_fraction": [
+          0.25,
+          0.5
+        ],
+        "median_sampled_ema": 2.9631499999999997
+      },
+      {
+        "update_fraction": [
+          0.5,
+          0.75
+        ],
+        "median_sampled_ema": 2.8384
+      },
+      {
+        "update_fraction": [
+          0.75,
+          1.0
+        ],
+        "median_sampled_ema": 2.757
+      }
+    ]
+  },
+  "limitations": [
+    "Single seed42 observations, no repeat noise interval; tiny gains are provisional",
+    "Update counts and consumed token positions differ at matched time",
+    "No peak device memory, explicit gradient-finiteness audit or rank parameter-hash measurement",
+    "No full-budget validation or confirmed normalized joint score"
+  ]
+}

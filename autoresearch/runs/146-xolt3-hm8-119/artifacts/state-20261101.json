@@ -1,0 +1,13 @@
+{
+  "created_utc": "2026-11-01T02:00Z",
+  "parent": "119-autodata-103",
+  "source": {"train.py": "dba375c7 (train_xolt3h e34861d0 WIP minus one redundant import; CPU tests not rerun)", "fetch": "974b71ad", "scatter": "2fa719b9", "ctx": "8d6c9760", "hm8": "54585c46", "fp8n": "06efdf34"},
+  "four_hour": {"full-14400-fp8x2ng-01": {"val_bpb": 0.711528, "core": 0.352222, "updates": 16644, "params": 69590845317, "submitted": false},
+                "full-14400-d22x-04-01": {"val_bpb": 0.715719, "core": 0.33401},
+                "full-14400-maxcore04-01 (official sub-38a38700 source)": {"val_bpb": 0.718506, "core": 0.343839}},
+  "ablations_val_bpb": {"fp8x2ng_official": 0.711528, "fp8x2ng_store_off": 0.712663, "fp8x2ng_store_and_tables_off": 0.857010, "d22x_official": 0.715719, "d22x_tables_off": 0.840188},
+  "probes_val_bpb": {"probe-1800-fp8x2ng-01": 0.808921, "probe-1800-hm8x2ng-01": 0.809499},
+  "xolt3_probe": {"attempt": "probe-1800-xolt3h-full-01", "build": "cde399a3", "status": "stopped at update ~200 (plan overflow -> untested legacy scatter -> device hang); host hung 01:24:22Z, rebooted 01:39Z",
+                  "loss_delta_vs_P1": {"10": -0.0293, "10-50": -0.0171, "50-100": -0.0008, "100-150": 0.0015}, "dt_s": 0.98, "dt_P1_s": 0.87, "hbm_reserved_peak_gib": 22.139},
+  "kernels_64rank": {"fetch_K5_interleaved_bf16_ms": 49.22, "fetch_K5_stacked_bf16_ms": 54.04, "fetch_K1_ms": 30.93, "scatter_planned_tight_K5_ms": 59.50, "scatter_planned_tight_K1_ms": 46.57, "scatter_legacy": "never device-tested"}
+}

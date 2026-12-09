@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "scope": "CPU fixtures and disposable local child processes only; no server/device work",
+  "controller_sha256": "45749fbc0f5f9cd32dc7324ab9fca7665ebbaf91fe60942a88965ee3477489df",
+  "test_sha256": "e14ed264b4807646c99c372c20dc4bb7c5ebfbebcc887b7e3f9ef2b7de922b5d",
+  "screen_target_seconds": 300,
+  "screen_charged_limit_seconds": 330,
+  "checks": [
+    "probe budgets unchanged",
+    "independent pinned scorer attempts",
+    "typed exact-source native/compile proofs",
+    "screen64 receipts/source/wrapper/sequence/tokens/cleanup/no checkpoint",
+    "screen330 edge and overrun rejection",
+    "missing/wrong/failed screen receipts",
+    "unexpected screen checkpoint attempts both scorers",
+    "compile-only OOM diagnostic environment",
+    "staging guards",
+    "telemetry identity/FDs",
+    "owned cleanup"
+  ]
+}

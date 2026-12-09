@@ -1,0 +1,198 @@
+{
+  "note": "CPU timing of the previous 40 revision (train.py sha256 c0cf5b5624abf382c0c7639ce07d3583a9f3f986b256c235e9f1a83663c69605: fp32 Adam moments, one-step staleness). Not re-measured for the current revision by the coordinator's order (no heavy CPU benchmarks while the device is in use); the device smoke test measures the real cost.",
+  "measured_at_utc": "2026-10-13T10:15:05.640225+00:00",
+  "timing": {
+    "tokenize_seconds": 3.9,
+    "world64_dispatch_sleep_load0": {
+      "scope": "64 forked CPU processes run the real HostMemory (update thread, gloo barriers, gathers) on full-size tables in anonymous shared memory; each device step is emulated (period 0.346 s, forward/backward done at 0.27 s, gather called after 0.1 s of dispatch, which is a sleep); 0 background spinner processes. No device copies.",
+      "dispatch_mode": "sleep",
+      "background_spinners": 0,
+      "world": 64,
+      "tokens_per_rank": 16384,
+      "heads": 8,
+      "rows": 4194304,
+      "dim": 128,
+      "steps": 10,
+      "warmup_steps_excluded": 3,
+      "wall_seconds": 17.9,
+      "init_seconds_median": 11.04,
+      "owner_rows_per_update_mean": 71259,
+      "update_job_ms": {
+        "mean": 349.4,
+        "p50": 347.3,
+        "p95": 387.2,
+        "max": 403.0,
+        "per_step_max_over_ranks_mean": 383.0
+      },
+      "gather_ms_excluding_wait": {
+        "p50": 45.8,
+        "p95": 74.5
+      },
+      "main_thread_wait_ms": {
+        "mean": 248.0,
+        "max": 303.2
+      },
+      "push_host_copy_ms_p50": 17.4,
+      "emulated_device_stall_ms": {
+        "mean": 129.4,
+        "max": 196.7
+      }
+    },
+    "world64_dispatch_busy_load64": {
+      "scope": "64 forked CPU processes run the real HostMemory (update thread, gloo barriers, gathers) on full-size tables in anonymous shared memory; each device step is emulated (period 0.346 s, forward/backward done at 0.27 s, gather called after 0.1 s of dispatch, which is a Python-busy loop); 64 background spinner processes. No device copies.",
+      "dispatch_mode": "busy",
+      "background_spinners": 64,
+      "world": 64,
+      "tokens_per_rank": 16384,
+      "heads": 8,
+      "rows": 4194304,
+      "dim": 128,
+      "steps": 10,
+      "warmup_steps_excluded": 3,
+      "wall_seconds": 22.2,
+      "init_seconds_median": 15.11,
+      "owner_rows_per_update_mean": 71259,
+      "update_job_ms": {
+        "mean": 362.1,
+        "p50": 361.4,
+        "p95": 399.7,
+        "max": 410.9,
+        "per_step_max_over_ranks_mean": 393.0
+      },
+      "gather_ms_excluding_wait": {
+        "p50": 46.7,
+        "p95": 80.5
+      },
+      "main_thread_wait_ms": {
+        "mean": 262.6,
+        "max": 311.1
+      },
+      "push_host_copy_ms_p50": 17.8,
+      "emulated_device_stall_ms": {
+        "mean": 143.3,
+        "max": 190.2
+      }
+    },
+    "world64_dispatch_busy_load128": {
+      "scope": "64 forked CPU processes run the real HostMemory (update thread, gloo barriers, gathers) on full-size tables in anonymous shared memory; each device step is emulated (period 0.346 s, forward/backward done at 0.27 s, gather called after 0.1 s of dispatch, which is a Python-busy loop); 128 background spinner processes. No device copies.",
+      "dispatch_mode": "busy",
+      "background_spinners": 128,
+      "world": 64,
+      "tokens_per_rank": 16384,
+      "heads": 8,
+      "rows": 4194304,
+      "dim": 128,
+      "steps": 10,
+      "warmup_steps_excluded": 3,
+      "wall_seconds": 24.1,
+      "init_seconds_median": 17.57,
+      "owner_rows_per_update_mean": 71259,
+      "update_job_ms": {
+        "mean": 286.8,
+        "p50": 285.9,
+        "p95": 307.1,
+        "max": 320.2,
+        "per_step_max_over_ranks_mean": 305.7
+      },
+      "gather_ms_excluding_wait": {
+        "p50": 37.7,
+        "p95": 53.0
+      },
+      "main_thread_wait_ms": {
+        "mean": 186.0,
+        "max": 220.4
+      },
+      "push_host_copy_ms_p50": 10.1,
+      "emulated_device_stall_ms": {
+        "mean": 55.6,
+        "max": 97.7
+      }
+    },
+    "world64_dispatch_busy_load0": {
+      "scope": "64 forked CPU processes run the real HostMemory (update thread, gloo barriers, gathers) on full-size tables in anonymous shared memory; each device step is emulated (period 0.346 s, forward/backward done at 0.27 s, gather called after 0.1 s of dispatch, which is a Python-busy loop); 0 background spinner processes. No device copies.",
+      "dispatch_mode": "busy",
+      "background_spinners": 0,
+      "world": 64,
+      "tokens_per_rank": 16384,
+      "heads": 8,
+      "rows": 4194304,
+      "dim": 128,
+      "steps": 10,
+      "warmup_steps_excluded": 3,
+      "wall_seconds": 18.3,
+      "init_seconds_median": 12.15,
+      "owner_rows_per_update_mean": 71259,
+      "update_job_ms": {
+        "mean": 291.9,
+        "p50": 294.1,
+        "p95": 318.4,
+        "max": 329.8,
+        "per_step_max_over_ranks_mean": 312.4
+      },
+      "gather_ms_excluding_wait": {
+        "p50": 38.5,
+        "p95": 55.1
+      },
+      "main_thread_wait_ms": {
+        "mean": 191.7,
+        "max": 230.1
+      },
+      "push_host_copy_ms_p50": 11.5,
+      "emulated_device_stall_ms": {
+        "mean": 61.9,
+        "max": 100.7
+      }
+    },
+    "world1_dispatch_sleep_load0": {
+      "scope": "1 forked CPU processes run the real HostMemory (update thread, gloo barriers, gathers) on full-size tables in anonymous shared memory; each device step is emulated (period 0.346 s, forward/backward done at 0.27 s, gather called after 0.1 s of dispatch, which is a sleep); 0 background spinner processes. No device copies.",
+      "dispatch_mode": "sleep",
+      "background_spinners": 0,
+      "world": 1,
+      "tokens_per_rank": 16384,
+      "heads": 8,
+      "rows": 4194304,
+      "dim": 128,
+      "steps": 10,
+      "warmup_steps_excluded": 3,
+      "wall_seconds": 29.4,
+      "init_seconds_median": 23.97,
+      "owner_rows_per_update_mean": 105474,
+      "update_job_ms": {
+        "mean": 153.6,
+        "p50": 153.8,
+        "p95": 157.4,
+        "max": 158.3,
+        "per_step_max_over_ranks_mean": 153.6
+      },
+      "gather_ms_excluding_wait": {
+        "p50": 16.8,
+        "p95": 21.1
+      },
+      "main_thread_wait_ms": {
+        "mean": 53.1,
+        "max": 58.4
+      },
+      "push_host_copy_ms_p50": 6.5,
+      "emulated_device_stall_ms": {
+        "mean": 0.0,
+        "max": 0.0
+      }
+    },
+    "seconds": 151.3
+  },
+  "additional_run_under_41_training_load": {
+    "measured_at_utc": "2026-10-13T09:30Z",
+    "world": 64,
+    "dispatch": "sleep 0.05 s",
+    "background": "41-width1536 probe training (64 ranks)",
+    "update_job_ms": {
+      "mean": 391.2,
+      "p50": 396.2,
+      "p95": 433.6,
+      "max": 445.3
+    },
+    "gather_ms_excluding_wait_p50": 50.8,
+    "emulated_device_stall_ms_mean": 171.8,
+    "caveat": "this run overlapped the other session's charged training window"
+  }
+}

@@ -1,0 +1,116 @@
+{
+ "run_id": "100-nativelay-backout-99",
+ "created_at_utc": "2026-10-25T09:53:26Z",
+ "phase": "phase2",
+ "authorization": "the user, 2026-10-25: implement the L ideas and the learned backout in run 100; then 'run 2 runs based on these new changes': one at the current width (1536) and one at width 1024, both as 1800 s probes, reporting val_bpb, CORE and loss. This order covers exactly these two probes, run one after the other (no device overlap); no four-hour run, push or submission is ordered. Later 2026-10-25: probe-1800-03/04 (width 1024) and the final-source verification probe-1800-04 were run on his orders; at about 16:05Z, after seeing probe-04 (BPB 0.8386 / CORE 0.1782), he ordered 'launch 4h run, commit, push and merge', and asked that the probe-04 source be the canonical run 100 train.py (it is: sha256 67b4275f44f7806e...). The 4 h launch is full-14400-01 at width 1024 with source defaults; no submission is ordered.",
+ "idea": "Run 99 unchanged except (a) learned zero-initialized backout, (b) answer weighting of the corpus's own same-line Question/Answer pairs inside ordinary documents, (c) native-structure re-laid blocks (yes/no bundles, multiple-choice, extractive and later-turn QA, worked results, language tables) fed by a harvest scanner over row groups the stream never reaches, (d) row-fitted placement of every block, (e) one-closer dyck targets, long repeat spans, interior cloze windows with first-token weights.",
+ "hypothesis": "Run 99's per-example dump and probe-01 (consultation-*-codex-20261025.md): first-answer-token failures on SQuAD/CoQA/Jeopardy/LAMBADA, BoolQ driven by demonstration labels, answers lost at row edges. About 51% of documents end with 1-4 same-line 'Question: ... Answer: ...' pairs (audit), so answer weighting reaches ~2% of tokens without displacing any. Codex central estimate for the layout set: CORE 0 to +0.005 (range -0.010..+0.015); backout BPB -0.003..+0.002, CORE -0.003..+0.004. Not measured.",
+ "parent_provenance": {
+  "selected_parent": "99-ctxqa-98",
+  "parent_source_sha256": "921e40719bdc5945248a29053df2de0c618f3f36e0d172eeca84a390a6caa5f6",
+  "note": "Run 99's local full-14400-01 (BPB 0.717588 / CORE 0.302834) and official sub-ef827431 (0.718168 / 0.292403) are the reference."
+ },
+ "source_sha256": "67b4275f44f7806e64f330bc4b4183b5e36dbb119a9bb0134fd20d2dc2ce401b",
+ "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+ "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+ "seed": 42,
+ "world_size": 64,
+ "lnc": 2,
+ "sequence_length": 1024,
+ "device_batch_size": 16,
+ "grad_accumulation": 1,
+ "global_batch_tokens": 1048576,
+ "training_shards": "00000-06499 (all 6,500); evaluation-only shards 06500-06542 are never read (the harvest uses prepare._row_groups_for_split('train'))",
+ "changes": {
+  "backout": "R100_BACKOUT (default on): GPTConfig.backout; x_final = x_last - 0.25*backout_raw*x_after_block(n_layer//2) before the final norm; backout_raw starts at exactly 0, aux-scalar rate (effective 0.0156), U-skips unchanged.",
+  "answer_weighting": "R100_ANSWER_WEIGHT: answers of same-line Question/Answer pairs in kept ordinary documents weigh (8 first token, 3 others) tapered like the quotas; the document is encoded in pieces at the answer boundaries.",
+  "native_blocks": "R100_NATIVE: categories yn, mc, logic, science_mc, langid, worked, ctx_ext, ctx_later, short with quotas 0.4/0.4/0.15/0.3/0.1/0.2/0.3/0.3/0.75% of tokens (supply-limited), tapered; replays for the rarer ones.",
+  "harvest": "R100_HARVEST: 2 row groups per training batch from the END of each rank's row-group list, Arrow/RE2 prefilter, only candidates reach the extractors; harvested context weighs 1 (new text), stream-derived context 0.",
+  "row_fit": "R100_ROW_FIT: a block or bundle is placed only where it fits inside one 1025-token row (waiting blocks retried); run 99 lost ~40% of answer weights at row edges.",
+  "lanes": "R100_ONE_CLOSER (dyck 1..6 closers), R100_REPEAT_LONG (16-96 word spans), R100_CLOZE_INTERIOR (sentence-start windows of 64-400 words, first-token weight 12/6).",
+  "width": "R100_WIDTH default 1024 (the user, 2026-10-25, after the two probes); 1536 stays selectable. Kernels read the width from tensor shapes; the 1024 probe ran on the device.",
+  "harvest_scope": "R100_HARVEST reads shards 03900-06499 only (HARVEST_SHARDS=2600), every training batch, 2 row groups; measured on the server: 112 ms per batch (74 scan + 38 extract), mc/ctx_ext/worked quotas fill from it.",
+  "packer": "Packer v2: items encoded once per iteration in one batched call, ready queues, placement after every document at the current row position (see artifacts/stall-diagnosis-20261025.md). Fixes the update stalls of probes 02/03.",
+  "host_speed": "Packer v2 (stall fix) and, measured with support/profile100.sh on the idle device: R100_HOST_FAST (AVX-512 row update 92.6 -> 9.2 ms and single-pass bf16 aggregation 77.8 -> 2.5 ms per update at one torch thread; radix key grouping 15 -> 6 ms; support/check_host100.py), R100_HOST_PREFETCH (CPU half of the host-memory gather in the loader thread; same table version per batch) and per-phase step timing in the log. Median update: 638.5 ms (loader fixed) -> 602.8 (fast kernels) -> 562.9 (prefetch); rank start spread 58 -> 48 -> 23 ms median. Artifacts: speed-profile-20261025.md, out/short/prof100-0[1-4]."
+ },
+ "checks": {
+  "cpu": "support/check_layout100.py ALL CHECKS PASSED (34 passes, 0 failures)",
+  "audit": "support/audit_layout100.py over shards 0-349",
+  "limits": "Packer, harvest and backout are CPU-checked only; no device compile, throughput or numerical evidence; the new backout subtraction adds one eager pointwise op per forward/backward on the device (untimed)."
+ },
+ "compliance": {
+  "trained_parameters": "as run 99 plus one fp32 scalar backout_raw (4 bytes, zero init, changed only by the backpropagated next-token loss); no new tables",
+  "stored_data": "unchanged: 1,006,678,932 non-parameter bytes in run 99 (headroom 67,062,892 below 1 GiB); the scalar is a parameter",
+  "training_text": "every training/harvest byte comes from shards 00000-06499 (stream: the first ~300 shards; harvest: row groups from the end of each rank's list of that same split). Blocks are contiguous verbatim slices of one document plus a blank-line separator and BOS; the language-tag layout re-orders lines of a native table under one fixed label 'Tongue:' (absent from the 22 CORE task files); answer weighting changes only loss weights. No answer, option, key, number or label is computed or generated.",
+  "inherited_labels": "Sequence:/Closing:/Prompt:/Response:/Phrase:/Twice:/Three times:/Four times:/Next:/Cue:/Rest: from runs 97-99 (AWS wording confirmation pending since run 97). Whole-word occurrences in the 22 CORE task files (check output): Next 291, Rest 22, Closing 14, Sequence 1, Prompt 1, Response 1; Cue and Phrase 0. Flagged for the user; unchanged here.",
+  "core_content": "No CORE text enters training. Audit over shards 0-349: blocks sharing a 13-word run with the 22 task files: yn 300/2.38M, ctx_ext 16/65.8k, ctxqa 65/342k, short 141/378k, others 0: corpus contamination, not selected for; reported, not used for selection.",
+  "constants": "weights 8/3, 12/6, quotas, harvest rate and BACKOUT_SCALE are experiment-selected hyperparameters; no fitted values from outside the run"
+ },
+ "probe_plan": {
+  "budget_seconds": 1800,
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "device_batch_size": 16,
+  "depth": 19,
+  "attempts": [
+   {
+    "attempt_id": "probe-1800-01",
+    "width": 1536,
+    "switches": "source defaults",
+    "purpose": "run 100 at the current width",
+    "outcome": "FAILED at finalization (exit 1) after 1,370+ healthy updates: late_ema.finalize() 'No tail EMA samples; refuse an unaveraged result' on every rank, because a 1800 s run ends before the 14,400 s schedule's late-EMA window and R98_PROBE_SAVE was not set by this attempt's launcher; no checkpoint, no scores. Logs preserved."
+   },
+   {
+    "attempt_id": "probe-1800-02",
+    "width": 1536,
+    "switches": "R98_PROBE_SAVE=1 (keeps the live weights, as run 98's probes), otherwise source defaults",
+    "purpose": "retry of probe-1800-01 with the launcher fixed"
+   },
+   {
+    "attempt_id": "probe-1800-03",
+    "width": 1024,
+    "switches": "R98_PROBE_SAVE=1, R100_WIDTH=1024, otherwise source defaults",
+    "purpose": "run 100 at the earlier width: 8 heads, ~434M backbone parameters against ~800M"
+   },
+   {
+    "attempt_id": "probe-1800-04",
+    "width": 1024,
+    "switches": "R98_PROBE_SAVE=1, R100_WIDTH=1024, otherwise source defaults",
+    "purpose": "final source (packer v2, host-path speedups: radix grouping, native update/aggregate kernels, gather prefetch), 1024",
+    "outcome": "completed rc=0: 2,733 updates, 2,865.8M tokens, charged 1,455 s, median step about 0.52 s, no stalls; public val_bpb 0.8386352636, CORE 0.1782309507 (live weights). Per-task table in artifacts/probe-comparison-20261025.md. No run 99 control at 1800 s exists, so nothing is attributed to the run 100 switches."
+   }
+  ],
+  "order": "probe-1800-02, then probe-1800-03 only if 02 exits 0 (support/run_probes100.sh)",
+  "measurements": "public BPB (dev shard 06542, 2,097,152 tokens), full 22-task CORE at sequence length 1024 (pinned bundle), training loss and tokens/s from train.log, update counts, per-update time, loader health lines, backout scalar from the health line",
+  "decision_criteria": "None to KEEP from probes. Report absolute scores. No same-budget run 99 control exists, so any comparison with run 99 is indicative only (800-update bpb98/bpb97 references and run 99's 14,400 s result are different budgets); a matched run 99 control probe would be needed for attribution. Width 1024 vs 1536 is judged on BPB and CORE at equal 1800 s.",
+  "status": "launching",
+  "checkpoint_note": "1800 s probes score the live weights without tail averaging (R98_PROBE_SAVE=1), as the 800-1600 update probes of runs 93-99 did; their BPB/CORE are not comparable to full-run scores that include the tail EMA.",
+  "results_2026-10-25": {
+   "probe-1800-02 (1536, v1 packer)": {
+    "updates": 1370,
+    "tokens_B": 1.4365,
+    "bpb": 0.86202,
+    "core": 0.16425
+   },
+   "probe-1800-03 (1024, v1 packer)": {
+    "updates": 1538,
+    "tokens_B": 1.6127,
+    "bpb": 0.86762,
+    "core": 0.15155
+   },
+   "table": "artifacts/probe-comparison-20261025.md",
+   "note": "both lost ~20% of their time to the v1 packer stalls"
+  },
+  "next": "probe-1800-04: the final 1024 source (this hash) with both pinned scorers, ordered by the user 2026-10-25 ('would want to see the val_bpb and CORE of this new setup on 1800 s run'); no run 99 control at 1800 s yet."
+ },
+ "full_run": {
+  "attempt_id": "full-14400-01",
+  "launch": "the user ordered the launch on 2026-10-25 (about 16:05Z); full-14400-01 started 2026-10-25T16:06:41Z in tmux r100-full01 via support/run_control.sh 14400 01 1024 (width 1024, source defaults, no R98_PROBE_SAVE); training ends about 20:07Z, scorers about 20:50Z; no submission ordered",
+  "criterion": "vs run 99 local (0.717588 / 0.302834): BPB no worse than +0.002 and CORE >= +0.003; per-task paired dumps for BoolQ/SQuAD/CoQA/LAMBADA/dyck; backout scalar value and health line reported",
+  "risks": "harvest/row-fit/answer-weighting are loader-side and untested on device; loader CPU load up (about 0.2 ms/doc extractors, 2 harvested row groups per batch) with the GIL shared with the training thread; backout adds an eager op; replays and the short-document pool add repeated/unfiltered text; supply for language-ID, logic puzzles, science multiple-choice and later turns stays tiny even with the harvest"
+ },
+ "attempts": [],
+ "latest_launch_utc": "2026-11-03T18:00:00Z"
+}

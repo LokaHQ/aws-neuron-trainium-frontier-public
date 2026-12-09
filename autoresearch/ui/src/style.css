@@ -1,0 +1,1695 @@
+/* Loka brand palette: https://www.loka.com/brand */
+:root {
+  --loka-blue: #1877f2;
+  --loka-black: #050517;
+  --loka-white: #ffffff;
+  --loka-grey: #e5e5e5;
+  --canvas: var(--loka-black);
+  --ink: var(--loka-grey);
+  --contrast: var(--loka-white);
+  --card: #0d1730;
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--ink) 82%, var(--canvas));
+  background: var(--canvas);
+  font-synthesis: none;
+  --border: color-mix(in srgb, var(--loka-blue) 21%, var(--canvas));
+  --muted: color-mix(in srgb, var(--ink) 56%, var(--canvas));
+  --accent: var(--loka-blue);
+}
+:root[data-theme="light"] {
+  --canvas: #f6f8fc;
+  --ink: var(--loka-black);
+  --contrast: var(--loka-black);
+  --card: var(--loka-white);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  padding: 8px 12px;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+button,
+input,
+select {
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--loka-blue) 10%, var(--canvas));
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--ink) 86%, var(--canvas));
+  outline-offset: 4px;
+}
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h3 {
+  font-size: 13px;
+}
+small {
+  color: var(--muted);
+}
+code,
+.run-number,
+.node-primary,
+.metric-panel td {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+.app-shell,
+.workspace {
+  min-height: 100vh;
+}
+.workspace {
+  position: relative;
+}
+.page-header {
+  position: absolute;
+  top: 23px;
+  left: 26px;
+  z-index: 30;
+}
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  color: color-mix(in srgb, var(--ink) 100%, var(--canvas));
+  font-size: 26px;
+  letter-spacing: -0.7px;
+}
+.loka-logo {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+.header-count {
+  display: none;
+}
+.graph-workspace {
+  position: absolute;
+  inset: 0;
+  min-height: 100vh;
+}
+.graph-and-drawer {
+  position: absolute;
+  inset: 0;
+}
+.graph-canvas {
+  position: absolute;
+  inset: 0;
+  background: var(--canvas);
+}
+.graph-canvas::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 190px;
+  background: linear-gradient(var(--canvas) 0%, color-mix(in srgb, var(--canvas) 95%, transparent) 55%, transparent);
+  pointer-events: none;
+  z-index: 5;
+}
+.graph-canvas.has-focus .react-flow__minimap { right: 490px !important; }
+.graph-toolbar {
+  position: absolute;
+  top: 65px;
+  left: 26px;
+  /* Stop short of the score overview column (402px wide at right: 26px): its leaderboard panel grows
+     downward and, at z-index 30, used to cover the training-budget picker tucked underneath it. */
+  right: calc(26px + 402px + 16px);
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+  pointer-events: none;
+}
+.graph-toolbar > * {
+  pointer-events: auto;
+}
+.browse-button {
+  color: color-mix(in srgb, var(--ink) 73%, var(--canvas));
+  font-size: 10px;
+  background: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--loka-blue) 10%, var(--canvas)) 95%,
+    transparent
+  );
+  border-color: color-mix(in srgb, var(--loka-blue) 24%, var(--canvas));
+  padding: 8px 11px;
+}
+.browse-button.active {
+  color: color-mix(in srgb, var(--ink) 93%, var(--canvas));
+  background: color-mix(in srgb, var(--loka-blue) 18%, var(--canvas));
+}
+.segmented {
+  display: flex;
+  gap: 2px;
+  background: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--loka-blue) 10%, var(--canvas)) 95%,
+    transparent
+  );
+  padding: 3px;
+  border: 1px solid color-mix(in srgb, var(--loka-blue) 22%, var(--canvas));
+  border-radius: 5px;
+}
+.segmented button {
+  border: 0;
+  background: transparent;
+  padding: 5px 13px;
+  font-size: 10px;
+  color: color-mix(in srgb, var(--ink) 60%, var(--canvas));
+}
+.segmented button.active {
+  color: color-mix(in srgb, var(--ink) 94%, var(--canvas));
+  background: color-mix(in srgb, var(--loka-blue) 21%, var(--canvas));
+}
+.toolbar-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.metric-label {
+  color: color-mix(in srgb, var(--ink) 52%, var(--canvas));
+  font-size: 9px;
+}
+.metric-label b {
+  font:
+    9px ui-monospace,
+    monospace;
+  color: color-mix(in srgb, var(--ink) 81%, var(--canvas));
+  margin-left: 8px;
+}
+.path-button {
+  color: color-mix(in srgb, var(--ink) 79%, var(--canvas));
+  background: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--loka-blue) 10%, var(--canvas)) 95%,
+    transparent
+  );
+  border-color: color-mix(in srgb, var(--loka-blue) 29%, var(--canvas));
+  font-size: 10px;
+}
+.path-button.active {
+  color: color-mix(in srgb, var(--ink) 96%, var(--canvas));
+  background: color-mix(in srgb, var(--loka-blue) 23%, var(--canvas));
+  border-color: color-mix(in srgb, var(--ink) 56%, var(--canvas));
+}
+.budget-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+.budget-picker select {
+  background: var(--card);
+  color: inherit;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px;
+}
+.budget-summary .active-budget {
+  background: var(--card);
+  font-weight: 600;
+}
+.budget-evidence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+}
+.score-overview {
+  position: absolute;
+  right: 26px;
+  top: 20px;
+  width: 402px;
+  z-index: 30;
+}
+.score-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.score-card {
+  background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--loka-blue) 45%, var(--canvas));
+  box-shadow: 0 4px 18px color-mix(in srgb, var(--loka-black) 12%, transparent);
+  border-radius: 7px;
+  padding: 10px 11px;
+  text-align: left;
+  min-width: 0;
+}
+.score-card:disabled {
+  opacity: 1;
+}
+.score-card span {
+  display: block;
+  font-size: 8px;
+  color: color-mix(in srgb, var(--ink) 85%, var(--canvas));
+  letter-spacing: 0.6px;
+}
+.score-card strong {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 6px;
+  font:
+    19px ui-monospace,
+    monospace;
+  color: var(--contrast);
+}
+.score-card small {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: color-mix(in srgb, var(--ink) 80%, var(--canvas));
+  font-size: 9px;
+  margin-top: 5px;
+}
+.score-card em {
+  display: block;
+  color: color-mix(in srgb, var(--ink) 65%, var(--canvas));
+  font-size: 8px;
+  font-style: normal;
+  margin-top: 3px;
+}
+.error-banner {
+  /* A compact corner notice: it must never cover the graph or the score cards. */
+  position: fixed;
+  left: 64px;
+  bottom: 14px;
+  max-width: 300px;
+  z-index: 40;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  border: 1px solid color-mix(in srgb, var(--ink) 56%, var(--canvas));
+  background: color-mix(in srgb, var(--loka-blue) 24%, var(--canvas));
+  color: color-mix(in srgb, var(--ink) 97%, var(--canvas));
+  border-radius: 5px;
+  padding: 6px 8px;
+  font-size: 10px;
+  line-height: 1.35;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 22%);
+}
+.error-banner span {
+  overflow-wrap: anywhere;
+}
+.error-banner button {
+  flex: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0 2px;
+}
+.radial-guides {
+  position: absolute;
+  width: 2200px;
+  height: 2200px;
+  pointer-events: none;
+  z-index: -1;
+}
+.research-node {
+  width: 180px;
+  height: 146px;
+  color: color-mix(in srgb, var(--ink) 82%, var(--canvas));
+  text-align: center;
+  opacity: 1;
+  transition: opacity 0.15s;
+  --node-color: var(--loka-blue);
+}
+.research-node.dimmed {
+  opacity: 0.12;
+}
+.node-orb {
+  position: relative;
+  height: 40px;
+  width: 40px;
+  margin: 4px auto 11px;
+  border: 1.5px solid var(--node-color);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--node-color) 16%, var(--canvas));
+  color: var(--node-color);
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 10px
+    color-mix(in srgb, var(--node-color) 15%, transparent);
+}
+.node-orb::before,
+.node-orb::after {
+  content: "";
+  position: absolute;
+  border: 1px solid var(--node-color);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.node-orb::before {
+  inset: 4px;
+  opacity: 0.45;
+}
+.node-orb::after {
+  inset: -5px;
+  opacity: 0.3;
+}
+.node-orb span {
+  font:
+    10px ui-monospace,
+    monospace;
+  color: color-mix(in srgb, var(--ink) 90%, var(--canvas));
+}
+.node-orb.failed {
+  border-style: dashed;
+}
+.node-orb.discard::after {
+  border-style: dashed;
+}
+.node-orb.running::after {
+  border-style: dashed;
+  animation: orbit 14s linear infinite;
+}
+.research-node.selected .node-orb::after {
+  inset: -8px;
+  opacity: 0.9;
+}
+.research-node.selected .node-orb {
+  box-shadow: 0 0 22px color-mix(in srgb, var(--node-color) 24%, transparent);
+}
+.research-node.best .node-orb::after {
+  inset: -8px;
+  opacity: 0.7;
+}
+.research-node.on-path .node-orb {
+  background: color-mix(in srgb, var(--node-color) 30%, var(--canvas));
+}
+.research-node.on-path .node-title {
+  color: color-mix(in srgb, var(--ink) 96%, var(--canvas));
+}
+.node-label {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 6px;
+}
+.node-title {
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.05px;
+  color: color-mix(in srgb, var(--ink) 79%, var(--canvas));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 149px;
+}
+.node-status {
+  font:
+    6px ui-monospace,
+    monospace;
+  letter-spacing: 0.3px;
+  color: color-mix(in srgb, var(--ink) 53%, var(--canvas));
+}
+.research-node.best .node-status {
+  color: color-mix(in srgb, var(--ink) 80%, var(--canvas));
+}
+.node-primary {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 5px;
+}
+.node-primary > span {
+  color: color-mix(in srgb, var(--ink) 88%, var(--canvas));
+  font-size: 13px;
+  letter-spacing: -0.2px;
+}
+.node-primary small {
+  font:
+    8px ui-monospace,
+    monospace;
+  color: color-mix(in srgb, var(--ink) 60%, var(--canvas));
+}
+.node-footer {
+  display: flex;
+  justify-content: center;
+  gap: 11px;
+  font:
+    8px ui-monospace,
+    monospace;
+  color: color-mix(in srgb, var(--ink) 50%, var(--canvas));
+  margin-top: 5px;
+}
+.react-flow__handle {
+  width: 2px;
+  height: 2px;
+  background: transparent;
+  border: 0;
+  top: 24px;
+}
+.react-flow__handle-left {
+  left: 69px;
+}
+.react-flow__handle-right {
+  right: 69px;
+}
+.react-flow__node:focus-visible {
+  outline: 1px dashed color-mix(in srgb, var(--ink) 67%, var(--canvas));
+  border-radius: 10px;
+  outline-offset: 8px;
+}
+.edge-label {
+  position: absolute;
+  pointer-events: all;
+  background: var(--canvas);
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--canvas));
+  border-radius: 7px;
+  padding: 6px 9px;
+  color: var(--muted);
+  font-size: 9px;
+  max-width: 150px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.edge-label span {
+  display: block;
+  color: color-mix(in srgb, var(--ink) 59%, var(--canvas));
+  font:
+    8px ui-monospace,
+    monospace;
+  margin-top: 3px;
+}
+.edge-label.on-path {
+  color: color-mix(in srgb, var(--ink) 79%, var(--canvas));
+}
+.edge-label.selected {
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--canvas));
+  box-shadow: 0 2px 12px color-mix(in srgb, var(--canvas) 40%, transparent);
+}
+.edge-clearance { pointer-events: none; }
+.graph-focus-bar {
+  position: absolute;
+  top: 120px;
+  left: 26px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 490px);
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--canvas) 95%, transparent);
+  box-shadow: 0 4px 22px color-mix(in srgb, var(--canvas) 25%, transparent);
+}
+.graph-focus-bar > div { display: grid; gap: 3px; margin-right: 6px; min-width: 0; }
+.graph-focus-bar .eyebrow { color: var(--accent); font-size: 8px; }
+.graph-focus-bar strong { font-size: 11px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.graph-focus-bar small { font-size: 9px; }
+.graph-focus-bar button { font-size: 10px; white-space: nowrap; padding: 6px 8px; }
+.graph-focus-bar button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.edge-legend-line { width: 23px; height: 0; border-top: 1.5px solid var(--muted); position: relative; }
+.edge-legend-line::after { content: ""; position: absolute; right: -1px; top: -4px; border-left: 5px solid var(--muted); border-top: 3px solid transparent; border-bottom: 3px solid transparent; }
+.edge-legend-line.secondary { border-top-style: dashed; margin-left: 12px; }
+.react-flow__controls {
+  border: 1px solid color-mix(in srgb, var(--loka-blue) 25%, var(--canvas));
+  background: color-mix(in srgb, var(--loka-blue) 10%, var(--canvas));
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: none;
+  left: 24px !important;
+  bottom: 68px !important;
+}
+.react-flow__controls-button {
+  background: color-mix(
+    in srgb,
+    var(--loka-blue) 10%,
+    var(--canvas)
+  ) !important;
+  color: color-mix(in srgb, var(--ink) 64%, var(--canvas)) !important;
+  fill: color-mix(in srgb, var(--ink) 64%, var(--canvas)) !important;
+  border-color: color-mix(
+    in srgb,
+    var(--loka-blue) 23%,
+    var(--canvas)
+  ) !important;
+}
+.react-flow__controls-button:hover {
+  background: color-mix(
+    in srgb,
+    var(--loka-blue) 20%,
+    var(--canvas)
+  ) !important;
+}
+.react-flow__minimap {
+  border: 1px solid color-mix(in srgb, var(--loka-blue) 22%, var(--canvas));
+  background: color-mix(
+    in srgb,
+    var(--loka-blue) 11%,
+    var(--canvas)
+  ) !important;
+  border-radius: 4px;
+  overflow: hidden;
+  bottom: 55px !important;
+  right: 23px !important;
+  opacity: 1;
+}
+.react-flow__attribution {
+  background: var(--canvas) !important;
+  font-size: 7px !important;
+  bottom: 3px !important;
+  right: 20px !important;
+  opacity: 0.45;
+}
+.react-flow__attribution a {
+  color: color-mix(in srgb, var(--ink) 67%, var(--canvas));
+}
+.canvas-caption {
+  position: absolute;
+  bottom: 23px;
+  left: 26px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  pointer-events: none;
+  color: color-mix(in srgb, var(--ink) 53%, var(--canvas));
+  font:
+    8px ui-monospace,
+    monospace;
+  letter-spacing: 0.3px;
+}
+.canvas-caption > span:last-child {
+  display: inline;
+}
+.status-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ink) 63%, var(--canvas));
+  flex-shrink: 0;
+}
+.status-dot.keep,
+.status-dot.best {
+  background: color-mix(in srgb, var(--ink) 78%, var(--canvas));
+}
+.status-dot.discard {
+  background: color-mix(in srgb, var(--ink) 76%, var(--canvas));
+}
+.status-dot.failed {
+  background: color-mix(in srgb, var(--ink) 78%, var(--canvas));
+}
+.status-dot.running {
+  background: color-mix(in srgb, var(--ink) 81%, var(--canvas));
+}
+.workspace-footer {
+  position: absolute;
+  bottom: 25px;
+  right: 26px;
+  z-index: 10;
+  color: color-mix(in srgb, var(--ink) 47%, var(--canvas));
+  font:
+    8px ui-monospace,
+    monospace;
+  pointer-events: none;
+}
+.workspace-footer > span:first-child {
+  display: none;
+}
+.sidebar {
+  position: absolute;
+  left: 25px;
+  top: 147px;
+  bottom: 185px;
+  z-index: 35;
+  width: 252px;
+  background: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--loka-blue) 10%, var(--canvas)) 93%,
+    transparent
+  );
+  border: 1px solid color-mix(in srgb, var(--loka-blue) 25%, var(--canvas));
+  border-radius: 7px;
+  backdrop-filter: blur(10px);
+  display: none;
+  flex-direction: column;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.sidebar.is-open {
+  display: flex;
+}
+.sidebar .brand {
+  display: none;
+}
+.workspace-label {
+  padding: 20px;
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--loka-blue) 22%, var(--canvas));
+}
+.eyebrow {
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  color: color-mix(in srgb, var(--ink) 62%, var(--canvas));
+  display: block;
+}
+.workspace-label strong {
+  display: block;
+  font:
+    20px Georgia,
+    serif;
+  color: color-mix(in srgb, var(--ink) 91%, var(--canvas));
+  margin: 8px 0;
+}
+.workspace-label p {
+  font-size: 10px;
+  color: color-mix(in srgb, var(--ink) 65%, var(--canvas));
+  line-height: 1.7;
+}
+.sidebar-section {
+  padding: 20px 14px 0;
+}
+.sidebar-section > .eyebrow {
+  margin: 0 6px 11px;
+}
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid color-mix(in srgb, var(--loka-blue) 27%, var(--canvas));
+  background: color-mix(in srgb, var(--loka-blue) 15%, var(--canvas));
+  border-radius: 5px;
+  padding: 0 9px;
+}
+.search-box > span {
+  font-size: 19px;
+  color: color-mix(in srgb, var(--ink) 74%, var(--canvas));
+}
+.search-box input {
+  border: 0;
+  padding: 9px 0;
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  outline: none;
+  color: color-mix(in srgb, var(--ink) 92%, var(--canvas));
+  font-size: 11px;
+}
+.search-box input::placeholder {
+  color: color-mix(in srgb, var(--ink) 63%, var(--canvas));
+}
+.search-box button {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: color-mix(in srgb, var(--ink) 76%, var(--canvas));
+}
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.filters button {
+  display: flex;
+  justify-content: space-between;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  color: color-mix(in srgb, var(--ink) 73%, var(--canvas));
+  font-size: 11px;
+  padding: 9px 10px;
+}
+.filters button.active {
+  background: color-mix(in srgb, var(--loka-blue) 22%, var(--canvas));
+  color: color-mix(in srgb, var(--ink) 95%, var(--canvas));
+}
+.filters button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--loka-blue) 20%, var(--canvas));
+}
+.filters button b {
+  font:
+    10px ui-monospace,
+    monospace;
+  color: color-mix(in srgb, var(--ink) 62%, var(--canvas));
+}
+.filters button span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.experiment-list {
+  flex: 1;
+  padding-bottom: 15px;
+}
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.experiment-list .section-title {
+  margin: 0 6px 10px;
+  font:
+    9px ui-monospace,
+    monospace;
+  color: color-mix(in srgb, var(--ink) 61%, var(--canvas));
+}
+.experiment-list button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  padding: 10px 7px;
+  color: color-mix(in srgb, var(--ink) 82%, var(--canvas));
+  margin-bottom: 2px;
+}
+.experiment-list button:hover,
+.experiment-list button.selected {
+  background: color-mix(in srgb, var(--loka-blue) 21%, var(--canvas));
+}
+.run-number {
+  color: color-mix(in srgb, var(--ink) 58%, var(--canvas));
+  font-size: 9px;
+}
+.experiment-list strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+}
+.experiment-list small {
+  display: block;
+  font:
+    8px ui-monospace,
+    monospace;
+  color: color-mix(in srgb, var(--ink) 62%, var(--canvas));
+  margin-top: 5px;
+}
+.best-mark {
+  color: color-mix(in srgb, var(--ink) 79%, var(--canvas));
+  margin-left: auto;
+  font-style: normal;
+  font-size: 10px;
+}
+.sidebar-footer {
+  padding: 16px 20px;
+  border-top: 1px solid color-mix(in srgb, var(--loka-blue) 22%, var(--canvas));
+  color: color-mix(in srgb, var(--ink) 74%, var(--canvas));
+  font-size: 10px;
+}
+.sidebar-footer small {
+  display: block;
+  font-size: 9px;
+  margin-top: 6px;
+  color: color-mix(in srgb, var(--ink) 54%, var(--canvas));
+}
+.connection-dot {
+  display: inline-block;
+  height: 5px;
+  width: 5px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ink) 76%, var(--canvas));
+  margin-right: 7px;
+}
+.connection-dot.online {
+  background: color-mix(in srgb, var(--ink) 75%, var(--canvas));
+}
+.drawer {
+  position: absolute;
+  right: 24px;
+  top: 190px;
+  bottom: 24px;
+  width: 430px;
+  max-height: calc(100vh - 214px);
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  background: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--loka-blue) 11%, var(--canvas)) 98%,
+    transparent
+  );
+  backdrop-filter: blur(14px);
+  border: 1px solid color-mix(in srgb, var(--loka-blue) 29%, var(--canvas));
+  border-radius: 7px;
+  box-shadow: -15px 10px 45px
+    color-mix(
+      in srgb,
+      color-mix(in srgb, var(--loka-blue) 4%, var(--canvas)) 33%,
+      transparent
+    );
+}
+.drawer-header {
+  padding: 20px 22px 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--loka-blue) 27%, var(--canvas));
+}
+.drawer-header h2 {
+  font:
+    23px Georgia,
+    "Times New Roman",
+    serif;
+  color: color-mix(in srgb, var(--ink) 93%, var(--canvas));
+  letter-spacing: -0.4px;
+  line-height: 1.3;
+  margin: 8px 0 5px;
+}
+.drawer-header p {
+  font:
+    9px ui-monospace,
+    monospace;
+  color: color-mix(in srgb, var(--ink) 63%, var(--canvas));
+}
+.icon-button {
+  border: 0;
+  background: transparent;
+  font-size: 21px;
+  padding: 0;
+  color: color-mix(in srgb, var(--ink) 67%, var(--canvas));
+  align-self: flex-start;
+}
+.drawer-content {
+  padding: 20px 22px 28px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--loka-blue) 36%, var(--canvas))
+    transparent;
+}
+.drawer-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 9px;
+  color: color-mix(in srgb, var(--ink) 60%, var(--canvas));
+}
+.badge {
+  font:
+    8px ui-monospace,
+    monospace;
+  padding: 4px 7px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--loka-blue) 22%, var(--canvas));
+  color: color-mix(in srgb, var(--ink) 82%, var(--canvas));
+  letter-spacing: 0.5px;
+}
+.badge.best {
+  color: color-mix(in srgb, var(--ink) 86%, var(--canvas));
+  background: color-mix(in srgb, var(--loka-blue) 22%, var(--canvas));
+}
+.badge.failed {
+  color: color-mix(in srgb, var(--ink) 90%, var(--canvas));
+  background: color-mix(in srgb, var(--loka-blue) 23%, var(--canvas));
+}
+.badge.discard {
+  color: color-mix(in srgb, var(--ink) 87%, var(--canvas));
+  background: color-mix(in srgb, var(--loka-blue) 22%, var(--canvas));
+}
+.badge.running {
+  color: color-mix(in srgb, var(--ink) 91%, var(--canvas));
+  background: color-mix(in srgb, var(--loka-blue) 26%, var(--canvas));
+}
+.drawer-summary {
+  color: color-mix(in srgb, var(--ink) 72%, var(--canvas));
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 14px 0 24px;
+}
+.drawer-content section {
+  margin-bottom: 25px;
+}
+.drawer-content h3 {
+  color: color-mix(in srgb, var(--ink) 86%, var(--canvas));
+  font-size: 11px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.metric-panel {
+  border: 1px solid color-mix(in srgb, var(--loka-blue) 28%, var(--canvas));
+  border-radius: 5px;
+  overflow: hidden;
+}
+.metric-panel table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 9px;
+}
+.metric-panel thead {
+  background: color-mix(in srgb, var(--loka-blue) 16%, var(--canvas));
+  color: color-mix(in srgb, var(--ink) 65%, var(--canvas));
+  font-size: 8px;
+}
+.metric-panel th,
+.metric-panel td {
+  padding: 10px 8px;
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--loka-blue) 25%, var(--canvas));
+  text-align: right;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.metric-panel th:first-child {
+  text-align: left;
+  width: 26%;
+  font-family: ui-sans-serif, system-ui;
+}
+.metric-panel td {
+  color: color-mix(in srgb, var(--ink) 86%, var(--canvas));
+}
+.metric-panel .delta {
+  color: color-mix(in srgb, var(--ink) 86%, var(--canvas));
+}
+.metric-panel td.muted {
+  font:
+    8px ui-sans-serif,
+    system-ui;
+  color: color-mix(in srgb, var(--ink) 60%, var(--canvas));
+}
+.protocol-note {
+  padding: 10px 12px;
+  background: color-mix(in srgb, var(--loka-blue) 15%, var(--canvas));
+  color: color-mix(in srgb, var(--ink) 67%, var(--canvas));
+  font-size: 9px;
+  line-height: 1.7;
+}
+.configuration-changes {
+  border-left: 1px solid color-mix(in srgb, var(--ink) 56%, var(--canvas));
+  padding-left: 13px;
+}
+.configuration-changes > div {
+  padding: 6px 0;
+}
+.configuration-changes span {
+  display: block;
+  color: color-mix(in srgb, var(--ink) 64%, var(--canvas));
+  font-size: 10px;
+  margin-bottom: 5px;
+}
+.configuration-changes code {
+  display: block;
+  color: color-mix(in srgb, var(--ink) 88%, var(--canvas));
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.configuration-changes b {
+  color: color-mix(in srgb, var(--ink) 60%, var(--canvas));
+  margin: 0 5px;
+  font-weight: 400;
+}
+.delta-summary {
+  font:
+    10px ui-monospace,
+    monospace;
+  color: color-mix(in srgb, var(--ink) 83%, var(--canvas));
+  margin-top: 14px;
+}
+.primary-button {
+  background: color-mix(in srgb, var(--loka-blue) 23%, var(--canvas));
+  border-color: color-mix(in srgb, var(--ink) 50%, var(--canvas));
+  color: color-mix(in srgb, var(--ink) 89%, var(--canvas));
+  font-size: 11px;
+}
+.report-section {
+  border-top: 1px solid color-mix(in srgb, var(--loka-blue) 28%, var(--canvas));
+  padding-top: 10px;
+}
+.markdown {
+  color: color-mix(in srgb, var(--ink) 73%, var(--canvas));
+  font-size: 12px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+.markdown h1 {
+  font:
+    22px Georgia,
+    serif;
+  color: color-mix(in srgb, var(--ink) 95%, var(--canvas));
+  margin: 18px 0;
+}
+.markdown h2 {
+  color: color-mix(in srgb, var(--ink) 91%, var(--canvas));
+  font-size: 13px;
+  margin: 24px 0 9px;
+  font-weight: 500;
+}
+.markdown h3 {
+  font-size: 12px;
+  margin-top: 18px;
+}
+.markdown p {
+  margin: 10px 0;
+}
+.markdown ul {
+  padding-left: 18px;
+}
+.markdown li {
+  margin: 6px 0;
+}
+.markdown code {
+  font-size: 10px;
+  color: color-mix(in srgb, var(--ink) 86%, var(--canvas));
+  background: color-mix(in srgb, var(--loka-blue) 21%, var(--canvas));
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+.markdown pre {
+  overflow: auto;
+  padding: 12px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--loka-blue) 17%, var(--canvas));
+}
+.markdown table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 11px;
+}
+.markdown td,
+.markdown th {
+  padding: 8px;
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--loka-blue) 32%, var(--canvas));
+}
+.artifact-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid color-mix(in srgb, var(--loka-blue) 32%, var(--canvas));
+  border-radius: 5px;
+}
+.artifact-list a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px;
+  font-size: 10px;
+  color: color-mix(in srgb, var(--ink) 85%, var(--canvas));
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--loka-blue) 30%, var(--canvas));
+  overflow-wrap: anywhere;
+}
+.artifact-list a:last-child {
+  border: 0;
+}
+.artifact-list a > span:last-child {
+  margin-left: auto;
+  color: color-mix(in srgb, var(--ink) 66%, var(--canvas));
+}
+.file-type {
+  font:
+    8px ui-monospace,
+    monospace;
+  color: color-mix(in srgb, var(--ink) 75%, var(--canvas));
+  background: color-mix(in srgb, var(--loka-blue) 24%, var(--canvas));
+  padding: 4px;
+  border-radius: 3px;
+}
+.metadata {
+  display: grid;
+  grid-template-columns: 85px 1fr;
+  gap: 12px;
+  margin: 0;
+  line-height: 1.6;
+  font-size: 10px;
+}
+.metadata dt {
+  color: color-mix(in srgb, var(--ink) 65%, var(--canvas));
+}
+.metadata dd {
+  color: color-mix(in srgb, var(--ink) 83%, var(--canvas));
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.metadata code {
+  font-size: 8px;
+}
+.text-button {
+  background: transparent;
+  border: 0;
+  color: color-mix(in srgb, var(--ink) 88%, var(--canvas));
+  padding: 0;
+  margin: 0 10px 3px 0;
+  font-size: 11px;
+  text-align: left;
+}
+.section-title select {
+  max-width: 130px;
+  padding: 4px;
+  font-size: 10px;
+  margin-bottom: 10px;
+}
+.muted {
+  font-size: 11px;
+  color: color-mix(in srgb, var(--ink) 62%, var(--canvas));
+}
+.hover-card {
+  position: fixed;
+  z-index: 50;
+  width: 300px;
+  max-height: min(520px, calc(100vh - 32px));
+  overflow: hidden;
+  background: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--loka-blue) 13%, var(--canvas)) 98%,
+    transparent
+  );
+  border: 1px solid color-mix(in srgb, var(--ink) 43%, var(--canvas));
+  border-radius: 6px;
+  box-shadow: 0 8px 35px
+    color-mix(
+      in srgb,
+      color-mix(in srgb, var(--loka-blue) 4%, var(--canvas)) 33%,
+      transparent
+    );
+  padding: 18px;
+  pointer-events: none;
+}
+.hover-card h3 {
+  font:
+    19px Georgia,
+    serif;
+  margin: 8px 0;
+  color: color-mix(in srgb, var(--ink) 96%, var(--canvas));
+}
+.hover-card p {
+  font-size: 11px;
+  color: color-mix(in srgb, var(--ink) 75%, var(--canvas));
+  line-height: 1.7;
+}
+.hover-card dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  font-size: 11px;
+  margin-bottom: 0;
+}
+.hover-card dt {
+  color: color-mix(in srgb, var(--ink) 72%, var(--canvas));
+}
+.hover-card dd {
+  margin: 0;
+  text-align: right;
+  font-family: ui-monospace, monospace;
+  color: color-mix(in srgb, var(--ink) 93%, var(--canvas));
+}
+.hover-metric {
+  display: contents;
+}
+.hover-metric small {
+  display: block;
+  font:
+    9px ui-sans-serif,
+    system-ui;
+}
+.loading {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+.loading h1 {
+  font:
+    24px Georgia,
+    serif;
+  color: color-mix(in srgb, var(--ink) 88%, var(--canvas));
+}
+.loading p {
+  color: color-mix(in srgb, var(--ink) 69%, var(--canvas));
+  max-width: 650px;
+  padding: 0 20px;
+  line-height: 1.7;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  width: 36px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--ink) 56%, var(--canvas));
+  color: color-mix(in srgb, var(--ink) 88%, var(--canvas));
+  font:
+    11px ui-monospace,
+    monospace;
+}
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 1100px) {
+  .drawer {
+    width: 410px;
+    right: 20px;
+  }
+}
+@media (max-width: 760px) {
+  .graph-canvas::after { display: none; }
+  .graph-canvas.has-focus .react-flow__minimap { right: 19px !important; }
+  .graph-focus-bar { top: 8px; left: 20px; max-width: calc(100% - 40px); gap: 5px; flex-wrap: wrap; }
+  .graph-focus-bar > div { flex: 1; }
+  .page-header {
+    top: 20px;
+    left: 20px;
+  }
+  .wordmark {
+    font-size: 23px;
+  }
+  .score-overview {
+    top: 140px;
+    left: 20px;
+    right: 20px;
+    width: auto;
+  }
+  .graph-canvas {
+    top: 290px;
+  }
+  .drawer,
+  .sidebar {
+    top: 290px;
+  }
+  .drawer {
+    max-height: calc(100vh - 465px);
+  }
+  .graph-toolbar {
+    top: 60px;
+    left: 20px;
+    right: 20px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .toolbar-actions {
+    margin-left: 0;
+    margin-top: 0;
+  }
+  .metric-label {
+    display: none;
+  }
+  .browse-button,
+  .path-button {
+    padding: 7px 9px;
+    font-size: 9px;
+  }
+  .segmented button {
+    padding: 4px 8px;
+    font-size: 9px;
+  }
+  .drawer {
+    top: 290px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    bottom: 175px;
+    max-height: calc(100vh - 465px);
+  }
+  .sidebar {
+    left: 20px;
+    top: 290px;
+    bottom: 175px;
+  }
+  .workspace-footer {
+    bottom: 42px;
+    right: 20px;
+    font-size: 7px;
+  }
+  .canvas-caption {
+    display: none;
+  }
+  .react-flow__controls {
+    left: 19px !important;
+    bottom: 62px !important;
+  }
+  .react-flow__minimap {
+    right: 19px !important;
+    bottom: 69px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Brand blue carries interaction and the best lineage; shape and text carry status. */
+.wordmark {
+  color: var(--contrast);
+}
+.path-button.active,
+.browse-button.active,
+.filters button.active {
+  border-color: var(--loka-blue);
+  background: color-mix(in srgb, var(--loka-blue) 23%, var(--canvas));
+  color: var(--contrast);
+}
+.research-node.best .node-orb {
+  border-color: var(--loka-blue);
+  background: color-mix(in srgb, var(--loka-blue) 25%, var(--canvas));
+}
+.research-node.best .node-orb::after {
+  border-color: var(--contrast);
+}
+.research-node.best .node-status,
+.node-primary small,
+.metric-panel .delta {
+  color: color-mix(in srgb, var(--loka-blue) 55%, var(--contrast));
+}
+.node-title,
+.node-primary > span {
+  color: var(--ink);
+}
+.node-footer,
+.node-status {
+  color: color-mix(in srgb, var(--ink) 70%, var(--canvas));
+}
+.status-dot.keep,
+.status-dot.running,
+.connection-dot.online {
+  background: var(--loka-blue);
+}
+.status-dot.failed,
+.status-dot.discard {
+  background: var(--ink);
+}
+.badge.best {
+  color: var(--contrast);
+  background: var(--loka-blue);
+}
+.best-mark {
+  color: var(--contrast);
+}
+.react-flow__minimap {
+  cursor: crosshair;
+}
+.react-flow__minimap-svg {
+  display: block;
+}
+.minimap-node {
+  cursor: pointer;
+}
+
+:root[data-theme="light"] .node-primary small,
+:root[data-theme="light"] .metric-panel .delta,
+:root[data-theme="light"] .research-node.best .node-status {
+  color: #125fc5;
+}
+:root[data-theme="light"] .badge.best {
+  color: var(--loka-white);
+}
+:root[data-theme="light"] .radial-guides {
+  opacity: 1;
+}
+:root[data-theme="light"] .radial-guides circle {
+  stroke: var(--loka-black);
+  stroke-width: 0.9;
+  opacity: 0.38;
+}
+
+.node-core {
+  margin-top: 4px;
+  color: color-mix(in srgb, var(--ink) 85%, var(--canvas));
+  font:
+    9px ui-monospace,
+    monospace;
+  text-align: center;
+}
+@media (max-width: 400px) {
+  .score-card {
+    padding: 10px;
+  }
+  .score-card strong {
+    font-size: 18px;
+  }
+  .score-card span {
+    font-size: 8px;
+  }
+  .graph-toolbar {
+    gap: 6px;
+  }
+  .toolbar-actions {
+    gap: 8px;
+  }
+}
+
+.react-flow__controls-button svg[viewBox="0 0 24 24"] {
+  fill: none !important;
+  width: 16px;
+  height: 16px;
+}
+.report-figure {
+  display: block;
+  margin: 16px 0;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--card);
+}
+.report-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+.figure-caption {
+  display: block;
+  margin-top: 7px;
+  font-size: 10px;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--ink) 85%, var(--canvas));
+}
+.figure-missing {
+  display: block;
+  padding: 12px;
+  border: 1px dashed var(--border);
+  color: var(--muted);
+}
+
+.leaderboard-panel {
+  margin-top: 8px;
+  background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--loka-blue) 45%, var(--canvas));
+  box-shadow: 0 4px 18px color-mix(in srgb, var(--loka-black) 12%, transparent);
+  border-radius: 7px;
+  font-size: 10px;
+}
+.leaderboard-panel summary {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  column-gap: 10px;
+  padding: 9px 11px;
+  cursor: pointer;
+  list-style: none;
+}
+.leaderboard-panel summary::-webkit-details-marker {
+  display: none;
+}
+.leaderboard-panel summary::after {
+  content: "▾";
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  color: var(--muted);
+}
+.leaderboard-panel[open] summary::after {
+  content: "▴";
+}
+.leaderboard-panel summary strong {
+  grid-column: 1;
+  font:
+    15px ui-monospace,
+    monospace;
+  color: var(--contrast);
+}
+.leaderboard-panel summary small {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: end;
+  color: color-mix(in srgb, var(--ink) 80%, var(--canvas));
+  font-size: 9px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.leaderboard-gap {
+  display: flex;
+  gap: 12px;
+  padding: 0 11px 8px;
+  color: color-mix(in srgb, var(--ink) 75%, var(--canvas));
+  font-size: 9px;
+}
+.leaderboard-gap b {
+  color: var(--contrast);
+  font-family: ui-monospace, monospace;
+  font-weight: 500;
+}
+.leaderboard-table {
+  max-height: 300px;
+  overflow-y: auto;
+  border-top: 1px solid var(--border);
+}
+.leaderboard-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.leaderboard-table th,
+.leaderboard-table td {
+  padding: 4px 6px;
+  text-align: right;
+  font-family: ui-monospace, monospace;
+  font-size: 9.5px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+}
+.leaderboard-table th {
+  position: sticky;
+  top: 0;
+  background: var(--card);
+  color: var(--muted);
+  font-weight: 500;
+}
+.leaderboard-table th:nth-child(2),
+.leaderboard-table td:nth-child(2) {
+  text-align: left;
+  font-family: inherit;
+  max-width: 150px;
+}
+.leaderboard-table td strong {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--ink) 92%, var(--canvas));
+}
+.leaderboard-table td small {
+  display: block;
+  color: var(--muted);
+  font-size: 8px;
+}
+.leaderboard-table tr.lb-ours td {
+  background: color-mix(in srgb, var(--loka-blue) 26%, var(--canvas));
+}
+.leaderboard-table tr.lb-ours td strong {
+  color: var(--contrast);
+}
+.leaderboard-table tr.lb-local td {
+  background: color-mix(in srgb, var(--loka-blue) 9%, var(--canvas));
+  font-style: italic;
+}
+.leaderboard-table tr.lb-link {
+  cursor: pointer;
+}
+.leaderboard-table tr.lb-link:hover td {
+  background: color-mix(in srgb, var(--loka-blue) 34%, var(--canvas));
+}
+.leaderboard-note {
+  padding: 7px 11px 9px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 8.5px;
+  line-height: 1.45;
+}
+.leaderboard-note a {
+  color: var(--accent);
+}
+.official-result {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border: 1px solid color-mix(in srgb, var(--loka-blue) 45%, var(--canvas));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--loka-blue) 10%, var(--canvas));
+}
+.official-result dl {
+  display: grid;
+  grid-template-columns: repeat(3, auto 1fr);
+  gap: 4px 8px;
+  margin: 6px 0;
+  font-size: 11px;
+}
+.official-result dt {
+  color: var(--muted);
+}
+.official-result dd {
+  margin: 0;
+  font-family: ui-monospace, monospace;
+  color: var(--contrast);
+}
+.official-result small {
+  color: var(--muted);
+  font-size: 9px;
+}
+.node-comp {
+  display: block;
+  white-space: nowrap;
+}
+
+/* Orbital canvas: circular experiment families, independent of manual positions. */
+.orbital-family { position: absolute; width: 0; height: 0; pointer-events: none; }
+.family-orbits { position: absolute; overflow: visible; pointer-events: none; }
+.family-halo { fill: color-mix(in srgb, var(--accent) 3%, transparent); stroke: color-mix(in srgb, var(--accent) 26%, transparent); stroke-width: 2; stroke-dasharray: 8 12; }
+.family-ring { fill: none; stroke: color-mix(in srgb, var(--accent) 20%, transparent); stroke-width: 1.5; }
+.family-title { position: absolute; width: max-content; display: grid; gap: 4px; text-align: center; padding: 7px 12px; border-radius: 20px; background: var(--canvas); pointer-events: all; transform-origin: center; }
+.family-title strong { font-size: 12px; color: var(--ink); font-weight: 500; }
+.family-title > span { font: 9px ui-monospace, monospace; color: var(--muted); }
+.family-title:hover { border-color: var(--accent); }
+.orbital-node { height: 60px; pointer-events: none; }
+.orbital-node .node-orb { height: 64px; width: 64px; margin-top: -8px; transform: scale(var(--orb-scale)); transform-origin: center; pointer-events: all; cursor: pointer; background: color-mix(in srgb, var(--node-color) 12%, var(--canvas)); }
+.orbital-node .node-orb span { font-size: 22px; }
+.orbital-node .react-flow__handle { opacity: 0; pointer-events: none; }
+.canvas-overview { position: absolute; bottom: 65px; left: 75px; display: flex; padding: 4px; gap: 3px; background: var(--card); border: 1px solid var(--border); border-radius: 22px; box-shadow: 0 4px 18px #00000012; }
+.canvas-overview button { font-size: 10px; padding: 7px 13px; border: 0; border-radius: 16px; background: transparent; }
+.canvas-overview button { background: var(--accent); color: #fff; }
+@media (max-width: 760px) { .canvas-overview { bottom: 55px; left: 65px; } .canvas-overview button { padding: 6px 9px; } }
+.orbital-family.muted .family-orbits { opacity: .22; }
+.orbital-family.muted .family-title { opacity: .35; }
+.orbital-family.active .family-halo { stroke: var(--accent); stroke-opacity: .5; fill: color-mix(in srgb, var(--accent) 5%, transparent); }
+.orbital-node .node-orb { border-width: 2px; }
+:root[data-theme="dark"] .orbital-node .node-orb { background: color-mix(in srgb, var(--node-color) 24%, var(--canvas)); }
+:root[data-theme="dark"] .family-ring { stroke: color-mix(in srgb, #70aaff 42%, transparent); stroke-width: 2; }
+:root[data-theme="dark"] .family-halo { fill: #1877f20a; stroke: #70aaff50; }

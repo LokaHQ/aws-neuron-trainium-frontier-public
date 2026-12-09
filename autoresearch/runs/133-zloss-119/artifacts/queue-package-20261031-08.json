@@ -1,0 +1,58 @@
+{
+  "run_id": "133-zloss-119",
+  "source_sha256": "a77728c411125cdaa9c1f168c43889cca96f1bf8706b5662906560c187234276",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "files": {
+    "train.py": {
+      "bytes": 749690,
+      "sha256": "a77728c411125cdaa9c1f168c43889cca96f1bf8706b5662906560c187234276"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "label": "20261031-08",
+  "status": "submitted",
+  "prepared_at_utc": "2026-10-31T11:13:34+00:00",
+  "base_package": {
+    "path": "autoresearch/runs/119-autodata-103/artifacts/submission-20261029-05.zip",
+    "train_py_sha256": "3e43ad0925f0e46aec0ce2c3cc71f957c47781c7c848a2f87a935984cc7f0a6f",
+    "submission_id": "sub-38a38700"
+  },
+  "source_changes": "sub-38a38700's train.py with run 133's port (support/port133.py, applied to v16 7cd4167d): z-loss 1e-4 * mean(lse^2) on the softcapped training logits",
+  "checks": {
+    "package_checks": {
+      "receipt": "autoresearch/runs/133-zloss-119/artifacts/local-checks-submission-20261031-08.json",
+      "status": "passed",
+      "names": [
+        "base",
+        "reads",
+        "diff",
+        "values",
+        "stream",
+        "inference",
+        "upload_settings",
+        "prepare"
+      ]
+    }
+  },
+  "evidence": {
+    "blind": true,
+    "configuration_evidence": "sub-38a38700 (official BPB 0.720008, CORE 0.341636)",
+    "variant_evidence": "none on the device; the port's CPU checks ran on v14 (artifacts/local-checks.json)"
+  },
+  "limitations": [
+    "Blind: the change has never run on the device; it was prepared for a 1,800 s probe on maxcore02 (v14).",
+    "The value is the probe's predeclared value, not tuned.",
+    "Model, checkpoint and inference are run 103's; run 103's four-hour checkpoint stands in for scorer compatibility, scoring time and stored data, as for sub-38a38700."
+  ],
+  "submission": "Submitted by the collaborator as sub-597188d3 (2026-11-01).",
+  "archive": {
+    "path": "autoresearch/runs/133-zloss-119/artifacts/submission-20261031-08.zip",
+    "bytes": 159769,
+    "sha256": "21cb40fe08b848609c159211eead67c2d96cb89c47d7c880f7d0cb7a668a2139"
+  }
+}

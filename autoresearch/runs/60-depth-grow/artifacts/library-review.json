@@ -1,0 +1,18 @@
+{
+  "selected_environment": "/home/ubuntu/workspace/native_venv",
+  "nki": "0.5.0+28631259367.ga768afa6",
+  "symbol": "nkilib.core.mlp.mlp.mlp",
+  "mode": "CTE SiLU, FP8 STATIC2x patterns; no MX4x modes assumed",
+  "contract": "[B,S,H] input; separate gate/up [H,I], down[I,H]; configurable SiLU, normalization, quantization",
+  "installed_sources": {
+    "core/mlp/mlp.py": "438b6ce4c31484a59155725349ceb0e86e152c98ba74d9d0080372e7c6ec10cd",
+    "core/mlp/mlp_cte/mlp_cte_utils.py": "bf55150c82341c599e117dcdbb2e0c6369b93d8a765e7847cff3b3cda241aef1"
+  },
+  "gap": "Installed MLP tree supplies forward inference; no backward entry found. Direct substitution would not provide our training gradients/recomputation.",
+  "decision": "Retain run46 FP8 GEMM and dgrad tiling. Fuse SiLU+up multiply into a copy of its projection epilogue, using on-chip activation/tensor_tensor pattern; retain full-gu projection for backward recomputation. No nkilib import or installation required by submitted trainer.",
+  "native_validation": "pending reserved slot; no speed claim",
+  "evidence_scripts": [
+    "support/inspect_library.sh",
+    "support/read_mlp_pattern.sh"
+  ]
+}

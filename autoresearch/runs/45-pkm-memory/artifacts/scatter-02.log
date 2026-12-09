@@ -1,0 +1,68 @@
+[W1013 20:04:22.350579437 OperatorEntry.cpp:208] Warning: Warning only once for all operators,  other operators may also be overridden.
+  Overriding a previously registered kernel for the same operator and the same dispatch key
+  operator: aten::gather.out(Tensor self, int dim, Tensor index, *, bool sparse_grad=False, Tensor(a!) out) -> Tensor(a!)
+    registered at /pytorch/build/aten/src/ATen/RegisterSchema.cpp:6
+  dispatch key: PrivateUse1
+  previous kernel: registered at /pytorch/build/aten/src/ATen/RegisterCPU_3.cpp:7637
+       new kernel: registered at NeuronDispatcher.cpp:0 (function operator())
+/home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/nki/isa/_iota.py:225:12: error: invalid kwarg 'cmp_op': unsupported affine select cmp kind 'less'
+    return get_backend().affine_select(
+           ^
+/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/46-pkm-memory/support/memory_scatter_nki.py:55:9: note: called from
+        nisa.affine_select(dst=previous, pattern=[[1, 128]], channel_multiplier=-1,
+        ^
+/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/46-pkm-memory/support/memory_scatter_nki.py:35:1: note: called from
+def memory_gradient_scatter(gradient, index, source):
+^
+/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/46-pkm-memory/support/memory_scatter_nki.py:55:9: note: called from here
+        nisa.affine_select(dst=previous, pattern=[[1, 128]], channel_multiplier=-1,
+        ^
+/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/46-pkm-memory/support/memory_scatter_nki.py:35:1: note: when tracing NKI kernel
+def memory_gradient_scatter(gradient, index, source):
+^
+{
+  "passed": false,
+  "cases": [],
+  "scope": "Native scatter kernel only; no training checkpoint",
+  "error": "RuntimeError(\"[NkiDispatch] Python lower_func failed for cache_key=nki_call:21:():g1|[384,16]:Float:S(C)|[256]:Int:S(C)|[256,16]:Float:S(C): RuntimeError: error: failed to compile NKI kernel:\\nCollected 1 different diagnostics:\\n- [x1] error: invalid kwarg 'cmp_op': unsupported affine select cmp kind 'less'\\n\\n\\nAt:\\n  /home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/nki/compiler/frontend.py(300): _compile\\n  /home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/nki/compiler/frontend.py(171): compile\\n  /home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/nki/compiler/driver.py(47): compile_to_bir\\n  /home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/nki/framework/compiled.py(42): compile_kernel_to_nir\\n  /home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/nki/framework/compiled.py(197): _cached_compile_to_bir\\n  /home/ubuntu/workspace/torch_neuron_eager/torch_neuronx/nki_kernel.py(211): _compile_dump_config\\n  /home/ubuntu/workspace/torch_neuron_eager/torch_neuronx/nki_kernel.py(202): dump_config\\n  /home/ubuntu/workspace/torch_neuron_eager/torch_neuronx/nki_hop.py(198): get_dumped_config\\n  /home/ubuntu/workspace/torch_neuron_eager/torch_neuronx/python_ops/neuron_nki_call_lowering.py(53): _lower_custom_nki\\n  /home/ubuntu/workspace/torch_neuron_eager/torch_neuronx/python_ops/neuron_nki_call_lowering.py(36): nki_call_lower_func\\n  /home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py(1267): _fn\\n  /home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py(1263): _fn\\n  /home/ubuntu/workspace/torch_neuron_eager/torch_neuronx/nki_hop.py(515): __call__\\n  /home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/nki/framework/kernel.py(239): __call__\\n  /home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/46-pkm-memory/support/device_check_scatter.py(34): main\\n  /home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/46-pkm-memory/support/device_check_scatter.py(49): <module>\\n\")",
+  "wall_seconds": 6.889149765018374
+}
+Traceback (most recent call last):
+  File "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/46-pkm-memory/support/device_check_scatter.py", line 49, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/46-pkm-memory/support/device_check_scatter.py", line 34, in main
+    actual=kernel.memory_gradient_scatter[1](storage,dids,dsource)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/nki/framework/kernel.py", line 239, in __call__
+    return torch_hop(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/workspace/torch_neuron_eager/torch_neuronx/nki_hop.py", line 515, in __call__
+    return _C._nki_dispatch_eager(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1263, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+RuntimeError: [NkiDispatch] Python lower_func failed for cache_key=nki_call:21:():g1|[384,16]:Float:S(C)|[256]:Int:S(C)|[256,16]:Float:S(C): RuntimeError: error: failed to compile NKI kernel:
+Collected 1 different diagnostics:
+- [x1] error: invalid kwarg 'cmp_op': unsupported affine select cmp kind 'less'
+
+
+At:
+  /home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/nki/compiler/frontend.py(300): _compile
+  /home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/nki/compiler/frontend.py(171): compile
+  /home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/nki/compiler/driver.py(47): compile_to_bir
+  /home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/nki/framework/compiled.py(42): compile_kernel_to_nir
+  /home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/nki/framework/compiled.py(197): _cached_compile_to_bir
+  /home/ubuntu/workspace/torch_neuron_eager/torch_neuronx/nki_kernel.py(211): _compile_dump_config
+  /home/ubuntu/workspace/torch_neuron_eager/torch_neuronx/nki_kernel.py(202): dump_config
+  /home/ubuntu/workspace/torch_neuron_eager/torch_neuronx/nki_hop.py(198): get_dumped_config
+  /home/ubuntu/workspace/torch_neuron_eager/torch_neuronx/python_ops/neuron_nki_call_lowering.py(53): _lower_custom_nki
+  /home/ubuntu/workspace/torch_neuron_eager/torch_neuronx/python_ops/neuron_nki_call_lowering.py(36): nki_call_lower_func
+  /home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py(1267): _fn
+  /home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py(1263): _fn
+  /home/ubuntu/workspace/torch_neuron_eager/torch_neuronx/nki_hop.py(515): __call__
+  /home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/nki/framework/kernel.py(239): __call__
+  /home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/46-pkm-memory/support/device_check_scatter.py(34): main
+  /home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/46-pkm-memory/support/device_check_scatter.py(49): <module>
+

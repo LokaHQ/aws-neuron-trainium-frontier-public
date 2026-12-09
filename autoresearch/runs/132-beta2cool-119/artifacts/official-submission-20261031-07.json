@@ -1,0 +1,30 @@
+{
+  "run_id": "132-beta2cool-119",
+  "attempt_id": "official-blind-01",
+  "source_sha256": "d8d381cac1a705e120aa7b27f13182c1c3b5a79417990192fcb2f161938d8c06",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "submission_id": "sub-b81a89ae",
+  "status": "SUBMITTED",
+  "status_note": "Awaiting the official result. The portal shows val_bpb and CORE per submission; the board lists only the team best.",
+  "reported_at_utc": "2026-11-01T00:50:49+00:00",
+  "authorization": "the collaborator, 2026-10-31: \"Sounds good. Go along with everything!\"; then \"Submitted 132, with id sub-b81a89ae\".",
+  "provenance": "Submission ID as reported by the collaborator. The portal was not viewed from this server and the uploaded file's hash was not reported; the prepared archive below is the package built for the upload (checksum re-verified at recording).",
+  "archive": {
+    "path": "autoresearch/runs/132-beta2cool-119/artifacts/submission-20261031-07.zip",
+    "bytes": 160642,
+    "sha256": "3656b3e48c06494dd7019f193b0887cc53148dc9eaa68f05d9fb47b399667d0f"
+  },
+  "package_receipt": "autoresearch/runs/132-beta2cool-119/artifacts/local-checks-submission-20261031-07.json",
+  "queue_receipt": "autoresearch/runs/132-beta2cool-119/artifacts/queue-package-20261031-07.json",
+  "blind": true,
+  "configuration": "sub-38a38700's train.py with run 132's port (support/port132.py, applied to v16 7cd4167d): AdamW beta2 raised to at least 0.99 from the cooldown entry",
+  "reference": {
+    "submission_id": "sub-38a38700",
+    "note": "same source except the declared change; its portal BPB is the comparison"
+  },
+  "decision_criteria": "against sub-38a38700's portal BPB: lower by >= 0.0008 positive; higher by >= 0.0008 negative; between inconclusive; board composite reported alongside",
+  "official_result": null
+}

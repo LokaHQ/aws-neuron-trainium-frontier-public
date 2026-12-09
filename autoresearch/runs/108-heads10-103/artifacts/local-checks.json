@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "source_sha256": "7eedf3327c56096c6c9b7b589d6395f66438b0aa77f7968ff858da3ef3c65205",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checked_at_utc": "2026-10-26T22:17:37+00:00",
+  "checks": {
+    "source": "PASS: run 103's source plus exactly the HOSTMEM_HEADS edit (heads 8 and 9 appended); inference.py identical",
+    "check_108.py defaults (CPU)": "PASS: config is run 103's with 10 hashed heads, orders [2, 2, 4, 4, 3, 3, 3, 3, 5, 5]; heads 0-7 run 103's, heads 8-9 run 105's 5-gram heads; multipliers in [prime/8, prime), reserved rows above the hash range; memory vector 640 columns <= n_embd 1536 in whole 64-column heads per 512-column V block (the fused QKV-gate kernel's assertion); no count/OM heads, layouts on, global row optimizer, reserve 75 s",
+    "check_108.py rows (CPU)": "PASS: heads 0-7 index exactly run 103's rows, heads 8-9 exactly run 105's 5-gram rows; all in range",
+    "check_108.py hostmem (CPU)": "PASS: small scale (rows 16384, prime 16369), 10 heads of orders [2, 2, 4, 4, 3, 3, 3, 3, 5, 5] against their first 8 heads fed the same gradient columns: over 6 updates the first 8 heads' gathers, final gather and exported tables are bitwise equal (an added head leaves the others unchanged); all 10 tables trained; scoring hostmem_lookup == training gather; a forward/backward on those rows with the memory gains at 0.5 is finite (loss 10.4041), every head's 64 columns get a gradient and each of the 4 gated blocks' [2, 10] gate scalars do (CPU Engram gate with K = 10)",
+    "prepare.py check": "check passed (prepare.check_submission, lifted without torch)",
+    "ruff": "All checks passed!"
+  },
+  "not_checked": "No device check: the two added heads change the device graph (a 640-column memory vector in the gated value columns of layers 0-2 and the final residual), add about 86 GB of /dev/shm tables and a quarter more host row work on all 64 ranks. The probe heads10-01 measures the update time and the loss against run 103's ctl-01."
+}

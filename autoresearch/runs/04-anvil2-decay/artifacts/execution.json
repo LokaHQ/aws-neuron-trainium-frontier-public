@@ -1,0 +1,26 @@
+{
+  "attempt_id": "probe-1800-01",
+  "stage": "probe",
+  "budget_seconds": 1800,
+  "launched_at_utc": "2026-10-10T21:33:31.761164Z",
+  "launch_ssm_command_id": "c0accced-6af8-4fcf-9bf4-84b3c6d32983",
+  "tmux": "frontier-04-anvil2-decay",
+  "driver_log": "/home/ubuntu/frontier-04-anvil2-decay-probe-1800-01-driver.log",
+  "latest_observation": {
+    "phase": "training-and-evaluations-complete",
+    "completed_optimizer_steps_observed": 6948,
+    "training_shard_count": 6500,
+    "public_bpb": 0.8411765664125271,
+    "core": 0.1741868560705279,
+    "core_tasks": 22,
+    "status": {
+      "phase": "complete",
+      "exit_code": 0,
+      "finished_at_utc": "2026-10-10T22:11:39.432646+00:00"
+    }
+  },
+  "training_start_notification_delivered": true,
+  "deadline_utc": "2026-10-11T15:00:00Z",
+  "last_fully_staged_commit": "40ca1f5",
+  "estimated_training_finish_utc": "2026-10-10T22:08:00Z"
+}

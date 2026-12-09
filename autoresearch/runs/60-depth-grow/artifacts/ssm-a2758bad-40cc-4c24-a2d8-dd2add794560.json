@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-15T13:45:59.875Z",
+  "ExecutionElapsedTime": "PT2.325S",
+  "ExecutionEndDateTime": "2026-10-15T13:46:01.875Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "['_record_memory_history', 'max_memory_allocated', 'max_memory_reserved', 'memory', 'memory_allocated', 'memory_reserved', 'memory_stats', 'memory_summary', 'peak_memory_stats', 'reset_accumulated_memory_stats', 'reset_peak_memory_stats']\n/home/ubuntu/workspace/torch_neuron_eager/torch_neuronx/neuron.py\n",
+  "StandardErrorContent": "[W1015 13:46:01.623215403 OperatorEntry.cpp:208] Warning: Warning only once for all operators,  other operators may also be overridden.\n  Overriding a previously registered kernel for the same operator and the same dispatch key\n  operator: aten::gather.out(Tensor self, int dim, Tensor index, *, bool sparse_grad=False, Tensor(a!) out) -> Tensor(a!)\n    registered at /pytorch/build/aten/src/ATen/RegisterSchema.cpp:6\n  dispatch key: PrivateUse1\n  previous kernel: registered at /pytorch/build/aten/src/ATen/RegisterCPU_3.cpp:7637\n       new kernel: registered at NeuronDispatcher.cpp:0 (function operator())\n"
+}

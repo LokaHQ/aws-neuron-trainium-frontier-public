@@ -1,0 +1,53 @@
+{
+  "run_id": "12-fp8-wgrad",
+  "attempt_id": "probe-1800-repair-02",
+  "status": "failed",
+  "source_sha256": "1e2ae74eeef4783dc55be8051b0c5e057d1c3c0c3a06a886621f42c0ac8f9030",
+  "optimizer_updates": 0,
+  "checkpoint": null,
+  "val_bpb": null,
+  "core": null,
+  "observation": {
+    "observed_at_utc": "2026-10-11T11:53:37.850459+00:00",
+    "tmux_active": false,
+    "status.json": {
+      "phase": "training",
+      "exit_code": 1,
+      "finished_at_utc": "2026-10-11T11:53:26.705673+00:00"
+    },
+    "data-inventory.json": {
+      "training_shard_count": 6500,
+      "inventory_metadata_sha256": "298e07c2711780975bd6fab1d2f707b14c91a2a20216bc5184cb09a20b81a2ed"
+    },
+    "fp8-wgrad-device-parity.json": {
+      "status": "failed",
+      "started_at_utc": "2026-10-11T11:53:22.157659+00:00",
+      "byte_mismatch": {
+        "count": 69905,
+        "pairs": [
+          {
+            "expected": 128,
+            "actual": 0,
+            "count": 69905
+          }
+        ],
+        "input_signbits_preserved": true
+      },
+      "error": "AssertionError('Legacy byte transport changed encoding')",
+      "wall_seconds": 1.9734615330089582
+    },
+    "training-started.txt": "2026-10-11T11:52:50Z",
+    "tail": [
+      "\tInvoluntary context switches: 32795",
+      "\tSwaps: 0",
+      "\tFile system inputs: 648",
+      "\tFile system outputs: 3528",
+      "\tSocket messages sent: 0",
+      "\tSocket messages received: 0",
+      "\tSignals delivered: 0",
+      "\tPage size (bytes): 4096",
+      "\tExit status: 1"
+    ],
+    "last_sample": null
+  }
+}

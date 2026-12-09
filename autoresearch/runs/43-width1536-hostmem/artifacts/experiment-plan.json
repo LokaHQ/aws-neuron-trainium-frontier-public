@@ -1,0 +1,183 @@
+{
+ "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+ "training_shards": {
+  "first": 0,
+  "last": 6499,
+  "count": 6500,
+  "reduced_prefix_allowed": false
+ },
+ "evaluation_only_shards": {
+  "first": 6500,
+  "last": 6542
+ },
+ "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+ "seed": 42,
+ "world_size": 64,
+ "lnc": 2,
+ "sequence_length": 1024,
+ "step_ceiling": 1000000,
+ "schedule_policy": {
+  "warmup_steps": 20,
+  "warmup_policy": "Keep step based; do not scale peak learning rates.",
+  "cooldown_fraction": 0.5,
+  "cooldown_floor": 0.02,
+  "cooldown_levels": 32,
+  "momentum_levels": 8,
+  "momentum_warmup_steps": 240,
+  "momentum_tail_updates": 50,
+  "full_estimated_updates": null,
+  "step_ceiling_sufficient": true,
+  "full_estimate_basis": "42 plus 40's host-memory pipeline (cost measured by an unscored capture first); the fractional time schedule needs no update estimate."
+ },
+ "public_bpb": {
+  "tokens": 2097152,
+  "batch_size": 1,
+  "seq_len": 1024,
+  "timeout_seconds": 1200
+ },
+ "core": {
+  "tasks": 22,
+  "max_per_task": -1,
+  "timeout_seconds": 3600,
+  "setup_timeout_seconds": 3600,
+  "bundle_pin": "autoresearch/core-bundle.json"
+ },
+ "global_batch_tokens": 1048576,
+ "averaging": {
+  "groups": [
+   "transformer.wte.weight",
+   "lm_head.weight"
+  ],
+  "start_fraction": 0.9,
+  "half_life_fraction": 0.02,
+  "period_updates": 10,
+  "blend": 0.65,
+  "norm_restoration": true,
+  "ema_buffer_bytes_per_rank_est": 4194304,
+  "checkpoint_finalization_reserve_seconds": 15,
+  "extra_reserve_vs_parent_seconds": 0,
+  "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+  "extra_reserve_vs_retained01_seconds": 10
+ },
+ "norm_restoration": {
+  "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+  "groups": [
+   "transformer.wte.weight",
+   "lm_head.weight"
+  ],
+  "terminal_all_reduce_payload_bytes": 16,
+  "zero_current_norm": "leave unchanged",
+  "norm_ratio_dtype": "float32",
+  "whole_matrix_not_per_shard": true,
+  "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+  "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+ },
+ "horizon_mapping": {
+  "probe_seconds": 1800,
+  "full_seconds": 14400,
+  "depth": "unchanged across horizons"
+ },
+ "latest_launch_utc": "2026-10-16T06:00:00Z",
+ "instance_end": "Capacity block ends 2026-10-16T11:30Z; export required artifacts before 11:00Z",
+ "device_sharing": "Launch only with no train/eval/CORE process or frontier-* tmux session active, after a CLAIM line in /tmp/frontier-collaborator-coordination.txt",
+ "device_batch_size": 16,
+ "grad_accumulation": 1,
+ "run_id": "43-width1536-hostmem",
+ "created_at_utc": "2026-10-13T15:36:41.370785+00:00",
+ "phase": "probe-complete",
+ "source_sha256": "79bd616e7aaf035cacf6a23b85635c4fd7d0efae71a717a935397df59ee21a8f",
+ "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+ "execution_support_sha256": {
+  "run_control.sh": "22ee0413bd44e3ac5d3a64c8fc0ff2a2403f568b128585a222dd86508aa322b7",
+  "evaluate_core.sh": "e772e9012cdece1217b0f611e8e3db101d64937fab26b64d804a1a3a591e7f33",
+  "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+  "check_candidate.py": "d625b81ae3ce352cd8b1388057d9cee34e15feb56b3130d9e7395d2792ffccf1"
+ },
+ "control": {
+  "run_id": "42-width1536-fast",
+  "attempt_id": "probe-1800-02",
+  "budget_seconds": 1800,
+  "source_sha256": "280ede52ae8dd43cf69259a7a5f1354f2dc88e10f7078c24848a3355f6a00080",
+  "recorded": {
+   "val_bpb": 0.8146238187785995,
+   "core": 0.2036536855159647,
+   "optimizer_updates": 2483
+  },
+  "recorded_from": "raw outputs of 42 probe-1800-02 (status complete; eval-public.log; core.json; steps.log)"
+ },
+ "also_compare": {
+  "run_id": "40-hostmem",
+  "attempt_id": "probe-1800-01",
+  "recorded": {
+   "val_bpb": 0.816747722244569,
+   "core": 0.2050282046766987,
+   "optimizer_updates": 4582
+  }
+ },
+ "idea": {
+  "title": "19 x 1536 model with host-memory n-gram tables",
+  "source": "Combine the two 1800 s passes against 33: 42-width1536-fast (BPB 0.814624, the best probe BPB, at 0.71 s per update) and 40-hostmem (BPB -0.0043 vs 33 from 2.15B host-RAM n-gram tables, costing 11% of the updates at 0.38 s). 42's longer step should hide the host pipeline. Selected under the collaborator’s 2026-10-13 delegation."
+ },
+ "hypothesis": "40's 8 hashed host-memory tables (4 bigram + 4 trigram heads, 4,194,304 x 64 each) on 42's 19 x 1536 model lower BPB at 1800 s, at almost no cost in updates.",
+ "purpose": "Candidate for the final four-hour configuration; a 14400 s run needs a separate decision.",
+ "precheck_capture": null,
+ "device_gates_before_probe": {
+  "stages": [
+   "64-rank unscored ~300-update capture (compiles the changed graph)"
+  ],
+  "update20_loss_max": 7.5,
+  "step_time": "measured against 42 probe-1800-02 at updates 100-290"
+ },
+ "primary_criterion": {
+  "val_bpb_strict_upper_bound": 0.8146238187785995,
+  "core_inclusive_lower_bound": 0.19865368551596468,
+  "early_loss_update20_max": 7.5,
+  "requires_both_scorers": true,
+  "basis": "Architecture change at 1800 s against 42 probe-1800-02: BPB strictly below 42 and CORE not below 42 minus 0.005, with a healthy start. Declared before launch.",
+  "interpretation": "Single seed-42 probe evidence; probe success stays provisional and KEEP needs fresh 14400 s validation."
+ },
+ "falsifier": "Capture failure, early divergence (update-20 loss above 7.5), BPB not strictly below 42, CORE below 42 minus 0.005, or any corpus/evaluator/checkpoint/handoff failure.",
+ "parent_provenance": {
+  "selected_parent": "42-width1536-fast",
+  "parent_attempt_id": "probe-1800-02",
+  "parent_source_sha256": "280ede52ae8dd43cf69259a7a5f1354f2dc88e10f7078c24848a3355f6a00080",
+  "parent_inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "parent_handoff": "42 passed its 1800 s criterion against 41 and 33 (collaborator session's record: BPB 0.814624, CORE 0.203654, 2483 updates)",
+  "mechanism_source": "40-hostmem probe-1800-01 passed against 33 (BPB 0.816748, CORE 0.205028)",
+  "source_lineage": "42 plus 40's host-memory CHANGES (25 replacements, 26 entries: 42's alternating batch buffers take the host rows in their state dict); CHANGES in support/check_candidate.py",
+  "selectable_as_parent": "Only by explicit decision."
+ },
+ "intended_differences": [
+  "HOSTMEM as 40: 4 bigram + 4 trigram hashed heads, 4,194,304 x 64 each, int64 CPU hashes mod 4,194,301, reserved rows for short histories; 1 CPU thread per rank",
+  "Tables in per-attempt /dev/shm shared by the 64 ranks: fp32 masters with bf16 Adam moments (one packed file) plus a bf16 copy for gathers",
+  "Lookups gathered at publish time as a [B,T,512] input into one of two device leaves by batch parity (42's buffer sets); zero-padded to 1536 and added to the value embedding of layers 0-2 (with 42's bigram sum)",
+  "Deterministic owner updates over gloo barriers with two-step staleness (gather of batch t sees updates through t-3); Adam on touched rows, lr 0.1875 x (1536/768)^-0.5 = 0.1326 x lrm (the value-table group's rate at width 1536)",
+  "Checkpoint stores the tables as bf16 parameters hostmem.{k}.weight; scoring rebuilds them as embedding modules (inference.py unchanged)"
+ ],
+ "numerical_changes": "Device model, kernels and optimizer are 42's; with the memory disabled the source is bitwise 42 (CPU check). Table math as 40: rank-ordered sums / world, explicit fp32 Adam with bf16 moments (round to nearest even).",
+ "model_scale": {
+  "depth": 19,
+  "n_embd": 1536,
+  "parameters": 2948073010,
+  "device_parameters": 800589362,
+  "host_table_parameters": 2147483648,
+  "control_parameters": 800589362,
+  "packed_comm": "42's (unchanged; the tables are not in the device optimizer)"
+ },
+ "costs": {
+  "checkpoint_bytes_estimate": 7497348496,
+  "device_time_estimate_minutes": 80,
+  "host_memory": "~24 GB /dev/shm per attempt (removed at exit)",
+  "update_job": "40 on 33's model: host busy max ~320 ms per update, 0.38 s/update vs 0.34; at 42's 0.71 s step the pipeline should be hidden; measured by the capture before the probe"
+ },
+ "attempts": [
+  {
+   "attempt_id": "probe-1800-01",
+   "stage": "probe",
+   "phase": "complete",
+   "budget_seconds": 1800
+  }
+ ],
+ "unique_parameters": 2948073010,
+ "local_checks": "artifacts/local-checks.json"
+}

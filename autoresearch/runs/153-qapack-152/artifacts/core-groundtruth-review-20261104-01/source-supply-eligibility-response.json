@@ -1,0 +1,14 @@
+{
+  "Comment": "Bounded read-only CPU native conversation eligibility census",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 1,
+  "ExecutionStartDateTime": "2026-11-04T22:30:01.100Z",
+  "ExecutionElapsedTime": "PT1.152S",
+  "ExecutionEndDateTime": "2026-11-04T22:30:02.100Z",
+  "Status": "Failed",
+  "StatusDetails": "Failed",
+  "StandardOutputContent": "",
+  "StandardErrorContent": "Traceback (most recent call last):\n  File \"<stdin>\", line 114, in <module>\n  File \"<stdin>\", line 71, in main\n  File \"/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/153-qapack-152/artifacts/submission-f5-20261103-01/train.py\", line 14403, in convqa_items\n    if '?' not in doc or 'nswer' not in doc or _dump(doc):\n                                               ^^^^^^^^^^\n  File \"/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/153-qapack-152/artifacts/submission-f5-20261103-01/train.py\", line 14260, in _dump\n    if doc is _DUMP_LAST[0]:\n              ^^^^^^^^^^\nNameError: name '_DUMP_LAST' is not defined\nfailed to run commands: exit status 1"
+}

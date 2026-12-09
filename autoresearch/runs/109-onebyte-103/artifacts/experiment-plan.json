@@ -1,0 +1,94 @@
+{
+  "run_id": "109-onebyte-103",
+  "created_at_utc": "2026-10-27T01:18:50+00:00",
+  "phase": "phase2",
+  "latest_launch_utc": "2026-11-03T18:00:00Z",
+  "authorization": "the collaborator, 2026-10-26 in the Claude Code session: the collaborator leads device use this week; keep experimenting along the optimization path and redirect follow-ups as results and official scores come in (2026-10-27: 'Keep going with the plan and keep me posted').",
+  "idea": "Port the host-table code of the user’s runs 98/100/101 onto run 103: int8 rows with per-row scales and one-byte Adam moments (204 instead of 644 bytes per 64-value row), updated and gathered by C++ kernels (100's HOST_FAST: radix grouping, one-pass aggregation, a vectorized row update with counter-based rounding noise), and fp8 checkpoint tables. Purpose: free /dev/shm (13.7 instead of 43.2 GB per head) and host time (101's four-hour log: ~100 ms of update compute per update against 103's ~440 ms) for more memory heads. The board's leaders list 86-146B parameters at about one byte each against our 35B at two.",
+  "hypothesis": "The port is loss-neutral at 8 heads and frees most of the host update time. Falsifier for the probe: mean logged loss over updates 1,500-1,999 more than 0.0015 above run 103's ctl-01 (2.71555), a median update time (updates 50+) more than 0.01 s above ctl-01's (0.76261 s), or a median host 'busy max' after update 300 above 0.35 s (103: ~0.49 s).",
+  "parent_provenance": {
+    "selected_parent": "103-layouts-noom-97 (four-hour result BPB 0.715926 / CORE 0.302289; official sub-2a469d4b 0.715791 / 0.299739)",
+    "parent_source_sha256": "f10fa954244ac6312db740433ff8cc28aa68c50a4f67e087b1263316ff64333a",
+    "ported_from": {
+      "98-relaid2-97": "4117d99d (TABLE_INT8, TABLE_MOM8, TABLE_SAVE_FP8, HOST_NATIVE, HOST_TIMING, EARLY_SNAPSHOT, pre-wait addressing)",
+      "100-nativelay-backout-99 / 101-speed-100": "HOST_FAST kernels (update_mom8_fast with its AVX-512 variant, aggregate_bf16, group_keys, noise_u01)"
+    },
+    "source_changes": "support/port109.py: 28 anchored edits to 103's source (settings; the C++ source and _native_ext; HostMemory layout, gather, push, report, export/_table, close, _update; GPTConfig.hostmem_table_dtype; fp8 scoring tables and their bf16 lookup; build_config; HOSTMEM_RESERVE_SECONDS 75 -> 120). Not ported: 98's output-memory, TIER, TIER_LITE, OM_VALUES, ASYNC_PUSH, MEM_INT8_H2D / mem_dequant (the rows still cross to the device as bf16, so the device graph is 103's), HOST_COMPILE, HOST_PREFETCH, GIL_SWITCH_US, CE_ROW_SCALE, WGRAD8, WEIGHTED and the layouts. The int8 tables refuse count heads, output memory and the row/count optimizers; the reference layout (TABLE_INT8=0) is 103's bitwise."
+  },
+  "source_sha256": "3c17a6dac283b119a59b3e8bf95e8fb7bc423a7b1dc978f301ebdc9097de212c",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "grad_accumulation": 1,
+  "sequence_length": 1024,
+  "training_shards": "all 6,500 permitted shards 00000-06499, verified before each probe; run 103's data order and re-laid lanes",
+  "cost": {
+    "dev_shm": "8 tables x 67,108,864 rows x 204 bytes (int8 rows, int8 m, log-coded v, three fp32 row scales): about 110 GB, against run 103's ~346 GB; plus ~3.6 GB of exchange buffers",
+    "checkpoint": "fp8 tables: about 37.6 GB against run 103's 71.9 GB (34.4G one-byte values plus the 3.2 GB backbone)",
+    "finalization": "rank 0 dequantizes and converts the 34.4G values to fp8 (4M-row chunks, 16 threads; ~50 s estimated) and writes ~37.6 GB (~24 s at 1.6 GB/s): reserve 120 s (103: 75 s, of which 64.9 s were used), to be measured in the first four-hour run",
+    "host_work": "101's four-hour log with the same kernels (8 hashed + 4 OM heads): partition 15 + aggregate 49-54 + apply 33-35 ms per update, busy max 182-188 ms. CPU check: one thread updates 94,000 rows in ~130 ms on the loaded host (informational)",
+    "startup": "every rank loads the C++ extension built once under the attempt's TMPDIR (27-33 s on the CPU check) inside the startup allowance; no fallback",
+    "device": "unchanged: the gathered rows cross as bf16 [16, 1024, 512] into run 103's graph"
+  },
+  "checks": "artifacts/local-checks.json (support/check_109.py: source = 103 + port109.py; defaults; the C++ kernels against torch references; HostMemory reference path bitwise 103's, int8 path within quantization, fp8 export read back through the scoring GPT; prepare; ruff)",
+  "probe_plan": {
+    "launcher": "support/probe109.sh (run 108's checkpoint-free probe launcher with this run's paths): no checkpoint, no scorer owed",
+    "budget": "NUM_STEPS=2000 on the four-hour schedule horizon (MAX_TRAIN_SECONDS=14400), about 1,600 s of training",
+    "attempts": [
+      {
+        "attempt_id": "onebyte-01",
+        "switches": "none (source defaults)",
+        "control": "103-layouts-noom-97 out/short/ctl-01 (2,000 updates; its logged losses are bitwise run 103's full-14400-01 over the same updates)"
+      }
+    ],
+    "decision_criteria": "onebyte-01 against 103's ctl-01: (1) 2,000 finite updates; (2) mean logged loss over updates 1,500-1,999 at most 0.0015 above ctl-01's; (3) median update time (1,048,576 tokens / logged tok/s, updates 50+) at most 0.01 s above ctl-01's; (4) median 'busy max' over the host-memory reports after update 300 at most 0.35 s. All four: positive, the one-byte tables become the base for the head-count experiment. (1)-(3) with (4) failing: kept for the RAM saving only, the host speed is investigated before more heads. (2) failing: not pursued in this form.",
+    "control_attempts": [
+      {
+        "attempt_id": "onebyte-s01",
+        "added_utc": "2026-10-27T05:39:54+00:00",
+        "launcher": "support/probe_bpb109.sh",
+        "settings": "NUM_STEPS=2000 on the four-hour horizon, R97_PROBE_SAVE=1, live-weight checkpoint, both pinned scorers",
+        "purpose": "matched-update held-out control for the memory-capacity screens of runs 111 and 112 (no criterion of its own)",
+        "why": "training loss overstates held-out gains for memory mechanisms: at four hours, logged loss over updates 16k-18k vs run 92 and held-out BPB vs 92 were -0.0065 / +0.0016 (96, output memory), -0.0252 / -0.0015 (94, count memory), -0.0103 / -0.0013 (95); the training stream's internal redundancy is what the memories exploit"
+      }
+    ],
+    "measurement_attempts": [
+      {
+        "attempt_id": "prof109-01",
+        "added_utc": "2026-10-27T09:47:24+00:00",
+        "before_its_result": true,
+        "launcher": "support/probe109.sh",
+        "settings": "NUM_STEPS=262 PROFILE=1 PROFILE_FIRST=250 PROFILE_ACTIVE=6 BOUNDARY_ALL=1 (rank-0 system profile of updates 250-255 through support/profile_wrapper.py; checkpoint-free, no scorer owed); support/postprocess_profile.sh writes the per-update phase timeline, idle gaps and host-blocking calls",
+        "purpose": "device timeline of 109's source at 8 heads: the dense backbone's update is 103's (0.7613 vs 0.7626 s), so this is the profile behind the dense-speed candidate (00-baseline/artifacts/core-candidates-2026-10-27.md), and the 8-head side of run 111's update-time breakdown; measurement only, no criterion"
+      }
+    ]
+  },
+  "full_run": {
+    "attempt_id": "none planned in this directory",
+    "launch": "A positive probe makes this source the base of the head-count experiment (next free number), whose four-hour run also measures the fp8 finalization; support/run_control.sh is kept for a four-hour run of this source if one is needed."
+  },
+  "compliance": {
+    "trained_parameters": "As in run 103: zero-initialized host-memory rows changed only by the gradients of the model's own output loss, now stored during training as int8 values with per-row scales (the scales are part of each row's encoding and are not saved); the same global-clock Adam on the aggregated gradients, with stochastic rounding from a seeded counter hash. Exported as fp8 trained parameters (34.4G one-byte values).",
+    "stored_data": "As in run 103 (about 43 KB of non-parameter bytes): no scales, moments, counts or tags are saved; the fp8 tables carry no scale.",
+    "fitted_values": "None.",
+    "hyperparameters": "Run 98/100's constants (MOM8_V_RES 254/64, MOM8_STEP_CAP 5, noise seed 97) and 103's optimizer settings; nothing chosen from CORE.",
+    "training_text": "Run 103's: permitted shards with run 97's re-laid lanes (see run 103's compliance note).",
+    "native_code": "The C++ kernels are this run's own source (compiled at startup with the host's g++ and ninja from the existing venv; no package installed)."
+  },
+  "attempts": [
+    {
+      "attempt_id": "onebyte-01",
+      "stage": "short",
+      "started_utc": "2026-10-27T03:14:00Z",
+      "finished_utc": "2026-10-27T03:45:49Z",
+      "status": "rc=0 (expected short-probe finalize refusal after update 1999)",
+      "storage": "/mnt/frontier-data/frontier-attempts/109-onebyte-103/short/onebyte-01",
+      "outcome": "positive on all four criteria: loss 1,500-1,999 -0.00009, update -0.0013 s, busy max 0.236 s",
+      "record": "artifacts/short-attempts-20261027.json"
+    }
+  ]
+}

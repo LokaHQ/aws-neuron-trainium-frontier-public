@@ -1,0 +1,70 @@
+{
+  "run": "127-canon-103",
+  "declared_at_utc": "2026-10-28T16:30:00Z",
+  "authority": "the collaborator, 2026-10-28 (session chat): 'prepare all items for probes, let's test everything, sequentially' (SLM literature report, item 7: case-canonical memory keys)",
+  "mechanism": "Run 103's existing CANON path: the 8 hashed memory heads hash canonical token ids (every id replaced by the smallest id whose decoded text has the same NFKC-normalized lower-cased form; 26,792 classes), so case variants pool their updates into one learned row at unchanged capacity. Engram (arXiv:2601.07372) ranks tokenizer compression among its most important components. Run 105's batch screened it at 2,000 updates without scorers: decision-window loss -0.0024 against ctl-01 (all addressing changes shared a -0.003 to -0.004 bump over updates 500-999).",
+  "parent": {
+    "run": "103-layouts-noom-97",
+    "train_py_sha256_prefix": "f10fa954",
+    "inference_py": "run 103's, unchanged"
+  },
+  "source": {
+    "train_py_sha256": "7d181b077ff248935f96025368e0d7c5f7d168e92c72c100e7c92115854b72d8",
+    "generator": "support/port127.py (1 anchored edit)"
+  },
+  "local_checks": "support/check_127.py passed 2026-10-28T16:09Z (artifacts/local-checks.json)",
+  "topology": "64 ranks, LNC2, device batch 16, 1,048,576-token updates, seed 42, prepare's reader, all 6,500 permitted shards verified",
+  "probes": [
+    {
+      "attempt": "probe-1800-canon-01",
+      "env": "R127_CANON=1"
+    }
+  ],
+  "budget": "1800 s, then both pinned scorers; a 14400 s run only on the collaborator’s explicit order",
+  "control": {
+    "attempt": "114-anneal-103 probe-1800-ctl-01",
+    "updates": 2226,
+    "val_bpb": 0.8060545375968764,
+    "core": 0.20200894873286035
+  },
+  "noise": "single-probe CORE noise about +/-0.007; BPB about +/-0.0005",
+  "numerical_bounds": "unchanged from run 103; any non-finite loss stops the probe",
+  "decision_criterion": {
+    "pass": "val BPB at least 0.0010 below the control's with CORE not more than 0.007 below it",
+    "next": "a pass: propose stacking onto the package for a four-hour run",
+    "fail": "close"
+  },
+  "compliance": {
+    "large_tensors": "unchanged from run 103: the memory rows start at zero and change only through gradients of the model's own loss",
+    "remaining_checkpoint_bytes": "run 103's plus the 128 KB int32 canonical id buffer (stored data, a function of the tokenizer only)",
+    "fitted_values": "none: the map is a deterministic function of the fixed tokenizer, built at startup",
+    "hyperparameters": "none new",
+    "training_text": "prepare's reader over shards 00000-06499, as run 103"
+  },
+  "cost": "about 55 minutes of device time",
+  "result": {
+    "probe-1800-canon-01": {
+      "started_at_utc": "2026-10-28T23:50:00Z",
+      "finished_at_utc": "2026-10-29T00:44:05Z",
+      "phase": "complete",
+      "updates": 2221,
+      "hostmem_canon": true,
+      "loss_at": {
+        "100": 4.008,
+        "300": 3.1861,
+        "500": 3.0367,
+        "1000": 2.8612,
+        "2000": 2.5759
+      },
+      "val_bpb": 0.8060468486621113,
+      "core": 0.1959328224257278,
+      "delta": {
+        "val_bpb": -1e-05,
+        "core": -0.0061,
+        "composite": 0.0088
+      },
+      "verdict": "FAIL: val BPB -0.00001 against the required -0.0010; CORE -0.0061 is inside the single-probe noise. Case-canonical memory keys leave the training loss within 0.004 of the control at every health line on run 103's recipe. Closed",
+      "final_pt_sha256_prefix": "264101f7813ffb86"
+    }
+  }
+}

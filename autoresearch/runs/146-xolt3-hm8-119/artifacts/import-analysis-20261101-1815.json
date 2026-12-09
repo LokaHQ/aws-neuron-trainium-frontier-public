@@ -1,0 +1,345 @@
+{
+  "run_id": "146-xolt3-hm8-119",
+  "imported_at_utc": "2026-11-01T17:16:36.494215+00:00",
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-xolt3r-01",
+      "stage": "probe",
+      "status": {
+        "phase": "launch-guards",
+        "exit_code": 3,
+        "attempt": "probe-1800-xolt3r-01",
+        "mode": "probe",
+        "budget_seconds": 1800,
+        "train_py_sha256": "26a34bd9fc667ba4acce51b5190743f750f5d4ce176da3ca5f5a722708797116",
+        "env_sha256": "dee35ab2f4e86391d8bcaa4125a17337924697b2f55d061d981115f7d29019f4",
+        "training": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "public_bpb": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "core": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "finished_at_utc": "2026-11-01T04:03:54.433679+00:00"
+      },
+      "source_sha256": "26a34bd9fc667ba4acce51b5190743f750f5d4ce176da3ca5f5a722708797116",
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true,
+        "source_manifest_pins_verified": true,
+        "executed_source_verified": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-01/preflight.log",
+          "local_path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-01/preflight.log",
+          "bytes": 6400,
+          "sha256": "ac8668e6ee42eb6943b8f1d6233704266ae667836bd51a93e9c5a40dec88e17f"
+        },
+        {
+          "path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-01/status.json",
+          "local_path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-01/status.json",
+          "bytes": 641,
+          "sha256": "492d2574617d1e36cb8a7f8203a395847c68563a290010a2ca8f8a0766a96a6b"
+        },
+        {
+          "path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-01/executed-control.sh",
+          "local_path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-01/executed-control.sh",
+          "bytes": 16300,
+          "sha256": "f59f5355992c65764d9cffc0cbf6a3672de220f055269f9dbacc62cf772b2e4c"
+        }
+      ]
+    },
+    {
+      "attempt_id": "probe-1800-xolt3r-02",
+      "stage": "probe",
+      "status": {
+        "phase": "training",
+        "exit_code": 1,
+        "attempt": "probe-1800-xolt3r-02",
+        "mode": "probe",
+        "budget_seconds": 1800,
+        "train_py_sha256": "26a34bd9fc667ba4acce51b5190743f750f5d4ce176da3ca5f5a722708797116",
+        "env_sha256": "dee35ab2f4e86391d8bcaa4125a17337924697b2f55d061d981115f7d29019f4",
+        "training": {
+          "start_epoch": 1793505950.3058815,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "public_bpb": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "core": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "finished_at_utc": "2026-11-01T04:44:31.481277+00:00"
+      },
+      "source_sha256": "26a34bd9fc667ba4acce51b5190743f750f5d4ce176da3ca5f5a722708797116",
+      "step_boundaries": 1464,
+      "training_started_at_utc": "2026-11-01T04:05:50Z",
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true,
+        "source_manifest_pins_verified": true,
+        "executed_source_verified": true
+      },
+      "trainer_summary": {
+        "xolt3": "updates 1401 | prev absmax 2.014 rms 0.0108 hit 32718 | skip2 absmax 1.536 rms 0.0072 hit 32718 | skip3 absmax 1.791 rms 0.0059 hit 32718 | skip4 absmax 1.191 rms 0.0051 hit 32718 | ctx absmax 1.219 rms 0.0090 hit 90721 | ctx frozen True | plan cap (960, 704) max used [891, 638] passes now 1 max 1 multi-pass updates 0",
+        "xolt2": "221808 x 32768 previous-token table (7,268,204,544 parameters), 512 columns per rank, v4 True, fp8 True, 1234 MiB per rank | row SGD rule ema lr 1.0 n0 1.0 T 0.0 (beta 1.000000) hcap 512.0 lrm True clamp 32.0 export fwd fence 1",
+        "hostmem": "update 1399 | aggregate 102.3 ms | apply 259.8 ms | busy max 600.5 ms | gather 37.8 ms | wait 0.0 ms | rows/owner 82615 | mem avail 1171 shmem 255 anon 670 GB | shm used 255 GB | rss 84.7 GB"
+      },
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-02/preflight.log",
+          "local_path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-02/preflight.log",
+          "bytes": 6400,
+          "sha256": "977f2290c2e0b8406bb9fc2b8ab2f855267937ffd332c335b2f356169980332b"
+        },
+        {
+          "path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-02/train.log",
+          "local_path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-02/train.log",
+          "bytes": 776771,
+          "sha256": "8157f4937ad6b1ffc7425816677d923c6cc711f72c46e5a23d172a57a19a7f10"
+        },
+        {
+          "path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-02/status.json",
+          "local_path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-02/status.json",
+          "bytes": 650,
+          "sha256": "b0a7aa82b51dc98786b0b51f3a4b63fe2110825fde4dae7b302aeb665cf0eea4"
+        },
+        {
+          "path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-02/executed-control.sh",
+          "local_path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-02/executed-control.sh",
+          "bytes": 16800,
+          "sha256": "0872e4bd593475d09351b04e72ab2c119bb7d30471697bbc56c629928165f8fa"
+        },
+        {
+          "path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-02/steps.log",
+          "local_path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-02/steps.log",
+          "bytes": 6210,
+          "sha256": "ae66c0b1ca3faac40dddeb3b9fe9d2858c6a5fd4a8b339de17de7e97ce2e6b52"
+        }
+      ]
+    },
+    {
+      "attempt_id": "probe-1800-xolt3r-03",
+      "stage": "probe",
+      "status": {
+        "phase": "launch-guards",
+        "exit_code": 3,
+        "attempt": "probe-1800-xolt3r-03",
+        "mode": "probe",
+        "budget_seconds": 1800,
+        "train_py_sha256": "26a34bd9fc667ba4acce51b5190743f750f5d4ce176da3ca5f5a722708797116",
+        "env_sha256": "dee35ab2f4e86391d8bcaa4125a17337924697b2f55d061d981115f7d29019f4",
+        "training": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "public_bpb": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "core": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "finished_at_utc": "2026-11-01T04:46:54.068850+00:00"
+      },
+      "source_sha256": "26a34bd9fc667ba4acce51b5190743f750f5d4ce176da3ca5f5a722708797116",
+      "step_boundaries": 0,
+      "training_started_at_utc": null,
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true,
+        "source_manifest_pins_verified": true,
+        "executed_source_verified": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-03/preflight.log",
+          "local_path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-03/preflight.log",
+          "bytes": 6865,
+          "sha256": "bc6a60c53223004a4df54bf1a9ac373ce6bedabd52e2dfbd9a57b0a8ce7565cb"
+        },
+        {
+          "path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-03/status.json",
+          "local_path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-03/status.json",
+          "bytes": 641,
+          "sha256": "e2c76c11ea53e8809d2ec11e66f28b26b54bfb5a6b4a76ea2acccb06ecbc320b"
+        },
+        {
+          "path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-03/executed-control.sh",
+          "local_path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-03/executed-control.sh",
+          "bytes": 17500,
+          "sha256": "4c8beddf6ae0c3baae03df2b030f31363bbb633fd99d98443080b9e29b6af7a9"
+        }
+      ]
+    },
+    {
+      "attempt_id": "probe-1800-xolt3r-04",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "attempt": "probe-1800-xolt3r-04",
+        "mode": "probe",
+        "budget_seconds": 1800,
+        "train_py_sha256": "26a34bd9fc667ba4acce51b5190743f750f5d4ce176da3ca5f5a722708797116",
+        "env_sha256": "dee35ab2f4e86391d8bcaa4125a17337924697b2f55d061d981115f7d29019f4",
+        "training": {
+          "start_epoch": 1793508528.3979483,
+          "end_epoch": 1793510675.8220692,
+          "wall_seconds": 2147.4
+        },
+        "public_bpb": {
+          "start_epoch": 1793510688.8159263,
+          "end_epoch": 1793511238.0636964,
+          "wall_seconds": 549.2
+        },
+        "core": {
+          "start_epoch": 1793511238.6144223,
+          "end_epoch": 1793512889.3413305,
+          "wall_seconds": 1650.7
+        },
+        "finished_at_utc": "2026-11-01T06:01:29.932423+00:00"
+      },
+      "source_sha256": "26a34bd9fc667ba4acce51b5190743f750f5d4ce176da3ca5f5a722708797116",
+      "step_boundaries": 1456,
+      "training_started_at_utc": "2026-11-01T04:48:48Z",
+      "training_finished_at_utc": "2026-11-01T05:24:35Z",
+      "results": {
+        "val_bpb": 0.8265590226886803,
+        "core": 0.24040582441439454
+      },
+      "validation": {
+        "both_pinned_scorers_verified": true,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true,
+        "source_manifest_pins_verified": true,
+        "executed_source_verified": true
+      },
+      "trainer_summary": {
+        "xolt3": "updates 1401 | prev absmax 2.014 rms 0.0108 hit 32718 | skip2 absmax 1.539 rms 0.0072 hit 32718 | skip3 absmax 1.791 rms 0.0059 hit 32718 | skip4 absmax 1.191 rms 0.0051 hit 32718 | ctx absmax 1.210 rms 0.0090 hit 90721 | ctx frozen True | plan cap (960, 704) max used [891, 638] passes now 1 max 1 multi-pass updates 0",
+        "xolt2": "221808 x 32768 previous-token table (7,268,204,544 parameters), 512 columns per rank, v4 True, fp8 True, 1234 MiB per rank | row SGD rule ema lr 1.0 n0 1.0 T 0.0 (beta 1.000000) hcap 512.0 lrm True clamp 32.0 export fwd fence 1",
+        "hostmem": "8 x 134217728x64 host tables (68719.5M parameters), 0 count heads, 1456 updates",
+        "probe": "no tail EMA samples; the checkpoint keeps the live weights (R97_PROBE_SAVE, probes only)",
+        "late_ema": "samples=0 start_fraction=0.9 half_life_fraction=0.02 period=10 blend=0.65",
+        "checkpoint_path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-04/final.pt",
+        "training_seconds": "1523.4",
+        "budget_seconds": "14400",
+        "target_steps": "1000000",
+        "max_train_seconds": "1800",
+        "startup_allowance_est": "546.0",
+        "charged_seconds_est": "1576.3",
+        "over_budget": "False",
+        "total_seconds": "2011.6",
+        "num_steps": "1456",
+        "world_size": "64",
+        "lnc": "2",
+        "seq_len": "1024",
+        "xsa_last_n": "3",
+        "bigram_vocab_dim": "3072x128",
+        "ngram_tables": "2 hashed bigram tables on layers 0-2",
+        "xolt": "221808x32768 previous-token output logit table (7268.2M parameters), 1456 updates",
+        "compiled": "False"
+      },
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-04/preflight.log",
+          "local_path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-04/preflight.log",
+          "bytes": 6865,
+          "sha256": "bcaf0ca969e7bc134e49d56ee1b1931288c8586cb3989e041487f24df22a62a8"
+        },
+        {
+          "path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-04/core-provenance.json",
+          "local_path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-04/core-provenance.json",
+          "bytes": 1715,
+          "sha256": "54e1aa9eb3fe08ae69bfd7178b47be6ae7be3e165ac3d896b762d73fd51cf775"
+        },
+        {
+          "path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-04/train.log",
+          "local_path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-04/train.log",
+          "bytes": 641785,
+          "sha256": "f5dfb56eff105a5405f9799b78b1a0e43e7f08296a6d2472e2ff031cf66aafbd"
+        },
+        {
+          "path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-04/core.json",
+          "local_path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-04/core.json",
+          "bytes": 2061,
+          "sha256": "07b0ad0ed6b439cdf851074729d1852c791b52cd46c440f79cc4b538b7b120e3"
+        },
+        {
+          "path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-04/status.json",
+          "local_path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-04/status.json",
+          "bytes": 725,
+          "sha256": "ef5eeb6aac65a6277fd064eb7a7a8290a6a06bfe543d4844d45981ec96d6a9ad"
+        },
+        {
+          "path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-04/executed-control.sh",
+          "local_path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-04/executed-control.sh",
+          "bytes": 17757,
+          "sha256": "0c0814f230935e2036b3bc8c23d193ee38666247b8b5b0e022d352c49975d1e3"
+        },
+        {
+          "path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-04/core-status.json",
+          "local_path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-04/core-status.json",
+          "bytes": 101,
+          "sha256": "2882f9f48c5345e65089b4d5a4fec1bb8ac59c231be6b5cceb1723ca4468cbbf"
+        },
+        {
+          "path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-04/eval-public.log",
+          "local_path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-04/eval-public.log",
+          "bytes": 2372,
+          "sha256": "4f88201de8e07cdfff9d63a66c2cf77878f902d42c2b2c6c3c1bdecbd879f53a"
+        },
+        {
+          "path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-04/steps.log",
+          "local_path": "autoresearch/runs/146-xolt3-hm8-119/out/probe/probe-1800-xolt3r-04/steps.log",
+          "bytes": 6170,
+          "sha256": "99da4d9959341332f23393b54c1599aa578e10f99583491c24bd37f8e18b92b9"
+        }
+      ]
+    }
+  ],
+  "execution": "Existing server evidence only; no training or evaluation launched by this import.",
+  "active_outputs": "Run148 full logs are a point-in-time snapshot, not terminal evidence."
+}

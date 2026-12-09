@@ -1,0 +1,62 @@
+{
+  "run_id": "75-hostmem-4gram",
+  "created_at_utc": "2026-10-17T01:30:00+00:00",
+  "phase": "predeclared",
+  "authorization": "User requested on 2026-10-17 overnight preparation of additional blind submission candidates for the user to submit; no server access, no local device run, no submission by Claude.",
+  "control": {
+    "run_id": "62-data-select",
+    "source_sha256": "a69fcc0056f05a6b590b6655ccf282d7648fc2cccbd498dca091806e19808dd1",
+    "official_submission_id": "sub-04a4a74c"
+  },
+  "source_sha256": "0a87bcc3393eac659da33c0036f63c081cc7848bfa0b4377d84cd5845185590a",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "mechanism": "Run66 on run62: the last two of the four bigram host-memory heads become 4-gram heads (run66's random.Random(66) multipliers); orders 2,2,4,4,3,3,3,3. Same heads, rows, parameters and host work.",
+  "selection": {
+    "min_words": 100,
+    "half_keep_below_words": 250,
+    "hash": "first BLAKE2b digest_size=1 byte <128",
+    "textbook_repeat_delay_batches": 50,
+    "unchanged_from": "62-data-select"
+  },
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "sequence_length": 1024,
+  "budget_seconds": 14400,
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "schedule": {
+    "warmup_steps": 20,
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "ema_start_fraction": 0.9,
+    "ema_half_life_fraction": 0.05,
+    "checkpoint_reserve_seconds": 90
+  },
+  "numerical_checks": "Unchanged parent guards, including update20 loss max7.5. Submission packager requires bitwise CPU training loss/gradients, FP32 scoring, causality/batch independence/state invariance and official worker metadata.",
+  "decision_criterion": "Both official BPB and CORE complete within organizer limits; lower official composite than sub-04a4a74c (run62) in the same leaderboard snapshot. Report the individual metric tradeoff; no parent promotion from loss alone.",
+  "costs": {
+    "allocation": "One organizer full-server four-hour execution",
+    "parameters": 35160327730,
+    "checkpoint_bytes_reference": 71921860960,
+    "host_ram_reference_gb": 344,
+    "selection_cpu_seconds": null,
+    "retention_on_corpus": null
+  },
+  "risks": [
+    "No Trainium run; 4-gram rows checked only against brute force on CPU",
+    "Bigram heads overlap the on-device bigram tables, but 4-gram rows collide far more in 2**26 rows; the change can be neutral or worse",
+    "Run61 included 4/5-gram heads among many other changes and regressed; that result does not isolate the heads"
+  ],
+  "evidence_exclusions": "No CORE bundle, questions, answers, task identifiers or held-out documents used to design or tune selection."
+}

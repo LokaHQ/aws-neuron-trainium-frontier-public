@@ -1,0 +1,31 @@
+{
+  "observed_at_utc": "2026-10-25T21:25:29.831Z",
+  "submission_id": "sub-64405c73",
+  "status": "SCORED",
+  "val_bpb": 0.7351616692938954,
+  "core": 0.25085650394192743,
+  "run_id": "100-nativelay-backout-99",
+  "portal_url": "https://d3n62br6wsx257.cloudfront.net/",
+  "source_sha256": "67b4275f44f7806e64f330bc4b4183b5e36dbb119a9bb0134fd20d2dc2ce401b",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "local_attempt": "full-14400-01",
+  "local_val_bpb": 0.7404577453655484,
+  "local_core": 0.24833948210012,
+  "official_minus_local": {
+    "val_bpb": -0.005296076071653055,
+    "core": 0.0025170218418074375
+  },
+  "official_delta_vs_run99": {
+    "val_bpb": 0.016993483495278405,
+    "core": -0.04154640478304028
+  },
+  "provenance": "Exact portal success message saved as text and screenshot; submitted source matches canonical source and local full-run preflight; local result/log files independently size/SHA256 verified via SSM.",
+  "limitations": "Independent organizer retraining, not scorer parity on one checkpoint. Local BPB uses dev shard06542; official uses organizer held-out data. Official per-task scores, checkpoint and timing are not exposed. Local checkpoint handoff pending.",
+  "evidence": {
+    "official-result-20261025-01.txt": {
+      "path": "runs/100-nativelay-backout-99/artifacts/official-result-20261025-01.txt",
+      "bytes": 194,
+      "sha256": "c4b1f0dcaea346b6328444490262a3a67b9789c7274a98698370eeee4ecb4218"
+    }
+  }
+}

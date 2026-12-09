@@ -1,0 +1,35 @@
+{
+  "run_id": "87-hostmem-out",
+  "files": [
+    {
+      "path": "autoresearch/runs/87-hostmem-out/artifacts/experiment-plan.json",
+      "bytes": 4092,
+      "sha256": "5788ea4ea2ee8ba2ca22e8d928d1db97f19780e1f54c9fd83f2c8787371ecab7"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/support/run_control.sh",
+      "bytes": 7469,
+      "sha256": "d8280b1fc3ee4bf046696bdc177d007917dd4039ab3e8dbc858703e135cd1fba"
+    }
+  ],
+  "local_only_profiling_files": [],
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "archive": {
+    "bytes": 5666,
+    "sha256": "93f1c9571dac086a6df2872d6cc9d7d2d53426e8549a749af144560b391807ab"
+  },
+  "parts": [
+    {
+      "name": "repository-evidence-20261105-complete.tar.gz.part-000",
+      "bytes": 5666,
+      "sha256": "93f1c9571dac086a6df2872d6cc9d7d2d53426e8549a749af144560b391807ab"
+    }
+  ],
+  "restore": "Concatenate parts in listed order, verify the concatenated SHA256, extract gzip tar, then verify each file against _repository-manifest.json.",
+  "raw_snapshot": {
+    "path": "autoresearch/runs/87-hostmem-out/out/import-20261105-complete/server-snapshot-20261105-complete.tar.gz",
+    "bytes": 6182,
+    "sha256": "62d776bb4cc717639266c86ff2c2a49f2ff4cab2b8ee605cfd61aad1233e1ec0",
+    "storage": "Local ignored output; complete source snapshot including large historical profiles."
+  }
+}

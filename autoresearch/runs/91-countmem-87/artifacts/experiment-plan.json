@@ -1,0 +1,288 @@
+{
+  "run_id": "91-countmem-87",
+  "created_at_utc": "2026-10-22T23:45:00Z",
+  "phase": "predeclared",
+  "authorization": "the collaborator, 2026-10-21 ~14:00 UTC: autonomous continuation under the device-sharing policy (CLAUDE.md). Number 91 claimed in the coordination file at 2026-10-22T23:07:54Z (RESERVE line). CPU preparation only; device use later under the 30-minute idle rule after the user’s jobs (run 82's priority kept, stop notices accepted). No submission or push.",
+  "idea": "Run 81's <= 1 GiB count memory on the user’s run 87c. Run 81 (exact n-gram counts of orders 6, 8 and 12 kept as training-time scratch, compacted after the last update into 940 MB of saved int32 tables, read through three zero-initialized, gradient-trained count-indexed host-memory heads) was submitted as sub-ac09248f, which is still REVIEWING, and has no local measurement. Run 87c (run 82's fused kernels plus the hashed host-memory rows mixed into every block's values through 16 zero-initialized gains) scored 0.714920 BPB and 0.291853 CORE locally at 14400 s. 91 is the pure union of the two mechanisms: 87c's gated blocks see only the hashed heads, and the count heads reach layers 0-2 only, as in 81.",
+  "hypothesis": "The count heads give the model exact long-context continuation candidates with a confidence count that the hashed tables cannot hold, so four-hour BPB falls at least 0.006 below 87's 0.714920 while CORE stays within 0.008 of 87's 0.291853. Prior: 81's 59M-parameter proxy at 150M tokens gained 0.0049 loss (36% of the full-table gain); the gain at 800M parameters and 19-20B tokens is unmeasured and may shrink (the backbone learns more of the same statistics) or grow (the tables fill). Falsifier: four-hour BPB above 0.708920 or CORE below 0.283853.",
+  "mechanism": "train.py = git merge-file -p --diff3 -L 87 -L 75 -L 81 of 87-hostmem-out/train.py over 75-hostmem-4gram/train.py with 81-count-memory-1gib/train.py (zero conflicts, a8f37633), plus four anchored edits rendered by support/render_candidate.py. Only one changes computation: GPT.forward builds 87c's gated-block input from the hashed part of mem, n_hashed = len(hostmem_spec) * hostmem_dim (512), mem_all = F.pad(mem[..., :n_hashed], (0, mem.shape[-1] - n_hashed)), while ng (layers 0-2) keeps the whole 704-wide mem (8 hashed heads x 64, then 3 count heads x 64). The other three edits are comments: the module docstring, a 91 note on HOSTMEM_ALL_LAYERS, and the reserve note (the misleading '# 82:' label of run 80's retry fix relabelled, plus the reserve rule). Everything else is the merge: 81's CountMemory (online counts on the loader thread, gated lookups count >= 3/4/2, bucketed compaction after the last update, countmem.{k}.table persistent buffers, compact scoring lookups) and 87c (82's kernels, direct Muon weight gradients, reniced host-memory update thread, asynchronous control channel, HOSTMEM_ALL_LAYERS, HOSTMEM_OUT off, fp32 scoring constant).",
+  "parent_provenance": {
+    "selected_parent": "87-hostmem-out (variant 87c)",
+    "parent_attempt": "full-14400-01",
+    "parent_source_sha256": "52454414b8099c4b034e9cc8dd407092bb16bf6d4d1177ae0d6bc1a44633a7ed",
+    "parent_local_scores": {
+      "val_bpb": 0.7149203764883141,
+      "core": 0.29185254911280606,
+      "updates": 19059,
+      "tokens_m": 19984.8
+    },
+    "merge_inputs": {
+      "ours": {
+        "run": "87-hostmem-out",
+        "sha256": "52454414b8099c4b034e9cc8dd407092bb16bf6d4d1177ae0d6bc1a44633a7ed"
+      },
+      "base": {
+        "run": "75-hostmem-4gram",
+        "sha256": "0a87bcc3393eac659da33c0036f63c081cc7848bfa0b4377d84cd5845185590a",
+        "role": "common ancestor: run 75's canonical source"
+      },
+      "theirs": {
+        "run": "81-count-memory-1gib",
+        "sha256": "a5973f01cd9a2a96fa43b85b7284046fedcf4a1f2b25282ff08f478d42f9de38",
+        "status": "official sub-ac09248f REVIEWING; never run locally"
+      }
+    },
+    "merge": {
+      "command": "git merge-file -p --diff3 -L 87 -L 75 -L 81 OURS BASE THEIRS",
+      "git_version": "2.43.0",
+      "conflicts": 0,
+      "merged_sha256": "a8f3763303f6e23ecd8d11c5cf0a8e20b78a1542b5546a9f597ceadde174b847"
+    },
+    "edits": [
+      "docstring",
+      "all_layers_note",
+      "reserve_note",
+      "gated_hashed_only"
+    ],
+    "static_review": "2026-10-22 merge review (the collaborator session, not tracked): every function, class and constant of the merge equals the side that changed it; main() is the disjoint union of both edits; the 75 -> 87 lineage contains exactly run 75's packaging transform (batch 16, allocator and LNC2 environment, fp32 scoring), the same transform 81's package applies, so the merge is 81's submitted package plus 82's kernels plus 87c. Without the gated_hashed_only edit the count features (dims 512-703) would also reach 16 blocks through the shared gains, which neither 81 nor 87 measured."
+  },
+  "source_sha256": "e0f4eb3b9d9553ab15a4dbcbd0d82f7c4a14e9039ec833b0cffc94fae0491f70",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "device_batch_size": 16,
+  "grad_accumulation": 1,
+  "global_batch_tokens": 1048576,
+  "budgets": {
+    "probe_seconds": 1800,
+    "full_seconds": 14400
+  },
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "data_order": "As 87: run 62's deterministic document selection and per-rank reader sharding, unchanged. 81's loader change (with_counts) looks up, then inserts, each batch's contexts on the loader thread and does not change the batches or their order.",
+  "schedule": {
+    "as": "87 (87c), unchanged apart from the reserve",
+    "warmup_steps": 20,
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "anvil_momentum": "0.85 -> 0.93 over 240 updates, 50-update tail estimated from charged progress",
+    "ema_start_fraction": 0.9,
+    "ema_half_life_fraction": 0.05,
+    "ema_period_updates": 10,
+    "ema_blend": 0.65,
+    "control": "CONTROL_ASYNC: stop and progress decisions lag one update; the stop rule keeps two updates of margin",
+    "checkpoint_reserve_seconds": 15.0,
+    "hostmem_reserve_seconds": 600.0,
+    "reserve_note": "This source keeps run 81's 600 s (615 s in total; 87 used 75 + 15 = 90 s). Run at 14400 s it would stop near 13,783 s, about 700 updates before 87's 19,059, with a final LR multiplier near 0.05 instead of 0.02, so it is the gate probe's source only; the four-hour source takes its reserve from reserve_rule."
+  },
+  "reserve_rule": {
+    "decision": "the collaborator session, 2026-10-22: keep 81's reserve in this first source; set the four-hour reserve from the gate probe's measured compaction and save time under a new source hash.",
+    "applies_to": "HOSTMEM_RESERVE_SECONDS of the four-hour source; CHECKPOINT_RESERVE_SECONDS stays 15 s on top",
+    "rule": "HOSTMEM_RESERVE_SECONDS = max(120, 2 x measured) rounded up to a multiple of 30 s, measured = compaction seconds + save seconds",
+    "compaction_seconds": "The 'seconds' field of the probe's 'count compaction: {...}' line (rank 0, train.log; also final.pt meta['count_compaction'] when a checkpoint exists).",
+    "save_seconds": "The step-bounded probe ends at the expected finalize refusal before any save, so it cannot time the save. Unless an attempt of this run times it, the save term is 87 full-14400-01's measured finalization: training_seconds 14,311.0 (after drain and EMA) to charged_seconds_est 14,373.4 (after the save, barrier and close) = 62.4 s for a 71.92 GB final.pt, plus about 2 s of drain and EMA after the last update, scaled by checkpoint size to 91's 72.96 GB: 65 s.",
+    "example": "compaction 120 s: 2 x (120 + 65) = 370 -> 390 s (405 s with the checkpoint reserve)",
+    "caveat": "At update 400 the scratch holds about 0.42B tokens of counts, so the probe's compaction scans the whole 206 GB scratch but sorts and exchanges far fewer survivors than the four-hour run (19-20B tokens). The four-hour run logs its own compaction seconds; if compaction plus save overrun the reserve the attempt ends over budget (charged_seconds_est > 14,400) and cannot be KEEP.",
+    "procedure": "Edit the renderer's reserve_note edit to the new value (one constant and its comment), render a new train.py, rerun support/check_candidate.py for that hash, set source_sha256 and full_run.source_sha256 to it, then launch the four-hour run."
+  },
+  "probe": {
+    "attempt": "probe-1800-01",
+    "stage": "probe",
+    "budget_seconds": 1800,
+    "num_steps": 400,
+    "source_sha256": "e0f4eb3b9d9553ab15a4dbcbd0d82f7c4a14e9039ec833b0cffc94fae0491f70",
+    "trainer_args": "--max-train-seconds 1800 --num-steps 400",
+    "matched_control": "87-hostmem-out short/allc-long-01 (87c, --max-train-seconds 1800 --num-steps 900): through update 399 both runs follow the same schedule (warmup to update 19, then LR multiplier 1.0 while charged progress stays below 0.5, identical Anvil momentum), the same data order and the same initialization.",
+    "expected_end": "After update 399 the trainer drains the host-memory updates, compacts the count scratch (timed and logged) and then refuses to finalize before the late-EMA window ('No tail EMA samples; refuse an unaveraged result'). run_control.sh accepts that exit only with exactly 400 recorded updates and no final.pt (phase complete-no-checkpoint). If a checkpoint is produced, both pinned scorers run on it.",
+    "pass_requires": "every numerical bound, every resource gate, a logged compaction, and artifacts/local-checks.json passed for this source"
+  },
+  "full_run": {
+    "attempt": "full-14400-01",
+    "stage": "full",
+    "budget_seconds": 14400,
+    "source_sha256": null,
+    "status": "planned: launched only after the probe passes and reserve_rule has produced the four-hour source",
+    "expected_updates": "about 18,600-19,000 at 0.745 s with a 135-420 s total reserve, fewer if updates are slower (87: 19,059 with 90 s)",
+    "scoring": "prepare.py eval-public (2,097,152 tokens, sequence 1024, batch 1) and the pinned 22-task CORE (support/evaluate_core.sh), both on final.pt"
+  },
+  "launch": {
+    "preconditions": [
+      "a ledger row for 91-countmem-87: support/validate_workspace.py (85's copy) refuses when the run's own folder has no ledger row",
+      "artifacts/local-checks.json with status passed and source_sha256 equal to train.py (support/check_candidate.py, CPU, in a safe window)",
+      "no the user job running or claimed; device idle 1800 s with >= 620 GB of /dev/shm free (support/wait_and_launch.sh)"
+    ],
+    "waiter": "NUM_STEPS=400 bash autoresearch/runs/91-countmem-87/support/wait_and_launch.sh 1800 01 [idle=1800] [max=86400]",
+    "script": "NUM_STEPS=400 bash autoresearch/runs/91-countmem-87/support/run_control.sh 1800 01",
+    "trainer_command": "torchrun --standalone --nproc_per_node=64 autoresearch/runs/91-countmem-87/train.py --device-type neuron --expected-world-size 64 --device-batch-size 16 --global-batch-tokens 1048576 --max-train-seconds 1800 --num-steps 400 --no-eval-public --out-dir <attempt>",
+    "environment": "native venv; NEURON_LOGICAL_NC_CONFIG=2; NEURON_CC_FLAGS --logical-nc-config=2; TORCH_NEURONX_SEGMENT_ALLOCATOR_CONFIG kMaxSplitSizeBytes=536870912,kMaxNonSplitRoundingBytes=67108864; HOSTMEM_SHM_ROOT=/dev/shm/frontier-91-countmem-87-<attempt> (removed on any exit); TMPDIR and outputs on /mnt/frontier-data",
+    "full_run_command": "bash autoresearch/runs/91-countmem-87/support/run_control.sh 14400 NN (refused until full_run.source_sha256 equals train.py's hash)",
+    "guards": "fuser device guard, plan/inference/prepare hashes, local-checks status and source hash, no other train or score process, latest_launch_utc, /dev/shm >= 620 GB free"
+  },
+  "latest_launch_utc": "2026-11-03T12:00:00Z",
+  "numerical_bounds": {
+    "trainer_guards": "Unchanged: any-rank NaN or a loss above 100 stops the run ('bad loss detected').",
+    "finite_losses": "Every logged loss finite.",
+    "updates_0_to_2": {
+      "reference": "87-hostmem-out short/allc-long-01 logged losses",
+      "logged_losses": {
+        "0": 10.3988,
+        "1": 10.3617,
+        "2": 10.2808
+      },
+      "rule": "Equal at the four logged decimals. The gathers of batches 0-2 read the zero-initialized tables (staleness 2), so mem is exactly zero, every gain keeps a zero gradient and stays 0, and the forward and backbone updates equal 87c's; a difference means a data-order, initialization or device-graph change and fails the gate."
+    },
+    "update_20": {
+      "max_loss": 7.5,
+      "reference_87c": 6.618
+    },
+    "matched_updates_reported": "Logged losses at updates 100-390 against allc-long-01 (3.9962 at 100, 3.4461 at 200, 3.2386 at 300, 3.2114 at 390): reported, not a gate."
+  },
+  "resource_gates": {
+    "dev_shm": {
+      "launch_guard_free_gb": 620,
+      "expected_peak_gb": 564,
+      "expected_breakdown_gb": {
+        "hashed_state_and_shadow": 343.6,
+        "count_scratch": 206.2,
+        "count_head_rows_max": 6.4,
+        "exchange": 5.0,
+        "compaction_files_max": 3.0
+      },
+      "record": "out/<stage>/<attempt>/shm-usage.log: tmpfs used and available and this attempt's own pages every 30 s",
+      "gate": "attempt peak <= 600 GB and tmpfs available never below 20 GB; the four-hour launch guard becomes max(620, probe peak + 40) GB"
+    },
+    "hbm": {
+      "gate": "all 400 updates complete without a Neuron allocation failure",
+      "note": "Already tight (82: 23.6 of 25.8 GB per rank). The merge adds about 25 MB of tensors, new eager shapes of width 704, and the gated_hashed_only edit a separate [16, 1024, 1536] bf16 mem_all (about 50 MB) beside the padded mem. A failure stops the series for diagnosis; batch, model and topology are not reduced."
+    },
+    "step_time": {
+      "reference": "87c allc-long-01 median update 739 ms (printed dt 0.74 s over updates 100-390; one printed update above 2 s there)",
+      "gate": "median printed dt over updates 100-390 <= 0.81 s (+10%) and at most 3 printed updates above 2.0 s in that window",
+      "record": "'hostmem:' report lines (aggregate, apply, busy max, gather, wait, rows/owner; 87c at update 398: busy max 410.8 ms, gather 450.0 ms, wait 129.8 ms), loader stalls, /usr/bin/time CPU share (87 full: 14,056% = 140.6 of 192 vCPUs). Entries per rank and update rise from 131,072 to 180,224 (+37%) and the loader thread adds three count lookups and insertions per batch (81: about 5-7 ms per order and batch on a desktop core)."
+    },
+    "compaction": "Must finish within the update thread's gloo timeout (1800 s) and log 'count compaction:' with seconds, scanned, kept and dropped per order: the first server timing of 64 ranks scanning 206 GB of scratch."
+  },
+  "count_memory_logging": {
+    "where": "train.log 'count compaction: {orders, slots, min_counts, scanned, kept, dropped, seconds}' (rank 0, already in 81's source) and final.pt meta['count_compaction']",
+    "why": "The four-hour run reads about 19-20B tokens (87: 19,984.8M) against 81's 15B sizing (81's extrapolated count >= gate entries at 15B tokens: 47-70M, 11-17M and 95-142M for orders 6, 8 and 12 against 85M, 21M and 129M compact slots), so order-12 bucket drops are likelier. A dropped entry was visible to training lookups and is absent at scoring: a train/score mismatch.",
+    "report": "Both attempts record scanned, kept and dropped per order and the dropped fraction; the report states the order-12 dropped fraction."
+  },
+  "decision_criterion": "Four-hour attempt with both scorers complete and charged_seconds_est <= 14,400: KEEP-candidate if local public BPB <= 0.708920 (at least 0.006 below 87 full-14400-01's 0.714920) and CORE >= 0.283853 (not below 87's 0.291853 by more than 0.008); otherwise DISCARD. Missing scores leave the run incomplete. The probe only decides whether the four-hour run proceeds. Submission is the user's decision.",
+  "compliance": {
+    "rules": "docs/official-rules-clarification.md (AWS) as applied in AGENTS.md#run-protocol",
+    "tensors": [
+      {
+        "tensor": "backbone: 800,589,378 fp32 parameters including 16 zero-initialized gains",
+        "bytes": 3202357512,
+        "initialization": "fresh seed 42 (gains zero)",
+        "updates": "gradients of the model's own loss inside the timed run",
+        "class": "eligible trained parameters"
+      },
+      {
+        "tensor": "hostmem.0-7.weight: 8 x 67,108,864 x 64 bf16 hashed n-gram rows",
+        "bytes": 68719476736,
+        "initialization": "zero",
+        "updates": "host Adam on the model's loss gradients (fp32 masters, bf16 moments) inside the timed run",
+        "class": "eligible trained parameters"
+      },
+      {
+        "tensor": "hostmem.8-10.weight: 3 x 262,144 x 64 bf16 count-indexed rows",
+        "bytes": 100663296,
+        "initialization": "zero",
+        "updates": "host Adam on the model's loss gradients; rows chosen by count lookups (AWS: unlimited when the rows' own initialization and updates qualify)",
+        "class": "eligible trained parameters"
+      },
+      {
+        "tensor": "countmem.0-2.table: 85,000,000 + 21,000,000 + 129,000,000 int32 persistent buffers",
+        "bytes": 940000000,
+        "initialization": "counts of the training stream, compacted after the last update inside the charged reserve",
+        "updates": "none after compaction",
+        "class": "stored data"
+      },
+      {
+        "tensor": "model_config, meta and zip structure",
+        "bytes_estimate": 32000,
+        "note": "87's final.pt: 31,575 bytes",
+        "class": "stored data"
+      },
+      {
+        "tensor": "count scratch: 3 x 17,179,869,143 int32 in /dev/shm (206 GB)",
+        "bytes_in_checkpoint": 0,
+        "class": "discarded training-time scratch (AWS reply 2026-10-20: allowed)"
+      }
+    ],
+    "checkpoint_bytes_estimate": 72962529544,
+    "eligible_trained_parameter_bytes": 72022497544,
+    "stored_data_bytes_estimate": 940032000,
+    "stored_data_allowance_bytes": 1073741824,
+    "stored_data_margin_bytes_estimate": 133709824,
+    "stored_data_measured": "81's full-size-table test checkpoint: 940,009,721 non-parameter bytes (headroom 133,732,103) through prepare.checkpoint_size_report; support/check_candidate.py 'score' re-measures it with this source.",
+    "fitted_values": "None loaded or embedded. The counts are built online inside the timed run from the training batches of shards 00000-06499 (each batch's contexts are looked up before they are inserted, so a lookup sees only earlier data) and compacted after the last update inside the charged reserve; the compact tables are the stored data above.",
+    "hyperparameter_provenance": {
+      "backbone_optimizer_schedule_data_selection_hashed_heads": "87c as measured (runs 31-87, experiment-selected); hashed-head multipliers are seeded constants (random.Random(48) and (66))",
+      "count_memory": "runs 80-81: orders 6/8/12, gates 3/4/2, compact slots 85M/21M/129M, bucket 8, 8,191 tags, 2^18 count keys, key multiplier 40503, scratch 17,179,869,143 slots per order, seed 81; hand-set and chosen among hand-set settings on a local 59M-parameter proxy (nothing fitted there enters the source or checkpoint)",
+      "union": "this plan's decision, unmeasured: count rows reach layers 0-2 only, the gated blocks read only the hashed rows",
+      "reserve": "81's 600 s for this source; the four-hour value from reserve_rule on this run's own probe",
+      "core": "no CORE data enters training; CORE results of our own models (87's) enter only the decision criterion"
+    },
+    "training_text": "Shards 00000-06499 through run 62's selection (length cut, hashed half under 250 words, textbook-style repeat), unchanged; no authored text.",
+    "core_content": "None."
+  },
+  "costs": {
+    "probe_device": "about 20-30 min: startup (87c's first update took 226 s), 400 updates at ~0.75 s, drain and compaction (unmeasured), no scorers unless a checkpoint exists",
+    "full_device": "about 4.5 h: 87's training wall time 4 h 06 min, public BPB 4 min 35 s, CORE 12 min 11 s",
+    "host_ram": "about 564 GB of /dev/shm at peak (87: about 344 GB)",
+    "storage": "about 73 GB final.pt for the four-hour run; about 19 GB of NKI compile scratch per attempt, removed at the end",
+    "host_cpu": "87 averaged 140.6 of 192 vCPUs; 91 adds the loader thread's count work and 37% more host-memory rows per update"
+  },
+  "risks": [
+    "Compaction on the server is unmeasured (64 ranks scanning 206 GB; gloo timeout 1800 s); the probe's survivors are far fewer than the four-hour run's.",
+    "Order-12 bucket overflow at 19-20B tokens against 81's 15B sizing: dropped entries were seen in training and are missing at scoring.",
+    "The union is new on the device: the extra slice-and-pad of mem and a separate mem_all tensor add HBM and new eager shapes; 82 already used 23.6 of 25.8 GB.",
+    "/dev/shm: the ~564 GB peak needs other sessions' leftovers gone (run 90 bounded-02 held about 767 GB of the 1,073.7 GB tmpfs at the review); a full tmpfs raises SIGBUS on every rank.",
+    "Step time: 37% more host-memory rows per update and three count lookups per batch on the loader thread; 82 saw 2.4 s loader stalls when the loader thread was reniced.",
+    "This source's 615 s reserve would cost about 700 updates at 14400 s; it is the probe's source only.",
+    "Count gain at 800M parameters is unmeasured (81's proxy only); single seed, CORE noise about 0.007-0.008.",
+    "87's profile_wrapper with STALL_TRACE=1 breaks on gather(cpu_inputs, counts); this launcher does not use it."
+  ],
+  "execution_support_sha256": {
+    "support/render_candidate.py": "4092acd441b97587cc6801aeb411b5522d3c169861dfb5d3bdb3a14731ec66da",
+    "support/check_candidate.py": "2e389b5e9520e915915651a71f1e2ea65661943dc3218a47d1e5a3a4ffb2c47a",
+    "support/run_control.sh": "e8b7a8adf4439efe303e30ac10d06929e170f2ac7a3b865a40d2112c721fb763",
+    "support/wait_and_launch.sh": "e1a59dd0bcea4b51d545d0de7bfc5813f4e1aef00223a373644f57330c344b78",
+    "support/evaluate_core.sh": "910ffe2f29961c8002fca33ed84d2ce794ffb7b9f6a95bdbc7a0ed221c00c91c",
+    "support/validate_workspace.py": "862e1a65cb66774fa3f3230ccb609c65471a2332b8a07f13b05c84e3dd9d1bcc",
+    "support/verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+    "note": "at preparation (2026-10-22); 85's validate_workspace.py and verify_corpus.py copied byte for byte"
+  },
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "num_steps": 400,
+      "source_sha256": "e0f4eb3b9d9553ab15a4dbcbd0d82f7c4a14e9039ec833b0cffc94fae0491f70",
+      "phase": "planned"
+    },
+    {
+      "attempt_id": "full-14400-01",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "source_sha256": null,
+      "phase": "planned after the probe and the reserve rule"
+    }
+  ]
+}

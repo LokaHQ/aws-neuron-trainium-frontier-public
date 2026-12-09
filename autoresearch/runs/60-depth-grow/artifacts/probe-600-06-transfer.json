@@ -1,0 +1,1492 @@
+{
+  "run_id": "60-depth-grow",
+  "attempt_id": "probe-600-06",
+  "stage": "probe",
+  "instance_id": "i-REDACTED",
+  "server_checkout": "/home/ubuntu/aws-neuron-trainium-frontier",
+  "server_commit": "4b49fe67377a082c23ddb6715ffa177849872a73",
+  "exported_at_utc": "2026-10-15T16:15:17.370118+00:00",
+  "archive": {
+    "name": "probe-600-06.tar.gz",
+    "bytes": 1978199,
+    "sha256": "643d101000ce94dc145037917583f1afe9306da2281716991c9c39fa7b33ec55"
+  },
+  "verified_at_utc": "2026-10-15T16:16:09.446714+00:00",
+  "transport": "Eight loopback HTTP streams through authenticated AWS SSM port-forwarding sessions.",
+  "local_run_path": "autoresearch/runs/60-depth-grow",
+  "files": [
+    {
+      "path": "autoresearch/core-bundle.json",
+      "bytes": 828,
+      "sha256": "7db9bb10f0ff53f7da65ecb577b5633a732f2ecea8320460c75973ac4baf849c",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/core-bundle.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/campaign-state.json",
+      "bytes": 2172,
+      "sha256": "83eef9bd1d1a6546fe0ff4ffac867bda07adeb39da9e7320acf41d3ff93adf5f",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/artifacts/campaign-state.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-02.log",
+      "bytes": 2574,
+      "sha256": "07f300a93c72583ca2a76abdb9b3a9ccb0b13fed57bd86ab36dd1e4359ba2934",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-02.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-03.log",
+      "bytes": 2574,
+      "sha256": "07f300a93c72583ca2a76abdb9b3a9ccb0b13fed57bd86ab36dd1e4359ba2934",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-03.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-04.log",
+      "bytes": 2574,
+      "sha256": "07f300a93c72583ca2a76abdb9b3a9ccb0b13fed57bd86ab36dd1e4359ba2934",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-04.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-05.log",
+      "bytes": 2574,
+      "sha256": "07f300a93c72583ca2a76abdb9b3a9ccb0b13fed57bd86ab36dd1e4359ba2934",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-05.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-06.log",
+      "bytes": 2574,
+      "sha256": "07f300a93c72583ca2a76abdb9b3a9ccb0b13fed57bd86ab36dd1e4359ba2934",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-06.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-07.log",
+      "bytes": 2574,
+      "sha256": "07f300a93c72583ca2a76abdb9b3a9ccb0b13fed57bd86ab36dd1e4359ba2934",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-07.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-08.log",
+      "bytes": 2574,
+      "sha256": "07f300a93c72583ca2a76abdb9b3a9ccb0b13fed57bd86ab36dd1e4359ba2934",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-08.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-09.log",
+      "bytes": 2574,
+      "sha256": "07f300a93c72583ca2a76abdb9b3a9ccb0b13fed57bd86ab36dd1e4359ba2934",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-09.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-10.log",
+      "bytes": 2574,
+      "sha256": "07f300a93c72583ca2a76abdb9b3a9ccb0b13fed57bd86ab36dd1e4359ba2934",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-10.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check.log",
+      "bytes": 10002,
+      "sha256": "0f6b6223a1bde35127955e192c31bd30e7bfe1aac22ff9fa2fe81bf63edca733",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/experiment-plan.json",
+      "bytes": 89439,
+      "sha256": "cf478df45c3f31a03a9fed9c3d9558a9ed5d71ebc7a604798b8a3d9ce7646945",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/artifacts/experiment-plan.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/library-review.json",
+      "bytes": 1163,
+      "sha256": "5d535d71b87525f1ed0a86f11ef18f456ccc8d657e44254666e0fe0ba9407e12",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/artifacts/library-review.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/local-checks.json",
+      "bytes": 773,
+      "sha256": "645f8de91a801a333f549c2ebfa09efad1131ea03760a89377e9faaf9c708853",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/artifacts/local-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/probe-600-01-native-check.json",
+      "bytes": 1717,
+      "sha256": "179e13e13ae05111c5f695ce981ee228aee5f24609919d761056227f3a761ace",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/artifacts/probe-600-01-native-check.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/probe-600-01-transfer.json",
+      "bytes": 22111,
+      "sha256": "7623549fb2416b52a92acecf5b05f5bb4b9443d2d189b5b2ea141f976e2b9d3c",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/artifacts/probe-600-01-transfer.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/probe-600-02-transfer.json",
+      "bytes": 47228,
+      "sha256": "dd4cb56c091e82eca1d0fe26a539796a048fd38ef883f0b80f219121a65ee080",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/artifacts/probe-600-02-transfer.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/probe-600-03-native-check.json",
+      "bytes": 2247,
+      "sha256": "5584caa6ad0a55c2d1655dc1beb4058656e356cd59591f692818ad005857adc1",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/artifacts/probe-600-03-native-check.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/probe-600-03-transfer.json",
+      "bytes": 74314,
+      "sha256": "e0c1c09108c342247244670db9cee1ef75cf0c74beda49909a108ca1702d7f4a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/artifacts/probe-600-03-transfer.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/probe-600-04-native-check.json",
+      "bytes": 2247,
+      "sha256": "13e61cf39db477baeccb5485cd99e83f58d0774df8df71bb679d51ecc29c26de",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/artifacts/probe-600-04-native-check.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/probe-600-04-profile-observations.json",
+      "bytes": 2245,
+      "sha256": "956e623c8febdde292ccb0132649c3ffcfe1f016027726859df77a2bcf88a57e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/artifacts/probe-600-04-profile-observations.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/probe-600-04-transfer-recovery-01.json",
+      "bytes": 966,
+      "sha256": "fcdc2216bf7a5eaaa569142e35522399b2e80f50b14299777bd1c114a57a2e9e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/artifacts/probe-600-04-transfer-recovery-01.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/probe-600-04-transfer.json",
+      "bytes": 85845,
+      "sha256": "f133b4a1bae7271aeddf1fb2ba60aa0925e09426643f61528fb4ddb915e2c584",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/artifacts/probe-600-04-transfer.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/probe-600-05-transfer.json",
+      "bytes": 27980,
+      "sha256": "ce3b26f8203742bc2a97143e317ea7d17c363e4bc6e7645181eaffb6e4d41008",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/artifacts/probe-600-05-transfer.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/staged-files.json",
+      "bytes": 4676,
+      "sha256": "24777aa7204f55dc91ed23219bdcd5a54ef13259ca75262cea75f2a8b8a73195",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/artifacts/staged-files.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/staging-reconciliation-06.json",
+      "bytes": 6446,
+      "sha256": "2f852cb319acfeb86c07a11c006784f035b31215665a834e3642a71ee4691be0",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/artifacts/staging-reconciliation-06.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/inference.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/metrics.json",
+      "bytes": 204,
+      "sha256": "4f26de6161948605b778330494697540f7f6b86bad422ae461d28e34b2bb54dc",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/metrics.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank00.jsonl",
+      "bytes": 11231,
+      "sha256": "9b9fff95619f167125162e60d8c50bded0bb65c175f0389774453e3f667238a1",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank00.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank01.jsonl",
+      "bytes": 11232,
+      "sha256": "3c7af6f2c13ad3492643b5a8c938df91310e845b145bb29e7e4b83eff479e861",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank01.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank02.jsonl",
+      "bytes": 11238,
+      "sha256": "dd0d726088c4de12848ced5417763bf9c943743af0a72d2d56504d04005b72ce",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank02.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank03.jsonl",
+      "bytes": 11240,
+      "sha256": "8d2f09f0cde02a4ae57209c1ff930ff497e5e7f4621431688345269e901d5144",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank03.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank04.jsonl",
+      "bytes": 11243,
+      "sha256": "ead50fa1c963f0d1c8f9bc91600e992f5c4bd476f638377f67460e256f0f3cf3",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank04.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank05.jsonl",
+      "bytes": 11235,
+      "sha256": "2d89e404a11b1b197b0b8e054019b1369b62ebc8a3a530140f0b04649328d43f",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank05.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank06.jsonl",
+      "bytes": 11237,
+      "sha256": "0f1982fed01847064ea07f64112571386b937c7143dfb212833a0fc5441fab4a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank06.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank07.jsonl",
+      "bytes": 11236,
+      "sha256": "2ff27e72864d6f0cd591ab1f1f0e23b77f47dc1f4db2db00c8a7dca2376fa452",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank07.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank08.jsonl",
+      "bytes": 11233,
+      "sha256": "6c7cc95a77ae28d44b294daff869b4cdc3f6488d25a07301a17c5be5ef74c3f9",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank08.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank09.jsonl",
+      "bytes": 11237,
+      "sha256": "355322fd9a5fea0d0b9952cfd991b2d0d83a4be8470781edc4cd73c2a6ed7970",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank09.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank10.jsonl",
+      "bytes": 11312,
+      "sha256": "a57404718abc559d56a85320f00caeffd7ad2c98193bfba4cc91b132bd523f8c",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank10.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank11.jsonl",
+      "bytes": 11312,
+      "sha256": "02e5efad163bfd48f25854c7d03339c869734cefd710cf445a483149241f90d9",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank11.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank12.jsonl",
+      "bytes": 11310,
+      "sha256": "e7c43942bf49f79b186704b78276bbfd5f3d58f033cf5cecbfa852edd1407689",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank12.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank13.jsonl",
+      "bytes": 11310,
+      "sha256": "375e5835daa324b0b2fc0c861c1e27c5a80d713e07dbce59631ed104373f002d",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank13.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank14.jsonl",
+      "bytes": 11308,
+      "sha256": "5166e58dc39ad630cc57fc623902082663e9671468d38eab39bf73444b0ea3a5",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank14.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank15.jsonl",
+      "bytes": 11302,
+      "sha256": "d51c04f99177e2e779968cf08ea587b18da017fce7e16b0019e12af914db719b",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank15.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank16.jsonl",
+      "bytes": 11311,
+      "sha256": "5beb7c29a278e0e5652127eef9487ebfca53734b70f190af1d30f76ac814ad29",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank16.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank17.jsonl",
+      "bytes": 11314,
+      "sha256": "a4cfb3a03f0fabf70d836ad322975f151622c3750e57a778191f3723823130c4",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank17.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank18.jsonl",
+      "bytes": 11308,
+      "sha256": "d519cbcffd8bbbbe43d74bc3be1a27107340e89a09fe40c94fc7479ee7e960ac",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank18.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank19.jsonl",
+      "bytes": 11306,
+      "sha256": "123f157a5ee38fc17f770571161e7b483ace26c2c28d765918ee51f7090630ae",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank19.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank20.jsonl",
+      "bytes": 11307,
+      "sha256": "233c26d0161ab045ecaddacf7107b0d6f42314fc8a30fef32b39e534b73ab853",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank20.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank21.jsonl",
+      "bytes": 11303,
+      "sha256": "f596617c024bfd097323af4af6776efb057e569c1a4fd0aeb555533bf57ee920",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank21.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank22.jsonl",
+      "bytes": 11311,
+      "sha256": "809262f6187e801728a1725319a7c3004d278563f297f2e4a0099d331c8af419",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank22.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank23.jsonl",
+      "bytes": 11309,
+      "sha256": "0320a9d95c12c0bd48bd7a1215f2e98ad809acd064da9c8ca1d73c2ffff70dce",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank23.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank24.jsonl",
+      "bytes": 11310,
+      "sha256": "dce8135fe4a77cc88b0d82bc1bcf558bb1720020913eebbd04f756214ccc7cce",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank24.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank25.jsonl",
+      "bytes": 11307,
+      "sha256": "573ada37ffc05c513a8419d8c8f196cabd5f3709f3ba6b81b3fb50a8490b21f1",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank25.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank26.jsonl",
+      "bytes": 11311,
+      "sha256": "f76698ff46845107b9d1a8f86031c677fbafa29355eb76fd01b110f733f7dc5e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank26.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank27.jsonl",
+      "bytes": 11307,
+      "sha256": "fe492180ac69ef16a3517111c0b2c981d1bd6fbbe3be5ad0851c32306d02d87f",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank27.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank28.jsonl",
+      "bytes": 11305,
+      "sha256": "43e3be565fd741a0ec07c47df9bd4af4025b05ac25c60d9eebb1761eccc218cd",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank28.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank29.jsonl",
+      "bytes": 11307,
+      "sha256": "2feaa000609d1d1c67d5b1dd554e4ef4ddb99dfad963175ccae626ee02a83a06",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank29.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank30.jsonl",
+      "bytes": 11311,
+      "sha256": "1ea8b19b6e7ba95472f7f873cde0e28b4d867678130e3e6158ee080fedffada3",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank30.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank31.jsonl",
+      "bytes": 11308,
+      "sha256": "1e806f2a7aafdd2939c8cb6fa044d2eb4fcfbd2b40b70801ebe2bfd3a3f92121",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank31.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank32.jsonl",
+      "bytes": 11311,
+      "sha256": "567ad5b2ef9f7a56f731693c388980bcf26043450538bfb2048557c504f8d328",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank32.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank33.jsonl",
+      "bytes": 11303,
+      "sha256": "e2dc473b1787723511f2c0b792cf943c58b9ea58809d7daf60b953389bfd7f70",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank33.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank34.jsonl",
+      "bytes": 11311,
+      "sha256": "bf848c55c4a344672af7a9021858e8397819fafe482059d0a5984a10a2908691",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank34.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank35.jsonl",
+      "bytes": 11310,
+      "sha256": "b2bb4ce7ef28fb97c29781667d0a5078fc7544357d35316e631ec13d75547aab",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank35.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank36.jsonl",
+      "bytes": 11310,
+      "sha256": "7257bddc2b550c924d2efbc3207b8648164b55df3771f338c7d32645a686f953",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank36.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank37.jsonl",
+      "bytes": 11308,
+      "sha256": "6c5e9a860e7375b4fef2b3a66859116036a3c3ebc4c1ede6869fce2428aaac28",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank37.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank38.jsonl",
+      "bytes": 11306,
+      "sha256": "73e7789dc5344bd4d726be2b3424054f923854de71993ec5a98716847df8390b",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank38.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank39.jsonl",
+      "bytes": 11308,
+      "sha256": "650f68fcc6b83c8d25b1d8f1eaafded99cb468ff65a0fcf1e7b81bf5ef80c465",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank39.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank40.jsonl",
+      "bytes": 11309,
+      "sha256": "e85838d594a2bd3ecfa7c6a9c2e346400478a4a5432acb5e4e925e20c0e15f22",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank40.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank41.jsonl",
+      "bytes": 11303,
+      "sha256": "e525ae8be05ac3b3f9b7fe8825d396aa871a061333f19096de1230484d967a63",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank41.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank42.jsonl",
+      "bytes": 11310,
+      "sha256": "88105932af9feb6ef22c8327b641e8e243236105785d8c3f856e8bf413057fa1",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank42.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank43.jsonl",
+      "bytes": 11309,
+      "sha256": "3659b6df7a0f8f708f0904bc4c7422d17215561bfb9ea415f4ff021c6513ac5a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank43.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank44.jsonl",
+      "bytes": 11311,
+      "sha256": "b1993501bbf11505f3b42b12cbf4204b0f85e8963bd64472d9a55b2f67676af7",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank44.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank45.jsonl",
+      "bytes": 11310,
+      "sha256": "ccaa259b95685a8a6713b37d3d71380ad1ba4f7b56d59402f8dc60dd27bba056",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank45.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank46.jsonl",
+      "bytes": 11310,
+      "sha256": "314d0ee3f4114559134ca4d4e48a0cff5b75b90eb5c0b05fd38c02705f09287e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank46.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank47.jsonl",
+      "bytes": 11306,
+      "sha256": "1f78740d1bd0bd0cedddc8f5ab669bc9a12f016201693400a2f491a0139d200a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank47.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank48.jsonl",
+      "bytes": 11310,
+      "sha256": "addf9f243bc1ff4b1928210408f5cb1644851ab985df1a2979317ef09edf1ab7",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank48.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank49.jsonl",
+      "bytes": 11309,
+      "sha256": "aa79e6c2a815bf7d20a7d78b42a69f10daa931c30475fb4268e65b4f002490fa",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank49.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank50.jsonl",
+      "bytes": 11310,
+      "sha256": "0b4d6ef90829dc91bb363ca493ecefd7541088ecc831be1fefac52fbe3adfa63",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank50.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank51.jsonl",
+      "bytes": 11311,
+      "sha256": "6573c2369d32f27a0fb5557858349d02027cd51223951f8d22e1e1e3e6309526",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank51.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank52.jsonl",
+      "bytes": 11310,
+      "sha256": "20eee1e1e846508e187ccbb4b95d8992ae0da0b5a1b49519939d8f8a929c9966",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank52.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank53.jsonl",
+      "bytes": 11308,
+      "sha256": "89ba6f10f81e4aaedb84bc65b5716134df8bfcd6981f684e0e6830103cb8dc1a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank53.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank54.jsonl",
+      "bytes": 11303,
+      "sha256": "f88498ef34816d49b67433cd8e4f905f984dd8c48713b5ae0d2c6d42f7ed208f",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank54.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank55.jsonl",
+      "bytes": 11313,
+      "sha256": "97dfb2ced2598888ec49d9598a38be91414912a16e94bb2bce5df50e48ac9d1b",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank55.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank56.jsonl",
+      "bytes": 11312,
+      "sha256": "043b00c11b419d7cdfad53cd0fd1ea80c9a211ad5096f42335566767f74822c2",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank56.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank57.jsonl",
+      "bytes": 11312,
+      "sha256": "f28328f22254e793b4ce9420895c69f33a8b7c06fdcdb6e5087aadb945f18944",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank57.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank58.jsonl",
+      "bytes": 11307,
+      "sha256": "60e9eb296f965bb0522d33e02f41a327873f729945aa0346faf5121c05fd4e47",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank58.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank59.jsonl",
+      "bytes": 11302,
+      "sha256": "351b83c0898627aa39fc5a41148225012f43d89d8f90da55024b0a201ff6ff7d",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank59.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank60.jsonl",
+      "bytes": 11305,
+      "sha256": "614e46ea3df38c18b17e0a98f5f9fc4db83ddbc30e469f407ae46b2bd33da2f2",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank60.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank61.jsonl",
+      "bytes": 11275,
+      "sha256": "b47514bdaaf59e3d17a9fa73075a9cefda325d9565cc8ef09abdfac2afbc67c5",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank61.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank62.jsonl",
+      "bytes": 11271,
+      "sha256": "906849e5e7a69a0d57f1be2188cc5fb5c404c9aafeaf506581286a76c9085559",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank62.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank63.jsonl",
+      "bytes": 11274,
+      "sha256": "61d4c4c708e5c86085a61021b8fb20593a699f1cb92ee85d1a2a110ac0c8fc9e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high-memory/rank63.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high.log",
+      "bytes": 379802,
+      "sha256": "3510e03149386d4a4694abcd195ab677455fecef869d8c6b13547c64e56a4ea0",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-high.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank00.jsonl",
+      "bytes": 9996,
+      "sha256": "d83378b08f14b0cc4dbae8cbc06e35266645d1203931f6c688a2d305c2d10fc1",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank00.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank01.jsonl",
+      "bytes": 9992,
+      "sha256": "fb10cdeeb9688cc70732053518e6eb9d7d32dde797a49627a722647dd6b18442",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank01.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank02.jsonl",
+      "bytes": 9994,
+      "sha256": "040c3f23b27783683394e25e89abf337782dbb46711ce8b015b60ff44adb1ebd",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank02.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank03.jsonl",
+      "bytes": 9997,
+      "sha256": "21dfd637bfe9bc9f23bd9b9ace159a330a3383bfb416be122913dd184814a05c",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank03.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank04.jsonl",
+      "bytes": 9991,
+      "sha256": "125131a3c51b8d12eb4bc8cbb7c9e2f29315afac0e984111158419116a3f0574",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank04.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank05.jsonl",
+      "bytes": 9991,
+      "sha256": "de3d611e83d71882809f67a45ca488bc62591db444b560b43bc3c0c9dfed9902",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank05.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank06.jsonl",
+      "bytes": 9993,
+      "sha256": "d20b71d5a6a4001e7be277e27df4edd84bddffe178ceb12461d3e4b0a047e91e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank06.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank07.jsonl",
+      "bytes": 9997,
+      "sha256": "014ff8a372ceb7ac194ad84f80775839759d59a5e9c8b0df6bc0291a33428c70",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank07.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank08.jsonl",
+      "bytes": 9992,
+      "sha256": "a22e2ba6a432f6d3b77716be8af6ec70442c0f8dc655e994793b1b99d8de8f0f",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank08.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank09.jsonl",
+      "bytes": 9992,
+      "sha256": "521c83ed2338afc75fff59df07c7709fe9c832d24b172bc9be1a683430964f8e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank09.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank10.jsonl",
+      "bytes": 10061,
+      "sha256": "d01dfd21c7ec32b301394bfcec0f354e7fd104d636f771ef51614d0091e4f2c6",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank10.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank11.jsonl",
+      "bytes": 10059,
+      "sha256": "1d489996b8c2d8fae463c87340a4a3a59367cc11459f68273768669648f13bd7",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank11.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank12.jsonl",
+      "bytes": 10059,
+      "sha256": "a12c2d8e6ec71bfda051a5c745258281632fdc895347b19383ed293c137fd625",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank12.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank13.jsonl",
+      "bytes": 10063,
+      "sha256": "65a5ea700f27ae7567f1448d41e2d9c6f372747b6a148fd5d82f9ab6219d97fa",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank13.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank14.jsonl",
+      "bytes": 10061,
+      "sha256": "b494260891c393369aa142338af5554a8b0f586dce0b6ebf55b2210832eb2f9e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank14.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank15.jsonl",
+      "bytes": 10063,
+      "sha256": "af5c3ac3f20d9e3b40e4ccecf01dd2bc1f88165b8e73eadb0a320d85a765c88a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank15.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank16.jsonl",
+      "bytes": 10066,
+      "sha256": "4ab3cab4a66e5f96256c3a974f0f51b300004fc3368f073cd743a5331861d68d",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank16.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank17.jsonl",
+      "bytes": 10059,
+      "sha256": "4de399102f96fbb5bbde468a776afdc262a45129a6e86ea98bc702d1f3aa6bca",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank17.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank18.jsonl",
+      "bytes": 10059,
+      "sha256": "8b7e390d6258cddd16ceb8358e84940fa82b8fc466f474c0c3ec6d448ce57748",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank18.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank19.jsonl",
+      "bytes": 10059,
+      "sha256": "c827e81ec5d127ca5fd894c31223f4549e56a9d8e68134e931297215cad0127f",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank19.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank20.jsonl",
+      "bytes": 10054,
+      "sha256": "95dc6910f04aa0482c580cd1c02e8118182864ac5edecff8a8dbdc479407105c",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank20.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank21.jsonl",
+      "bytes": 10058,
+      "sha256": "a741ef9fd7f8d59b8d8d8e2e5957643422ecf5b45946859c7b96d1b2716fa636",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank21.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank22.jsonl",
+      "bytes": 10058,
+      "sha256": "c8aff5af448e8f8ca83c9cba38278ee00141d311b46590c8a7ce1f94a2c0315b",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank22.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank23.jsonl",
+      "bytes": 10065,
+      "sha256": "82b20ca7c3996820613d2d7ee83a57b8a222985f198c8e1724a88101d5ce7c46",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank23.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank24.jsonl",
+      "bytes": 10059,
+      "sha256": "179b910fee86ac6c82f0d4d6c2dd6add6b3cf670dff16a52ac813a7b9dd754d6",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank24.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank25.jsonl",
+      "bytes": 10062,
+      "sha256": "0360f9da96d21df6ad696a0f23503f3ccb1ed2868da2bae0a517826b71f70273",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank25.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank26.jsonl",
+      "bytes": 10060,
+      "sha256": "40ab0d19e525993fd58557e0b3fcd8e5600642a38f3d25521e0802bd41ae3e36",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank26.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank27.jsonl",
+      "bytes": 10061,
+      "sha256": "e8943662f8ab829af63922b2baae27c5003aefe79f2d3e21c88620034fcd7839",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank27.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank28.jsonl",
+      "bytes": 10059,
+      "sha256": "11b6bd3504d05a1d42ea3902fa2d1a152b67937e5462af742763291d3a0fc017",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank28.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank29.jsonl",
+      "bytes": 10060,
+      "sha256": "bd5c9e3afc5ff23ac73d75a843972cdfa79847f7c4d4da487d0d0accb4b9bdc3",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank29.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank30.jsonl",
+      "bytes": 10059,
+      "sha256": "e704d665761d77984e1c72032139d0f09fa0db76eb2f2bc45f5588a2e9ec61b9",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank30.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank31.jsonl",
+      "bytes": 10060,
+      "sha256": "8772bfc876da1228ba038d0dc07dc94370c814f5fc6cd29fb7fdec1dd60ecd9d",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank31.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank32.jsonl",
+      "bytes": 10061,
+      "sha256": "d2459395c52a7a27787c0b13127913b30a5a37586828cc8ab51218a821b408dd",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank32.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank33.jsonl",
+      "bytes": 10064,
+      "sha256": "2c6eae7ada1a4fda3a95bb6255e04dd0bc970bed57ce6f14be4a13f7f5009afc",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank33.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank34.jsonl",
+      "bytes": 10059,
+      "sha256": "0478799a952fba377d5fffbf5f1d7e3e7d75ff79fc61b1ab81f99c34f96088ee",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank34.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank35.jsonl",
+      "bytes": 10061,
+      "sha256": "64923f43e7124567ff7383eb1ef5c39271a5fb298cdc8e68d5d08206ca5d1030",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank35.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank36.jsonl",
+      "bytes": 10062,
+      "sha256": "3d386c214f15aef5f215a4f745c7c6fc40b012c2ccc5f075d7b7784eb7a0a4b5",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank36.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank37.jsonl",
+      "bytes": 10058,
+      "sha256": "4f2696104b6a5c44617418af1cefc4f7140b43ec9680ede72087e425bf033a0e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank37.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank38.jsonl",
+      "bytes": 10064,
+      "sha256": "afac7c8e25e91409557809838feecfc7758fe1effbf5402dcdc4e26a716334cc",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank38.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank39.jsonl",
+      "bytes": 10062,
+      "sha256": "65594c622329a5dad629475dbf69e85ec5707e5d4d613abbf34cd7ad1e9cb288",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank39.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank40.jsonl",
+      "bytes": 10063,
+      "sha256": "c83bf1877a9c41834c81aa2566dd22f567dea6c3e75c598b59c8df599d9ae575",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank40.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank41.jsonl",
+      "bytes": 10063,
+      "sha256": "4117a0bf49a17bf73574c4821dc96486339e21831b8ae256ce2903f89e2e5cae",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank41.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank42.jsonl",
+      "bytes": 10063,
+      "sha256": "ba63533b229248688c4a65eb908d65d8af61458e93ae757b1c4bb94c19c629bd",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank42.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank43.jsonl",
+      "bytes": 10060,
+      "sha256": "ad1dea4cc378dd762b7f382db515d2a16c5fb40d7e1f9666e19063af8e0a8894",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank43.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank44.jsonl",
+      "bytes": 10060,
+      "sha256": "bed2c75b1aa783b5df33f3dead848520061db23f328f90138606166a7aa9d2e4",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank44.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank45.jsonl",
+      "bytes": 10061,
+      "sha256": "192e3642ebdb7cfca157a847b7380c878aed87a97c1431365293b7fe234a1197",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank45.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank46.jsonl",
+      "bytes": 10055,
+      "sha256": "81b53606028348e265c99ea4872664526090123675eef97e880ce5d03f62feda",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank46.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank47.jsonl",
+      "bytes": 10052,
+      "sha256": "25c273660f922d5af650f8a0253ed6e7c64042434419020d4edf64e6336a964c",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank47.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank48.jsonl",
+      "bytes": 10064,
+      "sha256": "a2297ca4bd6ec70e2eae46c28ab1242ccc3bcbcf28af1f986f2ce58dcc2eed2e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank48.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank49.jsonl",
+      "bytes": 10059,
+      "sha256": "bb7974e536a39d4dc369b5b1fdc60c32c6d5c1dca0c9b173d60f6cd8cd0d4baa",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank49.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank50.jsonl",
+      "bytes": 10060,
+      "sha256": "65e2ba0602b2665128dc542ccb4db8a1f91d876a72e9fcc8710fa5ddae39bfe7",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank50.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank51.jsonl",
+      "bytes": 10060,
+      "sha256": "492368c8a0494b190e1deabe3ee9b301c04a1f836d4c416943b8c111f4db29f6",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank51.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank52.jsonl",
+      "bytes": 10063,
+      "sha256": "74afda2ef880bf69525f06085d2a8cbb37d9309cbf20fb260a6a8e6d29d24917",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank52.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank53.jsonl",
+      "bytes": 10060,
+      "sha256": "f0e2d92bf1aac56b7d1f91e7eb715f268b5329253f45f9325100b2aa254d0c47",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank53.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank54.jsonl",
+      "bytes": 10067,
+      "sha256": "475b3d1b6a9f085232b08468f788c3913363803ce9b39203ce3acc0dff7b2294",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank54.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank55.jsonl",
+      "bytes": 10066,
+      "sha256": "6904a4571f894518a7172ca5d0ec1b84213e7b3060aa0905b63907def105322f",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank55.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank56.jsonl",
+      "bytes": 10058,
+      "sha256": "3afa999cc76004bc987f431b6e572acd36dee53a898e54716061d1abc97a32dd",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank56.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank57.jsonl",
+      "bytes": 10058,
+      "sha256": "b89e08aff42138f0c7dfb2b44871c9f3a11e153ca3b5ae22848d73d7d0a41839",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank57.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank58.jsonl",
+      "bytes": 10063,
+      "sha256": "ad926ca35b06a4cd97863d37a6b091f3072204d6b9662c81ee11326d0fce1cd4",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank58.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank59.jsonl",
+      "bytes": 10059,
+      "sha256": "69b5cc0ef582a999a7e17e61afacf2242779d576f0872bdfdef12c11b1f673fa",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank59.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank60.jsonl",
+      "bytes": 10062,
+      "sha256": "ebe0ef8e815ad1738ceb7e8f2bbc078fe8a6a3593e201f40a2f7d6cf264f65ec",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank60.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank61.jsonl",
+      "bytes": 10061,
+      "sha256": "9f349a82787be9b434831e61b3a5cc7f49f0be9c8bf54a3230b4c403b8c3cf6f",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank61.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank62.jsonl",
+      "bytes": 10063,
+      "sha256": "2f5bba6f6f21609f08d7872445f6607f9a032a6ced3714ab2f907ae809beea47",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank62.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank63.jsonl",
+      "bytes": 10060,
+      "sha256": "e3dbc2ce2dcfe8775f075e13ca4e1e52c31f7e136461fc01f1e91c18fe4370be",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-memory/rank63.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-steps.log",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low-steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low.log",
+      "bytes": 403029,
+      "sha256": "5aadb6a13d280b9f66a37cd84a3173380bc1a114dabeb4fb4c0f96fa0de454a8",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/compile-low.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/data-verification.log",
+      "bytes": 666,
+      "sha256": "4361af3081208ce6ef63f8532a0eeee2196ec3a04ac95debc584674bc716aa26",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/executed-control.sh",
+      "bytes": 8078,
+      "sha256": "58b487dcf4766129c44afba8a39dc46a30da6e4f9e31ca764aadbdcc03aa7fb1",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/executed-memory-wrapper.py",
+      "bytes": 2800,
+      "sha256": "6742bfc197187d3537ba7eb33d48e05811c3a14b728de4d601ca3c9022a08a0a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/executed-memory-wrapper.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/executed-native-check.py",
+      "bytes": 4919,
+      "sha256": "96e73731be34ab8e8884e58b9f17d5912d0720b85f2040947b85c2059bc81912",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/executed-native-check.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/executed-probe-check.py",
+      "bytes": 2743,
+      "sha256": "853e0fb48a01c5d1d68af71016cbf1e639fb771fc7b3ebdab6fa404c87140939",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/executed-probe-check.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/experiment-plan.json",
+      "bytes": 89439,
+      "sha256": "cf478df45c3f31a03a9fed9c3d9558a9ed5d71ebc7a604798b8a3d9ce7646945",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/experiment-plan.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/inference.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/native-check.json",
+      "bytes": 2950,
+      "sha256": "45fc9250fe3199d7604a86da004e27c589229a7dc47b03cb3b7eb679c93eff41",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/native-check.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/native-check.log",
+      "bytes": 89305,
+      "sha256": "fa4b21a1e2a82c2bb167be37efb5277b06cbd91666caccf938985ac95db42db2",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/native-check.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/preflight.log",
+      "bytes": 2720,
+      "sha256": "06fae4388627dc3a95fbf780b7b4bc5ca512283c0938a8a930c9640b4fb36571",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/runtime-deps/tiktoken/__init__.py",
+      "bytes": 346,
+      "sha256": "3feb6a819185a05dc4112d0a826f16c92079eda97dd54b0982fb196ffce06f11",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/runtime-deps/tiktoken/__init__.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/runtime-deps/tiktoken/_educational.py",
+      "bytes": 8229,
+      "sha256": "4d414ea7c43dd568eb4ef18a842344cab86dbdaf365257a75df84fcbdcd2ed54",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/runtime-deps/tiktoken/_educational.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 3442848,
+      "sha256": "5f34748b2afcbb453d39a57ed12a53873f3ba4bfe4737f549456bcbdbcafb3fc",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/runtime-deps/tiktoken/core.py",
+      "bytes": 17601,
+      "sha256": "3c136f06b05992855dc329216dfa1fa5b6718cccd3d79f658262de8f871f45f0",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/runtime-deps/tiktoken/core.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/runtime-deps/tiktoken/load.py",
+      "bytes": 5887,
+      "sha256": "43c3cfb29dc48a74e70e0c85bb01cfd96a3de069a98de8778ccab7f72a2836cc",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/runtime-deps/tiktoken/load.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/runtime-deps/tiktoken/model.py",
+      "bytes": 4061,
+      "sha256": "779ee48b1b24b08bfa5444a77558ef9860518fc2eb485180c14095e7166dc519",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/runtime-deps/tiktoken/model.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/runtime-deps/tiktoken/py.typed",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/runtime-deps/tiktoken/py.typed",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/runtime-deps/tiktoken/registry.py",
+      "bytes": 3256,
+      "sha256": "edf92d65b27529c9bcb15c968047c8cbe6717d4bdc5eea4b50d5ca3df486c105",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/runtime-deps/tiktoken/registry.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "bytes": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "bytes": 6669,
+      "sha256": "d7f56e95481c32409b7159ed5e12b15176b82d36b680d17bd66c1350d6b59364",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "bytes": 1577,
+      "sha256": "aa52f6faae4417fa93a76040d1aa37613dc790cec8e63ebdacb478d3ef0ae4c5",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "bytes": 113,
+      "sha256": "a1480a2dc12a7f86f750de7133b0492aeecb253448c1098ffde146e52cc119a4",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "bytes": 1078,
+      "sha256": "418cb499b436128d653d79941333a5437b7be2ea9213dcc2f04d15d5d2c51d86",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "bytes": 22,
+      "sha256": "e781b931c7909ee0fb117be9ee3cc6c430daa40d623b0b21efb8e108df562a47",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/runtime-deps/tiktoken_ext/openai_public.py",
+      "bytes": 5613,
+      "sha256": "954392738e60d0fb6dca1dad80872efc47c8e2733babecbbf0a23970ed66c2cb",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/runtime-deps/tiktoken_ext/openai_public.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/status.json",
+      "bytes": 105,
+      "sha256": "e68e1747cfe1356684ab9522ca85a30c9fca0bbb1008ce801235389e894722ce",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/stop-reason.json",
+      "bytes": 677,
+      "sha256": "d23ada95b52371a6991ab03d53fcf14766b39622dc3aca8ee09468674c1e544a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/stop-reason.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/train.py",
+      "bytes": 513974,
+      "sha256": "25dbbe661724912101dddd40aa73dc1c71088478b58f1ffd2ebdecaf2e2b3622",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/train.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/report.md",
+      "bytes": 12189,
+      "sha256": "ac198533764e2d501f6691ffc8071294fd8535c7bdba0ee2580021da5e50b349",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/report.md",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/campaign.sh",
+      "bytes": 547,
+      "sha256": "0dde0848fde38de075b3678dfce80481eeb4e141d9f88cdf13c929bda15aca75",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/support/campaign.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/catalog_profile.py",
+      "bytes": 3102,
+      "sha256": "e82d5ddddf7b51eccb2011e18c6c3285d2523ba3bc59094556e8378a6d51d846",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/support/catalog_profile.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/check_candidate.py",
+      "bytes": 11479,
+      "sha256": "8248dcb32611205cef29f7c44b2d2978769249158c05ee48c466d6da8812ca5a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/support/check_candidate.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/check_native.py",
+      "bytes": 4919,
+      "sha256": "96e73731be34ab8e8884e58b9f17d5912d0720b85f2040947b85c2059bc81912",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/support/check_native.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/check_probe.py",
+      "bytes": 2743,
+      "sha256": "853e0fb48a01c5d1d68af71016cbf1e639fb771fc7b3ebdab6fa404c87140939",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/support/check_probe.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/evaluate_core.sh",
+      "bytes": 3458,
+      "sha256": "5890643680387ce6dc2602d0f7fcc4980cc31019d2801d4e42d7f3bc86be4d1a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/support/evaluate_core.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/inspect_library.sh",
+      "bytes": 1458,
+      "sha256": "4351ad9ffd949ff67110b5f14b9a6f5a4dadb1d2c4550408d6b0ea11a4338d3c",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/support/inspect_library.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/inspect_profiler.sh",
+      "bytes": 445,
+      "sha256": "24a279dbc97183c9d251a458dc324124ab3b4c6413f285e31696511514c7efcf",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/support/inspect_profiler.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/launch_campaign.py",
+      "bytes": 2072,
+      "sha256": "50b54f30b073f5bb670062fd76288c25b50df2d081ee7e9d2f5f7e85f6c6bcc4",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/support/launch_campaign.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/profile_training.py",
+      "bytes": 8714,
+      "sha256": "bb15a2d3877c3b714e66186504be555a30b7106df264c3210357b9c1c102a7f7",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/support/profile_training.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/read_mlp_pattern.sh",
+      "bytes": 801,
+      "sha256": "3471bb035e36d0e56b87d95dfdc2b215114403f170f3330984be3c685a974f77",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/support/read_mlp_pattern.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/remote.py",
+      "bytes": 5034,
+      "sha256": "ed43ade96ff688a543942c6668b77329b8f083fe5c4694763f64ffdad9afc5b0",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/support/remote.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/render_candidate.py",
+      "bytes": 23245,
+      "sha256": "c64d9494b1b10715d81460e327924d2c060f49466b4701ef35dd3e2f7649cddf",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/support/render_candidate.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/run_control.sh",
+      "bytes": 8078,
+      "sha256": "58b487dcf4766129c44afba8a39dc46a30da6e4f9e31ca764aadbdcc03aa7fb1",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/support/run_control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/trace_bringup_memory.py",
+      "bytes": 2800,
+      "sha256": "6742bfc197187d3537ba7eb33d48e05811c3a14b728de4d601ca3c9022a08a0a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/support/trace_bringup_memory.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/verify_corpus.py",
+      "bytes": 2618,
+      "sha256": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/support/verify_corpus.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/wait_slot.py",
+      "bytes": 2615,
+      "sha256": "eb13fe1e09451260af37f08e0409c25361d6974179c2df2d7c468782569e7a9e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/support/wait_slot.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/train.py",
+      "bytes": 513974,
+      "sha256": "25dbbe661724912101dddd40aa73dc1c71088478b58f1ffd2ebdecaf2e2b3622",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs/60-depth-grow/train.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs.jsonl",
+      "bytes": 281068,
+      "sha256": "79948751135ca0ce9c64f44ddd4796cfea86ec6623d6c2f448b7c4d0a4a31719",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-06/server-records/autoresearch/runs.jsonl",
+      "verified": true
+    }
+  ],
+  "server_copies_retained": true,
+  "ui_verification": "pending",
+  "reconciliation": "Divergent report/config/derived metrics and server ledger preserved in per-attempt server-records; local canonical records are updated from verified outputs."
+}

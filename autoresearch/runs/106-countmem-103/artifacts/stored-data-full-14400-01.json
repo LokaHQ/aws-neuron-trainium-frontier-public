@@ -1,0 +1,71 @@
+{
+ "checkpoint": "autoresearch/runs/106-countmem-103/out/full/full-14400-01/final.pt",
+ "file_bytes": 72962675002,
+ "payload_keys": [
+  "model_state",
+  "model_config",
+  "meta"
+ ],
+ "tensors": 139,
+ "storages": 139,
+ "irregular_storages": [],
+ "parameter_bytes": 72022498604,
+ "buffer_bytes": 940131072,
+ "buffers": {
+  "hostmem_canon_ids": 131072,
+  "countmem.0.table": 340000000,
+  "countmem.1.table": 84000000,
+  "countmem.2.table": 516000000
+ },
+ "other_bytes": 45326,
+ "non_parameter_bytes": 940176398,
+ "allowance_bytes": 1073741824,
+ "headroom_bytes": 133565426,
+ "fits": true,
+ "meta": {
+  "step": 18206,
+  "total_train_tokens": 19090374656,
+  "budget_elapsed_before_save": 14173.736364108045,
+  "world_size": 64,
+  "late_ema_samples": 154,
+  "hostmem_updates": 18206,
+  "count_compaction": {
+   "orders": [
+    6,
+    8,
+    12
+   ],
+   "slots": [
+    85000000,
+    21000000,
+    129000000
+   ],
+   "min_counts": [
+    3,
+    4,
+    2
+   ],
+   "scanned": [
+    225307173,
+    22208302,
+    778752447
+   ],
+   "kept": [
+    84994884,
+    18579043,
+    129000000
+   ],
+   "dropped": [
+    140312289,
+    3629259,
+    649752447
+   ],
+   "pruned": [
+    0,
+    65393152,
+    52742906
+   ],
+   "seconds": 26.9
+  }
+ }
+}

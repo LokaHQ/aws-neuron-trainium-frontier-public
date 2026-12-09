@@ -1,0 +1,28 @@
+{
+  "bundle_url": "https://karpathy-public.s3.us-west-2.amazonaws.com/eval_bundle.zip",
+  "bundle_sha256": "90a7c19e28ee7a52b4f6e1f87658deb9fde7f63deba2379045bdb1fe9ea5d200",
+  "repository_bundle_pin": {
+    "schema_version": 1,
+    "url": "https://karpathy-public.s3.us-west-2.amazonaws.com/eval_bundle.zip",
+    "sha256": "90a7c19e28ee7a52b4f6e1f87658deb9fde7f63deba2379045bdb1fe9ea5d200",
+    "archive_bytes": 26060410,
+    "task_count": 22,
+    "nanochat_commit": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+    "source_reference": "https://github.com/karpathy/nanochat/blob/92d63d4e8bb4df75c3b71618f31ddde2378b2bcd/scripts/base_eval.py#L39",
+    "organizer_clarification": "Official-channel clarification supplied in the conversation on 2026-10-10 identifies the standard nanochat CORE bundle.",
+    "checksum_origin": "Computed locally from the HTTPS-downloaded upstream archive; independently published competition SHA256 remains unavailable.",
+    "organizer_published_sha256": null,
+    "verified_at_utc": "2026-10-10T12:30:09.412000+00:00"
+  },
+  "world_size": 64,
+  "lnc": 2,
+  "timeout_seconds": 3600,
+  "setup_timeout_seconds": 3600,
+  "total_wall_limit_seconds": 7500,
+  "sources": {
+    "core_eval/score.py": "ef1cd0f757af14e084f3e22bffaa37346ed507fda73bfcf0960d4dc89923841d",
+    "core_eval/evaluator.py": "7c86e2c9c399c9d3a930c6b809fff7ae2a9735b44d85624e4b11a4e07d71c105",
+    "autoresearch/runs/153-qapack-152/out/full/full-14400-f2b-20261103-01-01/source/inference.py": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+    "autoresearch/runs/153-qapack-152/out/full/full-14400-f2b-20261103-01-01/source/train.py": "c061135f70a248e9a0b7718433cd4acfc4d0febc2dbe656c7fb6e86191cf8d83"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "run_id": "92-engram-unet-87",
+  "imported_at_utc": "2026-11-01T01:52:23.398269+00:00",
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "attempts": [
+    {
+      "attempt_id": "full-14400-01",
+      "stage": "full",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-23T13:17:29.204191+00:00"
+      },
+      "source_sha256": "0eb640c3eb530e37b1b09cb228866b3875c2622d6b2c0a9a401b09b09767fe7f",
+      "step_boundaries": 18220,
+      "training_started_at_utc": "2026-10-23T08:52:46Z",
+      "training_finished_at_utc": "2026-10-23T12:59:33Z",
+      "results": {
+        "val_bpb": 0.7152222220988067,
+        "core": 0.2998467201860993
+      },
+      "validation": {
+        "both_pinned_scorers_verified": true,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {
+        "hostmem": "8 x 67108864x64 host tables (34359.7M parameters), 18220 updates",
+        "late_ema": "samples=173 start_fraction=0.9 half_life_fraction=0.02 period=10 blend=0.65",
+        "checkpoint_path": "autoresearch/runs/92-engram-unet-87/out/full/full-14400-01/final.pt",
+        "training_seconds": "14311.2",
+        "budget_seconds": "14400",
+        "target_steps": "1000000",
+        "max_train_seconds": "14400",
+        "startup_allowance_est": "423.4",
+        "charged_seconds_est": "14377.9",
+        "over_budget": "False",
+        "total_seconds": "14682.6",
+        "num_steps": "18220",
+        "world_size": "64",
+        "lnc": "2",
+        "seq_len": "1024",
+        "xsa_last_n": "3",
+        "bigram_vocab_dim": "3072x128",
+        "ngram_tables": "2 hashed bigram tables on layers 0-2",
+        "compiled": "False"
+      },
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/92-engram-unet-87/out/full/full-14400-01/preflight.log",
+          "local_path": "autoresearch/runs/92-engram-unet-87/out/full/full-14400-01/preflight.log",
+          "bytes": 3442,
+          "sha256": "b5df8a595a24a2cbf355171af0a1632898f8df897614b87e735166d775a9f8ea"
+        },
+        {
+          "path": "autoresearch/runs/92-engram-unet-87/out/full/full-14400-01/core-provenance.json",
+          "local_path": "autoresearch/runs/92-engram-unet-87/out/full/full-14400-01/core-provenance.json",
+          "bytes": 1519,
+          "sha256": "bc8ba08e610032f19872157d3a845322295b2d3967ee1a743a3c2a30adad85db"
+        },
+        {
+          "path": "autoresearch/runs/92-engram-unet-87/out/full/full-14400-01/train.log",
+          "local_path": "autoresearch/runs/92-engram-unet-87/out/full/full-14400-01/train.log",
+          "bytes": 916293,
+          "sha256": "9fa0bbb200ec5c6f4305860ef2594f543d12589a50ce162eeb8fbe118f49b950"
+        },
+        {
+          "path": "autoresearch/runs/92-engram-unet-87/out/full/full-14400-01/core.json",
+          "local_path": "autoresearch/runs/92-engram-unet-87/out/full/full-14400-01/core.json",
+          "bytes": 2044,
+          "sha256": "0247d9c71479a863784848316d3e884449cb04bf9088df60b3f1bf3465f2637f"
+        },
+        {
+          "path": "autoresearch/runs/92-engram-unet-87/out/full/full-14400-01/status.json",
+          "local_path": "autoresearch/runs/92-engram-unet-87/out/full/full-14400-01/status.json",
+          "bytes": 101,
+          "sha256": "3a0ba5ce696654f21d1c0bfa56a6404c170cc404fdeb49b677d84579484e7100"
+        },
+        {
+          "path": "autoresearch/runs/92-engram-unet-87/out/full/full-14400-01/executed-control.sh",
+          "local_path": "autoresearch/runs/92-engram-unet-87/out/full/full-14400-01/executed-control.sh",
+          "bytes": 7580,
+          "sha256": "2c765e728e28d4c59f093d3e7a57a4029cb48c728cff4ba2c2fb0838fff53f1b"
+        },
+        {
+          "path": "autoresearch/runs/92-engram-unet-87/out/full/full-14400-01/core-status.json",
+          "local_path": "autoresearch/runs/92-engram-unet-87/out/full/full-14400-01/core-status.json",
+          "bytes": 101,
+          "sha256": "62c524e928117a0b0c08308ec8d8961b5a9fcc10fd9eb6aff55eaba459fe7d4d"
+        },
+        {
+          "path": "autoresearch/runs/92-engram-unet-87/out/full/full-14400-01/eval-public.log",
+          "local_path": "autoresearch/runs/92-engram-unet-87/out/full/full-14400-01/eval-public.log",
+          "bytes": 2320,
+          "sha256": "8abc2b93ebce1b7fd68945da2a077c0000d5451e9dd17916cddbef968ed63d48"
+        },
+        {
+          "path": "autoresearch/runs/92-engram-unet-87/out/full/full-14400-01/steps.log",
+          "local_path": "autoresearch/runs/92-engram-unet-87/out/full/full-14400-01/steps.log",
+          "bytes": 98210,
+          "sha256": "2eb03c51f6d8c8a0f899ac30d87c5ec74dad6b8d1ef3db4d3568e3d37f9bc93c"
+        }
+      ]
+    }
+  ],
+  "canonical_source_sha256": "0eb640c3eb530e37b1b09cb228866b3875c2622d6b2c0a9a401b09b09767fe7f",
+  "selection_rule": "Latest finished complete paired pinned-scorer attempt per budget; incomplete and seed43 attempts are retained without selection.",
+  "execution": "No training or evaluation was launched during this handoff."
+}

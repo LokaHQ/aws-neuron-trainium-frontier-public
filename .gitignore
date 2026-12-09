@@ -1,0 +1,120 @@
+# Ignore the `build/` directory in the package root.
+/build
+
+# Generated training/eval output (regenerable checkpoints, ~228M each)
+out
+out_*/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Local uv dev environment (see pyproject.toml) — not used on Trainium instances
+.venv/
+
+# Per-machine skill config (e.g. .claude/nki-dev-suite.local.md, an optional NKI venv
+# path fallback read by the neuron-nki-debugging/profiling skills) — personal, never
+# shared via git.
+.claude/*.local.md
+
+# Runtime data/tokenizer caches (Round 2 defaults to ~/.cache/neuron_competition_r2;
+# keep overrides inside the repository out of Git too).
+.cache/
+data/
+*.parquet
+
+# CDK
+infra/cdk.out/
+infra/.venv/
+infra/cdk.context.json
+infra/node_modules/
+
+# Editor / OS cruft
+.DS_Store
+*.swp
+
+# Local secrets (SSH keys, credentials) — never commit. *.pem is also ignored
+# globally as defense-in-depth, wherever it ends up.
+.secrets/
+*.pem
+# Per-attempt large evidence; retain metadata/hashes and archive before cleanup.
+autoresearch/runs/**/*.log
+autoresearch/runs/**/profiles/
+autoresearch/**/.run.lock
+autoresearch/.ledger.lock
+autoresearch/run.log
+
+# Archived campaigns keep metadata, sources and scores; per-run logs and locks are
+# the same regenerable evidence the live paths above exclude.
+autoresearch-archive/**/runs/**/*.log
+autoresearch-archive/**/runs/**/profiles/
+autoresearch-archive/**/.run.lock
+autoresearch-archive/**/.ledger.lock
+autoresearch-archive/**/run.log
+
+# neuronx-cc drops this wherever it is invoked, including a bare `--help`.
+log-neuron-cc.txt
+
+# Generated precision-probe arms: reproduce with autoresearch/probes/precision/make_arms.py
+autoresearch/probes/precision/x_*.py
+
+# Equivalence-probe scratch tensors: hundreds of MB, regenerable, referenced by no record.
+autoresearch/runs/*/_eq_*.pt
+
+# Large matched-step diagnostics remain on the device; track JSON comparisons.
+matched-step*-rank*.pt
+
+# Model checkpoints never belong in git (GitHub rejects files over 100 MB; a 456 MB
+# step-audit checkpoint blocked a push on 2026-10-01).
+autoresearch/runs/**/*.pt
+
+# Immutable experiment archives may contain locally recovered checkpoints.
+autoresearch-archive/**/*.pt
+autoresearch-archive/**/*.pt.partial
+
+# Temporary Phase 1 graph campaign: retain compact evidence, keep large artifacts local.
+autoresearch-temp-graph/runs/**/out/
+autoresearch-temp-graph/.run.lock
+autoresearch-temp-graph/campaign.log
+
+# Bounded FSDP/NKI follow-up: large device evidence stays on server.
+autoresearch-fsdp-nki/runs/**/out/
+autoresearch-fsdp-nki/.run.lock
+autoresearch-fsdp-nki/campaign.log
+
+# Finite Anvil + loop server outputs
+autoresearch-anvil-loop/runs/*/out/
+autoresearch-anvil-loop/.run.lock
+
+# Authorized source-identical Anvil/loop retry artifacts remain on the server.
+autoresearch-anvil-loop-retry/runs/*/out/
+autoresearch-anvil-loop-retry/.run.lock
+
+# Finite original Anvil/FSDP native artifacts remain on the server.
+autoresearch-anvil-fsdp/runs/*/out/
+autoresearch-anvil-fsdp/.run.lock
+
+# Local Flywheel UI dependencies and compiled assets.
+autoresearch/ui/node_modules/
+autoresearch/ui/dist/
+
+# Managed nested agent checkouts have their own Git history.
+.claude/worktrees/
+
+# Repository-local scratch and machine credentials.
+/tmp/
+.env
+.env.local
+.env.*.local
+.aws/
+*.key
+
+# Local presentation reviews and raw collaboration captures are not research evidence.
+autoresearch/runs/**/artifacts/*-ui.png
+autoresearch/runs/**/artifacts/local-ui*
+autoresearch/runs/**/artifacts/ui-*.png
+autoresearch/runs/**/artifacts/ui-*.json
+autoresearch/runs/**/artifacts/*screenshot*
+autoresearch/runs/**/artifacts/coordination-tail.txt

@@ -1,0 +1,67 @@
+{
+  "checked_at_utc": "2026-10-11T16:05:42.608526+00:00",
+  "scope": "CPU only; no Neuron device, NKI kernel or compiled island executed",
+  "source": {
+    "unchanged_definitions": [
+      "AnvilAdamW",
+      "make_gradient_sync",
+      "_SoftcapCE",
+      "LateGroupEMA",
+      "load_for_eval",
+      "install_compiled_islands",
+      "_head_gemm",
+      "lr_multiplier",
+      "anvil_momentum",
+      "save_checkpoint"
+    ],
+    "inference_identical_to_parent": true,
+    "parent_train_sha256": "0615588fe0b43a7baaad9f4c6dff0152111951b22137d5e1b6a035e4dc8d84d2",
+    "train_sha256": "859c18f691a4718bac807dcedca3d3ddc4a036ce1ec99d97eaa1cf7a52fe6f41",
+    "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+  },
+  "builder": {
+    "rank0_offsets_distinct": 21,
+    "rank37_offsets_distinct": 21,
+    "rank63_offsets_distinct": 21,
+    "passed": true
+  },
+  "rows_gradient": {
+    "passed": true,
+    "max_abs_diff": 0.0
+  },
+  "model": {
+    "passed": true,
+    "sampled_vs_restricted_loss_abs": 0.0,
+    "worst_grad_rel_l2": 6.027259047414191e-06,
+    "parent_identity_when_off": "exact loss and gradients"
+  },
+  "gate_reference": {
+    "passed": true,
+    "clean": {
+      "loss_abs": 3.113213926653202e-07,
+      "dx_rel_l2": 4.44543315217492e-07,
+      "dw_rel_l2": 3.055457675580541e-07
+    },
+    "shifted_targets": {
+      "loss_abs": 0.04926377600047882,
+      "dw_rel_l2": 1.4131504429389183
+    }
+  },
+  "startup_integration": {
+    "pass_record_checks": {
+      "distinct_targets": 249,
+      "loss_device": 10.142828941345215,
+      "loss_reference": 10.14288428571727,
+      "loss_abs": 5.5344372055898816e-05,
+      "dx_rel_l2": 0.002609586874382816,
+      "dw_rel_l2": 0.002608559506070307,
+      "dw_outside_max_abs": 0.0,
+      "all_finite": true
+    },
+    "exclusive_record": true,
+    "corrupted_map_rejected": "AssertionError: target positions must map back to targets",
+    "passed": true,
+    "parameters_unchanged": true,
+    "global_rng_unchanged": true
+  }
+}

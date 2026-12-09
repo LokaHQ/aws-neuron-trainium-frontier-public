@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 1,
+  "ExecutionStartDateTime": "2026-10-15T15:16:23.733Z",
+  "ExecutionElapsedTime": "PT0.084S",
+  "ExecutionEndDateTime": "2026-10-15T15:16:23.733Z",
+  "Status": "Failed",
+  "StatusDetails": "Failed",
+  "StandardOutputContent": "",
+  "StandardErrorContent": "/home/ubuntu/workspace/native_venv/bin/python3: can't open file '/var/snap/amazon-ssm-agent/13349/autoresearch/runs/00-baseline/support/export_control.py': [Errno 2] No such file or directory\nTraceback (most recent call last):\n  File \"<stdin>\", line 11, in <module>\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/home/ubuntu/workspace/native_venv/bin/python3', 'autoresearch/runs/00-baseline/support/export_control.py', '--repo', '/home/ubuntu/aws-neuron-trainium-frontier', '--run-id', '60-depth-grow', '--stage', 'probe', '--attempt', 'probe-600-04', '--destination', '/mnt/frontier-data/frontier-exports/60-depth-grow/probe-600-04']' returned non-zero exit status 2.\nfailed to run commands: exit status 1"
+}

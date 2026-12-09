@@ -1,0 +1,340 @@
+{
+  "run_id": "100-nativelay-backout-99",
+  "attempt_id": "full-14400-01",
+  "recorded_at_utc": "2026-10-25T21:27:04.889138+00:00",
+  "source_sha256": "67b4275f44f7806e64f330bc4b4183b5e36dbb119a9bb0134fd20d2dc2ce401b",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "status": {
+    "phase": "complete",
+    "exit_code": 0,
+    "finished_at_utc": "2026-10-25T20:25:47.297112+00:00"
+  },
+  "public": {
+    "checkpoint_size": {
+      "allowance_bytes": 1073741824,
+      "checkpoint_bytes": 101527374287,
+      "headroom_bytes": 67062641,
+      "non_param_bytes": 1006679183,
+      "param_bytes": 100520695104,
+      "param_count": 99218359632,
+      "within_cap": true
+    },
+    "eval_over_timeout": false,
+    "eval_seconds": 247.50544757099124,
+    "eval_timeout": 1200,
+    "num_bytes": 9850713,
+    "num_tokens": 2097152,
+    "total_nats": 5055841.0,
+    "val_bpb": 0.7404577453655484
+  },
+  "core": {
+    "centered_results": {
+      "agi_eval_lsat_ar": 0.04347826086956521,
+      "arc_challenge": 0.1717861205915813,
+      "arc_easy": 0.5909090909090909,
+      "bigbench_cs_algorithms": 0.41893939393939394,
+      "bigbench_dyck_languages": 0.097,
+      "bigbench_language_identification": 0.16897689768976898,
+      "bigbench_operators": 0.16666666666666666,
+      "bigbench_qa_wikidata": 0.5201023571674622,
+      "bigbench_repeat_copy_logic": 0.0,
+      "boolq": -0.09206502494769035,
+      "commonsense_qa": 0.04176904176904174,
+      "copa": 0.24,
+      "coqa": 0.30865589377427033,
+      "hellaswag": 0.3718382792272455,
+      "hellaswag_zeroshot": 0.3735643630086967,
+      "jeopardy": 0.10250354274917337,
+      "lambada_openai": 0.4356685425965457,
+      "openbook_qa": 0.144,
+      "piqa": 0.49075081610446136,
+      "squad": 0.3802270577105014,
+      "winograd": 0.3553113553113554,
+      "winogrande": 0.1333859510655091
+    },
+    "compile_seconds": 79.1333922049962,
+    "core_metric": 0.24833948210012,
+    "eval_seconds": 664.541902935016,
+    "results": {
+      "agi_eval_lsat_ar": 0.23478260869565218,
+      "arc_challenge": 0.378839590443686,
+      "arc_easy": 0.6931818181818182,
+      "bigbench_cs_algorithms": 0.41893939393939394,
+      "bigbench_dyck_languages": 0.097,
+      "bigbench_language_identification": 0.2446,
+      "bigbench_operators": 0.16666666666666666,
+      "bigbench_qa_wikidata": 0.5201023571674622,
+      "bigbench_repeat_copy_logic": 0.0,
+      "boolq": 0.5850152905198777,
+      "commonsense_qa": 0.2334152334152334,
+      "copa": 0.62,
+      "coqa": 0.30865589377427033,
+      "hellaswag": 0.5288787094204341,
+      "hellaswag_zeroshot": 0.5301732722565226,
+      "jeopardy": 0.10250354274917337,
+      "lambada_openai": 0.4356685425965457,
+      "openbook_qa": 0.358,
+      "piqa": 0.7453754080522307,
+      "squad": 0.3802270577105014,
+      "winograd": 0.6776556776556777,
+      "winogrande": 0.5666929755327546
+    },
+    "setup_timeout_seconds": 3600,
+    "timeout_seconds": 3600,
+    "wall_seconds": 743.6752951400122,
+    "worker_count": 64,
+    "world_size": 64
+  },
+  "core_provenance": {
+    "bundle_url": "https://karpathy-public.s3.us-west-2.amazonaws.com/eval_bundle.zip",
+    "bundle_sha256": "90a7c19e28ee7a52b4f6e1f87658deb9fde7f63deba2379045bdb1fe9ea5d200",
+    "repository_bundle_pin": {
+      "schema_version": 1,
+      "url": "https://karpathy-public.s3.us-west-2.amazonaws.com/eval_bundle.zip",
+      "sha256": "90a7c19e28ee7a52b4f6e1f87658deb9fde7f63deba2379045bdb1fe9ea5d200",
+      "archive_bytes": 26060410,
+      "task_count": 22,
+      "nanochat_commit": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "source_reference": "https://github.com/karpathy/nanochat/blob/92d63d4e8bb4df75c3b71618f31ddde2378b2bcd/scripts/base_eval.py#L39",
+      "organizer_clarification": "Official-channel clarification supplied in the conversation on 2026-10-10 identifies the standard nanochat CORE bundle.",
+      "checksum_origin": "Computed locally from the HTTPS-downloaded upstream archive; independently published competition SHA256 remains unavailable.",
+      "organizer_published_sha256": null,
+      "verified_at_utc": "2026-10-10T12:30:09.412000+00:00"
+    },
+    "world_size": 64,
+    "lnc": 2,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "total_wall_limit_seconds": 7500,
+    "sources": {
+      "core_eval/score.py": "ef1cd0f757af14e084f3e22bffaa37346ed507fda73bfcf0960d4dc89923841d",
+      "core_eval/evaluator.py": "7c86e2c9c399c9d3a930c6b809fff7ae2a9735b44d85624e4b11a4e07d71c105",
+      "autoresearch/runs/100-nativelay-backout-99/inference.py": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "completed_updates": 26806,
+  "total_tokens": 28108128256,
+  "training_summary": {
+    "hostmem": "8 x 67108864x64 host tables (34359.7M parameters), 0 count heads, 26806 updates",
+    "late_ema": "samples=211 start_fraction=0.9 half_life_fraction=0.02 period=10 blend=0.65",
+    "checkpoint_path": "autoresearch/runs/100-nativelay-backout-99/out/full/full-14400-01/final.pt",
+    "training_seconds": "14054.7",
+    "budget_seconds": "14400",
+    "target_steps": "1000000",
+    "max_train_seconds": "14400",
+    "startup_allowance_est": "225.3",
+    "charged_seconds_est": "14248.5",
+    "over_budget": "False",
+    "total_seconds": "14417.4",
+    "num_steps": "26806",
+    "world_size": "64",
+    "lnc": "2",
+    "seq_len": "1024",
+    "xsa_last_n": "3",
+    "bigram_vocab_dim": "3072x128",
+    "ngram_tables": "2 hashed bigram tables on layers 0-2",
+    "compiled": "False"
+  },
+  "last_health_line": "health step 26800 | s0 -0.732..3.41 | s1 -1.91..4.61 | raw norm 0.388..4.66 | gain max 13 | gate c -20.8..12 d -18..9.13 | skip w 4.78 1.13 0.45 1.27 1.20 0.37 0.08 0.02 -0.00 | backout -0.6231 | om gain 0.834 0.853 0.728 0.748",
+  "evidence_manifest": "runs/100-nativelay-backout-99/artifacts/full-14400-01-evidence-20261025.json",
+  "comparison": {
+    "local_run99": {
+      "val_bpb": 0.7175877778002506,
+      "core": 0.3028341130312975
+    },
+    "local_run100": {
+      "val_bpb": 0.7404577453655484,
+      "core": 0.24833948210012
+    },
+    "local_delta": {
+      "val_bpb": 0.0228699675652978,
+      "core": -0.054494630931177485
+    },
+    "official_run99": {
+      "val_bpb": 0.718168185798617,
+      "core": 0.2924029087249677
+    },
+    "official_run100": {
+      "val_bpb": 0.7351616692938954,
+      "core": 0.25085650394192743
+    },
+    "official_delta": {
+      "val_bpb": 0.016993483495278405,
+      "core": -0.04154640478304028
+    },
+    "local_19_task_mean": {
+      "excluded_tasks": [
+        "bigbench_dyck_languages",
+        "boolq",
+        "commonsense_qa"
+      ],
+      "run99": 0.3321424714154674,
+      "run100": 0.28509287312533094
+    },
+    "per_task": {
+      "agi_eval_lsat_ar": {
+        "run99_raw": 0.2782608695652174,
+        "run100_raw": 0.23478260869565218,
+        "raw_delta": -0.043478260869565216,
+        "run99_centered": 0.09782608695652173,
+        "run100_centered": 0.04347826086956521
+      },
+      "arc_challenge": {
+        "run99_raw": 0.4087030716723549,
+        "run100_raw": 0.378839590443686,
+        "raw_delta": -0.029863481228668942,
+        "run99_centered": 0.2116040955631399,
+        "run100_centered": 0.1717861205915813
+      },
+      "arc_easy": {
+        "run99_raw": 0.7133838383838383,
+        "run100_raw": 0.6931818181818182,
+        "raw_delta": -0.02020202020202011,
+        "run99_centered": 0.6178451178451178,
+        "run100_centered": 0.5909090909090909
+      },
+      "bigbench_cs_algorithms": {
+        "run99_raw": 0.4265151515151515,
+        "run100_raw": 0.41893939393939394,
+        "raw_delta": -0.007575757575757569,
+        "run99_centered": 0.4265151515151515,
+        "run100_centered": 0.41893939393939394
+      },
+      "bigbench_dyck_languages": {
+        "run99_raw": 0.219,
+        "run100_raw": 0.097,
+        "raw_delta": -0.122,
+        "run99_centered": 0.219,
+        "run100_centered": 0.097
+      },
+      "bigbench_language_identification": {
+        "run99_raw": 0.2574,
+        "run100_raw": 0.2446,
+        "raw_delta": -0.012800000000000006,
+        "run99_centered": 0.18305830583058308,
+        "run100_centered": 0.16897689768976898
+      },
+      "bigbench_operators": {
+        "run99_raw": 0.18095238095238095,
+        "run100_raw": 0.16666666666666666,
+        "raw_delta": -0.01428571428571429,
+        "run99_centered": 0.18095238095238095,
+        "run100_centered": 0.16666666666666666
+      },
+      "bigbench_qa_wikidata": {
+        "run99_raw": 0.5624231090989616,
+        "run100_raw": 0.5201023571674622,
+        "raw_delta": -0.04232075193149942,
+        "run99_centered": 0.5624231090989616,
+        "run100_centered": 0.5201023571674622
+      },
+      "bigbench_repeat_copy_logic": {
+        "run99_raw": 0.0,
+        "run100_raw": 0.0,
+        "raw_delta": 0.0,
+        "run99_centered": 0.0,
+        "run100_centered": 0.0
+      },
+      "boolq": {
+        "run99_raw": 0.5697247706422018,
+        "run100_raw": 0.5850152905198777,
+        "raw_delta": 0.015290519877675823,
+        "run99_centered": -0.1323032351521004,
+        "run100_centered": -0.09206502494769035
+      },
+      "commonsense_qa": {
+        "run99_raw": 0.411957411957412,
+        "run100_raw": 0.2334152334152334,
+        "raw_delta": -0.17854217854217858,
+        "run99_centered": 0.26494676494676495,
+        "run100_centered": 0.04176904176904174
+      },
+      "copa": {
+        "run99_raw": 0.67,
+        "run100_raw": 0.62,
+        "raw_delta": -0.050000000000000044,
+        "run99_centered": 0.3400000000000001,
+        "run100_centered": 0.24
+      },
+      "coqa": {
+        "run99_raw": 0.3335838657146436,
+        "run100_raw": 0.30865589377427033,
+        "raw_delta": -0.024927971940373272,
+        "run99_centered": 0.3335838657146436,
+        "run100_centered": 0.30865589377427033
+      },
+      "hellaswag": {
+        "run99_raw": 0.589523999203346,
+        "run100_raw": 0.5288787094204341,
+        "raw_delta": -0.06064528978291184,
+        "run99_centered": 0.4526986656044613,
+        "run100_centered": 0.3718382792272455
+      },
+      "hellaswag_zeroshot": {
+        "run99_raw": 0.5861382194781916,
+        "run100_raw": 0.5301732722565226,
+        "raw_delta": -0.055964947221669004,
+        "run99_centered": 0.44818429263758874,
+        "run100_centered": 0.3735643630086967
+      },
+      "jeopardy": {
+        "run99_raw": 0.213982050070855,
+        "run100_raw": 0.10250354274917337,
+        "raw_delta": -0.11147850732168163,
+        "run99_centered": 0.213982050070855,
+        "run100_centered": 0.10250354274917337
+      },
+      "lambada_openai": {
+        "run99_raw": 0.4818552299631283,
+        "run100_raw": 0.4356685425965457,
+        "raw_delta": -0.0461866873665826,
+        "run99_centered": 0.4818552299631283,
+        "run100_centered": 0.4356685425965457
+      },
+      "openbook_qa": {
+        "run99_raw": 0.412,
+        "run100_raw": 0.358,
+        "raw_delta": -0.05399999999999999,
+        "run99_centered": 0.21599999999999997,
+        "run100_centered": 0.144
+      },
+      "piqa": {
+        "run99_raw": 0.7524483133841132,
+        "run100_raw": 0.7453754080522307,
+        "raw_delta": -0.00707290533188254,
+        "run99_centered": 0.5048966267682264,
+        "run100_centered": 0.49075081610446136
+      },
+      "squad": {
+        "run99_raw": 0.44834437086092715,
+        "run100_raw": 0.3802270577105014,
+        "raw_delta": -0.06811731315042574,
+        "run99_centered": 0.44834437086092715,
+        "run100_centered": 0.3802270577105014
+      },
+      "winograd": {
+        "run99_raw": 0.7106227106227107,
+        "run100_raw": 0.6776556776556777,
+        "raw_delta": -0.03296703296703296,
+        "run99_centered": 0.4212454212454213,
+        "run100_centered": 0.3553113553113554
+      },
+      "winogrande": {
+        "run99_raw": 0.584846093133386,
+        "run100_raw": 0.5666929755327546,
+        "raw_delta": -0.01815311760063143,
+        "run99_centered": 0.16969218626677196,
+        "run100_centered": 0.1333859510655091
+      }
+    }
+  },
+  "decision": "reject",
+  "criterion": {
+    "reference": "run99 local full-14400-01",
+    "bpb_delta_max": 0.002,
+    "core_delta_min": 0.003,
+    "bpb_pass": false,
+    "core_pass": false
+  },
+  "checkpoint_handoff": "Pending: final.pt (101,527,374,287 bytes) remains on server. This pull preserves results/logs, not a full checkpoint transfer."
+}

@@ -1,0 +1,87 @@
+"""Dense causal bigram/trigram features; no signed hash or sparse row cache."""
+
+
+def ngram_hashes(token_ids, channel_rows):
+    """Hash original IDs within each row, resetting at every context boundary."""
+    ids = token_ids.to(torch.int32)
+    mod = channel_rows - 1
+    bigram = torch.cat(
+        (
+            torch.full_like(ids[..., :1], mod),
+            ((36313 * ids[..., 1:]) ^ (27191 * ids[..., :-1])) % mod,
+        ),
+        dim=-1,
+    )
+    trigram = (
+        torch.cat(
+            (
+                torch.full_like(ids[..., :2], mod),
+                (
+                    (17351 * ids[..., 2:])
+                    ^ (60961 * ids[..., 1:-1])
+                    ^ (45259 * ids[..., :-2])
+                )
+                % mod,
+            ),
+            dim=-1,
+        )
+        + channel_rows
+    )
+    # Interleave two disjoint channels for one existing dense embedding backward.
+    return torch.stack((bigram, trigram), dim=-1).reshape(ids.shape[0], -1).long()
+
+
+def ngram_project(features, weight, scale):
+    """Use the parent's BF16 projection and scalar rounding policy."""
+    return F.linear(features, weight.to(features.dtype)) * scale.to(features.dtype)
+
+
+class DenseNgramEmbedding(nn.Module):
+    """Two 4096-row channels, 128 features each, injected before input norm."""
+
+    compiled_hashes = None
+    compiled_project = None
+    use_nki_glue = False
+
+    def __init__(self, rows, dim, model_dim):
+        super().__init__()
+        if rows < 512 or rows % 256 or dim != 128:
+            raise ValueError("Dense ngram requires rows divisible by256 and width128")
+        self.channel_rows = rows // 2
+        # Auxiliary construction must not perturb the shared fresh initialization.
+        with torch.random.fork_rng(devices=[]):
+            self.embed = nn.Embedding(rows, dim)
+            self.proj = Linear(2 * dim, model_dim, bias=False)
+        self.scale = nn.Parameter(torch.tensor([0.05], dtype=torch.float32))
+
+    @torch.no_grad()
+    def initialize(self, config):
+        """Zero table and nonzero projection allow the table to learn immediately."""
+        self.embed.weight.zero_()
+        with torch.random.fork_rng(devices=[]):
+            if config.use_ortho_init:
+                torch.nn.init.orthogonal_(self.proj.weight, gain=1.0)
+                self.proj.weight.mul_(1 / math.sqrt(2 * config.n_layer))
+            else:
+                torch.nn.init.uniform_(
+                    self.proj.weight,
+                    -math.sqrt(3 / config.n_embd),
+                    math.sqrt(3 / config.n_embd),
+                )
+        self.scale.fill_(0.05)
+
+    def native_forward(self, token_ids):
+        """Selected hash, existing NKI dense backward and BF16 projection path."""
+        b, t = token_ids.shape
+        hashes = self.compiled_hashes(token_ids)
+        h = _EmbeddingNki.apply(hashes, self.embed.weight).reshape(b, t, -1)
+        return self.compiled_project(h, self.proj.weight, self.scale)
+
+    def forward(self, token_ids):
+        """No target input, retained batch state or history outside this context."""
+        if self.use_nki_glue and token_ids.device.type == "neuron":
+            return self.native_forward(token_ids)
+        b, t = token_ids.shape
+        hashes = ngram_hashes(token_ids, self.channel_rows)
+        h = self.embed(hashes).to(COMPUTE_DTYPE).reshape(b, t, -1)
+        return ngram_project(h, self.proj.weight, self.scale)

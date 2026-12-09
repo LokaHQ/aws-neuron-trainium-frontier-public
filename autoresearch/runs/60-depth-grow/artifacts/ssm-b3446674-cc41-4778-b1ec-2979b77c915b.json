@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 1,
+  "ExecutionStartDateTime": "2026-10-15T15:13:26.503Z",
+  "ExecutionElapsedTime": "PT0.108S",
+  "ExecutionEndDateTime": "2026-10-15T15:13:26.503Z",
+  "Status": "Failed",
+  "StatusDetails": "Failed",
+  "StandardOutputContent": "roots ['Dockerfile.pull', 'setup.py', '.gitignore', 'BUILD.bazel', 'examples', 'install_bazelisk.sh', 'third_party', 'pre-cr', 'conftest.py', '.coveragerc', 'tools', 'CODE_OF_CONDUCT.md', '.bazelversion', '.bazelrc', 'README.md', 'MODULE.bazel', 'WORKSPACE', 'BAZEL_BUILD.md', 'MODULE.bazel.lock', 'build', 'torch_neuronx', 'CONTRIBUTING.md', 'tests', 'prerequisites.sh', '.clang-format', '.python-version', '.pre-commit-config.yaml', 'LICENSE', 'bazel', 'pyproject.toml', 'docs', 'Dockerfile.base-dependencies', 'CMakeLists.txt', 'torch_neuronx.egg-info']\n",
+  "StandardErrorContent": "Traceback (most recent call last):\n  File \"<stdin>\", line 7, in <module>\n  File \"/usr/lib/python3.12/pathlib.py\", line 894, in is_file\n    return S_ISREG(self.stat().st_mode)\n                   ^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 842, in stat\n    return os.stat(self, follow_symlinks=follow_symlinks)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied: '/home/ubuntu/workspace/torch_neuron_eager/build/temp.linux-x86_64-cpython-312/bazel-torch-neuronx'\nError in sys.excepthook:\nTraceback (most recent call last):\n  File \"/usr/lib/python3/dist-packages/apport_python_hook.py\", line 228, in partial_apport_excepthook\n    return apport_excepthook(binary, exc_type, exc_obj, exc_tb)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3/dist-packages/apport_python_hook.py\", line 114, in apport_excepthook\n    report[\"ExecutableTimestamp\"] = str(int(os.stat(binary).st_mtime))\n                                            ^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/var/snap/amazon-ssm-agent/13349/-'\n\nOriginal exception was:\nTraceback (most recent call last):\n  File \"<stdin>\", line 7, in <module>\n  File \"/usr/lib/python3.12/pathlib.py\", line 894, in is_file\n    return S_ISREG(self.stat().st_mode)\n                   ^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 842, in stat\n    return os.stat(self, follow_symlinks=follow_symlinks)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied: '/home/ubuntu/workspace/torch_neuron_eager/build/temp.linux-x86_64-cpython-312/bazel-torch-neuronx'\nfailed to run commands: exit status 1"
+}

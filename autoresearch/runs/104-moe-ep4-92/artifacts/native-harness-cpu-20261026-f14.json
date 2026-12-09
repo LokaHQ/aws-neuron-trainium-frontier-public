@@ -1,0 +1,738 @@
+{
+  "mode": "cpu-dry-run",
+  "world": 4,
+  "timestamp_utc": "2026-10-26T21:28:48.430723+00:00",
+  "torch": "2.14.0+cpu",
+  "source_sha256": "5e0741152eefe70a536916f61ddc6571803676d8f54a8fd6a8c38d66d5ffc8e8",
+  "script_sha256": "f32f33ffd2ba78c94cebc489f6218a5c65366c43c835b739c9f7e3b870bedbe1",
+  "reference35_sha256": "62f034cff7fc14357fb3a8a825a447f5d6cf817163c83d265c4a526454287fc0",
+  "reference88_sha256": "b96e28940afef73a200525187eaa3323d9af5af95817ea9d399cfa89441f8101",
+  "bounds": {
+    "same_kernel": [
+      0.01,
+      0.05
+    ],
+    "unquantized": [
+      0.1,
+      0.15
+    ]
+  },
+  "scope": "synthetic unscored fixtures; no checkpoint, training, scorer or full-model memory measurement",
+  "worker_placement": {
+    "rank": 0,
+    "local_rank": 0,
+    "local_world_size": 4,
+    "visible_cores": null,
+    "visible_core": null,
+    "chip_id_from_arrival": null
+  },
+  "collectives": {
+    "passed": true,
+    "subgroup_reductions": {
+      "ep": {
+        "rank_sum": 6,
+        "world": 4
+      },
+      "replica": {
+        "rank_sum": 0,
+        "world": 1
+      },
+      "world": {
+        "rank_sum": 6,
+        "world": 4
+      }
+    }
+  },
+  "layers": [
+    {
+      "passed": true,
+      "mode": "all_to_all",
+      "shape": [
+        12,
+        8,
+        12,
+        16
+      ],
+      "same_kernel_errors": {
+        "out": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0,
+          "finite": true
+        },
+        "dx": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0,
+          "finite": true
+        },
+        "router": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0,
+          "finite": true
+        },
+        "dw1": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0,
+          "finite": true
+        },
+        "dw2": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0,
+          "finite": true
+        }
+      }
+    },
+    {
+      "passed": true,
+      "mode": "all_gather",
+      "shape": [
+        12,
+        8,
+        12,
+        16
+      ],
+      "same_kernel_errors": {
+        "out": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0,
+          "finite": true
+        },
+        "dx": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0,
+          "finite": true
+        },
+        "router": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0,
+          "finite": true
+        },
+        "dw1": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0,
+          "finite": true
+        },
+        "dw2": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0,
+          "finite": true
+        }
+      }
+    },
+    {
+      "passed": true,
+      "mode": "fused",
+      "shape": [
+        12,
+        8,
+        12,
+        16
+      ],
+      "same_kernel_errors": {
+        "out": {
+          "relative_l2": 1.8567831276787117e-08,
+          "scaled_max": 3.296513040807799e-08,
+          "finite": true
+        },
+        "dx": {
+          "relative_l2": 1.2847571432823682e-08,
+          "scaled_max": 1.523171613735133e-08,
+          "finite": true
+        },
+        "router": {
+          "relative_l2": 1.0907965654004734e-07,
+          "scaled_max": 1.3430405619066826e-07,
+          "finite": true
+        },
+        "dw1": {
+          "relative_l2": 6.323848012820894e-08,
+          "scaled_max": 1.1228748470644459e-07,
+          "finite": true
+        },
+        "dw2": {
+          "relative_l2": 4.590397319128915e-08,
+          "scaled_max": 5.886823464171909e-08,
+          "finite": true
+        }
+      }
+    }
+  ],
+  "rank_checks": [
+    {
+      "rank": 0,
+      "collectives": {
+        "passed": true,
+        "subgroup_reductions": {
+          "ep": {
+            "rank_sum": 6,
+            "world": 4
+          },
+          "replica": {
+            "rank_sum": 0,
+            "world": 1
+          },
+          "world": {
+            "rank_sum": 6,
+            "world": 4
+          }
+        }
+      },
+      "layers": [
+        {
+          "passed": true,
+          "mode": "all_to_all",
+          "shape": [
+            12,
+            8,
+            12,
+            16
+          ],
+          "same_kernel_errors": {
+            "out": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dx": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "router": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw1": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw2": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            }
+          }
+        },
+        {
+          "passed": true,
+          "mode": "all_gather",
+          "shape": [
+            12,
+            8,
+            12,
+            16
+          ],
+          "same_kernel_errors": {
+            "out": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dx": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "router": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw1": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw2": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            }
+          }
+        },
+        {
+          "passed": true,
+          "mode": "fused",
+          "shape": [
+            12,
+            8,
+            12,
+            16
+          ],
+          "same_kernel_errors": {
+            "out": {
+              "relative_l2": 1.8567831276787117e-08,
+              "scaled_max": 3.296513040807799e-08,
+              "finite": true
+            },
+            "dx": {
+              "relative_l2": 1.2847571432823682e-08,
+              "scaled_max": 1.523171613735133e-08,
+              "finite": true
+            },
+            "router": {
+              "relative_l2": 1.0907965654004734e-07,
+              "scaled_max": 1.3430405619066826e-07,
+              "finite": true
+            },
+            "dw1": {
+              "relative_l2": 6.323848012820894e-08,
+              "scaled_max": 1.1228748470644459e-07,
+              "finite": true
+            },
+            "dw2": {
+              "relative_l2": 4.590397319128915e-08,
+              "scaled_max": 5.886823464171909e-08,
+              "finite": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "collectives": {
+        "passed": true,
+        "subgroup_reductions": {
+          "ep": {
+            "rank_sum": 6,
+            "world": 4
+          },
+          "replica": {
+            "rank_sum": 1,
+            "world": 1
+          },
+          "world": {
+            "rank_sum": 6,
+            "world": 4
+          }
+        }
+      },
+      "layers": [
+        {
+          "passed": true,
+          "mode": "all_to_all",
+          "shape": [
+            12,
+            8,
+            12,
+            16
+          ],
+          "same_kernel_errors": {
+            "out": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dx": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "router": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw1": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw2": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            }
+          }
+        },
+        {
+          "passed": true,
+          "mode": "all_gather",
+          "shape": [
+            12,
+            8,
+            12,
+            16
+          ],
+          "same_kernel_errors": {
+            "out": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dx": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "router": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw1": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw2": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            }
+          }
+        },
+        {
+          "passed": true,
+          "mode": "fused",
+          "shape": [
+            12,
+            8,
+            12,
+            16
+          ],
+          "same_kernel_errors": {
+            "out": {
+              "relative_l2": 2.226436109137011e-08,
+              "scaled_max": 3.955841416963407e-08,
+              "finite": true
+            },
+            "dx": {
+              "relative_l2": 1.990095798718721e-08,
+              "scaled_max": 3.937872035382883e-08,
+              "finite": true
+            },
+            "router": {
+              "relative_l2": 7.707293866575906e-08,
+              "scaled_max": 7.905448308487036e-08,
+              "finite": true
+            },
+            "dw1": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw2": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "collectives": {
+        "passed": true,
+        "subgroup_reductions": {
+          "ep": {
+            "rank_sum": 6,
+            "world": 4
+          },
+          "replica": {
+            "rank_sum": 2,
+            "world": 1
+          },
+          "world": {
+            "rank_sum": 6,
+            "world": 4
+          }
+        }
+      },
+      "layers": [
+        {
+          "passed": true,
+          "mode": "all_to_all",
+          "shape": [
+            12,
+            8,
+            12,
+            16
+          ],
+          "same_kernel_errors": {
+            "out": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dx": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "router": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw1": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw2": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            }
+          }
+        },
+        {
+          "passed": true,
+          "mode": "all_gather",
+          "shape": [
+            12,
+            8,
+            12,
+            16
+          ],
+          "same_kernel_errors": {
+            "out": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dx": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "router": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw1": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw2": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            }
+          }
+        },
+        {
+          "passed": true,
+          "mode": "fused",
+          "shape": [
+            12,
+            8,
+            12,
+            16
+          ],
+          "same_kernel_errors": {
+            "out": {
+              "relative_l2": 5.065772268900972e-08,
+              "scaled_max": 1.1420138798082924e-07,
+              "finite": true
+            },
+            "dx": {
+              "relative_l2": 6.324273527009395e-08,
+              "scaled_max": 1.1207275763425616e-07,
+              "finite": true
+            },
+            "router": {
+              "relative_l2": 1.0060990179929548e-07,
+              "scaled_max": 1.4450621683808113e-07,
+              "finite": true
+            },
+            "dw1": {
+              "relative_l2": 1.7676726711145518e-08,
+              "scaled_max": 2.8477978491835876e-08,
+              "finite": true
+            },
+            "dw2": {
+              "relative_l2": 2.5613552206927733e-08,
+              "scaled_max": 6.527545524081617e-08,
+              "finite": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "collectives": {
+        "passed": true,
+        "subgroup_reductions": {
+          "ep": {
+            "rank_sum": 6,
+            "world": 4
+          },
+          "replica": {
+            "rank_sum": 3,
+            "world": 1
+          },
+          "world": {
+            "rank_sum": 6,
+            "world": 4
+          }
+        }
+      },
+      "layers": [
+        {
+          "passed": true,
+          "mode": "all_to_all",
+          "shape": [
+            12,
+            8,
+            12,
+            16
+          ],
+          "same_kernel_errors": {
+            "out": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dx": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "router": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw1": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw2": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            }
+          }
+        },
+        {
+          "passed": true,
+          "mode": "all_gather",
+          "shape": [
+            12,
+            8,
+            12,
+            16
+          ],
+          "same_kernel_errors": {
+            "out": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dx": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "router": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw1": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw2": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            }
+          }
+        },
+        {
+          "passed": true,
+          "mode": "fused",
+          "shape": [
+            12,
+            8,
+            12,
+            16
+          ],
+          "same_kernel_errors": {
+            "out": {
+              "relative_l2": 2.394213597115486e-08,
+              "scaled_max": 4.243561774165281e-08,
+              "finite": true
+            },
+            "dx": {
+              "relative_l2": 3.2800401155745385e-08,
+              "scaled_max": 3.514354204028645e-08,
+              "finite": true
+            },
+            "router": {
+              "relative_l2": 3.605880498835819e-08,
+              "scaled_max": 2.384857414621866e-08,
+              "finite": true
+            },
+            "dw1": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            },
+            "dw2": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0,
+              "finite": true
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "topology": {
+    "mode": "cpu-dry-run",
+    "workers": [
+      {
+        "rank": 0,
+        "local_rank": 0,
+        "local_world_size": 4,
+        "visible_cores": null,
+        "visible_core": null,
+        "chip_id_from_arrival": null
+      },
+      {
+        "rank": 1,
+        "local_rank": 1,
+        "local_world_size": 4,
+        "visible_cores": null,
+        "visible_core": null,
+        "chip_id_from_arrival": null
+      },
+      {
+        "rank": 2,
+        "local_rank": 2,
+        "local_world_size": 4,
+        "visible_cores": null,
+        "visible_core": null,
+        "chip_id_from_arrival": null
+      },
+      {
+        "rank": 3,
+        "local_rank": 3,
+        "local_world_size": 4,
+        "visible_cores": null,
+        "visible_core": null,
+        "chip_id_from_arrival": null
+      }
+    ],
+    "mapping_source": "phase2-arrival-2026-10-21 neuron-ls LNC2: core IDs4g..4g+3 on chipg",
+    "passed": true,
+    "native_checks_skipped": true
+  },
+  "single_rank": {
+    "scope": "dry run skips full expert and head device checks",
+    "passed": true
+  },
+  "passed": true
+}

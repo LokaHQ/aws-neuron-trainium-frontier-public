@@ -1,0 +1,33 @@
+{
+  "run_id": "122-curriculum-103",
+  "imported_at_utc": "2026-10-29T19:19:58.594138+00:00",
+  "status": "failed",
+  "decision": "reject",
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-flesch45-until040-01",
+      "stage": "probe",
+      "status": {
+        "phase": "training",
+        "exit_code": 1,
+        "finished_at_utc": "2026-10-28T22:51:44.209213+00:00"
+      },
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "evidence": [
+        "runs/122-curriculum-103/out/probe/probe-1800-flesch45-until040-01/status.json",
+        "runs/122-curriculum-103/out/probe/probe-1800-flesch45-until040-01/train.log",
+        "runs/122-curriculum-103/out/probe/probe-1800-flesch45-until040-01/preflight.log",
+        "runs/122-curriculum-103/out/probe/probe-1800-flesch45-until040-01/executed-control.sh"
+      ]
+    }
+  ],
+  "selected_attempt": null,
+  "selection_rule": "Latest finished scored attempt; every prior attempt retained without choosing a different budget.",
+  "checkpoint_policy": "Excluded by the user on 2026-10-29; no checkpoint contents read or transferred.",
+  "execution_validation": "Imported and statically verified evidence; no new training, evaluation or hardware checks run.",
+  "source_sha256": "42d764ee5759087f08795f7f6eaa16eca639b8091654f74bc9c7b9117e76cbfe",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+}

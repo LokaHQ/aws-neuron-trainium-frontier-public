@@ -1,0 +1,96 @@
+{
+ "run_id": "87-hostmem-out",
+ "created_at_utc": "2026-10-21T20:04:29Z",
+ "phase": "predeclared",
+ "authorization": "the user, 2026-10-21: create a high-impact experiment on run 82 and launch it for 4 h; after the 900-update probes, 'launch run 87 (87c) for 4h' (~21:00Z). Number 87 because 83-86 belong to the collaborator’s session.",
+ "idea": "Run 82 with the host-memory rows (8 hashed n-gram heads, zero-initialized, gradient-trained) also mixed into the attention values of every block through a learned per-block gain (zero-initialized), instead of only layers 0-2.",
+ "hypothesis": "Gated memory in every block's values lowers loss at matched updates and BPB at 14400 s versus run 82 (local BPB 0.724990 / CORE 0.289201), outweighing its ~3% step-time cost.",
+ "parent_provenance": {
+  "selected_parent": "82-mega-fused",
+  "parent_attempt": "full-14400-03",
+  "parent_source_sha256": "3ab513dbb367c062d437e2a370b90094f0389fb6630b89548bc108fe0e9c25b2"
+ },
+ "source_sha256": "52454414b8099c4b034e9cc8dd407092bb16bf6d4d1177ae0d6bc1a44633a7ed",
+ "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+ "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+ "seed": 42,
+ "world_size": 64,
+ "lnc": 2,
+ "sequence_length": 1024,
+ "device_batch_size": 16,
+ "grad_accumulation": 1,
+ "global_batch_tokens": 1048576,
+ "training_shards": {
+  "first": 0,
+  "last": 6499,
+  "count": 6500,
+  "reduced_prefix_allowed": false
+ },
+ "evaluation_only_shards": {
+  "first": 6500,
+  "last": 6542
+ },
+ "latest_launch_utc": "2026-11-04T03:00:00Z",
+ "instance_end": "Capacity block cr-REDACTED ends 2026-11-04T11:30Z; termination starts 11:00Z",
+ "variants": {
+  "87a": {
+   "flag": "HOSTMEM_OUT",
+   "source_sha256": "f8dd5258825086a6736401587b6ac4167047777e0052d405219c153ed0ae936a",
+   "attempt": "short/out-long-01",
+   "result": "matched-update loss vs run 82: -0.045 (100-300), -0.005 (300-600), +0.004 (600-900); off"
+  },
+  "87c": {
+   "flag": "HOSTMEM_ALL_LAYERS",
+   "source_sha256": "52454414b8099c4b034e9cc8dd407092bb16bf6d4d1177ae0d6bc1a44633a7ed",
+   "attempt": "short/allc-long-01",
+   "result": "matched-update loss vs run 82: -0.023 (100-300), -0.025 (300-600), -0.034 (600-900, lower at 30/30); median update 739 ms vs 716 ms (87a)"
+  }
+ },
+ "numerical_bounds": {
+  "init": "At all gains 0 the model equals run 82 (CPU check_87c.py: logits torch.equal; device: identical logged loss at updates 10 and 30)",
+  "training": "loss at update 20 at most 7.5"
+ },
+ "full_run": {
+  "attempt_id": "full-14400-01",
+  "budget_seconds": 14400,
+  "launch": "support/run_control.sh 14400 01, then prepare.py eval-public (2,097,152 tokens, seq 1024) and the pinned 22-task CORE",
+  "criterion": "Local public BPB below run 82 full-14400-03 (0.724990) with CORE reported against run 82 (0.289201) and run 75 official (0.302580); submission is the user’s decision",
+  "expected_updates": "~19,100 at ~0.74 s"
+ },
+ "compliance": {
+  "trained_parameters": "Run 82's 800,589,362 backbone parameters plus 16 zero-initialized scalar gains, all gradient-trained; host-memory rows zero-initialized and gradient-trained (8 x 67,108,864 x 64)",
+  "stored_data_bytes": "Unchanged (~27 KB of non-parameter bytes, far below 1 << 30)",
+  "fitted_values": "None",
+  "training_text": "Run 75's document selection on shards 00000-06499 unchanged"
+ },
+ "execution_support_sha256": {
+  "run_control.sh": "d8280b1fc3ee4bf046696bdc177d007917dd4039ab3e8dbc858703e135cd1fba",
+  "evaluate_core.sh": "9cf3c9f4ae6d5e93617b8297cf9a6e927b3b7df4b5d04f199171750978e69f9b",
+  "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420"
+ },
+ "attempts": [
+  {
+   "attempt_id": "out-long-01",
+   "stage": "short",
+   "updates": 900,
+   "phase": "completed",
+   "variant": "87a"
+  },
+  {
+   "attempt_id": "allc-long-01",
+   "stage": "short",
+   "updates": 900,
+   "phase": "completed",
+   "variant": "87c"
+  },
+  {
+   "attempt_id": "full-14400-01",
+   "stage": "full",
+   "budget_seconds": 14400,
+   "phase": "complete",
+   "variant": "87c",
+   "finished_utc": "2026-10-22T01:17:48.778382+00:00",
+   "results_evidence": "artifacts/full-14400-01.json"
+  }
+ ]
+}

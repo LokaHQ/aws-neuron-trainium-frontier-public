@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-15T13:48:31.418Z",
+  "ExecutionElapsedTime": "PT0.125S",
+  "ExecutionEndDateTime": "2026-10-15T13:48:31.418Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "12G\t/mnt/frontier-data/frontier-tmp/60-depth-grow/probe-600-01\nFilesystem      Size  Used Avail Use% Mounted on\n/dev/nvme0n1    1.7T  1.4T  368G  79% /mnt/frontier-data\nState  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                      \nLISTEN 0      4096      127.0.0.54:53         0.0.0.0:*                                                \nLISTEN 0      128        127.0.0.1:38399      0.0.0.0:*    users:((\"code-a44adf7f53\",pid=772470,fd=12))\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*                                                \nLISTEN 0      4096         0.0.0.0:111        0.0.0.0:*                                                \nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*                                                \nLISTEN 0      100          0.0.0.0:25         0.0.0.0:*                                                \nLISTEN 0      511        127.0.0.1:15210      0.0.0.0:*    users:((\"MainThread\",pid=943095,fd=38))     \nLISTEN 0      5          127.0.0.1:6147       0.0.0.0:*    users:((\"python3\",pid=1575670,fd=3))        \nLISTEN 0      4096            [::]:111           [::]:*                                                \nLISTEN 0      4096            [::]:22            [::]:*                                                \nLISTEN 0      100             [::]:25            [::]:*                                                \nlrwxrwxrwx 1 ubuntu ubuntu 69 Oct 15 13:36 autoresearch/runs/60-depth-grow/out/probe/probe-600-01 -> /mnt/frontier-data/frontier-attempts/60-depth-grow/probe/probe-600-01\n",
+  "StandardErrorContent": ""
+}

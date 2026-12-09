@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "train_sha256": "185c712a8ec819f2fc60bff34e79be0d67c22fce8c0a31381810dd9b26e819e6",
+  "execution": "Prior NKI CPU simulator evidence reused through unchanged kernel ASTs; not rerun on the new full source",
+  "original_evidence": "nki-cpu-validation-3d57f75a84c4.json",
+  "original_source_sha256": "3d57f75a84c45b97ac8d8966c2649890d9e75ad4481d8c6c8d4327eb5e3ae63a",
+  "original_execution": "nki.simulate, LNC2 grid, CPU only",
+  "cases": [
+    {
+      "dtype": "torch.float32",
+      "shape": [
+        512,
+        2048
+      ],
+      "all_ones_bitwise": true,
+      "signed_bitwise": true,
+      "max_error": 0.0
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        512,
+        2048
+      ],
+      "all_ones_bitwise": true,
+      "signed_bitwise": true,
+      "max_error": 0.0
+    }
+  ],
+  "kernel_ast_sha256": {
+    "softcap_ce_bwd155": "8d8e84c59032c9b46d88748f202468a35ca5b80ea89b25c7f2e92072c588e995",
+    "softcap_ce_bwd3_ip_k150": "ece019409ebf252f466d30c3816a8834aac3b4ff6b656f7b17a7dd61abf335f7"
+  },
+  "only_changed_inherited_function": [
+    "LateGroupEMA.blended_shards"
+  ],
+  "limitations": "CPU simulation only. New full source was CPU-tested locally; no new source execution on server or native device parity/compile."
+}

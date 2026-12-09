@@ -1,0 +1,61 @@
+{
+  "source": "autoresearch/runs/42-width1536-fast/train.py",
+  "models": [
+    {
+      "depth": 19,
+      "width": 1536,
+      "parameters": 800589362,
+      "muon_parameters": 448266240,
+      "owner_count": 64,
+      "chunk_elements": 7077888,
+      "gradient_buffer_bytes": 1811939328,
+      "gradient_buffer_zero_fraction": 0.01041666666666663,
+      "status": "CPU metadata only; fit, device compilation and timing unmeasured."
+    },
+    {
+      "depth": 20,
+      "width": 1536,
+      "parameters": 824182324,
+      "muon_parameters": 471859200,
+      "owner_count": 34,
+      "chunk_elements": 14155776,
+      "gradient_buffer_bytes": 3623878656,
+      "gradient_buffer_zero_fraction": 0.47916666666666663,
+      "status": "CPU metadata only; fit, device compilation and timing unmeasured."
+    },
+    {
+      "depth": 24,
+      "width": 1536,
+      "parameters": 918554172,
+      "muon_parameters": 566231040,
+      "owner_count": 40,
+      "chunk_elements": 14155776,
+      "gradient_buffer_bytes": 3623878656,
+      "gradient_buffer_zero_fraction": 0.375,
+      "status": "CPU metadata only; fit, device compilation and timing unmeasured."
+    },
+    {
+      "depth": 28,
+      "width": 1536,
+      "parameters": 1012926020,
+      "muon_parameters": 660602880,
+      "owner_count": 47,
+      "chunk_elements": 14155776,
+      "gradient_buffer_bytes": 3623878656,
+      "gradient_buffer_zero_fraction": 0.27083333333333337,
+      "status": "CPU metadata only; fit, device compilation and timing unmeasured."
+    }
+  ],
+  "proposed_24_layer_layout": {
+    "depth": 24,
+    "chunk_elements": 9437184,
+    "gradient_buffer_bytes": 2415919104,
+    "bytes_saved_vs_existing": 1207959552,
+    "packing_witness": "48 bins: one 3d\u00b2 MLP matrix + one d\u00b2 attention matrix; 12 bins: four remaining d\u00b2 attention matrices; four idle owners.",
+    "implementation_requirement": "Heterogeneous units per owner, unlike the current single own_unit/master view; preserve all logical matrices. Logical Q/K/V splitting also needs a valid contiguous fused forward representation; assembly storage can reduce net savings.",
+    "separate_fp32_qkv_assembly_bytes_if_required": 679477248,
+    "alternative_compact_gradient_storage_bytes": 2264924160,
+    "alternative_note": "Two 64-rank waves of 3d\u00b2 slots preserve whole physical QKV tensors. 80 live slots need compact storage; recycle consumed first-wave storage for second-wave padding. This is only a design sketch.",
+    "status": "Analytical layout witness; not an implemented or timed optimizer."
+  }
+}

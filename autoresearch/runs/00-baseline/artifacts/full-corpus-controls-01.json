@@ -1,0 +1,184 @@
+{
+  "campaign_id": "full-corpus-controls-01",
+  "run_id": "baseline",
+  "created_at_utc": "2026-10-10T12:53:57.036354+00:00",
+  "phase": "complete",
+  "authorization": "User authorized all three fresh controls, complete permitted corpus, both evaluations, local handoff and subsequent autonomous research.",
+  "source_sha256": "102d8eb70247a333e716e2fffb9875437207b4546b2f915de5e3ee94a855e008",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "data_setup_workers": 8,
+  "data_setup_hang_limit_seconds": 21600,
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "device_batch_size": 32,
+  "sequence_length": 1024,
+  "global_batch_tokens": 2097152,
+  "grad_accumulation": 1,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": 32000,
+    "step_ceiling_sufficient": true
+  },
+  "attempts": [
+    {
+      "attempt_id": "probe-600-03",
+      "stage": "probe",
+      "budget_seconds": 600,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "cooldown_start_seconds": 300.0,
+      "cooldown_end_seconds": 600,
+      "training_hang_limit_seconds": 4200,
+      "phase": "complete",
+      "local_handoff": "complete"
+    },
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "cooldown_start_seconds": 900.0,
+      "cooldown_end_seconds": 1800,
+      "training_hang_limit_seconds": 5400,
+      "phase": "complete",
+      "local_handoff": "complete"
+    },
+    {
+      "attempt_id": "full-14400-01",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "cooldown_start_seconds": 7200.0,
+      "cooldown_end_seconds": 14400,
+      "training_hang_limit_seconds": 18000,
+      "phase": "complete",
+      "local_handoff": "complete"
+    }
+  ],
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "hypothesis": "Pinned full-server baseline can complete fresh controls on the complete permitted corpus with finite loss, compliant checkpoints and trusted BPB plus CORE.",
+  "falsifier": "Runtime or rank failure, nonfinite loss, missing/corrupt corpus, timeout, checkpoint-size violation, evaluator failure or incomplete local handoff.",
+  "intended_differences_from_original_600": "Complete corpus replaces eight-shard cache; updated official preparation utilities enforce reserved split and checkpoint size. Participant train/inference sources remain unchanged. Warm cache conditions are recorded, not claimed matched to the original cold launch.",
+  "matched_comparison": "All new controls and future candidates share full corpus, seed, allocation and baseline configuration except explicitly declared candidate changes. Short standalone schedules are not full-run prefixes.",
+  "initial_600_preservation": "Keep all original probe-600-01 sources/metrics/checkpoint/evidence. On replacement, preserve its complete metric map and evidence in its existing attempt JSON/report links.",
+  "parity_tolerances": "No participant numerical change. Existing CPU contract tolerances 2e-4 absolute/relative; trusted scorer enforces causal/stateless/batch-independent logits. Explicit gradient/rank parameter parity remains unmeasured unless collected.",
+  "local_handoff": "Every stopped attempt must export logs/checkpoint/evidence/support, verify server/local sizes and SHA256, regenerate/validate graph and inspect UI.",
+  "after_controls": "Review measured results and predeclare candidate mechanism, falsifier, intended differences and matched tier before autonomous research. No official submission or invented normalization.",
+  "storage": {
+    "device": "/dev/nvme0n1",
+    "model": "Amazon EC2 NVMe Instance Storage",
+    "serial": "AWS-SERIAL-REDACTED",
+    "mount": "/mnt/frontier-data",
+    "filesystem": "ext4",
+    "uuid": "af9a86b6-3555-4880-b201-537e33e75108",
+    "initial_state_verified": "No partitions, signatures or mounts; initialized a blank instance-store device. Root EBS and three remaining instance-store devices untouched.",
+    "capacity_bytes": 1900000000000,
+    "ephemeral": true,
+    "evidence_ssm_command_id": "fcfdb0cb-1312-45da-9d71-3d45715b7688"
+  },
+  "execution": {
+    "started_at_utc": "2026-10-10T12:58:28+00:00",
+    "tmux_session": "frontier-baseline-full-corpus",
+    "launch_ssm_command_id": "5cae8093-4036-40eb-8756-bfbf9942e9c9",
+    "server_checkout_commit": "8248c5542cd9752b37f4bab9c1a1738cf4845e6f",
+    "local_launch_commit": "313c34a",
+    "server_preflight": "graph refreshed/validated; participant and official prepare hashes verified",
+    "automatic_followup_id": "phase-2-controls-and-autoresearch",
+    "automatic_followup_interval_minutes": 10,
+    "training_started": true,
+    "note": "All three fresh controls, both evaluations and complete checksum/UI local handoffs passed. Original historical evidence and checkpoints retained.",
+    "latest_download_snapshot": {
+      "observed_at_utc": "2026-10-10T13:00:51.845760+00:00",
+      "downloaded_shards_including_public_dev": 1353,
+      "bytes_downloaded": 124035193120,
+      "active_partial_files": 23,
+      "ssm_command_id": "634bff0d-0aec-4196-a204-a8e4032daba6"
+    },
+    "previous_setup_attempt": {
+      "campaign_id": "campaign-full-corpus-01",
+      "reason": "Hugging Face HTTP429 after approximately4320 completed files; stop only owned download group, retain complete shards and all logs.",
+      "outcome": "interrupted before any training",
+      "workers": 32,
+      "local_transfer": "artifacts/corpus-setup-01-transfer.json"
+    },
+    "active_campaign_id": "campaign-full-corpus-03",
+    "data_setup_delay_seconds": 360,
+    "retry_policy": "Preserve downloaded files; six-minute backoff then official setup downloader with eight workers. No incomplete-corpus training.",
+    "resumed_at_utc": "2026-10-10T13:05:42+00:00",
+    "resume_ssm_command_id": "5721a1a3-5b97-4418-a054-375a22fafaa5",
+    "corpus_download_complete": {
+      "files_including_public_dev": 6501,
+      "bytes": 595909567866,
+      "partial_files": 0,
+      "ssm_command_id": "bec702f7-212d-44c9-b8bf-bd53628f78eb",
+      "metadata_fingerprint_sha256": "298e07c2711780975bd6fab1d2f707b14c91a2a20216bc5184cb09a20b81a2ed",
+      "verification": "Exact permitted training inventory, public dev and readable Parquet metadata verified before training; fingerprint covers metadata, not full file contents."
+    },
+    "failed_preflight": {
+      "attempt_id": "probe-600-02",
+      "phase": "preflight",
+      "exit_code": 1,
+      "training_started": false,
+      "reason": "Missing graph refresh after creating per-attempt output files made graph snapshot stale.",
+      "fix": "Refresh graph before validation; reject any existing output directory; new attempt probe-600-03.",
+      "source_and_optimizer_changed": false
+    },
+    "current_launch": {
+      "campaign_id": "campaign-full-corpus-03",
+      "started_at_utc": "2026-10-10T13:20:46+00:00",
+      "ssm_command_id": "ff70c399-0260-4dcd-a267-f584e3c6f333",
+      "attempt_id": "probe-600-03"
+    },
+    "training_snapshot": {
+      "attempt_id": "full-14400-01",
+      "training_started_at_utc": "2026-10-10T14:20:43Z",
+      "observed_at_utc": "2026-10-10T14:26:37.237105+00:00",
+      "last_logged_step": 190,
+      "last_logged_loss": 3.491,
+      "last_logged_step_seconds": 0.46,
+      "ssm_command_id": "b4791637-02be-4c1a-95c2-f2f391322c44"
+    },
+    "current_attempt_id": "full-14400-01",
+    "completed_attempts": [
+      "probe-600-03",
+      "probe-1800-01",
+      "full-14400-01"
+    ],
+    "finished_at_utc": "2026-10-10T18:30:06.479043+00:00"
+  }
+}

@@ -1,0 +1,4 @@
+=== dir=/mnt/frontier-data/frontier-tmp/xolt3-scatter-oob-20261101T012355Z start 01:23:55
+xolt3_scatter_oob.sh: line 10: 2429765 Killed                  timeout 3600 torchrun --standalone --nproc_per_node=64 /mnt/frontier-data/autodata-analysis/taskmix/xolt3_k_scatter_devtest.py --variants oob,tightoob,legacy --ks 5 > full64.log 2>&1
+=== rc=137 01:26:46
+=== oob test done

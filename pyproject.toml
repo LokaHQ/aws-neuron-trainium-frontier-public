@@ -1,0 +1,129 @@
+# Local (non-Trainium) development environment: linting and CPU-only static checks.
+# Training uses the organizer-provided native Neuron environment. Verify its
+# dependencies against requirements.txt; do not routinely install into the shared host.
+[project]
+name = "aws-neuron-trainium-frontier-dev"
+version = "0.1.0"
+description = "Local dev tooling (lint, CPU-only static checks) for the Trainium Frontier starter kit"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.2",
+    "pyarrow",
+    "tiktoken",
+    "requests",
+    "jinja2",
+    "pyyaml",
+    # CORE hashes state through Tensor.numpy(); CPU Torch does not require it.
+    "numpy",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.6.2",
+    "ruff",
+]
+
+[tool.uv]
+package = false
+
+# Correctness-focused rule set only (syntax errors, undefined names, unused
+# imports/vars). Deliberately excludes style/modernization rules (import sorting,
+# blind-except, dict-literal rewrites, etc.) since prepare.py is fixed — do not modify
+# — and shouldn't accumulate a reason to be touched just to satisfy a linter.
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[tool.ruff.lint.per-file-ignores]
+# Preserve byte-identical server imports and frozen submission hashes from November 5.
+"autoresearch/runs/148-best-147/support/package_148.py" = ["E741"]
+"autoresearch/runs/149-w1024-148/train.py" = ["E741"]
+"autoresearch/runs/150-fast-148/artifacts/*/train.py" = ["E741"]
+"autoresearch/runs/150-fast-148/support/patches/patch_codes.py" = ["E401"]
+"autoresearch/runs/150-fast-148/support/patches/patch_live.py" = ["E401"]
+"autoresearch/runs/150-fast-148/support/patches/patch_xfer.py" = ["E401"]
+"autoresearch/runs/150-fast-148/support/tests/test_speed2_codes.py" = ["E401"]
+"autoresearch/runs/150-fast-148/support/tests/test_speed2_fm4.py" = ["E401"]
+"autoresearch/runs/150-fast-148/support/tests/test_speed2_live.py" = ["E401"]
+"autoresearch/runs/152-speed-151/artifacts/*/train.py" = ["E741"]
+"autoresearch/runs/152-speed-151/train.py" = ["E741"]
+"autoresearch/runs/153-qapack-152/artifacts/*/train.py" = ["E741"]
+"autoresearch/runs/153-qapack-152/support/core_headroom.py" = ["E741"]
+"autoresearch/runs/153-qapack-152/support/dyck_pair.py" = ["E741"]
+"autoresearch/runs/153-qapack-152/support/pkg/*.py" = ["E741"]
+"autoresearch/runs/154-stack-153/artifacts/*/train.py" = ["E741"]
+"autoresearch/runs/154-stack-153/support/choose_growth.py" = ["E401"]
+"autoresearch/runs/154-stack-153/support/make_pkgtest.py" = ["E401"]
+"autoresearch/runs/154-stack-153/support/patches/patch_gentle154_s29.py" = ["E401"]
+"autoresearch/runs/154-stack-153/support/patches/patch_roll154_s28b.py" = ["E401"]
+"autoresearch/runs/154-stack-153/support/pkg/*.py" = ["E741"]
+"autoresearch/runs/156-diskmem-154/artifacts/*/train.py" = ["E741", "F541"]
+"autoresearch/runs/157-core-layouts-153/artifacts/*/train.py" = ["E741", "F541"]
+"autoresearch/runs/157-core-layouts-153/support/make_4h_package.py" = ["E401"]
+"autoresearch/runs/158-layouts-only-157/support/make_layouts_only.py" = ["E401"]
+"autoresearch/runs/158-layouts-only-157/train.py" = ["E741", "F541"]
+"autoresearch/runs/159-queue3-154/artifacts/*/train.py" = ["E741", "F541"]
+"autoresearch/runs/159-queue3-154/artifacts/sources/build_src_159.py" = ["E741", "F541"]
+"autoresearch/runs/159-queue3-154/train.py" = ["E741", "F541"]
+# Preserve the selected f5ssafe2 parent's inherited compact names/string style.
+"autoresearch/runs/157-core-layouts-153/train.py" = ["E741", "F541"]
+"autoresearch/runs/154-stack-153/artifacts/submission-f5ssafe2-20261104-01/train.py" = ["E741", "F541"]
+# Preserve the exact f5s-safe server upload's inherited compact-store names.
+"autoresearch/runs/154-stack-153/artifacts/submission-f5ssafe-20261104-01/train.py" = ["E741", "F541"]
+# Run156 preserves F5S compact-store names in inherited inactive branches.
+"autoresearch/runs/156-diskmem-154/train.py" = ["E741"]
+# Run155 retains the F5S compact-store naming in inherited inactive branches.
+"autoresearch/runs/155-native-rank-154/train.py" = ["E741"]
+# Preserve the exact server F5S upload; E741 is inherited compact-builder style.
+"autoresearch/runs/154-stack-153/train.py" = ["E741"]
+"autoresearch/runs/154-stack-153/artifacts/submission-f5s-20261104-01/train.py" = ["E741"]
+# Preserve the exact trainer that completed run153's f5 four-hour attempt.
+"autoresearch/runs/153-qapack-152/train.py" = ["E741"]
+"autoresearch/runs/153-qapack-152/artifacts/submission-f5-20261103-01/train.py" = ["E741"]
+# Keep the reviewed f5r upload and its stopped probe copy byte-identical to the server.
+"autoresearch/runs/153-qapack-152/artifacts/submission-f5r-20261103-01/train.py" = ["E741"]
+"autoresearch/runs/153-qapack-152/artifacts/pkgtest-f5r-probe-20261103-01/train.py" = ["E741"]
+# Preserve the exact server f5rm fix reviewed on November 4.
+"autoresearch/runs/153-qapack-152/artifacts/submission-f5rm-20261104-01/train.py" = ["E741"]
+# Preserve the byte-identical run151 server source and prepared packages.
+"autoresearch/runs/151-stack-150/train.py" = ["E741"]
+"autoresearch/runs/151-stack-150/artifacts/*/train.py" = ["E741"]
+# Run 150 imports retain the exact server hashes, including source and builder style.
+"autoresearch/runs/150-fast-148/train.py" = ["E741"]
+"autoresearch/runs/150-fast-148/artifacts/submission-150-fm3-20261102-01/train.py" = ["E741"]
+"autoresearch/runs/150-fast-148/support/speed/*.py" = ["E741"]
+"autoresearch/runs/150-fast-148/support/package_150*.py" = ["E741"]
+"autoresearch/runs/150-fast-148/support/patches/patch_fm.py" = ["E401"]
+"autoresearch/runs/150-fast-148/support/patches/patch_fwd.py" = ["E401"]
+"autoresearch/runs/150-fast-148/support/patches/patch_tail.py" = ["E401"]
+# Keep imported, executed run sources byte-identical to their server manifests.
+"autoresearch/runs/147-gcm-146/train.py" = ["E741"]
+"autoresearch/runs/148-best-147/train.py" = ["E741"]
+"autoresearch/runs/148-best-147/artifacts/submission-20261101-148-01/upload/train.py" = ["E741"]
+"autoresearch/runs/148-best-147/artifacts/submission-20261101-148-02/upload/train.py" = ["E741"]
+"autoresearch/runs/148-best-147/support/patches/patch148_dontfork.py" = ["E401"]
+"autoresearch/runs/148-best-147/support/tests/test_dontfork.py" = ["E401", "E741"]
+# train.py captures _PROCESS_STARTED before the heavy torch imports on purpose:
+# it is the budget-clock proxy for process launch, so the import order is
+# load-bearing and must not be "fixed" by moving imports to the top.
+# The adapted Round 2 starter retains its upstream public Tokenizer import.
+"train.py" = ["E402", "F401"]
+# The trusted scorer inserts the repository root before importing prepare.
+"core_eval/score.py" = ["E402"]
+# Run directories are sealed, hash-pinned snapshots (sealed.json) plus their probe/helper
+# scripts; they cannot be edited after launch, so lint them at creation, not retroactively.
+# Root and fixed sources use the selected rules with targeted upstream ignores above.
+"autoresearch-temp-graph/runs/**" = ["E402", "E701", "E702", "E711", "E731", "F401", "F821", "F841"]
+"autoresearch-anvil-loop/runs/**" = ["E402", "E701", "E702", "E711", "E731", "F401", "F821", "F841"]
+"autoresearch-anvil-loop-retry/runs/**" = ["E402", "E701", "E702", "E711", "E731", "F401", "F821", "F841"]
+"autoresearch-anvil-fsdp/runs/**" = ["E402", "E701", "E702", "E711", "E731", "F401", "F821", "F841"]
+"autoresearch/runs/**" = ["E402", "E701", "E702", "E711", "E731", "F401", "F821", "F841"]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", marker = "sys_platform == 'linux'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

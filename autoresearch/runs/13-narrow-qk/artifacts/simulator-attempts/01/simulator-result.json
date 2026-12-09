@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "mode": "nki.simulate CPU only",
+  "target": "trn2",
+  "grid": 2,
+  "precise_fp": true,
+  "kernel_sha256": "e21e36ceda30a0fec0075a36154612a4b5783592791ae245b543cd43127b48b3",
+  "cases": [
+    {
+      "has_ve": false,
+      "tail_dx_l2": 230.9408721923828
+    },
+    {
+      "has_ve": true,
+      "tail_dx_l2": 115.67023468017578
+    }
+  ],
+  "limitations": "CPU simulation shape B2/T512/C1024/H8/QK96. Finite/layout/tail checks only; independent numeric reference is in local CPU interpreter. Not full-shape native framework/device compilation, gradients, rank hashes, memory or speed evidence.",
+  "wall_seconds": 1.853376824001316
+}

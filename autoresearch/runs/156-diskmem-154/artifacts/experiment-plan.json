@@ -1,0 +1,73 @@
+{
+  "run": "156-diskmem-154",
+  "created_at": "2026-11-04T16:26:51.402013+00:00",
+  "authority": "CREATION ONLY. the user explicitly revoked the earlier probe request. Do not start155 or156, a probe, a full run, a queue, push or submission.",
+  "status": "prepared_not_started",
+  "parent": "154-stack-153",
+  "parent_package": "submission-f5s-20261104-01",
+  "parent_train_sha256": "c4b3b11c804d9e448449fa8c473efc7e688b5adfde1209c7ff2991e320c01fbb",
+  "train_sha256": "e8320452bb3e0103c281e7baa9f3434e0fd52a717ac34c9e03d7d59660819440",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "hypothesis": "Twice the learned hash-table capacity can reduce collisions; publishing inference-ready FP8 rows directly into the checkpoint may remove early host-table freezing and an additional full-table copy. Extra I/O can outweigh both gains.",
+  "joint_changes": [
+    "R119_HOSTMEM_ROWS_MULT3->6",
+    "FP8 row mirrors in reserved ZIP64 checkpoint records",
+    "Background writeback and final fdatasync",
+    "No early table freeze; conservative complete-store flush reserve"
+  ],
+  "unchanged": "Exact F5S backbone, task mix, data semantics, optimizer, per-row numerical rules, BF16 training/FP32 inference, EMA anchor/fallback behavior,400s margin, full seed42/6500 permitted shards/64ranks/LNC2. No155 ranking changes.",
+  "tables": {
+    "heads": 16,
+    "rows_per_head": 402653184,
+    "dimensions": 64,
+    "fp8_bytes": 412316860416,
+    "capacity_vs_f5s": 2.0
+  },
+  "storage": {
+    "training": "Int8 training masters/scales and optimizer states remain in RAM; FP8 mirror is memory-mapped on NVMe with reclaimable OS page cache.",
+    "inference": "Unchanged loader maps the finalized consolidated final.pt; no required sidecar.",
+    "disk_copies": 1,
+    "live_master_and_optimizer_bytes_estimate": 1314259992576,
+    "background": "64MiB sync_file_range WRITE requests, nominal256MiB/s sweep; this is not a durability guarantee.",
+    "finalization": "Drain owner-disjoint updates; sampled bitwise parity; stop writeback; fdatasync; append tail and ZIP metadata; fdatasync; atomic rename and fsync directory.",
+    "crc": "Reserved tensor records useCRC0, supported by torch loading; final integrity requires SHA256 and actual checkpoint/scorer checks."
+  },
+  "prospective_probe": {
+    "authorized": false,
+    "budget_seconds": 1800,
+    "ranks": 64,
+    "lnc": 2,
+    "device_batch": 16,
+    "sequence_length": 1024,
+    "global_batch_tokens": 1048576,
+    "seed": 42,
+    "purpose": "Native integration, disk/cache cost, full stored-parameter serialization and both scorers; limited training makes it unsuitable as a four-hour quality forecast.",
+    "timing_at_0_5GB_s_and_4_56GB_tail": {
+      "reserve_seconds": 1603.8798370816,
+      "training_seconds": 196.1201629184
+    },
+    "hypothetical_full_training_seconds": 12796.1201629184,
+    "preflight_minimums": {
+      "disk_free_gib": 450,
+      "shm_free_gib": 800,
+      "mem_available_gib": 1700
+    },
+    "execution": "No launcher, session, scheduler or queue created. A new explicit order and an agreed free device window are required."
+  },
+  "success_criteria": [
+    "All inherited numerical bounds unchanged;64-rank native completion",
+    "Complete final.pt inside1800s charged budget including400s safety margin",
+    "All-rank mirror parity and consistent checkpoint offsets",
+    "Both pinned BPB and22-task CORE plus checksum-verified handoff",
+    "Measure total updates, mirror time, major page faults/cache pressure, final sync time and end-to-end throughput before promotion"
+  ],
+  "compliance": {
+    "trained_parameters": "Zero initialized, updated through inherited whole-model output-loss gradients; FP8 mirrors are serialized representations of those parameters, not independently fitted tables.",
+    "stored_data": "No raw corpus retrieval, token datastore, saved counts or retrieval index is added. The inherited n-gram store and all overhead still share1GiB.",
+    "timing": "Construction, row publishing, writeback, finalization and fitting stay inside the existing official timing/startup contract.",
+    "inference": "Unchanged, causal, stateless, batch-independent FP32 full32768 logits. No training corpus or live scratch needed.",
+    "source": "Only training shards00000-06499; no CORE derivatives, external teacher or generated training text."
+  },
+  "evidence": "Local CPU fixtures only; server Torch2.11 serialization and native64-rank integration remain untested.",
+  "attribution": "Capacity, publishing and table-training schedule change jointly; neither isolated gain nor leaderboard improvement is established."
+}

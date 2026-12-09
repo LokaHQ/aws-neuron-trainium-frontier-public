@@ -1,0 +1,144 @@
+{
+  "transport": "Authenticated SSM output, zlib/base64; exact file bytes verified against server SHA256 and size",
+  "instance_id": "i-REDACTED",
+  "files": [
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/full/full-14400-01/status.json",
+      "verified": true,
+      "bytes": 101,
+      "sha256": "3091741b8b8ae21fcac597b149611477381058e40f664dea8ff5bc0e9aa1d511"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/full/full-14400-01/core.json",
+      "verified": true,
+      "bytes": 2048,
+      "sha256": "5ae32e1e428a7d7690691688e6dcd29435e3709b8959635d5019b833f341bfae"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/full/full-14400-01/core-status.json",
+      "verified": true,
+      "bytes": 101,
+      "sha256": "73c881d0c5641b2ba192ed801218b72469b70078b9d5ed5ecdd4fd89abe0722f"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/full/full-14400-01/core-provenance.json",
+      "verified": true,
+      "bytes": 1516,
+      "sha256": "fccb46d6d8312d3aa3634d0953a70160a07207588f45d17dab5331a0b6261a38"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/full/full-14400-01/preflight.log",
+      "verified": true,
+      "bytes": 3265,
+      "sha256": "2009c0d67bc122d61a473423e2cf81e2632e0e40366a4fd13b5289a75e50e766"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/full/full-14400-01/eval-public.log",
+      "verified": true,
+      "bytes": 2310,
+      "sha256": "2f8dce7759b08373ea205278407bbd0fdc980621502311c8205580377341fe6c"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/full/full-14400-01/training-started.txt",
+      "verified": true,
+      "bytes": 21,
+      "sha256": "6d53997e4544d74d2b7136bca7b4d6cf43993c55a400cdc66e27ccf2bf94a588"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/full/full-14400-01/training-finished.txt",
+      "verified": true,
+      "bytes": 21,
+      "sha256": "6e3e8ae501d003f5ac976f86c8e2bbe2f90f8d4fee7707b0e2068cb0d05d8fb3"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/full/full-14400-01/executed-control.sh",
+      "verified": true,
+      "bytes": 7469,
+      "sha256": "d8280b1fc3ee4bf046696bdc177d007917dd4039ab3e8dbc858703e135cd1fba"
+    }
+  ],
+  "summary": {
+    "source_sha256": "52454414b8099c4b034e9cc8dd407092bb16bf6d4d1177ae0d6bc1a44633a7ed",
+    "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+    "checkpoint_bytes": 71921865823,
+    "checkpoint_server_path": "/mnt/frontier-data/frontier-attempts/87-hostmem-out/full/full-14400-01/final.pt",
+    "checkpoint_local_handoff": "pending",
+    "train_log_sha256": "48fe8aefb7dbaecc78baba7bc04f4c1547b62257ddbaed8fd91b6730bd6cae66",
+    "steps_log_sha256": "537a6fe6ad1055ede961abdbadc53c2dd003d145792caa0663a535eed3795707",
+    "train_tail": [
+      "2026-Oct-22 00:59:55.093597 3081372:3085099 ERROR   NRT:nrt_tensor_allocate                     Failed to allocate nrt tensor UNNAMED",
+      "2026-Oct-22 00:59:55.094020 3081376:3084588 ERROR   NRT:nrt_tensor_allocate                     Failed to allocate nrt tensor UNNAMED",
+      "2026-Oct-22 00:59:55.099581 3081358:3081597 ERROR   NRT:nrt_tensor_allocate                     Failed to allocate nrt tensor UNNAMED",
+      "2026-Oct-22 00:59:55.095083 3081356:3084432 ERROR   NRT:nrt_tensor_allocate                     Failed to allocate nrt tensor UNNAMED",
+      "2026-Oct-22 00:59:55.105315 3081385:3086189 ERROR   NRT:nrt_tensor_allocate                     Failed to allocate nrt tensor UNNAMED",
+      "2026-Oct-22 00:59:55.105368 3081386:3082258 ERROR   NRT:nrt_tensor_allocate                     Failed to allocate nrt tensor UNNAMED",
+      "2026-Oct-22 00:59:55.106111 3081329:3085506 ERROR   NRT:nrt_tensor_allocate                     Failed to allocate nrt tensor UNNAMED",
+      "2026-Oct-22 00:59:55.099100 3081338:3082781 ERROR   NRT:nrt_tensor_allocate                     Failed to allocate nrt tensor UNNAMED",
+      "2026-Oct-22 00:59:55.105224 3081330:3085525 ERROR   NRT:nrt_tensor_allocate                     Failed to allocate nrt tensor UNNAMED",
+      "2026-Oct-22 00:59:55.108466 3081339:3083907 ERROR   NRT:nrt_tensor_allocate                     Failed to allocate nrt tensor UNNAMED",
+      "2026-Oct-22 00:59:55.107734 3081371:3085133 ERROR   NRT:nrt_tensor_allocate                     Failed to allocate nrt tensor UNNAMED",
+      "2026-Oct-22 00:59:55.108118 3081357:3084393 ERROR   NRT:nrt_tensor_allocate                     Failed to allocate nrt tensor UNNAMED",
+      "2026-Oct-22 00:59:55.113749 3081347:3081520 ERROR   NRT:nrt_tensor_allocate                     Failed to allocate nrt tensor UNNAMED",
+      "2026-Oct-22 00:59:55.111828 3081327:3085486 ERROR   NRT:nrt_tensor_allocate                     Failed to allocate nrt tensor UNNAMED",
+      "2026-Oct-22 00:59:55.112725 3081332:3083030 ERROR   NRT:nrt_tensor_allocate                     Failed to allocate nrt tensor UNNAMED",
+      "2026-Oct-22 00:59:55.115067 3081335:3082761 ERROR   NRT:nrt_tensor_allocate                     Failed to allocate nrt tensor UNNAMED",
+      "2026-Oct-22 00:59:55.308994 3081369:3083707 ERROR   NRT:nrt_tensor_allocate                     Failed to allocate nrt tensor UNNAMED",
+      "2026-Oct-22 00:59:55.310613 3081370:3081692 ERROR   NRT:nrt_tensor_allocate                     Failed to allocate nrt tensor UNNAMED",
+      "late_ema: samples=183 start_fraction=0.9 half_life_fraction=0.02 period=10 blend=0.65",
+      "/home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.",
+      "  return func(*args, **kwargs)",
+      "---",
+      "checkpoint_path:    autoresearch/runs/87-hostmem-out/out/full/full-14400-01/final.pt",
+      "training_seconds:  14311.0",
+      "budget_seconds:    14400",
+      "target_steps:      1000000",
+      "max_train_seconds: 14400",
+      "startup_allowance_est: 355.7",
+      "charged_seconds_est:   14373.4",
+      "over_budget:       False",
+      "total_seconds:     14612.6",
+      "num_steps:         19059",
+      "total_tokens_M:    19984.8",
+      "world_size:        64",
+      "lnc:               2",
+      "seq_len:           1024",
+      "num_params_M:      800.589378",
+      "xsa_last_n:        3",
+      "bigram_vocab_dim:  3072x128",
+      "ngram_tables:      2 hashed bigram tables on layers 0-2",
+      "hostmem:           8 x 67108864x64 host tables (34359.7M parameters), 19059 updates",
+      "compiled:          False",
+      "\tCommand being timed: \"timeout --signal=TERM --kill-after=60s 18000s torchrun --standalone --nproc_per_node=64 autoresearch/runs/87-hostmem-out/train.py --device-type neuron --expected-world-size 64 --device-batch-size 16 --global-batch-tokens 1048576 --max-train-seconds 14400 --num-steps 1000000 --no-eval-public --out-dir autoresearch/runs/87-hostmem-out/out/full/full-14400-01\"",
+      "\tUser time (seconds): 1723940.28",
+      "\tSystem time (seconds): 347040.44",
+      "\tPercent of CPU this job got: 14056%",
+      "\tElapsed (wall clock) time (h:mm:ss or m:ss): 4:05:33",
+      "\tAverage shared text size (kbytes): 0",
+      "\tAverage unshared data size (kbytes): 0",
+      "\tAverage stack size (kbytes): 0",
+      "\tAverage total size (kbytes): 0",
+      "\tMaximum resident set size (kbytes): 147919028",
+      "\tAverage resident set size (kbytes): 0",
+      "\tMajor (requiring I/O) page faults: 1052",
+      "\tMinor (reclaiming a frame) page faults: 10232479204",
+      "\tVoluntary context switches: 2582699349",
+      "\tInvoluntary context switches: 495812470",
+      "\tSwaps: 0",
+      "\tFile system inputs: 40",
+      "\tFile system outputs: 194018760",
+      "\tSocket messages sent: 0",
+      "\tSocket messages received: 0",
+      "\tSignals delivered: 0",
+      "\tPage size (bytes): 4096",
+      "\tExit status: 0"
+    ],
+    "steps_log_lines": 19059,
+    "last_step_boundaries": [
+      "19056",
+      "19057",
+      "19058"
+    ],
+    "step_median_ms": 740.0
+  },
+  "limitations": "Small evidence handoff only. Full logs, checkpoint and runtime dependencies retained on server; complete checkpoint handoff pending."
+}

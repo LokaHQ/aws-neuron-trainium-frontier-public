@@ -1,0 +1,76 @@
+{
+  "run_id": "85-orders-5gram",
+  "created_at_utc": "2026-10-21T14:40:00Z",
+  "phase": "predeclared",
+  "authorization": "the collaborator, 2026-10-21 ~14:00 UTC: autonomous continuation under the device-sharing policy. Number 85 claimed in the coordination file at 14:25 UTC. No submission or push.",
+  "idea": "Run 75's two 4-gram heads were the largest official CORE gain among the memory variants (+0.0127 over run 62 at -0.0027 BPB). This candidate extends the context of the memory further: the two remaining trigram heads (6, 7) become 5-gram heads with fresh multipliers, keeping two bigram, two 4-gram and two trigram heads; rows, values, parameters and host work per step are unchanged.",
+  "hypothesis": "Longer memory contexts that the on-device bigram tables cannot see raise CORE and lower BPB against the matched control 83 at unchanged capacity, as the 4-gram heads did. Falsifier: a higher composite than 83 on the local fit, or CORE below 83 by more than noise (0.007). Prior evidence: the October 14 overnight screen measured about -0.002 matched-update loss for orders 2,2,3,3,4,4,5,5 against the all-bigram/trigram layout at 1800 s (weak); run 79 regressed CORE but changed rows and multipliers too and does not isolate orders.",
+  "mechanism": "HOSTMEM_HEADS heads 6 and 7: (21782778, 55452488, 49664088, 63425959, 15576659) and (29922025, 21278658, 23321757, 39340633, 60556189), drawn by random.Random(85).randrange(prime // 8, prime); orders 2, 2, 4, 4, 3, 3, 5, 5. Positions without a full 5-token window use the reserved rows as before. Nothing else changes.",
+  "parent_provenance": {
+    "selected_parent": "75-hostmem-4gram",
+    "parent_source": "Submitted package train.py of sub-b34e061a-rq1, kept as runs/83-control-75/train.py",
+    "parent_source_sha256": "b68fea87f8a4d0a7ac4ac0950da4be0cfb64810f9c851a565f44355c3bab0648",
+    "parent_canonical_source_sha256": "0a87bcc3393eac659da33c0036f63c081cc7848bfa0b4377d84cd5845185590a"
+  },
+  "source_sha256": "fe80bd176894e91b9b36e373bfdf8458ce06e9294f9756d1ad56a5fc633378c5",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "device_batch_size": 16,
+  "grad_accumulation": 1,
+  "global_batch_tokens": 1048576,
+  "budgets": {
+    "full_seconds": 14400
+  },
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "data_order": "Run 62's deterministic document selection and reader sharding, unchanged.",
+  "schedule": {
+    "warmup_steps": 20,
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "ema_start_fraction": 0.9,
+    "ema_half_life_fraction": 0.05,
+    "ema_period_updates": 10,
+    "ema_blend": 0.65,
+    "checkpoint_reserve_seconds": 15,
+    "hostmem_reserve_seconds": 75
+  },
+  "launch": {
+    "script": "support/run_control.sh 14400 NN",
+    "waiter": "support/wait_and_launch.sh 14400 NN [idle=1800] [max=86400] under the device-sharing policy",
+    "sequence": "after 83's control and 84's probe/full attempts; no 600 s diagnosis needed (hash-spec change only, same code path as run 75)",
+    "trainer_command": "torchrun --standalone --nproc_per_node=64 autoresearch/runs/85-orders-5gram/train.py --device-type neuron --expected-world-size 64 --device-batch-size 16 --global-batch-tokens 1048576 --max-train-seconds 14400 --num-steps 1000000 --no-eval-public --out-dir <attempt>"
+  },
+  "latest_launch_utc": "2026-11-03T12:00:00Z",
+  "numerical_bounds": "Unchanged parent guards (any-rank NaN or loss above 100 stops the run). Expected update-20 loss near 83's 6.6179 (same data order; only memory keys differ).",
+  "decision_criterion": "Both scorers complete; KEEP-candidate if the local composite (2.311*BPB - 2.482*CORE) is below 83's with CORE not below 83's by more than 0.007; else DISCARD. Proposed for the organizer queue only on a local gain.",
+  "compliance": {
+    "trained_parameters": "Unchanged from run 75: 800,589,362 dense plus 34,359,738,368 host-memory row values, zero/random initialized and gradient-trained inside the timed run.",
+    "stored_data_bytes": "About 27 KB of non-parameter checkpoint bytes, unchanged.",
+    "fitted_values": "None; the multipliers are seeded random constants, not fitted.",
+    "training_text": "Shards 00000-06499 through run 62's selection; no authored text.",
+    "core_content": "None."
+  },
+  "costs": {
+    "device": "~4.5 h including both scorers",
+    "host_ram": "~344 GB /dev/shm",
+    "storage": "~72 GB checkpoint"
+  },
+  "risks": [
+    "5-gram rows are mostly singletons at 67M rows; collisions may make the change neutral or slightly negative.",
+    "Single four-hour run; CORE noise about 0.007."
+  ]
+}

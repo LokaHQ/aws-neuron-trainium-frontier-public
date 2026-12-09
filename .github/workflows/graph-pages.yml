@@ -1,0 +1,59 @@
+name: Experiment graph Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'autoresearch/**'
+      - '.github/workflows/graph-pages.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'autoresearch/**'
+      - '.github/workflows/graph-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: graph-pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Build the static graph
+        working-directory: autoresearch/ui
+        run: |
+          corepack enable
+          yarn install --frozen-lockfile
+          yarn build:pages
+      - uses: actions/upload-pages-artifact@v4
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: autoresearch/ui/dist
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

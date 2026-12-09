@@ -1,0 +1,62 @@
+{
+  "recorded_at_utc": "2026-10-13T22:00:38.967233+00:00",
+  "status": "failed",
+  "error": "Socket timeout reading two chunk streams; original helper cleaned up its owned tunnels.",
+  "original_staging_preserved": "/tmp/frontier-46-handoff-01",
+  "log_sha256": "e799c7d1933b275a0deff317032267c2636633f90cb4da7ef2bdfe2375c25b94",
+  "archive_sha256": "eb61920ad4352775eeb44bb7d9c6f3054a373be90523220bc8630236a10d0966",
+  "chunks": [
+    {
+      "name": "probe-1800-01.tar.gz.part-00",
+      "received_bytes": 1377256590,
+      "expected_bytes": 1377256590,
+      "original_helper_hash_verified": true
+    },
+    {
+      "name": "probe-1800-01.tar.gz.part-01",
+      "received_bytes": 402653184,
+      "expected_bytes": 1377256590,
+      "original_helper_hash_verified": false
+    },
+    {
+      "name": "probe-1800-01.tar.gz.part-02",
+      "received_bytes": 1066401792,
+      "expected_bytes": 1377256590,
+      "original_helper_hash_verified": false
+    },
+    {
+      "name": "probe-1800-01.tar.gz.part-03",
+      "received_bytes": 1377256590,
+      "expected_bytes": 1377256590,
+      "original_helper_hash_verified": true
+    },
+    {
+      "name": "probe-1800-01.tar.gz.part-04",
+      "received_bytes": 1377256590,
+      "expected_bytes": 1377256590,
+      "original_helper_hash_verified": true
+    },
+    {
+      "name": "probe-1800-01.tar.gz.part-05",
+      "received_bytes": 1377256590,
+      "expected_bytes": 1377256590,
+      "original_helper_hash_verified": true
+    },
+    {
+      "name": "probe-1800-01.tar.gz.part-06",
+      "received_bytes": 1377256590,
+      "expected_bytes": 1377256590,
+      "original_helper_hash_verified": true
+    },
+    {
+      "name": "probe-1800-01.tar.gz.part-07",
+      "received_bytes": 1377256588,
+      "expected_bytes": 1377256588,
+      "original_helper_hash_verified": true
+    }
+  ],
+  "retry": "Resume only missing ranges in new staging using support/resume_handoff.py; unchanged receive_control.py verification/reconciliation.",
+  "range_handler_local_check": "Disposable files:200/206 full and suffix bytes, content-range,416 invalid ranges,404 unlisted paths passed.",
+  "new_owned_http_pid": 1575670,
+  "new_owned_http_port": 6147
+}

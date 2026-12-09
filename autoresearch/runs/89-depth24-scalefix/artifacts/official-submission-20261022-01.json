@@ -1,0 +1,34 @@
+{
+  "run_id": "89-depth24-scalefix",
+  "submission_id": "sub-2d001e8a",
+  "status": "REVIEWING",
+  "observed_at_utc": "2026-10-22T10:33:38.932218+00:00",
+  "portal_submitted_display": "10/22/26, 12:32 PM Europe/local time",
+  "portal_url": "https://d3n62br6wsx257.cloudfront.net/",
+  "message": "Submitted sub-2d001e8a — pipeline triggered. View status in My Submissions.",
+  "authorization": "the user requested direct submission and explicitly reconfirmed submit run89; used requested side browser",
+  "source_sha256": "16da2788d1c06894fa89aacb22585b6441e795f0a01d3b9161838cc12a5fdb45",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "package": {
+    "path": "autoresearch/runs/89-depth24-scalefix/artifacts/submission-20261022-01.zip",
+    "bytes": 108476,
+    "sha256": "41c96a9892a291526914aeb6d3ecea6d11753dd9a375faa0d3c14870040788a0"
+  },
+  "files": {
+    "train.py": {
+      "sha256": "16da2788d1c06894fa89aacb22585b6441e795f0a01d3b9161838cc12a5fdb45",
+      "bytes": 555861
+    },
+    "inference.py": {
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "bytes": 3253
+    }
+  },
+  "preparation": "runs/89-depth24-scalefix/artifacts/official-20261022-01.json",
+  "val_bpb": null,
+  "core": null,
+  "source_changes": "None; exact canonical 16da2788 source submitted",
+  "limitations": "Local four-hour attempt still training; full-size scoring timing and checkpoint handoff remain unmeasured. REVIEWING is not a scored leaderboard entry.",
+  "resolved_upload_blocker": "Chrome-extension route refused file upload. Requested side browser successfully uploaded both exact snapshot files without changing extension permissions."
+}

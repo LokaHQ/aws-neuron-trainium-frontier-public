@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "mode": "explicit nki.simulate CPU only",
+  "target": "trn2",
+  "precise_fp": true,
+  "grid": 2,
+  "source_sha256": "8854e4ee94a4f44869eefeda501dc0a9eceb80479341a8dba672cf1cbd28037b",
+  "cases": [
+    {
+      "name": "random",
+      "relative_l2_vs_quantized_fp64": 1.3511110530650583e-06,
+      "quantized_dtype": "uint8",
+      "output_shape": [
+        512,
+        1024
+      ]
+    },
+    {
+      "name": "zero",
+      "relative_l2_vs_quantized_fp64": 0.0,
+      "quantized_dtype": "uint8",
+      "output_shape": [
+        512,
+        1024
+      ]
+    }
+  ],
+  "quantized_return_dtypes": [
+    "uint8",
+    "uint8"
+  ],
+  "wall_seconds": 2.3041958660032833
+}

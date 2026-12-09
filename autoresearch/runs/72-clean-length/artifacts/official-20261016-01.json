@@ -1,0 +1,54 @@
+{
+  "run_id": "72-clean-length",
+  "attempt_id": "official-20261016-01",
+  "status": "QUEUED",
+  "prepared_at_utc": "2026-10-16T13:15:09.973205+00:00",
+  "canonical_source_sha256": "77eec4a6d94ef9341f1ec49b2fcdc5a98cb3af9e2b3645c6b960e1af01db8d22",
+  "source_sha256": "c4732793e5ca31be547c6cb5eb7a82dc8a0b3ba36c441a927d7bf3a97b5ccfc3",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "local_scores": {
+    "val_bpb": null,
+    "core": null
+  },
+  "source": "autoresearch/runs/72-clean-length/out/full/official-20261016-01/train.py",
+  "inference": "autoresearch/runs/72-clean-length/out/full/official-20261016-01/inference.py",
+  "changes": "Batch16/1048576 launch defaults; allocator/compiler LNC2 settings; frozen inference-only FP32. Canonical training source unchanged.",
+  "cpu_checks": {
+    "scope": "CPU small fixture; no new device run or local full training",
+    "training_bf16_loss_and_all_gradients_bitwise": true,
+    "config_and_data_selection_unchanged": true,
+    "fp32_logits_bitwise_equal_to_canonical_cpu_eval": true,
+    "all_linear_inputs_outputs_fp32": true,
+    "causality_batch_independence_determinism_state_invariance": true,
+    "official_worker_contract": true,
+    "core_time_reference": {
+      "run": "57-inference-precision",
+      "variant": "fp32",
+      "seconds": 612.574247311044,
+      "limit_seconds": 3600,
+      "scope": "Existing run46 checkpoint, same inference architecture; run72 full-score timing unmeasured"
+    }
+  },
+  "prepare_check": "check passed",
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "submission_id": "sub-dd5a4ab2",
+  "status_observed_at_utc": "2026-10-16T13:20:51+00:00",
+  "portal_confirmation": "Submitted sub-dd5a4ab2 — pipeline triggered. View status in My Submissions.",
+  "confirmed_at_utc": "2026-10-16T13:20:08+00:00",
+  "portal_status_history": [
+    "SUBMITTED",
+    "REVIEWING",
+    "QUEUED"
+  ],
+  "packager_sha256": "13dfff2e381c593945e0965e6092003cf575f44105d2a9ae46bb01e860f90309",
+  "authorization": "the user explicitly ordered direct 72-clean-length submission on 2026-10-16 without local server access.",
+  "project_checks": {
+    "make lint": "PASS",
+    "make check": "PASS",
+    "make autoresearch-check": "PASS",
+    "git diff --check": "PASS",
+    "exact upload hashes and report links": "PASS"
+  }
+}

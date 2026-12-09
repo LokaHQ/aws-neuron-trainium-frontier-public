@@ -1,0 +1,129 @@
+{
+  "idea_number": 9,
+  "state": "implemented-cpu-checked-device-harness-prepared-not-registered-not-launched",
+  "prepared_at_utc": "2026-10-11T02:12:27.860055+00:00",
+  "next_run_prefix": "13 only after12verifiedhandoff/selection",
+  "source": {
+    "pull_request": "https://github.com/KellerJordan/modded-nanogpt/pull/344",
+    "head": "c4c209d1a4715f1835710936e846344dc6287651",
+    "files": {
+      "train-344.py": {
+        "bytes": 118098,
+        "sha256": "4f6ea018f36ca6fb5463087ccba15e9ae1d6403a45719851a8e02075c3ff8979"
+      },
+      "triton_kernels.py": {
+        "bytes": 90524,
+        "sha256": "537d5931c8d13205af941afef4b993b596272cf4df68543b6ae0aa55f43850b4"
+      }
+    },
+    "implementation": "triton_kernels.py FusedFP8MLPFunction lines1848\u20131947; train imports the implementation, so train alone is insufficient provenance."
+  },
+  "upstream_mechanism": "FP8 MLP projections and four backward GEMMs. dW2=post_f8_transpose@grad_f8; dW1=dpre_f8_transpose@x_f8. BF16 output, fast_accum=False for gradients. Output gradient scale exact-current amax/448; input/post/dpre scales lagged and floored. Upstream also changes attention widths/packing and architecture; those are excluded.",
+  "parent_audit": {
+    "source": "runs/06-norm-restore/train.py",
+    "sha256": "0615588fe0b43a7baaad9f4c6dff0152111951b22137d5e1b6a035e4dc8d84d2",
+    "selected_path": "_Fp8Mlp.forward uses mlp8_fwd[2]; backward mlp8_bwd[2] returns dx/dh, then compiled _fp8_mlp_bwd computes BF16 matrix weight gradients and returns FP32.",
+    "weight_gradients": "dw1=dh.T@x; dw2=dy.T@(r*r). Existing forward/dgrad use NKI FP8.",
+    "proposed_isolation": "Only MLP weight-gradient operand precision/quantization changes. Preserve forward/dgrad, ReLU-square, residual gradients, optimizer/groups/schedules/model/data. No unrelated QKV precision or attention-width changes."
+  },
+  "tier_seconds": 1800,
+  "pending": [
+    "Verify canonical selected-parent hashes/adapter, numeric quality criterion, cost/deadline reserve after12bothscorers/checksumUIhandoff/selection.",
+    "Execute the frozen full-shape native device fixture only inside canonical selected1800s training startup; any failure blocks optimizer work and requires retained outputs/new identity for source repair.",
+    "Native Torch FP8 handoff, full-shape device compilation/gradients, full-rank hashes, memory, speed and quality remain unmeasured.",
+    "No accelerator overlap while11active; no13registration/launch. Nextactualexperiment remains12architecturalgates after11verifiedhandoff/selection."
+  ],
+  "limitations": "CPU interpretation, small-shape NKI CPU simulation with explicit return-format recast, and full-shape fixture orchestration with CPU stand-ins only. Device harness prepared, not executed. Native Torch FP8 handoff/full-shape device compilation/gradients/rank hashes/peak memory/speed/quality remain unmeasured.",
+  "updated_at_utc": "2026-10-11T02:51:15.304336+00:00",
+  "adaptation": {
+    "scope": "Only MLP weight-gradient operands become FP8. Forward/dgrad/model/optimizer AST remain identical; inference adapter unchanged. This is a precision/learning1800s probe, not an equivalence or speed-only600s claim.",
+    "quantization": "BF16 x,dy,dh and BF16 post=r*r each use exact-current per-tensor multiplier240/max(abs(operand),1e-12). Quantize with legacy nl.float8_e4m3, packed256-token contraction, FP32 accumulation, inverse product dequantization and BF16 output rounding before FP32 master gradient. Zero operands remainzero.",
+    "upstream_differences": "Current scales for all four operands instead of lagged/floored upstream input/post/dpre statistics; max240 versus upstream OCP448; NKI FP32 accumulation rather than Triton fast_accum=False flag. No full recipe parity.",
+    "selected_shapes": {
+      "tokens": 16384,
+      "channels": 1024,
+      "hidden": 3072,
+      "dw1": [
+        3072,
+        1024
+      ],
+      "dw2": [
+        1024,
+        3072
+      ],
+      "grid": 2,
+      "rejected_tails": "Tokensmultiple256; quantizedfeaturemultiple512; matmulleftfeaturemultiple256/rightfeaturemultiple512. Exact selected shape supported by assertions; no dropped tails."
+    },
+    "tiling": "Quantize128x512 once per operand to HBM. Matmul128outputrows x512columns, contraction tiles128x2, partition outputrows acrossLNC2, no cross-program reduction.",
+    "scale_policy_fixed_across_budgets": true,
+    "unchanged_horizon": "Preserve selected-parent cooldown/warmup/batch/data/EMA window fractions and15s final reserve. Exact parent and numeric thresholds await12 selection."
+  },
+  "cost": {
+    "quantized_hbm_operands_bytes_per_layer_rank": 134217728,
+    "quantized_hbm_operands_mib_per_layer_rank": 128,
+    "additional_peak_memory": "Unmeasured;128MiB is only simultaneous quantized operand storage, not peak. Parent post and gradient buffers remain; compiler lifetimes/scratch unknown.",
+    "explicit_tile_storage_estimate": "Quantize192KiB SBUF; matmul544KiB SBUF plus256KiB PSUM per program, excluding compiler temporaries/unrolled liveness.",
+    "logical_hbm_traffic_estimate_mib_per_layer_rank": 1368,
+    "traffic_scope": "256MiB BF16 quantization reads+128MiB FP8 writes+960MiB repeated tiled FP8 reads+24MiB FP32 output. Estimate excludes scale prep and compiler traffic; not measured.",
+    "speed_claim": "None. Additional reductions, four quantization launches and HBM materialization/reuse can erase TensorE gains. Report actual fixed-budget tokens/updates and matched whole-step timings if claiming speed.",
+    "startup": "All new shapes must execute within first5real boundaries under unchanged1800s startup cap/excess charging. Future device fixture contributes startup wall time; no hidden optimizer updates."
+  },
+  "verification": {
+    "cpu": "local-checks.json: four06/11-with/withoutarchitectural-draft render variants, kernel instruction interpretation vs quantizedFP64, zero/tiny/outlier/tails, actual wrapper CPU I/O stand-ins, unchanged forward/dgrad/model/optimizer AST and official checkpoint/causal/batch/stateless checks.",
+    "nki_cpu_simulation": "simulator-checks.json: preciseTrn2LNC2 small512x512/512x1024 random/zero; explicit legacy recast at simulator return boundary. No native framework handoff proof.",
+    "runtime_api_audit": "runtime-api-audit.json; public installedNKI0.5 signatures plus officialAWS API contract.",
+    "source_files": {
+      "kernels.py": "1152f5c5eed820bdb8a4e8062a425af5fe8c6e68209c70a882515c3dfd56a1e4",
+      "render_candidate.py": "edcfd2b73cf949bc6433bd5e718d087a336428bb47100a60594d98385f5e2659",
+      "check_draft.py": "3e8d398f5d9e9ba83e68e021c02a70bd24ebd4388dff2038f32e53a750c966d6",
+      "simulate_check.py": "c4c64b4ebe3761f099a9ebcf8304dee5132d7c23e67f035994297e9a8b901b75",
+      "device_check.py": "4c9c1e5eb69394e703c30937beb16458ba89e9ae89bd7c5db7995ec2e2584816",
+      "check_device_harness.py": "7606e61de047d5dad4c5d279cd5b41d55cf7b2a80db9fdf04a5dfef85a595caa"
+    },
+    "reproduce": [
+      ".venv/bin/python autoresearch/ideas/drafts/fp8-wgrad/check_draft.py",
+      "On selected nativevenv CPU only: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 NKI_PRECISE_FP=1 NEURON_PLATFORM_TARGET_OVERRIDE=trn2 python simulate_check.py (beside kernels.py)",
+      ".venv/bin/python autoresearch/ideas/drafts/fp8-wgrad/check_device_harness.py"
+    ],
+    "simulator_executed_script": {
+      "path": "simulator-attempts/04-executed-simulate-check.txt",
+      "sha256": "56c8c8d9408c1dba093e3179af35a5f3e080fd661668523c2e239acec27f375a",
+      "durable_copy": "simulate_check.py formatted only; import-split-normalized AST equal"
+    },
+    "device_harness_cpu": "device-harness-checks.json: full N16384/C1024/H3072 CPU stand-ins, actual rendered wrapper, fixed tolerances/reference/corruption/RNG/integration and exclusive-receipt/MAX status protocol. NOT NKI/device validation."
+  },
+  "device_fixture": {
+    "source": "device_check.py",
+    "cpu_orchestration": "device-harness-checks.json",
+    "selected_shape_nch": [
+      16384,
+      1024,
+      3072
+    ],
+    "rank": 0,
+    "grid": 2,
+    "cases": [
+      "random BF16 operands",
+      "all-zero operands",
+      "structured token/feature patterns",
+      "actual _Fp8Mlp wrapper using unchanged real forward/dgrad controls"
+    ],
+    "native_handoff": "Four actual quantizer outputs passed directly into two matmul kernels without dtype recast; CPU decoding only observes outputs. Simulator return-format recast is not used in device fixture.",
+    "references": "Independent FP64 quantized and unquantized contractions; per-tensor scales checked against CPU exact-current BF16 inputs. Torch OCP oracle restricted to shared legacy E4M3 finite range<=240.",
+    "tolerances": {
+      "scale_relative_l2": 1e-05,
+      "scale_scaled_max": 1e-05,
+      "quantized_operand_and_wgrad_relative_l2": 0.005,
+      "quantized_operand_and_wgrad_scaled_max": 0.012,
+      "unquantized_wgrad_relative_l2": 0.08,
+      "unquantized_wgrad_scaled_max": 0.15,
+      "wrapper_forward_dx_residual_dw_repeat": 0,
+      "post_rounding": 0,
+      "finite": "Every compared tensor must be finite; zero reference must produce zero."
+    },
+    "tolerance_basis": "Quantized-reference limits retain the draft0.5% L2 bound and allow BF16 output rounding/FP32 contraction order. Unquantized limits predeclared before device work:8% L2/15% max versus CPU full-shape random observed~3.75% L2 and~4.05% max; FP8 changes learning, so this is an error cap rather than equivalence. No post-device loosening.",
+    "accounting": "Embedded after compiled islands and before data loader/first optimizer boundary. All fixture compilation, host references and MAX failure synchronization contribute launch-to-fifth-boundary startup; existing1800s cap/excess charging unchanged. No optimizer update or global CPU RNG advance. Full shape consumes host/device memory; peak unmeasured.",
+    "failure": "Exclusive original JSON receipt, repeat-failure separate receipt; all64 ranks participate in MAX status before abort. Export fp8-wgrad-device-parity.json and all failed outputs.",
+    "scope": "Rank-zero device correctness only when executed; not64-rank gradient/hash agreement or memory/speed/quality evidence."
+  }
+}

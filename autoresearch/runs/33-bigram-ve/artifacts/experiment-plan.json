@@ -1,0 +1,182 @@
+{
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": null,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "Same 16-block model as 31 plus two table lookups; the fractional time schedule needs no update estimate."
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "global_batch_tokens": 1048576,
+  "averaging": {
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "start_fraction": 0.9,
+    "half_life_fraction": 0.02,
+    "period_updates": 10,
+    "blend": 0.65,
+    "norm_restoration": true,
+    "ema_buffer_bytes_per_rank_est": 4194304,
+    "checkpoint_finalization_reserve_seconds": 15,
+    "extra_reserve_vs_parent_seconds": 0,
+    "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+    "extra_reserve_vs_retained01_seconds": 10
+  },
+  "norm_restoration": {
+    "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "terminal_all_reduce_payload_bytes": 16,
+    "zero_current_norm": "leave unchanged",
+    "norm_ratio_dtype": "float32",
+    "whole_matrix_not_per_shard": true,
+    "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+    "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+  },
+  "horizon_mapping": {
+    "probe_seconds": 1800,
+    "full_seconds": 14400,
+    "depth": "unchanged across horizons"
+  },
+  "latest_launch_utc": "2026-10-16T06:00:00Z",
+  "instance_end": "Capacity block ends 2026-10-16T11:30Z; export required artifacts before 11:00Z",
+  "device_sharing": "Launch only with no train/eval/CORE process or frontier-* tmux session active, after a CLAIM line in /tmp/frontier-collaborator-coordination.txt",
+  "device_batch_size": 16,
+  "grad_accumulation": 1,
+  "run_id": "33-bigram-ve",
+  "created_at_utc": "2026-10-12T14:57:58.022123+00:00",
+  "phase": "complete",
+  "source_sha256": "68b55adb9e7f8bda1113bf8559457a27c2fe9d1f619faa5e16cbabe4c5bf8f98",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "execution_support_sha256": {
+    "run_control.sh": "88419ef739fbd860438ceb91ecc1ae4ce471e00a163a7c04cd38ee64aed0457d",
+    "evaluate_core.sh": "2edb2e1557f7aaa68e7c4e68ce16ea3c3b3f6b57596fcdc87eddac9b939ca1b8",
+    "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+    "check_candidate.py": "da1aa0a6d9ded2357b053d95a2615ba4fa7787cadc7b2144f968004b6848299b"
+  },
+  "control": {
+    "run_id": "31-depth16-ve3",
+    "attempt_id": "probe-1800-01",
+    "budget_seconds": 1800,
+    "source_sha256": "03f7eedc1667fdd4a22783dfc779caf5070a2d1e69a041921a4edbc1b32b7f4f",
+    "recorded": {
+      "val_bpb": 0.8223583745566337,
+      "core": 0.20854340663521198,
+      "optimizer_updates": 5479
+    }
+  },
+  "idea": {
+    "title": "Hashed bigram value tables at 16 blocks",
+    "source": "Conditional memory / N-gram embeddings (DeepSeek Engram, multi-head hashing); 31 showed that token lookup tables are the strongest lever at 16 blocks"
+  },
+  "hypothesis": "Two zero-initialized 32768x1024 tables indexed by independent hashes of the (previous, current) token pair, added to the value embeddings of layers 0-2, give the early layers bigram identity that the unigram value tables cannot; at 1800 s this lowers BPB by more than the cost of the extra lookups and table traffic (about 4-6% fewer updates than 31).",
+  "purpose": "Evidence for the 4-hour configuration; not selectable as a parent without an explicit user decision.",
+  "precheck_capture": null,
+  "primary_criterion": {
+    "val_bpb_strict_upper_bound": 0.8223583745566337,
+    "core_inclusive_lower_bound": 0.20354340663521198,
+    "requires_both_scorers": true,
+    "basis": "Learning change at 1800 s against 31 probe-1800-01: BPB strictly below 31 and CORE not below 31 minus 0.005 (the allowance of 17-24, 27, 29 and 31; 1800 s CORE SD ~0.004). Declared before launch.",
+    "interpretation": "Single seed-42 probe evidence; probe success stays provisional and KEEP needs fresh 14400 s validation."
+  },
+  "falsifier": "Device OOM/compile failure, early divergence (logged loss above 7.5 at update 20; healthy depth-16 runs are near 6.7), BPB not strictly below 31, CORE below 31 minus 0.005, or any corpus/evaluator/checkpoint/handoff failure.",
+  "parent_provenance": {
+    "selected_parent": "31-depth16-ve3",
+    "parent_attempt_id": "probe-1800-01",
+    "parent_source_sha256": "03f7eedc1667fdd4a22783dfc779caf5070a2d1e69a041921a4edbc1b32b7f4f",
+    "parent_inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+    "parent_handoff": "31 passed its declared 1800 s criterion against 26 (recorded by the collaborator session)",
+    "source_lineage": "23-proj-fused -> 26 (DEPTH 16 + fp32 Muon gradients) -> 31 (VALUE_EMBEDS 3) -> this run",
+    "selectable_as_parent": "Only by explicit user decision (the 16-block lineage is evidence for the 4-hour configuration)."
+  },
+  "intended_differences": [
+    "NGRAM_TABLES = 2: two [32768, 1024] tables, zero-initialized without RNG draws; table k is indexed by (a_k * token + b_k * previous_token) mod 32749 with (a, b) = (31337, 27191) and (30011, 19997); the first position of each row uses the reserved row 32767",
+    "Their bf16 sum is added to the value embedding of layers 0-2 (the first VALUE_EMBEDS layers); layers 13-15 are unchanged",
+    "The tables train in the value-table AdamW group (lr 0.1875 x 0.866, betas (0.8, 0.995), no weight decay) as ZeRO tables"
+  ],
+  "numerical_changes": "The forward gathers the bf16-cast tables with eager F.embedding; the table gradients use the existing full-row FP8 one-hot kernel (embedding_bwd8, 32768 rows) on the hashed ids, never the token-compact path. Every other parameter, kernel and schedule is 31's; with zero tables the initial forward is bitwise identical to 31 (CPU check).",
+  "model_scale": {
+    "depth": 16,
+    "parameters": 402654252,
+    "control_parameters": 335545380,
+    "added_parameters": 67108864,
+    "zero_tables": "7 x (32768, 1024): wte, lm_head, 3 value tables, 2 bigram tables",
+    "packed_comm": {
+      "chunks": 54,
+      "chunk_elements": 3145728
+    }
+  },
+  "costs": {
+    "checkpoint_bytes_cpu_check": 1610637644,
+    "device_time_estimate_minutes": 60,
+    "added_table_traffic_per_update": "2 x 32768 x 1024 fp32 gradient reduce-scatter + bf16 all-gather",
+    "added_backward": "2 full-row FP8 one-hot GEMMs (~1.1 TFLOP each per rank)"
+  },
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "phase": "complete",
+      "budget_seconds": 1800,
+      "device_batch_size": 16,
+      "grad_accumulation": 1,
+      "global_batch_tokens": 1048576,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "launched_at_utc": "2026-10-12T21:31:51Z",
+      "launch_method": "tmux on the server via SSM send-command",
+      "note": "Launched by the the user session on the user’s decision while the collaborator's session was paused at a usage limit; precheck33 (19:51Z) passed."
+    },
+    {
+      "attempt_id": "full-14400-01",
+      "stage": "full",
+      "phase": "complete",
+      "budget_seconds": 14400,
+      "authorization": "Explicit user (the collaborator) order 2026-10-12 ~23:58Z: four-hour run of 33's config after the 36/37 probes",
+      "launch": "support/run_control.sh 14400 (fresh seed 42; schedule step-based for the first 500 updates, so the probe's clean start repeats)",
+      "launched_at_utc": "2026-10-13T00:48:52Z",
+      "note": "Launched by the the collaborator session on the collaborator’s explicit order; start identical to probe-1800-01 (update 20: 6.7296)."
+    }
+  ],
+  "unique_parameters": 402654252,
+  "local_checks": "artifacts/local-checks.json"
+}

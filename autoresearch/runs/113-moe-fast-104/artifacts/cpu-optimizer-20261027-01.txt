@@ -1,0 +1,79 @@
+[W1027 10:25:10.513492914 OperatorEntry.cpp:208] Warning: Warning only once for all operators,  other operators may also be overridden.
+  Overriding a previously registered kernel for the same operator and the same dispatch key
+  operator: aten::gather.out(Tensor self, int dim, Tensor index, *, bool sparse_grad=False, Tensor(a!) out) -> Tensor(a!)
+    registered at /pytorch/build/aten/src/ATen/RegisterSchema.cpp:6
+  dispatch key: PrivateUse1
+  previous kernel: registered at /pytorch/build/aten/src/ATen/RegisterCPU_3.cpp:7637
+       new kernel: registered at NeuronDispatcher.cpp:0 (function operator())
+{
+  "cpu_direct_registry_and_padding": "pass",
+  "meta_plan": {
+    "shape": {
+      "width": 1536,
+      "expert_hidden": 2048,
+      "layers": 15
+    },
+    "shared_dp64": {
+      "world": 64,
+      "muon_chunks": 60,
+      "muon_chunk_elements": 2359296,
+      "muon_padding_ranges": [],
+      "muon_gradient_buffer_bytes": 603979776,
+      "muon_live_buffer_bytes": 566231040,
+      "muon_owned_master_bytes": 9437184,
+      "muon_velocity_bytes": 18874368,
+      "muon_second_bytes": 6144,
+      "zero_table_count": 7,
+      "persistent_model_and_optimizer_bytes": 3415821316,
+      "first_step_small_adam_state_bytes": 751604
+    },
+    "expert_dp16": {
+      "world": 16,
+      "muon_chunks": 16,
+      "muon_chunk_elements": 6291456,
+      "muon_padding_ranges": [
+        [
+          47185920,
+          50331648
+        ],
+        [
+          97517568,
+          100663296
+        ]
+      ],
+      "muon_gradient_buffer_bytes": 402653184,
+      "muon_live_buffer_bytes": 402653184,
+      "muon_owned_master_bytes": 25165824,
+      "muon_velocity_bytes": 50331648,
+      "muon_second_bytes": 16384,
+      "zero_table_count": 0,
+      "persistent_model_and_optimizer_bytes": 918568980,
+      "first_step_small_adam_state_bytes": 0
+    },
+    "same_expert_bank_dp64_comparison": {
+      "world": 64,
+      "muon_chunks": 30,
+      "muon_chunk_elements": 3145728,
+      "muon_padding_ranges": [],
+      "muon_gradient_buffer_bytes": 805306368,
+      "muon_live_buffer_bytes": 377487360,
+      "muon_owned_master_bytes": 12582912,
+      "muon_velocity_bytes": 25165824,
+      "muon_second_bytes": 8192,
+      "zero_table_count": 0,
+      "persistent_model_and_optimizer_bytes": 1239425044,
+      "first_step_small_adam_state_bytes": 0
+    },
+    "local_persistent_model_and_optimizer_bytes": 4334390296,
+    "excludes": [
+      "activations",
+      "FP8 caches",
+      "temporary compiler/runtime workspaces",
+      "late EMA shards",
+      "host-memory system",
+      "post-step publication temporaries",
+      "model rotary buffers"
+    ]
+  }
+}
+rc=0

@@ -1,0 +1,51 @@
+{
+  "run_id": "111-heads24-109",
+  "recorded_at_utc": "2026-10-27T16:47:00+00:00",
+  "comparison": "heads16-s01 (R97_HEADS_N=16) against 109's onebyte-s01, the protocol of bpb-pair-20261027.json",
+  "attempt": {
+    "attempt_id": "heads16-s01",
+    "storage": "/mnt/frontier-data/frontier-attempts/111-heads24-109/short/heads16-s01",
+    "source_sha256": "492da1910705dc05facaadc4eec41052f873f939efd80a2dc983f1ae6fb7248c",
+    "switches": [
+      "R97_HEADS_N=16"
+    ],
+    "settings": "NUM_STEPS=2000 MAX_TRAIN_SECONDS=14400 R97_PROBE_SAVE=1 (live-weight checkpoint)",
+    "status": "rc=0 phase=complete finished=2026-10-27T16:44:24Z",
+    "preflight_switches": [
+      "R97_HEADS_N=16",
+      "R97_PROBE_SAVE=1"
+    ],
+    "update_boundaries": 2000,
+    "checkpoint": {
+      "bytes": 71921882193,
+      "sha256": "ee655c9bf0b225fd43dc1195a6c4fea0c15762da784dc0ca3d50745218a496ee"
+    },
+    "val_bpb": 0.8406960446036837,
+    "core": 0.18772806941344394,
+    "core_19_stable_share": 0.176712,
+    "median_update_seconds_from_tok_s": 0.82626
+  },
+  "decision": {
+    "d_val_bpb": -0.002739,
+    "d_update_s": 0.06443,
+    "d_core": -0.00271,
+    "d_train_loss": -0.012,
+    "rule_a": false,
+    "rule_b": false,
+    "pass": false
+  },
+  "scaling": {
+    "heads16_minus_onebyte": {
+      "val_bpb": -0.002739,
+      "update_s": 0.06443
+    },
+    "heads24_minus_onebyte": {
+      "val_bpb": -0.003366,
+      "update_s": 0.13584
+    },
+    "heads24_minus_heads16": {
+      "val_bpb": -0.000627,
+      "update_s": 0.07141
+    }
+  }
+}

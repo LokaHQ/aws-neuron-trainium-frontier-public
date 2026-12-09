@@ -1,0 +1,95 @@
+{
+ "attempt": "probe-1800-01",
+ "handoff": "partial",
+ "verified_files": [
+  {
+   "path": "core-driver.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "core-provenance.json",
+   "bytes": 1520,
+   "sha256": "52b42796cd47d616eed5f23b23e253ae4c0f85299770ee75973bf24855948d46"
+  },
+  {
+   "path": "core-status.json",
+   "bytes": 101,
+   "sha256": "3c8613c0be1a5f6afe5e967812b5f57ba88d98ed869c183975e15e11ab932953"
+  },
+  {
+   "path": "core.json",
+   "bytes": 2031,
+   "sha256": "752d735ce6a39b443df2d073dc52e5012805267e0b7301505c78f5db12fda11b"
+  },
+  {
+   "path": "core.log",
+   "bytes": 80961,
+   "sha256": "3e319d374fa510ca5af1485b959fc4ff5731f143680694f5d0d8fec50f68ade3"
+  },
+  {
+   "path": "data-inventory.json",
+   "bytes": 930268,
+   "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+  },
+  {
+   "path": "data-verification.log",
+   "bytes": 666,
+   "sha256": "d22de79ca2827588df0d72667b92f70fa9417f55af6f27e2d988fc370fa63c62"
+  },
+  {
+   "path": "eval-public.log",
+   "bytes": 2270,
+   "sha256": "4bb9d7e06a535745b3bd527504e7f6caa33759851ef8638450febd0e8d17282f"
+  },
+  {
+   "path": "executed-control.sh",
+   "bytes": 6354,
+   "sha256": "45355be2f2622e47b67b1ff2cd7d0cd0cbd427c4b0230d6e6669c9c17dff5619"
+  },
+  {
+   "path": "preflight.log",
+   "bytes": 4517,
+   "sha256": "3a95f3daa8f296886d2f751f053ef1cb7c3758870becc13fc17435738232d434"
+  },
+  {
+   "path": "status.json",
+   "bytes": 101,
+   "sha256": "5709713bf6904ce867423a9592793c1eb2395b91c07e2a11557c1bf14a6c4e72"
+  },
+  {
+   "path": "steps.log",
+   "bytes": 9495,
+   "sha256": "2d97a2c785dd740fe5edffec1ed158cfcebe8400579a33b6e7a239529f386c50"
+  },
+  {
+   "path": "train.log",
+   "bytes": 656470,
+   "sha256": "fb97a2318b0791ecc692e1017c77d3ad10d51d066a2a65751ffd1721b6543dff"
+  },
+  {
+   "path": "training-finished.txt",
+   "bytes": 21,
+   "sha256": "85e453f0a8f5ea8a43665df48d7c74b47dab8322e1400310f05ff1210d992a36"
+  },
+  {
+   "path": "training-started.txt",
+   "bytes": 21,
+   "sha256": "35f06f7322965df9d281c46076c222b08a971f8e3c58164ff03885737bbcd5a9"
+  }
+ ],
+ "verified_method": "tar.gz of the small outputs packed on the server, base64 over SSM, hash of the archive checked equal on both sides (231f74aa...3e3b); per-file hashes are of the local extracted copies",
+ "not_transferred": [
+  {
+   "path": "final.pt",
+   "bytes": 71921860960,
+   "sha256_server": "715325835ca938d5ad64e0e57060a4bf77ee545828b32eaaa26c3115015e6266",
+   "location": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/46-hostmem-rows67m/out/probe/probe-1800-01/final.pt (backing /mnt/frontier-data/frontier-attempts/46-hostmem-rows67m/probe/probe-1800-01)",
+   "reason": "71.9 GB; the tunnel handoff ran at about 5 MB/s (about 4 hours); transfer awaits the user decision"
+  },
+  {
+   "path": "runtime-deps",
+   "reason": "copy of an existing runtime directory, not an output"
+  }
+ ]
+}

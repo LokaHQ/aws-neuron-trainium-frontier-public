@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-15T15:13:07.029Z",
+  "ExecutionElapsedTime": "PT0.036S",
+  "ExecutionEndDateTime": "2026-10-15T15:13:07.029Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "UTC 2026-10-15T15:13:07.059102+00:00 updates 327 last {'step': 327, 'raw_loss': 3.5141565799713135, 'dt': 56.118010853009764, 'lrm': 0.0, 'progress': 0.744297, 'active_blocks': 22, 'growth_step': 326}\nstatus {\n  \"phase\": \"training\",\n  \"exit_code\": 1,\n  \"finished_at_utc\": \"2026-10-15T15:10:01.788699+00:00\"\n}\n\nrank63 completed None windows [{'phase': 'low', 'first_update': 150, 'status': 'captured', 'session_dir': '/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/60-depth-grow/out/probe/probe-600-04/profiles/rank63/low/i-0f259ec394ce86059_pid_3837651/1792076707657700087', 'export_seconds': 3.415328169008717}]\nprofile_files [('low/i-0f259ec394ce86059_pid_3837651/1792076707657700087/ntrace.pb', 43499102), ('low/i-0f259ec394ce86059_pid_3837651/1792076707657700087/trace_info.pb', 6804)]\nrank00 completed None windows [{'phase': 'low', 'first_update': 150, 'status': 'captured', 'session_dir': '/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/60-depth-grow/out/probe/probe-600-04/profiles/rank00/low/i-0f259ec394ce86059_pid_3837588/1792076707660191427', 'export_seconds': 1.5685116319800727}]\nprofile_files [('low/i-0f259ec394ce86059_pid_3837588/1792076707660191427/ntrace.pb', 457560836), ('low/i-0f259ec394ce86059_pid_3837588/1792076707660191427/trace_info.pb', 7988)]\n",
+  "StandardErrorContent": ""
+}

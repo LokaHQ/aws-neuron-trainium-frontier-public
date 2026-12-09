@@ -1,0 +1,17 @@
+{
+  "run_id": "92-engram-unet-87",
+  "submission_id": "sub-d669de8e",
+  "status": "INFRA_FAILED",
+  "observed_at_utc": "2026-10-23T21:01:56.876961+00:00",
+  "portal_url": "https://d3n62br6wsx257.cloudfront.net/",
+  "error": "INFRA_NEURON_DRIVER: The Neuron runtime could not start: Failed to initialize Neuron Runtime",
+  "raw_detail": "SUBMISSION DETAIL\nSUBMISSION ID\nsub-d669de8e 📋\nFILE\ntrain.py\nSTATUS\nINFRA_FAILED\nVAL_BPB\n—\nSUBMITTED\n10/23/26, 10:38 PM\nINFRA_NEURON_DRIVER: The Neuron runtime could not start: Failed to initialize Neuron Runtime",
+  "evidence": {
+    "official-failure-20261023-01.txt": {
+      "path": "runs/92-engram-unet-87/artifacts/official-failure-20261023-01.txt",
+      "bytes": 217,
+      "sha256": "10df5904eb37c374ac7f166e1ac8803b703930c7b46768fb18d9a4524f9e3813"
+    }
+  },
+  "interpretation": "Organizer infrastructure failure; no source-specific error is reported. User authorized retry with identical source."
+}

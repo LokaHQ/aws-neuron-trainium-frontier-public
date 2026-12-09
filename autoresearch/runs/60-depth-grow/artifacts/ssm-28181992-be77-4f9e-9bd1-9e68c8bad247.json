@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-15T21:36:06.054Z",
+  "ExecutionElapsedTime": "PT0.063S",
+  "ExecutionEndDateTime": "2026-10-15T21:36:06.054Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "{\"files\": [\"inference.py\", \"train.py\", \"artifacts/selection-check.json\", \"support/check_candidate.py\", \"support/check_selection.py\", \"support/plot_training.py\", \"support/evaluate_core.sh\", \"support/run_control.sh\", \"support/verify_corpus.py\"], \"hashes\": {\"train.py\": \"a69fcc0056f05a6b590b6655ccf282d7648fc2cccbd498dca091806e19808dd1\", \"inference.py\": \"8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3\"}}\nselection-check.json {\n  \"documents_seen\": 10240,\n  \"documents_kept\": 7927,\n  \"kept_fraction\": 0.7741,\n  \"word_share_kept\": 0.9454,\n  \"textbook_repeats\": 77,\n  \"textbook_fraction_of_kept\": 0.0097,\n  \"loader_seconds_per_rank_batch\": 0.0097,\n  \"deterministic\": true\n}\n\n",
+  "StandardErrorContent": ""
+}

@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-15T14:58:36.120Z",
+  "ExecutionElapsedTime": "PT0.074S",
+  "ExecutionEndDateTime": "2026-10-15T14:58:36.120Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "UTC 2026-10-15T14:58:36.186911+00:00\nactive 65 [{\"pid\": \"3837521\", \"argv\": [\"/home/ubuntu/workspace/native_venv/bin/python3\", \"/home/ubuntu/workspace/native_venv/bin/torchrun\", \"--standalone\", \"--nproc_per_node=64\", \"autoresearch/runs/60-depth-grow/out/probe/probe-600-04/executed-profile-wrapper.py\", \"autoresearch/runs/60-depth-grow/train.py\", \"--\", \"--device-type\"]}]\ntrain.log bytes 80441 tail [\"num_params=871,368,248\", \"compiled islands enabled: per-block attention, per-block MLP, loss tail\", \"micro_tokens=1,048,576 grad_accum_steps=1\", \"hostmem: 8 heads x [67108864, 64] (34,359,738,368 parameters), orders [2, 2, 2, 2, 3, 3, 3, 3], lr 0.132583 x lrm, 2 steps stale, in /dev/shm/frontier-60-depth-grow-probe-600-04/hostmem-3837588-hw4gxf41\", \"packed muon: 88 matrices in 61 chunks of 9437184 elements over 64 ranks; units [((6144, 1536), 1, 0), ((6144, 1536), 1, 0), ((6144, 1536), 1, 0), ((6144, 1536), 1, 0), ((6144, 1536), 1, 0), ((6144, 1536), 1, 0), ((6144, 1536), 1, 0), ((6144, 1536), 1, 0), ((6144, 1536), 1, 0), ((6144, 1536), 1, 0), ((6144, 1536), 1, 0), ((6144, 1536), 1, 0), ((6144, 1536), 1, 0), ((6144, 1536), 1, 0), ((6144, 1536), 1, 0), ((6144, 1536), 1, 0), ((6144, 1536), 1, 0), ((6144, 1536), 1, 0), ((6144, 1536), 1, 0), ((6144, 1536), 1, 0), ((6144, 1536), 1, 0), ((6144, 1536), 1, 0), ((1536, 3072), 2, 0), ((1536, 3072), 2, 0), ((1536, 3072), 2, 0), ((1536, 3072), 2, 0), ((1536, 3072), 2, 0), ((1536, 3072), 2, 0), ((1536, 3072), 2, 0), ((1536, 3072), 2, 0), ((1536, 3072), 2, 0), ((1536, 3072), 2, 0), ((1536, 3072), 2, 0), ((1536, 1536), 1, 1), ((1536, 1536), 1, 1), ((1536, 1536), 1, 1), ((1536, 1536), 1, 1), ((1536, 1536), 1, 1), ((1536, 1536), 1, 1), ((1536, 1536), 1, 1), ((1536, 1536), 1, 1), ((1536, 1536), 1, 1), ((1536, 1536), 1, 1), ((1536, 1536), 1, 1), ((1536, 1536), 1, 1), ((1536, 1536), 1, 1), ((1536, 1536), 1, 1), ((1536, 1536), 1, 1), ((1536, 1536), 1, 1), ((1536, 1536), 1, 1), ((1536, 1536), 1, 1), ((1536, 1536), 1, 1), ((1536, 1536), 1, 1), ((1536, 1536), 1, 1), ((1536, 1536), 2, 0), ((1536, 1536), 4, 0), ((1536, 1536), 4, 0), ((1536, 1536), 4, 0), ((1536, 1536), 4, 0), ((1536, 1536), 4, 0), ((1536, 1536), 1, 3)]\", \"zero tables: 7 x (32768, 1536) -> 512 rows per rank\"]\nfailure_signals []\ncoordination mem-ema05 full-14400-01 scored: BPB 0.7306450535903845, CORE 0.2912005878532313 (46: 0.731434/0.287555); device idle; handing off ===\n",
+  "StandardErrorContent": ""
+}

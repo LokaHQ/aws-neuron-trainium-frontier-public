@@ -1,0 +1,67 @@
+{
+  "run_id": "103-layouts-noom-97",
+  "source_sha256": "f10fa954244ac6312db740433ff8cc28aa68c50a4f67e087b1263316ff64333a",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "files": {
+    "train.py": {
+      "bytes": 681200,
+      "sha256": "f10fa954244ac6312db740433ff8cc28aa68c50a4f67e087b1263316ff64333a"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "label": "20261026-01",
+  "status": "prepared_not_submitted",
+  "prepared_at_utc": "2026-10-26T15:08:12+00:00",
+  "source_changes": "None: the upload is the canonical train.py and inference.py byte for byte.",
+  "checks": {
+    "local_checks": {
+      "receipt": "autoresearch/runs/103-layouts-noom-97/artifacts/local-checks.json",
+      "status": "passed",
+      "checked_at_utc": "2026-10-26T09:39:49+00:00",
+      "names": [
+        "source",
+        "check_103.py defaults (CPU)",
+        "prepare.py check",
+        "ruff"
+      ]
+    },
+    "prepare_check": "check passed (prepare.check_submission, lifted without torch by 00-baseline/support/submission_check_static_2026_10_25.py)",
+    "upload_settings": "each present exactly once",
+    "plan_hashes": "train.py, inference.py and prepare.py match"
+  },
+  "evidence": {
+    "attempt": "autoresearch/runs/103-layouts-noom-97/out/full/full-14400-01",
+    "status": {
+      "phase": "complete",
+      "exit_code": 0,
+      "finished_at_utc": "2026-10-26T15:04:22.067768+00:00"
+    },
+    "val_bpb": 0.7159255765599375,
+    "core": 0.30228861951889874,
+    "core_wall_seconds": 734.7389790969901,
+    "core_limit_seconds": 3600,
+    "stored_data": {
+      "receipt": "autoresearch/runs/103-layouts-noom-97/artifacts/stored-data-full-14400-01.json",
+      "checkpoint_bytes": 71921878073,
+      "non_parameter_bytes": 42765,
+      "allowance_bytes": 1073741824,
+      "fits": true
+    }
+  },
+  "limitations": [
+    "Packaged without torch: prepare's submission check ran through its own functions lifted by syntax tree; `make check`, which imports torch, was not run in this window.",
+    "No new device execution: the evidence is the recorded four-hour attempt of this exact source.",
+    "Run 103 (97's re-laid text without the output memory): local BPB 0.715926, CORE 0.302289, fit composite 0.1367 on the 2026-10-26 08:53Z constants; best local result. Not submitted: upload is the collaborator’s decision."
+  ],
+  "submission": "Not submitted. The user decides, through the portal.",
+  "archive": {
+    "path": "autoresearch/runs/103-layouts-noom-97/artifacts/submission-20261026-01.zip",
+    "bytes": 139492,
+    "sha256": "cff0697575951e0a026f8123fa3e1cae8aacf80e69c4517f71dabca4007c2d9b"
+  }
+}

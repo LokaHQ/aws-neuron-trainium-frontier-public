@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "source_sha256": "42d764ee5759087f08795f7f6eaa16eca639b8091654f74bc9c7b9117e76cbfe",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checked_at_utc": "2026-10-28T15:52:53+00:00",
+  "seconds": 8.2,
+  "checks": {
+    "source": "train.py = run 103 + 3 port122 edits; inference.py = run 103's",
+    "defaults": "R122 unset: run 103's kept (5060) and textbook (40) lists on 6500 documents",
+    "warmup": "R122_UNTIL=0.4: before 0.4 keeps 2323/5060 length-rule documents (0.459; 0.448 of their words), 0.179 ms per raw document; from 0.4 run 103's lists",
+    "prepare.py check": "check passed (prepare.check_submission, lifted without torch)",
+    "ruff": "All checks passed!"
+  },
+  "not_checked": "The device path: the loader thread's reading of the published progress on 64 ranks and the throughput of the extra Flesch pass, which the probe's update count measures."
+}

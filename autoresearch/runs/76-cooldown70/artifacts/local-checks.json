@@ -1,0 +1,52 @@
+{
+  "checked_at_utc": "2026-10-17T01:19:30.872435+00:00",
+  "scope": "CPU only; light checks (no device, NKI kernel or compiled island)",
+  "source": {
+    "parent_train_sha256": "a69fcc0056f05a6b590b6655ccf282d7648fc2cccbd498dca091806e19808dd1",
+    "train_sha256": "1be23fab55bccc71ef2cc52c2fb9f47507207ee201f7d7241c073424a0c1339b",
+    "edits": 1,
+    "inference_identical_to_62": true
+  },
+  "config_identical_to_62_except_hostmem_spec": true,
+  "hostmem_spec_changed": false,
+  "optimizer_groups_identical_to_62_up_to_matrix_rate": true,
+  "matrix_rate_scale": 1.0,
+  "schedule": {
+    "cooldown_fraction": 0.7,
+    "warmup_steps": 20,
+    "matrix_lr": 0.04375,
+    "lr_at_progress": {
+      "0.3": 1.0,
+      "0.4": 0.6325000000000001,
+      "0.5": 0.479375,
+      "0.7": 0.265,
+      "0.9": 0.08125,
+      "1.0": 0.02
+    },
+    "lr_at_update": {
+      "0": 0.05,
+      "19": 1.0,
+      "20": 1.0,
+      "50": 1.0,
+      "99": 1.0,
+      "100": 1.0
+    }
+  },
+  "hostmem": {
+    "orders": [
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3
+    ],
+    "heads": 8,
+    "rows_exact_vs_bruteforce": true
+  },
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 NEURON_CC_FLAGS=--logical-nc-config=2 TORCH_NEURONX_SEGMENT_ALLOCATOR_CONFIG=kMaxSplitSizeBytes=536870912,kMaxNonSplitRoundingBytes=67108864 torchrun --nproc_per_node=64 train.py --device-batch-size 16 --global-batch 1048576",
+  "launch_command_chars": 251,
+  "prepare_check": "check passed"
+}

@@ -1,0 +1,45 @@
+{
+  "scope": "Results-only handoff through run146; checkpoints remain server-side; no device jobs launched.",
+  "transfer": {
+    "receipts": 68,
+    "canonical_runs_audited": 65,
+    "verified_files": 11467,
+    "uncompressed_bytes": 5687576033,
+    "repository_parts": 197,
+    "repository_archive_bytes": 154652912,
+    "bulky_profiler_files_local_only": 1956
+  },
+  "project_checks": {
+    "make_lint": "PASS",
+    "make_check": "PASS",
+    "make_autoresearch_check": "PASS; CPU baseline contract probe only",
+    "yarn_build": "PASS; existing bundle-size warning",
+    "official_graph_projection": "PASS; stale live-snapshot assumptions corrected",
+    "graph_routing": "PASS;161 timeline routes,11 orbital families; obsolete manual-layout assertions retired",
+    "source_support_ast": "109 Python files parsed"
+  },
+  "ui": {
+    "rendered_inspection": "Run119 paired full-result budget table, sub-411229e3 mapping and run146 unmeasured WIP report inspected in local UI.",
+    "nodes": 146,
+    "edges": 161,
+    "layout_preserved_sha256": "0d29f2bf1075c37d7552e54cb6e57493854f26e7b12c0120d1df12b9d01b5293"
+  },
+  "best_local": {
+    "run": "119-autodata-103",
+    "attempt": "full-14400-fp8x2ng-01",
+    "val_bpb": 0.7115277255581537,
+    "core": 0.352221593631292,
+    "source_sha256": "06efdf34406f525899ca47d55d4e8c585fbca43378ce405c6d5d141f1157b629",
+    "submission": "sub-411229e3",
+    "official_status": "User confirms queued; latest authenticated receipt REVIEWING, no fresh portal poll"
+  },
+  "run146": {
+    "source_sha256": "dba375c71bfde198164b06a6e7f29774e3b1139a105c258ba60245a424224590",
+    "state": "Unvalidated work in progress; no new CPU numerical/device experiment executed."
+  },
+  "limitations": [
+    "No checkpoint load/integrity recheck or missing device-score retries.",
+    "Kernel freeze trigger is not proven; persisted logs show residual preceding-probe device ownership and new test PIDs in CPU soft lockups.",
+    "Remote PR CI/merge are tracked by GitHub."
+  ]
+}

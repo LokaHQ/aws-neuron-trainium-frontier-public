@@ -1,0 +1,127 @@
+{
+  "world": 64,
+  "shape": [
+    16384,
+    1536,
+    3072
+  ],
+  "arithmetic": "FP8 gate/up input projection, bf16 output GEMM, fp32 nonlinear intermediates",
+  "checks": {
+    "forward": {
+      "relative_rms_error_worst_rank": 0.053907494992017746,
+      "bound": 0.08,
+      "finite": true
+    },
+    "dx": {
+      "relative_rms_error_worst_rank": 0.05583563819527626,
+      "bound": 0.1,
+      "finite": true
+    },
+    "dw1": {
+      "relative_rms_error_worst_rank": 0.04154759645462036,
+      "bound": 0.12,
+      "finite": true
+    },
+    "dw2": {
+      "relative_rms_error_worst_rank": 0.0538882315158844,
+      "bound": 0.08,
+      "finite": true
+    },
+    "branch_norm_forward": {
+      "relative_rms_error_worst_rank": 0.0,
+      "bound": 0.004,
+      "finite": true
+    },
+    "branch_norm_dx": {
+      "relative_rms_error_worst_rank": 0.0,
+      "bound": 0.0001,
+      "finite": true
+    },
+    "mix_fp32_residual": {
+      "relative_rms_error_worst_rank": 0.0,
+      "bound": 1e-06,
+      "finite": true
+    },
+    "mix_fp32_branch": {
+      "relative_rms_error_worst_rank": 0.0,
+      "bound": 0.004,
+      "finite": true
+    },
+    "mix_fp32_dx": {
+      "relative_rms_error_worst_rank": 0.0,
+      "bound": 0.0001,
+      "finite": true
+    },
+    "mix_fp32_dx0": {
+      "relative_rms_error_worst_rank": 0.0,
+      "bound": 0.004,
+      "finite": true
+    },
+    "mix_fp32_dscale": {
+      "relative_rms_error_worst_rank": 0.0,
+      "bound": 0.0001,
+      "finite": true
+    },
+    "mix_bf16_residual": {
+      "relative_rms_error_worst_rank": 0.0,
+      "bound": 1e-06,
+      "finite": true
+    },
+    "mix_bf16_branch": {
+      "relative_rms_error_worst_rank": 0.0,
+      "bound": 0.004,
+      "finite": true
+    },
+    "mix_bf16_dx": {
+      "relative_rms_error_worst_rank": 0.0,
+      "bound": 0.004,
+      "finite": true
+    },
+    "mix_bf16_dx0": {
+      "relative_rms_error_worst_rank": 0.0,
+      "bound": 0.004,
+      "finite": true
+    },
+    "mix_bf16_dscale": {
+      "relative_rms_error_worst_rank": 0.0,
+      "bound": 0.0001,
+      "finite": true
+    },
+    "add_norm_residual": {
+      "relative_rms_error_worst_rank": 0.0,
+      "bound": 1e-06,
+      "finite": true
+    },
+    "add_norm_branch": {
+      "relative_rms_error_worst_rank": 0.0,
+      "bound": 0.004,
+      "finite": true
+    },
+    "add_norm_dr": {
+      "relative_rms_error_worst_rank": 0.0,
+      "bound": 0.0001,
+      "finite": true
+    },
+    "add_norm_da": {
+      "relative_rms_error_worst_rank": 0.0,
+      "bound": 0.004,
+      "finite": true
+    },
+    "residual_add_residual": {
+      "relative_rms_error_worst_rank": 0.0,
+      "bound": 1e-06,
+      "finite": true
+    },
+    "residual_add_dr": {
+      "relative_rms_error_worst_rank": 0.0,
+      "bound": 0.0001,
+      "finite": true
+    },
+    "residual_add_da": {
+      "relative_rms_error_worst_rank": 0.0,
+      "bound": 0.004,
+      "finite": true
+    }
+  },
+  "status": "PASS"
+}

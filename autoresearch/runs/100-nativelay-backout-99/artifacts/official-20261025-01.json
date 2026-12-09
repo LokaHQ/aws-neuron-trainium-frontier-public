@@ -1,0 +1,49 @@
+{
+  "run_id": "100-nativelay-backout-99",
+  "attempt_id": "official-20261025-01",
+  "status": "prepared",
+  "prepared_at_utc": "2026-10-25T16:10:22.382347+00:00",
+  "source_sha256": "67b4275f44f7806e64f330bc4b4183b5e36dbb119a9bb0134fd20d2dc2ce401b",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "source_changes": "None: identical to full-14400-01 preflight source.",
+  "local_scoring_pending": true,
+  "source": "autoresearch/runs/100-nativelay-backout-99/out/full/official-20261025-01/train.py",
+  "inference": "autoresearch/runs/100-nativelay-backout-99/out/full/official-20261025-01/inference.py",
+  "budget_seconds": 14400,
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "files": {
+    "train.py": {
+      "sha256": "67b4275f44f7806e64f330bc4b4183b5e36dbb119a9bb0134fd20d2dc2ce401b",
+      "bytes": 813198
+    },
+    "inference.py": {
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "bytes": 3253
+    }
+  },
+  "local_val_bpb": null,
+  "local_core": null,
+  "local_core_wall_seconds": null,
+  "checkpoint_size": null,
+  "compliance": {
+    "eligible_parameters": "Backbone, hashed rows and OM rows initialize without training statistics and update via model output-loss gradients. Count scratch discarded. OM tags classified as stored data.",
+    "eligible_parameter_bytes": null,
+    "non_parameter_bytes": null,
+    "stored_data_plan": "1,006,632,960 uint8 OM tags plus small buffers/metadata; below 1 GiB by plan, final checkpoint unmeasured.",
+    "label_confirmation": "Fixed-label wording remains unconfirmed by AWS; prior run 97 waiver retained in memory. the user explicitly ordered run 100 submission October 25, 2026; no organizer approval claimed."
+  },
+  "cpu_checks": {
+    "scope": "Disposable six-block CPU fixture, 64-token context, nonzero backout scalar, hashed/OM rows and tags",
+    "checkpoint_roundtrip_logits_bitwise_equal": true,
+    "nonzero_backout_checkpoint_roundtrip": true,
+    "linear_inputs_outputs_and_logits_fp32": true,
+    "causality_batch_independence_determinism_worker_contract": true,
+    "limitations": "CPU fixture; run 100 full-size device scoring and checkpoint handoff pending."
+  },
+  "prepare_check": "check passed",
+  "archive": {
+    "path": "autoresearch/runs/100-nativelay-backout-99/artifacts/submission-20261025-01.zip",
+    "bytes": 177194,
+    "sha256": "e200d2bff10da8f9984ab42e0cac422b682372a76976d1a7d4bd41832180cb38"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "run_id": "119-autodata-103",
+  "source_sha256": "3e43ad0925f0e46aec0ce2c3cc71f957c47781c7c848a2f87a935984cc7f0a6f",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "files": {
+    "train.py": {
+      "bytes": 748210,
+      "sha256": "3e43ad0925f0e46aec0ce2c3cc71f957c47781c7c848a2f87a935984cc7f0a6f"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "label": "20261029-05",
+  "status": "prepared_not_submitted",
+  "prepared_at_utc": "2026-10-29T15:59:01+00:00",
+  "canonical_source_sha256": "7cd4167dd94cdb215b51918e58c6506267a9e1a8c3029dc0921c2d0e94fd4153",
+  "config": "maxcore04",
+  "source_changes": "The canonical train.py (v16 7cd4167d) with every R119_* environment read redirected to one constant table holding full-14400-maxcore04-01's switches (support/package_119.py MAXCORE04_ENV, freeze_reads); unset switches keep their defaults. inference.py is run 103's byte for byte.",
+  "checks": {
+    "package_checks": {
+      "receipt": "autoresearch/runs/119-autodata-103/artifacts/local-checks-submission-20261029-05.json",
+      "status": "passed",
+      "names": [
+        "parity",
+        "constants",
+        "diff",
+        "loader_speed"
+      ]
+    },
+    "prepare_check": "check passed (prepare.check_submission, lifted without torch)",
+    "upload_settings": "each present exactly once"
+  },
+  "evidence": {
+    "attempt": "autoresearch/runs/103-layouts-noom-97/out/full/full-14400-01",
+    "blind": true,
+    "evidence_run": "103-layouts-noom-97",
+    "status": {
+      "phase": "complete",
+      "exit_code": 0,
+      "finished_at_utc": "2026-10-26T15:04:22.067768+00:00"
+    },
+    "core": 0.30228861951889874,
+    "core_wall_seconds": 734.7389790969901,
+    "stored_data": {
+      "receipt": "autoresearch/runs/103-layouts-noom-97/artifacts/stored-data-full-14400-01.json",
+      "non_parameter_bytes": 42765,
+      "allowance_bytes": 1073741824,
+      "fits": true
+    }
+  },
+  "limitations": [
+    "Blind when prepared: the four-hour attempt of this configuration (full-14400-maxcore04-01) had just started; the evidence is probe-1800-relaid-maxcore04-01 (1,800 s: BPB 0.809879, CORE 0.2393; composite -0.0502 against 114's control) and the maxcore02 four-hour run (official sub-58984305: BPB 0.720360, CORE 0.307556).",
+    "Model, checkpoint and inference are run 103's, so run 103's four-hour checkpoint stands in for scorer compatibility, scoring time and stored data; its scores are run 103's, not this source's.",
+    "R119_RELAID_EXTRA_PROC=1 mines in a forked process per rank (fork context), reniced by R119_MINER_NICE=5; the stream equals in-thread mining. The official runner must allow fork and an unprivileged nice increase.",
+    "First-365-shard audit passed (artifacts/audit-first-shards-maxcore04.json: re-laid share 6.4%, training shards only; the same 10 qa2 CORE 13-gram items as maxcore02's audit, encyclopedic web text, no CORE question/answer pairs)."
+  ],
+  "submission": "Not submitted. The user decides, through the portal.",
+  "archive": {
+    "path": "autoresearch/runs/119-autodata-103/artifacts/submission-20261029-05.zip",
+    "bytes": 159316,
+    "sha256": "b15588c13cd639b129845a4ce90bf781723a61403acc7b4262ac56253307ab7f"
+  }
+}

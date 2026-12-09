@@ -1,0 +1,218 @@
+{
+  "what": "nki.simulate (CPU) of fa_attn_fwd_pm_doc / fa_attn_bwd_pm2_doc (and the unchanged fa_attn_fwd_pm / fa_attn_bwd_pm2) on a [2] grid; support/sim_attn96.py. CPU simulation checks kernel logic only, not device compilation, scheduling, memory capacity or speed.",
+  "date": "2026-10-24",
+  "host": "i-REDACTED, /home/ubuntu/workspace/native_venv/bin/python3 (nki 0.5.0+28631259367.ga768afa6), run as ubuntu under nice -n 19 with one BLAS/OpenMP thread, while probe bpb96-01 was training; outputs under /mnt/frontier-data/frontier-tmp/96-docmask-sim/",
+  "train_py_sha256": "261718d3acfd5219328822ec71dcfa994441983e836cf0517ad918ed5fad1f20",
+  "kernels_py_sha256": "1497262f9fae06d44ed03422cae9a3ce5ef57a75d9edff2bab2b06aea83f9949",
+  "sim_script_sha256": {
+    "try01 (no device guard)": "68107394525f1da411c053dffeae3ab1634d504ee04153eae2e74aa6672564b2",
+    "try02 (device guard)": "b3325b27a4dd56bb3789d62fd5a6ffe81d3998f33db047153fe91032ec859f9d"
+  },
+  "command": "python3 sim_attn96.py kernels.py OUT.json B H S (kernels.py = sim_attn96.py --extract train.py)",
+  "device_note": "try01 (before the guard) imported torch through the simulator and torch's backend autoload imported torch_neuronx, which mapped libnrt and opened /dev/neuron0 (no npid_attach in the kernel log after 01:51 UTC, the probe kept stepping at 0.77-0.79 s). try02 sets TORCH_DEVICE_BACKEND_AUTOLOAD=0 and blocks torch_neuronx/libneuronxla: no Neuron fd, libnrt not mapped (device_guard below).",
+  "results": {
+    "try02 B=16 H=12 S=1024 (training shape)": {
+      "shape": [
+        16,
+        12,
+        1024,
+        128
+      ],
+      "doc_counts": [
+        2,
+        10,
+        3,
+        114,
+        2,
+        10,
+        3,
+        114,
+        2,
+        10,
+        3,
+        114,
+        2,
+        10,
+        3,
+        114
+      ],
+      "sim_seconds_masked": 26.1,
+      "rel_vs_bf16_emulation": {
+        "o": 0.001492288578708803,
+        "dq": 0.001659360917303464,
+        "dk": 0.0016594766835715772,
+        "dv": 0.0016384971869706786
+      },
+      "rel_vs_float64": {
+        "o": 0.0017824867662933072,
+        "dq": 0.003541456839408258,
+        "dk": 0.0035070806339717858,
+        "dv": 0.0024676642981858485
+      },
+      "lse_max_abs": {
+        "vs_bf16_emulation": 0.0039052605303879773,
+        "vs_float64": 0.00380329423485648
+      },
+      "transposes_exact": true,
+      "sim_seconds_plain_and_one_doc": 48.2,
+      "one_doc_bitwise_vs_plain": {
+        "o": true,
+        "lse": true,
+        "qT": true,
+        "kT": true,
+        "vT": true,
+        "dq": true,
+        "dk": true,
+        "dv": true
+      },
+      "multi_doc_differs_from_plain_o_rel": 2.1642323729161643,
+      "device_guard": {
+        "neuron_fds": [],
+        "libnrt_mapped": false,
+        "blocked_modules_loaded": []
+      },
+      "pass": true
+    },
+    "try02 B=4 H=2 S=1024": {
+      "shape": [
+        4,
+        2,
+        1024,
+        128
+      ],
+      "doc_counts": [
+        2,
+        10,
+        3,
+        116
+      ],
+      "sim_seconds_masked": 2.0,
+      "rel_vs_bf16_emulation": {
+        "o": 0.0014879056319518538,
+        "dq": 0.0016590218066941077,
+        "dk": 0.0016564151321280408,
+        "dv": 0.0016439051421013743
+      },
+      "rel_vs_float64": {
+        "o": 0.0017791505962294854,
+        "dq": 0.003488558036543129,
+        "dk": 0.0034600835176866076,
+        "dv": 0.0025047737816269212
+      },
+      "lse_max_abs": {
+        "vs_bf16_emulation": 0.0010501944646188477,
+        "vs_float64": 0.003678123085950613
+      },
+      "transposes_exact": true,
+      "sim_seconds_plain_and_one_doc": 1.8,
+      "one_doc_bitwise_vs_plain": {
+        "o": true,
+        "lse": true,
+        "qT": true,
+        "kT": true,
+        "vT": true,
+        "dq": true,
+        "dk": true,
+        "dv": true
+      },
+      "multi_doc_differs_from_plain_o_rel": 2.1701786151668454,
+      "device_guard": {
+        "neuron_fds": [],
+        "libnrt_mapped": false,
+        "blocked_modules_loaded": []
+      },
+      "pass": true
+    },
+    "try02 B=2 H=1 S=512": {
+      "shape": [
+        2,
+        1,
+        512,
+        128
+      ],
+      "doc_counts": [
+        2,
+        7
+      ],
+      "sim_seconds_masked": 1.0,
+      "rel_vs_bf16_emulation": {
+        "o": 0.001593663288659903,
+        "dq": 0.0016674840250157773,
+        "dk": 0.0016621659187217462,
+        "dv": 0.0016192498414233285
+      },
+      "rel_vs_float64": {
+        "o": 0.0020175241290672657,
+        "dq": 0.003169243487545846,
+        "dk": 0.0031356145491377454,
+        "dv": 0.002360044841667459
+      },
+      "lse_max_abs": {
+        "vs_bf16_emulation": 4.55384686315341e-06,
+        "vs_float64": 0.0029823965345430192
+      },
+      "transposes_exact": true,
+      "sim_seconds_plain_and_one_doc": 0.2,
+      "one_doc_bitwise_vs_plain": {
+        "o": true,
+        "lse": true,
+        "qT": true,
+        "kT": true,
+        "vT": true,
+        "dq": true,
+        "dk": true,
+        "dv": true
+      },
+      "multi_doc_differs_from_plain_o_rel": 0.9177219700805702,
+      "device_guard": {
+        "neuron_fds": [],
+        "libnrt_mapped": false,
+        "blocked_modules_loaded": []
+      },
+      "pass": true
+    },
+    "try01 B=2 H=1 S=512 (no device guard)": {
+      "shape": [
+        2,
+        1,
+        512,
+        128
+      ],
+      "doc_counts": [
+        2,
+        7
+      ],
+      "sim_seconds_masked": 3.5,
+      "rel_vs_bf16_emulation": {
+        "o": 0.001593663288659903,
+        "dq": 0.0016674840250157773,
+        "dk": 0.0016621659187217462,
+        "dv": 0.0016192498414233285
+      },
+      "rel_vs_float64": {
+        "o": 0.0020175241290672657,
+        "dq": 0.003169243487545846,
+        "dk": 0.0031356145491377454,
+        "dv": 0.002360044841667459
+      },
+      "lse_max_abs": {
+        "vs_bf16_emulation": 4.55384686315341e-06,
+        "vs_float64": 0.0029823965345430192
+      },
+      "transposes_exact": true,
+      "sim_seconds_plain_and_one_doc": 0.4,
+      "one_doc_bitwise_vs_plain": {
+        "o": true,
+        "lse": true,
+        "qT": true,
+        "kT": true,
+        "vT": true,
+        "dq": true,
+        "dk": true,
+        "dv": true
+      },
+      "multi_doc_differs_from_plain_o_rel": 0.9177219700805702,
+      "pass": true
+    }
+  }
+}

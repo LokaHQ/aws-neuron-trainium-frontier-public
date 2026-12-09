@@ -1,0 +1,66 @@
+{
+  "run_id": "20-architectural-gates-centered",
+  "attempt_id": "probe-1800-01",
+  "stage": "probe",
+  "phase": "failed-startup",
+  "budget_seconds": 1800,
+  "budget_completed": false,
+  "status": {
+    "phase": "training",
+    "exit_code": 1,
+    "finished_at_utc": "2026-10-11T09:07:09.357482+00:00"
+  },
+  "source_sha256": "aba91a8fee7e4b674e2c0b2b32ae31afdc8750020c32cabe4e640d3d4e7c9067",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "training_started_at_utc": "2026-10-11T09:05:41Z",
+  "completed_optimizer_updates": 0,
+  "executed_global_tokens": 0,
+  "checkpoint": null,
+  "results": {
+    "val_bpb": null,
+    "core": null
+  },
+  "reason": "Native zero-residual real-glue x gradient failed fixed.025L2/.05max:7.216464325091444/7.197530864197531; initial/learned cases passed, zero aborted. Fixture used1e-6 RMS epsilon while selected native kernels use2^-23. No optimizer updates/checkpoint/scores; tolerances unchanged.",
+  "training_shard_count": 6500,
+  "device_parity": {
+    "path": "out/probe/probe-1800-01/architectural-device-parity.json",
+    "status": "failed",
+    "wall_seconds": 53.919553807005286,
+    "completed_cases": [
+      "initial",
+      "learned"
+    ],
+    "scope": "Initial/learned generator and selected-glue cases passed; zero real-glue gradient failed, large-residual not reached. No real-Adam/128-training diagnostics executed."
+  },
+  "transfer_files": 62,
+  "local_handoff": "complete: all62files checksum/UI verified",
+  "diagnosis": {
+    "classification": "fixture-reference epsilon mismatch",
+    "established": "Selected unchanged native MixNorm/AddNorm use RMS_EPS=2^-23; new20 native fixture independently used1e-6 twice. Zero residual exposes different backward gain; CPU harness arithmetic stand-ins copied fixture1e-6, so did not detect the contract mismatch.",
+    "actual_RMS_EPS": 1.1920928955078125e-07,
+    "fixture_RMS_EPS": 1e-06,
+    "native_completed_cases": [
+      "initial",
+      "learned"
+    ],
+    "raw_error": "AssertionError(('zero', 'x', '(7.216464325091444, 7.197530864197531, 0.025, 0.05)'))",
+    "zero_chain_gain_formula": "(1 + .07/sqrt(eps))*(1 + .05/sqrt(eps)); BF16 upstream rounding changes exact observed ratio",
+    "zero_FP64_native_chain_gain": 29708.68512508881,
+    "zero_FP64_fixture_chain_gain": 3621.0,
+    "training_math_change_needed": false,
+    "fixed_bounds_changed": false,
+    "repair_requirement": "Separate identified retry must fix reference and CPU stand-in epsilon to the selected kernel constant, assert extracted literal/policy agreement, preserve frozen20 source/support/output and exact numeric bounds. Native corrected proof/training still unmeasured.",
+    "NaN_cause_proven": false
+  },
+  "scorer_status": "No checkpoint: bothscorers/record_control inapplicable. No executed optimizer boundaries: analyze_control/trainingcurve/chargedthroughput inapplicable.",
+  "ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T09:13:31.863082+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "Failed20/nullall3slots/retained06matched30minparent",
+      "Nativeinitial-learnedpass/zero failure/actualepsilon-vs-reference audit; unchangedfixedbounds",
+      "62fileschecksum verified/source-support-driver/rawJSON/immutablemetadata present; noCP/scorers/trainingcurve"
+    ]
+  }
+}

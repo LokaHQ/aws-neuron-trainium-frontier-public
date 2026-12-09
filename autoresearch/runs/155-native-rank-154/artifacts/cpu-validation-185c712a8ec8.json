@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "train_sha256": "185c712a8ec819f2fc60bff34e79be0d67c22fce8c0a31381810dd9b26e819e6",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "native_source_parser": "original five options preserved; QAMC excluded",
+  "deduplication": "rotations, within-rank and cross-rank conflicting keys, single-rank ownership, max two presentations",
+  "packing": "16x1024; raw rows preserved; exact official-tokenizer answer boundaries; BOS-separated filler",
+  "max_parameter_gradient_error": 8.326672684688674e-17,
+  "memory_gradients": "nonzero and matching",
+  "global_normalization": "two-rank mean with unequal LM counts matches global reference",
+  "phase_plans": "full and probe fit inherited 400s-margin finalization schedules",
+  "zero_sample_ema": "Actual frozen blended_shards branch refuses unaveraged weights",
+  "inference": "FP32, full vocabulary, causal, batch-independent, state-preserving",
+  "limitations": "CPU fixtures only; no real all-rank bank census, NKI device compile/parity, timing or quality evidence"
+}

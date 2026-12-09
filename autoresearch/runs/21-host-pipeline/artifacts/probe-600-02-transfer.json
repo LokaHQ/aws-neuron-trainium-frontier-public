@@ -1,0 +1,1663 @@
+{
+  "run_id": "21-host-pipeline",
+  "attempt_id": "probe-600-02",
+  "stage": "probe",
+  "instance_id": "i-REDACTED",
+  "server_checkout": "/home/ubuntu/aws-neuron-trainium-frontier",
+  "server_commit": "8248c5542cd9752b37f4bab9c1a1738cf4845e6f",
+  "exported_at_utc": "2026-10-11T23:23:11.593481+00:00",
+  "archive": {
+    "name": "probe-600-02.tar.gz",
+    "bytes": 727769522,
+    "sha256": "3162d858d47ce67a223bee045cd3dfdb5a26107e0ed065e67022f0b5cc0ff04a"
+  },
+  "verified_at_utc": "2026-10-11T23:26:34.451461+00:00",
+  "transport": "Eight loopback HTTP streams through authenticated AWS SSM port-forwarding sessions.",
+  "local_run_path": "autoresearch/runs/21-host-pipeline",
+  "files": [
+    {
+      "path": "autoresearch/core-bundle.json",
+      "bytes": 828,
+      "sha256": "7db9bb10f0ff53f7da65ecb577b5633a732f2ecea8320460c75973ac4baf849c",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/server-records/autoresearch/core-bundle.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/artifacts/experiment-plan.json",
+      "bytes": 4451,
+      "sha256": "406278acc93bc20c939e6d6e1f7fdc0af120852dc164b7ac69f431760e134554",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/server-records/autoresearch/runs/21-host-pipeline/artifacts/experiment-plan.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/server-records/autoresearch/runs/21-host-pipeline/inference.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/core-driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/core-driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/core-provenance.json",
+      "bytes": 1518,
+      "sha256": "c33311b42f7db39a81b89564a0fdab4751e2560e1c68a6f5ea85be6279ffc39c",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/core-provenance.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/core-status.json",
+      "bytes": 101,
+      "sha256": "744763ee9c1159911830349763a326cb97534effc22625bddec458d2f4fba8b3",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/core-status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/core.json",
+      "bytes": 2024,
+      "sha256": "2937138a55771f16c2a71cf1d71c045b4b960245c97d2e471d81be2f2b4ee1b0",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/core.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/core.log",
+      "bytes": 80941,
+      "sha256": "02a62c5cf9d299b34085e69b5efba102ea79a73156079477e64bae3a055ff77e",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/core.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/data-verification.log",
+      "bytes": 666,
+      "sha256": "17e779a8702d74bec450d6465f4a763859508236165cb2db9ab1e767cc901a1b",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/eval-public.log",
+      "bytes": 2254,
+      "sha256": "03d383959dc43584e68e0ba3f9c2e6746c5865b628b4e2c403ea7fca79d11c06",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/eval-public.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/executed-control.sh",
+      "bytes": 5561,
+      "sha256": "e8845b8c6ddfb5b5e3e2de7785a6de25ba87458dff18da6ed2f6f9129ed52df8",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/final.pt",
+      "bytes": 780156480,
+      "sha256": "8cbe0daa06c75056e3d0bd9a7be24edbe5ad0f952e0c891f4dbf918f347560a8",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/final.pt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/preflight.log",
+      "bytes": 4858,
+      "sha256": "4a3dc4ca79abe826a3f7f6f1393230c54a20904ccd3a46c6891538834a2646c9",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/runtime-deps/tiktoken/__init__.py",
+      "bytes": 346,
+      "sha256": "3feb6a819185a05dc4112d0a826f16c92079eda97dd54b0982fb196ffce06f11",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/runtime-deps/tiktoken/__init__.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/runtime-deps/tiktoken/_educational.py",
+      "bytes": 8229,
+      "sha256": "4d414ea7c43dd568eb4ef18a842344cab86dbdaf365257a75df84fcbdcd2ed54",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/runtime-deps/tiktoken/_educational.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 3442848,
+      "sha256": "5f34748b2afcbb453d39a57ed12a53873f3ba4bfe4737f549456bcbdbcafb3fc",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/runtime-deps/tiktoken/core.py",
+      "bytes": 17601,
+      "sha256": "3c136f06b05992855dc329216dfa1fa5b6718cccd3d79f658262de8f871f45f0",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/runtime-deps/tiktoken/core.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/runtime-deps/tiktoken/load.py",
+      "bytes": 5887,
+      "sha256": "43c3cfb29dc48a74e70e0c85bb01cfd96a3de069a98de8778ccab7f72a2836cc",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/runtime-deps/tiktoken/load.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/runtime-deps/tiktoken/model.py",
+      "bytes": 4061,
+      "sha256": "779ee48b1b24b08bfa5444a77558ef9860518fc2eb485180c14095e7166dc519",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/runtime-deps/tiktoken/model.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/runtime-deps/tiktoken/py.typed",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/runtime-deps/tiktoken/py.typed",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/runtime-deps/tiktoken/registry.py",
+      "bytes": 3256,
+      "sha256": "edf92d65b27529c9bcb15c968047c8cbe6717d4bdc5eea4b50d5ca3df486c105",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/runtime-deps/tiktoken/registry.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "bytes": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "bytes": 6669,
+      "sha256": "d7f56e95481c32409b7159ed5e12b15176b82d36b680d17bd66c1350d6b59364",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "bytes": 1577,
+      "sha256": "aa52f6faae4417fa93a76040d1aa37613dc790cec8e63ebdacb478d3ef0ae4c5",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "bytes": 113,
+      "sha256": "a1480a2dc12a7f86f750de7133b0492aeecb253448c1098ffde146e52cc119a4",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "bytes": 1078,
+      "sha256": "418cb499b436128d653d79941333a5437b7be2ea9213dcc2f04d15d5d2c51d86",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "bytes": 22,
+      "sha256": "e781b931c7909ee0fb117be9ee3cc6c430daa40d623b0b21efb8e108df562a47",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/runtime-deps/tiktoken_ext/openai_public.py",
+      "bytes": 5613,
+      "sha256": "954392738e60d0fb6dca1dad80872efc47c8e2733babecbbf0a23970ed66c2cb",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/runtime-deps/tiktoken_ext/openai_public.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/status.json",
+      "bytes": 101,
+      "sha256": "e7a7208e45e7dffd194fb95ceed2388ba325b594de11a254f02ae170e75af797",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/steps.log",
+      "bytes": 12850,
+      "sha256": "168ba7fb498fb6ffea1d616a0717addd1463d5d4ded28c8bfc39b931bf105ca0",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/train.log",
+      "bytes": 118546,
+      "sha256": "948463c570bbf55c20f408a91a46ed1b87a595f8e7c587643ccd41a0698e0bff",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/training-finished.txt",
+      "bytes": 21,
+      "sha256": "46bcd9b4f4f35a76878680fc1e75db89bbfdf583c5ced207d63b4f46b74ad0de",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/training-finished.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/training-started.txt",
+      "bytes": 21,
+      "sha256": "e8b3fabc9e06df0349d88d0694ad979ee792c6922c3496adf973d15abaa18151",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank00.json",
+      "bytes": 1922,
+      "sha256": "c45d1d725fa78549d2a21f96fadb001a16e2adba039dbc7ad187c1f498ebc847",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank00.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank01.json",
+      "bytes": 1919,
+      "sha256": "d315bf5a44391a593081ae4f96cf1e60e5124fabdca136c44b3994a49e92cd03",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank01.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank02.json",
+      "bytes": 1917,
+      "sha256": "c2cfb9911a35993af895e0f45398e019076f77d0585239e368b9b1b406ba04f3",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank02.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank03.json",
+      "bytes": 1840,
+      "sha256": "f3dc5b3cace0302ff4b7e576afe1a832c13607c3332d8ae540208bd17901e4d1",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank03.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank04.json",
+      "bytes": 1921,
+      "sha256": "5b1e2e60c13be58611a78efce83b16b1c854beaab8e51bc0543ead0b5c9518cb",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank04.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank05.json",
+      "bytes": 1914,
+      "sha256": "53c8a9e4aaf0e93772d34b8914101d072070075d68cf21571d7469111785d2a4",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank05.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank06.json",
+      "bytes": 1840,
+      "sha256": "5157e9c6fec0b0046ec7c356012b4727aa965c0fc9ba1d10f535fab6d88b45db",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank06.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank07.json",
+      "bytes": 1923,
+      "sha256": "3886fe1b36380e7be8efc8b7d07c8a54ec9ad93f0dce784bb7e47171774924ff",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank07.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank08.json",
+      "bytes": 1920,
+      "sha256": "d9af31fe0a9b8e1b7e597c26869ca136ea8a7fe1e1836af28277e555302400f8",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank08.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank09.json",
+      "bytes": 1915,
+      "sha256": "f2bea7103f73f61a8fedeea4a5b84a476537bda5df7d82c7585dfb2375ac2a29",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank09.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank10.json",
+      "bytes": 1918,
+      "sha256": "339b0ecf39e7c2da215729063044137d421260d68c0733a2a55e722da6eb2cf0",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank10.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank11.json",
+      "bytes": 1922,
+      "sha256": "5cc2e3f1bb5160a0a633a279674aefd732de6a77ca6f1e8fb8109ff1fdc663ba",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank11.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank12.json",
+      "bytes": 1918,
+      "sha256": "2891a498605ce6cb5c9ae69b671ed7abdb178715ea84ef42706c3469e569eae7",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank12.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank13.json",
+      "bytes": 1915,
+      "sha256": "2eecf15f420446efc7d9d2b0c8864aa1d6f87c7e14bcf94908ebc26ded1eed5f",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank13.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank14.json",
+      "bytes": 1926,
+      "sha256": "0175157623118d25bb521d561bb6ca68ce7855b861355831a590e757e280e9a4",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank14.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank15.json",
+      "bytes": 1925,
+      "sha256": "f0ce089c7520780ed2bf3e0498f206341262fd1784a657b0d7cb820c01567af6",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank15.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank16.json",
+      "bytes": 1837,
+      "sha256": "f1ca5de2e52f53ac762883220669c94b4feb639ce9f1c3994627118d86650790",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank16.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank17.json",
+      "bytes": 1921,
+      "sha256": "e74dbc140f11f55566fe12eb57bb8385957c144eb09c502fd1c83abbea651ee0",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank17.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank18.json",
+      "bytes": 1833,
+      "sha256": "143064c8756c6dcd260baad4d88d4bc65259bff9f95bfe6dc849a55831b45bc4",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank18.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank19.json",
+      "bytes": 1919,
+      "sha256": "fefe60f62fcd8ca45eb7c432f93d683978ad15aca6d1a5eceaa1ddbc5886c24f",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank19.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank20.json",
+      "bytes": 1919,
+      "sha256": "e849698e08c69c7aa9ecf7f56c8c3be63e5f2711575e7a2735c2b6794c5b48b0",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank20.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank21.json",
+      "bytes": 1925,
+      "sha256": "cfa8f6dc186cb1a40c470842d1b985d3f613913763600329f57ff5cbb22207dc",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank21.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank22.json",
+      "bytes": 1923,
+      "sha256": "c71d5d3fb5a6b31a0c6c976938f1284ef68d95bade2599689bfddfc772160f61",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank22.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank23.json",
+      "bytes": 1837,
+      "sha256": "fe25173e22be53455359043ad47acdbdd815c2e3a5e07e2806128a53d12bdeaa",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank23.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank24.json",
+      "bytes": 1917,
+      "sha256": "6978200e4555fa1288a76ef8a9539bec79fba34d721f127a8c6940d197cecd22",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank24.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank25.json",
+      "bytes": 1917,
+      "sha256": "030c4f54f2405cfaedee46999ee2e38d1ee73399acd1bff93766c89af8a0a2bf",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank25.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank26.json",
+      "bytes": 1993,
+      "sha256": "f79f24f4fdcaf45c40a4a140fe0094689bf43391344ffe2b0329486496a140c7",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank26.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank27.json",
+      "bytes": 1925,
+      "sha256": "c49cceff211af8f7d462206712e8a49c25efd34bfe830f06b5df1508635e85d9",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank27.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank28.json",
+      "bytes": 1914,
+      "sha256": "b899bc74b19d90e3f258974c5e69f4a20923ab6cbfc48db6ade2fda917faa974",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank28.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank29.json",
+      "bytes": 1923,
+      "sha256": "1cd926122eea4d7f0a07f713aca1aab656807aaf5a00c5759bb0580cbe874c7f",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank29.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank30.json",
+      "bytes": 1926,
+      "sha256": "9025f700ccff446e26a59c51a363a8db3db0d4c6694a57c75d2ff30b1294ead2",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank30.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank31.json",
+      "bytes": 1921,
+      "sha256": "352d83f693ea37c191706ebcaf29175c1d0f2c023d185924c2a19229ac4ed2fd",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank31.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank32.json",
+      "bytes": 1913,
+      "sha256": "c8dda262b9a586589df2e6eb6945af1312ae957402b7fc8d50569c7232defcc4",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank32.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank33.json",
+      "bytes": 1830,
+      "sha256": "e8936f870770f19a7311ed1e78d8fa86c2707c78d86c760dfc1f8d418f7f6e25",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank33.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank34.json",
+      "bytes": 1838,
+      "sha256": "8019dfa91bd6e1dae6a936c186c117a4e34c07b343ea8d39def28e2e289c5ca0",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank34.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank35.json",
+      "bytes": 1921,
+      "sha256": "d06d2d0c7ee0e58e36ed3e3f873e9a20739d4922d3205af4ca09cf049bae89fe",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank35.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank36.json",
+      "bytes": 1912,
+      "sha256": "954b22291ec4e8fc13a034fd6d1469b65682d6f4deb920cf3eae1570adf39600",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank36.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank37.json",
+      "bytes": 1833,
+      "sha256": "57379bfacec262760035566bc04ecc617963155cef1f163c7d8356d4e9799680",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank37.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank38.json",
+      "bytes": 2001,
+      "sha256": "5de48e6df445cdc6788ee90d9caa09ff3cf497c6c0769c7c864df8078907fae7",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank38.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank39.json",
+      "bytes": 1831,
+      "sha256": "ea75bfdeadbe9a42eb4f57e30c485908c13cc532fa12345893cf60f7ba3814f2",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank39.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank40.json",
+      "bytes": 1836,
+      "sha256": "19e4d23fb0b3fbe88a560f2c7b3801593edfc4ebd1ad2516be5726c1bdc7306c",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank40.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank41.json",
+      "bytes": 1836,
+      "sha256": "9efe205dea93d46d79271f5fac3c44babc6336049c40a3bd7d11031849c45598",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank41.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank42.json",
+      "bytes": 1920,
+      "sha256": "734668024c4b3a8c7a2a5f3553ee5df38d2140bba05c00175dcf3b252b1d637c",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank42.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank43.json",
+      "bytes": 1835,
+      "sha256": "ad1b12cefcebab219166603b2147cae035acd7c967c0d19c351c8c320ef2b58e",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank43.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank44.json",
+      "bytes": 1837,
+      "sha256": "1a4752d3f781cc35763ab1cd0b4ac3177f6cf4d95c58a288cd93ffe95e2431be",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank44.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank45.json",
+      "bytes": 1839,
+      "sha256": "65af488c7b9f0e5a28a3b64b61c6643adfba3fb47684a7e529f2baf8f7ead242",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank45.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank46.json",
+      "bytes": 1837,
+      "sha256": "95509859c374070210793459b87d0607d22be9a76c93cb385e7fa74ac33806e9",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank46.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank47.json",
+      "bytes": 1826,
+      "sha256": "b33d7fbfc141f9bcc5ccfd72e1a3a7d14e7236c395ca1dea4ab25082ed7e33a0",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank47.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank48.json",
+      "bytes": 1913,
+      "sha256": "17eec785b293aaa0359e361d50c44cfb8c1d3d01fb46925e07d5140ec22af5cf",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank48.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank49.json",
+      "bytes": 1914,
+      "sha256": "fe5878d8816c76a8e56cf975b8eeb45f84aec82c7b466b646c9695e8cb461d79",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank49.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank50.json",
+      "bytes": 1917,
+      "sha256": "ce2f91be7e4bb3a21421acf9420de2aa54b4255cc30752d63140e6c91de17c89",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank50.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank51.json",
+      "bytes": 1841,
+      "sha256": "cbd58c4ee5d69db1a342527f2fe0a45fe6ff1df04ae0fba75ebd56917455de6d",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank51.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank52.json",
+      "bytes": 1918,
+      "sha256": "65646ef4e376ee10d254ca17a829d0f53c9bbe2f555c53b986da78458dcade1c",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank52.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank53.json",
+      "bytes": 1924,
+      "sha256": "ee075e954f2cfa6114f28c2938f3ff265acc5937d7e4d78150630b7aa1836f77",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank53.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank54.json",
+      "bytes": 1834,
+      "sha256": "5a9e9c494f4d3c9307be7c1f3be8983afb551a27c2956ad98673b698e3211eb7",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank54.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank55.json",
+      "bytes": 2002,
+      "sha256": "5e105560471977fedda1a61bd39d63716d586119cd1d33fe9288cf16f704af13",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank55.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank56.json",
+      "bytes": 1922,
+      "sha256": "469461dcb1e29b8e5e43fd46c16a727e4f9db11f52b0c07a8ba9514a828df4f3",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank56.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank57.json",
+      "bytes": 1918,
+      "sha256": "618455daf4c92621518c826a8f0c2bd2e262954e8635295d81d0585dbaaeb71c",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank57.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank58.json",
+      "bytes": 1927,
+      "sha256": "c3422539084abd33c6f79bf6fbfbe4372feea6d70f51550a157f15875e0f09d8",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank58.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank59.json",
+      "bytes": 1837,
+      "sha256": "853a3ad0967586d1bf772c3481a58310fe584329a8b80a4c9e546a9524d48c3c",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank59.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank60.json",
+      "bytes": 1922,
+      "sha256": "63b7430d9ba8848c3bd2c950572c0e2ceb7d29d618ac39b872bb9d705e1ef285",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank60.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank61.json",
+      "bytes": 1920,
+      "sha256": "731f5f8265cf928bea6bf15e85545e223228b38ae88990f0d0485e7465bb5796",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank61.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank62.json",
+      "bytes": 1835,
+      "sha256": "3c3fd5ff9c5310b06303f52a09b249e4135da60f331a5b906e125760c44c23ba",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank62.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank63.json",
+      "bytes": 1837,
+      "sha256": "17606a582008a0a04839e1102dac91616d9b1d07383c0b0c8a61db53201f7de7",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/loader-rank63.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank00/i-0f259ec394ce86059_pid_843639/1791757142507369636/cpu_util.pb",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank00/i-0f259ec394ce86059_pid_843639/1791757142507369636/cpu_util.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank00/i-0f259ec394ce86059_pid_843639/1791757142507369636/host_mem.pb",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank00/i-0f259ec394ce86059_pid_843639/1791757142507369636/host_mem.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank00/i-0f259ec394ce86059_pid_843639/1791757142507369636/key_averages.txt",
+      "bytes": 551,
+      "sha256": "2ccd109fefe4baa861f8dbf20970c69616550e6b95df5cbba6cb0be4af60aa44",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank00/i-0f259ec394ce86059_pid_843639/1791757142507369636/key_averages.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank00/i-0f259ec394ce86059_pid_843639/1791757142507369636/trace.json",
+      "bytes": 3742,
+      "sha256": "8ac83e51865ec009ee8f358dcf882cf54e1156f54fc748790d3738382d4a3085",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank00/i-0f259ec394ce86059_pid_843639/1791757142507369636/trace.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank00/i-0f259ec394ce86059_pid_843639/1791757142507369636/trace_info.pb",
+      "bytes": 2296,
+      "sha256": "c7331ecb7553fe8e1353f0ecc576fee5fae5e6a80279f29883d9d751a1a8b894",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank00/i-0f259ec394ce86059_pid_843639/1791757142507369636/trace_info.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank00/profile-window.json",
+      "bytes": 1085,
+      "sha256": "7d7d1c2d49fa86aef9090695c03b560ea2adf96cb4de9a801b1888dc0974ebf7",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank00/profile-window.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank13/i-0f259ec394ce86059_pid_843652/1791757142504963729/cpu_util.pb",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank13/i-0f259ec394ce86059_pid_843652/1791757142504963729/cpu_util.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank13/i-0f259ec394ce86059_pid_843652/1791757142504963729/host_mem.pb",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank13/i-0f259ec394ce86059_pid_843652/1791757142504963729/host_mem.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank13/i-0f259ec394ce86059_pid_843652/1791757142504963729/key_averages.txt",
+      "bytes": 550,
+      "sha256": "01b3356a643cd70a2d9ad991402b4583277b970b34b327327405d6d5ab8796a3",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank13/i-0f259ec394ce86059_pid_843652/1791757142504963729/key_averages.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank13/i-0f259ec394ce86059_pid_843652/1791757142504963729/trace.json",
+      "bytes": 3742,
+      "sha256": "b26ff30f789b20168a8b674bde01b6c8250ab1f35acc5945e59a85f66b6e96ae",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank13/i-0f259ec394ce86059_pid_843652/1791757142504963729/trace.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank13/i-0f259ec394ce86059_pid_843652/1791757142504963729/trace_info.pb",
+      "bytes": 2296,
+      "sha256": "cae6e71d4ece57dd0cc28613380dbe9fbb43ea89017690bd216a5a3fe47478d5",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank13/i-0f259ec394ce86059_pid_843652/1791757142504963729/trace_info.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank13/profile-window.json",
+      "bytes": 1084,
+      "sha256": "ce8500b5357863a080702371afb9171c6d8f34b480bd73c6a7ca3b93c8a14d59",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank13/profile-window.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank31/i-0f259ec394ce86059_pid_843670/1791757142506643157/cpu_util.pb",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank31/i-0f259ec394ce86059_pid_843670/1791757142506643157/cpu_util.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank31/i-0f259ec394ce86059_pid_843670/1791757142506643157/host_mem.pb",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank31/i-0f259ec394ce86059_pid_843670/1791757142506643157/host_mem.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank31/i-0f259ec394ce86059_pid_843670/1791757142506643157/key_averages.txt",
+      "bytes": 550,
+      "sha256": "7b50a3a6044e0064273b90e10c598281c931bd22230a972369941d80ab38cd3d",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank31/i-0f259ec394ce86059_pid_843670/1791757142506643157/key_averages.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank31/i-0f259ec394ce86059_pid_843670/1791757142506643157/trace.json",
+      "bytes": 3742,
+      "sha256": "c257d7d5527320900ddcb88bbfc16aa71eab8eb90a60a0ad6780f48935209dee",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank31/i-0f259ec394ce86059_pid_843670/1791757142506643157/trace.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank31/i-0f259ec394ce86059_pid_843670/1791757142506643157/trace_info.pb",
+      "bytes": 2296,
+      "sha256": "80290e1148506a0db8f4351e4ab53216edfcd04f94ee2051d9d131d56e750bb1",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank31/i-0f259ec394ce86059_pid_843670/1791757142506643157/trace_info.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank31/profile-window.json",
+      "bytes": 1083,
+      "sha256": "ebc31d171cb92231cf6e748fa5fb32e948e1d1d757149aa8535e6edb7ec2f9f6",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank31/profile-window.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank47/i-0f259ec394ce86059_pid_843686/1791757142506870826/cpu_util.pb",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank47/i-0f259ec394ce86059_pid_843686/1791757142506870826/cpu_util.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank47/i-0f259ec394ce86059_pid_843686/1791757142506870826/host_mem.pb",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank47/i-0f259ec394ce86059_pid_843686/1791757142506870826/host_mem.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank47/i-0f259ec394ce86059_pid_843686/1791757142506870826/key_averages.txt",
+      "bytes": 550,
+      "sha256": "fdc0befa68c2d4e58befd7b109f980b90484a3ddc5a4b29ba3f487f6cfee3ebc",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank47/i-0f259ec394ce86059_pid_843686/1791757142506870826/key_averages.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank47/i-0f259ec394ce86059_pid_843686/1791757142506870826/trace.json",
+      "bytes": 3742,
+      "sha256": "ad1b8c51a744dbc504626bf36c0a4741365c019f390a6176b314bb0e4f3c81bb",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank47/i-0f259ec394ce86059_pid_843686/1791757142506870826/trace.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank47/i-0f259ec394ce86059_pid_843686/1791757142506870826/trace_info.pb",
+      "bytes": 2296,
+      "sha256": "9e81a11df266d9204b15a7a4cee3715af448ef0e280496d749bf85adb0b95b9c",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank47/i-0f259ec394ce86059_pid_843686/1791757142506870826/trace_info.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank47/profile-window.json",
+      "bytes": 1083,
+      "sha256": "bcca5dc19c0a71af958769cd641ae8bb122535787b44acb55882a8e7209fba11",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank47/profile-window.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank63/i-0f259ec394ce86059_pid_843702/1791757142506675729/cpu_util.pb",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank63/i-0f259ec394ce86059_pid_843702/1791757142506675729/cpu_util.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank63/i-0f259ec394ce86059_pid_843702/1791757142506675729/host_mem.pb",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank63/i-0f259ec394ce86059_pid_843702/1791757142506675729/host_mem.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank63/i-0f259ec394ce86059_pid_843702/1791757142506675729/key_averages.txt",
+      "bytes": 550,
+      "sha256": "8baf64459d31458b076f668a63c40262105a9f712f311c60da2c9fe6e2127b12",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank63/i-0f259ec394ce86059_pid_843702/1791757142506675729/key_averages.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank63/i-0f259ec394ce86059_pid_843702/1791757142506675729/trace.json",
+      "bytes": 3742,
+      "sha256": "a9f4771e9d8c589af3c96ab5fc15e20752f7ee6c7ba2c841c89d167062abe195",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank63/i-0f259ec394ce86059_pid_843702/1791757142506675729/trace.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank63/i-0f259ec394ce86059_pid_843702/1791757142506675729/trace_info.pb",
+      "bytes": 2296,
+      "sha256": "47ce03ec705f8ac0f48a9d91b738383cc7e166fff17d55e046522b5d89725c8d",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank63/i-0f259ec394ce86059_pid_843702/1791757142506675729/trace_info.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank63/profile-window.json",
+      "bytes": 1085,
+      "sha256": "8d66d5bae2f6e660c70183b62267a0ced61d9c8118c274223f2a3175c27532e3",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/rank63/profile-window.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/steps.log",
+      "bytes": 110,
+      "sha256": "b95ed565af66b09ebb14f3af5d665b98e45bd6e4538b47ce93e2871521e7a2d9",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/train.log",
+      "bytes": 206194,
+      "sha256": "48f9458ca50c89f6bbf86d6f7c5113a3438a77fc458a7f79465b282f529f831e",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-01/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank00.json",
+      "bytes": 1920,
+      "sha256": "11e46f1a4f10336b84be8de77c4439f185efc2f3ea1b7f2a982f494e83e7277f",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank00.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank01.json",
+      "bytes": 1919,
+      "sha256": "eb41f7577ee10ac64d121f45745473176ed3600a65552d75a6cc10edf9df2cbe",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank01.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank02.json",
+      "bytes": 1915,
+      "sha256": "0dc72dea25dd77867dc0ff05f6121cacf726ba805336b7e93d3139681e071133",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank02.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank03.json",
+      "bytes": 1836,
+      "sha256": "98ca4ce71419edfa3626df198242ac92e75680649d70f9d90a8fd3d0821e3a57",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank03.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank04.json",
+      "bytes": 1917,
+      "sha256": "ac5bc76c807d95fcc02ef0cf0f5e994210df6bf396cda991c5604885410ead04",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank04.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank05.json",
+      "bytes": 1920,
+      "sha256": "bbf3f2fccb208fd31499b63e7aa827c70e445755ae26fd8c1495845bc414925a",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank05.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank06.json",
+      "bytes": 1838,
+      "sha256": "55f8e582c80fe713ede4ac31b4cfd9ad6f495fa6c91ff63b720ec7ae89f0fc2d",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank06.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank07.json",
+      "bytes": 1918,
+      "sha256": "7ccbe559086b8472c1512645401137bc7a9c37ceebd2bfa3fa4625a2941613e2",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank07.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank08.json",
+      "bytes": 1920,
+      "sha256": "756ff104149aa5071ca6a1d11ade82d3c505def205b1c42b180c05a4ec7596dd",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank08.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank09.json",
+      "bytes": 1920,
+      "sha256": "e85e5868551f8007cafb61267211d29de4bc140637fe9374e9aad721d6ecdec3",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank09.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank10.json",
+      "bytes": 1916,
+      "sha256": "fa35e8d7465b0d7bb13b116dfd38b350b5721d406fadcebdcbe98554871e87b2",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank10.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank11.json",
+      "bytes": 1923,
+      "sha256": "7e85879bf6a48d62d0377feae84273b5ea681954f70cdccaa83b62d2db20e0ff",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank11.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank12.json",
+      "bytes": 1916,
+      "sha256": "54b266cfa2d0c403bff651f4fde52dfcb00122240eed662b5d893a96ae14fde3",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank12.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank13.json",
+      "bytes": 1919,
+      "sha256": "981d19381cc435b7966ec0d7e97cd1b039b74b21d4250c077b3e641fac59d5a2",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank13.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank14.json",
+      "bytes": 1921,
+      "sha256": "5f88786d72634eb67d94080a1283d20cc2e129306e9e36924b84734b00f98210",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank14.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank15.json",
+      "bytes": 1908,
+      "sha256": "f0e8706a9ee31ad8365a459f4c751e4ed82cd9ae71b4bf117dc649d8b6b15eb9",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank15.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank16.json",
+      "bytes": 1834,
+      "sha256": "17ce0d2b4f7d59da98d32e950e102c8a265b30110017d9d6493f6c93a057ba8f",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank16.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank17.json",
+      "bytes": 1911,
+      "sha256": "3a36748ca50f0ecc497b3f0593d5c4b1bb62f2a1df4a7f66c4849c06f9cefd47",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank17.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank18.json",
+      "bytes": 1839,
+      "sha256": "4c759870a262fa60308c95c381807100fdf453b63cee60a73e523238517e3898",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank18.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank19.json",
+      "bytes": 1914,
+      "sha256": "52dc1ae556fa1e9fadc6dbd9ce28965f58ba37d41c0b6ea747c19500df5af7b6",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank19.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank20.json",
+      "bytes": 1920,
+      "sha256": "798472db7709881841a93ba3ccde0837fd3c53f1e542791f016c954be0383ad8",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank20.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank21.json",
+      "bytes": 1918,
+      "sha256": "8bdd05e658498c7a1dd5b53654aa0fa236250627c17abf65ac38b1df5afe0970",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank21.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank22.json",
+      "bytes": 1912,
+      "sha256": "f8d2af9f3d2c613eff995ec599861bd4999c30b0c5bab347ef53fa3506f2a508",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank22.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank23.json",
+      "bytes": 1837,
+      "sha256": "b49d7611f4a77cf21cc77efa99165fecd385936dfc8d3c0eeaf9d4a98160bda7",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank23.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank24.json",
+      "bytes": 1922,
+      "sha256": "502f902a7da49f628709439ba3c5f4073100aa8fe3cdac88c42f80ad6a12174f",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank24.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank25.json",
+      "bytes": 1915,
+      "sha256": "225827b8c60941bb6aed4d7930e72da9871c879bf8affeb2b96e54332c51bf70",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank25.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank26.json",
+      "bytes": 2003,
+      "sha256": "36124ef7d4cf837f3710e8ee4dc306c92fe4927f9c5c3414058a4e440d88178d",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank26.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank27.json",
+      "bytes": 1908,
+      "sha256": "10d2c8e08b49ab2fdf6043be74e46768af8113623adf123c8f4ec83e623ecfbe",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank27.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank28.json",
+      "bytes": 1920,
+      "sha256": "8be98bc8a45d7940b062babadaf0f6d009088e2b25fd566527d0f60b83601cb5",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank28.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank29.json",
+      "bytes": 1920,
+      "sha256": "1387618e4da0ff7999d1569df04ed6c2d307d03ca1df5e02f8a2df7d681bf904",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank29.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank30.json",
+      "bytes": 1906,
+      "sha256": "0badc8fa38c5ee8624ce16cef1f8f0eaaf0dedb29a9ceff926736c69ace9e434",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank30.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank31.json",
+      "bytes": 1920,
+      "sha256": "aacbcda42f531a774b69312572d08ac8db007e33f16ca4e3dc2542918e048b03",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank31.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank32.json",
+      "bytes": 1919,
+      "sha256": "82986814de2cae87656c6bfc2a68980ac15a221ece7fb0a9ddcee4a92751c88e",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank32.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank33.json",
+      "bytes": 1835,
+      "sha256": "1c64934205e059c0139c4626f2a175fcf85c3406727dbd4a674a55822c4847df",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank33.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank34.json",
+      "bytes": 1833,
+      "sha256": "72df5e61762769eb4df920c555c2fdb7561aa91944b57083f48eb912a8268d9f",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank34.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank35.json",
+      "bytes": 1917,
+      "sha256": "35899dbd4965a4f2ff48a7dbfb25781fa2f61886437f5db4e6be3d8e66174743",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank35.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank36.json",
+      "bytes": 1923,
+      "sha256": "8d55077b3564b3bfadc3e3a83e6433057682991442e258c8586abd613c7fc44b",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank36.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank37.json",
+      "bytes": 1833,
+      "sha256": "e87bf9312bdb1ea87f54faf4068b66d510bc31d9008857effd067eaa25f117ea",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank37.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank38.json",
+      "bytes": 1999,
+      "sha256": "ad8b54ece35e6b10de5320b9b991531b11241548183574b32300788336bfbd96",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank38.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank39.json",
+      "bytes": 1831,
+      "sha256": "ef8f5d06d65bf2f1f5807b03612bff3d355151f6d36330a34a55e6a3fd94f1fa",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank39.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank40.json",
+      "bytes": 1827,
+      "sha256": "c2d417f9ae8af9609961935d8df33d230bf107982f2e2507d64cc2cfe4153f71",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank40.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank41.json",
+      "bytes": 1839,
+      "sha256": "c815ac7f6856fd90be2afcd2266f629d7b0ea65f26bc20d987cc52723519b354",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank41.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank42.json",
+      "bytes": 1919,
+      "sha256": "31f2dabb30adae2bd22bd04fc45ca2dc740626a6ca5ad7bbfb471995d24a73bf",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank42.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank43.json",
+      "bytes": 1832,
+      "sha256": "1c05e6d572bb68104d00c1de4eed24e15dad54a7d4075dc636678232ec0c3f3b",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank43.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank44.json",
+      "bytes": 1829,
+      "sha256": "f24f3314929e0bd4abb9c5285d3d6f5a2719e6e972abeca90af6238c08bd967e",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank44.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank45.json",
+      "bytes": 1828,
+      "sha256": "472944ab9b1d46be8ce8d7eb7c7a88f3e1264617ce6caf286acbb84af4d103fe",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank45.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank46.json",
+      "bytes": 1834,
+      "sha256": "392ca2432c8101f40378db85bc4a465c252abc2a8cfbbfd30646b308b0e98fde",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank46.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank47.json",
+      "bytes": 1833,
+      "sha256": "24bcb1ab2c47eac43f3e675f008b59b3a78e4c3c96c57c7887664b8347c0c537",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank47.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank48.json",
+      "bytes": 1918,
+      "sha256": "ddc5488b77bc4d8ff2c957de1803392b0193c9054354f5c79a342e8015242cef",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank48.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank49.json",
+      "bytes": 1918,
+      "sha256": "eac62aa6d5d29e74529f20ec81df02e5b6b13328cc0812e37053d9d5ac0ce603",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank49.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank50.json",
+      "bytes": 1921,
+      "sha256": "5e82b7eeed3dab5194ba8048bd3af3e5e0eb53ff19f992dd92b9cab62ee8dd7e",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank50.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank51.json",
+      "bytes": 1830,
+      "sha256": "50397315d3b95613eed92f54260bf51b261247c86731c0a5ee8c0d3ef5c2a28b",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank51.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank52.json",
+      "bytes": 1922,
+      "sha256": "2a5e7ac68f30b880e3521ae076c4a605ed5bfb8650199c855bf184ecdba046fa",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank52.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank53.json",
+      "bytes": 1924,
+      "sha256": "295bcc8b629ef41cfca1b15fe7d59ec254a670e133beab7c19750aa1f60bd143",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank53.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank54.json",
+      "bytes": 1831,
+      "sha256": "19529f58424f1fb7d8ec1481e090a0ab8d772fe45a942cb20d7497873b7cbc7d",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank54.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank55.json",
+      "bytes": 2003,
+      "sha256": "097abb2ee5eaabd361873130cb1067e85215d33886591aadb2337c562ddabb13",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank55.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank56.json",
+      "bytes": 1924,
+      "sha256": "3afd2af9e104b0b5376f54e98f59ce5bb8a70e0c7039d0cad1059cd10a127605",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank56.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank57.json",
+      "bytes": 1918,
+      "sha256": "202474913ff832dd9bfda4748e2c12cb608e8761386118f79bf8a122b6d3b90e",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank57.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank58.json",
+      "bytes": 1910,
+      "sha256": "7c852082380d5627b24b84d989c1729acdae0d7396a84517d9859ad5a0920b3b",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank58.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank59.json",
+      "bytes": 1838,
+      "sha256": "cc9cd75e8684edbaa77371a35a9513154b85c8c21c3d139fde97c3438e890018",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank59.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank60.json",
+      "bytes": 1923,
+      "sha256": "91aa76548e456717ad662d7b3e8bab30bb03c3e418f3caf4870db842c8bdff5f",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank60.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank61.json",
+      "bytes": 1912,
+      "sha256": "52618c95552f8022550092601dae0017c2c9184914effa597ef65bec54b98df1",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank61.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank62.json",
+      "bytes": 1834,
+      "sha256": "ba0197254417812ebb48631e5bce4b2a06e3ebebde5ddc8494870dcc7daa8a7c",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank62.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank63.json",
+      "bytes": 1836,
+      "sha256": "3ce590aa72cbbb5e05b8bfed1775b16c8667ff6b25c2e33299d496e606f2725e",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/loader-rank63.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank00/i-0f259ec394ce86059_pid_879464/1791757494925628066/cpu_util.pb",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank00/i-0f259ec394ce86059_pid_879464/1791757494925628066/cpu_util.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank00/i-0f259ec394ce86059_pid_879464/1791757494925628066/host_mem.pb",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank00/i-0f259ec394ce86059_pid_879464/1791757494925628066/host_mem.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank00/i-0f259ec394ce86059_pid_879464/1791757494925628066/key_averages.txt",
+      "bytes": 551,
+      "sha256": "5517af66e7b7ec9d8f29bb7d673b69f9cd78d3ae19fb1052b52838e50461ce50",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank00/i-0f259ec394ce86059_pid_879464/1791757494925628066/key_averages.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank00/i-0f259ec394ce86059_pid_879464/1791757494925628066/trace.json",
+      "bytes": 3742,
+      "sha256": "e4589581c9796db00e9ac3360e4fb0fc74fd27798f5c7f9f6b7477b9e141b72c",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank00/i-0f259ec394ce86059_pid_879464/1791757494925628066/trace.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank00/i-0f259ec394ce86059_pid_879464/1791757494925628066/trace_info.pb",
+      "bytes": 2296,
+      "sha256": "c4a5e6dcd792c62290681fcb0fa4ea274f07383ef85ebbc2955237dd9779c01a",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank00/i-0f259ec394ce86059_pid_879464/1791757494925628066/trace_info.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank00/profile-window.json",
+      "bytes": 1176,
+      "sha256": "75ad9e2218d3b3429d92baba634be770ad32fa6a298608c4ac1b319e443f6977",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank00/profile-window.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank13/i-0f259ec394ce86059_pid_879477/1791757494925453282/cpu_util.pb",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank13/i-0f259ec394ce86059_pid_879477/1791757494925453282/cpu_util.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank13/i-0f259ec394ce86059_pid_879477/1791757494925453282/host_mem.pb",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank13/i-0f259ec394ce86059_pid_879477/1791757494925453282/host_mem.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank13/i-0f259ec394ce86059_pid_879477/1791757494925453282/key_averages.txt",
+      "bytes": 550,
+      "sha256": "6ae9d5473111d2657420c46d63164d13a227b3da31f8bf2a1586ce7f4bbfa0f6",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank13/i-0f259ec394ce86059_pid_879477/1791757494925453282/key_averages.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank13/i-0f259ec394ce86059_pid_879477/1791757494925453282/trace.json",
+      "bytes": 3742,
+      "sha256": "f07d7491b57ea42d012781681909384998a5107ca4de9e05d2f84473a1143542",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank13/i-0f259ec394ce86059_pid_879477/1791757494925453282/trace.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank13/i-0f259ec394ce86059_pid_879477/1791757494925453282/trace_info.pb",
+      "bytes": 2296,
+      "sha256": "c002ec42d6400b5808e904e435884f341b661884a25050a651e00df3b17b7733",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank13/i-0f259ec394ce86059_pid_879477/1791757494925453282/trace_info.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank13/profile-window.json",
+      "bytes": 1177,
+      "sha256": "f7863544d797b758957a66a30b02d98948a4b19f923b324e87e6584d5b6e5b43",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank13/profile-window.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank31/i-0f259ec394ce86059_pid_879501/1791757494924849223/cpu_util.pb",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank31/i-0f259ec394ce86059_pid_879501/1791757494924849223/cpu_util.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank31/i-0f259ec394ce86059_pid_879501/1791757494924849223/host_mem.pb",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank31/i-0f259ec394ce86059_pid_879501/1791757494924849223/host_mem.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank31/i-0f259ec394ce86059_pid_879501/1791757494924849223/key_averages.txt",
+      "bytes": 550,
+      "sha256": "fd2b36ccfdeb1b063bdc6e3cb47dd232473a8bd35ee34a2bd2943dacc19ffdf8",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank31/i-0f259ec394ce86059_pid_879501/1791757494924849223/key_averages.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank31/i-0f259ec394ce86059_pid_879501/1791757494924849223/trace.json",
+      "bytes": 3742,
+      "sha256": "e097b5957f8842f80184125a54872d7d58ab66ff76cc93519513af847a1129df",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank31/i-0f259ec394ce86059_pid_879501/1791757494924849223/trace.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank31/i-0f259ec394ce86059_pid_879501/1791757494924849223/trace_info.pb",
+      "bytes": 2296,
+      "sha256": "d1f0de5655944ec588314289a2525743c759e424c4f90e4d5716a0f7ea78a307",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank31/i-0f259ec394ce86059_pid_879501/1791757494924849223/trace_info.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank31/profile-window.json",
+      "bytes": 1176,
+      "sha256": "37fe6fed168f7d26e8d29a32027f906ba1c22ce5181b1aaf8ab4b2a0fcef78df",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank31/profile-window.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank47/i-0f259ec394ce86059_pid_879517/1791757494924558398/cpu_util.pb",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank47/i-0f259ec394ce86059_pid_879517/1791757494924558398/cpu_util.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank47/i-0f259ec394ce86059_pid_879517/1791757494924558398/host_mem.pb",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank47/i-0f259ec394ce86059_pid_879517/1791757494924558398/host_mem.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank47/i-0f259ec394ce86059_pid_879517/1791757494924558398/key_averages.txt",
+      "bytes": 550,
+      "sha256": "16725a726902acb39834c23086457e427e69a8554ae895fea878381185cf2bea",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank47/i-0f259ec394ce86059_pid_879517/1791757494924558398/key_averages.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank47/i-0f259ec394ce86059_pid_879517/1791757494924558398/trace.json",
+      "bytes": 3742,
+      "sha256": "28d605a94f9e06706b7dd25e0cfae49ce743638502d5759c9b7ce5a55b64b1ce",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank47/i-0f259ec394ce86059_pid_879517/1791757494924558398/trace.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank47/i-0f259ec394ce86059_pid_879517/1791757494924558398/trace_info.pb",
+      "bytes": 2296,
+      "sha256": "c9a676b210dba96da2fc34997dcba5f1d5a93ae2516098a2c84d6c5599c72b7a",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank47/i-0f259ec394ce86059_pid_879517/1791757494924558398/trace_info.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank47/profile-window.json",
+      "bytes": 1175,
+      "sha256": "a00f077903315615376ff7e719f7d374c9a89f4ceba3ff64e5688ce85aeddb13",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank47/profile-window.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank63/i-0f259ec394ce86059_pid_879533/1791757494924732167/cpu_util.pb",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank63/i-0f259ec394ce86059_pid_879533/1791757494924732167/cpu_util.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank63/i-0f259ec394ce86059_pid_879533/1791757494924732167/host_mem.pb",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank63/i-0f259ec394ce86059_pid_879533/1791757494924732167/host_mem.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank63/i-0f259ec394ce86059_pid_879533/1791757494924732167/key_averages.txt",
+      "bytes": 550,
+      "sha256": "e7ef942065e7e949b7109b82e74c9d6cd2cb169d8e94c395a7416073a1129661",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank63/i-0f259ec394ce86059_pid_879533/1791757494924732167/key_averages.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank63/i-0f259ec394ce86059_pid_879533/1791757494924732167/trace.json",
+      "bytes": 3742,
+      "sha256": "9ebfdb7e27a9ecd681c0efc81b782f53d0ac902a0da92228998cb2c96de70828",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank63/i-0f259ec394ce86059_pid_879533/1791757494924732167/trace.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank63/i-0f259ec394ce86059_pid_879533/1791757494924732167/trace_info.pb",
+      "bytes": 2296,
+      "sha256": "6f3394147451f8089e6f3740e9b3fd23d6fd1975c237cab353cc0acb2d46d9d6",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank63/i-0f259ec394ce86059_pid_879533/1791757494924732167/trace_info.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank63/profile-window.json",
+      "bytes": 1172,
+      "sha256": "6cc2d6e1f701d977de8458793848c3b854a56f81abdb2d81cbcdd667143700d1",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/rank63/profile-window.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/steps.log",
+      "bytes": 110,
+      "sha256": "b95ed565af66b09ebb14f3af5d665b98e45bd6e4538b47ce93e2871521e7a2d9",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/train.log",
+      "bytes": 206324,
+      "sha256": "ed78f18d4834904b7089540d96e440d2c0b5293dad2d43d475dbc96c68f861fc",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/profile/profile-02/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/support/evaluate_core.sh",
+      "bytes": 3467,
+      "sha256": "f6a2565e18f8d5abd84d52d5e99ca3d892d830879b9958e1d1da63481866ce50",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/server-records/autoresearch/runs/21-host-pipeline/support/evaluate_core.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/support/profiled_train.py",
+      "bytes": 5434,
+      "sha256": "796dbcb7e8efadd436aee5f45ae633f518237eea69d612b7543fb419a6cd2762",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/server-records/autoresearch/runs/21-host-pipeline/support/profiled_train.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/support/run_control.sh",
+      "bytes": 5561,
+      "sha256": "e8845b8c6ddfb5b5e3e2de7785a6de25ba87458dff18da6ed2f6f9129ed52df8",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/server-records/autoresearch/runs/21-host-pipeline/support/run_control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/support/verify_corpus.py",
+      "bytes": 2618,
+      "sha256": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/server-records/autoresearch/runs/21-host-pipeline/support/verify_corpus.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/21-host-pipeline/train.py",
+      "bytes": 407994,
+      "sha256": "b524df60bb338af34e182ac5117a75aaf74e84febae6a57584122d7f1510acd5",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/server-records/autoresearch/runs/21-host-pipeline/train.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs.jsonl",
+      "bytes": 116990,
+      "sha256": "0cca8e5d6184866b9bfa3d3cd9505348fc62a32c5e7d13f454ba55505a61629a",
+      "local_path": "autoresearch/runs/21-host-pipeline/out/probe/probe-600-02/server-records/autoresearch/runs.jsonl",
+      "verified": true
+    }
+  ],
+  "server_copies_retained": true,
+  "ui_verification": {
+    "status": "passed",
+    "budget_seconds": 600,
+    "checked_at_utc": "2026-10-11T23:29:01.820131+00:00",
+    "checks": [
+      "Run metrics and report inspected in local dashboard",
+      "Linked training figure rendered",
+      "Report/evidence links verified"
+    ]
+  },
+  "reconciliation": "Divergent report/config/derived metrics and server ledger preserved in per-attempt server-records; local canonical records are updated from verified outputs.",
+  "temporary_transport_cleanup": "All eight owned SSM tunnels closed; owned server loopback HTTP services stopped."
+}

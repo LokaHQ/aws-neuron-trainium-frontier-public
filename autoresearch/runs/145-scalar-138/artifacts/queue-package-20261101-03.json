@@ -1,0 +1,110 @@
+{
+  "run_id": "145-scalar-138",
+  "source_sha256": "c62a0f7be5f9f35f507f53e660ee8b5e8431c1d9e1345f4cd34f82c77d9f34b3",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "files": {
+    "train.py": {
+      "bytes": 972342,
+      "sha256": "c62a0f7be5f9f35f507f53e660ee8b5e8431c1d9e1345f4cd34f82c77d9f34b3"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "label": "20261101-03",
+  "status": "prepared_not_submitted",
+  "prepared_at_utc": "2026-11-01T01:15:33+00:00",
+  "canonical_source_sha256": "14971a54e05e197afa9f2c05df7949ac471e833dc098d2dae7b1bee5de025363",
+  "env": {
+    "R119_BRACKET_ALL": "1",
+    "R119_BRACKET_LABELS": "Input:|Output:",
+    "R119_BRACKET_FULL": "1",
+    "R119_BVALID": "1",
+    "R119_CLEAN": "1",
+    "R119_TASKMIX": "1",
+    "R119_TASKMIX_KINDS": "yesno,mc,shortqa,extqa,qa2,arith",
+    "R119_YESNO_LOWER": "1",
+    "R119_MC_NO_NEGATED": "1",
+    "R119_TASKMIX_DROPPED_BYTE": "128",
+    "R119_RELAID_EXTRA": "16",
+    "R119_RELAID_EXTRA_PROC": "1",
+    "R119_YESNO_NATURAL": "1",
+    "R119_YESNO_NOECHO": "1",
+    "R119_MIXED": "qa2short:0.65,qa2longx:0.10,yesno:0.25",
+    "R119_MC_FORMS": "1",
+    "R119_MC_ROTATE": "1",
+    "R119_QA_LABELLED": "1",
+    "R119_EXTQA_EXACT": "1",
+    "R119_LANE_CAPS": "mixedqa:0.035,arith:0.002,qa2long:0",
+    "R119_MASK": "",
+    "R119_BRACKET_TRAIL": "1",
+    "R119_BVALID_MID": "1",
+    "R119_ANS_CASE": "2",
+    "R119_MINER_NICE": "5",
+    "R119_QA2LONG_EXACT": "1",
+    "R119_ANS_SPAN": "2",
+    "R119_ANS_SPAN_KEEP": "112",
+    "R119_ANS_TRIM": "1",
+    "R119_ANS_STOP": "1",
+    "R119_BRACKET_NEST": "1",
+    "R119_MC_LETTERSESS": "1",
+    "R119_MC_ALLROT": "1",
+    "R119_MC_LETTER_IID": "1",
+    "R119_MATRIX_LR_MULT": "0.75",
+    "R119_SCALAR_LR_MULT": "0.5"
+  },
+  "source_changes": "The canonical train.py (train_lanes4.py 14971a54) with every R119_* environment read redirected to one constant table (support/package_145.py ENV: package_119.MAXCORE04_ENV, the nine gains-only lane switches and R119_MATRIX_LR_MULT=0.75, R119_SCALAR_LR_MULT=0.5); unset switches keep their defaults (19 x 1536 model, no memory hashing, no speed switches). inference.py is run 103's byte for byte.",
+  "checks": {
+    "package_checks": {
+      "receipt": "autoresearch/runs/145-scalar-138/artifacts/local-checks-submission-20261101-03.json",
+      "status": "passed",
+      "names": [
+        "source",
+        "base",
+        "gains",
+        "parity",
+        "constants",
+        "diff",
+        "vs138",
+        "loader_speed"
+      ]
+    },
+    "prepare_check": "check passed (prepare.check_submission, lifted without torch)",
+    "upload_settings": "each present exactly once"
+  },
+  "evidence": {
+    "attempt": "autoresearch/runs/103-layouts-noom-97/out/full/full-14400-01",
+    "blind": true,
+    "evidence_run": "103-layouts-noom-97",
+    "status": {
+      "phase": "complete",
+      "exit_code": 0,
+      "finished_at_utc": "2026-10-26T15:04:22.067768+00:00"
+    },
+    "core": 0.30228861951889874,
+    "core_wall_seconds": 734.7389790969901,
+    "stored_data": {
+      "receipt": "autoresearch/runs/103-layouts-noom-97/artifacts/stored-data-full-14400-01.json",
+      "non_parameter_bytes": 42765,
+      "allowance_bytes": 1073741824,
+      "fits": true
+    }
+  },
+  "limitations": [
+    "Blind: run 138's upload sub-d69332f7 (official BPB 0.718994, CORE 0.346753) with one more frozen switch, R119_SCALAR_LR_MULT=0.5 (SCALAR_LR 0.25 -> 0.125; sub-e2fa2e01 on sub-38a38700: BPB -0.004468, CORE -0.003269). The two have not run together; the local replay of sub-3f3a20d1 (run 143) measures the LR pair without the lanes.",
+    "No device attempt of this source at 19 blocks exists. The lane switches were measured on the other session's 22-block lanes probes and full-14400-d22x-04-01 (SQuAD +0.035 on both lanes probes, Dyck +0.086 and CSQA +0.073 at four hours); MATRIX_LR x0.75 on maxcore-04 by sub-50f81947. The pieces have not run together.",
+    "train_lanes4.py carries default-off code (memory hashing, HBM and speed switches, 22-block Muon plan); the CPU checks show that its maxcore-04 stream equals v16's and that every constant shared with v16 is equal, but its 19-block device path has not run.",
+    "MATRIX_LR is 0.04375 * 0.75 = 0.032812499999999994 (sub-50f81947 froze the literal 0.0328125); equal in fp32.",
+    "R119_RELAID_EXTRA_PROC=1 mines in a forked process per rank, reniced by R119_MINER_NICE=5, as in sub-38a38700.",
+    "Model, checkpoint and inference are run 103's, so run 103's four-hour checkpoint stands in for scorer compatibility, scoring time and stored data."
+  ],
+  "submission": "Not submitted. The user decides, through the portal.",
+  "archive": {
+    "path": "autoresearch/runs/145-scalar-138/artifacts/submission-20261101-03.zip",
+    "bytes": 201924,
+    "sha256": "29f20c1566672fdef5687602b74faaab6b635aaadd6dcdeeaf8089cea2426975"
+  }
+}

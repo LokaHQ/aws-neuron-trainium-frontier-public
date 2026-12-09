@@ -1,0 +1,134 @@
+{
+  "run_id": "baseline",
+  "attempt_id": "probe-600-01",
+  "evaluation_id": "core-01",
+  "phase": "complete",
+  "training_rerun": false,
+  "checkpoint": {
+    "path": "autoresearch/runs/baseline/out/probe/probe-600-01/final.pt",
+    "bytes": 780156416,
+    "sha256": "1b0488e31c19fc477022c3ea39bc3a3a2da9e336df7ffb0b4c417024d5711efd"
+  },
+  "source_sha256": "102d8eb70247a333e716e2fffb9875437207b4546b2f915de5e3ee94a855e008",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "bundle_pin": {
+    "schema_version": 1,
+    "url": "https://karpathy-public.s3.us-west-2.amazonaws.com/eval_bundle.zip",
+    "sha256": "90a7c19e28ee7a52b4f6e1f87658deb9fde7f63deba2379045bdb1fe9ea5d200",
+    "archive_bytes": 26060410,
+    "task_count": 22,
+    "nanochat_commit": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+    "source_reference": "https://github.com/karpathy/nanochat/blob/92d63d4e8bb4df75c3b71618f31ddde2378b2bcd/scripts/base_eval.py#L39",
+    "organizer_clarification": "Official-channel clarification supplied in the conversation on 2026-10-10 identifies the standard nanochat CORE bundle.",
+    "checksum_origin": "Computed locally from the HTTPS-downloaded upstream archive; independently published competition SHA256 remains unavailable.",
+    "organizer_published_sha256": null,
+    "verified_at_utc": "2026-10-10T12:30:09.412000+00:00"
+  },
+  "protocol": {
+    "scorer_sources": {
+      "core_eval/score.py": "ef1cd0f757af14e084f3e22bffaa37346ed507fda73bfcf0960d4dc89923841d",
+      "core_eval/evaluator.py": "7c86e2c9c399c9d3a930c6b809fff7ae2a9735b44d85624e4b11a4e07d71c105",
+      "autoresearch/runs/baseline/inference.py": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    },
+    "prepare_sha256": "c33d6e1089420b7a27f474639f76f41d3fcdf88078ca0f74ef08b43e548a3af3",
+    "bundle_sha256": "90a7c19e28ee7a52b4f6e1f87658deb9fde7f63deba2379045bdb1fe9ea5d200",
+    "sequence_length": 1024,
+    "world_size": 64,
+    "worker_count": 64,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600
+  },
+  "protocol_id": "core_eval.score:46c7ddf2eac0b1485301d2bd4cb4c6de1fa618ef6e5398b899ed02a3449472c0",
+  "task_count": 22,
+  "bundle_task_examples": 91037,
+  "result": {
+    "centered_results": {
+      "agi_eval_lsat_ar": 0.0652173913043478,
+      "arc_challenge": 0.02730375426621164,
+      "arc_easy": 0.3636363636363636,
+      "bigbench_cs_algorithms": 0.41818181818181815,
+      "bigbench_dyck_languages": 0.015,
+      "bigbench_language_identification": 0.18030803080308033,
+      "bigbench_operators": 0.09047619047619047,
+      "bigbench_qa_wikidata": 0.19935042566802816,
+      "bigbench_repeat_copy_logic": 0.0,
+      "boolq": -0.1821986158055689,
+      "commonsense_qa": 0.03357903357903355,
+      "copa": 0.08000000000000007,
+      "coqa": 0.1493172992609295,
+      "hellaswag": 0.14811126601606586,
+      "hellaswag_zeroshot": 0.1536878443869083,
+      "jeopardy": 0.009919697685403874,
+      "lambada_openai": 0.3021540849990297,
+      "openbook_qa": 0.08266666666666667,
+      "piqa": 0.3340587595212188,
+      "squad": 0.1239356669820246,
+      "winograd": 0.1355311355311355,
+      "winogrande": 0.011838989739542116
+    },
+    "compile_seconds": 71.29419718000008,
+    "core_metric": 0.1246398092226559,
+    "eval_seconds": 195.38293161499996,
+    "results": {
+      "agi_eval_lsat_ar": 0.25217391304347825,
+      "arc_challenge": 0.27047781569965873,
+      "arc_easy": 0.5227272727272727,
+      "bigbench_cs_algorithms": 0.41818181818181815,
+      "bigbench_dyck_languages": 0.015,
+      "bigbench_language_identification": 0.2549,
+      "bigbench_operators": 0.09047619047619047,
+      "bigbench_qa_wikidata": 0.19935042566802816,
+      "bigbench_repeat_copy_logic": 0.0,
+      "boolq": 0.5507645259938838,
+      "commonsense_qa": 0.22686322686322685,
+      "copa": 0.54,
+      "coqa": 0.1493172992609295,
+      "hellaswag": 0.3610834495120494,
+      "hellaswag_zeroshot": 0.3652658832901812,
+      "jeopardy": 0.009919697685403874,
+      "lambada_openai": 0.3021540849990297,
+      "openbook_qa": 0.312,
+      "piqa": 0.6670293797606094,
+      "squad": 0.1239356669820246,
+      "winograd": 0.5677655677655677,
+      "winogrande": 0.5059194948697711
+    },
+    "setup_timeout_seconds": 3600,
+    "timeout_seconds": 3600,
+    "wall_seconds": 266.67712879500004,
+    "worker_count": 64,
+    "world_size": 64
+  },
+  "metric": {
+    "value": 0.1246398092226559,
+    "unit": "decimal",
+    "stage": "probe",
+    "budget_seconds": 600,
+    "evaluator": "core_eval.score:46c7ddf2eac0b1485301d2bd4cb4c6de1fa618ef6e5398b899ed02a3449472c0"
+  },
+  "status": {
+    "phase": "complete",
+    "exit_code": 0,
+    "finished_at_utc": "2026-10-10T12:35:13.483472+00:00"
+  },
+  "verification": {
+    "all_22_tasks_present": true,
+    "finite_raw_task_accuracies_in_unit_interval": true,
+    "centered_scores_match_pinned_random_baselines": true,
+    "core_equals_mean_centered_scores": true,
+    "scorer_and_inference_sources_match_local": true,
+    "server_bundle_digest_matches_local_pin": true,
+    "complete_output_transfer": "artifacts/probe-600-01-core-transfer.json",
+    "server_source_and_checkpoint_hashes_after_scoring": {
+      "autoresearch/runs/baseline/train.py": "102d8eb70247a333e716e2fffb9875437207b4546b2f915de5e3ee94a855e008",
+      "autoresearch/runs/baseline/inference.py": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "autoresearch/runs/baseline/out/probe/probe-600-01/final.pt": "1b0488e31c19fc477022c3ea39bc3a3a2da9e336df7ffb0b4c417024d5711efd"
+    }
+  },
+  "setup_note": "Initial cache probe failed because no cached bundle existed; the fixed installer downloaded/verified the pinned archive and scoring exited zero.",
+  "limitations": [
+    "Standard NanoChat bundle identity is confirmed by organizer-channel clarification supplied by user; SHA256 is computed locally, not an independently published competition digest.",
+    "This is seed42 standalone600s self-evaluation; no 1800s/14400s control or official normalized competition score is established."
+  ]
+}

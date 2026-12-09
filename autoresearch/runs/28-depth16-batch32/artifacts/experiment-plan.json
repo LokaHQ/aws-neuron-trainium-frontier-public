@@ -1,0 +1,167 @@
+{
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": null,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "Unmeasured at 16 blocks and 2,097,152 tokens per update; the fractional time schedule needs no update estimate."
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "averaging": {
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "start_fraction": 0.9,
+    "half_life_fraction": 0.02,
+    "period_updates": 10,
+    "blend": 0.65,
+    "norm_restoration": true,
+    "ema_buffer_bytes_per_rank_est": 4194304,
+    "checkpoint_finalization_reserve_seconds": 15,
+    "extra_reserve_vs_parent_seconds": 0,
+    "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+    "extra_reserve_vs_retained01_seconds": 10
+  },
+  "norm_restoration": {
+    "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "terminal_all_reduce_payload_bytes": 16,
+    "zero_current_norm": "leave unchanged",
+    "norm_ratio_dtype": "float32",
+    "whole_matrix_not_per_shard": true,
+    "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+    "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+  },
+  "latest_launch_utc": "2026-10-16T06:00:00Z",
+  "instance_end": "Capacity block ends 2026-10-16T11:30Z; export required artifacts before 11:00Z",
+  "run_id": "28-depth16-batch32",
+  "created_at_utc": "2026-10-12T09:28:56.422671+00:00",
+  "phase": "complete",
+  "budget_seconds": 1800,
+  "grad_accumulation": 2,
+  "device_batch_size": 16,
+  "global_batch_tokens": 2097152,
+  "source_sha256": "fb40fd5bad63cbb00fedfc7da51e9389910f8c79292403f281567b815f00b0f5",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "parent_provenance": {
+    "base": "26-depth16-fast probe-1800-02 source d77676d12583ce30b09646b390cfcb3c74befc09ec56893eae21ef661aeaee56",
+    "kernel_port": "24-head-bwd-fused diff against 23-proj-fused applied verbatim (head_ce_bwd_dx, _head_prep2, _head_bwd2, HEAD_BWD_FUSED)",
+    "user_decision": "2026-10-12 ~09:30 UTC: the user chose 26-depth16-fast as the base and asked for a 14400s run at batch 32 (global 2,097,152 tokens, as 00-baseline). 2026-10-12 ~09:45 UTC: the user changed the first run to an 1800s probe (comparable with 26 probe-1800-02); a 14400s run is a later decision."
+  },
+  "control": {
+    "run_id": "26-depth16-fast",
+    "attempt_id": "probe-1800-02",
+    "budget_seconds": 1800,
+    "recorded": {
+      "val_bpb": 0.8247634001232053,
+      "core": 0.1997826136213371,
+      "optimizer_updates": 5727,
+      "global_batch_tokens": 1048576
+    }
+  },
+  "reference_only": {
+    "24-head-bwd-fused full-14400-01": {
+      "val_bpb": 0.8090869802402797,
+      "core": 0.20405948937375556,
+      "optimizer_updates": 71877,
+      "global_batch_tokens": 1048576
+    },
+    "00-baseline full-14400-01": {
+      "val_bpb": 0.807846791676645,
+      "core": 0.20558754815565347
+    }
+  },
+  "intended_differences": [
+    "26-depth16-fast source (23 kernels, DEPTH 16, fp32 Muon-gradient reduce-scatter)",
+    "24's fused head backward (CE gradient + input-gradient GEMM in one NKI kernel)",
+    "Global batch 1,048,576 -> 2,097,152 tokens per update (launch flags only; peak LRs, warmup, momentum warmup and fractional cooldown unchanged, as in 01-batch16's reverse change)"
+  ],
+  "numerical_changes": [
+    "Head input gradient accumulated in fp32 by NKI (24); otherwise as 26"
+  ],
+  "idea": "26 is the strongest probe (1800s BPB 0.824763, CORE 0.199783). At four hours the batch-32 baseline beat 24's batch-16 run on both metrics despite 14% fewer tokens, so the long run returns to the baseline's 2M-token batch on the fast 16-block implementation.",
+  "hypothesis": "At 2,097,152 tokens per update the 16-block fast model processes more tokens per second than 26 (per-update optimizer and communication costs spread over twice the tokens). At 1800s the halved update count may offset that, so this probe measures throughput and the short-budget quality cost before any four-hour decision.",
+  "pre_check": "Unscored 21-update captures (support/flag_bisect.py, no checkpoint) at device batch 32 and, if needed, 16 with 2 accumulation steps; choose the faster shape that runs without memory errors.",
+  "primary_criterion": {
+    "val_bpb_strict_upper_bound": 0.8267634001232053,
+    "core_inclusive_lower_bound": 0.1947826136213371,
+    "requires_both_scorers": true,
+    "basis": "Against 26 probe-1800-02: BPB within 0.002 and CORE not below 26 minus 0.005 (the campaign allowance); tokens per second reported.",
+    "interpretation": "Single seed-42 probe evidence; a pass supports a four-hour run at this batch, a narrow miss does not rule one out because the batch trade-off depends on the horizon."
+  },
+  "falsifier": "Compile or memory failure at both shapes, divergence, or BPB/CORE outside the allowance against 26.",
+  "model_scale": "As 26 (16 blocks)",
+  "device_sharing": "Launch only when no other training/scoring process is active (guarded) and after the collaborator's posted claim is released.",
+  "local_checks": "See artifacts/local-checks.json",
+  "pre_check_results": [
+    {
+      "capture_id": "precheck-b32-01",
+      "device_batch": 32,
+      "grad_accumulation": 1,
+      "launched_at_utc": "2026-10-12T09:56:02Z",
+      "result": "Device out of memory on the first update: 2,147,483,648-byte allocations failed (the size of one bf16 LM-head logits or gradient buffer at 32,768 tokens per rank). Unscored, no checkpoint."
+    },
+    {
+      "capture_id": "precheck-b16x2-01",
+      "device_batch": 16,
+      "grad_accumulation": 2,
+      "launched_at_utc": "2026-10-12T10:04:00Z",
+      "result": "21 updates without memory errors; 0.59-0.61 s per 2,097,152-token update (~3.5M tokens/s vs 26's ~3.38M at 1,048,576); neuron-monitor max runtime device memory 13.75 GiB per rank; capture ends at the expected tail-EMA guard. Unscored, no checkpoint."
+    }
+  ],
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "device_batch_size": 16,
+      "grad_accumulation": 2,
+      "global_batch_tokens": 2097152,
+      "phase": "complete",
+      "launched_at_utc": "2026-10-12T10:08:46Z",
+      "launch_method": "tmux on the server via SSM send-command",
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "training_hang_limit_seconds": 5400
+    }
+  ]
+}

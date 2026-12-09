@@ -1,0 +1,14 @@
+{
+  "Comment": "",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 1,
+  "ExecutionStartDateTime": "2026-10-26T11:02:44.755Z",
+  "ExecutionElapsedTime": "PT0.197S",
+  "ExecutionEndDateTime": "2026-10-26T11:02:44.755Z",
+  "Status": "Failed",
+  "StatusDetails": "Failed",
+  "StandardOutputContent": "",
+  "StandardErrorContent": "Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\n  File \"/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/104-moe-ep4-92/support/run_control.py\", line 113, in topology_environment\n    source = json.loads(recorded[\"StandardOutputContent\"])\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/json/decoder.py\", line 340, in decode\n    raise JSONDecodeError(\"Extra data\", s, end)\njson.decoder.JSONDecodeError: Extra data: line 2 column 1 (char 1287)\nfailed to run commands: exit status 1"
+}

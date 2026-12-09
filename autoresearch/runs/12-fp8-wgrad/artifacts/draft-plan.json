@@ -1,0 +1,59 @@
+{
+  "idea_number": 9,
+  "state": "implemented-CPU-checked-precise-NKI-CPU-simulated-fullshape-native-gate-prepared-not-registered-not-launched",
+  "repair_of_run": "12-fp8-wgrad",
+  "reserved_prefix": 21,
+  "authorized_order": "After19 and architectural repair20 verified handoffs/selection; beforecopyhead22",
+  "prepared_at_utc": "2026-10-11T08:43:28Z",
+  "established_failure": "13 native external dtype mapper rejects legacyfloat8_e4m3 at first quantizerreturn;0updates/noCP.14 privatebufferrepair passed native gate but bothqualityscoresworse and chargedthroughput19.17%lower than06.",
+  "proposed_scoped_repair": "Keep13 quantize-once sharedHBM/matmul architecture and exact-current legacyE4M3 numeric policy. Return quantized HBM through zero-copy NkiTensor.view(nl.uint8) so only native-supported bytes cross frameworkboundary; nextmatmul reinterpret uint8 input storage as nl.float8_e4m3 before existing DMA/packed256 contraction. No numeric cast, OCP conversion, re-quantization, duplicatedprivateHBM rightoperand or extra quantizer calls.",
+  "evidence": "Installed NKI0.5 publicNkiTensor.view(dtype) andap(dtype) support reinterpret; publicAPIpresence is notnativeframeworkhandoff/deviceproof. Torch-Neuron uint8input/return and aliasstorage semantics still require explicitnativefixture.",
+  "numeric_policy": "Retain13 current per-tensor240/maxabsfloor1e-12, BF16post=r*r, legacyE4M3,FP32accum,dequant-BF16roundthenFP32gradient. Forward/dgrad/model/optimizer/inference ASTunchanged. No claim completeupstream laggedscale/OCP448 parity.",
+  "expected_cost": "Restore13 original4quantizer+2matmul calls/quantizeonceHBM rather than14 two monolithic privatebuffer calls; original128MiBquantizedstorage/1368MiBlogicaltraffic estimates vs14 80/112MiBprivatepercall and1560MiBlogicaltraffic. More kernel launches mayerase trafficbenefit; speedhypothesis unmeasured.",
+  "required_before_registration": [
+    "20 complete applicable scorers/checksumUI/criterionselection; exact selected-parent canonical source/inference/optimizer checks",
+    "Canonical fixed numeric/handoff gate and cost/horizon/sourcehash predeclaration; whole-budget speed/quality measured, no14 failed-parent stacking",
+    "Complete checksum staging/full6500/full64LNC2/fresh42/nooverlap/deadline reserve; native fixture executes inside selected1800s startup, not separate accelerator job"
+  ],
+  "tier_seconds": 1800,
+  "runtime_API_evidence": "runtime-api-audit.json",
+  "limitations": "CPU instruction interpretation, exact finite legacy encoding roundtrips and fullshape arithmetic stand-ins passed; precise Trn2LNC2 CPU simulation passes actual uint8 inputs/returns without numerical OCP recast. This is not native framework alias/dtype compatibility or fullshape device validation. Native gradients/64rankhash/peakmemory/speed/quality unmeasured. Canonical21 waits20 complete handoff/selection/exactchecks/stage/deadline reserve.",
+  "implementation": "Original13 quantize-once sharedHBM kernels; uint8 storage view return and legacyE4M3 consumer view. No arithmetic cast/re-quantization/private right-operand duplication; fixed precision policy unchanged.",
+  "CPU_checks": "local-checks.json",
+  "device_harness": "device-harness-checks.json",
+  "simulator_receipt": "simulator-01/receipt.json",
+  "fullshape_gate": {
+    "shape_nch": [
+      16384,
+      1024,
+      3072
+    ],
+    "byte_roundtrip": "All240 finite legacy encodings, signedzero/subnormals/extremes at unit scale; exact uint8return equality. Direct quantizer\u2192matmul inputs requireuint8; CPU decodeindependentofTorchFP8",
+    "numeric_cases": [
+      "random",
+      "zero",
+      "structured",
+      "actual_Fp8Mlp realforward/dgrad/repeatedwgrad"
+    ],
+    "fixed_bounds": {
+      "quantized": [
+        0.005,
+        0.012
+      ],
+      "unquantized": [
+        0.08,
+        0.15
+      ],
+      "wrapper": "exact"
+    },
+    "protocol": "Beforeloader/firstoptimizer,rankzero/all64MAX,exclusivefp8-wgrad-device-parity.json/repeatfailedseparate,RNGpreserved/nohiddenupdates/startupcap-excess. No loosening afterdevice."
+  },
+  "helper_sha256": {
+    "render_candidate.py": "edcfd2b73cf949bc6433bd5e718d087a336428bb47100a60594d98385f5e2659",
+    "kernels.py": "8854e4ee94a4f44869eefeda501dc0a9eceb80479341a8dba672cf1cbd28037b",
+    "check_draft.py": "2c4e878733d33630a7dd7fbbae058bdff17a0711d764cb54e7887242f77e21bf",
+    "device_check.py": "0e584658f676581c4f14e55f10b54a63a8f3eb5f25b0601b6215a8c411fb7d40",
+    "check_device_harness.py": "637cf6416d396edc846d90fe3faf87094cf2f38af09cb2f8951ef3f80ee07bff",
+    "simulate_check.py": "218062c080762a31f82f79d312be52ab3d0513eee1289d87422481b8bb8616d3"
+  }
+}

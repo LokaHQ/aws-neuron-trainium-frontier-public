@@ -1,0 +1,707 @@
+{
+  "status": "passed",
+  "variants": [
+    {
+      "parent": "06-norm-restore",
+      "cases": [
+        {
+          "name": "initial",
+          "errors": {
+            "coefficients": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "weighted_skip_0": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "weighted_skip_1": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "weighted_skip_2": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "weighted_skip_3": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "input_gradient": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "w1_gradient": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "w2_gradient": {
+              "relative_l2": 3.5780754134489257e-07,
+              "scaled_max": 3.248662771657426e-07
+            },
+            "bias_gradient": {
+              "relative_l2": 2.6108042438740704e-07,
+              "scaled_max": 1.8533578547246455e-07
+            },
+            "scale_gradient": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "skip_gradient_0": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "skip_gradient_1": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "skip_gradient_2": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "skip_gradient_3": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "real_glue_output": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "real_glue_x_gradient": {
+              "relative_l2": 1.6375603633257333e-05,
+              "scaled_max": 0.00267379679144385
+            },
+            "real_glue_skip_gradient": {
+              "relative_l2": 1.6375603633257333e-05,
+              "scaled_max": 0.00267379679144385
+            },
+            "real_glue_lane_gradient": {
+              "relative_l2": 1.9035501530822646e-05,
+              "scaled_max": 0.00029480562433152613
+            },
+            "real_glue_scale_gradient": {
+              "relative_l2": 1.7151916953480606e-05,
+              "scaled_max": 1.7147603052442388e-05
+            },
+            "real_glue_x0_pending_gradient": {
+              "relative_l2": 1.668665383301871e-05,
+              "scaled_max": 0.0033333333333333335
+            },
+            "selected_glue_gate_edge": "finite gradient returned; no weighted-skip pending entry"
+          }
+        },
+        {
+          "name": "learned",
+          "errors": {
+            "coefficients": {
+              "relative_l2": 2.8594000513947688e-08,
+              "scaled_max": 7.231370675443692e-08
+            },
+            "weighted_skip_0": {
+              "relative_l2": 9.824997686911921e-06,
+              "scaled_max": 0.0028735632183908046
+            },
+            "weighted_skip_1": {
+              "relative_l2": 1.4011563050830381e-05,
+              "scaled_max": 0.0027472527472527475
+            },
+            "weighted_skip_2": {
+              "relative_l2": 8.4581412961749e-06,
+              "scaled_max": 0.0029069767441860465
+            },
+            "weighted_skip_3": {
+              "relative_l2": 9.12736446337705e-06,
+              "scaled_max": 0.0029940119760479044
+            },
+            "input_gradient": {
+              "relative_l2": 0.0016579724792209264,
+              "scaled_max": 0.0028205380928682327
+            },
+            "w1_gradient": {
+              "relative_l2": 3.8053431552360095e-07,
+              "scaled_max": 4.1968363026610895e-07
+            },
+            "w2_gradient": {
+              "relative_l2": 4.1236168944599885e-07,
+              "scaled_max": 3.531764014415851e-07
+            },
+            "bias_gradient": {
+              "relative_l2": 1.4922627692389712e-07,
+              "scaled_max": 9.314250356479077e-08
+            },
+            "scale_gradient": {
+              "relative_l2": 7.340931067369379e-07,
+              "scaled_max": 7.340931067369379e-07
+            },
+            "skip_gradient_0": {
+              "relative_l2": 0.0016601549725858995,
+              "scaled_max": 0.002902161039951453
+            },
+            "skip_gradient_1": {
+              "relative_l2": 0.0016570652031149596,
+              "scaled_max": 0.002684421750647451
+            },
+            "skip_gradient_2": {
+              "relative_l2": 0.001660622975727453,
+              "scaled_max": 0.0026688238854077526
+            },
+            "skip_gradient_3": {
+              "relative_l2": 0.0016660508665673846,
+              "scaled_max": 0.002838273341040281
+            },
+            "real_glue_output": {
+              "relative_l2": 3.875264755917841e-06,
+              "scaled_max": 0.0013440860215053765
+            },
+            "real_glue_x_gradient": {
+              "relative_l2": 1.79590435696945e-05,
+              "scaled_max": 0.0027624309392265192
+            },
+            "real_glue_skip_gradient": {
+              "relative_l2": 1.79590435696945e-05,
+              "scaled_max": 0.0027624309392265192
+            },
+            "real_glue_lane_gradient": {
+              "relative_l2": 2.222262401172811e-05,
+              "scaled_max": 0.00028135277231731927
+            },
+            "real_glue_scale_gradient": {
+              "relative_l2": 6.672642112128312e-06,
+              "scaled_max": 6.662706272057687e-06
+            },
+            "real_glue_x0_pending_gradient": {
+              "relative_l2": 1.8402932244551284e-05,
+              "scaled_max": 0.0034482758620689655
+            },
+            "selected_glue_gate_edge": "finite gradient returned; no weighted-skip pending entry"
+          }
+        },
+        {
+          "name": "zero",
+          "errors": {
+            "coefficients": {
+              "relative_l2": 2.6956440818548915e-08,
+              "scaled_max": 4.376042080790284e-08
+            },
+            "weighted_skip_0": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "weighted_skip_1": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "weighted_skip_2": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "weighted_skip_3": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "input_gradient": {
+              "relative_l2": 0.0016592247284559897,
+              "scaled_max": 0.0025281614467857864
+            },
+            "w1_gradient": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "w2_gradient": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "bias_gradient": {
+              "relative_l2": 4.298360846388811e-07,
+              "scaled_max": 3.295030856896375e-07
+            },
+            "scale_gradient": {
+              "relative_l2": 3.6817454125718e-07,
+              "scaled_max": 3.6817454125718e-07
+            },
+            "skip_gradient_0": {
+              "relative_l2": 0.002395535323843346,
+              "scaled_max": 0.0027616831015702796
+            },
+            "skip_gradient_1": {
+              "relative_l2": 0.002093948731410206,
+              "scaled_max": 0.0021123111426428675
+            },
+            "skip_gradient_2": {
+              "relative_l2": 0.0010936645850504693,
+              "scaled_max": 0.0010936645850508275
+            },
+            "skip_gradient_3": {
+              "relative_l2": 0.0022030482733646265,
+              "scaled_max": 0.002269495220113045
+            },
+            "real_glue_output": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "real_glue_x_gradient": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "real_glue_skip_gradient": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "real_glue_lane_gradient": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "real_glue_scale_gradient": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "real_glue_x0_pending_gradient": {
+              "relative_l2": 0.00043108567476911384,
+              "scaled_max": 0.0038461538461538464
+            },
+            "selected_glue_gate_edge": "finite gradient returned; no weighted-skip pending entry"
+          }
+        },
+        {
+          "name": "large_residual",
+          "errors": {
+            "coefficients": {
+              "relative_l2": 9.77463258463961e-08,
+              "scaled_max": 1.6048433992608334e-07
+            },
+            "weighted_skip_0": {
+              "relative_l2": 1.3758707520813854e-05,
+              "scaled_max": 0.0020242914979757085
+            },
+            "weighted_skip_1": {
+              "relative_l2": 2.227003567531716e-05,
+              "scaled_max": 0.0028735632183908046
+            },
+            "weighted_skip_2": {
+              "relative_l2": 1.929692546113046e-05,
+              "scaled_max": 0.0024875621890547263
+            },
+            "weighted_skip_3": {
+              "relative_l2": 2.9957790161586787e-05,
+              "scaled_max": 0.002702702702702703
+            },
+            "input_gradient": {
+              "relative_l2": 0.0016590829499200594,
+              "scaled_max": 0.0025785408737267345
+            },
+            "w1_gradient": {
+              "relative_l2": 1.0412298350094472e-06,
+              "scaled_max": 9.149352457085387e-07
+            },
+            "w2_gradient": {
+              "relative_l2": 4.236863768123845e-07,
+              "scaled_max": 3.5853945945457487e-07
+            },
+            "bias_gradient": {
+              "relative_l2": 2.682050786206188e-07,
+              "scaled_max": 3.092467433617462e-07
+            },
+            "scale_gradient": {
+              "relative_l2": 9.899975913411033e-05,
+              "scaled_max": 9.899975913411033e-05
+            },
+            "skip_gradient_0": {
+              "relative_l2": 0.0016585698354148035,
+              "scaled_max": 0.0028340087596845933
+            },
+            "skip_gradient_1": {
+              "relative_l2": 0.001656624188232889,
+              "scaled_max": 0.0025596839288211616
+            },
+            "skip_gradient_2": {
+              "relative_l2": 0.0016599596414741328,
+              "scaled_max": 0.002521697369738965
+            },
+            "skip_gradient_3": {
+              "relative_l2": 0.001660437634416843,
+              "scaled_max": 0.002426686402955667
+            },
+            "real_glue_output": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "real_glue_x_gradient": {
+              "relative_l2": 6.144469764422979e-08,
+              "scaled_max": 4.245923913043478e-05
+            },
+            "real_glue_skip_gradient": {
+              "relative_l2": 6.144469764422979e-08,
+              "scaled_max": 4.245923913043478e-05
+            },
+            "real_glue_lane_gradient": {
+              "relative_l2": 1.1913863843796235e-07,
+              "scaled_max": 2.77758966754302e-06
+            },
+            "real_glue_scale_gradient": {
+              "relative_l2": 3.096263644318373e-08,
+              "scaled_max": 2.761421052941111e-08
+            },
+            "real_glue_x0_pending_gradient": {
+              "relative_l2": 1.0612862404917492e-06,
+              "scaled_max": 0.00042517006802721087
+            },
+            "selected_glue_gate_edge": "finite gradient returned; no weighted-skip pending entry"
+          }
+        }
+      ]
+    },
+    {
+      "parent": "19-prefix-prediction-clock",
+      "cases": [
+        {
+          "name": "initial",
+          "errors": {
+            "coefficients": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "weighted_skip_0": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "weighted_skip_1": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "weighted_skip_2": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "weighted_skip_3": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "input_gradient": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "w1_gradient": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "w2_gradient": {
+              "relative_l2": 3.5780754134489257e-07,
+              "scaled_max": 3.248662771657426e-07
+            },
+            "bias_gradient": {
+              "relative_l2": 2.6108042438740704e-07,
+              "scaled_max": 1.8533578547246455e-07
+            },
+            "scale_gradient": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "skip_gradient_0": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "skip_gradient_1": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "skip_gradient_2": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "skip_gradient_3": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "real_glue_output": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "real_glue_x_gradient": {
+              "relative_l2": 1.6375603633257333e-05,
+              "scaled_max": 0.00267379679144385
+            },
+            "real_glue_skip_gradient": {
+              "relative_l2": 1.6375603633257333e-05,
+              "scaled_max": 0.00267379679144385
+            },
+            "real_glue_lane_gradient": {
+              "relative_l2": 1.9035501530822646e-05,
+              "scaled_max": 0.00029480562433152613
+            },
+            "real_glue_scale_gradient": {
+              "relative_l2": 1.7151916953480606e-05,
+              "scaled_max": 1.7147603052442388e-05
+            },
+            "real_glue_x0_pending_gradient": {
+              "relative_l2": 1.668665383301871e-05,
+              "scaled_max": 0.0033333333333333335
+            },
+            "selected_glue_gate_edge": "finite gradient returned; no weighted-skip pending entry"
+          }
+        },
+        {
+          "name": "learned",
+          "errors": {
+            "coefficients": {
+              "relative_l2": 2.8594000513947688e-08,
+              "scaled_max": 7.231370675443692e-08
+            },
+            "weighted_skip_0": {
+              "relative_l2": 9.824997686911921e-06,
+              "scaled_max": 0.0028735632183908046
+            },
+            "weighted_skip_1": {
+              "relative_l2": 1.4011563050830381e-05,
+              "scaled_max": 0.0027472527472527475
+            },
+            "weighted_skip_2": {
+              "relative_l2": 8.4581412961749e-06,
+              "scaled_max": 0.0029069767441860465
+            },
+            "weighted_skip_3": {
+              "relative_l2": 9.12736446337705e-06,
+              "scaled_max": 0.0029940119760479044
+            },
+            "input_gradient": {
+              "relative_l2": 0.0016579724792209264,
+              "scaled_max": 0.0028205380928682327
+            },
+            "w1_gradient": {
+              "relative_l2": 3.8053431552360095e-07,
+              "scaled_max": 4.1968363026610895e-07
+            },
+            "w2_gradient": {
+              "relative_l2": 4.1236168944599885e-07,
+              "scaled_max": 3.531764014415851e-07
+            },
+            "bias_gradient": {
+              "relative_l2": 1.4922627692389712e-07,
+              "scaled_max": 9.314250356479077e-08
+            },
+            "scale_gradient": {
+              "relative_l2": 7.340931067369379e-07,
+              "scaled_max": 7.340931067369379e-07
+            },
+            "skip_gradient_0": {
+              "relative_l2": 0.0016601549725858995,
+              "scaled_max": 0.002902161039951453
+            },
+            "skip_gradient_1": {
+              "relative_l2": 0.0016570652031149596,
+              "scaled_max": 0.002684421750647451
+            },
+            "skip_gradient_2": {
+              "relative_l2": 0.001660622975727453,
+              "scaled_max": 0.0026688238854077526
+            },
+            "skip_gradient_3": {
+              "relative_l2": 0.0016660508665673846,
+              "scaled_max": 0.002838273341040281
+            },
+            "real_glue_output": {
+              "relative_l2": 3.875264755917841e-06,
+              "scaled_max": 0.0013440860215053765
+            },
+            "real_glue_x_gradient": {
+              "relative_l2": 1.79590435696945e-05,
+              "scaled_max": 0.0027624309392265192
+            },
+            "real_glue_skip_gradient": {
+              "relative_l2": 1.79590435696945e-05,
+              "scaled_max": 0.0027624309392265192
+            },
+            "real_glue_lane_gradient": {
+              "relative_l2": 2.222262401172811e-05,
+              "scaled_max": 0.00028135277231731927
+            },
+            "real_glue_scale_gradient": {
+              "relative_l2": 6.672642112128312e-06,
+              "scaled_max": 6.662706272057687e-06
+            },
+            "real_glue_x0_pending_gradient": {
+              "relative_l2": 1.8402932244551284e-05,
+              "scaled_max": 0.0034482758620689655
+            },
+            "selected_glue_gate_edge": "finite gradient returned; no weighted-skip pending entry"
+          }
+        },
+        {
+          "name": "zero",
+          "errors": {
+            "coefficients": {
+              "relative_l2": 2.6956440818548915e-08,
+              "scaled_max": 4.376042080790284e-08
+            },
+            "weighted_skip_0": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "weighted_skip_1": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "weighted_skip_2": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "weighted_skip_3": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "input_gradient": {
+              "relative_l2": 0.0016592247284559897,
+              "scaled_max": 0.0025281614467857864
+            },
+            "w1_gradient": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "w2_gradient": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "bias_gradient": {
+              "relative_l2": 4.298360846388811e-07,
+              "scaled_max": 3.295030856896375e-07
+            },
+            "scale_gradient": {
+              "relative_l2": 3.6817454125718e-07,
+              "scaled_max": 3.6817454125718e-07
+            },
+            "skip_gradient_0": {
+              "relative_l2": 0.002395535323843346,
+              "scaled_max": 0.0027616831015702796
+            },
+            "skip_gradient_1": {
+              "relative_l2": 0.002093948731410206,
+              "scaled_max": 0.0021123111426428675
+            },
+            "skip_gradient_2": {
+              "relative_l2": 0.0010936645850504693,
+              "scaled_max": 0.0010936645850508275
+            },
+            "skip_gradient_3": {
+              "relative_l2": 0.0022030482733646265,
+              "scaled_max": 0.002269495220113045
+            },
+            "real_glue_output": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "real_glue_x_gradient": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "real_glue_skip_gradient": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "real_glue_lane_gradient": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "real_glue_scale_gradient": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "real_glue_x0_pending_gradient": {
+              "relative_l2": 0.00043108567476911384,
+              "scaled_max": 0.0038461538461538464
+            },
+            "selected_glue_gate_edge": "finite gradient returned; no weighted-skip pending entry"
+          }
+        },
+        {
+          "name": "large_residual",
+          "errors": {
+            "coefficients": {
+              "relative_l2": 9.77463258463961e-08,
+              "scaled_max": 1.6048433992608334e-07
+            },
+            "weighted_skip_0": {
+              "relative_l2": 1.3758707520813854e-05,
+              "scaled_max": 0.0020242914979757085
+            },
+            "weighted_skip_1": {
+              "relative_l2": 2.227003567531716e-05,
+              "scaled_max": 0.0028735632183908046
+            },
+            "weighted_skip_2": {
+              "relative_l2": 1.929692546113046e-05,
+              "scaled_max": 0.0024875621890547263
+            },
+            "weighted_skip_3": {
+              "relative_l2": 2.9957790161586787e-05,
+              "scaled_max": 0.002702702702702703
+            },
+            "input_gradient": {
+              "relative_l2": 0.0016590829499200594,
+              "scaled_max": 0.0025785408737267345
+            },
+            "w1_gradient": {
+              "relative_l2": 1.0412298350094472e-06,
+              "scaled_max": 9.149352457085387e-07
+            },
+            "w2_gradient": {
+              "relative_l2": 4.236863768123845e-07,
+              "scaled_max": 3.5853945945457487e-07
+            },
+            "bias_gradient": {
+              "relative_l2": 2.682050786206188e-07,
+              "scaled_max": 3.092467433617462e-07
+            },
+            "scale_gradient": {
+              "relative_l2": 9.899975913411033e-05,
+              "scaled_max": 9.899975913411033e-05
+            },
+            "skip_gradient_0": {
+              "relative_l2": 0.0016585698354148035,
+              "scaled_max": 0.0028340087596845933
+            },
+            "skip_gradient_1": {
+              "relative_l2": 0.001656624188232889,
+              "scaled_max": 0.0025596839288211616
+            },
+            "skip_gradient_2": {
+              "relative_l2": 0.0016599596414741328,
+              "scaled_max": 0.002521697369738965
+            },
+            "skip_gradient_3": {
+              "relative_l2": 0.001660437634416843,
+              "scaled_max": 0.002426686402955667
+            },
+            "real_glue_output": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "real_glue_x_gradient": {
+              "relative_l2": 6.144469764422979e-08,
+              "scaled_max": 4.245923913043478e-05
+            },
+            "real_glue_skip_gradient": {
+              "relative_l2": 6.144469764422979e-08,
+              "scaled_max": 4.245923913043478e-05
+            },
+            "real_glue_lane_gradient": {
+              "relative_l2": 1.1913863843796235e-07,
+              "scaled_max": 2.77758966754302e-06
+            },
+            "real_glue_scale_gradient": {
+              "relative_l2": 3.096263644318373e-08,
+              "scaled_max": 2.761421052941111e-08
+            },
+            "real_glue_x0_pending_gradient": {
+              "relative_l2": 1.0612862404917492e-06,
+              "scaled_max": 0.00042517006802721087
+            },
+            "selected_glue_gate_edge": "finite gradient returned; no weighted-skip pending entry"
+          }
+        }
+      ]
+    }
+  ],
+  "limitation": "Full-shape CPU arithmetic stand-ins only. Native selected kernel gradients, compiled graph, distributed failure protocol and real optimizer diagnostics remain separately required.",
+  "source_sha256": "aba91a8fee7e4b674e2c0b2b32ae31afdc8750020c32cabe4e640d3d4e7c9067",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "verification_command": "uv run --offline python autoresearch/runs/20-architectural-gates-centered/support/check_candidate.py"
+}

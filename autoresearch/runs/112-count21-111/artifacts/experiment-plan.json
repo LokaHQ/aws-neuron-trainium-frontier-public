@@ -1,0 +1,67 @@
+{
+  "run_id": "112-count21-111",
+  "created_at_utc": "2026-10-27T05:08:22+00:00",
+  "phase": "phase2",
+  "latest_launch_utc": "2026-11-03T18:00:00Z",
+  "authorization": "the collaborator, 2026-10-27 in the Claude Code session: 'Keep getting results, and adding more experiments to the queue based on the previous ones. The idea is to explore solutions.'; device order after 106's four-hour run: the 104 MoE step-time work (110) first ('MoE after 106').",
+  "idea": "Combine the three positive results of 2026-10-27 on one source: run 111's 24-head memory on run 109's one-byte tables (run 108's 10 heads gave -0.0057 at matched updates), run 106's count memory (count-01: -0.0033 against canon-01 at matched updates) and canonical keys (canon-01: -0.0025 against ctl-01). The value path holds at most 24 heads x 64 columns, so 21 hashed heads plus the 3 count heads; the count heads move onto the one-byte tables.",
+  "hypothesis": "The combination is no worse than 24 hashed heads alone in held-out BPB at matched updates and better at four hours. Falsifier for count21-s01: val BPB more than 0.001 above heads24-s01's, or an update more than 0.01 s slower.",
+  "parent_provenance": {
+    "selected_parent": "111-heads24-109 (prepared; its screen heads24-01 is a precondition), with 106-countmem-103's count memory and canonical keys (106's four-hour result is a precondition)",
+    "parent_source_sha256": "492da1910705dc05facaadc4eec41052f873f939efd80a2dc983f1ae6fb7248c",
+    "source_changes": "support/port112.py: the int8 tables accept count heads (the output memory stays refused) and export the count heads' used rows dequantized to bf16; run 106's three count settings and canonical keys on; R97_HEADS_N default 21; HOSTMEM_RESERVE_SECONDS 300 -> 420."
+  },
+  "source_sha256": "f8d0beeed8a698e24e807a313f9cf47f756d65cbbd2eeaaf8f2323e00b8c884a",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "grad_accumulation": 1,
+  "sequence_length": 1024,
+  "training_shards": "all 6,500 permitted shards 00000-06499, verified before each probe; run 103's data order and re-laid lanes",
+  "preconditions": "106 full-14400-01 beats run 103's four-hour result (BPB 0.715926 / CORE 0.302289), and 111's heads24-01 passes its screen; otherwise this experiment is not run",
+  "cost": {
+    "dev_shm": "24 one-byte heads' tables (~329 GB, the count heads' regions touched only where used) plus the count scratch (up to ~206 GB, discarded) and exchange buffers: ~550 GB; the launcher requires 800 GB free",
+    "checkpoint": "21 fp8 hashed tables (~90 GB) + 3 bf16 count rows ([COUNT_KEYS, 64] each) + ~940 MB of compacted count tables (stored data) + the backbone: ~94 GB",
+    "stored_data": "as in runs 94/106: the compacted count tables and the 128 KB canonical-id buffer, ~0.88 GiB of the 1 GiB allowance (measured on the checkpoint before any submission)",
+    "finalization": "count compaction (~16 s at 2,000 updates; run 94's rule 240 s) plus 21 heads' fp8 conversion and a ~94 GB write: reserve 420 s",
+    "host_work": "24 heads of rows on the C++ owner update plus the count lookups and insertions in the loader thread"
+  },
+  "checks": "artifacts/local-checks.json (support/check_112.py: source = 111 + port112.py; defaults equal 106's count fields; rows; run 106's end-to-end count round on the one-byte tables at full width; prepare; ruff)",
+  "probe_plan": {
+    "launcher": "support/probe112.sh (run 111's probe launcher with this run's paths): no checkpoint, no scorer owed",
+    "budget": "NUM_STEPS=2000 on the four-hour schedule horizon (MAX_TRAIN_SECONDS=14400)",
+    "attempts": [
+      {
+        "attempt_id": "count21-s01",
+        "launcher": "support/probe_bpb112.sh",
+        "settings": "NUM_STEPS=2000 on the four-hour horizon, R97_PROBE_SAVE=1, live-weight checkpoint, both pinned scorers",
+        "controls": "111-heads24-109 heads24-s01 (decision); 109's onebyte-s01 (reported)"
+      }
+    ],
+    "decision_criteria": "count21-s01 against heads24-s01: public val BPB at most 0.001 higher (the count memory's held-out value grows over training: run 94 gained 0.0015 BPB at four hours) and a median update at most 0.01 s slower: positive, this source's four-hour run replaces 111's. Otherwise 111's goes ahead alone.",
+    "amendments": [
+      {
+        "amended_utc": "2026-10-27T05:39:54+00:00",
+        "before_any_device_work": true,
+        "why": "training loss overstates held-out gains for memory mechanisms: at four hours, logged loss over updates 16k-18k vs run 92 and held-out BPB vs 92 were -0.0065 / +0.0016 (96, output memory), -0.0252 / -0.0015 (94, count memory), -0.0103 / -0.0013 (95); the training stream's internal redundancy is what the memories exploit",
+        "amendment": "the screen becomes a held-out probe, count21-s01 (support/probe_bpb112.sh), against 111's heads24-s01"
+      }
+    ]
+  },
+  "full_run": {
+    "attempt_id": "full-14400-01 after a positive screen",
+    "launch": "support/run_control.sh 14400 01 by hand after review"
+  },
+  "compliance": {
+    "trained_parameters": "As in runs 106 and 111: zero-initialized hashed and count-head rows changed only by the gradients of the model's own output loss (int8 rows with per-row scales in training, not saved); hashed tables exported as fp8 trained parameters, the count heads' rows as bf16 trained parameters.",
+    "stored_data": "As in run 106: the compacted count tables (count-derived, stored data inside the 1 GiB allowance) and the canonical-id buffer; nothing else.",
+    "fitted_values": "None outside the run: the count tables are built inside the timed run from permitted shards and compacted before the checkpoint, as in runs 94 and 106.",
+    "hyperparameters": "Runs 94/106's count settings, 111's heads, 109's tables; nothing chosen from CORE.",
+    "training_text": "Run 103's: permitted shards with run 97's re-laid lanes."
+  },
+  "attempts": []
+}

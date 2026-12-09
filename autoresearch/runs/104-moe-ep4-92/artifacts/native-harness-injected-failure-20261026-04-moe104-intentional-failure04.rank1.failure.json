@@ -1,0 +1,25 @@
+{
+  "mode": "cpu-dry-run",
+  "world": 4,
+  "timestamp_utc": "2026-10-26T10:42:13.809984+00:00",
+  "torch": "2.14.0+cpu",
+  "source_sha256": "f2438f133447ff41fce3b0e1b91e2acccd8d9416146dcc47ae4db42e0bebca23",
+  "script_sha256": "36899f974aec92874064b1f2d328623ea6f849b272bce4f2bc28acadc271cbb8",
+  "reference35_sha256": "62f034cff7fc14357fb3a8a825a447f5d6cf817163c83d265c4a526454287fc0",
+  "reference88_sha256": "b96e28940afef73a200525187eaa3323d9af5af95817ea9d399cfa89441f8101",
+  "bounds": {
+    "same_kernel": [
+      0.01,
+      0.05
+    ],
+    "unquantized": [
+      0.1,
+      0.15
+    ]
+  },
+  "scope": "synthetic unscored fixtures; no checkpoint, training, scorer or full-model memory measurement",
+  "passed": false,
+  "error": "RuntimeError('intentional CPU failure-path check')",
+  "traceback": "Traceback (most recent call last):\n  File \"/path/to/aws-neuron-trainium-frontier/autoresearch/runs/104-moe-ep4-92/support/check_native104.py\", line 223, in main\n    receipt[\"collectives\"] = public_collectives(t, dev, rank)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 4, in injected\nRuntimeError: intentional CPU failure-path check\n",
+  "failed_rank": 1
+}

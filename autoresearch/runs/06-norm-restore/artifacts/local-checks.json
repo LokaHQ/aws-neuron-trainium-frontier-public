@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-10-10T23:03:45.820609+00:00",
+  "command": "uv run --locked python autoresearch/runs/06-norm-restore/support/check_candidate.py",
+  "source_sha256": "0615588fe0b43a7baaad9f4c6dff0152111951b22137d5e1b6a035e4dc8d84d2",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checks": [
+    "Exact isolated source render against05;inference unchanged",
+    "Actualtwo-rankGloo globalnorm FP32/BF16/unequalshard/zero/prime checks",
+    "Averaged-restored checkpoint exactCPUlogits and unselectedweights",
+    "Fixedtokenizer/causality/statelessadapter",
+    "15sreserve and1800/14400horizon mapping unchanged"
+  ],
+  "limitations": "CPUfixtures only;Neuroncost/explicitgradient/rankhash/peakmemory unmeasured."
+}

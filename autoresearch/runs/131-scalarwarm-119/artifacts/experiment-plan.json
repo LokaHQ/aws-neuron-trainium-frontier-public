@@ -1,0 +1,52 @@
+{
+  "run": "131-scalarwarm-119",
+  "declared_at_utc": "2026-10-29T18:00:00Z",
+  "authority": "the collaborator, 2026-10-29: 'OK, plan everything, even the ideas that might seem very strange ... Every idea is worth to try if we have time, and, of course, results should also guide us.' (plan item A1)",
+  "mechanism": "A learning-rate warmup for the two scalar AdamW groups only: the SCALAR_LR group (0.25: block_scales, ve_lambdas, mem_gain) and the AUX_SCALAR_LR group (0.0625: smear gate, mem_ctx, skip weights, OM gains) take lr x min(1, (step + 1) / K) during their first K updates, on top of lr_multiplier (20-update linear warmup, then constant, then the 1-sqrt cooldown to 0.02); the embedding, head, value-embedding and Muon matrix groups are unchanged. Several probes on this architecture went unstable within 300 updates (negative minima of the s0/s1 block scales in the health lines) and run 124's new gain diverged at the scalar rate. Wortsman et al. 2023 (Small-scale proxies for large-scale Transformer training instabilities) tie early divergence to oversized early updates and show that a longer warmup and smaller effective step on sensitive parameters reduce LR sensitivity; OLMo 2 (Team OLMo 2024) adopts stability measures for the same early-training spikes. Implementation: the 64-rank PackedAnvilAdamW updates small groups on device from the shared lrm tensor and initial_lr (never group['lr']), so the factor is computed on device from the group's own update counter t in a wrapper around the parent's _small_adamw_dev; the single-process AnvilAdamW applies the same factor to its host lr.",
+  "parent": {
+    "run": "119-autodata-103",
+    "train_py": "/mnt/frontier-data/autodata-analysis/taskmix/train_v14.py",
+    "train_py_sha256_prefix": "f0bf1ecf",
+    "configuration": "maxcore02 (package_119.MAXCORE02_ENV), as 119 probe-1800-relaid-maxcore02-01",
+    "inference_py": "run 119's, unchanged"
+  },
+  "source": {
+    "train_py_sha256": "60c2b58fd6beaaa850c5ab1624513b5222b0af11154ee044429bd8ea073d36ad",
+    "generator": "support/port131.py (6 anchored edits); R131_SCALAR_WARMUP unset or 0 is the parent bit for bit"
+  },
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "local_checks": "support/check_131.py passed (artifacts/local-checks.json)",
+  "topology": "64 ranks, LNC2, device batch 16, 1,048,576-token updates, seed 42, prepare's reader, all 6,500 permitted shards verified",
+  "attempts": [
+    {
+      "label": "scalarwarm200",
+      "attempt": "probe-1800-scalarwarm200-01",
+      "R131_SCALAR_WARMUP": 200,
+      "env": "R131_SCALAR_WARMUP=200 + maxcore02 switches"
+    }
+  ],
+  "budget": "1800 s, then both pinned scorers (support/run_probe.sh scalarwarm200 200); a 14400 s run only on the collaborator’s explicit order",
+  "control": {
+    "attempt": "119-autodata-103 probe-1800-relaid-maxcore02-01",
+    "updates": 2091,
+    "val_bpb": 0.811920,
+    "core": 0.2246,
+    "loss_at": {"10": 7.9773, "100": 3.8909, "300": 3.1464, "500": 2.9964, "1000": 2.7017}
+  },
+  "noise": "probe CORE SD ~0.0034 (pooled); probe BPB between equivalent runs within ~0.0003",
+  "numerical_bounds": "unchanged from run 119/103; the bad-loss / non-finite abort stops the probe",
+  "decision_criterion": {
+    "pass": "val BPB <= control - 0.0008 (<= 0.811120) at a similar update count AND CORE not below control - 0.010 (>= 0.2146); probe CORE can only veto",
+    "also_read": "the health lines' s0/s1 minima and the losses at updates 100/300/500/1000 against the control's, for the stability effect itself",
+    "next": "a pass: propose a four-hour run to the collaborator (stability changes are decided at four hours)",
+    "fail": "close the switch at K=200"
+  },
+  "compliance": {
+    "large_tensors": "unchanged from run 119/103: hashed memory tables start at zero and change only through gradients of the model's own loss",
+    "remaining_checkpoint_bytes": "unchanged from run 103 (stored-data receipt of 103 full-14400-01); the switch adds no tensors",
+    "fitted_values": "none",
+    "hyperparameters": "K = 200 updates (about 10% of a probe, 1% of a four-hour run), chosen from the instability window (< 300 updates) observed in earlier probes",
+    "training_text": "prepare's reader over shards 00000-06499 with maxcore02's re-laid layouts of the same text, as 119 probe-1800-relaid-maxcore02-01"
+  },
+  "cost": "about 1 device-hour (1800 s training, public BPB, CORE)"
+}

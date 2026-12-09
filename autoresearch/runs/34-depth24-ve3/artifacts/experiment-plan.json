@@ -1,0 +1,180 @@
+{
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": null,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "24 blocks (~0.45 s per update estimated from 27); the fractional time schedule needs no update estimate."
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "global_batch_tokens": 1048576,
+  "averaging": {
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "start_fraction": 0.9,
+    "half_life_fraction": 0.02,
+    "period_updates": 10,
+    "blend": 0.65,
+    "norm_restoration": true,
+    "ema_buffer_bytes_per_rank_est": 4194304,
+    "checkpoint_finalization_reserve_seconds": 15,
+    "extra_reserve_vs_parent_seconds": 0,
+    "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+    "extra_reserve_vs_retained01_seconds": 10
+  },
+  "norm_restoration": {
+    "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "terminal_all_reduce_payload_bytes": 16,
+    "zero_current_norm": "leave unchanged",
+    "norm_ratio_dtype": "float32",
+    "whole_matrix_not_per_shard": true,
+    "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+    "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+  },
+  "horizon_mapping": {
+    "probe_seconds": 1800,
+    "full_seconds": 14400,
+    "depth": "unchanged across horizons"
+  },
+  "latest_launch_utc": "2026-10-16T06:00:00Z",
+  "instance_end": "Capacity block ends 2026-10-16T11:30Z; export required artifacts before 11:00Z",
+  "device_sharing": "Launch only with no train/eval/CORE process or frontier-* tmux session active, after a CLAIM line in /tmp/frontier-collaborator-coordination.txt",
+  "device_batch_size": 16,
+  "grad_accumulation": 1,
+  "run_id": "34-depth24-ve3",
+  "created_at_utc": "2026-10-12T17:03:28.779242+00:00",
+  "phase": "complete",
+  "source_sha256": "8317a7620131331441ab48bbaa1b5982cc4db9e30393419e75511634d52281fb",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "execution_support_sha256": {
+    "run_control.sh": "93b0e3925723b107aba71491444cb00a8ebc6cc1a987789d612d04ae9f36b0b2",
+    "evaluate_core.sh": "fe78cb66a3b3f33a82b2aee5f84b5a1b4a623ed3a59c69a1fc125f729bead18b",
+    "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+    "check_candidate.py": "42c77e722704612497c9e4ea3d6aed187e1722b38dabfac980a639a0808a6ee6"
+  },
+  "control": {
+    "run_id": "33-bigram-ve",
+    "attempt_id": "probe-1800-01",
+    "budget_seconds": 1800,
+    "source_sha256": "68b55adb9e7f8bda1113bf8559457a27c2fe9d1f619faa5e16cbabe4c5bf8f98",
+    "recorded": {
+      "val_bpb": 0.8210576264782301,
+      "core": 0.20537805503713288,
+      "optimizer_updates": 5163
+    }
+  },
+  "idea": {
+    "title": "24 blocks on the bigram-table model",
+    "source": "Capacity for the 4-hour configuration: the 9-block model saturates at 4 h; 24 blocks tied 16 on BPB at 1800 s (27 vs 26) while learning faster per token. Collaborator's 35-depth24-ve3 design, renumbered to 34 and rebuilt on 33 by user decision 2026-10-12"
+  },
+  "hypothesis": "At 1800 s the 24-block model roughly ties 33 on BPB (as 27 tied 26) despite ~30% fewer updates, because it learns more per token; its 4-hour advantage is projected at about -0.004 to -0.0055 BPB. The probe checks memory, stability and the 1800 s point of the 16/24-block comparison on 33's recipe.",
+  "purpose": "Evidence for the 4-hour configuration; a 14400 s run needs an explicit user order.",
+  "precheck_capture": null,
+  "primary_criterion": {
+    "val_bpb_strict_upper_bound": 0.8210576264782301,
+    "core_inclusive_lower_bound": 0.20037805503713288,
+    "requires_both_scorers": true,
+    "basis": "Architecture change at 1800 s against 33 probe-1800-01: BPB strictly below 33 and CORE not below 33 minus 0.005 (the allowance of 17-24, 27, 29, 31 and 33; 1800 s CORE SD ~0.004). Declared before launch; a narrow BPB miss with a sane CORE remains 4-hour evidence, as for 27.",
+    "interpretation": "Single seed-42 probe evidence; probe success stays provisional and KEEP needs fresh 14400 s validation."
+  },
+  "falsifier": "Device OOM/compile failure, early divergence (logged loss above 7.5 at update 20), BPB not strictly below 33, CORE below 33 minus 0.005, or any corpus/evaluator/checkpoint/handoff failure.",
+  "parent_provenance": {
+    "selected_parent": "33-bigram-ve",
+    "parent_attempt_id": "probe-1800-01",
+    "parent_source_sha256": "68b55adb9e7f8bda1113bf8559457a27c2fe9d1f619faa5e16cbabe4c5bf8f98",
+    "parent_inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+    "parent_handoff": "33 passed its declared 1800 s criterion against 31 and was checksum-received locally; user selected it as the probe parent",
+    "source_lineage": "33 -> the 26 -> 27 depth-24 change (no fused head backward)",
+    "history": "Predeclared by the collaborator session as 35-depth24-ve3 on 34-ve3-headbwd (31 + fused head backward). On 2026-10-12 the user removed 34 and ordered this run renumbered to 34 and rebuilt on 33. The head kernel is left out: in unscored captures on 33 it set off the early depth-16 divergence (loss 9.37 vs 6.73 at update 20).",
+    "selectable_as_parent": "Only by explicit user decision."
+  },
+  "intended_differences": [
+    "DEPTH = 24 and MUON_CHUNK_MAX_MULTIPLE = 4: exactly the 40 changed lines of 26 -> 27 (40 owner chunks of 6,291,456 elements)",
+    "Value tables on layers 0-2 and 21-23; bigram tables added on layers 0-2 (as 33); exclusive self-attention on layers 21-23"
+  ],
+  "numerical_changes": "Owners update two matrices per chunk with the same per-unit Anvil core (as 27); at 16 blocks the source builds 33's model and 54-chunk plan bitwise (CPU check).",
+  "model_scale": {
+    "depth": 24,
+    "parameters": 486540348,
+    "control_parameters": 402654252,
+    "zero_tables": "7 x (32768, 1024): wte, lm_head, 3 value tables, 2 bigram tables",
+    "packed_comm": {
+      "chunks": 40,
+      "chunk_elements": 6291456,
+      "matrices_per_owner": 2
+    }
+  },
+  "costs": {
+    "checkpoint_bytes_cpu_check": 1946190007,
+    "device_time_estimate_minutes": 70,
+    "memory": "The 31-based 24-block precheck (19:58Z) peaked at 22.95 GiB per rank; two bigram tables add an estimated 0.4-0.6 GiB, so a 21-update memory precheck runs before the probe"
+  },
+  "attempts": [
+    {
+      "attempt_id": "preflight-failed-01",
+      "stage": "probe",
+      "phase": "preflight",
+      "budget_seconds": 1800,
+      "device_work": false,
+      "note": "Preflight failure on 2026-10-12 22:58Z; no device work (kept on the server as evidence)."
+    },
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "phase": "complete",
+      "budget_seconds": 1800,
+      "device_batch_size": 16,
+      "grad_accumulation": 1,
+      "global_batch_tokens": 1048576,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "launched_at_utc": "2026-10-12T23:00:05Z",
+      "launch_method": "tmux on the server via SSM send-command",
+      "note": "Launched by an earlier the user session; completed both scorers at 23:42Z but was never exported or recorded until 2026-10-13 (recorded by the the user session)."
+    }
+  ],
+  "unique_parameters": 486540348,
+  "local_checks": "artifacts/local-checks.json",
+  "rebuilt_at_utc": "2026-10-12T23:00:00Z"
+}

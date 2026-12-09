@@ -1,0 +1,109 @@
+{
+  "instance_id": "i-REDACTED",
+  "server_checkout": "/home/ubuntu/aws-neuron-trainium-frontier",
+  "server_commit": "f4932ba513de5b6e52daaa1489ae384078f3a437",
+  "exported_at_utc": "2026-10-29T19:19:58.594138+00:00",
+  "checkpoint_policy": "Excluded by the user on 2026-10-29; no checkpoint contents read or transferred.",
+  "run_id": "132-beta2cool-119",
+  "kind": "missing-experiment-import-excluding-checkpoints",
+  "verified_at_utc": "2026-10-29T19:20:55.981260+00:00",
+  "files": [
+    {
+      "path": "autoresearch/runs/132-beta2cool-119/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/132-beta2cool-119/report.md",
+      "bytes": 3350,
+      "sha256": "bf5fa148aaeea6fe104d19131a9cbdbbbbbe1a5e13d8452d5cbef097784c7519",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/132-beta2cool-119/train.py",
+      "bytes": 749217,
+      "sha256": "8eec2b3accb9c23e08a4613af145a75bd917ff2d4fcf87198ae38f99f844e28b",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/132-beta2cool-119/artifacts/experiment-plan.json",
+      "bytes": 4275,
+      "sha256": "011e63b80a3d70cdca6f1b3c3cd4f39a1aa7c0388521d4089085287937cf659d",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/132-beta2cool-119/artifacts/local-checks.json",
+      "bytes": 2162,
+      "sha256": "162d4d23ac28ce7d4695853957686d6a6d0006d259006f94516b6aeb2f7a8f32",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/132-beta2cool-119/support/check_132.py",
+      "bytes": 16244,
+      "sha256": "d27e5cc3410a1f80634932b4eb12798d36fd435998cfbe9726587986feda4aea",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/132-beta2cool-119/support/evaluate_core.sh",
+      "bytes": 3483,
+      "sha256": "1269100357d5fc22d08cebc5f121e164db9995028ec8c3d5e70611cbe4be25f4",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/132-beta2cool-119/support/port132.py",
+      "bytes": 11169,
+      "sha256": "4e07e421ce20f8d700a5614d61033ec5bf709ef226ae4c8ba9f00f7c755aa41e",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/132-beta2cool-119/support/run_probe.sh",
+      "bytes": 6994,
+      "sha256": "0324c364a6ab7b9c9495c30d39e97cbbde9232e1df6bbeeede80b7f821feef42",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/132-beta2cool-119/support/verify_corpus.py",
+      "bytes": 2618,
+      "sha256": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+      "verified": true
+    }
+  ],
+  "excluded": [],
+  "archive": {
+    "name": "132-beta2cool-119.tar.gz",
+    "bytes": 216072,
+    "sha256": "c563e450bd4ff92ed286a6b616e45b9b7910123f4f4aaf34edaea000c16ad68e",
+    "local_path": "autoresearch/runs/132-beta2cool-119/artifacts/server-snapshot-20261029-01.tar.gz"
+  },
+  "transport": "Authenticated SSM port forwarding and localhost HTTP; archive and every file size/SHA256 verified.",
+  "server_copies_retained": true,
+  "server_ledger_row_available": false,
+  "ui_verification": "All18 graph entries and canonical report/metrics/transfer/import-analysis routes verified via local UI API. Run126 report and budget table inspected in rendered UI.",
+  "local_adaptations": {
+    "report": "Standard report headings and local import annotation; original bytes preserved in server-report and archive.",
+    "unavailable_server_references": [
+      "../../../reports/Experiment%20plan%20to%20Nov%204.md",
+      "../../../reports/BPB%20CORE%20and%20training%20practices.md"
+    ],
+    "raw_output_links": "Raw outputs remain at canonical local paths and in the immutable archive; UI exposes tracked summaries and archive because ignored out/ routes are not graph artifacts.",
+    "non_graph_file_references": []
+  },
+  "http_cleanup": "Owned server localhost HTTP PID606563 terminated; SSM command da9c4e01-4812-404e-a48f-b7014d26c8bc succeeded.",
+  "ssm_tunnel_closed": true,
+  "local_validation": {
+    "required_checks": [
+      "make lint",
+      "make check",
+      "make autoresearch-check"
+    ],
+    "result": "PASS",
+    "environment": "Existing repository .venv; no dependency installation.",
+    "imported_python_ast_files_checked": 93,
+    "canonical_report_links": "PASS",
+    "checkpoint_files_imported": 0,
+    "source_support_output_bytes_unchanged": true,
+    "original_report_bytes_archived": true,
+    "per_run_device_checks": "Not run; import only."
+  }
+}

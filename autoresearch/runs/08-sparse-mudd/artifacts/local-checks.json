@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-10-11T00:36:23.084694+00:00",
+  "parents": [
+    "06-norm-restore",
+    "07-adam-cadence"
+  ],
+  "checks": [
+    "Shared initialization and post-init RNG preserved exactly",
+    "Identity logits exact; common gradients within 2e-6",
+    "Router second projection learns immediately; first learns after nonzero second projection",
+    "All parameters assigned exactly once; dedicated Adam group",
+    "Actual two-rank Gloo new-group synchronization and reference Adam updates at either parent cadence",
+    "Exact BF16 identity router; official CPU causal/stateless adapter checks",
+    "Learned routing finite gradients, causal and batch-invariant logits",
+    "Exact learned-router CPU checkpoint round-trip",
+    "Registered source equals exact isolated render; inference bytes unchanged"
+  ],
+  "limitations": "Gloo AVG uses a SUM/world adapter. No device compilation, device gradients/rank hashes, peak memory, speed or quality measured. Canonical checks on the registered source still required before launch.",
+  "source_sha256": "16d352459b8251d1de9b8e05915456443093b25dac7619a022b6bb8973497747",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "command": "uv run --locked python autoresearch/runs/08-sparse-mudd/support/check_candidate.py"
+}

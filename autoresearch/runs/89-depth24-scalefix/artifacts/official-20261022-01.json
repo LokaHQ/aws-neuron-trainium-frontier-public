@@ -1,0 +1,38 @@
+{
+  "run_id": "89-depth24-scalefix",
+  "attempt_id": "official-20261022-01",
+  "status": "prepared",
+  "prepared_at_utc": "2026-10-22T10:24:07.992989+00:00",
+  "source_sha256": "16da2788d1c06894fa89aacb22585b6441e795f0a01d3b9161838cc12a5fdb45",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "source_changes": "None: upload bytes identical to canonical run 89.",
+  "source": "autoresearch/runs/89-depth24-scalefix/out/full/official-20261022-01/train.py",
+  "inference": "autoresearch/runs/89-depth24-scalefix/out/full/official-20261022-01/inference.py",
+  "budget_seconds": 14400,
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "files": {
+    "train.py": {
+      "sha256": "16da2788d1c06894fa89aacb22585b6441e795f0a01d3b9161838cc12a5fdb45",
+      "bytes": 555861
+    },
+    "inference.py": {
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "bytes": 3253
+    }
+  },
+  "cpu_checks": {
+    "scope": "Disposable six-block CPU fixture; no new device execution",
+    "nonzero_memory_gains_receive_gradients": true,
+    "checkpoint_roundtrip_logits_bitwise_equal": true,
+    "linear_inputs_outputs_and_logits_fp32": true,
+    "official_causality_batch_independence_determinism_state_checks": true,
+    "worker_contract": true,
+    "limitations": "Run 89 is training; full-size FP32 CORE timing and checkpoint handoff pending. Run 87 measured eval 634.1s; depth-only 24/19 estimate 800.9s is not device proof."
+  },
+  "prepare_check": "check passed",
+  "archive": {
+    "path": "autoresearch/runs/89-depth24-scalefix/artifacts/submission-20261022-01.zip",
+    "bytes": 108476,
+    "sha256": "41c96a9892a291526914aeb6d3ecea6d11753dd9a375faa0d3c14870040788a0"
+  }
+}

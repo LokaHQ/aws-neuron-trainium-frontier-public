@@ -1,0 +1,45 @@
+{
+  "run_id": "89-depth24-scalefix",
+  "files": [
+    {
+      "path": "autoresearch/runs/89-depth24-scalefix/report.md",
+      "bytes": 3889,
+      "sha256": "c134de1b866e17c87440686e78083944908cad2f595db8b0312ea22938fd6771"
+    },
+    {
+      "path": "autoresearch/runs/89-depth24-scalefix/metrics.json",
+      "bytes": 210,
+      "sha256": "dacc5a1aee489b3635eaf10ef3f9d29cd4a23de60c3a1b1078febc29a6d6f901"
+    },
+    {
+      "path": "autoresearch/runs/89-depth24-scalefix/artifacts/experiment-plan.json",
+      "bytes": 13468,
+      "sha256": "5a23a1f9ce411358588b82046ca030a8bebb6aeb30ddac72c7fecd40314d1156"
+    },
+    {
+      "path": "autoresearch/runs/89-depth24-scalefix/support/prepare_submission.py",
+      "bytes": 7700,
+      "sha256": "a7ef781fec7a96bea2e56ec98c2ff3f536d7467e47afec1e67b1195738f3f34a"
+    }
+  ],
+  "local_only_profiling_files": [],
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "archive": {
+    "bytes": 10457,
+    "sha256": "5b27e0d3a51f666026ba423ba19d2fcebaffbbed3b3bc79599656e42a7f99ebc"
+  },
+  "parts": [
+    {
+      "name": "repository-evidence-20261105-complete.tar.gz.part-000",
+      "bytes": 10457,
+      "sha256": "5b27e0d3a51f666026ba423ba19d2fcebaffbbed3b3bc79599656e42a7f99ebc"
+    }
+  ],
+  "restore": "Concatenate parts in listed order, verify the concatenated SHA256, extract gzip tar, then verify each file against _repository-manifest.json.",
+  "raw_snapshot": {
+    "path": "autoresearch/runs/89-depth24-scalefix/out/import-20261105-complete/server-snapshot-20261105-complete.tar.gz",
+    "bytes": 11668,
+    "sha256": "c2337a6b8196f5718384ac40ba2fbd1391053a006b41a921f7b60211b567b0b0",
+    "storage": "Local ignored output; complete source snapshot including large historical profiles."
+  }
+}

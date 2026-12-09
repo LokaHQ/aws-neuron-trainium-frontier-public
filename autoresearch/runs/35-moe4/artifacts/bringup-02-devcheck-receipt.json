@@ -1,0 +1,404 @@
+{
+  "started_at_utc": "2026-10-13T15:16:31.345650+00:00",
+  "mode": "device",
+  "device": "neuron",
+  "torch": "2.11.0+cpu",
+  "visible_cores": "0",
+  "lnc": "2",
+  "train_sha256": "270768f71c97922616019374db02252f1d9494970695ffa4302c74f7439e3432",
+  "script_sha256": "eec6c0b53bbf4d7b843091e30c3c6f9d02cdcc8008835017d33e59ced9e5b18d",
+  "tokens_per_micro_step": 8192,
+  "tolerances": {
+    "emulation": {
+      "relative_l2": 0.01,
+      "scaled_max": 0.05
+    },
+    "unquantized": {
+      "relative_l2": 0.1,
+      "scaled_max": 0.15
+    }
+  },
+  "scope": "Unscored single-core check; no training, optimizer step, checkpoint or scorer",
+  "items": {
+    "route": {
+      "passed": true,
+      "capacity_rows": 2304,
+      "cases": {
+        "balanced": {
+          "seconds": 11.81,
+          "expert_loads": [
+            2050,
+            1967,
+            2061,
+            2114
+          ],
+          "drop_fraction": 0.0,
+          "drop_fraction_reference": 0.0,
+          "slot_errors": 0.0,
+          "one_hot_valid": true,
+          "maps_bit_exact": true,
+          "batches_bit_exact": true,
+          "router_logit_max_abs_diff": 0.005676627159118652,
+          "lse_max_abs_diff": 0.003574371337890625,
+          "gate_max_abs_diff": 0.0014312267303466797,
+          "routing_disagreements_vs_cpu_fp32": 8,
+          "passed": true
+        },
+        "skewed": {
+          "seconds": 0.0,
+          "expert_loads": [
+            3847,
+            1100,
+            2227,
+            1018
+          ],
+          "drop_fraction": 0.1883544921875,
+          "drop_fraction_reference": 0.1883544921875,
+          "slot_errors": 0.0,
+          "one_hot_valid": true,
+          "maps_bit_exact": true,
+          "batches_bit_exact": true,
+          "router_logit_max_abs_diff": 0.006473660469055176,
+          "lse_max_abs_diff": 0.003381013870239258,
+          "gate_max_abs_diff": 0.0016198158264160156,
+          "routing_disagreements_vs_cpu_fp32": 9,
+          "passed": true
+        },
+        "tied": {
+          "seconds": 0.01,
+          "expert_loads": [
+            2844,
+            2644,
+            0,
+            2704
+          ],
+          "drop_fraction": 0.15625,
+          "drop_fraction_reference": 0.15625,
+          "slot_errors": 0.0,
+          "one_hot_valid": true,
+          "maps_bit_exact": true,
+          "batches_bit_exact": true,
+          "router_logit_max_abs_diff": 0.005014598369598389,
+          "lse_max_abs_diff": 0.003621339797973633,
+          "gate_max_abs_diff": 0.0015032589435577393,
+          "routing_disagreements_vs_cpu_fp32": 10,
+          "device_columns_tied": true,
+          "passed": true
+        }
+      },
+      "router_logit_max_abs_diff": 0.006473660469055176,
+      "router_gemm_precision": "reduced (bf16-like)",
+      "wall_seconds": 12.07
+    },
+    "kernels": {
+      "rows": 2304,
+      "all_rows_real": true,
+      "seconds": 8.7,
+      "errors_vs_emulation_informational": {
+        "y": {
+          "relative_l2": 0.060763398031285394,
+          "scaled_max": 0.058664772727272725,
+          "finite": true
+        },
+        "dx": {
+          "relative_l2": 0.05686410631276914,
+          "scaled_max": 0.05588600852272727,
+          "finite": true
+        },
+        "dw1": {
+          "relative_l2": 0.04160701737530473,
+          "scaled_max": 0.04425850604993725,
+          "finite": true
+        },
+        "dw2": {
+          "relative_l2": 0.04842438111344022,
+          "scaled_max": 0.0454555960262523,
+          "finite": true
+        }
+      },
+      "errors_vs_unquantized": {
+        "y": {
+          "relative_l2": 0.05721461960450094,
+          "scaled_max": 0.05337717434707105,
+          "finite": true
+        },
+        "dx": {
+          "relative_l2": 0.06473690814651097,
+          "scaled_max": 0.054171069141143176,
+          "finite": true
+        },
+        "dw1": {
+          "relative_l2": 0.05282795797063907,
+          "scaled_max": 0.0520175249935124,
+          "finite": true
+        },
+        "dw2": {
+          "relative_l2": 0.04337662212943127,
+          "scaled_max": 0.04209941556750904,
+          "finite": true
+        }
+      },
+      "error_by_row_block_vs_unquantized": {
+        "rows_0_1023": {
+          "y": 0.05723209578635798,
+          "dx": 0.06480978134786862
+        },
+        "rows_1024_2047": {
+          "y": 0.057180927347460844,
+          "dx": 0.06462667138542842
+        },
+        "rows_2048_2303": {
+          "y": 0.05727979371062084,
+          "dx": 0.06488693245826757
+        }
+      },
+      "within_emulation_bound_informational": false,
+      "within_fp8_bound": true,
+      "rows_bitwise_equal_to_dense_shape": true,
+      "dense_parity_max_abs_diff": 0.0,
+      "parity_first_bad_row": null,
+      "passed": true,
+      "wall_seconds": 44.5
+    },
+    "layer": {
+      "tokens": 8192,
+      "capacity_rows": 2304,
+      "expert_loads": [
+        2562,
+        763,
+        3076,
+        1791
+      ],
+      "dropped_tokens": 1030,
+      "seconds_first_run": 5.76,
+      "drop_fraction": 0.125732421875,
+      "slot_errors": 0.0,
+      "errors_vs_emulation_informational": {
+        "moe_delta": {
+          "relative_l2": 0.06114026152520362,
+          "scaled_max": 0.05802469135802469,
+          "finite": true
+        },
+        "grad_h": {
+          "relative_l2": 0.05856389371403242,
+          "scaled_max": 0.05909926470588235,
+          "finite": true
+        },
+        "grad_router": {
+          "relative_l2": 0.058389087270286424,
+          "scaled_max": 0.06282814446628081,
+          "finite": true
+        },
+        "grad_w1_0": {
+          "relative_l2": 0.043327516959233946,
+          "scaled_max": 0.03616805357091567,
+          "finite": true
+        },
+        "grad_w2_0": {
+          "relative_l2": 0.04859415666393671,
+          "scaled_max": 0.03569331801081278,
+          "finite": true
+        },
+        "grad_w1_1": {
+          "relative_l2": 0.04277931055120658,
+          "scaled_max": 0.0363556159721626,
+          "finite": true
+        },
+        "grad_w2_1": {
+          "relative_l2": 0.045645475410387895,
+          "scaled_max": 0.039399262446506766,
+          "finite": true
+        },
+        "grad_w1_2": {
+          "relative_l2": 0.043881517464042355,
+          "scaled_max": 0.038034726787545825,
+          "finite": true
+        },
+        "grad_w2_2": {
+          "relative_l2": 0.048878040850090954,
+          "scaled_max": 0.04099370570892983,
+          "finite": true
+        },
+        "grad_w1_3": {
+          "relative_l2": 0.0423853788108775,
+          "scaled_max": 0.03501323625153186,
+          "finite": true
+        },
+        "grad_w2_3": {
+          "relative_l2": 0.04715966100718761,
+          "scaled_max": 0.035148362468059795,
+          "finite": true
+        }
+      },
+      "errors_vs_fp32_standin": {
+        "moe_delta": {
+          "relative_l2": 0.05741954457135047,
+          "scaled_max": 0.05311566895430939,
+          "finite": true
+        },
+        "grad_h": {
+          "relative_l2": 0.06281095359324747,
+          "scaled_max": 0.059483902367944444,
+          "finite": true
+        },
+        "grad_router": {
+          "relative_l2": 0.062013651351964,
+          "scaled_max": 0.05013936540509002,
+          "finite": true
+        },
+        "grad_w1_0": {
+          "relative_l2": 0.05292576121190974,
+          "scaled_max": 0.05033879148580228,
+          "finite": true
+        },
+        "grad_w2_0": {
+          "relative_l2": 0.04339545174853935,
+          "scaled_max": 0.03180013374691512,
+          "finite": true
+        },
+        "grad_w1_1": {
+          "relative_l2": 0.05289189286217237,
+          "scaled_max": 0.04410685935647524,
+          "finite": true
+        },
+        "grad_w2_1": {
+          "relative_l2": 0.04328006933179011,
+          "scaled_max": 0.037482025236734114,
+          "finite": true
+        },
+        "grad_w1_2": {
+          "relative_l2": 0.052878554231440444,
+          "scaled_max": 0.047313279663721744,
+          "finite": true
+        },
+        "grad_w2_2": {
+          "relative_l2": 0.043475412393202024,
+          "scaled_max": 0.039001918585116695,
+          "finite": true
+        },
+        "grad_w1_3": {
+          "relative_l2": 0.05298845454257104,
+          "scaled_max": 0.04626505037713016,
+          "finite": true
+        },
+        "grad_w2_3": {
+          "relative_l2": 0.043698631796815074,
+          "scaled_max": 0.03981246736074312,
+          "finite": true
+        }
+      },
+      "errors_vs_same_kernel_reference": {
+        "moe_delta": {
+          "relative_l2": 0.0020788339320083537,
+          "scaled_max": 0.004962779156327543,
+          "finite": true
+        },
+        "grad_h": {
+          "relative_l2": 0.017740163620925797,
+          "scaled_max": 0.02525436046511628,
+          "finite": true
+        },
+        "grad_router": {
+          "relative_l2": 0.0023272524944638827,
+          "scaled_max": 0.001984448200749182,
+          "finite": true
+        },
+        "grad_w1_0": {
+          "relative_l2": 0.009847880459063195,
+          "scaled_max": 0.01048167287395626,
+          "finite": true
+        },
+        "grad_w2_0": {
+          "relative_l2": 0.001974796110112521,
+          "scaled_max": 0.0017022016083828322,
+          "finite": true
+        },
+        "grad_w1_1": {
+          "relative_l2": 0.010945488272760127,
+          "scaled_max": 0.0113367698355377,
+          "finite": true
+        },
+        "grad_w2_1": {
+          "relative_l2": 0.0022865215151866144,
+          "scaled_max": 0.0023490009926349412,
+          "finite": true
+        },
+        "grad_w1_2": {
+          "relative_l2": 0.009310933415071119,
+          "scaled_max": 0.010468356378876005,
+          "finite": true
+        },
+        "grad_w2_2": {
+          "relative_l2": 0.0018972802577308001,
+          "scaled_max": 0.002237153798645332,
+          "finite": true
+        },
+        "grad_w1_3": {
+          "relative_l2": 0.010174683901941442,
+          "scaled_max": 0.009602843704550253,
+          "finite": true
+        },
+        "grad_w2_3": {
+          "relative_l2": 0.0020637529996713638,
+          "scaled_max": 0.0021159936445899383,
+          "finite": true
+        }
+      },
+      "within_same_kernel_bound": false,
+      "grad_h_error_by_expert_slot_block": {
+        "expert0_slots_0_1023": 0.018097398892333035,
+        "expert0_slots_1024_2047": 0.017431229600047435,
+        "expert0_slots_2048_3071": 0.018106215879967667,
+        "expert1_slots_0_1023": 0.018165660201269588,
+        "expert2_slots_0_1023": 0.017525216726688924,
+        "expert2_slots_1024_2047": 0.016960571583373604,
+        "expert2_slots_2048_3071": 0.01673107049300023,
+        "expert3_slots_0_1023": 0.017753372483141936,
+        "expert3_slots_1024_2047": 0.018865811989347735
+      },
+      "within_emulation_bound_informational": false,
+      "within_fp8_bound": true,
+      "residual_grad_equals_loss_weights": true,
+      "dropped_tokens_keep_residual": true,
+      "deterministic_bitwise": true,
+      "routing_disagreements_vs_cpu_fp32": 13,
+      "passed": false,
+      "wall_seconds": 9.5
+    },
+    "prep": {
+      "passed": true,
+      "blocks": 19,
+      "expert_pairs": 46,
+      "cache_entries": 84,
+      "entries_checked": 84,
+      "mismatched": [],
+      "mismatch_count": 0,
+      "entries_bitwise_equal_cpu_prep": 19,
+      "expert_entries_bitwise_equal_device_eager_prep": 0,
+      "value_max_rel_diff": 0.0,
+      "scale_max_rel_diff": 0.0030359497759491205,
+      "dense_block_scale_max_rel_diff": 0.0019182540709152818,
+      "scale_bound": 0.0038365081418305635,
+      "rule": "each entry's nearest expert is its own, within one bf16 rounding; scales within twice the production dense blocks' own deviation (at least 1e-5)",
+      "first_refresh_seconds_incl_compile": 28.69,
+      "second_refresh_seconds": 0.022,
+      "wall_seconds": 36.83
+    },
+    "bench": {
+      "tokens": 8192,
+      "capacity_rows": 2304,
+      "dense_mlp_fwd_bwd_ms": 5.808,
+      "moe_layer_fwd_bwd_ms": 12.534,
+      "route_fwd_ms": 1.352,
+      "experts_fwd_bwd_ms": 9.561,
+      "moe_over_dense_ms": 6.726,
+      "dispatch_combine_overhead_ms": 2.973,
+      "passed": true,
+      "note": "timing only; routing is random, so loads differ from training",
+      "wall_seconds": 26.94
+    }
+  },
+  "train_matches_plan": true,
+  "passed": false,
+  "finished_at_utc": "2026-10-13T15:18:41.177822+00:00"
+}

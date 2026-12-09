@@ -1,0 +1,55 @@
+{
+  "run_id": "101-speed-100",
+  "files": [
+    {
+      "path": "autoresearch/runs/101-speed-100/artifacts/speed-baseline-20261025.md",
+      "bytes": 1926,
+      "sha256": "861137fc56150eedb6e3801548f3833e6997d4903dd66ca20014db0e455affbb"
+    },
+    {
+      "path": "autoresearch/runs/101-speed-100/artifacts/experiment-plan.json",
+      "bytes": 7647,
+      "sha256": "a1b40ef5e3aaa3664208a99aa7b0ca7c2728d229253f3e3b1352208989f38289"
+    },
+    {
+      "path": "autoresearch/runs/101-speed-100/artifacts/final-pt-sha256-probe-1800-03.txt",
+      "bytes": 119,
+      "sha256": "1464b29431853d6c6aafb506e17fa789bc1d5dce07db827b50219069a4baedf3"
+    },
+    {
+      "path": "autoresearch/runs/101-speed-100/artifacts/final-pt-sha256-probe-1800-02.txt",
+      "bytes": 119,
+      "sha256": "632a0127009e1322be8626bfb3ec970d2c69aa9a05329f001337517e0a919cb3"
+    },
+    {
+      "path": "autoresearch/runs/101-speed-100/artifacts/final-pt-sha256-probe-1800-01.txt",
+      "bytes": 119,
+      "sha256": "57942b13903c81ad12d17e88c72096a79155899af68d9e67c9a4ed43b761f2c8"
+    },
+    {
+      "path": "autoresearch/runs/101-speed-100/support/prepare_submission.py",
+      "bytes": 9627,
+      "sha256": "42047869f1b89eeaaf6447a27da5e7105db63437b1c5d771bdabf2846d470e19"
+    }
+  ],
+  "local_only_profiling_files": [],
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "archive": {
+    "bytes": 9218,
+    "sha256": "2cd515f1da66eb925d5c90f0b03bfac5db69de173aa0473452baf2788c3872cd"
+  },
+  "parts": [
+    {
+      "name": "repository-evidence-20261105-complete.tar.gz.part-000",
+      "bytes": 9218,
+      "sha256": "2cd515f1da66eb925d5c90f0b03bfac5db69de173aa0473452baf2788c3872cd"
+    }
+  ],
+  "restore": "Concatenate parts in listed order, verify the concatenated SHA256, extract gzip tar, then verify each file against _repository-manifest.json.",
+  "raw_snapshot": {
+    "path": "autoresearch/runs/101-speed-100/out/import-20261105-complete/server-snapshot-20261105-complete.tar.gz",
+    "bytes": 10323,
+    "sha256": "651452b0dbd6c03e85a5f9c618ea5370c7aeec5f808ec353d36793a70a8cefdf",
+    "storage": "Local ignored output; complete source snapshot including large historical profiles."
+  }
+}

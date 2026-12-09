@@ -1,0 +1,11 @@
+{
+ "status": "passed",
+ "source_sha256": "31d6291d8471fa6afad060c0c4ca98fbf99dceeb37edaacc9e03ea2a54b8786d",
+ "checked_at_utc": "2026-10-23T20:29:45Z",
+ "checks": {
+  "check_95.py (CPU)": "PASS: run 93's model paths (defaults, == 87 when off, gate/skip grads, kernel reference math)",
+  "check_count95.py (CPU)": "PASS: flag round trip, pruning, compact == final scratch lookups; model trains and scores with the count gate on ([2, 4] gate scalars, count gate scalars get gradients, a new gradient route into the count rows) and off ([2, 2]); count gate off == run 94's source bitwise (loss and count-dim gradients); (95b) switch: after compaction lookups == scoring's compact lookups, scratch unchanged, second compact reuses the first",
+  "check_fused95.py (device)": "PASS fused95-01 (one core, 8 and 11 heads)",
+  "ruff": "All checks passed"
+ }
+}

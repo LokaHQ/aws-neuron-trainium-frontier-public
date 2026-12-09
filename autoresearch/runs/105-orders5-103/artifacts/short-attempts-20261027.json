@@ -1,0 +1,61 @@
+{
+  "run_id": "105-orders5-103",
+  "recorded_at_utc": "2026-10-27T03:14:21+00:00",
+  "comparison": "logged training loss (every 10th update, each batch scored before it is trained on) at matched updates against run 103's ctl-01 (same seed, data order and launcher settings); the update time is 1,048,576 tokens / logged tok/s",
+  "attempts": {
+    "orders5-01": {
+      "attempt_id": "orders5-01",
+      "storage": "/mnt/frontier-data/frontier-attempts/105-orders5-103/short/orders5-01",
+      "source_sha256": "d2d76e5b61969804b45e0a4635e6291ae1a1ad5ffaeee6846ce914276847e8a3",
+      "switches": [],
+      "settings": "NUM_STEPS=2000 MAX_TRAIN_SECONDS=14400",
+      "status": "rc=0 finished=2026-10-27T02:06:33Z",
+      "expected_exit": "expected short-probe finalize refusal after update 1999",
+      "update_boundaries": 2000,
+      "corpus": "Complete permitted corpus verified: 6500 training shards",
+      "median_dt_seconds_updates_ge_50": 0.76,
+      "median_update_seconds_from_tok_s": 0.76231,
+      "last_logged": [
+        1990,
+        2.7589
+      ],
+      "non_finite_losses": 0,
+      "hostmem_last_report": "hostmem: update 1898 | aggregate 95.7 ms | apply 352.4 ms | busy max 504.9 ms | gather 404.6 ms | wait 162.1 ms | rows/owner 98146"
+    }
+  },
+  "windows_orders5-01": {
+    "0-500": {
+      "ctl": 4.28641,
+      "orders5": 4.28766,
+      "orders5_minus_ctl": 0.00125,
+      "logged_updates": 54
+    },
+    "500-1000": {
+      "ctl": 2.89426,
+      "orders5": 2.89055,
+      "orders5_minus_ctl": -0.00371,
+      "logged_updates": 50
+    },
+    "1000-1500": {
+      "ctl": 2.78267,
+      "orders5": 2.78332,
+      "orders5_minus_ctl": 0.00064,
+      "logged_updates": 50
+    },
+    "1500-2000": {
+      "ctl": 2.71555,
+      "orders5": 2.71619,
+      "orders5_minus_ctl": 0.00064,
+      "logged_updates": 50
+    }
+  },
+  "decision_orders5-01": {
+    "updates": "1500-1999",
+    "logged_updates": 50,
+    "orders5_minus_ctl": 0.00064,
+    "paired_se": 0.00037,
+    "criterion": "mean logged loss over updates 1,500-1,999 at least 0.002 below 103's ctl-01 (106 plan screen_inputs)",
+    "update_time_minus_ctl": -0.0003,
+    "outcome": "negative: not taken"
+  }
+}

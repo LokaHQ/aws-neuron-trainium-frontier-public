@@ -1,0 +1,37 @@
+{
+  "checkpoint": {
+    "path": "autoresearch/runs/10-value-gates/out/probe/probe-1800-01/final.pt",
+    "bytes": 780157686,
+    "sha256": "1477bc3c0fc3f7709368778f79a2bb2464fdc1b9a5cf8e7b23841e72ad338368",
+    "official_size_check": {
+      "allowance_bytes": 1073741824,
+      "checkpoint_bytes": 780157686,
+      "headroom_bytes": 1073729634,
+      "non_param_bytes": 12190,
+      "param_bytes": 780145496,
+      "param_count": 195036374,
+      "within_cap": true
+    }
+  },
+  "gates": {
+    "transformer.h.0.attn.ve_gate": {
+      "shape": [
+        8,
+        12
+      ],
+      "min": -0.4793308675289154,
+      "max": 0.47982853651046753,
+      "l2": 1.723239541053772
+    },
+    "transformer.h.8.attn.ve_gate": {
+      "shape": [
+        8,
+        12
+      ],
+      "min": -0.32117363810539246,
+      "max": 0.31544119119644165,
+      "l2": 1.4382249116897583
+    }
+  },
+  "provenance": "Consolidated final checkpoint weights; coefficients depend on token residual, not a single fixed gate. Not an independent64-rank agreement check"
+}

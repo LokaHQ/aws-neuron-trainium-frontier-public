@@ -1,0 +1,29 @@
+{
+  "status": "passed-CPU-only",
+  "variants": [
+    {
+      "parent": "06-norm-restore",
+      "render_sha256": "296b57b39da3c45bd8b707fec1f2cdbe9559119a34ae683ce187ceda39cb34df",
+      "instruction_cases": 24,
+      "max_loss_absolute": 2.6586953758567233e-06
+    },
+    {
+      "parent": "16-ngram-embeddings",
+      "render_sha256": "c4cb1d7838ee5f87d110df14f793edaf380028bd301d4aea93ed876ffe753af5",
+      "instruction_cases": 24,
+      "max_loss_absolute": 2.6586953758567233e-06
+    }
+  ],
+  "checks": [
+    "Actual original forward plus separate auxiliary instructions/address/ownership vsFP64; exact zero-weight arbitrary parent-result passthrough; weight0/.125/.25, invalid/duplicate targets, saturating logits, uneven LNC2tile shards",
+    "Unchanged original kernels/optimizer/load_for_eval AST; initial sharedweights/RNG/logits",
+    "Actual autograd wrapper with interpreted kernel launches, masked/duplicate corrections and saved runtime coefficient",
+    "Actual two-rank Gloo SUM/world synchronization, full-batch gradient and reference Adam weights/moments at three coefficients",
+    "Actual CPU model loss/common-gradient weightzero/checkpoint and official inference checks",
+    "Registered source equals exact render; inference unchanged; hardware validation pending"
+  ],
+  "limitations": "NumPy instruction interpreter is not NKI simulation or device compilation; native fullshape/device gradients/rankhash/memory/speed/quality unmeasured",
+  "source_sha256": "296b57b39da3c45bd8b707fec1f2cdbe9559119a34ae683ce187ceda39cb34df",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "command": "uv run --locked python autoresearch/runs/15-prefix-prediction/support/check_candidate.py"
+}

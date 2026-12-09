@@ -1,0 +1,70 @@
+{
+  "run_id": "87-hostmem-out",
+  "attempt_id": "official-20261022-02",
+  "status": "REVIEWING",
+  "prepared_at_utc": "2026-10-21T22:50:28.612551+00:00",
+  "source_sha256": "52454414b8099c4b034e9cc8dd407092bb16bf6d4d1177ae0d6bc1a44633a7ed",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "source_changes": "None: upload bytes identical to canonical run 87c.",
+  "source": "autoresearch/runs/87-hostmem-out/out/full/official-20261022-02/train.py",
+  "inference": "autoresearch/runs/87-hostmem-out/out/full/official-20261022-02/inference.py",
+  "budget_seconds": 14400,
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "files": {
+    "train.py": {
+      "sha256": "52454414b8099c4b034e9cc8dd407092bb16bf6d4d1177ae0d6bc1a44633a7ed",
+      "bytes": 531313
+    },
+    "inference.py": {
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "bytes": 3253
+    }
+  },
+  "cpu_checks": {
+    "scope": "Disposable six-block CPU fixture; no new device execution",
+    "nonzero_memory_gains_receive_gradients": true,
+    "checkpoint_roundtrip_logits_bitwise_equal": true,
+    "linear_inputs_outputs_and_logits_fp32": true,
+    "official_causality_batch_independence_determinism_state_checks": true,
+    "worker_contract": true,
+    "limitations": "Current-run full-size FP32 CORE timing and local checkpoint handoff not established here."
+  },
+  "prepare_check": "check passed",
+  "archive": {
+    "path": "autoresearch/runs/87-hostmem-out/artifacts/submission-20261022-02.zip",
+    "bytes": 104342,
+    "sha256": "e80f9bf669c91488f7680b49611797db9c4cee9ce78b99de9b0499f4df2bc522"
+  },
+  "submission_id": "sub-01e484d0",
+  "observed_at_utc": "2026-10-21T22:51:55.282484+00:00",
+  "submitted_at_portal": "10/22/26, 12:51 AM",
+  "portal_display_timezone": "Europe/local time",
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "authorization": "the user explicitly requested run 87 submission to the leaderboard on October 22, 2026.",
+  "raw_confirmation": "Submitted sub-01e484d0 — pipeline triggered. View status in My Submissions.",
+  "raw_detail_text": "SUBMISSION DETAIL\nSUBMISSION ID\nsub-01e484d0\nFILE\ntrain.py\nSTATUS\nREVIEWING\nVAL_BPB\n—\nSUBMITTED\n10/22/26, 12:51 AM",
+  "status_history": [
+    "REVIEWING"
+  ],
+  "val_bpb": null,
+  "core": null,
+  "inherited_run75_fields_removed_from_run87_settings": {
+    "official_submission": "sub-b34e061a-rq1: SCORED, observed 2026-10-18T16:21:40.211872+00:00; official result separate from local budget measurements.",
+    "official_result_evidence": "runs/75-hostmem-4gram/artifacts/official-result-20261018-01.json",
+    "official_val_bpb": 0.728845629920956,
+    "official_core": 0.30257993188009924,
+    "official_composite": 0.22327684760000138,
+    "official_rank": 2,
+    "leaderboard_observed_at": "2026-10-21T09:57:37+00:00",
+    "leaderboard_evidence": "runs/75-hostmem-4gram/artifacts/leaderboard-standing-20261021-01.json"
+  },
+  "validation": {
+    "project": "make autoresearch-check PASS, including make lint, make check, ledger validation and CPU baseline probe; stale graph regenerated before retry.",
+    "per_run": "check_87c.py PASS; exact upload source/wrapper/package hashes and disposable CPU scoring checks PASS.",
+    "limitations": "No new device execution or completed local four-hour scores, full-size fp32 CORE timing or local checkpoint handoff established by this submission.",
+    "handoff": "Graph refreshed; report, exact source hashes, REVIEWING ID and null local metrics inspected in rendered UI; changed links and screenshot checksums verified. Unrelated graph layout checksum preserved."
+  },
+  "preserved_layout_sha256": "0d29f2bf1075c37d7552e54cb6e57493854f26e7b12c0120d1df12b9d01b5293",
+  "evidence": {},
+  "publish_authorization": "the user explicitly ordered committing and pushing the run87 submission hash and all associated records to main on October22,2026."
+}

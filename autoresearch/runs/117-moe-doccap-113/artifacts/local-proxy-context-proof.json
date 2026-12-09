@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "training_input_shape": [
+    8,
+    1024
+  ],
+  "training_target_shape": [
+    8,
+    1024
+  ],
+  "model_max_seq_len": 1024,
+  "pinned_evaluation_seq_len": 1024,
+  "per_document_exposure_budget": 2048,
+  "source_units_per_long_document": 2,
+  "tokens_per_source_unit_including_BOS": 1024,
+  "packing": "Source spans concatenate into the usual stream; each forward input remains1024 tokens."
+}

@@ -1,0 +1,73 @@
+{
+  "run_id": "102-countrows-93",
+  "created_at_utc": "2026-10-26T09:33:00+00:00",
+  "phase": "phase2",
+  "authorization": "the collaborator, 2026-10-26 in the Claude Code session: the collaborator leads device use this week; 'let's run what we have in the batch and design follow up experiments based on those results' (the batch: the tests proposed in the same session, count-speed rows first).",
+  "idea": "Count-speed learning for the host-memory rows. The leading entries store 86-146B one-byte parameters, as run 99 does (about 100B), yet reach BPB 0.67-0.69 against 0.715-0.718; more rows never helped us (55, 79). Run 80's count tables (non-compliant) reached 0.6719 officially. AWS allows any update rule for trained parameters, including full-size first steps and row-wise updates. Run 93's source already carries a 'count' row optimizer: each touched row moves to the running average of its own update directions, w <- w + (-kappa * u - w) / n, with u the row's per-row bias-corrected Adam direction and n its visit count, so the first visit is a full-size step. It passed its CPU check but never ran on the device.",
+  "hypothesis": "With count-speed rows the hashed heads (orders 2-4) learn rarely seen contexts from their first visits instead of through small global-rate Adam steps, lowering loss at matched updates. Falsifier: the count arm's mean logged loss over updates 1,500-1,999 is not at least 0.003 below the default arm's. Not measured; the shrinking step of frequently visited rows (1/n) may instead slow their adaptation to the changing backbone.",
+  "parent_provenance": {
+    "selected_parent": "93-rowopt-fused-92 (the global configuration that runs 94 and 96 built on; its probes matched run 92, whose four-hour run scored BPB 0.715222 / CORE 0.299847 and is submitted as sub-ffee0d51)",
+    "parent_source_sha256": "f892dfc3f245f46e34858fb5aaa45d4b3d30bbd500509325ec859c842a0b1c10",
+    "source_changes": "None: train.py and inference.py are run 93's files byte for byte. The arms differ only by the probe switch R93_ROWOPT (default 'global'; 'count' with R93_COUNT_KAPPA at its default 1.0)."
+  },
+  "source_sha256": "f892dfc3f245f46e34858fb5aaa45d4b3d30bbd500509325ec859c842a0b1c10",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "grad_accumulation": 1,
+  "sequence_length": 1024,
+  "training_shards": "all 6,500 permitted shards 00000-06499, verified before each probe (support/verify_corpus.py); data order unchanged (seed 42), identical in both arms",
+  "checks": {
+    "cpu": "support/check_rowopt102.py (run 93's check pointed at this source): global, row and count masters equal the reference formulas within 1.2e-7, visit counts exact, untouched rows zero; PASS on 2026-10-26 with TORCH_DEVICE_BACKEND_AUTOLOAD=0, no /dev/neuron use."
+  },
+  "probe_plan": {
+    "launcher": "support/probe102.sh (run 93's probe93.sh with this run's paths and coordination label): profile_wrapper.py runs the trainer unchanged with save_checkpoint a no-op, so no checkpoint is written and no scorer is owed",
+    "budget": "NUM_STEPS=2000 on the four-hour schedule horizon (MAX_TRAIN_SECONDS=14400, so no cooldown inside the probe), about 1,600 s of training per arm, inside the 1800 s budget for learning changes",
+    "attempts": [
+      {
+        "attempt_id": "global-01",
+        "switches": "R93_ROWOPT=global (the source default)",
+        "purpose": "control"
+      },
+      {
+        "attempt_id": "count-01",
+        "switches": "R93_ROWOPT=count (kappa 1.0)",
+        "purpose": "treatment"
+      }
+    ],
+    "order": "global-01, then count-01, back to back",
+    "measurements": "logged training loss every 10th update (each batch is scored before it is trained on, single epoch), compared at matched updates in windows of 500 updates with support/compare_probes.py; median update time; health lines; any non-finite value",
+    "decision_criteria": "count-01 minus global-01, mean logged loss over updates 1,500-1,999: at most -0.003 is positive (go to a four-hour run with 'count' as the source default, criterion against run 92's four-hour BPB 0.715222: at least 0.003 lower, CORE no more than 0.006 lower); at least +0.003 is negative (reject kappa 1); otherwise inconclusive (a kappa 0.25 arm next). Any window more than 0.1 above the control, or a non-finite loss, rejects the arm."
+  },
+  "compliance": {
+    "trained_parameters": "The host-memory rows start at zero and change only through the model's own output-loss gradients backpropagated through the model (the count rule sets each row's step from its visit count; AWS allows any update rule, including full-size first steps and row-wise updates). The visit counter is unsaved optimizer scratch in /dev/shm. Every other tensor is as in run 93.",
+    "stored_data": "Unchanged from run 93's source; the probes write no checkpoint.",
+    "fitted_values": "None.",
+    "hyperparameters": "kappa 1.0 is the source's predeclared default; no constant is chosen from CORE.",
+    "training_text": "Unchanged: permitted shards only, no layouts or authored text."
+  },
+  "attempts": [
+    {
+      "attempt_id": "global-01",
+      "stage": "short",
+      "switches": "R93_ROWOPT=global",
+      "outcome": "completed: 2,000 updates, expected finalize refusal (no checkpoint), median 0.76 s per update; mean logged loss 2.7219 over updates 1,500-1,999"
+    },
+    {
+      "attempt_id": "count-01",
+      "stage": "short",
+      "switches": "R93_ROWOPT=count (kappa 1.0)",
+      "outcome": "completed: 2,000 updates, expected finalize refusal (no checkpoint), median 0.76 s per update; mean logged loss 2.7249 over updates 1,500-1,999"
+    }
+  ],
+  "result": {
+    "decision_window_count_minus_global": 0.00303,
+    "paired_se": 0.00029,
+    "decision": "negative: the count row optimizer at kappa 1 is rejected for the hashed heads; no four-hour run",
+    "record": "artifacts/short-attempts-20261026.json"
+  }
+}

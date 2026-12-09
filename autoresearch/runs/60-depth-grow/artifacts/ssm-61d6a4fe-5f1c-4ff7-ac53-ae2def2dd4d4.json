@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-15T17:33:31.672Z",
+  "ExecutionElapsedTime": "PT0.077S",
+  "ExecutionEndDateTime": "2026-10-15T17:33:31.672Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "observed 2026-10-15T17:33:31.709299+00:00\n{\"active_jobs\": 65, \"sample\": [{\"pid\": \"102613\", \"argv\": [\"/home/ubuntu/workspace/native_venv/bin/python3\", \"/home/ubuntu/workspace/native_venv/bin/torchrun\", \"--standalone\", \"--nproc_per_node=64\", \"autoresearch/runs/60-depth-grow/out/probe/probe-600-08/executed-profile-wrapper.py\", \"autoresearch/runs/60-depth-grow/train.py\", \"--\", \"--device-type\"]}, {\"pid\": \"102680\", \"argv\": [\"/home/ubuntu/workspace/native_venv/bin/python3\", \"-u\", \"autoresearch/runs/60-depth-grow/out/probe/probe-600-08/executed-profile-wrapper.py\", \"autoresearch/runs/60-depth-grow/train.py\", \"--\", \"--device-type\", \"neuron\", \"--expected-world-size\"]}], \"free_bytes\": 417002614784}\ncoordination ING: my 59 handoff retry filled /mnt/frontier-data to 100% around 15:05-15:12Z (frontier-tmp/60-depth-grow is 179G). I deleted my transfer copies at 15:12Z; 224G free now. Your 60 probe-600-04 exit at 15:01Z shows device-memory OOM (TDRV tensor_allocate) before that, but please check any of your writes after ~15:00Z. I will not retry the 59 handoff until disk is sufficient ===\n",
+  "StandardErrorContent": ""
+}

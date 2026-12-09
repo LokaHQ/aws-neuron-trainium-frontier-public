@@ -1,0 +1,82 @@
+{
+  "run": "157-core-layouts-153",
+  "created_at": "2026-11-04T22:48:17.310000+00:00",
+  "status": "prepared-not-launched",
+  "authority": "the user: prepare/stage1800s probe157 using f5ssafe2; explicitly DO NOT LAUNCH, even with server free. No device check, queue, timer, full run, push or submission.",
+  "parent": {
+    "run": "154-stack-153",
+    "package": "submission-f5ssafe2-20261104-01",
+    "sha256": "85c8f2ef36a81111050bb3e5d273524eb4fb144437bc408519398fca118193fd",
+    "selection": "Latest explicit user instruction; exact parent quality unmeasured here."
+  },
+  "quality_reference": {
+    "run": "153-qapack-152",
+    "attempt": "full-14400-f5-20261103-01-01",
+    "core": 0.3617537294587642,
+    "val_bpb": 0.6962517893345644
+  },
+  "source_sha256": "73aa487ba27d9ab2c3a237ae73b4f0224b5bbf552995bac9a5311b6f186f39bc",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "budget_seconds": 1800,
+  "topology": {
+    "ranks": 64,
+    "lnc": 2,
+    "device_batch": 16,
+    "sequence_length": 1024,
+    "global_batch_tokens": 1048576,
+    "seed": 42,
+    "fresh_initialization": true,
+    "training_shards": 6500
+  },
+  "objective": {
+    "cadence": "MC/LM/entry/LM",
+    "mc": "0.6LM+0.2positiveCE+0.2*0.5relu(.10+positiveCE-negativeCE)",
+    "entry": "0.8LM+0.2entryCE; alternate native QA and word prefix completion",
+    "mean_peak": [
+      0.85,
+      0.05,
+      0.05,
+      0.05
+    ],
+    "normalization": "global valid LM positions and global valid native record counts; averaged DDP gradients"
+  },
+  "schedule": {
+    "start": 0.2,
+    "peak": 0.25,
+    "hold_max": 0.5,
+    "end": "min(last planned rolling-head freeze/budget, planned stop progress-.03)",
+    "parent_finalization": "f5ssafe2 rolling save,400s margin,EMA/ngram anchors retained; actual zero-EMA fallback replaced by refusal"
+  },
+  "source_gates": {
+    "min_global_unique_per_kind": 512,
+    "target_presentation_cap": 2,
+    "mc_demo_cap": 6,
+    "min_contributing_ranks": 32,
+    "min_updates": {
+      "mc": 32,
+      "qa": 16,
+      "word": 16
+    },
+    "native_text": "original permitted-shard records only; no CORE data, computed answers or external teacher"
+  },
+  "native_gate": "all64 rank signed/all-ones CE bitwise proof at first update; inherited numerical gates",
+  "decision": {
+    "probe": "complete both pinned scorers,charged<=1800s,all source/parity/coverage gates,HBM<=21.98GiB,checkpoint checksum; local handoff pending actual run",
+    "future_target": "four-hour CORE0.385\u20130.390 at compatible BPB,not a probe score forecast; no full run authorized"
+  },
+  "compliance": {
+    "parameter_changes": "none; parent independently initialized parameters/output-loss gradients",
+    "new_checkpoint_tensors": "none",
+    "scratch": "native pools/hash ownership/masks/caps discarded from checkpoint",
+    "stored_data": "inherited1GiB cap; actual checkpoint accounting still required",
+    "fitting": "inside timed run only; first14 raw rows for existing ngram fit",
+    "inference": "unchanged,FP32,32768logits,causal,stateless,batch-independent"
+  },
+  "unmeasured": [
+    "native compile/parity",
+    "actual global banks",
+    "HBM/speed",
+    "save timing",
+    "BPB/CORE"
+  ]
+}

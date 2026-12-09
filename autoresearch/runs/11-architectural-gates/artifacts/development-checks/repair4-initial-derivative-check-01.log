@@ -1,0 +1,26 @@
+CPU Phase 2 baseline probe: PASS
+  tokenizer_vocab=32768
+  evaluation_seq_len=1024
+  checkpoint_logits=PASS
+  causality=PASS
+  official_validate_inference_behavior=PASS
+  official_state_invariance=PASS
+  numpy=2.4.6
+CPU Phase 2 baseline probe: PASS
+  tokenizer_vocab=32768
+  evaluation_seq_len=1024
+  checkpoint_logits=PASS
+  causality=PASS
+  official_validate_inference_behavior=PASS
+  official_state_invariance=PASS
+  numpy=2.4.6
+Architectural U-skip gate draft CPU checks: PASS
+Traceback (most recent call last):
+  File "/path/to/aws-neuron-trainium-frontier/autoresearch/runs/11-architectural-gates/support/check_candidate.py", line 31, in <module>
+    main()
+  File "/path/to/aws-neuron-trainium-frontier/autoresearch/runs/11-architectural-gates/support/check_candidate.py", line 22, in main
+    module.main()
+  File "/path/to/aws-neuron-trainium-frontier/autoresearch/runs/11-architectural-gates/support/check_initial_scale.py", line 42, in main
+    assert torch.equal(left[i].grad, right[i].grad), i
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2

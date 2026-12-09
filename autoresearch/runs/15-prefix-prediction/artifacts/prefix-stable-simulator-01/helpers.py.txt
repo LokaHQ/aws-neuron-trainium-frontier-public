@@ -1,0 +1,169 @@
+def _ce2_kernel_assert(cond, msg):
+    """Trace-time validation with a structured message."""
+    # NKI rejects `raise` inside kernels; `assert` is the supported fatal check.
+    assert cond, f"[NCC_INKI016] Kernel validation exception: {msg}"
+
+def _ce2_div_ceil(n, d):
+    return (n + d - 1) // d
+
+def _ce2__program_shard(num_items):
+    """Return (first_item, item_count) for this SPMD program."""
+    if nl.program_ndim() != 0:
+        num_progs = nl.num_programs(axes=0)
+        prog_id = nl.program_id(axis=0)
+    else:
+        num_progs = 1
+        prog_id = 0
+    per_prog = _ce2_div_ceil(num_items, num_progs)
+    first_item = prog_id * per_prog
+    item_count = max(0, min(per_prog, num_items - first_item))
+    return first_item, item_count
+
+def _ce2__check_inputs(logits, targets, chunk):
+    _ce2_kernel_assert(len(logits.shape) == 2, f"logits must be 2D [N, V], got {tuple(logits.shape)}")
+    N, V = logits.shape
+    _ce2_kernel_assert(N % _ce2_P_TILE == 0, f"N={N} must be a multiple of {_ce2_P_TILE}")
+    _ce2_kernel_assert(V % chunk == 0, f"V={V} must be a multiple of chunk={chunk}")
+    _ce2_kernel_assert(N * V < (1 << 31), f"N*V={N * V} overflows the int32 flat offset")
+    _ce2_kernel_assert(tuple(targets.shape) == (N,), f"targets must be [{N}], got {tuple(targets.shape)}")
+    return N, V
+
+def _ce2__col_view(t2d, n_cols, col):
+    """[128, 1] view of column `col` of a contiguous [128, n_cols] SBUF tile."""
+    return t2d.ap(pattern=[[n_cols, _ce2_P_TILE], [1, 1]], offset=col)
+
+def _ce2__load_tile_major(src_n1, row_base, n_loc, dtype):
+    """dst[p, i] = src[row_base + i*128 + p] for a [N] or [N, 1] HBM tensor."""
+    dst = nl.ndarray((_ce2_P_TILE, n_loc), dtype=dtype, buffer=nl.sbuf)
+    nisa.dma_copy(dst=dst, src=src_n1.ap(pattern=[[1, _ce2_P_TILE], [_ce2_P_TILE, n_loc]], offset=row_base))
+    return dst
+
+def _ce2__target_offsets(targets, row_base, n_loc, V):
+    """(tgt int32 [128, n_loc], flat int32 [128, n_loc]) with flat = p*V + tgt.
+
+    The flat element offset of logits[row_base + i*128 + p, tgt] is
+    (row_base + i*128)*V + flat[p, i].
+    """
+    tgt = _ce2__load_tile_major(targets, row_base, n_loc, nl.int32)
+    base = nl.ndarray((_ce2_P_TILE, n_loc), dtype=nl.int32, buffer=nl.sbuf)
+    nisa.iota(dst=base, pattern=[[0, n_loc]], offset=0, channel_multiplier=V)
+    flat = nl.ndarray((_ce2_P_TILE, n_loc), dtype=nl.int32, buffer=nl.sbuf)
+    nisa.tensor_tensor(dst=flat, data1=tgt, data2=base, op=nl.add)
+    return tgt, flat
+
+def _ce2__flat_target_view(hbm_nv, flat, row_base, n_loc, tile_idx, V):
+    """[128, 1] indirect HBM view of x[row_base + tile_idx*128 + p, tgt[p]]."""
+    N = hbm_nv.shape[0]
+    return hbm_nv.reshape((N * V, 1)).ap(
+        pattern=[[1, _ce2_P_TILE], [1, 1]],
+        offset=(row_base + tile_idx * _ce2_P_TILE) * V,
+        vector_offset=_ce2__col_view(flat, n_loc, tile_idx),
+        indirect_dim=0,
+    )
+
+def _ce2__gather_targets(logits, flat, row_base, n_loc, V):
+    """z_tgt[p, i] = logits[row_base + i*128 + p, target] (bf16 [128, n_loc])."""
+    z_tgt = nl.ndarray((_ce2_P_TILE, n_loc), dtype=logits.dtype, buffer=nl.sbuf)
+    for i in range(n_loc):
+        nisa.dma_copy(dst=z_tgt[0:_ce2_P_TILE, i:i + 1],
+                      src=_ce2__flat_target_view(logits, flat, row_base, n_loc, i, V))
+    return z_tgt
+
+def _ce2__exp_mode_d(dst, src, cap):
+    """d = cap*tanh(z/cap) - cap = -2cap / (1 + exp(2z/cap))
+    ScalarE exp + one VectorE op."""
+    nisa.activation(dst=dst, op=nl.exp, data=src, scale=2.0 / cap)
+    nisa.tensor_scalar(dst=dst, data=dst, op0=nl.add, operand0=1.0,
+                       op1=nl.divide, operand1=-2.0 * cap, reverse1=True)
+
+@nki.jit
+def softcap_ce_fwd(logits, targets, cap=_ce2_DEFAULT_CAP, chunk=_ce2_DEFAULT_CHUNK, mode="exp"):
+    """Per-row softcapped cross-entropy and log-sum-exp.
+
+    Args:
+        logits: bf16 [N, V] row-major contiguous.
+        targets: int32 [N], values in [0, V).
+        cap: softcap constant (trace-time float).
+        chunk: V columns per instruction (trace-time int, divides V).
+        mode: "exp" (no tanh, no ACT table switches, +1 VectorE pass) or
+            "tanh" (v1 numerics, VectorE-free, 2 table switches per tile).
+
+    Returns:
+        loss_rows: fp32 [N, 1], lse - c[target].
+        lse: fp32 [N, 1], log(sum(exp(c))) with c = cap * tanh(z / cap).
+    """
+    N, V = _ce2__check_inputs(logits, targets, chunk)
+    _ce2_kernel_assert(mode == "exp" or mode == "tanh", f"mode must be 'exp' or 'tanh', got {mode}")
+    n_chunks = V // chunk
+    cap = float(cap)
+
+    loss_out = nl.ndarray((N, 1), dtype=nl.float32, buffer=nl.shared_hbm)
+    lse_out = nl.ndarray((N, 1), dtype=nl.float32, buffer=nl.shared_hbm)
+
+    first_tile, n_loc = _ce2__program_shard(N // _ce2_P_TILE)
+    if n_loc > 0:
+        row_base = first_tile * _ce2_P_TILE
+        _, flat = _ce2__target_offsets(targets, row_base, n_loc, V)
+        z_tgt = _ce2__gather_targets(logits, flat, row_base, n_loc, V)
+
+        neg_cap = nl.ndarray((_ce2_P_TILE, 1), dtype=nl.float32, buffer=nl.sbuf)
+        nisa.memset(dst=neg_cap, value=-cap)
+        sums = nl.ndarray((_ce2_P_TILE, n_loc * n_chunks), dtype=nl.float32, buffer=nl.sbuf)
+
+        for tile_idx in range(n_loc):
+            row0 = row_base + tile_idx * _ce2_P_TILE
+            if mode == "exp":
+                for k in range(n_chunks):
+                    col0 = k * chunk
+                    z_sb = nl.ndarray((_ce2_P_TILE, chunk), dtype=logits.dtype, buffer=nl.sbuf)
+                    nisa.dma_copy(dst=z_sb, src=logits[row0:row0 + _ce2_P_TILE, col0:col0 + chunk])
+                    d_sb = nl.ndarray((_ce2_P_TILE, chunk), dtype=nl.float32, buffer=nl.sbuf)
+                    _ce2__exp_mode_d(d_sb, z_sb, cap)
+                    e_junk = nl.ndarray((_ce2_P_TILE, chunk), dtype=nl.bfloat16, buffer=nl.sbuf)
+                    j = tile_idx * n_chunks + k
+                    nisa.activation_reduce(dst=e_junk, op=nl.exp, data=d_sb, reduce_op=nl.add,
+                                           reduce_res=sums[0:_ce2_P_TILE, j:j + 1])
+            else:
+                # all tanh of this tile first, then all exp: 2 ACT table switches per tile
+                t_tiles = []
+                for k in range(n_chunks):
+                    col0 = k * chunk
+                    z_sb = nl.ndarray((_ce2_P_TILE, chunk), dtype=logits.dtype, buffer=nl.sbuf)
+                    nisa.dma_copy(dst=z_sb, src=logits[row0:row0 + _ce2_P_TILE, col0:col0 + chunk])
+                    t_sb = nl.ndarray((_ce2_P_TILE, chunk), dtype=nl.float32, buffer=nl.sbuf)
+                    nisa.activation(dst=t_sb, op=nl.tanh, data=z_sb, scale=1.0 / cap)
+                    t_tiles.append(t_sb)
+                for k in range(n_chunks):
+                    e_junk = nl.ndarray((_ce2_P_TILE, chunk), dtype=nl.bfloat16, buffer=nl.sbuf)
+                    j = tile_idx * n_chunks + k
+                    nisa.activation_reduce(dst=e_junk, op=nl.exp, data=t_tiles[k], reduce_op=nl.add,
+                                           reduce_res=sums[0:_ce2_P_TILE, j:j + 1],
+                                           bias=neg_cap, scale=cap)
+
+        # ---- batched per-row epilogue over all n_loc tiles ----
+        if n_chunks > 1:
+            s_tot = nl.ndarray((_ce2_P_TILE, n_loc), dtype=nl.float32, buffer=nl.sbuf)
+            nisa.tensor_reduce(dst=s_tot, op=nl.add, data=sums.reshape((_ce2_P_TILE, n_loc, n_chunks)),
+                               axis=2, keepdims=False)
+        else:
+            s_tot = sums
+
+        d_tgt = nl.ndarray((_ce2_P_TILE, n_loc), dtype=nl.float32, buffer=nl.sbuf)
+        if mode == "exp":
+            _ce2__exp_mode_d(d_tgt, z_tgt, cap)
+        else:
+            nisa.activation(dst=d_tgt, op=nl.tanh, data=z_tgt, scale=1.0 / cap)
+            nisa.tensor_scalar(dst=d_tgt, data=d_tgt, op0=nl.multiply, operand0=cap,
+                               op1=nl.subtract, operand1=cap)
+
+        ln_s = nl.ndarray((_ce2_P_TILE, n_loc), dtype=nl.float32, buffer=nl.sbuf)
+        nisa.activation(dst=ln_s, op=nl.log, data=s_tot)
+        lse_sb = nl.ndarray((_ce2_P_TILE, n_loc), dtype=nl.float32, buffer=nl.sbuf)
+        nisa.tensor_scalar(dst=lse_sb, data=ln_s, op0=nl.add, operand0=cap)
+        loss_sb = nl.ndarray((_ce2_P_TILE, n_loc), dtype=nl.float32, buffer=nl.sbuf)
+        nisa.tensor_tensor(dst=loss_sb, data1=ln_s, data2=d_tgt, op=nl.subtract)
+
+        nisa.dma_copy(dst=loss_out.ap(pattern=[[1, _ce2_P_TILE], [_ce2_P_TILE, n_loc]], offset=row_base), src=loss_sb)
+        nisa.dma_copy(dst=lse_out.ap(pattern=[[1, _ce2_P_TILE], [_ce2_P_TILE, n_loc]], offset=row_base), src=lse_sb)
+
+    return loss_out, lse_out

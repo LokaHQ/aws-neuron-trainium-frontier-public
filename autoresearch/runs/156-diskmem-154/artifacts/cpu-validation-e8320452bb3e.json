@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "execution": "local CPU disposable fixtures only",
+  "torch_version": "2.14.0+cpu",
+  "train_sha256": "e8320452bb3e0103c281e7baa9f3434e0fd52a717ac34c9e03d7d59660819440",
+  "tables": {
+    "heads": 16,
+    "rows": 402653184,
+    "dim": 64,
+    "bytes": 412316860416
+  },
+  "small_archive": "PASS: offsets, multiple writable mappings, mixed shapes, eager and mmap byte equality, tail records",
+  "overwrite_guard": "PASS: existing archive refused and bytes preserved",
+  "zip64": "PASS: sparse >4GiB record, offset and first/last row loads",
+  "conservative_plan": {
+    "reserve_seconds": 1603.8798370816,
+    "probe_training_seconds": 196.12016291839996,
+    "full_training_seconds": 12796.1201629184,
+    "throughput_gb_s": 0.5,
+    "tail_bytes_assumed": 4560000000.0
+  },
+  "native_cpu": "PASS: inherited optimizer/FP8 kernels; exact all-row export parity after8updates; publishing leaves master weights and optimizer state unchanged",
+  "inference": "PASS: actual Stream156 finalization, unchanged adapter, full-vocabulary FP32 causal/batch-independent/state-preserving checks",
+  "limitations": "CPU fixture evidence only. Native64-rank integration, real table footprint, file-cache behavior, timing, all numerical device gates and both pinned scores remain unmeasured. No server experiment launched."
+}

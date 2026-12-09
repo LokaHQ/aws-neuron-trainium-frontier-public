@@ -1,0 +1,48 @@
+{
+  "run_id": "117-moe-doccap-113",
+  "created_utc": "2026-10-27T19:19:09+00:00",
+  "authority": "the user requested local preparation of run117 on the best MoE parent; no device launch, four-hour run, push or submission authorized by this preparation.",
+  "source_sha256": "162177637ac615aaf8c9692d28f409f43b52fcc0219bd4933fdb910c2b3cd31d",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "latest_launch_utc": "2026-11-04T04:00:00Z",
+  "parent": {
+    "run": "113-moe-fast-104",
+    "source_sha256": "4626ac02b7729a48ba6787f76f3bc0be094fa8b3510203f79a439ba73f2325e6",
+    "choice": "Immutable scored/submitted local source; server working113 has drifted and is not overwritten."
+  },
+  "mechanism": [
+    "Change only ordinary-document emission in _weighted_rows/add_docs. Documents <=2048 tokens remain intact; longer documents emit two disjoint1023-token spans from separate source halves, each preceded by original BOS.",
+    "Independent rank-local SeedSequence([42,rank]); all model, optimizer, routing, finalization, native/layout extraction, harvest, row-fit and replay functions unchanged. Replays and native lanes remain uncapped.",
+    "No offline quality arrays, embeddings, teacher, held-out content, proxy weighting or source-shard ranking imported. Every permitted shard remains available."
+  ],
+  "hypothesis": "At fixed1024 context, limiting long ordinary-document exposure increases source diversity per token and improves BPB. The local dense proxy supports this direction; transfer to production MoE is unmeasured.",
+  "decision_criteria": {
+    "probe1800": "If separately authorized: both pinned scorers complete, zero allocation failures and zero layout row-zeroing; BPB <=0.82675703284 (parent113 0.82875703284 minus0.002), CORE >=0.18704477853 (parent0.19204477853 minus0.005); report step time and source/retained-token throughput. Otherwise reject or diagnose before any full run.",
+    "full14400": "Needs separate explicit order and agreed device window. Both pinned scorers required; no matched local four-hour113 control exists. Report against103 local reference BPB0.715926 / CORE0.302289, with target BPB<=0.713926 and CORE>=0.302289. Cross-model attribution is limited; do not claim a causal four-hour MoE gain."
+  },
+  "budget": {
+    "probe_seconds": 1800,
+    "full_seconds": 14400,
+    "ranks": 64,
+    "lnc": 2,
+    "seed": 42,
+    "global_batch_tokens": 1048576,
+    "training_sequence_length": 1024,
+    "evaluation_sequence_length": 1024,
+    "training_shards": "00000-06499"
+  },
+  "compliance": {
+    "initialization_update_provenance": "Parent113 tensors unchanged: fresh seed42, eligible parameters initialized without corpus statistics and updated only through model own output-loss gradients. No parameter or buffer added.",
+    "non_parameter_bytes": "No new checkpoint state; source-span RNG and buffers are discarded. Parent104 probe measured76425 nonparameter bytes; actual117 checkpoint bytes and eligibility remain unmeasured and must be checked against1GiB.",
+    "fitted_values": "No fitted arrays loaded. Selection is source-only, performed during timed ingestion over permitted shards. Data IO/tokenization/selection/finalization charged to run.",
+    "hyperparameter_provenance": "Uniform2048 cap selected by local fresh30M experiments on permitted train shards, using held-out training-shard loss and trusted BPB. No CORE examples, prompts, answers or derivatives used.",
+    "training_text": "Only original provided source token spans and original fixed BOS. Native/replay source behavior unchanged; no authored training text."
+  },
+  "limits": [
+    "Proxy is dense30M with different sampling/weighting and no host memory/native lanes. Its1.305065BPB is not a117 result.",
+    "Production cap-only port retains parent selection and replay policies. More raw batches per retained token can advance batch-index taper/replay timing sooner; downstream mixture is not invariant.",
+    "Full-source tokenization and native extraction still occur; CPU/IO overhead may reduce device throughput. No native performance or four-hour stability claim.",
+    "Only local CPU checks; no117 checkpoint or server source copy exists."
+  ]
+}

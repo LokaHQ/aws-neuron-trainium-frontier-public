@@ -1,0 +1,76 @@
+{
+  "run": "126-lexsel-103",
+  "declared_at_utc": "2026-10-28T16:25:00Z",
+  "authority": "the collaborator, 2026-10-28 (session chat): 'prepare all items for probes, let's test everything, sequentially' (SLM literature report, item 6: in-run self-scored selection; submittable form of 119's lex_only probe)",
+  "mechanism": "After run 103's length rule, a document is kept when a fixed BLAKE2b hash of its text puts it in the 2/7 random backbone or when its distinctness (mean over n = 1..5 of distinct word n-grams / n-grams) lies in the 75-95% quantile band of its word-count bin; the quantiles come from a per-rank reservoir (last 4,096 scores of the bin among the documents the run has read, refreshed every 256), so the kept stream is about 2/3 random and 1/3 distinct, as 119's lex_only mask (offline, AutoData bank lexical columns: BPB 0.804372, -0.0017 vs 114 ctl; CORE 0.2057, +0.0037). The reader reads about 2.3 raw documents per kept one.",
+  "parent": {
+    "run": "103-layouts-noom-97",
+    "train_py_sha256_prefix": "f10fa954",
+    "inference_py": "run 103's, unchanged"
+  },
+  "source": {
+    "train_py_sha256": "92113eaa41a8e38771686ff7c75841d0b864dfa4bffe5f973d919530ef33ed0f",
+    "generator": "support/port126.py (2 anchored edits)"
+  },
+  "local_checks": "support/check_126.py passed 2026-10-28T16:08Z (artifacts/local-checks.json)",
+  "topology": "64 ranks, LNC2, device batch 16, 1,048,576-token updates, seed 42, prepare's reader, all 6,500 permitted shards verified",
+  "probes": [
+    {
+      "attempt": "probe-1800-lexsel-01",
+      "env": "R126_LEXSEL=1"
+    }
+  ],
+  "budget": "1800 s, then both pinned scorers; a 14400 s run only on the collaborator’s explicit order",
+  "control": {
+    "attempt": "114-anneal-103 probe-1800-ctl-01",
+    "updates": 2226,
+    "val_bpb": 0.8060545375968764,
+    "core": 0.20200894873286035
+  },
+  "noise": "single-probe CORE noise about +/-0.007; BPB noise about +/-0.0005 (uniform-random mask -0.0011)",
+  "numerical_bounds": "unchanged from run 103; any non-finite loss stops the probe",
+  "decision_criterion": {
+    "pass": "val BPB at least 0.0012 below the control's (lex_only reached -0.0017) with CORE not more than 0.007 below it and at least 2,190 updates",
+    "next": "a pass: stack onto the re-laid package and propose a four-hour run",
+    "fail": "close; the offline mask's gain did not carry over to the streaming rule"
+  },
+  "compliance": {
+    "large_tensors": "unchanged from run 103",
+    "remaining_checkpoint_bytes": "unchanged from run 103",
+    "fitted_values": "none loaded: the band quantiles are computed in the run from the documents it reads",
+    "hyperparameters": "backbone 2/7, band 75-95%, 7 word-count bins, reservoir 4,096: chosen to mirror the lex_only recipe",
+    "training_text": "prepare's reader over shards 00000-06499: filtering only"
+  },
+  "cost": "about 55 minutes of device time",
+  "result": {
+    "probe-1800-lexsel-01": {
+      "started_at_utc": "2026-10-28T22:53:44Z",
+      "finished_at_utc": "2026-10-28T23:48:00Z",
+      "phase": "complete",
+      "updates": 2192,
+      "loss_at": {
+        "100": 4.0933,
+        "300": 3.3091,
+        "500": 3.1823,
+        "1000": 2.887,
+        "2000": 2.6989
+      },
+      "val_bpb": 0.8096737558047816,
+      "core": 0.21067812214571432,
+      "delta": {
+        "val_bpb": 0.0036,
+        "core": 0.0087,
+        "composite": -0.009
+      },
+      "criteria": {
+        "val_bpb": "FAIL (+0.0036; required <= -0.0012)",
+        "core": "PASS (+0.0087)",
+        "updates": "PASS (2,192)"
+      },
+      "core_tasks": "largest changes boolq +0.080, copa +0.060, bigbench_qa_wikidata +0.044, bigbench_operators +0.043; commonsense_qa -0.117, agi_eval_lsat_ar -0.026, arc_challenge/arc_easy -0.020",
+      "comparison": "119 lex_only-01 (the offline AutoData lexical mask this ports): BPB -0.0017, CORE +0.0037; in the 2x2 with layouts, 0105 allstack -0.0097, 0106 allstack+lexsel -0.0073 (not additive)",
+      "verdict": "FAIL by the predeclared BPB criterion: the in-run rule does not reproduce lex_only's BPB gain (+0.0036 instead of -0.0017; the selected stream is harder, training loss +0.12 at update 2000). The composite change is -0.0090, but it rests on CORE +0.0087, which is just past the single-probe noise and is carried by noisy tasks (boolq, copa) against a large commonsense_qa loss; lexsel does not add on top of the layouts (0106). Closed for submission; the checkpoint is kept by the pruner (composite <= -0.005)",
+      "final_pt_sha256_prefix": "b2e13078fea0c1f1"
+    }
+  }
+}

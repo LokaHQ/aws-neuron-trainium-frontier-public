@@ -1,0 +1,69 @@
+{
+  "run": "135-lsmooth-119",
+  "declared_at_utc": "2026-10-29T14:30:00Z",
+  "authority": "the collaborator, 2026-10-29: 'OK, plan everything, even the ideas that might seem very strange ... Every idea is worth to try if we have time, and, of course, results should also guide us.' (plan item A14 of reports/Experiment plan to Nov 4.md; number 135 claimed in the coordination file at 14:12:55Z)",
+  "mechanism": "Label smoothing (Szegedy et al. 2016, 'Rethinking the Inception Architecture', sec. 7; used at eps 0.1 by Vaswani et al. 2017 for translation, where it hurt perplexity but helped BLEU; Mueller, Kornblith and Hinton 2019 find it tightens same-class representations and changes calibration) replaces the one-hot training target by (1 - eps) onehot + eps / V: loss = (1 - eps) CE + eps mean_v(-log p_v), i.e. CE + eps (c_target - mean_v c_v) per token on the softcapped logits. It penalises very negative logits of the tail vocabulary and over-confident peaks. There is no primary evidence that it helps single-epoch LM pretraining; BPB rewards calibrated probabilities, so the prior is a small BPB loss. A 'strange' one-shot: eps 0.01 is small enough that the uniform term (~eps * 11 nats) stays a regulariser, and CORE (ranking of continuations) could react differently from BPB.",
+  "parent": {
+    "run": "119-autodata-103",
+    "train_py": "/mnt/frontier-data/autodata-analysis/taskmix/train_v14.py",
+    "train_py_sha256_prefix": "f0bf1ecf",
+    "configuration": "maxcore02 (package_119.MAXCORE02_ENV), the configuration of 119 probe-1800-relaid-maxcore02-01",
+    "inference_py": "run 119's, byte for byte"
+  },
+  "source": {
+    "train_py_sha256": "abee1ab2d9f989d67769a08eddf1c881626c11d277b03f54954ecc51eb29d4e0",
+    "generator": "support/port135.py (8 anchored edits)",
+    "switch": "R135_LABEL_SMOOTH (default 0: run 119's loss, gradient and log bit for bit in behaviour)"
+  },
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "implementation": {
+    "where": "the fused training head only (_HeadCE; _HeadCEOM with the output memory, not used by maxcore02). Evaluation, BPB scoring and inference.py never reach it (scoring calls model(x) without targets after remove_compiled_islands); every other head path with targets raises if the switch is non-zero.",
+    "tokens": "the plain mean over all N = 16,384 tokens per rank per micro-batch, weight 1 each, as the parent's CE (the fused head has no ignored targets or per-token weights)",
+    "forward": "plain CE as before plus mean_v c_v per row from the bf16 logits head_ce_fwd already materializes, in 2,048-row blocks (one compiled reduction per block)",
+    "backward": "no kernel change: softcap_ce_bwd3 with gscale (1 - eps) and lse + log(1 - eps) gives gscale (p - (1 - eps) onehot)(1 - t^2); the dense -gscale eps / V (1 - t^2) is added from the saved logits per 2,048-row block, right before that block's head GEMMs (the parent's _head_bwd, dw summed in fp32 over 8 blocks, dx concatenated)",
+    "logged_loss": "the 'loss' column and train_loss are the smoothed loss; with the switch on, rank 0 also prints 'ls step NNNNN | ce X' lines (plain CE of the same micro-batch, same EMA and bias correction as the loss column) for comparison with the control's losses"
+  },
+  "local_checks": "support/check_135.py passed (artifacts/local-checks.json): unset bitwise equal to the parent's _HeadCE; set: loss equals float64 F.cross_entropy(..., label_smoothing=eps), dz within the two-rounding bound of the float64 gradient everywhere (kernel in nki.simulate), dx/dw match float64",
+  "topology": "64 ranks, LNC2, device batch 16, 1,048,576-token updates, seed 42, prepare's reader, all 6,500 permitted shards verified",
+  "attempts": [
+    {
+      "label": "lsmooth001",
+      "attempt": "probe-1800-lsmooth001-01",
+      "R135_LABEL_SMOOTH": "0.01",
+      "env": "R135_LABEL_SMOOTH=0.01 + maxcore02 switches",
+      "command": "support/run_probe.sh lsmooth001 0.01"
+    }
+  ],
+  "budget": "1800 s, then both pinned scorers (public BPB and full 22-task CORE at sequence length 1024)",
+  "control": {
+    "attempt": "119-autodata-103 probe-1800-relaid-maxcore02-01",
+    "updates": 2091,
+    "val_bpb": 0.81192,
+    "core": 0.2246,
+    "train_loss_at_updates": {
+      "10": 7.9773,
+      "100": 3.8909,
+      "300": 3.1464,
+      "500": 2.9964,
+      "1000": 2.7017
+    },
+    "note": "compare the control's losses with this run's 'ls step' plain-CE lines, not its smoothed 'loss' column"
+  },
+  "noise": "probe CORE SD ~0.0034 pooled; probe BPB between equivalent runs within ~0.0003",
+  "expected_cost_per_update": "estimate, not measured: two extra passes over the 1 GiB bf16 logits per rank and 8 row-blocked head-backward GEMM calls instead of one, roughly +10-20 ms per ~0.86 s update (1-2%, ~20-45 fewer updates in 1800 s)",
+  "memory": "estimate: the extra at the head-backward peak is one 2,048-row block of the smoothed dz (~128 MiB bf16) plus one fp32 dw partial (~201 MB), against ~0.6 GiB modelled headroom; forward blocks add at most ~256 MiB at the forward end, which sits ~1.6 GiB below the backward peak. An allocation failure that stops training is a FAIL of the implementation, recorded as such, not retried with other settings without a new plan entry.",
+  "numerical_bounds": "unchanged from run 119/103: the bad-loss check (NaN or > 100) is untouched and sees train_loss, here the smoothed loss, which is at most eps (log V + 2 cap) ~ 0.3 above the plain CE (itself bounded by log V + 2 cap ~ 30.4 under the softcap); a NaN in the CE is a NaN in it",
+  "decision_criterion": {
+    "pass": "val BPB <= 0.811920 - 0.0008 = 0.811120 at a similar update count (within ~2% of 2,091) AND CORE not below 0.2246 - 0.010 = 0.2146 (probe CORE can only veto)",
+    "fail": "anything else; a BPB within +/-0.0008 closes the idea at this eps; no other eps without a new plan entry"
+  },
+  "compliance": {
+    "large_tensors": "unchanged from run 119/103: hashed memory tables start at zero and change only through gradients of the model's own loss (the smoothed training loss is still the model's own output loss on its own targets)",
+    "remaining_checkpoint_bytes": "unchanged from run 103 (no new parameters, buffers or stored tensors; LABEL_SMOOTH is a Python constant)",
+    "fitted_values": "none",
+    "hyperparameters": "eps 0.01 chosen a priori (small against the 0.1 of translation work); no value from CORE results",
+    "training_text": "prepare's reader over shards 00000-06499 with maxcore02's re-laid layouts of the same text, as 119 probe-1800-relaid-maxcore02-01; the uniform target adds no text",
+    "evaluation": "trusted evaluators, prepare.py and inference.py unchanged; scoring never applies the smoothing"
+  },
+  "cost": "about 1 device-hour (1,800 s training plus startup, public BPB and CORE)"
+}

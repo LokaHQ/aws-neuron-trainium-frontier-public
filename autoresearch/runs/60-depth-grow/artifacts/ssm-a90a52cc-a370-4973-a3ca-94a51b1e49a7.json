@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-15T13:24:05.631Z",
+  "ExecutionElapsedTime": "PT0.063S",
+  "ExecutionEndDateTime": "2026-10-15T13:24:05.631Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "active_jobs 65\n[{\"pid\": \"3158824\", \"argv\": [\"/home/ubuntu/workspace/native_venv/bin/python3\", \"/home/ubuntu/workspace/native_venv/bin/torchrun\", \"--standalone\", \"--nproc_per_node=64\", \"-m\", \"core_eval.score\", \"--inference-py\", \"autoresearch/runs/59-hostmem-ema05/inference.py\"]}, {\"pid\": \"3158891\", \"argv\": [\"/home/ubuntu/workspace/native_venv/bin/python3\", \"-u\", \"-m\", \"core_eval.score\", \"--inference-py\", \"autoresearch/runs/59-hostmem-ema05/inference.py\", \"--checkpoint\", \"autoresearch/runs/59-hostmem-ema05/out/full/full-14400-01/final.pt\"]}]\n59-hostmem-ema05 not yet complete\ntrain.log 3857%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 4:05:47\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 147960104\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 1225\n\tMinor (reclaiming a frame) page faults: 9979538346\n\tVoluntary context switches: 2555475705\n\tInvoluntary context switches: 726568527\n\tSwaps: 0\n\tFile system inputs: 1714080\n\tFile system outputs: 196802536\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n\neval-public.log ent of CPU this job got: 1234%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 3:32.35\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 71390756\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 4515734\n\tVoluntary context switches: 3732587\n\tInvoluntary context switches: 4707932\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 32\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n\ncore-driver.log \n60-depth-grow not yet complete\nrun60 driver {\"waiting_for\": \"run59 training and both scorers\", \"active_jobs\": 65}\n\nreservation present True\nsubsequent notices \n\n",
+  "StandardErrorContent": ""
+}

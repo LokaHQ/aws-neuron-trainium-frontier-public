@@ -1,0 +1,27 @@
+{
+  "run_id": "153-qapack-152",
+  "variant": "f5r",
+  "submission_id": "sub-4a18f4f8",
+  "status": "QUEUED",
+  "submission_confirmed": true,
+  "observed_at_utc": "2026-11-03T22:40:46.983385+00:00",
+  "submitted_display": "11/3/26, 11:39 PM Europe/local time",
+  "portal_url": "https://d3n62br6wsx257.cloudfront.net/",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py --device-type neuron --expected-world-size 64 --device-batch-size 16 --global-batch-tokens 1048576 --max-train-seconds 14400 --num-steps 1000000 --no-eval-public",
+  "upload_files": {
+    "train.py": {
+      "bytes": 904324,
+      "sha256": "02fcf1ec15a990af9f23de7deac60bc8f1d540da78fbd07fe32ec22efa12950e"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "authorization": "the user requested f5r submission; explicitly ordered another submission after the first review rejection.",
+  "official_execution_started": false,
+  "exact_f5r_full_run_completed": false,
+  "checkpoint_handoff": "f5 checkpoint remains server-only; no f5r checkpoint produced",
+  "previous_submission_id": "sub-deeee25a",
+  "review_passed": true
+}

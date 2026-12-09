@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-10-11T01:35:16.783728+00:00",
+  "parents": [
+    "06-norm-restore"
+  ],
+  "checks": [
+    "Rendered XSA ISA equations interpreted on CPU vs FP64 autograd at gate0/1/negative/positive, regular/zero/clamped norms; fwd3e-6;dy/dv rtol2e-5 with atol max(2e-5,1e-6*reference max),da3e-5",
+    "Actual eager_forward dispatch with inert Neuron I/O stubs reaches learned standalone PM merge then unchanged parent BF16 projection; guards require original flags",
+    "Shared parent parameters and RNG exact; zero gate intentionally disables existing XSA sites initially",
+    "Correct layer/head count, complete unique optimizer assignment and scalar group policy",
+    "Actualtwo-rank Gloo learned gate gradients, rankAVG/referenceAdam weights and moments2e-6",
+    "Actual autograd wrapper with FP32 stand-ins: dy/dv/raw-tanh chain and partial-gate reduction3e-6; PM DMA unmeasured",
+    "Learned coefficients finite/nonzero gradients after nonzero output projections, causal/batch-invariant CPU logits, exact checkpoint roundtrip, official stateless adapter",
+    "Registered source equals exact render; inference unchanged; hardware checks remain pending"
+  ],
+  "limitations": "Instruction oracle is a narrow NumPy interpretation, NOT NKI simulator or compiler/device validation. PM DMA/partition addressing are not interpreted; BF16 projection remains original parent code. Device compilation/gradient/rankhash/peakmemory/speed/quality unmeasured. Gloo AVG uses SUM/world. Registered-source checks needed after parent selection.",
+  "source_sha256": "99b6d00ee65296c5f7eb58d400815172e48ee76a28f0497d4f4d1bef4a4af3f2",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "command": "uv run --locked python autoresearch/runs/09-xsa-strength/support/check_candidate.py"
+}

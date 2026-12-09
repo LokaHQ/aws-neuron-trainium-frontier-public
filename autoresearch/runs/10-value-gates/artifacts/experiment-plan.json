@@ -1,0 +1,258 @@
+{
+  "source_sha256": "ea73f1f1e4c72d361c79cda95ef2f88c5d4c04c118f7529e7f1f305b25e01f27",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "grad_accumulation": 1,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": 55000,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "Planning extrapolation from measured01 batch16; not a full result"
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "run_id": "10-value-gates",
+  "created_at_utc": "2026-10-11T02:22:17.425769+00:00",
+  "phase": "complete",
+  "control": {
+    "run_id": "06-norm-restore",
+    "attempt_id": "probe-1800-01",
+    "budget_seconds": 1800
+  },
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "hypothesis": "Token-dependent value-embedding strength improves fixed-budget language and capability quality while retaining existing table placement and scalar mixture.",
+  "evidence_basis": [
+    "User idea7; pinned Violetto section2.3/Table1 residual-only12-channel gate",
+    "CPU FP64 analytic derivatives, identity/shared RNG/logits/common gradients, actualtwo-rankGloo/referenceAdam, learned checkpoint and causal/stateless tests"
+  ],
+  "prediction": "Strictly lowerBPB than0.8412059308205347 AND CORE at least0.18274235237076927 at1800s.",
+  "primary_criterion": {
+    "val_bpb": "strictly lower than matched1800s control",
+    "core": "no decrease relative to matched1800s control",
+    "tolerance": 0.0,
+    "interpretation": "Observed seed42 probe evidence only. Repeat or mark inconclusive if noise/comparability obscures direction; no minimum percentage gain and no raw-metric averaging.",
+    "val_bpb_strict_upper_bound": 0.8412059308205347,
+    "core_inclusive_lower_bound": 0.18274235237076927
+  },
+  "falsifier": "Either quality direction fails, gate/VE gradient path or checkpoint/causality tests fail, instability or compilation/deadline constraints fail.",
+  "intended_differences": [
+    "Zero-initialized bias-free Wgate[H,12] at each existing VE site; initial gate exactly1 preserves parent outputs/gradients for shared parameters and RNG. Local canonical model VALUE_EMBEDS=1 has sites0/8, so2*8*12=192new parameters. Verify selected parent config before registration.",
+    "Existing mixture remains lambda0*projectedV+lambda1*(gate*VE), rather than replacing it with the full upstream unscaledV+gate*VE recipe. No additional value sites, tables, widths, attention gates or MUDD interactions.",
+    "Use a small compiled torch gate/multiply island before the existing fused QKV/VE kernel. Preserve its QKV/FP8/PM and VE backward contracts; autograd propagates existing dve into gate and original VE. CPU evaluator applies the same logical function once. No new NKI kernel proposed.",
+    "Gate projection/reduction inFP32, output cast to original VE dtype before unchanged fused mixture; declare numerical policy and measured costs. New dedicated Adam LR0.0019/betas(0.9,0.99)/eps1e-10/WD0 follows selected parent update cadence, without changing old groups."
+  ],
+  "matched_conditions": "06-norm-restore full64LNC2/native/freshseed42/full6500/batch16/global1048576/accum1, unchanged old optimizer groups/EMA/globalnorm/15sreserve/50%cooldown/20-stepwarmup. Only value gates and their new dedicatedAdam group differ.",
+  "parity_tolerances": {
+    "initial_shared_weights_rng_logits": "Exact CPU equality",
+    "common_gradients": "CPU rtol2e-6/atol2e-6",
+    "gate_input_VE_weight_derivatives": "IndependentFP64 versusFP32 rtol2e-6/atol2e-6",
+    "zero_gate_FP32_BF16_identity": "Exact CPU equality",
+    "Gloo_reference_Adam": "Weights/moments rtol2e-6/atol2e-6",
+    "checkpoint_adapter": "Exact learned CPU roundtrip/official causal/batch/stateless",
+    "device": "Compilation/fusedVEbackward/explicit devicegradients/rankhashes/peakmemory/speed/quality remain unmeasured; first5real optimizer boundaries exercise actual shapes under existing startup cap, no extra updates"
+  },
+  "cost": {
+    "training_budget_seconds": 1800,
+    "training_startup_cap_seconds": 1800,
+    "training_hang_limit_seconds": 5400,
+    "bpb_timeout_seconds": 1200,
+    "core_scoring_cap_seconds": 3600,
+    "core_compile_cap_seconds": 3600,
+    "total_expected_minutes": "45\u201375 includingstartup,1800s,bothscorers/export/UI; independently reserve150minutes before15:00UTC cutoff.",
+    "value_gate_cost": {
+      "tier_seconds": 1800,
+      "parameter_estimate": 192,
+      "gate_output_fp32_bytes_per_site_rank": 524288,
+      "estimate_basis": "B16*T1024*H8*4; two existing sites. Additional FP32 VE multiply intermediates and activation lifetimes/peakmemory remain unmeasured.",
+      "startup": "Actual gate and gradient shapes execute within first5real optimizer boundaries, all compile/check work within selected tier; no hidden updates. Keep selected parent reserve and data semantics."
+    }
+  },
+  "horizon_mapping": {
+    "1800": {
+      "warmup_steps": 20,
+      "cooldown_start_seconds": 900,
+      "cooldown_end_seconds": 1800,
+      "floor": 0.02,
+      "levels": 32,
+      "momentum_warmup_steps": 240,
+      "momentum_tail_updates": 50,
+      "ema_start_seconds": 1620.0,
+      "ema_half_life_seconds": 36.0,
+      "value_gate_sites_zero_based": [
+        0,
+        8
+      ],
+      "value_gate_width": 12,
+      "value_gate_initial_weight": 0,
+      "value_gate_peak_lr": 0.0019,
+      "checkpoint_reserve_seconds": 15
+    },
+    "14400": {
+      "warmup_steps": 20,
+      "cooldown_start_seconds": 7200,
+      "cooldown_end_seconds": 14400,
+      "floor": 0.02,
+      "levels": 32,
+      "momentum_warmup_steps": 240,
+      "momentum_tail_updates": 50,
+      "ema_start_seconds": 12960.0,
+      "ema_half_life_seconds": 288.0,
+      "value_gate_sites_zero_based": [
+        0,
+        8
+      ],
+      "value_gate_width": 12,
+      "value_gate_initial_weight": 0,
+      "value_gate_peak_lr": 0.0019,
+      "checkpoint_reserve_seconds": 15
+    },
+    "policy": "Keep fractional cooldown and step-based warmup/tails unchanged. Do not scale peak LRs. No four-hour run queued automatically; review this probe first. Value-gate width/sites/zero initialization/peakLR/betas/epsilon remain fixed; inherit parent fractionalEMA/cooldown and fixed20stepwarmup. No automaticfullqueue."
+  },
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "device_batch_size": 16,
+      "global_batch_tokens": 1048576,
+      "cooldown_start_seconds": 900,
+      "cooldown_end_seconds": 1800,
+      "training_hang_limit_seconds": 5400,
+      "phase": "complete",
+      "launched_at_utc": "2026-10-11T02:24:58.399256+00:00",
+      "launch_ssm_command_id": "45fd0758-865d-4de4-a7dc-ed40ad3eeb3e"
+    }
+  ],
+  "local_handoff": "complete: all50files checksum verified and local UI inspected",
+  "decision_policy": "Probe remains inconclusive/probe/pending. Strict lower BPB and no CORE decline for provisional parent selection. Full fresh14400s and confirmed joint scoring required for KEEP; no automatic full queue.",
+  "campaign_deadline_utc": "2026-10-11T15:00:00Z",
+  "averaging": {
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "start_fraction": 0.9,
+    "half_life_fraction": 0.02,
+    "period_updates": 10,
+    "blend": 0.65,
+    "norm_restoration": true,
+    "ema_buffer_bytes_per_rank_est": 4194304,
+    "checkpoint_finalization_reserve_seconds": 15,
+    "extra_reserve_vs_parent_seconds": 0,
+    "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+    "extra_reserve_vs_retained01_seconds": 10
+  },
+  "norm_restoration": {
+    "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "terminal_all_reduce_payload_bytes": 16,
+    "zero_current_norm": "leave unchanged",
+    "norm_ratio_dtype": "float32",
+    "whole_matrix_not_per_shard": true,
+    "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+    "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+  },
+  "value_gates": {
+    "mechanism": "At existing value-embedding sites only, multiply the token embedding contribution by a per-token/per-head 2*sigmoid gate from the first12 channels of normalized attention input, before the unchanged learned two-scalar value mixture. Keep value embedding tables, projections, scalar lambdas and layer placement.",
+    "source": {
+      "url": "https://paradigma.inc/research/limite-1b-violetto.pdf",
+      "sha256": "ffca87fadefcadcb6f5c6f3b8e6b419b73d8d98baf1ec46ac5fe2c46056f58af",
+      "section": "2.3 printed page4 and Table1 printed page6; cached previously extracted source text inspected",
+      "equation": "alpha=2*sigmoid(Wgate*x_normalized[:12]); add per-token/per-head alpha*value_embedding",
+      "optimizer": "Table1 gates/XSA Adam peakLR0.0019,betas(0.9,0.99),WD0; upstream auxiliary cadence is paired, local selected parent cadence retained.",
+      "upstream_difference": "PinnedPR360 instead reads six normalized residual channels concatenated with six value-embedding channels, and final layer combines MUDD/value gates. Those bundle dependencies are excluded; this proposal follows the paper residual-only12-channel equation."
+    },
+    "cost": {
+      "tier_seconds": 1800,
+      "parameter_estimate": 192,
+      "gate_output_fp32_bytes_per_site_rank": 524288,
+      "estimate_basis": "B16*T1024*H8*4; two existing sites. Additional FP32 VE multiply intermediates and activation lifetimes/peakmemory remain unmeasured.",
+      "startup": "Actual gate and gradient shapes execute within first5real optimizer boundaries, all compile/check work within selected tier; no hidden updates. Keep selected parent reserve and data semantics."
+    },
+    "horizon_policy": "Gate width12,placement,zero initialization and peakLR fixed at1800/14400. Inherit selected parent warmup/cooldown/EMA/globalnorm/finalization schedule mapping explicitly before launch.",
+    "limitations": "CPU checks passed; Neuron fused VE backward integration, device gradients/rank hashes, peak memory, speed and quality remain unmeasured.",
+    "placement_zero_based": [
+      0,
+      8
+    ],
+    "input_channels": 12,
+    "activation": "2*sigmoid",
+    "bias": false,
+    "new_parameters": 192,
+    "initial_weight": 0,
+    "initial_gate": 1,
+    "peak_lr": 0.0019,
+    "betas": [
+      0.9,
+      0.99
+    ],
+    "epsilon": 1e-10,
+    "weight_decay": 0,
+    "compute_dtype": "FP32projection/gate/multiply, castto originalVE dtype",
+    "compiled_policy": "Small gate/multiply torch island before unchanged fusedQKV/VE; eagerCPU same logical operation once"
+  },
+  "execution_support_sha256": {
+    "run_control.sh": "6d33e038fbd8a22dd817f70a5ff8fbe031faf3eaa280567f2d1c6f8d6263cb59",
+    "evaluate_core.sh": "efe35e9476e7e3378a10defeabfd6f4dc542280928574b40f5316f29924d4a4a",
+    "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420"
+  },
+  "local_checks": "artifacts/local-checks.json",
+  "execution": "artifacts/execution.json",
+  "provisional_result": {
+    "criterion": "failed",
+    "selected_parent": "06-norm-restore",
+    "comparison": "artifacts/probe-1800-01-comparison.json",
+    "decision": "pending",
+    "full_validation_required": true
+  },
+  "ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T03:12:03.704462+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "All three budget slots;1800s BPB/CORE and matched06 deltas",
+      "Rendered report/source/evidence links and retained06 criterion",
+      "Loaded training figure; curve and sampled-step units inspected"
+    ]
+  }
+}

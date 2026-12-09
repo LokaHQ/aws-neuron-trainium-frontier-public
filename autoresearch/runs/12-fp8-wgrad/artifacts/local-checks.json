@@ -1,0 +1,90 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-10-11T12:25:01.466196+00:00",
+  "parents": [
+    {
+      "parent": "06-norm-restore",
+      "architectural_gate_draft": false,
+      "parent_sha256": "0615588fe0b43a7baaad9f4c6dff0152111951b22137d5e1b6a035e4dc8d84d2",
+      "rendered_sha256": "e193e07085b7a651848064122063eb4a9990b4eb725d28559b3aa53dc4bd8754"
+    },
+    {
+      "parent": "06-norm-restore",
+      "architectural_gate_draft": true,
+      "parent_sha256": "aba91a8fee7e4b674e2c0b2b32ae31afdc8750020c32cabe4e640d3d4e7c9067",
+      "rendered_sha256": "dbe910348d1071c9ee280b983f88eddc231e742d01f20a8067834bb2d8b68edd"
+    },
+    {
+      "parent": "15-prefix-prediction",
+      "architectural_gate_draft": false,
+      "parent_sha256": "909b19c44fad1e927db0c550ae30c812c8942c93144939f353ccff31e6d0ddb4",
+      "rendered_sha256": "bea649d662084ccef6f327ead8baa66350005c3c7d0ac732b2096879a3b1639a"
+    },
+    {
+      "parent": "15-prefix-prediction",
+      "architectural_gate_draft": true,
+      "parent_sha256": "06a5146ed419c6700dcebafc9484b8e3155e10b3a4f0f04c029216a8b0793089",
+      "rendered_sha256": "c5afc40d5ae654bd0c65ae58117f3663ff2ba0dd0ddf7cf006dad03129640187"
+    },
+    {
+      "parent": "11-architectural-gates",
+      "architectural_gate_draft": false,
+      "parent_sha256": "9456508671f3f30999e8bba4d2ee1b23f9934c963384b3fa5f8244b9f9581886",
+      "rendered_sha256": "d6b3c763bf1b1a1de762164fe00fecdd074bbe457857726238553de3da345f44"
+    }
+  ],
+  "numerical_checks": [
+    {
+      "case": "random",
+      "product": 0,
+      "relative_l2_vs_quantized_fp64": 1.1898640535741106e-07
+    },
+    {
+      "case": "random",
+      "product": 1,
+      "relative_l2_vs_quantized_fp64": 9.536574474133568e-06
+    },
+    {
+      "case": "zero",
+      "product": 0,
+      "relative_l2_vs_quantized_fp64": 0.0
+    },
+    {
+      "case": "zero",
+      "product": 1,
+      "relative_l2_vs_quantized_fp64": 0.0
+    },
+    {
+      "case": "tiny",
+      "product": 0,
+      "relative_l2_vs_quantized_fp64": 0.0
+    },
+    {
+      "case": "tiny",
+      "product": 1,
+      "relative_l2_vs_quantized_fp64": 0.0
+    },
+    {
+      "case": "outlier",
+      "product": 0,
+      "relative_l2_vs_quantized_fp64": 1.4569773526393116e-08
+    },
+    {
+      "case": "outlier",
+      "product": 1,
+      "relative_l2_vs_quantized_fp64": 1.2916229296648004e-05
+    }
+  ],
+  "checks": [
+    "Actual kernel instruction interpretation: packed token address mapping, disjoint LNC2 output coverage, scale broadcast, quantization, accumulation, BF16 rounding",
+    "Random/zero/tiny/outlier results versus independent quantized FP64 products within0.5% relativeL2",
+    "Legacy <=240 quantization versus independent Torch OCP shared-range oracle; tail rejection",
+    "Actual autograd wrapper with CPU device-I/O stand-ins: unchanged dx/residual gradients, exact declared wgrad products",
+    "AST-identical forward/dgrad/model/optimizer; selected-parent inference unchanged; CPU checkpoint/causal/batch/stateless checks",
+    "Registered source equals exact render; inference unchanged; hardware validation pending"
+  ],
+  "limitations": "NumPy instruction interpretation and CPU stand-ins only, NOT NKI simulation. Device compilation, quantization behavior, full-shape numerical/gradient agreement, rank hashes, peak memory, speed and quality unmeasured. Actual byte-view aliasing/native handoff remains unmeasured; original13 waits original12 handoff/selection. The exact current12 compatibility check does not select it as parent.",
+  "source_sha256": "e193e07085b7a651848064122063eb4a9990b4eb725d28559b3aa53dc4bd8754",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "command": "uv run --locked python autoresearch/runs/12-fp8-wgrad/support/check_candidate.py"
+}

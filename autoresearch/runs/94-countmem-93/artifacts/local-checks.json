@@ -1,0 +1,12 @@
+{
+ "status": "passed",
+ "source_sha256": "e84f2ce090df27cc039c3d69bc1a17147ad272b8fff72b3ebac83762705a43a0",
+ "checked_at_utc": "2026-10-23T15:56:25Z",
+ "checks": {
+  "render_candidate.py": "pinned three-way merge + 17 anchored edits reproduce train.py",
+  "check_94.py (CPU)": "PASS: run 93's model paths (defaults, == 87 when off, gate/skip grads, kernel reference math)",
+  "check_count94.py (CPU)": "PASS: flag round trip, redundancy pruning hides/prunes, compact == final scratch lookups, model with count heads trains and scores",
+  "device": "cm-02 and bpb94-01 (800 updates each) trained, compacted, saved and scored without error",
+  "ruff": "All checks passed"
+ }
+}

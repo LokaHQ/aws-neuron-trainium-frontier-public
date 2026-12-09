@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "scope": "run155 creation/staging and CPU validation; no device execution",
+  "validated_at": "2026-11-04T16:18:14.507105+00:00",
+  "train_sha256": "3d57f75a84c45b97ac8d8966c2649890d9e75ad4481d8c6c8d4327eb5e3ae63a",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "local_checks": {
+    "cpu": "PASS",
+    "make_lint": "PASS",
+    "make_check": "PASS",
+    "make_autoresearch_check": "PASS",
+    "organizer_package_check": "PASS",
+    "bash_syntax": "PASS",
+    "report_links": "PASS",
+    "graph": "155 planned entry, no measurements",
+    "layout_unchanged_sha256": "0d29f2bf1075c37d7552e54cb6e57493854f26e7b12c0120d1df12b9d01b5293",
+    "full_mode_without_probe": "refuses as intended"
+  },
+  "server_checks": {
+    "source_and_support_manifest": "PASS,15 matching files",
+    "cpu": "PASS",
+    "nki_cpu_simulator": "PASS, BF16/FP32 signed and all-ones bitwise",
+    "evidence_handoff": "PASS, all4 server evidence files match SHA256",
+    "ledger": "one planned155 entry",
+    "existing_f5e": "still running, source39fe8b8be18b5029ca48d7bfd5025c9f927e7e02af36520868302a6fbd877b34"
+  },
+  "commands_ran_locally": [
+    "TORCH_DEVICE_BACKEND_AUTOLOAD=0 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python autoresearch/runs/155-native-rank-154/support/check_cpu.py",
+    "UV_CACHE_DIR=/tmp/frontier-uv-cache make autoresearch-check UV_RUN=\"uv run --locked --no-sync \"",
+    "UV_CACHE_DIR=/tmp/frontier-uv-cache uv run --locked --no-sync python prepare.py check --train-py autoresearch/runs/155-native-rank-154/train.py --inference-py autoresearch/runs/155-native-rank-154/inference.py --launch-command \"NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 autoresearch/runs/155-native-rank-154/train.py --device-type neuron --expected-world-size 64 --device-batch-size 16 --global-batch-tokens 1048576 --max-train-seconds 14400\"",
+    "python3 autoresearch/runner.py graph",
+    "bash -n autoresearch/runs/155-native-rank-154/support/{run_attempt,evaluate_core,device_guard}.sh"
+  ],
+  "server_cpu_command": "source /home/ubuntu/frontier-env.sh; TORCH_DEVICE_BACKEND_AUTOLOAD=0 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 NEURON_PLATFORM_TARGET_OVERRIDE=trn2 python3 autoresearch/runs/155-native-rank-154/support/check_cpu.py",
+  "server_simulator_command": "Same CPU environment; python3 autoresearch/runs/155-native-rank-154/support/check_nki_cpu.py",
+  "unperformed": [
+    "Native device probe/compile/parity",
+    "Actual global bank census",
+    "Device throughput/HBM comparison",
+    "Full training",
+    "Production checkpoint/export/both scores",
+    "Leaderboard submission"
+  ],
+  "browser_rendering": {
+    "status": "blocked",
+    "reason": "Browser security rejected localhost8765 access because permission was declined; no alternative browser surface attempted."
+  },
+  "server_global_validation": "Not run; preexisting legacy ledger omits many server-only runs. Only155 was appended; unrelated entries retained.",
+  "device_execution": false,
+  "queue_created": false,
+  "checkpoint_created": false,
+  "submission_created": false,
+  "receipt_files": {
+    "package_manifest": "package-manifest.json",
+    "server_handoff": "server-handoff.json",
+    "server_evidence_manifest": "server-evidence-manifest.json"
+  }
+}

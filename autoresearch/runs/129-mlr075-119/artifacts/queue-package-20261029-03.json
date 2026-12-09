@@ -1,0 +1,58 @@
+{
+  "run_id": "129-mlr075-119",
+  "source_sha256": "ade232ee36d4a6051c21a8e6c96d5451df5829b9d04a127797964a5f61dc88ad",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "files": {
+    "train.py": {
+      "bytes": 743691,
+      "sha256": "ade232ee36d4a6051c21a8e6c96d5451df5829b9d04a127797964a5f61dc88ad"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "label": "20261029-03",
+  "status": "prepared_not_submitted",
+  "prepared_at_utc": "2026-10-29T14:04:59+00:00",
+  "base_package": {
+    "path": "autoresearch/runs/119-autodata-103/artifacts/submission-20261029-01.zip",
+    "train_py_sha256": "812e468d66900ed718801d09dd0f2eab846ec0fd59e8c913bb8c5aeb48e4b320",
+    "submission_id": "sub-58984305"
+  },
+  "canonical_source_sha256": "e702f895c95b69348bd12ab7f33f2d3108953db8d7e1c91608b6b6a203e6b4a5",
+  "source_changes": "sub-58984305's train.py with MATRIX_LR 0.04375 -> 0.0328125 (x0.75)",
+  "checks": {
+    "package_checks": {
+      "receipt": "autoresearch/runs/129-mlr075-119/artifacts/local-checks-submission-20261029-03.json",
+      "status": "passed",
+      "names": [
+        "base",
+        "diff",
+        "canonical",
+        "value",
+        "inference",
+        "upload_settings",
+        "prepare"
+      ]
+    }
+  },
+  "evidence": {
+    "blind": true,
+    "configuration_evidence": "119 full-14400-maxcore02-01 (local BPB 0.719571, CORE 0.316530)",
+    "variant_evidence": "none on the device"
+  },
+  "limitations": [
+    "Blind: no device attempt of this exact source exists; it is the maxcore02 upload (sub-58984305, whose configuration scored local BPB 0.719571 and CORE 0.316530 at four hours) with one constant changed.",
+    "Model, checkpoint and inference are run 103's; run 103's four-hour checkpoint stands in for scorer compatibility, scoring time and stored data, as for sub-58984305.",
+    "Run 51 measured x0.75 on an older recipe at 30 minutes only (BPB +0.0046, slower early learning); the four-hour direction is the open question."
+  ],
+  "submission": "Not submitted. The user decides, through the portal.",
+  "archive": {
+    "path": "autoresearch/runs/129-mlr075-119/artifacts/submission-20261029-03.zip",
+    "bytes": 157875,
+    "sha256": "1930db416fe0f393a3a2f47e63dba8e20c0080c3939c6f2834308c3d308e0c95"
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "checked_at_utc": "2026-10-13T15:40:03.799898+00:00",
+  "scope": "CPU only; no Neuron device, NKI kernel or compiled island executed",
+  "source": {
+    "change": "42-width1536-fast plus 40-hostmem's 8 hashed n-gram tables in host shared memory, device rows double-buffered (CHANGES in this script)",
+    "replacements": 26,
+    "inference_identical_to_control": true,
+    "control_train_sha256": "280ede52ae8dd43cf69259a7a5f1354f2dc88e10f7078c24848a3355f6a00080",
+    "train_sha256": "79bd616e7aaf035cacf6a23b85635c4fd7d0efae71a717a935397df59ee21a8f",
+    "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+    "seconds": 0.0
+  },
+  "hash": {
+    "passed": true,
+    "prime": 4194301,
+    "rows": 4194304,
+    "heads": [
+      [
+        2923538,
+        3430550
+      ],
+      [
+        3197703,
+        1133576
+      ],
+      [
+        2028824,
+        2184584
+      ],
+      [
+        3787361,
+        3672185
+      ],
+      [
+        3786357,
+        1865430,
+        1538435
+      ],
+      [
+        2461253,
+        2162323,
+        4117369
+      ],
+      [
+        2848693,
+        1120094,
+        3212482
+      ],
+      [
+        4089686,
+        1544734,
+        1248762
+      ]
+    ],
+    "orders": [
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3
+    ],
+    "reserved_rows": {
+      "no_previous_token": 4194303,
+      "trigram_position_1": 4194302
+    },
+    "int64_matches_python_reference": true,
+    "max_row": 4194303,
+    "causal_windows_changed": {
+      "0": {
+        "bigram": [
+          1
+        ],
+        "trigram": [
+          2
+        ]
+      },
+      "1": {
+        "bigram": [
+          1,
+          2
+        ],
+        "trigram": [
+          2,
+          3
+        ]
+      },
+      "500": {
+        "bigram": [
+          500,
+          501
+        ],
+        "trigram": [
+          500,
+          501,
+          502
+        ]
+      },
+      "1022": {
+        "bigram": [
+          1022,
+          1023
+        ],
+        "trigram": [
+          1022,
+          1023
+        ]
+      },
+      "1023": {
+        "bigram": [
+          1023
+        ],
+        "trigram": [
+          1023
+        ]
+      }
+    },
+    "batch_independent": true,
+    "max_head_agreement_rate": 0.0,
+    "seconds": 0.2
+  },
+  "model": {
+    "disabled_reproduces_42": {
+      "config": true,
+      "state_dict_keys_and_init": true,
+      "logits_and_loss": true
+    },
+    "training_model": {
+      "hostmem_parameters_on_device": 0,
+      "state_dict_equal_to_42": true,
+      "optimizer_groups_equal_to_42": true,
+      "packed_chunks": 64,
+      "packed_tables": 7
+    },
+    "passed": true,
+    "training_equals_scoring_path_bitwise": true,
+    "table_logit_effect": 0.054704148322343826,
+    "mem_grad_equals_gathered_row_grads_bitwise": true,
+    "per_row_sum_vs_bf16_table_grad_rel_err": 0.0028779739063699156,
+    "rows_with_table_grad": [
+      187,
+      186,
+      186,
+      184,
+      186,
+      188,
+      185,
+      187
+    ],
+    "zero_tables_reproduce_42_logits_bitwise": true,
+    "init_loss": 10.397455215454102,
+    "seconds": 108.5
+  },
+  "exchange": {
+    "passed": true,
+    "multi_thread": {
+      "threads": 1,
+      "two_runs_bitwise_identical": true,
+      "max_rel_master_diff_vs_1thread_reference": 0.0
+    },
+    "world": 4,
+    "steps": 6,
+    "rows_per_head": 4096,
+    "heads": 8,
+    "dim": 128,
+    "tokens_per_rank": 128,
+    "vocabulary": 50,
+    "owner_chunk": 16,
+    "staleness": 2,
+    "exchange_slots": 3,
+    "touched_rows_total": 15398,
+    "masters_and_bf16_moments_equal_single_process_reference_bitwise": true,
+    "bf16_copy_is_rounded_master": true,
+    "deterministic_across_two_runs_bitwise": true,
+    "gather_j_sees_exactly_update_j_minus_1_minus_staleness": true,
+    "other_staleness_controls_first_differ_at_batch": {
+      "staleness_1": 2,
+      "staleness_3": 3
+    },
+    "fp32_vs_float64_adam_rel_err_bf16_stored_moments": 0.0030467519311429716,
+    "fp32_vs_float64_adam_rel_err_exact_moments": 0.0025561977909445447,
+    "float64_tolerance_rel_to_max_w": 0.0078125,
+    "float64_tolerance_previous_fp32_moments": 1e-05,
+    "shm_directory_removed": true,
+    "torchrun_seconds": [
+      5.6,
+      5.4
+    ],
+    "seconds": 22.8
+  },
+  "checkpoint": {
+    "passed": true,
+    "max_abs_logit_diff": 0.0,
+    "hostmem_table_logit_effect": 0.057296063750982285,
+    "payload_keys": [
+      "model_state",
+      "model_config",
+      "meta"
+    ],
+    "table_dtype": "torch.bfloat16",
+    "checkpoint_bytes": 3206577576,
+    "param_bytes": 3206551752,
+    "table_bytes": 4194304,
+    "non_param_bytes": 25824,
+    "within_cap": true,
+    "loads_42_checkpoints": true,
+    "seconds": 34.5
+  },
+  "main": {
+    "passed": true,
+    "ranks": 2,
+    "depth": 6,
+    "n_embd": 256,
+    "table_rows": 4096,
+    "table_dim": 32,
+    "steps": 18,
+    "hostmem_updates": 18,
+    "rows_trained_per_head": [
+      4094,
+      4093,
+      4094,
+      4094,
+      4095,
+      4095,
+      4095,
+      4095
+    ],
+    "late_ema_samples": 1,
+    "non_param_bytes": 10293,
+    "shm_directory_removed": true,
+    "log_lines": [
+      "hostmem: 8 heads x [4096, 32] (1,048,576 parameters), orders [2, 2, 2, 2, 3, 3, 3, 3], lr 0.324760 x lrm, 2 steps stale, in /dev/shm/claude-hostmem-main-m7a6zk40/hostmem-3275511-ebu5u57a",
+      "hostmem: update -1 | aggregate 0.0 ms | apply 0.0 ms | busy max 0.0 ms | gather 1.7 ms | wait 0.0 ms | rows/owner 0",
+      "hostmem:           8 x 4096x32 host tables (1.0M parameters), 18 updates"
+    ],
+    "seconds": 51.7
+  },
+  "contract": {
+    "prepare_check": "check passed",
+    "prepare_check_seconds": 2.7,
+    "prepare_check_scope": "static AST checks only (forbidden calls/imports, record_step_boundary)",
+    "full_size_build_seconds": 7.3,
+    "table_copy_seconds_32_threads": 0.14,
+    "full_size_save_seconds": 3.7,
+    "full_size_load_for_eval_seconds": 7.3,
+    "full_size_forward_1x64_seconds": 0.05,
+    "hostmem_parameters": 2147483648,
+    "model_parameters": 800589362,
+    "total_parameters": 2948073010,
+    "checkpoint_bytes": 7497351044,
+    "param_bytes": 7497324744,
+    "non_param_bytes": 26300,
+    "within_cap": true,
+    "logits_equal_after_round_trip": true,
+    "hostmem_logit_effect": 0.05257123336195946,
+    "seconds": 29.1
+  }
+}

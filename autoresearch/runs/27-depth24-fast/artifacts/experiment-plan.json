@@ -1,0 +1,208 @@
+{
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": null,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "Unmeasured for 24 layers; the fractional time schedule needs no update estimate and the 1,000,000 step ceiling is not reached."
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "global_batch_tokens": 1048576,
+  "averaging": {
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "start_fraction": 0.9,
+    "half_life_fraction": 0.02,
+    "period_updates": 10,
+    "blend": 0.65,
+    "norm_restoration": true,
+    "ema_buffer_bytes_per_rank_est": 4194304,
+    "checkpoint_finalization_reserve_seconds": 15,
+    "extra_reserve_vs_parent_seconds": 0,
+    "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+    "extra_reserve_vs_retained01_seconds": 10
+  },
+  "norm_restoration": {
+    "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "terminal_all_reduce_payload_bytes": 16,
+    "zero_current_norm": "leave unchanged",
+    "norm_ratio_dtype": "float32",
+    "whole_matrix_not_per_shard": true,
+    "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+    "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+  },
+  "device_batch_size": 16,
+  "grad_accumulation": 1,
+  "run_id": "27-depth24-fast",
+  "created_at_utc": "2026-10-12T08:24:55.111095+00:00",
+  "phase": "predeclared",
+  "source_sha256": "fa14fa4dcc3224c9fa7d0a08e8539d9bc7dc915b5946f1e4663abff7a8182b9a",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "execution_support_sha256": {
+    "run_control.sh": "8a8b7c9de8f3658613c92452cc1ca49c159323fc8da869d01602de806f00b7ff",
+    "evaluate_core.sh": "8c8be33fe86fa9603d5ff47884607e9b66454e23c618cd6847a707b4321bfb2f",
+    "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+    "check_candidate.py": "35a3d4cf7d0c6059ffd0b8db8598d8ca52adaedac0f3a84ead9d6b08c2d3d7a4"
+  },
+  "control": {
+    "run_id": "26-depth16-fast",
+    "attempt_id": "probe-1800-02",
+    "budget_seconds": 1800,
+    "source_sha256": "d77676d12583ce30b09646b390cfcb3c74befc09ec56893eae21ef661aeaee56",
+    "recorded": {
+      "val_bpb": 0.8247634001232053,
+      "core": 0.1997826136213371,
+      "optimizer_updates": 5727
+    }
+  },
+  "idea": {
+    "title": "24 blocks on the repaired fast kernels",
+    "source": "Depth trend 9 -> 16 (25, 26); scaling question for the 4-hour configuration"
+  },
+  "hypothesis": "At 1800 s the 24-block model (251.7M block parameters, about 4.2B tokens at ~0.44 s per update) sits near the compute-optimal size on the fast kernels, so its lower loss per token roughly offsets about 30% fewer updates than 26, and the 9/16/24-block 1800 s points fit a size-scaling curve for the 4-hour decision.",
+  "purpose": "Evidence run: the depth change failed 25's strict CORE criterion, so neither 26 nor 27 is selectable as a parent without an explicit user decision.",
+  "precheck_capture": {
+    "script": "support/flag_bisect.py (no overrides, unscored, save_checkpoint disabled)",
+    "updates": 21,
+    "device_batch_8_accum_2": {
+      "step_s": 0.51,
+      "ema_loss": {
+        "4": 9.8107,
+        "10": 8.2636,
+        "20": 6.7807
+      },
+      "allocated_gib_per_rank": [
+        14.22,
+        14.27
+      ]
+    },
+    "device_batch_16": {
+      "step_s": 0.44,
+      "ema_loss": {
+        "4": 9.8186,
+        "10": 8.2625,
+        "20": 6.7839
+      },
+      "allocated_gib_per_rank": [
+        20.02,
+        20.56
+      ]
+    },
+    "logs": [
+      "/mnt/frontier-data/frontier-attempts/27-depth24-fast/precheck/01-none/train.log",
+      "/mnt/frontier-data/frontier-attempts/27-depth24-fast/precheck-b16/01-none/train.log"
+    ]
+  },
+  "primary_criterion": {
+    "val_bpb_strict_upper_bound": 0.8247634001232053,
+    "core_inclusive_lower_bound": 0.1947826136213371,
+    "requires_both_scorers": true,
+    "basis": "BPB strictly below 26's. CORE uses the 0.005 allowance of the 17-24 criteria rather than the strict rule of 07-16 and 25: sixteen 9-block 1800 s results spread with SD 0.0039, so a strict comparison is close to a coin flip at equal quality. Declared before launch.",
+    "interpretation": "Observed seed-42 probe evidence only; probe success stays provisional and KEEP needs fresh 14400 s validation."
+  },
+  "falsifier": "Device OOM/compile failure, divergence from a sane trajectory, BPB not strictly below 26, CORE below 26 minus 0.005, or any corpus/evaluator/checkpoint/handoff failure.",
+  "parent_provenance": {
+    "selected_parent": "23-proj-fused",
+    "parent_attempt_id": "probe-600-01",
+    "parent_source_sha256": "8982db426ad340f9b3e07562befb057d00edaba8a44642586a6ae02ee7766f14",
+    "parent_inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+    "parent_handoff": "verified both scorers/checksum/UI (ledger decision recorded as campaign parent)",
+    "source_lineage": "23 + DEPTH + 26's fp32 Muon-gradient repair + multi-matrix owner chunks",
+    "selectable_as_parent": "Only by explicit user decision."
+  },
+  "intended_differences": [
+    "DEPTH 16 -> 24 relative to 26 (23 + DEPTH 24 + 26's fp32 Muon-gradient repair)",
+    "MUON_CHUNK_MAX_MULTIPLE = 4: owner chunks hold two of the largest matrices at 24 blocks (40 chunks of 6,291,456 elements); plans at 9-19 blocks are unchanged"
+  ],
+  "numerical_changes": "Owners update two matrices per chunk with the same per-unit Anvil core; everything else per layer is as in 26.",
+  "model_scale": {
+    "depth": 24,
+    "parameters": 352322612,
+    "block_parameters": 251658240,
+    "control_parameters": 268436516,
+    "anvil_groups": {
+      "1024x1024": 96,
+      "1024x3072": 24,
+      "3072x1024": 24
+    },
+    "packed_comm": {
+      "chunks": 40,
+      "chunk_elements": 6291456,
+      "matrices_per_owner": 2
+    },
+    "xsa_layers": [
+      21,
+      22,
+      23
+    ],
+    "value_embed_layers": {
+      "0": 0,
+      "23": 0
+    },
+    "skip_pairs": 11
+  },
+  "costs": {
+    "checkpoint_bytes_cpu_check": 1409316887,
+    "device_time_estimate_minutes": 60,
+    "memory": "Pre-check at 16 sequences: about 20.0-20.6 GiB allocated per rank (sysfs total), 21 updates without OOM"
+  },
+  "horizon_mapping": {
+    "probe_seconds": 1800,
+    "full_seconds": 14400,
+    "depth": "unchanged across horizons"
+  },
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "phase": "planned",
+      "budget_seconds": 1800
+    }
+  ],
+  "latest_launch_utc": "2026-10-16T06:00:00Z",
+  "instance_end": "Capacity block ends 2026-10-16T11:30Z; export required artifacts before 11:00Z",
+  "device_sharing": "Launch only with no train/eval/CORE process or frontier-* tmux session active, after a CLAIM line in /tmp/frontier-collaborator-coordination.txt",
+  "unique_parameters": 352322612,
+  "local_checks": "artifacts/local-checks.json"
+}

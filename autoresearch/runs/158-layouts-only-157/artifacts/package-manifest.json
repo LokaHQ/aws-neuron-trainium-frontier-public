@@ -1,0 +1,43 @@
+{
+  "run": "158-layouts-only-157",
+  "status": "prepared-not-launched",
+  "budget_seconds": 1800,
+  "files": {
+    "train.py": {
+      "bytes": 991852,
+      "sha256": "41a1589d5ddea0361dfbb28a6b81ce741e0a87a2669dcf8aa6dd3dc2a1cdf23c"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    },
+    "support/check_result.py": {
+      "bytes": 1751,
+      "sha256": "a989846e421700011b4c66c5275e3aae3a30bdd5056d68138890d20a93456fa7"
+    },
+    "support/device_guard.sh": {
+      "bytes": 3052,
+      "sha256": "29c8bb62c5f2b401b5009c2e7d881563015a5f4ed4729883ad8cd9b1322869e4"
+    },
+    "support/evaluate_core.sh": {
+      "bytes": 3504,
+      "sha256": "61a7198fbbfe0bd916d402a2c705c3dfc71fec14dbbdc15c9d54e7d01ca1a1ae"
+    },
+    "support/make_layouts_only.py": {
+      "bytes": 3381,
+      "sha256": "a3e29e3baef45aa0cb6d069535fc1b678fa6bc66569081635bc8411ee45da67e"
+    },
+    "support/run_probe.sh": {
+      "bytes": 5373,
+      "sha256": "9b6ab6c3811e82eb1c0eb535ba3a169d9740ef236be95da2b9a6e467674259f7"
+    },
+    "support/verify_prepared.py": {
+      "bytes": 936,
+      "sha256": "127cf4b377608a9a44e5cc1c8e74ef857c964d0679af520fcef44834e4cc0e92"
+    }
+  },
+  "source": {
+    "from": "157-core-layouts-153 train.py e8202ff1 via support/make_layouts_only.py",
+    "base": "f5ssafe2 85c8f2ef"
+  }
+}

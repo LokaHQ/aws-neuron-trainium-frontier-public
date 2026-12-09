@@ -1,0 +1,252 @@
+{
+  "run_id": "119-autodata-103",
+  "attempt": "full-14400-fp8x2ng-01",
+  "status": "REVIEWING",
+  "budget_seconds": 14400,
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py --device-type neuron --expected-world-size 64 --device-batch-size 16 --global-batch-tokens 1048576 --max-train-seconds 14400 --num-steps 1000000 --no-eval-public",
+  "original_files": {
+    "train.py": {
+      "bytes": 1025922,
+      "sha256": "06efdf34406f525899ca47d55d4e8c585fbca43378ce405c6d5d141f1157b629"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "files": {
+    "train.py": {
+      "bytes": 1021694,
+      "sha256": "61e9ab3e9f17fc09cbd6fd290cd97bac98fae149ce992b428e2eddb10adf35fa"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "frozen_environment_reads": 126,
+  "model_config": {
+    "sequence_len": 1024,
+    "vocab_size": 32768,
+    "n_layer": 22,
+    "n_head": 12,
+    "n_embd": 1536,
+    "use_bigram_hash": false,
+    "bigram_vocab_size": 3072,
+    "bigram_dim": 128,
+    "xsa_last_n": 3,
+    "use_smear": true,
+    "use_value_residual": false,
+    "use_ortho_init": true,
+    "value_embeds": 3,
+    "ngram_tables": 2,
+    "hostmem_heads": 8,
+    "hostmem_rows": 134217728,
+    "hostmem_dim": 64,
+    "hostmem_prime": 134217689,
+    "hostmem_spec": [
+      [
+        92974685983805,
+        85890050391949
+      ],
+      [
+        92974685983805,
+        85890050391949
+      ],
+      [
+        92974685983805,
+        85890050391949,
+        93426256372373,
+        128906964812555
+      ],
+      [
+        92974685983805,
+        85890050391949,
+        93426256372373,
+        128906964812555
+      ],
+      [
+        92974685983805,
+        85890050391949,
+        93426256372373
+      ],
+      [
+        92974685983805,
+        85890050391949,
+        93426256372373
+      ],
+      [
+        92974685983805,
+        85890050391949,
+        93426256372373
+      ],
+      [
+        103737437327361,
+        64229073226101,
+        110484520381837,
+        134361780275103,
+        100798464036179,
+        130767780452491,
+        56300055150827,
+        101601621165517,
+        29283692971299,
+        131717922160329
+      ]
+    ],
+    "engram_gate": true,
+    "skip_weights": true,
+    "norm_scales": false,
+    "engram_on_h": true,
+    "engram_query_x": false,
+    "count_orders": [],
+    "count_slots": [],
+    "count_chunk_bits": 0,
+    "count_seed": 0,
+    "count_keep": [],
+    "count_min": [],
+    "count_prune": false,
+    "count_gate": false,
+    "hostmem_canon": true,
+    "om_orders": [],
+    "om_rows": [],
+    "om_primes": [],
+    "om_seed": 0,
+    "om_code_seed": 0,
+    "doc_mask": false,
+    "hostmem_hash": "xor",
+    "hostmem_primes": [
+      134217689,
+      134217649,
+      134217617,
+      134217613,
+      134217593,
+      134217541,
+      134217529,
+      134217509
+    ],
+    "hostmem_span": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    "hostmem_span_cap": 8,
+    "hostmem_canon_full": true,
+    "ngram_orders": [
+      6,
+      8,
+      12,
+      16,
+      24
+    ],
+    "ngram_buckets": 16760832,
+    "ngram_topm": 2,
+    "hostmem_table_fp8": true,
+    "hostmem_fp8_exp": 0
+  },
+  "active_environment": {
+    "R119_ANS_STOP": "1",
+    "R119_HBM_CE_INPLACE": "1",
+    "R119_MASK": "",
+    "R119_SPDC_PROJ_INTO": "1",
+    "R119_QA_LABELLED": "1",
+    "R119_RELAID_EXTRA": "16",
+    "R119_HBM_MIX_RECOMPUTE": "1",
+    "R119_SPD1_KEEP_R": "all",
+    "R119_CANON_FULL": "1",
+    "R119_MC_FORMS": "1",
+    "R119_ANS_TRIM": "1",
+    "R119_LANE_CAPS": "mixedqa:0.035,arith:0.002,qa2long:0",
+    "R119_BVALID_MID": "1",
+    "R119_NGRAM_FIT_START": "0.80",
+    "R119_BRACKET_FULL": "1",
+    "R119_BRACKET_TRAIL": "1",
+    "NEURON_LOGICAL_NC_CONFIG": "2",
+    "R119_MINER_NICE": "5",
+    "R119_HOSTMEM_ROWS_MULT": "2",
+    "R119_MC_ALLROT": "1",
+    "R119_ANS_SPAN_KEEP": "112",
+    "R119_RELAID_EXTRA_PROC": "1",
+    "R119_TASKMIX": "1",
+    "R119_MEM_HASH": "xor",
+    "R119_MATRIX_LR_MULT": "0.75",
+    "R119_SPD2_H2D": "nb",
+    "R119_MC_LETTER_IID": "1",
+    "R119_SCALAR_LR_MULT": "0.5",
+    "R119_EXTQA_EXACT": "1",
+    "R119_ANS_CASE": "2",
+    "NEURON_CC_FLAGS": "--logical-nc-config=2",
+    "R119_SPD2_SCHED_NB": "1",
+    "R119_YESNO_NOECHO": "1",
+    "R119_CLEAN": "1",
+    "R119_MEM_SPAN": "7",
+    "R119_MC_LETTERSESS": "1",
+    "R119_SPD2_EARLY_PREP": "1",
+    "R119_SPDC_WGRAD_INTO": "1",
+    "R119_MC_NO_NEGATED": "1",
+    "R119_BRACKET_LABELS": "Input:|Output:",
+    "R119_BRACKET_NEST": "1",
+    "R119_DEPTH": "22",
+    "R119_BRACKET_ALL": "1",
+    "R119_MC_ROTATE": "1",
+    "R119_HBM_REPORT": "1",
+    "R119_MIXED": "qa2short:0.65,qa2longx:0.10,yesno:0.25",
+    "R119_YESNO_NATURAL": "1",
+    "R119_HBM_ATTN_T": "1",
+    "R119_BVALID": "1",
+    "R119_SPD1_WGRAD_ROWS": "4096",
+    "R119_NGRAM": "1",
+    "R119_TASKMIX_DROPPED_BYTE": "128",
+    "R119_YESNO_LOWER": "1",
+    "R119_ANS_SPAN": "2",
+    "R119_HOSTMEM_FP8": "1",
+    "R119_HBM_HEAD_SCRATCH": "1",
+    "R119_TASKMIX_KINDS": "yesno,mc,shortqa,extqa,qa2,arith",
+    "R119_QA2LONG_EXACT": "1",
+    "R119_MEM_SPAN_PREV": "7"
+  },
+  "checks": [
+    "All captured file sizes/SHA256 verified",
+    "Model config matches captured active settings",
+    "Official static submission check",
+    "Tiny CPU checkpoint + trusted inference contract",
+    "Tiny FP8-host + active-ngram checkpoint: fp32 logits, causality, batch independence, state invariance"
+  ],
+  "limitations": [
+    "Local four-hour run still active; final scores/checkpoint unavailable",
+    "Full-size CORE time and final checkpoint overhead not measured by CPU checks"
+  ],
+  "authorization": "the user explicitly requested submission of the active run through the side browser on October 31, 2026.",
+  "submission_id": "sub-411229e3",
+  "observed_at_utc": "2026-10-31T16:57:41.622693+00:00",
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "submitted_at_portal": "2026-10-31 17:55 Europe/local time",
+  "official_val_bpb": null,
+  "official_core": null,
+  "status_history": [
+    {
+      "status": "pipeline_triggered",
+      "evidence": "Authenticated submit page: Submitted sub-411229e3 — pipeline triggered"
+    },
+    {
+      "status": "REVIEWING",
+      "evidence": "Authenticated My Submissions row and Details card"
+    }
+  ],
+  "archive": {
+    "path": "submission-fp8x2ng-20261031-01.zip",
+    "bytes": 220483,
+    "sha256": "5c71660c5c7372616a370b08d964961546e747ed2bccc07648b349fada79740a"
+  },
+  "source_capture": {
+    "instance": "i-REDACTED",
+    "ssm_command": "5b6aee9c-f0b3-485d-b248-86ba595e11f7",
+    "transport": "Source-only localhost HTTP through authenticated SSM; all nine file sizes/SHA256 verified",
+    "cleanup": "Owned HTTP PID3805861 stopped; own SSM tunnel terminated"
+  },
+  "readiness_and_compliance": "submission-fp8x2ng-20261031-01/readiness-and-compliance.json"
+}

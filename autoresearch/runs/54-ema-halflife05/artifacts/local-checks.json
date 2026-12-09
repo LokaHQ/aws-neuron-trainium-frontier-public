@@ -1,0 +1,30 @@
+{
+  "checked_at_utc": "2026-10-14T08:13:22.756159+00:00",
+  "scope": "CPU only; no Neuron device, NKI kernel or compiled island executed",
+  "source": {
+    "change": "LateGroupEMA half_life_fraction 0.02 -> 0.05 in 33-bigram-ve's source (default used by the trainer)",
+    "inference_identical_to_control": true,
+    "control_train_sha256": "68b55adb9e7f8bda1113bf8559457a27c2fe9d1f619faa5e16cbabe4c5bf8f98",
+    "train_sha256": "70cf575039858e27b0cd8453b0a5dd10c337180e169d7ed15f0d0fc1276f1498",
+    "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+  },
+  "knob": {
+    "half_life_fraction": 0.05,
+    "control_half_life_fraction": 0.02,
+    "other_defaults_identical": true,
+    "first_to_last_sample_weight_ratio_over_final_10pct": {
+      "candidate": 0.25702845666401664,
+      "control": 0.03349292070425915
+    }
+  },
+  "model": {
+    "config_identical_to_control": true,
+    "init_bitwise_equal_to_control": true,
+    "parameters": 402654252
+  },
+  "checkpoint": {
+    "passed": true,
+    "max_abs_logit_diff": 0.0,
+    "checkpoint_bytes": 1610637644
+  }
+}

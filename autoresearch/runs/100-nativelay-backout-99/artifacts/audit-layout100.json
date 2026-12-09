@@ -1,0 +1,2535 @@
+{
+ "shards": 350,
+ "docs": 29604864,
+ "ordinary_tokens_approx": 21375385409.48718,
+ "seconds": 150.35564303398132,
+ "quota": {
+  "brackets": 0.005,
+  "qa": 0.00375,
+  "repeat": 0.00125,
+  "cloze": 0.00375,
+  "qa_pages": 0.0125,
+  "ctxqa": 0.00375,
+  "yn": 0.004,
+  "mc": 0.004,
+  "logic": 0.0015,
+  "science_mc": 0.003,
+  "langid": 0.001,
+  "worked": 0.002,
+  "ctx_ext": 0.003,
+  "ctx_later": 0.003,
+  "short": 0.0075
+ },
+ "categories": {
+  "brackets": {
+   "blocks": 587633,
+   "tokens_approx": 0.0,
+   "supply_share_of_ordinary_tokens": 0.0,
+   "quota": 0.005,
+   "answer_chars": 0,
+   "provenance_violations": 0,
+   "core_overlap_blocks": 0
+  },
+  "cloze": {
+   "blocks": 2337638,
+   "tokens_approx": 0.0,
+   "supply_share_of_ordinary_tokens": 0.0,
+   "quota": 0.00375,
+   "answer_chars": 0,
+   "provenance_violations": 0,
+   "core_overlap_blocks": 0
+  },
+  "ctx_ext": {
+   "blocks": 65807,
+   "tokens_approx": 18599862.051282052,
+   "supply_share_of_ordinary_tokens": 0.0008701532952489714,
+   "quota": 0.003,
+   "answer_chars": 2094222,
+   "provenance_violations": 0,
+   "core_overlap_blocks": 16
+  },
+  "ctx_later": {
+   "blocks": 3440,
+   "tokens_approx": 2268501.5384615385,
+   "supply_share_of_ordinary_tokens": 0.00010612681338857612,
+   "quota": 0.003,
+   "answer_chars": 1141078,
+   "provenance_violations": 0,
+   "core_overlap_blocks": 0
+  },
+  "ctxqa": {
+   "blocks": 342189,
+   "tokens_approx": 106976364.10256411,
+   "supply_share_of_ordinary_tokens": 0.0050046519420924255,
+   "quota": 0.00375,
+   "answer_chars": 51944798,
+   "provenance_violations": 0,
+   "core_overlap_blocks": 65
+  },
+  "langid": {
+   "blocks": 234,
+   "tokens_approx": 13610.25641025641,
+   "supply_share_of_ordinary_tokens": 6.367256612933715e-07,
+   "quota": 0.001,
+   "answer_chars": 7678,
+   "provenance_violations": 0,
+   "core_overlap_blocks": 0
+  },
+  "logic": {
+   "blocks": 5,
+   "tokens_approx": 1152.3076923076924,
+   "supply_share_of_ordinary_tokens": 5.3908159793753056e-08,
+   "quota": 0.0015,
+   "answer_chars": 10,
+   "provenance_violations": 0,
+   "core_overlap_blocks": 0
+  },
+  "mc": {
+   "blocks": 60870,
+   "tokens_approx": 4897761.282051282,
+   "supply_share_of_ordinary_tokens": 0.00022913089931363183,
+   "quota": 0.004,
+   "answer_chars": 1511878,
+   "provenance_violations": 0,
+   "core_overlap_blocks": 0
+  },
+  "repeat": {
+   "blocks": 989577,
+   "tokens_approx": 0.0,
+   "supply_share_of_ordinary_tokens": 0.0,
+   "quota": 0.00125,
+   "answer_chars": 0,
+   "provenance_violations": 0,
+   "core_overlap_blocks": 0
+  },
+  "science_mc": {
+   "blocks": 1206,
+   "tokens_approx": 244296.9230769231,
+   "supply_share_of_ordinary_tokens": 1.1428889743831014e-05,
+   "quota": 0.003,
+   "answer_chars": 28261,
+   "provenance_violations": 0,
+   "core_overlap_blocks": 0
+  },
+  "short": {
+   "blocks": 378466,
+   "tokens_approx": 44827550.51282051,
+   "supply_share_of_ordinary_tokens": 0.0020971575320894286,
+   "quota": 0.0075,
+   "answer_chars": 0,
+   "provenance_violations": 0,
+   "core_overlap_blocks": 141
+  },
+  "worked": {
+   "blocks": 84509,
+   "tokens_approx": 3115854.871794872,
+   "supply_share_of_ordinary_tokens": 0.00014576835982624864,
+   "quota": 0.002,
+   "answer_chars": 1332820,
+   "provenance_violations": 0,
+   "core_overlap_blocks": 0
+  },
+  "yn": {
+   "blocks": 2382338,
+   "tokens_approx": 495247680.51282054,
+   "supply_share_of_ordinary_tokens": 0.023169064371256272,
+   "quota": 0.004,
+   "answer_chars": 8395106,
+   "provenance_violations": 0,
+   "core_overlap_blocks": 300
+  }
+ },
+ "answer_weighting": {
+  "docs": 15171493,
+  "share_of_docs": 0.5124662285224482,
+  "pairs": 27964272,
+  "answer_tokens_approx": 420525061.53846157,
+  "answer_share_of_ordinary_tokens": 0.019673332362550856,
+  "provenance_violations": 0
+ },
+ "tags": {
+  "repeat_phrase_words": {
+   "40": 58410,
+   "50": 58000,
+   "30": 60641,
+   "10": 114299,
+   "20": 77677,
+   "60": 57939,
+   "90": 55022,
+   "0": 392334,
+   "80": 57383,
+   "70": 57872
+  },
+  "cloze_first_weight": {
+   "(12.0, 6.0)": 2337638
+  },
+  "yn": {
+   "yes": 1410577,
+   "no": 971761
+  },
+  "brackets_closers": {
+   "1": 314009,
+   "2": 213610,
+   "3": 51040,
+   "4": 7428,
+   "6": 385,
+   "5": 1161
+  },
+  "mc": {
+   "C": 19071,
+   "B": 19411,
+   "D": 8656,
+   "A": 13145,
+   "E": 587
+  },
+  "science_mc": {
+   "B": 325,
+   "A": 308,
+   "C": 325,
+   "E": 31,
+   "D": 217
+  },
+  "logic": {
+   "B": 1,
+   "A": 1,
+   "D": 3
+  }
+ },
+ "core_overlap_samples": {
+  "ctxqa": [
+   "designed for sensitive skin and contains ingredients like ceramides and hyaluronic acid.\n\n2. Use Sunscreen\n\nProtecting your skin from UV rays is crucial for preventing further skin color changes. Be sure to use a broad-spectrum sunscreen with an SPF of 30 or higher.\n\n3. Avoid Triggers\n\nIf you know w",
+   "21062022\nPost navigation\nThe summer solstice, also known as estival solstice or midsummer, occurs when one of Earth's poles has its maximum tilt toward the Sun.\nIt happens twice yearly. Once in each hemisphere (Northern and Southern). For that hemisphere, the summer solstice is when the Sun reaches ",
+   "How to know that your dealer isn't selling you a 6 month old car\nA vehicle identification number(VIN), also called a chassis number, is a unique code, including a serial number, used by the automotive industry where it will be identified for the individual motorvehicles, towed vehicles, motorcycles,",
+   "of time as compared to Carpenter's PVA glue. Ranging from huge wood projects to be sold to small school projects PVA glue is a truly multipurpose glue. If the pressure is applied while pasting with PVA glue results are much more effective than no pressure applied.\nPolyvinyl acetate\nPVAc emulsions su",
+   "can flow in only one direction, from cathode to plate. A semiconductor diode, the most common type today, is a crystalline piece of semiconductor material with a p–n junction connected to two electrical terminals. Semiconductor diodes were the first semiconductor electronic devices. The discovery of"
+  ],
+  "yn": [
+   "hair . During the dyeing process, coat lighter hair in conditioner to protect it. The conditioner will act as a shield when you rinse the dye itself out, lessening the unwanted contact that the dye has with your hair .\nHow long does hair bleed after dying?\nMost fashion colors will bleed for the firs",
+   "as a shield when you rinse the dye itself out, lessening the unwanted contact that the dye has with your hair .\nHow long does hair bleed after dying?\nMost fashion colors will bleed for the first few washes. What if I dyed my hair red 2 days ago and it's really bad looking on me?\nIs splat really fabr",
+   "compounds. By mass, oxygen is the third-most abundant element in the universe, after hydrogen and helium. Brought to you by Periodic-Tees.com\nA groundbreaking Sulfur design. Sulfur or sulphur is a chemical element with symbol S and atomic number 16. It is abundant, multivalent, and nonmetalic. Under",
+   "the terms \"dove\" and \"pigeon\" are used somewhat interchangeably. Pigeon is a French word that derives from the Latin pipio, for a \"peeping\" chick, while dove is a Germanic word that refers to the bird's diving flight. In ornithological practice, \"dove\" tends to be used for smaller species and \"pigeo",
+   "the truth as gun control has actually been shown to lower crimes rates.\nThe moment the right to bear arms gets taken away, the government has free reign to take away more rights.The second amendment was not just meant for the people to just own firearms. The second amendment was made so that the peo"
+  ],
+  "ctx_ext": [
+   "Anti-Roll Bars\nAn anti-roll bar is a part of many automobile suspensions that helps reduce the body roll of a vehicle during fast cornering or over road irregularities. It connects opposite (left/right) wheels together through short lever arms linked by a torsion spring. A sway bar increases the sus",
+   "The star spangled banner is written by\nOptions :\nElvis Presley\nMark Twain\n?Francis Scott Key\nHerman Melville\nAnswer and Explanation :-\nAnswer: Option\n3\nExplanation:\n\"The Star-Spangled Banner\" is the national anthem of the United States of America. The lyrics come from \"Defence of Fort M'Henry\" a poe",
+   "AVAILABLE Last checked: 19 Minutes ago!\nThe color purple is a 1982 epistolary novel by american author alice walker which won the 1983 pulitzer prize for fiction and the national book award for fiction. There are numerous variations of the color purple a sampling of which are shown below in common e",
+   "The ultimate objective of all agreements under the UNFCCC is to stabilize greenhouse gas concentrations in the atmosphere at a level that will prevent dangerous human interference with the climate system, in a time frame which allows ecosystems to adapt naturally and enables sustainable development.",
+   "is the younger of two epochs into which the Cretaceous Period is divided in the geologic time scale. Rock strata from this epoch form the Upper Cretaceous Series.The Cretaceous is named after creta, the Latin word for the white limestone known as chalk.The chalk of northern France and the white clif"
+  ]
+ },
+ "provenance_violation_samples": {},
+ "samples": {
+  "yn": [
+   [
+    [
+     "it counterclockwise loosens it.\nWhat safety precautions should I take when using an adjustable wrench?\nAlways wear safety goggles when using any type of hand tool, including an adjustable wrench. Make sure the nut or bolt is properly secure",
+     0.0
+    ],
+    [
+     "Yes",
+     8.0
+    ],
+    [
+     ", an adjustable wrench can be used on plumbing fittings, but it's important to choose the right size to avoid damaging the fittings. It's recommended to use a pipe wrench for larger plumbing fittings.",
+     0.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "and humble. He understands the poor and the suffering because He Himself is poor and tried by sorrows . Jesus did not follow an easy way to save humanity; on the contrary, his path was painful and difficult.\" Jesus knows our burdens and our",
+     0.0
+    ],
+    [
+     " Yes",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "feel free to contact us,thanks\nFeature:\n1.The garden kneeling bag takes up very little space and can be hung on a trolley.\n2.Tool storage bag, you can keep your gardening tools neat and easy to carry.\n3.Tool storage bag: used to store garde",
+     0.0
+    ],
+    [
+     " Yes",
+     8.0
+    ],
+    [
+     ", they have many in stock.",
+     0.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "hands-on learning with specimens and live animals in my own classroom, and hopefully, my fellow biology teachers will do the same.\nShare this:\nAlzheimer's link to tau protein; genetic links to educational attainment; Fort McMurray and under",
+     0.0
+    ],
+    [
+     " No",
+     8.0
+    ],
+    [
+     ", the machine does not emit CO2.",
+     0.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "is so important.\nSundbybergs Folkhögskola is a part of Stiftelsen Stockholms Folkhögskola. Södra Stockholms Folkhögskola and Skarpnäcks Folkhögskola are also included in the foundation. Sundbybergs Folkhögskola is not affiliated to any poli",
+     0.0
+    ],
+    [
+     " No",
+     8.0
+    ],
+    [
+     ", Folkuniversitetet is run as a non-profit foundation.",
+     0.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "but grows as levels of AI intelligence and autonomy increase.\nThe AI is programmed to do something beneficial, but it develops a destructive method for achieving its goal: This can happen whenever we fail to fully align the AI's goals with ",
+     0.0
+    ],
+    [
+     " No",
+     8.0
+    ],
+    [
+     ", most researchers agree that it is unlikely.",
+     0.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "broader range of patients seeking dental improvements.\nFor those interested in exploring various dental services, Alliance Dental Care provides information on options available in your area. Visit our Meridian Dentist page for more details.",
+     0.0
+    ],
+    [
+     " No",
+     8.0
+    ],
+    [
+     ", it enhances the overall smile without altering the tooth structure significantly.",
+     0.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "adding a voice to the mix.\nAnd provocation is the funnest voice to hear. You know you go to a comedy show and listen to somebody bomb for half an hour. It's way more fun than being titillated a little bit.\nIt's fun to have both… a little bi",
+     0.0
+    ],
+    [
+     "No",
+     8.0
+    ],
+    [
+     ", she's real tall and thin, she's in her twenties. She plays an accordion and does songs and spoken word. She's in the fugitives and…",
+     0.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "the all-green, winter lawn that tall fescue provided.\nOverseeding Bermudagrass in the fall for a green winter lawn is not possible with St Augustine grass. Even if it could be overseeded, the \"winter brown\" lawn that St. Augustine grass pro",
+     0.0
+    ],
+    [
+     " Yes",
+     8.0
+    ],
+    [
+     ", cherry plums require a pollenizer tree to set fruit.",
+     0.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "deficiency tend to cause fatigue and weakness, so recouping this lack of B12 absorption will make a big difference.\nHealthier Hair: This may not seem significant to some, but getting enough B12 can be of use to the shine and healthiness of ",
+     0.0
+    ],
+    [
+     " Yes",
+     8.0
+    ],
+    [
+     ", it's important to ensure you get enough vitamin B12 in your diet or through supplementation",
+     0.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "You need an increase is these levels compared to others to get Punch at lower total system SPL levels. If you boost all the low frequency frequencies you will end up with what is described as \"Muddy/Bloated/Sloppy\" bass. (50Hz is a key freq",
+     0.0
+    ],
+    [
+     " Yes",
+     8.0
+    ],
+    [
+     ", adding another subwoofer would help increase the punch/slam effect by moving more air.",
+     0.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "it may strengthen the path from muscle to brain, so that people can re-learn the ability to initiate movements and activate their muscles again. Of course, the functional effects differ per injury, as the problem may sometimes concern the n",
+     0.0
+    ],
+    [
+     " No",
+     8.0
+    ],
+    [
+     ", it appears to be a safe medical method without known negative side effects.",
+     0.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ]
+  ],
+  "worked": [
+   [
+    [
+     "x 10-34 =",
+     0.0
+    ],
+    [
+     " 10",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     ">>> ttf = ImageFont.truetype(font_str, 54)\n",
+     0.0
+    ],
+    [
+     "The first two statements import the proper objects from Pillow, as well as matplotlib's font manager. I then create a one-band image of size (250, 100), followed by the instantiation of an ImageDraw object attached to the image. Next, I use",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "example the 3210 4T has a Kv of 339 RPM/V. We have a 50V power supply to use and would expect to get about 17,000 RPM (339 x 50 =",
+     0.0
+    ],
+    [
+     " 16,950",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "on conversion rates. All you need to do to claim your discount is send an email to [email protected] mentioning 1+1+1=",
+     0.0
+    ],
+    [
+     "1",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "will be a total of 25 connections from each node in the input layer to nodes in the hidden layer. This makes a total of 4 x 25 =",
+     0.0
+    ],
+    [
+     " 100",
+     8.0
+    ],
+    [
+     " connections between 7\n\nthe input layer and the hidden layer. In addition there will be a total of 3 connections from each node in the hidden layer to nodes in the output layer. This makes a total of 25 x 3 =",
+     0.0
+    ],
+    [
+     " 75",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "Rectangular arrays can be used to model multiplication. For example, the array below can represent the equations 6 × 5 =",
+     0.0
+    ],
+    [
+     " 30",
+     8.0
+    ],
+    [
+     " and 5 × 6 =",
+     0.0
+    ],
+    [
+     " 30",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "In this way, children learn that any multiplication fact can be used to generate an equivalent division fact; e.g. 6 × 5 =",
+     0.0
+    ],
+    [
+     " 30",
+     8.0
+    ],
+    [
+     " can be used to generate the fact 30 ÷ 5 =",
+     0.0
+    ],
+    [
+     " 6",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "Inverse operations may often be used to check answers. For example, to check the calculation 138 ÷ 6 =",
+     0.0
+    ],
+    [
+     " 23",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "molecule with a bond angle of 98 degrees and there exists a difference between fluorine and sulfur atoms of around 3.98-2.58 =",
+     0.0
+    ],
+    [
+     " 1.4",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "If our cars are roughly 1/64 scale, then 1440/64 =",
+     0.0
+    ],
+    [
+     " 22.5",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "dioxide are produced when 1 mole of carbon is burned in pure oxygen? Answer: 44 g (since the molecular weight of CO2 is 12 + 2*16 =",
+     0.0
+    ],
+    [
+     " 44",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "0.28 x 10,000 =",
+     0.0
+    ],
+    [
+     " 2,800",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ]
+  ],
+  "ctxqa": [
+   [
+    [
+     "and respect between people is especially important to us. Here, you gain knowledge to use for further studies and working life. You become aware of your own strengths and abilities so you can better yourself. Our basic idea is based on each",
+     0.0
+    ],
+    [
+     " No, Folkuniversitetet is run as a non-profit foundation.",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "to be covered in this talk include:\nIntroduction to Artificial Neural Networks (ANNs), what is an ANN and why ANN? A brief history of ANN, biological neural networks versus artificial neural networks, and principles of ANNs\nMachine learning",
+     0.0
+    ],
+    [
+     " Doctorate (PhD, as indicated by the title \"Dr.\")",
+     8.0
+    ],
+    [
+     "\n\nQuestion: In which decade did the development of ANNs begin?\nAnswer:",
+     0.0
+    ],
+    [
+     " 1940s",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "cherry plums will set a few fruit by themselves but set many more fruit if a pollenizer tree is close by. Fruit set without a pollenizer can depend on the climate as well. Late frosts after flowering can cause any fruit that might set, to f",
+     0.0
+    ],
+    [
+     " St. Augustine grass, grown in Arizona, does very well here and was offered for sale during the late 1980's and early 1990's. It never became popular. People in southern Nevada preferred the all-green, winter lawn that tall fescue provided.",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "(Figure 1), I am also using other 'new technologies' in the project: drones (Figure 2; Video 1) and GoPros (Video 2).\nVideo 1: Drone flights performed in Newport, OR, during fieldwork in 2016.\n* Taken under NOAA/NMFS permit #16111 to John C",
+     0.0
+    ],
+    [
+     " Drones and GoPros",
+     8.0
+    ],
+    [
+     "\n\nQuestion: Which two hormones related to reproduction are mentioned in the text?\nAnswer:",
+     0.0
+    ],
+    [
+     " Progesterone and testosterone",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "How many cubic yards are in a tri axle dump truck? Tri axle dump trucks are generally larger so they can usually carry between 10-19 cubic yards of loose materials. You can spot a Tri Axle because they have 2 sets of wheels in the back to h",
+     0.0
+    ],
+    [
+     " 2 sets",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "that is an issue of the image of migratory species. In his article \"Animal Migration: A Migratory Phenomenon,\" Princeton Professor David Wilcove explains that migratory species, like the monarch butterfly, may be on the decline but are not ",
+     0.0
+    ],
+    [
+     " The Democratic Republic of Congo and Rwanda",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "As a member of the Squad, Norm would have access to a larger audience and could collaborate with other members on content.\nWill Norm's non-membership affect his popularity?\nDespite not being a member of the Googan Squad, Norm's popularity a",
+     0.0
+    ],
+    [
+     " No, Fishing With Norm is not an official member of the Googan Squad. However, he has collaborated with members of the group on several occasions and has expressed interest in joining in the future.",
+     8.0
+    ],
+    [
+     "\nQ: Has Norm ever fished with members of the Googan Squad?\nA:",
+     0.0
+    ],
+    [
+     " Yes, Norm has fished with members of the Googan Squad, including Jon B and Justin Rackley. They have filmed several videos together, including collaborations on each other's channels.",
+     8.0
+    ],
+    [
+     "\nQ: What is Fishing With Norm's relationship with the Googan Squad?\nA:",
+     0.0
+    ],
+    [
+     " Fishing With Norm has a friendly relationship with the members of the Googan Squad. They have collaborated on multiple videos and have shown support for each other's channels and content.",
+     8.0
+    ],
+    [
+     "\nQ: How has collaborating with the Googan Squad impacted Fishing With Norm's channel?\nA:",
+     0.0
+    ],
+    [
+     " Collaborating with members of the Googan Squad has brought more attention to Fishing With Norm's channel and has helped to expand his audience. Additionally, it has provided opportunities for him to create unique and entertaining content w",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "types of BSTs include micropaving, slurry seals and Novachip. These are laid down using specialized and proprietary equipment. They are most often used in urban areas where the roughness and loose stone associated with chip seals is conside",
+     0.0
+    ],
+    [
+     " 50 to 100 millimeters (2 to 4 inches)",
+     8.0
+    ],
+    [
+     "\n\nQuestion: Approximately how many kilometers of TMS highways are maintained by the mentioned agency?\nAnswer:",
+     0.0
+    ],
+    [
+     " 6,102 kilometers (3,792 miles)",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "How many eggs does a chicken lay per year?\nThe number of eggs a chicken lays per year depends on the chicken's breed, the nutrition it is provided, and the management of its flock. A hen in a commercial egg production operation lays about 3",
+     0.0
+    ],
+    [
+     " Yes.",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "way humans and dogs do. When it comes to nutrition, they are very strict, and owners must always take that into consideration. Thais eat almost exclusively fats and proteins in contrast to to omnivores like humans who also need fruits and v",
+     0.0
+    ],
+    [
+     " Feeding them a diet that consists almost exclusively of fats and proteins.",
+     8.0
+    ],
+    [
+     "\n\nQuestion: What is the primary reason a Thai might reject the food offered to them?\nAnswer:",
+     0.0
+    ],
+    [
+     " The food offered is not meat or formulated from meat products.",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "in common with the weak electrolyte.\nCH3COOH(aq) + H2O(l)\nNote: this is merely an application of Le\nChâtelier's principle.\nThe Common-Ion Effect\nCommon-ion effect\nHA (aq) + H2O (l)\nA- (aq) + H3O+ (aq)\nHaving a common ion (the conjugate base",
+     0.0
+    ],
+    [
+     " The fluoride ion concentration is not provided in the text, but it can be calculated using the common-ion effect principle.",
+     8.0
+    ],
+    [
+     "\n\nQuestion: What is the initial pH of a 0.10 M lactic acid solution?\nAnswer:",
+     0.0
+    ],
+    [
+     " 2.43.",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "The fertile queen is physically the largest; her role is to mate and lay eggs. Each hive has a single queen. The worker bees are sterile females who build the brood chambers, tend the eggs, determine what to feed the larvae, do the housekee",
+     0.0
+    ],
+    [
+     " About 1/10 of a teaspoon.",
+     8.0
+    ],
+    [
+     "\nQ: How many flowers must be visited to produce a pound of honey?\nA:",
+     0.0
+    ],
+    [
+     " 2 million. That's right; 2,000,000.",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ]
+  ],
+  "ctx_ext": [
+   [
+    [
+     "How many cubic yards are in a tri axle dump truck? Tri axle dump trucks are generally larger so they can usually carry between 10-19 cubic yards of loose materials. You can spot a Tri Axle because they have 2 sets of wheels in the back to h",
+     0.0
+    ],
+    [
+     " 2 sets",
+     [
+      12.0,
+      6.0
+     ]
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "improving transboundary collaboration and law enforcement, conservation research, participation and support of local people, recruitment and training of rangers, and improving community livelihoods.\n'This plan is a roadmap to the future of ",
+     0.0
+    ],
+    [
+     " The critically endangered Cross River gorilla, drill, Preuss's monkey, and Preuss's red colobus",
+     [
+      12.0,
+      6.0
+     ]
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "*Francis Jennings, The Invasion of America: Indians, Colonialism, and the Cant of Conquest. New York: WW Norton, 1976, p. 15. Quoted by Roxanne Dunbar-Ortiz, An Indigenous Peoples' History of the United States. Boston: Beacon Press, 2014, p",
+     0.0
+    ],
+    [
+     " Roxanne Dunbar-Ortiz",
+     [
+      12.0,
+      6.0
+     ]
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "We need two types of cells divisions for different purposes. Mitosis helps in repairing and replacing old, damaged, dead cells. Meiosis is needed for the continuation of race and also for maintenance of same number of chromosomes from one g",
+     0.0
+    ],
+    [
+     " Binary fission",
+     [
+      12.0,
+      6.0
+     ]
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "Arguments made in a court fight over the Basic Education Program are likely to be taken into consideration as a new formula takes form. Metro Nashville Public Schools and Shelby County Schools filed suit against the state, claiming the BEP ",
+     0.0
+    ],
+    [
+     " The Tennessee Supreme Court",
+     [
+      12.0,
+      6.0
+     ]
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "Explore Temptalia\nRealness is a muted, medium-dark brown with warm, rusty undertones and a matte finish. It had a slightly powdery texture, so there was some excess product that was kicked up in the pan, but I didn't notice any issues with ",
+     0.0
+    ],
+    [
+     " A matte finish",
+     [
+      12.0,
+      6.0
+     ]
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "or arrhythmia.\nThrough Cape Cod Healthcare's Heart and Vascular Institute, you have access to highly skilled cardiologists who specialize in electrophysiology (EP) and are trained in the latest advances for diagnosing and treating heart arr",
+     0.0
+    ],
+    [
+     " To disable the abnormal heart tissue that causes arrhythmias.",
+     [
+      12.0,
+      6.0
+     ]
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "apple.\nGalileo's tests showed no difference as the the difference in mass of any two objects he tested would be insignificant compared to the mass of the earth.\nThere would not be any difference even if the masses he used were greater than ",
+     0.0
+    ],
+    [
+     " A feather would fall at the same rate as a bowling ball.",
+     [
+      12.0,
+      6.0
+     ]
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "Gutiérrez-Hubbell House Backyard Composting Series\nPhoto courtesy of Michael Reed\nHome composting is a straightforward way to recycle kitchen and yard leftovers into an excellent desert garden soil amendment. Join us for a series of mostly ",
+     0.0
+    ],
+    [
+     " A variety of home composting methods",
+     [
+      12.0,
+      6.0
+     ]
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "dishes and warm, inviting atmosphere. The restaurant is easily accessible and can be contacted at (870) 962-3337. Abes Ole Feed House is open for business on Thursdays from 5:00 pm to 8:30 pm, and on Fridays and Saturdays from 5:00 pm to 9:",
+     0.0
+    ],
+    [
+     " Abes Ole Feed House",
+     [
+      12.0,
+      6.0
+     ]
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "please report your sighting to the Ohio Division of Wildlife.\nEvery year, the ODW conducts a turkey and grouse brood survey to estimate population growth. The brood survey relies on the public to report observations of all wild turkeys and ",
+     0.0
+    ],
+    [
+     " ODW's Forest Species Overview webpage.",
+     [
+      12.0,
+      6.0
+     ]
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "Mar 22, Peach Pruning Demonstration at the North Ogden, Utah Peach Orchard.\nBruce Liston the farm manager demonstrates how to prune the Peach Trees in their proper. Sep 17, Prune your peach tree annually in the very early spring or late win",
+     0.0
+    ],
+    [
+     " Three",
+     [
+      12.0,
+      6.0
+     ]
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ]
+  ],
+  "short": [
+   [
+    [
+     "I mean sure the photoshopped version is more accurate to the one in the movie but it is literally never okay to deface someone's art because you don't agree with how they portrayed a character. Here, people, gaze upon the original artists work which they probably have spent hours on…\n\nI'm glad you w",
+     1.0
+    ]
+   ],
+   [
+    [
+     "Q: True or false; Capillaries consist of a single layer of endothelial cells resting on a basal lamina.\nA: True.\nQ: What is a pericyte?\nA: A pericyte is a mesenchymal-like cell found outside the endothelial layer of capillaries and post-capillary venules. After tissue injury they can proliferate and",
+     1.0
+    ]
+   ],
+   [
+    [
+     "Hunter Island\nA downloadable game for Windows, macOS, and Linux\nThis is a simple game were the terrain and mountains are made procedurally and the trees are randomly placed. You need to hunt as many tigers as you can. It is a very basic prototype. The crosshair for aiming will be improved later. Wil",
+     1.0
+    ]
+   ],
+   [
+    [
+     "The BlueTube DP v2 from PreSonus is a two-channel microphone/instrument preamplifier with \"Dual Path\" technology that delivers the best of both worlds. It offers a solid state preamplifier stage and a tube preamplifier stage in each channel, delivering either fat, warm tube tone, or solid state tran",
+     1.0
+    ]
+   ],
+   [
+    [
+     "Willie B.\nThis much-loved local celebrity charmed the citizens of Atlanta, GA for the 39 years he lived at the zoo. Confined alone to an indoor cage for 27 years before an outside group enclosure was built, he became a symbol of the need for zoos to provide more natural environments that took the an",
+     1.0
+    ]
+   ],
+   [
+    [
+     "1. In a mortar pound garlic, sugar, chili peppers. Add shallot and eggplants and hit them softly till the eggplants crack.\n2. Add fish sauce, shrimp paste and lime juice. Mix it well. Garnish it with coriander leaves.\n3. Serve this sauce with Cha-om omelet or soft boiled vegetables. Cucumber and lon",
+     1.0
+    ]
+   ],
+   [
+    [
+     "Recipe Objective - What is Supervised Dataset in PyBrain?\n\nDatasets are data that is available for testing, validation, and networking training. SupervisedDataSet consists of input and target fields. It is the simplest form of data set and is used primarily for supervised learning tasks.\n\nLet's try ",
+     1.0
+    ]
+   ],
+   [
+    [
+     "What Is Dexos Oil\nDexos is a specification GM has setup starting with most 2011 vehicles. To meet it, most brands will be semi-synthetic or full synthetic. To use the Dexos label on an oil product, the manufacture has to pay GM a license fee of $1000 and $.36 per gallon. A lot of brands would be abl",
+     1.0
+    ]
+   ],
+   [
+    [
+     "1 Approved Answer\n\npreparation of Soap :- Soaps are sodium or potassium salts of long chain fatty acids.So,when triglycerides in fat/oil react with aqueous NaOH or KOH, then they are converted into soap and glycerol and this is called alkaline hydrolysis of esters.Also,this reaction leads to the for",
+     1.0
+    ]
+   ],
+   [
+    [
+     "Deterministic Finite Automaton (DFA)\n\nIn DFA, for each input symbol, one can determine the state to which the machine will move. Hence, it is called Deterministic Automaton. As it has a finite number of states, the machine is called Deterministic Finite Machine or Deterministic Finite Automaton.",
+     1.0
+    ]
+   ],
+   [
+    [
+     "Dating in the modern world is a lot more intricate than what it used to be. Back in the day (way back in the day), men courted women, and when the man felt ready, he would ask her parent's permission for her hand in marriage, in which he would then propose. Sure, we...",
+     1.0
+    ]
+   ],
+   [
+    [
+     "A car database is a valuable tool for many businesses. For example, automotive companies often face great difficulties for managing and grating loans and calculating premiums, interest rates, etc.\nThe Vehicle List emerged in the year 2009, and is comprised of highly researched and compiled informati",
+     1.0
+    ]
+   ]
+  ],
+  "mc": [
+   [
+    [
+     "Question: Which of the following is NOT a common betting pattern to watch for in poker?\nA) Continuation betting\nB) Check-raising\nC) Value trading\nAnswer:",
+     0.0
+    ],
+    [
+     " C) Value trading (as it's a strategy, not a common betting pattern)",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "Question: Which medium is the tutorial adaptable to? (Choose one)\nA) Watercolor\nB) Pencil\nC) Both\nD) Neither\nAnswer:",
+     0.0
+    ],
+    [
+     " C) Both",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "Question: Which of the following can be analyzed using FTIR in forensic science? (Multiple Choice)\nA) Blood samples\nB) Illicit tablets\nC) DNA evidence\nD) Hair samples\nAnswer:",
+     0.0
+    ],
+    [
+     " B) Illicit tablets",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "Question: Which of the following is NOT a reason why employers like mathematics as an academic discipline?\nA) It improves problem-solving skills\nB) It enhances communication skills\nC) It guarantees high-paying jobs\nAnswer:",
+     0.0
+    ],
+    [
+     " C) It guarantees high-paying jobs",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "Question: What are the minimum qualifications for the position? (Choose the correct option)\nA) A Bachelor's Degree in Psychology\nB) A Qualified Mental Health Staff designation or an Associate's Degree in a Human Services field with three ye",
+     0.0
+    ],
+    [
+     " B",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "Question: Which of the following is NOT a sign of pests feeding on leaves?\nA) Small holes\nB) Brown patches\nC) Tiny black specks of waste\nD) A healthy green color\nAnswer:",
+     0.0
+    ],
+    [
+     " D) A healthy green color",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "Question: Which of the following is NOT mentioned in the text as a reason for the free upgrade to Windows 10 for the user dr_andus?\nA) The user's device is old\nB) The user is unsure about the cost of a Windows 10 license\nC) The user has alr",
+     0.0
+    ],
+    [
+     " C) The user has already received two no-charge upgrades (This is mentioned as something the user is glad about, but not as a reason for their concern about the free upgrade.)",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "Question: What are some of the room types that Lovesac offers furniture solutions for? (Select all that apply)\nA) Bedroom\nB) Kitchen\nC) Sports Room\nD) Home Office\nE) Wet Bar\nAnswer:",
+     0.0
+    ],
+    [
+     " C, D, E",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "Question: Which of the following is NOT a factor affecting the time-complexity of inserting elements into an RB-tree?\nA) The initial state of the tree (empty or non-empty)\nB) The number of elements being inserted\nC) The height of the tree\nD",
+     0.0
+    ],
+    [
+     " D) The color of the nodes. The color of nodes in an RB-tree affects the balance of the tree, but not the time-complexity of insertion.",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "Question: What are the three purposes of the mine entry in coal mining? (Select all that apply)\nA) To provide ventilation\nB) To allow workers and equipment into the mine\nC) To transport coal out\nD) To support the roof\nAnswer:",
+     0.0
+    ],
+    [
+     " A, B, and C",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "Question: Which of the following is NOT a benefit of the second algorithm?\nA) Reduces design iterations for industrial designers\nB) Computes the exact volume of an object\nC) Allows for collision-free movement in a virtual environment\nD) Pro",
+     0.0
+    ],
+    [
+     " B) Computes the exact volume of an object",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "Question: What can a professional air duct cleaning remove from your home's duct network? (Multiple Choice)\nA) Contaminants\nB) Fresh air\nC) Heat\nD) Cold air\nAnswer:",
+     0.0
+    ],
+    [
+     " A) Contaminants",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ]
+  ],
+  "ctx_later": [
+   [
+    [
+     "golovin's red lacoste knickers… wait, she wore a dress, too.\n\nBy now you've heard of Tatiana Golovin's red Lacoste \"knickers\", a part of her uniform for this year's Wimbledon. The hot pants, embroidered with a crocodile logo on the right le",
+     0.0
+    ],
+    [
+     " No, I think I was fine, no problem.",
+     [
+      12.0,
+      6.0
+     ]
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "A: While kimchi is generally safe to eat during pregnancy, some women may experience bloating or gas due to the probiotics in the food. Additionally, kimchi may contain high levels of sodium, which can harm women with high blood pressure or",
+     0.0
+    ],
+    [
+     " Pregnant women should talk to their doctor before taking any probiotic supplements. While eating fermented foods like kimchi can provide beneficial probiotics, supplements may not be necessary and can be harmful if not taken properly",
+     [
+      12.0,
+      6.0
+     ]
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "field.\nHe excels at finding space, creating opportunities for teammates, and contributing with goals and assists.\nHis composure under pressure and ability to make decisive plays have made him one of the most exciting midfield talents in wor",
+     0.0
+    ],
+    [
+     " Ødegaard wears the number 8 jersey for Arsenal.",
+     [
+      12.0,
+      6.0
+     ]
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "Grilling Area: Set up a designated grilling area away from highly flammable items and make sure it's well-ventilated. Keep children and pets at a safe distance to avoid any accidents.\nTemperature Control: Ensure meats are cooked to the corr",
+     0.0
+    ],
+    [
+     " Absolutely! The will include a variety of mouthwatering recipes for grilling enthusiasts to try out. These recipes will cater to different tastes and dietary preferences while utilizing the unique features of Elementi grills.",
+     [
+      12.0,
+      6.0
+     ]
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "wires carry the electrical current to and from the plug.\n\nConnection Points: Indicated by dots or intersecting lines, these points represent where the wires are connected.\n\nComponents: Various symbols represent different components such as ",
+     0.0
+    ],
+    [
+     " Wiring plug diagrams can be helpful in troubleshooting faulty plugs. However, if you are not confident in your abilities, it is advisable to consult a professional.",
+     [
+      12.0,
+      6.0
+     ]
+    ],
+    [
+     "\n\nQ: Are there any specific tools required for working with wiring plug diagrams?\n\nA:",
+     0.0
+    ],
+    [
+     " Basic tools such as wire strippers, electrical tape, and pliers may be necessary when working with wiring plug diagrams. Refer to the diagram and manufacturer's guidelines for any specialized tools.",
+     [
+      12.0,
+      6.0
+     ]
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "and joy for the health and well-being of body, expecting to give down-to-earth happiness for your life.\nMilestone\n1.In 2020, the first pair of independent cylinder air insoles made from leather were invented.\n【Leather Edition】\n【Bamboo Charc",
+     0.0
+    ],
+    [
+     " Around forty minutes, but no more than an hour.",
+     [
+      12.0,
+      6.0
+     ]
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "When it comes to the estimated battery life of a 10000 mAh power bank, it can vary based on several factors, including the brand, device being charged, and charging speed. Here is a table comparing the estimated number of charges a 10000 mA",
+     0.0
+    ],
+    [
+     " The battery life of a 10000 mAh power bank depends on usage and how often you charge it. With proper care, it can last for years.",
+     [
+      12.0,
+      6.0
+     ]
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "The art of fishing using pool noodles offers a creative and innovative approach to the traditional sport. By repurposing everyday materials, anglers can enjoy a cost-effective and accessible fishing method in various environments. The versa",
+     0.0
+    ],
+    [
+     " Always ensure the noodle is securely attached to your line and avoid casting near others to prevent accidents.",
+     [
+      12.0,
+      6.0
+     ]
+    ],
+    [
+     "\nQ: Can pool noodle fishing techniques be used in fresh and saltwater environments?\nA:",
+     0.0
+    ],
+    [
+     " Yes, the buoyancy provided by water noodles makes them suitable for use in both freshwater and saltwater fishing.",
+     [
+      12.0,
+      6.0
+     ]
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "China\n\nCertification: ISO9001\n\nMinimum Order Quantity: 1ton\n\nPrice: USD400-600\n\nPackaging Details: BUNDLES\n\nDelivery Time: 7-10DAYS\n\nPayment Terms: T/T,L/C...\n\nSupply Ability: 3000000tons\n\nMaterial: Q235, 20#, Q345 A53B, A106B, API 5L B,X42",
+     0.0
+    ],
+    [
+     " The packaging details of the seamless steel pipes is BUNDLES.",
+     [
+      12.0,
+      6.0
+     ]
+    ],
+    [
+     "\n\nQ: How long is the delivery time of the seamless steel pipes?\nA:",
+     0.0
+    ],
+    [
+     " The delivery time of the seamless steel pipes is 7-10DAYS.",
+     [
+      12.0,
+      6.0
+     ]
+    ],
+    [
+     "\n\nQ: What are the payment terms of the seamless steel pipes?\nA:",
+     0.0
+    ],
+    [
+     " The payment terms of the seamless steel pipes are T/T,L/C...",
+     [
+      12.0,
+      6.0
+     ]
+    ],
+    [
+     "\n\nQ: What is the supply ability of the seamless steel pipes?\nA:",
+     0.0
+    ],
+    [
+     " The supply ability of the seamless steel pipes is 3000000tons.",
+     [
+      12.0,
+      6.0
+     ]
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "Overall, the representation of purple in Lenten icons and artwork serves as a powerful reminder of the themes and symbolism of the season, including penance, sacrifice, and spiritual transformation. Whether symbolized through the number 10 ",
+     0.0
+    ],
+    [
+     " The significance of purple during lent lies in its ability to evoke feelings of solemnity, humility, and reverence, reminding us of the sacrifices and hardships that Christ endured.",
+     [
+      12.0,
+      6.0
+     ]
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "consider upgrading your propellers. While the stock propellers that come with your drone are sufficient for general flying, upgrading to higher-quality propellers can enhance your drone's stability, maneuverability, and overall performance.",
+     0.0
+    ],
+    [
+     " Upgrading the camera on a budget drone can be challenging, as the options are limited. However, some manufacturers offer compatible camera upgrades specifically designed for their drone models. Research and consult with experts to determin",
+     [
+      12.0,
+      6.0
+     ]
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "largest display of bonsai trees ever held, boasting an astonishing 2649 trees, took place in India, showcasing the diversity and beauty of these miniature landscapes. The attention to detail and the dedication of bonsai enthusiasts were on ",
+     0.0
+    ],
+    [
+     " No, bonsai trees are not genetically dwarfed – they are carefully shaped through cutting and stress techniques.",
+     [
+      12.0,
+      6.0
+     ]
+    ],
+    [
+     "\n\nQ: How high was a bonsai pine tree shot into the stratosphere?\n\nA:",
+     0.0
+    ],
+    [
+     " A 50-year-old bonsai pine tree was shot 30,000 meters into the stratosphere.",
+     [
+      12.0,
+      6.0
+     ]
+    ],
+    [
+     "\n\nQ: How long do bonsai trees live?\n\nA:",
+     0.0
+    ],
+    [
+     " Bonsai trees can live for a very long time",
+     [
+      12.0,
+      6.0
+     ]
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ]
+  ],
+  "science_mc": [
+   [
+    [
+     "Question: What is the main reason why non-renewable energy resources will eventually run out? Answer: They are finite and cannot be replenished.\n\nQuestion: Which of the following is NOT a disadvantage of using solar energy? (Choose one)\nA) ",
+     0.0
+    ],
+    [
+     " B",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "Question: What is one of the advantages of using solar energy? (Choose the best answer)\nA) It increases water usage\nB) It reduces greenhouse gas emissions\nC) It causes air pollution\nAnswer:",
+     0.0
+    ],
+    [
+     " B) It reduces greenhouse gas emissions",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "Question: What are two key roles of photosynthesis on Earth? (Choose two from the following options)\nA) Regulating global temperature\nB) Providing food for organisms\nC) Maintaining atmospheric oxygen levels\nD) Creating fossil fuels\nAnswer:",
+     0.0
+    ],
+    [
+     " B and C",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "Question: Which of the following factors control water movement in cells? (Select all that apply)\nA) Solute potential\nB) Pressure potential\nC) Matrix potential\nD) Gravity\nAnswer:",
+     0.0
+    ],
+    [
+     " A, B, C",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "Question: Which of the following is a group of people we will learn about who shaped the evolution of these cultures? (Choose one)\nA) Animals\nB) Plants\nC) Historical and Legendary characters\nAnswer:",
+     0.0
+    ],
+    [
+     " C) Historical and Legendary characters",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "Question: Which of the following factors does NOT influence watering frequency for zinnia plants?\nA) Sun exposure\nB) Water quality\nC) Plant size\nAnswer:",
+     0.0
+    ],
+    [
+     " C) Plant size",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "Question: Which of the following is a common tomato pest?\nA) Ladybugs\nB) Bees\nC) Aphids\nD) Butterflies\nAnswer: C) Aphids\n\nQuestion: Which of the following is NOT a benefit of using organic spray applications on tomato plants?\nA) Enhances pl",
+     0.0
+    ],
+    [
+     " C) Kills beneficial insects",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "B. Succulent plants\nC. Grass and shrubs\nD. Water-dependent species\nAnswer: D\nWhat adaptation do ephemeral annuals exhibit in the desert ecosystem?\nA. Water storage\nB. Rapid growth during rains\nC. Succulent stems\nD. No adaptations\nAnswer:",
+     0.0
+    ],
+    [
+     " B",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "B. Succulent plants\nC. Grass and shrubs\nD. Water-dependent species\nAnswer: D\nWhat adaptation do ephemeral annuals exhibit in the desert ecosystem?\nA. Water storage\nB. Rapid growth during rains\nC. Succulent stems\nD. No adaptations\nAnswer: B\n",
+     0.0
+    ],
+    [
+     " A",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "B. Succulent plants\nC. Grass and shrubs\nD. Water-dependent species\nAnswer: D\nWhat adaptation do ephemeral annuals exhibit in the desert ecosystem?\nA. Water storage\nB. Rapid growth during rains\nC. Succulent stems\nD. No adaptations\nAnswer: B\n",
+     0.0
+    ],
+    [
+     " C",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "B. Succulent plants\nC. Grass and shrubs\nD. Water-dependent species\nAnswer: D\nWhat adaptation do ephemeral annuals exhibit in the desert ecosystem?\nA. Water storage\nB. Rapid growth during rains\nC. Succulent stems\nD. No adaptations\nAnswer: B\n",
+     0.0
+    ],
+    [
+     " C",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "B. Succulent plants\nC. Grass and shrubs\nD. Water-dependent species\nAnswer: D\nWhat adaptation do ephemeral annuals exhibit in the desert ecosystem?\nA. Water storage\nB. Rapid growth during rains\nC. Succulent stems\nD. No adaptations\nAnswer: B\n",
+     0.0
+    ],
+    [
+     " C",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ]
+  ],
+  "langid": [
+   [
+    [
+     "Orenjiraffi\nTongue:",
+     0.0
+    ],
+    [
+     " Japanese",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "Reloj Anaranjado\nTongue:",
+     0.0
+    ],
+    [
+     " Spanish",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "Hoplostete orange\nTongue:",
+     0.0
+    ],
+    [
+     " French",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "Kaiserbarsch\nTongue:",
+     0.0
+    ],
+    [
+     " German",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "Okun Hoplostethus\nTongue:",
+     0.0
+    ],
+    [
+     " Russian",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "Raichō or ライチョウ\nTongue:",
+     0.0
+    ],
+    [
+     " Japanese",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "Tundrinė žvyrė\nTongue:",
+     0.0
+    ],
+    [
+     " Lithuanian",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "Lagópodo Alpino\nTongue:",
+     0.0
+    ],
+    [
+     " Spanish",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "Тундряная куропатка\nTongue:",
+     0.0
+    ],
+    [
+     " Russian",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "Indian Pennywort, Gotu Kola\nTongue:",
+     0.0
+    ],
+    [
+     " English",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "Thulkuri\nTongue:",
+     0.0
+    ],
+    [
+     " Bengali",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "Brahmi, Gotu Kola, Bengsag\nTongue:",
+     0.0
+    ],
+    [
+     " Hindi",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "金剛般若波羅蜜多經, jīngāng bōrěbōluómìduō jīng, shortened to 金剛經, jīngāng jīng\nTongue:",
+     0.0
+    ],
+    [
+     " Chinese",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "金剛般若波羅蜜多経, kongou hannyaharamita kyou, shortened to 金剛経, kongou kyou\nTongue:",
+     0.0
+    ],
+    [
+     " Japanese",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "금강반야바라밀경, geumgang banyabaramil gyeong, shortened to 금강경, geumgang gyeong\nTongue:",
+     0.0
+    ],
+    [
+     " Korean",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "ah-deh-LAY-neh\nTongue:",
+     0.0
+    ],
+    [
+     " Italian",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "ah-deh-LAH-nee\nTongue:",
+     0.0
+    ],
+    [
+     " Spanish",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "ah-deh-LAYN\nTongue:",
+     0.0
+    ],
+    [
+     " French",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "etäpesäke, metastaasi\nTongue:",
+     0.0
+    ],
+    [
+     " Finnish",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "uitzaaiing\nTongue:",
+     0.0
+    ],
+    [
+     " Dutch",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "métastase\nTongue:",
+     0.0
+    ],
+    [
+     " French",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "metastase\nTongue:",
+     0.0
+    ],
+    [
+     " Danish",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "Metastase\nTongue:",
+     0.0
+    ],
+    [
+     " German",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "metastáza\nTongue:",
+     0.0
+    ],
+    [
+     " Slovak",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "metastazė\nTongue:",
+     0.0
+    ],
+    [
+     " Lithuanian",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "przerzuty nowotworowe\nTongue:",
+     0.0
+    ],
+    [
+     " Polish",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "転移 (医学)\nTongue:",
+     0.0
+    ],
+    [
+     " Japanese",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "метастаз\nTongue:",
+     0.0
+    ],
+    [
+     " Russian",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "metástase\nTongue:",
+     0.0
+    ],
+    [
+     " Portuguese",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "metastasi\nTongue:",
+     0.0
+    ],
+    [
+     " Italian",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "metástasis\nTongue:",
+     0.0
+    ],
+    [
+     " Spanish",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "Bronsfärgad hundtandslilja\nTongue:",
+     0.0
+    ],
+    [
+     " Swedish",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "Érythrone d’Amérique, Ail douce, Ail doux\nTongue:",
+     0.0
+    ],
+    [
+     " French",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "Ostamerikanischer Hundszahn\nTongue:",
+     0.0
+    ],
+    [
+     " German",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "Kandık amerikanskiy (Кандык американский)\nTongue:",
+     0.0
+    ],
+    [
+     " Russian",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "Dogtooth violet, Eastern trout-lily, Yellow dogtooth violet, yellow adder’s tongue\nTongue:",
+     0.0
+    ],
+    [
+     " English",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "Coeden geirios Oemler\nTongue:",
+     0.0
+    ],
+    [
+     " Welsh",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "Emleriya (Эмлерия), emleriya vishnepodobnaya (эмлерия вишнеподобная)\nTongue:",
+     0.0
+    ],
+    [
+     " Russian",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "Baya de oso, ciruelo indio\nTongue:",
+     0.0
+    ],
+    [
+     " Spanish",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "Indian plum, Osoberry\nTongue:",
+     0.0
+    ],
+    [
+     " English",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "Oemléria faux-prunier, Coeden Geirios Oemler\nTongue:",
+     0.0
+    ],
+    [
+     " French",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "– Feuerkehlelfe\nTongue:",
+     0.0
+    ],
+    [
+     " German",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "– Пламенный колибри\nTongue:",
+     0.0
+    ],
+    [
+     " Russian",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "– Colibrí Ardiente\nTongue:",
+     0.0
+    ],
+    [
+     " Spanish",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "– パナマノドジロフトオハチドリ\nTongue:",
+     0.0
+    ],
+    [
+     " Japanese",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "– Gloeikeelkolibrie\nTongue:",
+     0.0
+    ],
+    [
+     " Dutch",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "– Colibri ardent\nTongue:",
+     0.0
+    ],
+    [
+     " French",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "– Colibrì golalucente\nTongue:",
+     0.0
+    ],
+    [
+     " Italian",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "– glödhakekolibri\nTongue:",
+     0.0
+    ],
+    [
+     " Swedish",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "Alcaudón pardo\nTongue:",
+     0.0
+    ],
+    [
+     " Spanish",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "Pie-grièche brune\nTongue:",
+     0.0
+    ],
+    [
+     " French",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "Braunwürger\nTongue:",
+     0.0
+    ],
+    [
+     " German",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "dizalica.\nTongue:",
+     0.0
+    ],
+    [
+     " Croatian",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "zvedák.\nTongue:",
+     0.0
+    ],
+    [
+     " Czech",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ],
+    [
+     "donkraft.\nTongue:",
+     0.0
+    ],
+    [
+     " Danish",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ]
+  ],
+  "logic": [
+   [
+    [
+     "level.\nOnly one level has two vegetables growing on it.\nWhich two vegetables are growing on the same level ?\nA) Onions & Chillies\nB) Potatoes & Chillies\nC) Tomatoes & chillies\nD) Potatoes & Capsicums\nAns. B\nPassage:\nIn an office, each of ni",
+     0.0
+    ],
+    [
+     " B",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "the same level ?\nA) Onions & Chillies\nB) Potatoes & Chillies\nC) Tomatoes & chillies\nD) Potatoes & Capsicums\nAns. B\nPassage:\nIn an office, each of nine employees : P,Q,R,S,T,U,V,W & X is to be assigned his /her own mailbox. The boxes which a",
+     0.0
+    ],
+    [
+     " A",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "Ans. B\nPassage:\nIn an office, each of nine employees : P,Q,R,S,T,U,V,W & X is to be assigned his /her own mailbox. The boxes which are all of the same size are arranged in three rows of three boxes each directly above &/or below another box",
+     0.0
+    ],
+    [
+     " D",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "mailbox. The boxes which are all of the same size are arranged in three rows of three boxes each directly above &/or below another box. The boxes are numbered from left to right 1 to 3 in the top row, 4 to 6 in the middle row, & 7 to 9 in t",
+     0.0
+    ],
+    [
+     " D",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ],
+   [
+    [
+     "B. When the layer's total disks number is 12, reserve an equivalent of one hard disk's capacity\nC. When the layer's total disks number is 20, reserve an equivalent of two hard disk's capacity\nD. When the layer's total disks number is 48, re",
+     0.0
+    ],
+    [
+     " D",
+     8.0
+    ],
+    [
+     "\n\n",
+     0.0
+    ]
+   ]
+  ]
+ }
+}

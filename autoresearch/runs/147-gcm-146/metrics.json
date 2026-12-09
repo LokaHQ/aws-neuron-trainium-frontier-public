@@ -1,0 +1,29 @@
+{
+  "generated_from": "runs.jsonl",
+  "run_id": "147-gcm-146",
+  "budget_results": {
+    "600": null,
+    "1800": {
+      "attempt_id": "probe-1800-gcm-d-01",
+      "schedule_kind": "standalone",
+      "results": {
+        "val_bpb": {
+          "value": 0.81339139237768,
+          "unit": "bits/byte",
+          "stage": "probe",
+          "evaluator": "prepare.py eval-public",
+          "budget_seconds": 1800
+        },
+        "core": null
+      },
+      "evidence": [
+        "runs/147-gcm-146/artifacts/import-analysis-20261101-1815.json"
+      ]
+    },
+    "14400": null
+  },
+  "results": {
+    "val_bpb": null,
+    "core": null
+  }
+}

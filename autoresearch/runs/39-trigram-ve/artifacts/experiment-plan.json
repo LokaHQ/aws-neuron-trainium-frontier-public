@@ -1,0 +1,164 @@
+{
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": null,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "33 plus two table lookups (~5% slower updates estimated from 33 vs 31); the fractional time schedule needs no update estimate."
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "global_batch_tokens": 1048576,
+  "averaging": {
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "start_fraction": 0.9,
+    "half_life_fraction": 0.02,
+    "period_updates": 10,
+    "blend": 0.65,
+    "norm_restoration": true,
+    "ema_buffer_bytes_per_rank_est": 4194304,
+    "checkpoint_finalization_reserve_seconds": 15,
+    "extra_reserve_vs_parent_seconds": 0,
+    "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+    "extra_reserve_vs_retained01_seconds": 10
+  },
+  "norm_restoration": {
+    "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "terminal_all_reduce_payload_bytes": 16,
+    "zero_current_norm": "leave unchanged",
+    "norm_ratio_dtype": "float32",
+    "whole_matrix_not_per_shard": true,
+    "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+    "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+  },
+  "horizon_mapping": {
+    "probe_seconds": 1800,
+    "full_seconds": 14400,
+    "depth": "unchanged across horizons"
+  },
+  "latest_launch_utc": "2026-10-16T06:00:00Z",
+  "instance_end": "Capacity block ends 2026-10-16T11:30Z; export required artifacts before 11:00Z",
+  "device_sharing": "Launch only with no train/eval/CORE process or frontier-* tmux session active, after a CLAIM line in /tmp/frontier-collaborator-coordination.txt",
+  "device_batch_size": 16,
+  "grad_accumulation": 1,
+  "run_id": "39-trigram-ve",
+  "created_at_utc": "2026-10-13T05:58:20.464780+00:00",
+  "phase": "complete",
+  "source_sha256": "204ffd38546ac0ced213e54729053b8934abbacc88665d469100f3b59b69d194",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "execution_support_sha256": {
+    "run_control.sh": "64864cfcf67f41eb79a702dd1018c9615e390b8b6df30828fe3ab47be61fbc2c",
+    "evaluate_core.sh": "f3eb36f6bcaa12e6d173bee35084abf90cd75ebd339a2d5ff2e07925f7c7d5cb",
+    "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+    "check_candidate.py": "49d9b11a37a14fd7dca7dd130487f523b2f5f4d5933ffe8702b91f6a16368ba8"
+  },
+  "control": {
+    "run_id": "33-bigram-ve",
+    "attempt_id": "probe-1800-01",
+    "budget_seconds": 1800,
+    "source_sha256": "68b55adb9e7f8bda1113bf8559457a27c2fe9d1f619faa5e16cbabe4c5bf8f98",
+    "recorded": {
+      "val_bpb": 0.8210576264782301,
+      "core": 0.20537805503713288,
+      "optimizer_updates": 5163
+    },
+    "recorded_from": "raw outputs of 33 probe-1800-01 (status complete; eval-public.log; core.json; steps.log)"
+  },
+  "idea": {
+    "title": "Hashed trigram tables on the bigram-table model",
+    "source": "33's early bigram tables beat 31 at 1800 s and at 4 h; late placement hurt (38); Engram combines 2-gram and 3-gram heads at early layers"
+  },
+  "hypothesis": "Two zero-initialized hashed-trigram tables added to 33's layer 0-2 sum lower BPB at 1800 s by more than the cost of two more lookups and ZeRO tables (~5% fewer updates).",
+  "purpose": "Evidence for the 4-hour configuration; not a parent change without an explicit order.",
+  "precheck_capture": null,
+  "primary_criterion": {
+    "val_bpb_strict_upper_bound": 0.8210576264782301,
+    "core_inclusive_lower_bound": 0.20037805503713288,
+    "early_loss_update20_max": 7.5,
+    "requires_both_scorers": true,
+    "basis": "Architecture change at 1800 s against 33 probe-1800-01: BPB strictly below 33 and CORE not below 33 minus 0.005, with a healthy start (update-20 loss at most 7.5). Declared before launch.",
+    "interpretation": "Single seed-42 probe evidence; probe success stays provisional and KEEP needs fresh 14400 s validation."
+  },
+  "falsifier": "Early divergence (update-20 loss above 7.5, the run is stopped), BPB not strictly below 33, CORE below 33 minus 0.005, or any corpus/evaluator/checkpoint/handoff failure.",
+  "parent_provenance": {
+    "selected_parent": "33-bigram-ve",
+    "parent_attempt_id": "probe-1800-01",
+    "parent_source_sha256": "68b55adb9e7f8bda1113bf8559457a27c2fe9d1f619faa5e16cbabe4c5bf8f98",
+    "parent_inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+    "parent_handoff": "33 passed its 1800 s criterion against 31 and its four-hour run (BPB 0.776292, CORE 0.251347) beats 31's; the probe parent by the collaborator's decision",
+    "four_hour_parent": "31-depth16-ve3 full-14400-01 (BPB 0.778463, CORE 0.250173); 33's four-hour run is a KEEP candidate",
+    "source_lineage": "33 plus two hashed-trigram tables on layers 0-2",
+    "selectable_as_parent": "Only by explicit decision."
+  },
+  "intended_differences": [
+    "TRIGRAM_TABLES = 2: two zero-initialized [32768, 1024] tables indexed by (a*t + b*t[-1] + c*t[-2]) mod 32749 with (a, b, c) = (20011, 17393, 12007) and (19993, 13001, 18911); positions 0 and 1 use reserved rows 32767 and 32766",
+    "Their lookups are added to the bigram sum on the value embeddings of layers 0-2; value-table AdamW group; nine ZeRO tables"
+  ],
+  "numerical_changes": "The trigram tables use the same eager gather and full-row FP8 one-hot gradient kernel as 33's tables; every 33 parameter starts bitwise unchanged and the initial forward is bitwise 33's (CPU check).",
+  "model_scale": {
+    "depth": 16,
+    "parameters": 469763116,
+    "control_parameters": 402654252,
+    "zero_tables": "9 x (32768, 1024): wte, lm_head, 3 value tables, 2 bigram tables, 2 trigram tables",
+    "packed_comm": {
+      "chunks": 54,
+      "chunk_elements": 3145728
+    }
+  },
+  "costs": {
+    "checkpoint_bytes_cpu_check": 1879073602,
+    "device_time_estimate_minutes": 55,
+    "memory": "33 measured 18.04 GiB max per core; ~0.91 GiB per extra table, so ~19.9 GiB expected"
+  },
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "phase": "complete",
+      "budget_seconds": 1800
+    }
+  ],
+  "unique_parameters": 469763116,
+  "local_checks": "artifacts/local-checks.json"
+}

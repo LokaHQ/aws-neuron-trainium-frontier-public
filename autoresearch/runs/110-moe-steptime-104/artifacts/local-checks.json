@@ -1,0 +1,62 @@
+{
+  "status": "passed",
+  "source_sha256": "4e1af8f31641d6e49b9704b80fa1e5ef02de0323fd7898fc575b609d091af446",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checked_at_utc": "2026-10-27T09:15:40+00:00",
+  "checks": {
+    "source": "PASS: run 104's source plus exactly port110.py's 13 anchored edits; inference.py identical",
+    "check_optimizer104.py on this source": "PASS: run 104's check_optimizer104.py (direct-gradient banks, interior padding, replica reduce-scatter) on this source",
+    "check_110.py spanning (CPU)": "PASS: five 3-unit and five 1-unit (4, 4)-unit matrices pack into 20 one-unit chunks (16 elements, no padding; run 104's source: 7 chunks of 48); each matrix's live data and gradient view start at a chunk boundary and the 3-unit ones cover three consecutive chunks; owners of chunks 0, 1, 2, 7, 19 hold one unit (their own slice of the live buffer) with the bank's group; rank 20 owns nothing",
+    "check_110.py per-unit (CPU)": "PASS: _anvil_tensor_core on a batch of 3 units equals 3 one-unit calls bitwise (weights, both velocity rails, second moments) for units [(96, 48), (64, 64), (48, 96)]",
+    "check_110.py head prep (CPU)": "PASS: per chunk (4 chunks of 1024 rows) _head_norm equals _head_prep's normed tokens and the once-per-update weight.to(bf16).t().contiguous() equals its transposed weight, bitwise on the CPU",
+    "check_110.py plan (meta)": "PASS: shared DP64 bank 20 chunks of 7077888 elements -> 60 chunks of 2359296 (one 1536 x 1536 unit), padded ranges 0 -> 0; gradient buffer 1.81 -> 0.60 GB (the reduce-scatter input and the all-gather output), live buffer 0.566 -> 0.566 GB; the table all-gather no longer shares the gradient buffer (0.705 GB); expert DP16 bank identical (16 chunks)",
+    "ruff": "All checks passed!"
+  },
+  "plans": {
+    "run110": {
+      "shared_dp64": {
+        "chunks": 60,
+        "chunk_elements": 2359296,
+        "padding_ranges": 0,
+        "grads_buf_bytes": 603979776,
+        "live_bytes": 566231040,
+        "owner_units": 1,
+        "table_gather_bytes": 704643072,
+        "table_gather_aliases_grads_buf": false
+      },
+      "expert_dp16": {
+        "chunks": 16,
+        "chunk_elements": 6291456,
+        "padding_ranges": 2,
+        "grads_buf_bytes": 402653184,
+        "live_bytes": 402653184,
+        "owner_units": 2,
+        "table_gather_bytes": 0,
+        "table_gather_aliases_grads_buf": false
+      }
+    },
+    "run104": {
+      "shared_dp64": {
+        "chunks": 20,
+        "chunk_elements": 7077888,
+        "padding_ranges": 0,
+        "grads_buf_bytes": 1811939328,
+        "live_bytes": 566231040,
+        "owner_units": 3,
+        "table_gather_bytes": 704643072,
+        "table_gather_aliases_grads_buf": true
+      },
+      "expert_dp16": {
+        "chunks": 16,
+        "chunk_elements": 6291456,
+        "padding_ranges": 2,
+        "grads_buf_bytes": 402653184,
+        "live_bytes": 402653184,
+        "owner_units": 2,
+        "table_gather_bytes": 0,
+        "table_gather_aliases_grads_buf": false
+      }
+    }
+  },
+  "not_checked": "No device check. The compiled owner graph has a new shape (one unit instead of three), the collectives are a third the size, and whether the device arithmetic stays bitwise is measured by an identical loss trajectory against run 104's probe-1800-03 up to its cooldown."
+}

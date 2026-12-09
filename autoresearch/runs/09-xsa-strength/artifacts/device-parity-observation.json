@@ -1,0 +1,157 @@
+{
+  "status": "passed",
+  "started_at_utc": "2026-10-11T01:38:29.850725+00:00",
+  "shape_bhtd": [
+    16,
+    8,
+    1024,
+    128
+  ],
+  "kernel_grid": 2,
+  "fixture_rank": 0,
+  "optimizer_updates": 0,
+  "timing_scope": "process startup before first optimizer boundary; existing startup cap applies",
+  "limitations": "Rank-zero fixture only, not full64-rank gradient agreement or memory/speed evidence. Standalone PM merge/BF16 upstream gradient; unchanged separate BF16 output projection. No64-rank agreement claim.",
+  "cases": [
+    {
+      "name": "zero",
+      "errors": {
+        "merged": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0
+        },
+        "endpoint_merge": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0
+        },
+        "dy_ordinary": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0
+        },
+        "dv_ordinary": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0
+        },
+        "da_ordinary": {
+          "relative_l2": 2.158298424396308e-07,
+          "scaled_max": 2.8445898856394763e-07
+        }
+      },
+      "wall_seconds": 11.029136340002879
+    },
+    {
+      "name": "unit",
+      "errors": {
+        "merged": {
+          "relative_l2": 7.208615162813269e-06,
+          "scaled_max": 0.0014619883040935672
+        },
+        "endpoint_merge": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0
+        },
+        "dy_ordinary": {
+          "relative_l2": 0.001645168281829285,
+          "scaled_max": 0.002930983223556436
+        },
+        "dv_ordinary": {
+          "relative_l2": 0.0016590090038143392,
+          "scaled_max": 0.002637668816815318
+        },
+        "da_ordinary": {
+          "relative_l2": 2.158298424396308e-07,
+          "scaled_max": 2.8445898856394763e-07
+        }
+      },
+      "wall_seconds": 5.913477812995552
+    },
+    {
+      "name": "mixed",
+      "errors": {
+        "merged": {
+          "relative_l2": 3.7437681283195072e-06,
+          "scaled_max": 0.0014792899408284023
+        },
+        "dy_ordinary": {
+          "relative_l2": 0.001600117803782044,
+          "scaled_max": 0.002927787686114768
+        },
+        "dv_ordinary": {
+          "relative_l2": 0.0016580833466494514,
+          "scaled_max": 0.0021093834738521423
+        },
+        "da_ordinary": {
+          "relative_l2": 2.158298424396308e-07,
+          "scaled_max": 2.8445898856394763e-07
+        },
+        "wrapper_out": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0
+        },
+        "wrapper_dy": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0
+        },
+        "wrapper_dv": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0
+        },
+        "wrapper_raw_chain": {
+          "relative_l2": 5.177879457909698e-08,
+          "scaled_max": 6.205581610379456e-08
+        },
+        "analytic_gate_sum_max_absolute_error": 4.699626686033298e-05
+      },
+      "wall_seconds": 4.711232759997074
+    },
+    {
+      "name": "clamped",
+      "errors": {
+        "merged": {
+          "relative_l2": 3.743533775881124e-06,
+          "scaled_max": 0.0014792899408284023
+        },
+        "dy_ordinary": {
+          "relative_l2": 0.0015990131220009907,
+          "scaled_max": 0.002927787686114768
+        },
+        "dv_ordinary": {
+          "relative_l2": 0.00165818608178408,
+          "scaled_max": 0.0021093834738521423
+        },
+        "da_ordinary": {
+          "relative_l2": 2.1576570280574687e-07,
+          "scaled_max": 2.8445898856394763e-07
+        },
+        "dy_zero": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0
+        },
+        "dv_zero": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0
+        },
+        "da_zero": {
+          "relative_l2": 0.0,
+          "scaled_max": 0.0
+        },
+        "dy_clamped": {
+          "relative_l2": 0.0004896424220569079,
+          "scaled_max": 0.0015683726329603863
+        },
+        "dv_clamped": {
+          "relative_l2": 0.001657562394544,
+          "scaled_max": 0.0028967785203177
+        },
+        "da_clamped": {
+          "relative_l2": 1.1024904855299115e-07,
+          "scaled_max": 1.5454948583679216e-07
+        }
+      },
+      "wall_seconds": 2.9039206369998283
+    }
+  ],
+  "wall_seconds": 24.92698688699602,
+  "observed_by_ssm": "b7308755-81da-4ab0-aa59-0fa8a64b8bad",
+  "source_sha256": "99b6d00ee65296c5f7eb58d400815172e48ee76a28f0497d4f4d1bef4a4af3f2"
+}

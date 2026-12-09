@@ -1,0 +1,81 @@
+{
+  "run_id": "119-autodata-103",
+  "probe": "probe-1800-d22x-04-01",
+  "attempt_label": "d22x_04",
+  "status": "EXECUTING",
+  "budget_seconds": 14400,
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py --device-type neuron --expected-world-size 64 --device-batch-size 16 --global-batch-tokens 1048576 --max-train-seconds 14400 --num-steps 1000000 --no-eval-public",
+  "files": {
+    "train.py": {
+      "bytes": 957517,
+      "sha256": "8f3ee1c3232ac547c26a54ac8e1ced9c26f66e1ba90ed2d0910ad3bbc0d8cc4f"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "original_files": {
+    "train.py": {
+      "bytes": 960574,
+      "sha256": "b5f4f60b5d1569638407639ab834d3ce023b09d78370a1479173415f33c5b27f"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "upload_directory": "/tmp/frontier119-d22x-nomcspan-gnvgguei",
+  "frozen_environment_reads": 90,
+  "change": "the user authorized disabling mcspan: removed from R119_TASKMIX_KINDS and capped at zero; All R119 environment reads frozen to captured values or original defaults; inference.py unchanged.",
+  "checks": [
+    "SHA256/size verified against server snapshot",
+    "prepare.check_submission passed",
+    "disposable tiny CPU checkpoint, causality, batch independence and trusted state checks passed",
+    "depth 22, xor hashing, span heads, empty selection mask, mcspan absent and cap zero verified"
+  ],
+  "limitations": [
+    "Original probe was still training at source capture; no BPB/CORE available.",
+    "This mcspan-disabled configuration has no device result or four-hour checkpoint.",
+    "CPU contract check uses a tiny model; full model memory, scorer time and stored-data bytes remain unmeasured."
+  ],
+  "authorization": "the user requested leaderboard submission and explicitly selected Disable mcspan for submission on October 31, 2026.",
+  "submission_id": "sub-8ee52662",
+  "observed_at_utc": "2026-10-31T01:58:08+00:00",
+  "official_val_bpb": null,
+  "official_core": null,
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "status_history": [
+    {
+      "status": "REVIEWING",
+      "evidence": "Authenticated My Submissions after pipeline confirmation"
+    },
+    {
+      "status": "QUEUED",
+      "observed_at_utc": "2026-10-31T01:56:58+00:00",
+      "evidence": "Authenticated Details card and refreshed My Submissions"
+    },
+    {
+      "status": "DRAINING",
+      "evidence": "Saved screenshot submission-queued.jpg captured status transition"
+    },
+    {
+      "status": "EXECUTING",
+      "observed_at_utc": "2026-10-31T01:58:08+00:00",
+      "evidence": "Authenticated submission row and Details card; submission-executing.jpg"
+    }
+  ],
+  "source_capture": {
+    "instance": "i-REDACTED",
+    "ssm_command": "98ee4ab7-1bb5-4f6d-8612-7c12a50e4a6f",
+    "transport": "Source-only loopback HTTP over authenticated SSM; all six sizes/SHA256 verified",
+    "server_http_pid": 3093242,
+    "cleanup": "Owned HTTP server stopped and own SSM tunnel terminated; existing device job untouched"
+  },
+  "archive": {
+    "path": "artifacts/submission-d22x-nomcspan-20261031-01.zip",
+    "bytes": 198642,
+    "sha256": "94af0c65755d46fb846ffc587532681e6d3f4f99fc07911603f6d25ab4e92a85"
+  },
+  "readiness_note": "Original coordinator flagged one raw mcspan CORE 13-gram overlap; user explicitly selected disabling the lane. No CORE-derived filter or content embedded. Other lane compliance follows existing source provenance; no exhaustive corpus audit claimed."
+}

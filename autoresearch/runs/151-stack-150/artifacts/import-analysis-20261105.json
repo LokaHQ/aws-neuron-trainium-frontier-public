@@ -1,0 +1,229 @@
+{
+  "run_id": "151-stack-150",
+  "scope": "Recovered server observations only; no new training/scoring. Existing selected measurements are preserved.",
+  "canonical_source_sha256": "386315fec6aa577a5a1e89e2a143649c1ba6cf2f3df6fae2c3f0e2f12ad3ccb8",
+  "attempts": [
+    {
+      "attempt_id": "pkgcheck-1200-151-nm-1200-20261102-01-01",
+      "output_kind": "pkgcheck",
+      "stage": "probe",
+      "status": {
+        "phase": "complete-core-deferred",
+        "exit_code": 0,
+        "attempt": "pkgcheck-1200-151-nm-1200-20261102-01-01",
+        "mode": "pkgcheck",
+        "budget_seconds": 1200,
+        "train_py_sha256": "fb17aebfd0fecc99119a872f7d76e06e7965bff75291a92fd297ddc076c7909c",
+        "env_sha256": "none",
+        "training": {
+          "start_epoch": 1793614281.1285136,
+          "end_epoch": 1793615977.7033,
+          "wall_seconds": 1696.6
+        },
+        "public_bpb": {
+          "start_epoch": 1793615988.1952715,
+          "end_epoch": 1793616340.868533,
+          "wall_seconds": 352.7
+        },
+        "core": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "finished_at_utc": "2026-11-02T10:45:41.720449+00:00"
+      },
+      "source_sha256": "fb17aebfd0fecc99119a872f7d76e06e7965bff75291a92fd297ddc076c7909c",
+      "results": {
+        "val_bpb": 0.8241083028812192,
+        "core": 0.20708681235260773
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": true,
+        "core_all22_tasks": true,
+        "core_process_exit0": true,
+        "controller_exit0": true,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/151-stack-150/out/pkgcheck/pkgcheck-1200-151-nm-1200-20261102-01-01"
+    },
+    {
+      "attempt_id": "pkgcheck-1800-151-final-probe-20261102-01-01",
+      "output_kind": "pkgcheck",
+      "stage": "probe",
+      "status": {
+        "phase": "complete-core-deferred",
+        "exit_code": 0,
+        "attempt": "pkgcheck-1800-151-final-probe-20261102-01-01",
+        "mode": "pkgcheck",
+        "budget_seconds": 1800,
+        "train_py_sha256": "1a6b1cdfa25da2c3410f188166e9b91f51350b62b40fbfc0af1b699985badacf",
+        "env_sha256": "none",
+        "training": {
+          "start_epoch": 1793610802.6438463,
+          "end_epoch": 1793613043.5317829,
+          "wall_seconds": 2240.9
+        },
+        "public_bpb": {
+          "start_epoch": 1793613054.2913027,
+          "end_epoch": 1793613421.7419922,
+          "wall_seconds": 367.5
+        },
+        "core": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "finished_at_utc": "2026-11-02T09:57:02.597013+00:00"
+      },
+      "source_sha256": "1a6b1cdfa25da2c3410f188166e9b91f51350b62b40fbfc0af1b699985badacf",
+      "results": {
+        "val_bpb": 0.7972704788373818,
+        "core": null
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": true,
+        "core_all22_tasks": false,
+        "core_process_exit0": false,
+        "controller_exit0": true,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/151-stack-150/out/pkgcheck/pkgcheck-1800-151-final-probe-20261102-01-01"
+    },
+    {
+      "attempt_id": "pkgcheck-600-151-final-text-20261102-01-01",
+      "output_kind": "pkgcheck",
+      "stage": "probe",
+      "status": {
+        "phase": "launch-guards",
+        "exit_code": 143,
+        "attempt": "pkgcheck-600-151-final-text-20261102-01-01",
+        "mode": "pkgcheck",
+        "budget_seconds": 600,
+        "train_py_sha256": "5109f4a39ae1be7bd2929858faf21b6b79105dde7aff03dd7ee76954374de949",
+        "env_sha256": "none",
+        "training": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "public_bpb": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "core": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "finished_at_utc": "2026-11-02T09:58:07.482332+00:00"
+      },
+      "source_sha256": "5109f4a39ae1be7bd2929858faf21b6b79105dde7aff03dd7ee76954374de949",
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": false,
+        "core_all22_tasks": false,
+        "core_process_exit0": false,
+        "controller_exit0": false,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/151-stack-150/out/pkgcheck/pkgcheck-600-151-final-text-20261102-01-01"
+    },
+    {
+      "attempt_id": "probe-1800-151p-01",
+      "output_kind": "probe",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "attempt": "probe-1800-151p-01",
+        "mode": "probe",
+        "budget_seconds": 1800,
+        "train_py_sha256": "386315fec6aa577a5a1e89e2a143649c1ba6cf2f3df6fae2c3f0e2f12ad3ccb8",
+        "env_sha256": "372bdba7660b70857f7c6d88b010d9936387dc0bbd10929c8c0bfa2057ab26f4",
+        "training": {
+          "start_epoch": 1793601611.1578555,
+          "end_epoch": 1793603863.1594386,
+          "wall_seconds": 2252.0
+        },
+        "public_bpb": {
+          "start_epoch": 1793603874.0261784,
+          "end_epoch": 1793604227.4841702,
+          "wall_seconds": 353.5
+        },
+        "core": {
+          "start_epoch": 1793604228.3124793,
+          "end_epoch": 1793605259.7028782,
+          "wall_seconds": 1031.4
+        },
+        "finished_at_utc": "2026-11-02T07:41:00.585990+00:00"
+      },
+      "source_sha256": "386315fec6aa577a5a1e89e2a143649c1ba6cf2f3df6fae2c3f0e2f12ad3ccb8",
+      "results": {
+        "val_bpb": 0.7982548821711644,
+        "core": 0.23701088781174073
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": true,
+        "core_all22_tasks": true,
+        "core_process_exit0": true,
+        "controller_exit0": true,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/151-stack-150/out/probe/probe-1800-151p-01"
+    },
+    {
+      "attempt_id": "probe-1800-151p-sc5-01",
+      "output_kind": "probe",
+      "stage": "probe",
+      "status": {
+        "phase": "complete-core-deferred",
+        "exit_code": 0,
+        "attempt": "probe-1800-151p-sc5-01",
+        "mode": "probe",
+        "budget_seconds": 1800,
+        "train_py_sha256": "386315fec6aa577a5a1e89e2a143649c1ba6cf2f3df6fae2c3f0e2f12ad3ccb8",
+        "env_sha256": "cdec340614fc1185e348af75ba7b56a9d3ca48d8274d34bbc6495a956e40c8fa",
+        "training": {
+          "start_epoch": 1793606734.528807,
+          "end_epoch": 1793608973.3019896,
+          "wall_seconds": 2238.8
+        },
+        "public_bpb": {
+          "start_epoch": 1793608983.8459282,
+          "end_epoch": 1793609337.599786,
+          "wall_seconds": 353.8
+        },
+        "core": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "finished_at_utc": "2026-11-02T08:48:58.453929+00:00"
+      },
+      "source_sha256": "386315fec6aa577a5a1e89e2a143649c1ba6cf2f3df6fae2c3f0e2f12ad3ccb8",
+      "results": {
+        "val_bpb": 0.8007049429270743,
+        "core": 0.2320827877297223
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": true,
+        "core_all22_tasks": true,
+        "core_process_exit0": true,
+        "controller_exit0": true,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/151-stack-150/out/probe/probe-1800-151p-sc5-01"
+    }
+  ],
+  "checkpoint_policy": "Excluded under prior user order.",
+  "selection": "No automatic budget selection or source/parent promotion. Failed controller validation remains visible even when scorers produced values."
+}

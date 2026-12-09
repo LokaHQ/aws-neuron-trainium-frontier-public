@@ -1,0 +1,46 @@
+{
+  "run_id": "119-autodata-103",
+  "attempt_id": "official-blind-02",
+  "source_sha256": "812e468d66900ed718801d09dd0f2eab846ec0fd59e8c913bb8c5aeb48e4b320",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "submission_id": "sub-58984305",
+  "status": "SUBMITTED",
+  "status_note": "Scored: portal val_bpb 0.7204; board entry of the team (rank 6/10 at API lastUpdated 2026-10-29T14:16:00Z).",
+  "reported_at_utc": "2026-10-29T09:27:49+00:00",
+  "authorization": "the collaborator, 2026-10-29, answering the options (four-hour run, blind submission, or both): \"let's go for both yes\"; submitted through the portal and reported \"Just fetched; submitted maxcore02, id sub-58984305\".",
+  "provenance": "Submission ID as reported by the collaborator. The portal was not viewed from this server and the uploaded file's hash was not reported; the prepared archive below is the package built for the upload (checksum re-verified at recording).",
+  "archive": {
+    "path": "autoresearch/runs/119-autodata-103/artifacts/submission-20261029-01.zip",
+    "bytes": 157843,
+    "sha256": "080a5a0f39ed51a8c15f982c5c4d7352c7f035b621177839eff19fac2578d6a9"
+  },
+  "package_receipt": "autoresearch/runs/119-autodata-103/artifacts/local-checks-submission-20261029-01.json",
+  "queue_receipt": "autoresearch/runs/119-autodata-103/artifacts/queue-package-20261029-01.json",
+  "blind": true,
+  "configuration": "run 103's model with probe-1800-relaid-maxcore02-01's data layouts (train.py f0bf1ecf, every R119_* read frozen): bracket layout with full runs and valid/invalid items under Input:/Output:, task kinds yesno, mc, shortqa, extqa, qa2, arith (clean filters, natural lower-case yes/no without echo, multiple-choice forms and rotation, labelled QA only, exact extractive answers), mixed qa2short/yesno sessions, lane caps mixedqa 0.035, arith 0.002, qa2long 0; RELAID_EXTRA 16 mined in a forked process per rank; no selection mask",
+  "local_evidence": {
+    "kind": "probe-1800-relaid-maxcore02-01 (1,800 s): 2,091 updates, val BPB 0.811920 (+0.0059 vs 114 ctl), CORE 0.2246 (+0.0226), probe composite change -0.0270. The four-hour attempt full-14400-maxcore02-01 of the same configuration was queued at submission.",
+    "risks": "the package configuration's probe gain (-0.0117) became +0.0037 at four hours and +0.0036 official BPB (sub-ff830171); the forked miner needs fork in the official runner",
+    "parent_official": {
+      "submission_id": "sub-2a469d4b",
+      "val_bpb": 0.715791,
+      "core": 0.299739,
+      "composite": 0.140309
+    }
+  },
+  "decision_criteria": "positive if this entry replaces 103 as our board entry (official composite below 0.140309), then report its CORE and BPB against 103's; otherwise negative, with the portal's BPB bounding its CORE from above",
+  "leaderboard_mapping": "Not added to graph/leaderboard.json: 119 has no ledger row on this branch yet.",
+  "official_result": {
+    "val_bpb": 0.7203598245677724,
+    "core": 0.30755590381006986,
+    "composite": 0.14190433543012318,
+    "rank": 6,
+    "reported_by": "the collaborator, 2026-10-29: \"Submission id sub-58984305 got 0.7204 val_bpb\"; CORE, composite and rank from the public board API (lastUpdated 2026-10-29T14:16:00.589238Z, snapshot artifacts/leaderboard-20261029-01.json)",
+    "recorded_at_utc": "2026-10-29T15:00:42+00:00",
+    "fit": "composite = 0.97425493*BPB - 1.42994319*CORE - 0.12012231 (max residual 1.4e-15 over 10 entries)",
+    "comparison": "run 103 (sub-2a469d4b: BPB 0.715791, CORE 0.299739) reads 0.148631 under this fit, so sub-58984305 is 0.0067 better and replaces it as the team's entry. Local four-hour attempt full-14400-maxcore02-01: BPB 0.719571 (+0.0008 official), CORE 0.316530 (official 0.0090 lower)."
+  }
+}

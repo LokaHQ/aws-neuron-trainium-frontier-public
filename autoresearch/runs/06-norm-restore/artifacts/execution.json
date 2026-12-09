@@ -1,0 +1,38 @@
+{
+  "run_id": "06-norm-restore",
+  "attempt_id": "probe-1800-01",
+  "stage": "probe",
+  "budget_seconds": 1800,
+  "launched_at_utc": "2026-10-10T23:06:22.659440+00:00",
+  "launch_ssm_command_id": "411a97ad-afc9-450b-a722-c61a984a05ad",
+  "tmux_session": "frontier-06-norm-restore",
+  "driver_log": "/home/ubuntu/frontier-06-norm-restore-probe-1800-01-driver.log",
+  "latest_check_ssm_command_id": "1f91db64-8627-452f-9151-4618b11e905d",
+  "observed_at_utc": "2026-10-10T23:08:50.076655+00:00",
+  "latest_observation": {
+    "phase": "training-and-evaluations-complete",
+    "completed_optimizer_steps_observed": 6908,
+    "training_shard_count": 6500,
+    "public_bpb": 0.8412059308205347,
+    "core": 0.18274235237076927,
+    "core_tasks": 22,
+    "status": {
+      "phase": "complete",
+      "exit_code": 0,
+      "finished_at_utc": "2026-10-10T23:44:26.596110+00:00"
+    }
+  },
+  "training_start_notification_delivered": true,
+  "local_handoff": "complete: all51files checksum verified and local UI inspected",
+  "ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-10T23:49:13.677979+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "30-minute BPB/CORE and matched parent deltas",
+      "All three budget slots",
+      "Rendered report and loaded training figure (1458x1023)",
+      "Source and evidence links"
+    ]
+  }
+}

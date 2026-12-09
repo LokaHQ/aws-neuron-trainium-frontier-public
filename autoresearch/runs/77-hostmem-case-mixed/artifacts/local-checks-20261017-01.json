@@ -1,0 +1,44 @@
+{
+  "checked_at_utc": "2026-10-17T09:48:40.968931+00:00",
+  "source_sha256": "2e3fb301b990931512553933e0a8d7e8e402b1752c2473398da356bd15af878a",
+  "scope": "disposable CPU fixtures only; no training corpus scan or device execution",
+  "vocabulary": {
+    "vocabulary": 32768,
+    "canonical_keys": 27005,
+    "merged_tokens": 5763,
+    "policy": "exact ASCII bytes modulo A-Z/a-z; whitespace/punctuation/digits/boundaries preserved; non-ASCII and special IDs identity",
+    "map_buffer_bytes": 131072,
+    "case_heads": [
+      2,
+      3,
+      6,
+      7
+    ]
+  },
+  "hashing": {
+    "brute_force_exact": true,
+    "raw_heads_bitwise_parent": true,
+    "all_prefixes_causal": true,
+    "changed_entries_on_case_fixture": 0,
+    "fixture_only_not_corpus_pooling": true
+  },
+  "parent_isolation": {
+    "all_dense_parameters_bitwise": true,
+    "parameter_names_unchanged": true,
+    "main_data_selection_packer_device_kernels_and_sparse_adam_unchanged": true
+  },
+  "actual_pipeline": {
+    "actual_three_update_async_pipeline": true,
+    "two_step_staleness_order_guards": true,
+    "duplicate_row_gradient_dense_reference": true,
+    "max_master_error": 2.384185791015625e-07,
+    "export_contains_only_learned_tables": true,
+    "scope": "single-process CPU; no native collectives"
+  },
+  "simulated_ranks": {
+    "simulated_rank_count": 64,
+    "actual_owner_aggregate_and_adam": true,
+    "max_master_error": 1.1920928955078125e-07,
+    "scope": "CPU shared-array simulation with barriers disabled; no real64-rank communication or Trainium evidence"
+  }
+}

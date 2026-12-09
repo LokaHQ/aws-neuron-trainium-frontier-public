@@ -1,0 +1,64 @@
+{
+  "run_id": "84-casemem-75",
+  "checked_at_utc": "2026-10-21T14:22:07+00:00",
+  "scope": "two gloo ranks on CPU with the real data reader; tiny model; no device numerics",
+  "main": {
+    "returncode": 0,
+    "ranks": 2,
+    "model": {
+      "depth": 6,
+      "n_embd": 512,
+      "dim": 32,
+      "batch": 2
+    },
+    "seconds": 90,
+    "logged_losses": [
+      [
+        0,
+        10.3974
+      ],
+      [
+        1,
+        10.3888
+      ],
+      [
+        2,
+        10.3584
+      ],
+      [
+        3,
+        10.2979
+      ],
+      [
+        4,
+        10.1777
+      ],
+      [
+        10,
+        9.1358
+      ],
+      [
+        20,
+        8.4487
+      ],
+      [
+        30,
+        7.7065
+      ]
+    ],
+    "log_tail": " 1\nstep 00004 | loss 10.1777 | lrm 0.250 | dt 2.84s | tok/s 1,443 | remaining_steps 99995 | remaining_time 79s | epoch 1\nstep 00010 | loss 9.1358 | lrm 0.550 | dt 2.82s | tok/s 1,452 | remaining_steps 99989 | remaining_time 62s | epoch 1\nstep 00020 | loss 8.4487 | lrm 0.571 | dt 2.83s | tok/s 1,446 | remaining_steps 99979 | remaining_time 34s | epoch 1\nstep 00030 | loss 7.7065 | lrm 0.142 | dt 2.50s | tok/s 1,639 | remaining_steps 99969 | remaining_time 8s | epoch 1\nlate_ema: samples=2 start_fraction=0.9 half_life_fraction=0.02 period=10 blend=0.65\n---\ncheckpoint_path:    /tmp/claude-84-main-p16o4nok/main84/final.pt\ntraining_seconds:  87.4\nbudget_seconds:    14400\ntarget_steps:      100000\nmax_train_seconds: 90\nstartup_allowance_est: 7.5\ncharged_seconds_est:   88.3\nover_budget:       False\ntotal_seconds:     94.1\nnum_steps:         33\ntotal_tokens_M:    0.1\nworld_size:        2\nlnc:               \nseq_len:           1024\nnum_params_M:      133.169688\nxsa_last_n:        3\nbigram_vocab_dim:  3072x128\nngram_tables:      2 hashed bigram tables on layers 0-2\nhostmem:           8 x 1048576x32 host tables (268.4M parameters), 33 updates\ncompiled:          False\n[W1021 14:22:09.806587073 OperatorEntry.cpp:208] Warning: Warning only once for all operators,  other operators may also be overridden.\n  Overriding a previously registered kernel for the same operator and the same dispatch key\n  operator: aten::gather.out(Tensor self, int dim, Tensor index, *, bool sparse_grad=False, Tensor(a!) out) -> Tensor(a!)\n    registered at /pytorch/build/aten/src/ATen/RegisterSchema.cpp:6\n  dispatch key: PrivateUse1\n  previous kernel: registered at /pytorch/build/aten/src/ATen/RegisterCPU_3.cpp:7637\n       new kernel: registered at NeuronDispatcher.cpp:0 (function operator())\n[W1021 14:22:11.839979878 OperatorEntry.cpp:208] Warning: Warning only once for all operators,  other operators may also be overridden.\n  Overriding a previously registered kernel for the same operator and the same dispatch key\n  operator: aten::gather.out(Tensor self, int dim, Tensor index, *, bool sparse_grad=False, Tensor(a!) out) -> Tensor(a!)\n    registered at /pytorch/build/aten/src/ATen/RegisterSchema.cpp:6\n  dispatch key: PrivateUse1\n  previous kernel: registered at /pytorch/build/aten/src/ATen/RegisterCPU_3.cpp:7637\n       new kernel: registered at NeuronDispatcher.cpp:0 (function operator())\n[W1021 14:22:11.840762815 OperatorEntry.cpp:208] Warning: Warning only once for all operators,  other operators may also be overridden.\n  Overriding a previously registered kernel for the same operator and the same dispatch key\n  operator: aten::gather.out(Tensor self, int dim, Tensor index, *, bool sparse_grad=False, Tensor(a!) out) -> Tensor(a!)\n    registered at /pytorch/build/aten/src/ATen/RegisterSchema.cpp:6\n  dispatch key: PrivateUse1\n  previous kernel: registered at /pytorch/build/aten/src/ATen/RegisterCPU_3.cpp:7637\n       new kernel: registered at NeuronDispatcher.cpp:0 (function operator())\n",
+    "steps": 33,
+    "hostmem_updates": 33,
+    "all_logged_losses_finite": true,
+    "first_logged_loss": 10.3974,
+    "last_logged_loss": 7.7065,
+    "loss_decreased": true,
+    "no_bad_loss_raise": true,
+    "shm_directory_removed": true,
+    "key_map_in_checkpoint": true,
+    "non_param_bytes": 141744,
+    "within_cap": true,
+    "passed": true
+  },
+  "status": "passed"
+}

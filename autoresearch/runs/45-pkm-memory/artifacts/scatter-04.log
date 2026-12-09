@@ -1,0 +1,34 @@
+[W1013 20:05:56.354156005 OperatorEntry.cpp:208] Warning: Warning only once for all operators,  other operators may also be overridden.
+  Overriding a previously registered kernel for the same operator and the same dispatch key
+  operator: aten::gather.out(Tensor self, int dim, Tensor index, *, bool sparse_grad=False, Tensor(a!) out) -> Tensor(a!)
+    registered at /pytorch/build/aten/src/ATen/RegisterSchema.cpp:6
+  dispatch key: PrivateUse1
+  previous kernel: registered at /pytorch/build/aten/src/ATen/RegisterCPU_3.cpp:7637
+       new kernel: registered at NeuronDispatcher.cpp:0 (function operator())
+{
+  "passed": false,
+  "cases": [],
+  "scope": "Native scatter kernel only; no training checkpoint",
+  "error": "RuntimeError('Compilation error occurred on Neuron for operation=nki_kernel_global;\\nerror message=\"COMPILATION FAILED: 2026-10-13T20:06:03Z Non-signal exit. Backend exited with code 1 and stderr: [INTERNAL_ERROR] [NCC_IXGM002] Expected function sg0000 in subgraph 0 to have 5 basic blocks, but on core 1 it has 1 basic blocks - Please open a support ticket at https://github.com/aws-neuron/aws-neuron-sdk/issues/new. You may also be able to obtain more information using the \\'XLA_IR_DEBUG\\' and \\'XLA_HLO_DEBUG\\' environment variables.\"\\nneff cache key=nki_21_memory_gradient_scatter_bc189a136d26535f_()_[1]_((torch.Size([384, 16]), torch.float32), (torch.Size([256]), torch.int32), (torch.Size([256, 16]), torch.float32)):cd47b8171ac56a23cc896e6ceb62fa0bfd9e8cf0bf9b08bd2a965094c3965433\\nNote: Neuron errors are reported asynchronously. The Python traceback shows where the\\nerror was detected (synchronization point), not necessarily where the failing operation\\nwas dispatched. For synchronous error reporting, set NEURON_LAUNCH_BLOCKING=1.')",
+  "wall_seconds": 6.9661631470080465
+}
+Traceback (most recent call last):
+  File "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/46-pkm-memory/support/device_check_scatter.py", line 49, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/46-pkm-memory/support/device_check_scatter.py", line 35, in main
+    torch.neuron.synchronize();actual=actual[:rows].cpu()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/workspace/torch_neuron_eager/torch_neuronx/neuron.py", line 290, in synchronize
+    torch_neuronx.synchronize(device)
+  File "/home/ubuntu/workspace/torch_neuron_eager/torch_neuronx/__init__.py", line 531, in synchronize
+    _C._neuron_synchronize(device_index)
+  File "/home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1263, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+RuntimeError: Compilation error occurred on Neuron for operation=nki_kernel_global;
+error message="COMPILATION FAILED: 2026-10-13T20:06:03Z Non-signal exit. Backend exited with code 1 and stderr: [INTERNAL_ERROR] [NCC_IXGM002] Expected function sg0000 in subgraph 0 to have 5 basic blocks, but on core 1 it has 1 basic blocks - Please open a support ticket at https://github.com/aws-neuron/aws-neuron-sdk/issues/new. You may also be able to obtain more information using the 'XLA_IR_DEBUG' and 'XLA_HLO_DEBUG' environment variables."
+neff cache key=nki_21_memory_gradient_scatter_bc189a136d26535f_()_[1]_((torch.Size([384, 16]), torch.float32), (torch.Size([256]), torch.int32), (torch.Size([256, 16]), torch.float32)):cd47b8171ac56a23cc896e6ceb62fa0bfd9e8cf0bf9b08bd2a965094c3965433
+Note: Neuron errors are reported asynchronously. The Python traceback shows where the
+error was detected (synchronization point), not necessarily where the failing operation
+was dispatched. For synchronous error reporting, set NEURON_LAUNCH_BLOCKING=1.

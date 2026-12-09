@@ -1,0 +1,273 @@
+{
+  "source_sha256": "16d352459b8251d1de9b8e05915456443093b25dac7619a022b6bb8973497747",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "grad_accumulation": 1,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": 55000,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "Planning extrapolation from measured01 batch16; not a full result"
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "run_id": "08-sparse-mudd",
+  "created_at_utc": "2026-10-11T00:36:14.984137+00:00",
+  "phase": "complete",
+  "control": {
+    "run_id": "06-norm-restore",
+    "attempt_id": "probe-1800-01",
+    "budget_seconds": 1800
+  },
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "hypothesis": "Sparse input-dependent reuse of early states improves sample efficiency enough to offset the added routing work at a fixed charged budget.",
+  "evidence_basis": [
+    "User idea5; pinned Violetto section2.4/Table1 and PR259 source audit",
+    "Exact CPU initial shared weights/RNG/logits, common gradients, learned-router causality and checkpoint; actualtwo-rank Gloo/reference newAdam group at either possible parent cadence"
+  ],
+  "prediction": "Strictly lower BPB than 0.8412059308205347 and CORE at least 0.18274235237076927 at1800s, with all correctness and budget gates.",
+  "primary_criterion": {
+    "val_bpb": "strictly lower than matched1800s control",
+    "core": "no decrease relative to matched1800s control",
+    "tolerance": 0.0,
+    "interpretation": "Observed seed42 probe evidence only. Repeat or mark inconclusive if noise/comparability obscures direction; no minimum percentage gain and no raw-metric averaging."
+  },
+  "falsifier": "Either quality criterion fails, finite/stability or scorer gates fail, required data/outputs are missing, or charged budget/size cap is exceeded. A quality tradeoff is inconclusive under unresolved joint normalization, never silently accepted.",
+  "intended_differences": [
+    "Only sparse residual mixing and its dedicated Adam group; no attention/value gates, channel-group routing or other idea8 features.",
+    "Shared W1 Kaiming initialization consumes no net parent RNG state; W2 zeros and bias(0,0,1). Existing parameter initialization and initial CPU logits are exact. Random initialization is fresh seed42, not a checkpoint continuation.",
+    "Router weights receive every-batch Adam at retained06 cadence. Failed07 paired cadence is excluded.",
+    "Preserve selected model dimensions, batch16/rank/global1048576/accum1, all other optimizer groups,50% fractional cooldown,20-step warmup,15s reserve,EMA+norm policy,inference adapter bytes,full64-rankLNC2/data order."
+  ],
+  "matched_conditions": "06-norm-restore full64-rankLNC2/native runtime, fresh seed42, full6500 corpus, batch16/global1048576/accum1, unchanged parent optimizer groups/EMA/globalnorm/50%cooldown/15sreserve; only declared sparse router and its Adam group differ.",
+  "parity_tolerances": {
+    "initial_shared_parameters_and_rng": "Exact CPU equality",
+    "initial_logits": "Exact CPU equality",
+    "initial_common_gradients": "CPU rtol2e-6/atol2e-6",
+    "router_identity_bf16": "Exact CPU equality",
+    "distributed_reference_adam": "CPU rtol2e-6/atol2e-6 with Gloo SUM/world adapter",
+    "checkpoint": "Exact CPU learned-router roundtrip; official causal/stateless checks",
+    "device": "Architecture changes learned outputs/gradients; no unchanged-parent post-learning parity claim. Device finite-gradient/rank-hash/peak-memory evidence remains unmeasured."
+  },
+  "cost": {
+    "training_budget_seconds": 1800,
+    "training_startup_cap_seconds": 1800,
+    "training_hang_limit_seconds": 5400,
+    "bpb_timeout_seconds": 1200,
+    "core_scoring_cap_seconds": 3600,
+    "core_compile_cap_seconds": 3600,
+    "total_expected_minutes": "45\u201375 including startup/1800s/both scorers/export/UI; reassess before launch",
+    "mixer_cost": {
+      "new_parameters_1024_width": 32966,
+      "parameter_bytes_fp32_estimate": 131864,
+      "forward_router_macs_per_rank_per_update_estimate": 1076887552,
+      "extra_taps_bytes_bf16_upper_estimate": 67108864,
+      "estimate_assumptions": "Two16x1024x1024 BF16 taps retained; some may already be live for autograd. Hidden/coefficient tensors, backward intermediates, allocator/compiler overhead and replicated optimizer state are additional. No measured peak memory.",
+      "execution": "Two eager router calls feed existing compiled/NKI blocks. New graph compilation and added communication/Adam work count under existing budget/startup rules; no extra hidden warmup. Both sites execute each real step, including first five.",
+      "wall_reserve": "Initially allow75min for startup/training/scoring/export/UI; re-estimate before launch. All work must finish before2026-10-11T15:00:00Z with reserve."
+    }
+  },
+  "horizon_mapping": {
+    "1800": {
+      "warmup_steps": 20,
+      "cooldown_start_seconds": 900,
+      "cooldown_end_seconds": 1800,
+      "floor": 0.02,
+      "levels": 32,
+      "momentum_warmup_steps": 240,
+      "momentum_tail_updates": 50,
+      "ema_start_seconds": 1620.0,
+      "ema_half_life_seconds": 36.0,
+      "mixer_sites_zero_based": [
+        4,
+        8
+      ],
+      "mixer_router_width": 32,
+      "mixer_peak_lr": 0.0019
+    },
+    "14400": {
+      "warmup_steps": 20,
+      "cooldown_start_seconds": 7200,
+      "cooldown_end_seconds": 14400,
+      "floor": 0.02,
+      "levels": 32,
+      "momentum_warmup_steps": 240,
+      "momentum_tail_updates": 50,
+      "ema_start_seconds": 12960.0,
+      "ema_half_life_seconds": 288.0,
+      "mixer_sites_zero_based": [
+        4,
+        8
+      ],
+      "mixer_router_width": 32,
+      "mixer_peak_lr": 0.0019
+    },
+    "policy": "Keep fractional cooldown and step-based warmup/tails unchanged. Do not scale peak LRs. No four-hour run queued automatically; review this probe first."
+  },
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "device_batch_size": 16,
+      "global_batch_tokens": 1048576,
+      "cooldown_start_seconds": 900,
+      "cooldown_end_seconds": 1800,
+      "training_hang_limit_seconds": 5400,
+      "phase": "complete",
+      "launched_at_utc": "2026-10-11T00:38:24.518284+00:00",
+      "launch_ssm_command_id": "1c9e0c0b-514e-4b52-9d21-1ef40558c226"
+    }
+  ],
+  "local_handoff": "complete: all50files checksum verified and local UI inspected",
+  "decision_policy": "Probe remains inconclusive/probe/pending. Strict lower BPB and no CORE decline for provisional parent selection. Full fresh14400s and confirmed joint scoring required for KEEP; no automatic full queue.",
+  "campaign_deadline_utc": "2026-10-11T15:00:00Z",
+  "averaging": {
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "start_fraction": 0.9,
+    "half_life_fraction": 0.02,
+    "period_updates": 10,
+    "blend": 0.65,
+    "norm_restoration": true,
+    "ema_buffer_bytes_per_rank_est": 4194304,
+    "checkpoint_finalization_reserve_seconds": 15,
+    "extra_reserve_vs_parent_seconds": 0,
+    "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+    "extra_reserve_vs_retained01_seconds": 10
+  },
+  "norm_restoration": {
+    "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "terminal_all_reduce_payload_bytes": 16,
+    "zero_current_norm": "leave unchanged",
+    "norm_ratio_dtype": "float32",
+    "whole_matrix_not_per_shard": true,
+    "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+    "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+  },
+  "sparse_residual_mixing": {
+    "mechanism": "At zero-based block inputs 4 and 8 in the nine-block model, a shared 32-wide GELU router reads RMS-normalized current residual and emits three token-dependent scalar coefficients. Site-specific second projections mix initial x0, the residual entering block floor(site/2), and current residual. The mixture precedes the existing U-skip addition and unchanged block-scale/attention/MLP paths.",
+    "sources": [
+      {
+        "url": "https://paradigma.inc/research/limite-1b-violetto.pdf",
+        "sha256": "ffca87fadefcadcb6f5c6f3b8e6b419b73d8d98baf1ec46ac5fe2c46056f58af",
+        "section": "2.4, printed page5 / PDF page6; rendered page visually checked",
+        "adaptation": "Three taps, shared32-wide GELU first projection, zero second weights/current-only bias. Use one joint residual mixture at each site instead of the paper\u2019s separate attention/residual mixtures. Map two sites to9-block depth, retain existing U-skips/scales. Dedicated Adam follows paper Table1 LR0.0019/betas0.9,0.95/zero decay; epsilon1e-10 from local parent."
+      },
+      {
+        "url": "https://github.com/KellerJordan/modded-nanogpt/pull/259/files",
+        "commit": "b5be82b6ebf9241c51f28905cca63b9fcff3e42c",
+        "train_file_sha256": "8875272fd3fd93504522acd7b00f2141314ff04fc9e255d3bec5d10a148731de",
+        "pinned_file_url": "https://raw.githubusercontent.com/KellerJordan/modded-nanogpt/b5be82b6ebf9241c51f28905cca63b9fcff3e42c/train_gpt.py",
+        "audit": "Original implementation includes V corrections and architectural gates, explicitly excluded here; no complete upstream recipe parity claim."
+      }
+    ],
+    "cost": {
+      "new_parameters_1024_width": 32966,
+      "parameter_bytes_fp32_estimate": 131864,
+      "forward_router_macs_per_rank_per_update_estimate": 1076887552,
+      "extra_taps_bytes_bf16_upper_estimate": 67108864,
+      "estimate_assumptions": "Two16x1024x1024 BF16 taps retained; some may already be live for autograd. Hidden/coefficient tensors, backward intermediates, allocator/compiler overhead and replicated optimizer state are additional. No measured peak memory.",
+      "execution": "Two eager router calls feed existing compiled/NKI blocks. New graph compilation and added communication/Adam work count under existing budget/startup rules; no extra hidden warmup. Both sites execute each real step, including first five.",
+      "wall_reserve": "Initially allow75min for startup/training/scoring/export/UI; re-estimate before launch. All work must finish before2026-10-11T15:00:00Z with reserve."
+    },
+    "sites_zero_based": [
+      4,
+      8
+    ],
+    "tap_layers_zero_based": [
+      2,
+      4
+    ],
+    "router_width": 32,
+    "shared_first_projection": true,
+    "second_projection_shape": [
+      2,
+      3,
+      32
+    ],
+    "initial_bias": [
+      0,
+      0,
+      1
+    ],
+    "router_lr": 0.0019,
+    "router_betas": [
+      0.9,
+      0.95
+    ],
+    "router_epsilon": 1e-10,
+    "router_weight_decay": 0,
+    "router_cadence": 1
+  },
+  "execution_support_sha256": {
+    "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+    "render_candidate.py": "82b14b74557890888b15996bc23635c3c6fd48deb6a066964fe43c60de4f16b9",
+    "check_draft.py": "8a354d840c6235e68bf759b4b5a7768d1851c0c6387680255134aac5e5966ef2",
+    "check_candidate.py": "36c82cb94ef1432cd0c93d52075dca73a02864ef1404743af9d3f6bb7f8fb663",
+    "run_control.sh": "35f6e9edaf4a911bdb75ec0435c3c44cd362bfa97203754e8ccf51ccfb26d83f",
+    "evaluate_core.sh": "d875700ebedce672ece110d84f39f33a4709ed85b2a6796b42ce6ece8acaf94e"
+  },
+  "local_checks": "artifacts/local-checks.json",
+  "execution": "artifacts/execution.json",
+  "provisional_result": {
+    "criterion": "failed",
+    "selected_parent": "06-norm-restore",
+    "comparison": "artifacts/probe-1800-01-comparison.json",
+    "decision": "pending",
+    "full_validation_required": true
+  },
+  "ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T01:21:28.049366+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "All three budget slots;1800s BPB/CORE and matched06 deltas",
+      "Rendered report/source/evidence links",
+      "Loaded1458x1023training figure, curves and sampled latency spikes"
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "run_id": "14-ngram-embeddings",
+  "attempt_id": "probe-1800-01",
+  "stage": "probe",
+  "budget_seconds": 1800,
+  "launched_at_utc": "2026-10-11T05:38:13.612772+00:00",
+  "launch_ssm_command_id": "ea555b71-5e80-4037-96c3-84f630201b2e",
+  "tmux_session": "frontier-14-ngram-embeddings",
+  "driver_log": "/home/ubuntu/frontier-14-ngram-embeddings-probe-1800-01-driver.log",
+  "latest_observation": {
+    "phase": "complete",
+    "completed_optimizer_steps_observed": 6248,
+    "device_fixture_status": "passed",
+    "training_started_at_utc": "2026-10-11T05:38:19Z",
+    "corpus_verified_training_shards": 6500,
+    "world_size": 64,
+    "device_fixture_wall_seconds": 42.47535097599757,
+    "last_completed_boundary": 4860,
+    "last_logged_step": 4860,
+    "last_logged_remaining_seconds": 412,
+    "sampled_step_seconds": [
+      0.27,
+      0.3
+    ],
+    "last_logged_loss": 2.7656,
+    "quality": {
+      "val_bpb": 0.843518103346324,
+      "core": 0.17356729663956633
+    }
+  },
+  "training_start_notification_delivered": true,
+  "local_handoff": "complete:56files checksum/UI verified",
+  "server_stage_commit": "fec7087",
+  "observed_at_utc": "2026-10-11T06:04:54.516310+00:00",
+  "latest_check_ssm_command_id": "e5606f17-203f-4788-988d-741e18358fca",
+  "ui_inspection": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T06:26:40.944034+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "Allthree budgets:1800s BPB0.8435/CORE0.1736;600/14400 unmeasured",
+      "Parent06 deltas+0.0023BPB/-0.0092CORE,6248updates/6551502848tokens/280ms/-9.56%aggregate throughput",
+      "Rendered criterion/report/source/provenance/evidence links inspected",
+      "Training figure scrolled into view and opened,loaded1458x1023; loss and sampledstep units inspected"
+    ]
+  },
+  "estimated_training_finish_utc": "2026-10-11T06:12:00Z",
+  "estimated_training_finish_scope": "Training only; both scorers/checksum export/UI follow",
+  "finished_at_utc": "2026-10-11T06:17:54.929869+00:00"
+}

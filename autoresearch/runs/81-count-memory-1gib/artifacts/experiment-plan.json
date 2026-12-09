@@ -1,0 +1,111 @@
+{
+  "run_id": "81-count-memory-1gib",
+  "created_at_utc": "2026-10-20T11:00:00+00:00",
+  "phase": "predeclared",
+  "authorization": "the user ordered run 81 on 2026-10-20: run 80 with the stored count data limited to 1 GiB, following AWS's rules clarification and its DM reply. CPU work only; no server access. A submission needs the user’s explicit order.",
+  "control": {
+    "run_id": "75-hostmem-4gram",
+    "official_submission": {
+      "sub-b34e061a-rq1": {
+        "val_bpb": 0.728845629920956,
+        "core": 0.30257993188009924
+      }
+    },
+    "parent_run": "80-count-memory",
+    "parent_source_sha256": "14a4c578e826565b7ba8ce1279a843939bd443210f5f925d98336362616fb978"
+  },
+  "source_sha256": "a5973f01cd9a2a96fa43b85b7284046fedcf4a1f2b25282ff08f478d42f9de38",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "packaged_source_sha256": "f4dcb9d415147d1d187683e497fb44021c0bd876953ed89aa12eedf76b854af6",
+  "mechanism": "Run 80 with the exact n-gram count tables kept only as training-time scratch (orders 6, 8 and 12, 17,179,869,143 int32 slots each, filled online per rank; lookups gated per order to count >= 3, 4 and 2). After the last update all ranks compact the scratch tables (collective, charged to the finalization reserve) into bucketed int32 tables of 85M, 21M and 129M slots (8 entries per bucket, highest counts kept), saved as persistent buffers countmem.{order}.table. Scoring reads only the compact tables with the same context hash and (candidate token, count) features. Low orders keep only frequent contexts because they give far more gain per entry. Everything else is run 80's source.",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "sequence_length": 1024,
+  "budget_seconds": 14400,
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "schedule": {
+    "warmup_steps": 20,
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "ema_start_fraction": 0.9,
+    "ema_half_life_fraction": 0.05,
+    "checkpoint_reserve_seconds": 615,
+    "note": "unchanged from run 80: 15 s + 600 s finalization reserve (compaction, drain, EMA, save of about 73 GB)"
+  },
+  "evidence": {
+    "proxy": "Local 59M-parameter proxy, 150M training tokens, table from 32 shards (untracked tmp/): no memory 1.2530; full exact table orders 12/16/24 1.2393 (gain 0.0137); first design (orders 12/16/24, count>=2, capped) 1.2500 (0.0030); orders 12/24 1.2499; count>=3 1.2496; this design (orders 6/8/12, gates 3/4/2) 1.2482 (0.0049, 36% of full); orders 6/12/24 gates 3/2/3 1.2493 (0.0037). Differences among the first-design variants are within noise; this design beats them by 0.0015-0.0019.",
+    "gradient_memory_proxy": "Gradient-trained long-context memory (100M and 8M rows x 16 dims, sign-step) gave 1.2844 and 1.2846 against 1.2839 without memory: no gain; not included.",
+    "not_measured": [
+      "CORE",
+      "step time and host CPU load on the trn2.48xlarge",
+      "compaction time and checkpoint save time on the server",
+      "number of count>=2 entries at 15B tokens (extrapolated about 350M against 235M slots)",
+      "gain on the 800M-parameter model"
+    ]
+  },
+  "decision_criterion": "A complete final.pt that loads, both official scores, and a lower official composite than sub-b34e061a-rq1 (run 75) in the same snapshot. A BPB gap under 0.0015 or a CORE gap under 0.0064 is within single-run noise. Expected BPB gain over run 75: 0.005-0.012.",
+  "costs": {
+    "allocation": "One organizer full-server four-hour execution",
+    "scratch_table_bytes": 206158430208,
+    "scratch_shared_memory_gb_estimate": "344 (host tables, as run 46) + 206 (scratch count tables) + a few GB of compaction files",
+    "saved_count_table_bytes": 940000000,
+    "checkpoint_bytes_estimate": 73000000000,
+    "finalization": "Compaction scans about 3.2 GB of scratch per rank and sorts a few million survivors per rank (local single-process measurement: 3 GiB in 7.4 s with 25M survivors per order); then about 73 GB to write at an organizer rate near 0.85 GB/s. 600 s host reserve plus 15 s checkpoint reserve; organizer throughput and server compaction time are unmeasured.",
+    "host_cpu": "as run 80: about 5-7 ms per order per batch on one desktop core (loader thread); unmeasured on the server"
+  },
+  "rules_compliance": {
+    "source": "docs/official-rules-clarification.md",
+    "stored_data_bytes_in_final_pt": "940,000,000 table bytes + about 27 KB other non-parameter bytes (measured on run 46's checkpoint by the official scorer); 940,009,721 measured on a full-size-table test checkpoint with a tiny model; allowance 1,073,741,824",
+    "tensor_classification": {
+      "dense weights (about 0.80B)": "gradient-trained parameters",
+      "hashed host tables (34.36B, bf16)": "gradient-trained parameters (host Adam from device gradients), zero-initialised",
+      "count-head rows (0.05B)": "gradient-trained parameters, indexed by count lookups (AWS reply: unlimited)",
+      "countmem.{order}.table (235M int32)": "stored data, persistent buffers, counted against the 1 GiB by prepare's own check",
+      "scratch count tables (206 GB, /dev/shm)": "training-time scratch, discarded before final.pt (AWS reply 2026-10-20: allowed)"
+    },
+    "fitted_constants": "none; orders, slots, count gates and bit split are hand-set (the proxy study chose among hand-set settings and nothing fitted there is in the source or checkpoint)",
+    "data_selection": "run 62's rule unchanged (length cut, hashed half under 250 words, textbook-style repeat); the user decided on 2026-10-20 to keep it; rule 3 exposure recorded in run 80's audit; no CORE data or results used for run 81's changes"
+  },
+  "risks": [
+    "Compaction and save time on the server are unmeasured: if compaction plus the 73 GB write exceed the 615 s reserve the run may leave no final.pt (atomic save prevents a partial one).",
+    "Gain is expected to be modest (about 0.004-0.010 BPB over run 75) and CORE may move either way; run 80's CORE fell 0.015 against run 75.",
+    "Entries per order at 15B tokens are extrapolated from a 1.7B-token proxy (about 47-70M for order 6, 11-17M for order 8, 95-142M for order 12 against 85M, 21M and 129M slots); if order 12 overflows, its lowest-count entries are dropped (training saw them): a mild train/score mismatch the proxy did not show.",
+    "AWS has not said how run 80 is handled on the board, and 'do not build on this design' was read as run 80's saved 206 GB tables."
+  ],
+  "memory": {
+    "orders": [
+      6,
+      8,
+      12
+    ],
+    "scratch_slots_per_order": 17179869143,
+    "count_mins": [
+      3,
+      4,
+      2
+    ],
+    "compact_slots": [
+      85000000,
+      21000000,
+      129000000
+    ],
+    "bucket_size": 8,
+    "seed": 81,
+    "learned_rows_per_head": 262144
+  },
+  "superseded_package": {
+    "attempt": "official-20261020-01",
+    "note": "Prepared for the first design (orders 12/16/24, count>=2) and superseded before any submission; kept as evidence. Not to be submitted."
+  }
+}

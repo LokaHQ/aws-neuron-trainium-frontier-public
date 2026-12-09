@@ -1,0 +1,22 @@
+{
+  "attempt_id": "probe-600-01",
+  "device": "cpu",
+  "checkpoint_loaded": true,
+  "registered_parameters": 195036182,
+  "parameters_finite": true,
+  "logits_finite": true,
+  "synthetic_input_shape": [
+    2,
+    32
+  ],
+  "evaluation_limit": 1024,
+  "atol": 0.0002,
+  "rtol": 0.0002,
+  "batch_independence_max_abs": 0.0,
+  "causality_max_abs": 0.0,
+  "state_sha256_before": "7da8367f1f02720b14c8510ecb8371db3d9edd7048caff634e7b1ca1de29e63f",
+  "state_sha256_after": "7da8367f1f02720b14c8510ecb8371db3d9edd7048caff634e7b1ca1de29e63f",
+  "state_invariant": true,
+  "overlength_rejected": true,
+  "limitations": "CPU synthetic 32-token contract check; not CPU/Trainium parity, 1024-token performance, or a CORE score."
+}

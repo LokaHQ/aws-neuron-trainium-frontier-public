@@ -1,0 +1,113 @@
+{
+  "run_id": "147-gcm-146",
+  "imported_at_utc": "2026-11-01T17:16:44.411837+00:00",
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-gcm-d-01",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "attempt": "probe-1800-gcm-d-01",
+        "mode": "probe",
+        "budget_seconds": 1800,
+        "train_py_sha256": "83ee874ddb926bba93d6cce970d8398113ca8db9761e7a88e43e5dad4a8dfda5",
+        "env_sha256": "50e442bf826b26baddd01511ec1114ccd88b2b98a69c43374ba94ba954fe30f9",
+        "training": {
+          "start_epoch": 1793535092.0973341,
+          "end_epoch": 1793537359.3972607,
+          "wall_seconds": 2267.3
+        },
+        "public_bpb": {
+          "start_epoch": 1793537371.637017,
+          "end_epoch": 1793537746.7301543,
+          "wall_seconds": 375.1
+        },
+        "core": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "finished_at_utc": "2026-11-01T13:01:20.139075+00:00"
+      },
+      "source_sha256": "83ee874ddb926bba93d6cce970d8398113ca8db9761e7a88e43e5dad4a8dfda5",
+      "step_boundaries": 1785,
+      "training_started_at_utc": "2026-11-01T12:11:32Z",
+      "training_finished_at_utc": "2026-11-01T12:49:19Z",
+      "results": {
+        "val_bpb": 0.81339139237768,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true,
+        "source_manifest_pins_verified": true,
+        "executed_source_verified": true
+      },
+      "trainer_summary": {
+        "gcm": "orders [6, 12] J 2 buckets 2**26 x 64 fp16 per table, 40.0 GiB host | lr 1.0 bmax 6.0 gate True bloom 2**35 bits | 16 candidates (top-8 per vocab half) | screen 0",
+        "hostmem": "8 x 134217728x64 host tables (68719.5M parameters), 0 count heads, 1785 updates",
+        "late_ema": "samples=3 start_fraction=0.9 half_life_fraction=0.02 period=10 blend=0.65",
+        "checkpoint_path": "autoresearch/runs/147-gcm-146/out/probe/probe-1800-gcm-d-01/final.pt",
+        "training_seconds": "1664.3",
+        "budget_seconds": "14400",
+        "target_steps": "1000000",
+        "max_train_seconds": "1800",
+        "startup_allowance_est": "519.6",
+        "charged_seconds_est": "1726.9",
+        "over_budget": "False",
+        "total_seconds": "2003.0",
+        "num_steps": "1785",
+        "world_size": "64",
+        "lnc": "2",
+        "seq_len": "1024",
+        "xsa_last_n": "3",
+        "bigram_vocab_dim": "3072x128",
+        "ngram_tables": "2 hashed bigram tables on layers 0-2",
+        "compiled": "False"
+      },
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/147-gcm-146/out/probe/probe-1800-gcm-d-01/preflight.log",
+          "local_path": "autoresearch/runs/147-gcm-146/out/probe/probe-1800-gcm-d-01/preflight.log",
+          "bytes": 6398,
+          "sha256": "34d1c8290f96483f4176a8bfc774c678f21968a090c97ba739fb98b3fa4b93df"
+        },
+        {
+          "path": "autoresearch/runs/147-gcm-146/out/probe/probe-1800-gcm-d-01/train.log",
+          "local_path": "autoresearch/runs/147-gcm-146/out/probe/probe-1800-gcm-d-01/train.log",
+          "bytes": 594461,
+          "sha256": "717bac7f9ca4a1704a98f34e5edc22128dfb9f7fc22b18c78579e734ab375c3e"
+        },
+        {
+          "path": "autoresearch/runs/147-gcm-146/out/probe/probe-1800-gcm-d-01/status.json",
+          "local_path": "autoresearch/runs/147-gcm-146/out/probe/probe-1800-gcm-d-01/status.json",
+          "bytes": 693,
+          "sha256": "09e807376d2af20e8309fa74e41d73362faa2957de1486f8d27f53c8f55c75cf"
+        },
+        {
+          "path": "autoresearch/runs/147-gcm-146/out/probe/probe-1800-gcm-d-01/executed-control.sh",
+          "local_path": "autoresearch/runs/147-gcm-146/out/probe/probe-1800-gcm-d-01/executed-control.sh",
+          "bytes": 15847,
+          "sha256": "2b3867676f7d10f4c6c5e874869c31d7d86011a8c92fbc662a597d7b2513eff6"
+        },
+        {
+          "path": "autoresearch/runs/147-gcm-146/out/probe/probe-1800-gcm-d-01/eval-public.log",
+          "local_path": "autoresearch/runs/147-gcm-146/out/probe/probe-1800-gcm-d-01/eval-public.log",
+          "bytes": 2354,
+          "sha256": "2d2ddd552b6fac37a6300fd65a58ede4ea032a4a709564cec66d7500755fa4de"
+        },
+        {
+          "path": "autoresearch/runs/147-gcm-146/out/probe/probe-1800-gcm-d-01/steps.log",
+          "local_path": "autoresearch/runs/147-gcm-146/out/probe/probe-1800-gcm-d-01/steps.log",
+          "bytes": 7815,
+          "sha256": "2eb80d9e7fea4f9f1c924c0aeba16d73ff626e9771ec760680844eb0d2c300ec"
+        }
+      ]
+    }
+  ],
+  "execution": "Existing server evidence only; no training or evaluation launched by this import.",
+  "active_outputs": "Run148 full logs are a point-in-time snapshot, not terminal evidence."
+}

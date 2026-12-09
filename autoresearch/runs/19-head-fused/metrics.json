@@ -1,0 +1,72 @@
+{
+  "generated_from": "runs.jsonl",
+  "run_id": "19-head-fused",
+  "budget_results": {
+    "600": {
+      "attempt_id": "probe-600-04",
+      "schedule_kind": "standalone",
+      "results": {
+        "val_bpb": {
+          "value": 0.870513660394771,
+          "unit": "bits/byte",
+          "stage": "probe",
+          "budget_seconds": 600,
+          "evaluator": "prepare.py@41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f; public_val6542; neuron/b1/s1024/t2097152"
+        },
+        "core": {
+          "value": 0.15915007700047784,
+          "unit": "decimal",
+          "stage": "probe",
+          "budget_seconds": 600,
+          "evaluator": "core_eval.score:63c9a9825fafeb5b2e5ee82c1722e55fdf907d464dd80e3ed469df0f213def78"
+        },
+        "step_ms": {
+          "value": 210.0,
+          "unit": "ms",
+          "stage": "probe",
+          "budget_seconds": 600,
+          "evaluator": "baseline train.log median sampled synchronized dt; 0.01s rounding; control readback excluded"
+        },
+        "tokens_per_second": {
+          "value": 4901478.995043582,
+          "unit": "tok/s",
+          "stage": "probe",
+          "budget_seconds": 600,
+          "evaluator": "baseline trainer charged-clock estimate: (updates-5)*1048576/training_seconds; rounded seconds"
+        },
+        "loss": {
+          "value": 2.8765,
+          "unit": "nats/token",
+          "stage": "probe",
+          "budget_seconds": 600,
+          "evaluator": "baseline rank0 bias-corrected EMA; last logged sample at step2730, not final raw loss"
+        },
+        "steps": {
+          "value": 2740,
+          "unit": "updates",
+          "stage": "probe",
+          "budget_seconds": 600,
+          "evaluator": "prepare.record_step_boundary; consecutive zero-based steps.log"
+        },
+        "total_tokens": {
+          "value": 2873098240,
+          "unit": "tokens",
+          "stage": "probe",
+          "budget_seconds": 600,
+          "evaluator": "completed optimizer updates * global token batch; includes first five startup updates"
+        }
+      },
+      "evidence": [
+        "runs/19-head-fused/artifacts/probe-600-04.json",
+        "runs/19-head-fused/artifacts/probe-600-04-analysis.json",
+        "runs/19-head-fused/artifacts/probe-600-04-transfer.json"
+      ]
+    },
+    "1800": null,
+    "14400": null
+  },
+  "results": {
+    "val_bpb": null,
+    "core": null
+  }
+}

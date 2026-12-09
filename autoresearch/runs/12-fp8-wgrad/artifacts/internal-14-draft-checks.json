@@ -1,0 +1,76 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-10-11T03:34:23.269191+00:00",
+  "parents": [
+    {
+      "parent": "06-norm-restore",
+      "architectural_gate_draft": false,
+      "rendered_sha256": "8ca8563172126d723d8de9a03e117349736f0e77946e3011a0a1b86e4a099a36"
+    },
+    {
+      "parent": "06-norm-restore",
+      "architectural_gate_draft": true,
+      "rendered_sha256": "7ea22b577e5af982d912fda27e50898e43e5c6bd1fa2bed644ae03f0b02d6c05"
+    },
+    {
+      "parent": "11-value-gates",
+      "architectural_gate_draft": false,
+      "rendered_sha256": "573a7b8146653411302efc8cbd53f98571a2ffdded3a3d501538a80e4a5b2cc9"
+    },
+    {
+      "parent": "11-value-gates",
+      "architectural_gate_draft": true,
+      "rendered_sha256": "78395f1685e5d6811783b7ca5e159d110ef3240d64adca6311e839fdcd8da36b"
+    }
+  ],
+  "numerical_checks": [
+    {
+      "case": "random",
+      "product": 0,
+      "relative_l2_vs_quantized_fp64": 1.1898640535741106e-07
+    },
+    {
+      "case": "random",
+      "product": 1,
+      "relative_l2_vs_quantized_fp64": 9.536574474133568e-06
+    },
+    {
+      "case": "zero",
+      "product": 0,
+      "relative_l2_vs_quantized_fp64": 0.0
+    },
+    {
+      "case": "zero",
+      "product": 1,
+      "relative_l2_vs_quantized_fp64": 0.0
+    },
+    {
+      "case": "tiny",
+      "product": 0,
+      "relative_l2_vs_quantized_fp64": 0.0
+    },
+    {
+      "case": "tiny",
+      "product": 1,
+      "relative_l2_vs_quantized_fp64": 0.0
+    },
+    {
+      "case": "outlier",
+      "product": 0,
+      "relative_l2_vs_quantized_fp64": 1.4569773526393116e-08
+    },
+    {
+      "case": "outlier",
+      "product": 1,
+      "relative_l2_vs_quantized_fp64": 1.2916229296648004e-05
+    }
+  ],
+  "checks": [
+    "Actual kernel instruction interpretation: packed token address mapping, disjoint LNC2 output coverage, scale broadcast, quantization, accumulation, BF16 rounding",
+    "Random/zero/tiny/outlier results versus independent quantized FP64 products within0.5% relativeL2",
+    "Legacy <=240 quantization versus independent Torch OCP shared-range oracle; tail rejection",
+    "Actual autograd wrapper with CPU device-I/O stand-ins: unchanged dx/residual gradients, exact declared wgrad products",
+    "AST-identical forward/dgrad/model/optimizer; selected-parent inference unchanged; CPU checkpoint/causal/batch/stateless checks"
+  ],
+  "limitations": "NumPy instruction interpretation and CPU stand-ins only, NOT NKI simulation. Device compilation, quantization behavior, full-shape numerical/gradient agreement, rank hashes, peak memory, speed and quality unmeasured. Internal-buffer device gate remains required during selected1800s startup;13 failed and was preserved; new14 source has no native device evidence."
+}

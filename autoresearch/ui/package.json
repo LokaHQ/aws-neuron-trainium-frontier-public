@@ -1,0 +1,30 @@
+{
+  "name": "autoresearch-flywheel-ui",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "yarn@1.22.22",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "build:pages": "tsc --noEmit && vite build --mode pages && python3 ../ui.py --export-pages dist",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@xyflow/react": "12",
+    "elkjs": "0.12.0",
+    "react": "19",
+    "react-dom": "19",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1",
+    "zustand": "5.0.15"
+  },
+  "devDependencies": {
+    "@types/node": "22",
+    "@types/react": "19",
+    "@types/react-dom": "19",
+    "@vitejs/plugin-react": "6",
+    "typescript": "7.0.2",
+    "vite": "8"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "run_id": "101-speed-100",
+  "submission_id": "sub-0d22fd76",
+  "status": "EXECUTING",
+  "observed_at_utc": "2026-10-26T00:39:21.354Z",
+  "portal_submitted_display": "10/26/26, 1:36 AM Europe/local time",
+  "portal_url": "https://d3n62br6wsx257.cloudfront.net/",
+  "authorization": "the user explicitly ordered: submit the same 4h 2048x10 model being launched on the server to the leaderboard.",
+  "message": "Submission accepted, pipeline triggered; official EXECUTING confirmed.",
+  "source_sha256": "6df895c1800ba2c8e97ce22621232346f381019fbca814a81c7acaccb66576aa",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "R101_WIDTH=2048 R101_DEPTH=10 NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "files": {
+    "train.py": {
+      "sha256": "6df895c1800ba2c8e97ce22621232346f381019fbca814a81c7acaccb66576aa",
+      "bytes": 818825
+    },
+    "inference.py": {
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "bytes": 3253
+    }
+  },
+  "package": {
+    "path": "autoresearch/runs/101-speed-100/artifacts/submission-20261026-01.zip",
+    "bytes": 179217,
+    "sha256": "e3f956d4734fcff40514c209ee6ccfc752f06cd2f2f1250f8412c2531f6b8c77"
+  },
+  "preparation": "runs/101-speed-100/artifacts/official-20261026-01.json",
+  "server_source_evidence": "runs/101-speed-100/artifacts/submission-preflight-export-20261026-01.json",
+  "shape": {
+    "width": 2048,
+    "depth": 10,
+    "heads": 16
+  },
+  "status_history": [
+    "UPLOAD_PENDING",
+    "REVIEWING",
+    "QUEUED",
+    "EXECUTING"
+  ],
+  "val_bpb": null,
+  "core": null,
+  "limitations": "Local four-hour run is in progress; final checkpoint, pinned BPB/CORE scores, full-size FP32 CORE timing and checkpoint handoff pending. No new local launch performed by submission.",
+  "verification": {
+    "submission_cpu_contract": "PASS: nonzero backout/host/OM fixture; checkpoint roundtrip, FP32, causality, batch independence, determinism and worker contract",
+    "prepare_check": "PASS",
+    "server_preflight_source_hashes": "PASS: exact training/inference hashes, width.txt 2048 x 10, launch 2026-10-26T00:34:39Z",
+    "make_lint": "PASS",
+    "make_check": "PASS",
+    "check_layout100_cpu": "PASS: all checks; harmless PyTorch scalar-conversion warning in fixture",
+    "rendered_report": "PASS: inspected run 101 graph/report with pending metrics and evidence links",
+    "make_autoresearch_check": "PASS after graph regeneration; initial graph staleness during new artifact creation resolved"
+  },
+  "monitoring": {
+    "status": "stopped_by_user",
+    "last_observed_status": "EXECUTING",
+    "user_order": "Stop waiting; review results tomorrow.",
+    "automation_created": false,
+    "job_cancelled": false,
+    "evidence": "runs/101-speed-100/artifacts/official-monitor-20261026-01.json"
+  }
+}

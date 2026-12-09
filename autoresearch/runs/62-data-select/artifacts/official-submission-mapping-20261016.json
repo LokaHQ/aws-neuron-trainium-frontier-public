@@ -1,0 +1,50 @@
+{
+  "source": {
+    "kind": "user_supplied_colleague_mapping",
+    "date_received": "2026-10-16",
+    "image": "colleague-submission-map-20261016.png",
+    "sha256": "11307dfa03e25b36729f54d5624337c390add6960dcb0cc53b9b016eb9dbf658",
+    "scope": "Submission-to-run identities supplied by the user from a colleague. Statuses are reported snapshots, not a new live portal refresh; submitted bytes for 59/61/63 were not independently retrieved."
+  },
+  "submissions": [
+    {
+      "submission_id": "sub-e10ca616",
+      "run": "59-hostmem-ema05",
+      "reported_status": "SCORED",
+      "reported_bpb": 0.734,
+      "reported_decision": "rejected",
+      "mapping_basis": "Colleague screenshot; corroborated by existing run59 report. Rejected is the colleague\u2019s decision label, not an official submission status."
+    },
+    {
+      "submission_id": "sub-905bd2cb",
+      "run": "61-depth-grow-fast",
+      "reported_status": "EXECUTING",
+      "mapping_basis": "Colleague screenshot supplied by the user; status corroborated by prior signed-in portal snapshot."
+    },
+    {
+      "submission_id": "sub-c60f7a1e",
+      "run": "62-data-select",
+      "reported_status": "QUEUED",
+      "mapping_basis": "Colleague screenshot and immutable server report naming ID plus canonical source hash."
+    },
+    {
+      "submission_id": "sub-f7d027c2",
+      "run": "63-edu-filter",
+      "reported_status": "QUEUED",
+      "mapping_basis": "Colleague screenshot supplied by the user; status corroborated by prior signed-in portal snapshot."
+    },
+    {
+      "submission_id": "sub-04a4a74c",
+      "run": "62-data-select",
+      "reported_status": "SCORED",
+      "mapping_basis": "Existing official submission receipt plus deterministic package SHA256 reconstruction and public leaderboard. Separate from colleague\u2019s canonical run62 submission.",
+      "submitted_source_sha256": "e0b5b4ba47a4489880b974c3434b7988e1988277ca713657d8e5818cfc5937dc"
+    }
+  ],
+  "notes": [
+    "Two submissions map to run62; keep both IDs and their distinct packaging/provenance.",
+    "The screenshot\u2019s assertion that sub-04a4a74c was unmapped is superseded by our verified receipt.",
+    "The screenshot\u2019s missing-ledger warning refers to another working tree. Local runs.jsonl exists and is preserved.",
+    "No official scores were copied into local budget_results and no local execution status or decision was changed."
+  ]
+}

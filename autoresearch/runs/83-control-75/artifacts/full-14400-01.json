@@ -1,0 +1,87 @@
+{
+  "run_id": "83-control-75",
+  "attempt_id": "full-14400-01",
+  "stage": "full",
+  "budget_seconds": 14400,
+  "schedule_kind": "standalone",
+  "outcome": "interrupted",
+  "source_sha256": "b68fea87f8a4d0a7ac4ac0950da4be0cfb64810f9c851a565f44355c3bab0648",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "host": {
+    "instance": "i-REDACTED",
+    "hostname": "host-REDACTED.invalid",
+    "world_size": 64,
+    "lnc": 2
+  },
+  "launch": {
+    "armed_utc": "2026-10-21T13:32:01Z",
+    "launched_utc": "2026-10-21T13:33:01Z",
+    "training_started_utc": "2026-10-21T13:33:12Z",
+    "git_head": "183f4259",
+    "tmux": "frontier-83-control-75",
+    "waiter": "support/wait_and_launch.sh (two idle polls, 60 s after run 82's probe released the device)",
+    "preflight_validation": "filtered mode; excluded unrecorded folder 82-mega-fused; 82 recorded runs validated",
+    "corpus": "Complete permitted corpus verified: 6500 training shards"
+  },
+  "measurements": {
+    "completed_updates": 941,
+    "step_boundaries": {
+      "first": 0,
+      "last": 940
+    },
+    "first_update_seconds_including_compile": 244.68,
+    "logged_dt_seconds_updates_ge_20": {
+      "median": 0.73,
+      "min": 0.71,
+      "max": 0.76,
+      "n": 93
+    },
+    "loss_at_update": {
+      "20": 6.6179,
+      "100": 4.0186,
+      "500": 3.0385,
+      "900": 2.8192,
+      "940": 2.9225
+    },
+    "matched_update_control": "82-mega-fused base-profile-01 (same source bytes, same host): losses 6.6179 at 20 and 4.0186 at 100, identical",
+    "process_wall": "18:19.98",
+    "max_rss_kb": 78040340,
+    "charged_budget_clock_reset_at_update": 4
+  },
+  "stop": {
+    "cause": "External SIGTERM from the collaborating session, not a trainer fault",
+    "coordination_lines": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "trainer_evidence": "torch.distributed.elastic.multiprocessing.api.SignalException: Process 431400 got signal: 15; Exit status: 1; phase training (status.json 13:51:32Z)",
+    "checkpoint": null,
+    "val_bpb": null,
+    "core": null
+  },
+  "outputs": {
+    "attempt_dir": "/mnt/frontier-data/frontier-attempts/83-control-75/full/full-14400-01 (symlink out/full/full-14400-01)",
+    "retained": [
+      "train.log",
+      "steps.log",
+      "preflight.log",
+      "preflight-validation.json",
+      "data-inventory.json",
+      "data-verification.log",
+      "status.json",
+      "executed-control.sh",
+      "driver.log (empty)"
+    ],
+    "shm_released": true,
+    "compile_scratch_retained": "/mnt/frontier-data/frontier-tmp/83-control-75/full-14400-01"
+  },
+  "next": "Relaunch only as a new attempt identity (full-14400-02) after an explicit order from the collaborator and a device window agreed with the user; the stop notice asks not to arm a waiter until then."
+}

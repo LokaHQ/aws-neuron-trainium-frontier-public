@@ -1,0 +1,103 @@
+{
+  "status": "passed",
+  "checked_at_utc": "2026-10-31T10:52:42+00:00",
+  "canonical_sha256": "14971a54e05e197afa9f2c05df7949ac471e833dc098d2dae7b1bee5de025363",
+  "package_sha256": "1c9a5bd4de1e06fe618e7cd3b26e9c9fb113a1e8db0239ef404b2edfdce4cc61",
+  "env": {
+    "R119_BRACKET_ALL": "1",
+    "R119_BRACKET_LABELS": "Input:|Output:",
+    "R119_BRACKET_FULL": "1",
+    "R119_BVALID": "1",
+    "R119_CLEAN": "1",
+    "R119_TASKMIX": "1",
+    "R119_TASKMIX_KINDS": "yesno,mc,shortqa,extqa,qa2,arith",
+    "R119_YESNO_LOWER": "1",
+    "R119_MC_NO_NEGATED": "1",
+    "R119_TASKMIX_DROPPED_BYTE": "128",
+    "R119_RELAID_EXTRA": "16",
+    "R119_RELAID_EXTRA_PROC": "1",
+    "R119_YESNO_NATURAL": "1",
+    "R119_YESNO_NOECHO": "1",
+    "R119_MIXED": "qa2short:0.65,qa2longx:0.10,yesno:0.25",
+    "R119_MC_FORMS": "1",
+    "R119_MC_ROTATE": "1",
+    "R119_QA_LABELLED": "1",
+    "R119_EXTQA_EXACT": "1",
+    "R119_LANE_CAPS": "mixedqa:0.035,arith:0.002,qa2long:0",
+    "R119_MASK": "",
+    "R119_BRACKET_TRAIL": "1",
+    "R119_BVALID_MID": "1",
+    "R119_ANS_CASE": "2",
+    "R119_MINER_NICE": "5",
+    "R119_QA2LONG_EXACT": "1",
+    "R119_ANS_SPAN": "2",
+    "R119_ANS_SPAN_KEEP": "112",
+    "R119_ANS_TRIM": "1",
+    "R119_ANS_STOP": "1",
+    "R119_BRACKET_NEST": "1",
+    "R119_MC_LETTERSESS": "1",
+    "R119_MC_ALLROT": "1",
+    "R119_MC_LETTER_IID": "1",
+    "R119_MATRIX_LR_MULT": "0.75"
+  },
+  "checks": {
+    "source": {
+      "passed": true,
+      "train_py": "train_lanes4.py 14971a54e05e197a",
+      "v16": "7cd4167dd94cdb215b51918e58c6506267a9e1a8c3029dc0921c2d0e94fd4153",
+      "inference": "run 103's"
+    },
+    "base": {
+      "passed": true,
+      "batches": 60,
+      "shared_constants": 227,
+      "differing": [],
+      "only_in_lanes4": 90
+    },
+    "gains": {
+      "passed": true,
+      "batches_changed_by_the_nine_switches": 56,
+      "of": 60
+    },
+    "parity": {
+      "passed": true,
+      "batches": 60,
+      "package_env": "contradicting values of every frozen switch, R119_MASK, R119_DEPTH=22 and six more"
+    },
+    "constants": {
+      "passed": true,
+      "values": {
+        "ANS_CASE": "True",
+        "ANS_CASE_LOWER_ONLY": "True",
+        "ANS_SPAN_MASK": "112",
+        "ANS_SPAN": "2",
+        "ANS_TRIM": "True",
+        "ANS_STOP": "True",
+        "BRACKET_NEST": "True",
+        "MC_LETTERSESS": "True",
+        "MC_ALLROT": "True",
+        "MC_LETTER_IID": "True",
+        "SELECT_MASK": "''",
+        "RELAID_EXTRA": "16",
+        "MINER_NICE": "5",
+        "MATRIX_LR": "0.032812499999999994",
+        "SCALAR_LR": "0.25",
+        "DEPTH": "19",
+        "E4_HASH": "''",
+        "HBM_ATTN_T": "False",
+        "SPDC_WGRAD_INTO": "False"
+      }
+    },
+    "diff": {
+      "passed": true,
+      "changed_lines": 197,
+      "redirected_reads": 98
+    },
+    "loader_speed": {
+      "passed": true,
+      "seconds_per_16x1024_batch": 0.1022,
+      "note": "one rank's loader; maxcore-04 training step ~0.79 s"
+    }
+  },
+  "device_evidence": "none: CPU checks only"
+}

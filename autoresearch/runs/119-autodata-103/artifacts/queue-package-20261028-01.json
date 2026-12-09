@@ -1,0 +1,67 @@
+{
+  "run_id": "119-autodata-103",
+  "source_sha256": "c395c142048f065e847e33dc3411fe51726a4c92f34e4a28fd24ddd96b675cf9",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "files": {
+    "train.py": {
+      "bytes": 697667,
+      "sha256": "c395c142048f065e847e33dc3411fe51726a4c92f34e4a28fd24ddd96b675cf9"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "label": "20261028-01",
+  "status": "prepared_not_submitted",
+  "prepared_at_utc": "2026-10-28T12:48:34+00:00",
+  "canonical_source_sha256": "fffc813badb8988e4f49a8841eaba8ba9860117f57a44c7076fe865e405984ca",
+  "source_changes": "The canonical train.py with every R119_* environment read frozen to a constant (support/package_119.py EDITS): no selection mask, the bracket layout over far-end documents under Input:/Output: labels, lower-case yes/no and non-negated multiple-choice layouts, RELAID_EXTRA = 16. inference.py is run 103's byte for byte.",
+  "checks": {
+    "package_checks": {
+      "receipt": "autoresearch/runs/119-autodata-103/artifacts/local-checks-submission-20261028-01.json",
+      "status": "passed",
+      "names": [
+        "parity",
+        "constants",
+        "diff",
+        "dose",
+        "loader_speed"
+      ]
+    },
+    "prepare_check": "check passed (prepare.check_submission, lifted without torch)",
+    "upload_settings": "each present exactly once"
+  },
+  "evidence": {
+    "attempt": "autoresearch/runs/103-layouts-noom-97/out/full/full-14400-01",
+    "blind": true,
+    "evidence_run": "103-layouts-noom-97",
+    "status": {
+      "phase": "complete",
+      "exit_code": 0,
+      "finished_at_utc": "2026-10-26T15:04:22.067768+00:00"
+    },
+    "core": 0.30228861951889874,
+    "core_wall_seconds": 734.7389790969901,
+    "stored_data": {
+      "receipt": "autoresearch/runs/103-layouts-noom-97/artifacts/stored-data-full-14400-01.json",
+      "non_parameter_bytes": 42765,
+      "allowance_bytes": 1073741824,
+      "fits": true
+    }
+  },
+  "limitations": [
+    "Blind: no device attempt of this exact configuration exists. The re-laid stack was measured once at 1,800 s (probe-1800-relaid-stack-bio-tmfix-01) on top of the core_gemini3pro_step93 selection, which this package cannot use; without the selection, the layouts draw on the far-end reader at the same dose.",
+    "Model, checkpoint and inference are run 103's, so run 103's four-hour checkpoint stands in for scorer compatibility, scoring time and stored data; its scores are run 103's, not this source's.",
+    "3 of 14 run-119 probes on run 103's architecture entered an unstable regime within 300 updates (health lines with negative s0/s1 minima); a four-hour run of this source should be watched there.",
+    "Compliance items for the user: the yes/no answer word is case-folded (Yes -> yes) and the answer's own text is placed before its question (reordering); both are on permitted-shard text with fixed labels."
+  ],
+  "submission": "Not submitted. The user decides, through the portal.",
+  "archive": {
+    "path": "autoresearch/runs/119-autodata-103/artifacts/submission-20261028-01.zip",
+    "bytes": 144725,
+    "sha256": "a21e4347c16541a183474cfea4b1b3ab8ef9ec1c25594da2b5e1ec99705b27b4"
+  }
+}

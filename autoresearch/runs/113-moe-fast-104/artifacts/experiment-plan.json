@@ -1,0 +1,48 @@
+{
+  "run_id": "113-moe-fast-104",
+  "created_utc": "2026-10-27T10:26:29Z",
+  "source_sha256": "4626ac02b7729a48ba6787f76f3bc0be094fa8b3510203f79a439ba73f2325e6",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "latest_launch_utc": "2026-11-04T04:00:00Z",
+  "parent": {
+    "run": "110-moe-steptime-104",
+    "train_py_sha256_prefix": "4e1af8f31641d6e4",
+    "chain": "run 104 669ee78e + C1/C2/C4 (110, c124-01) + C11 probe switches (110, off by default)"
+  },
+  "authority": "the user, October 27 2026: take the device, bring run 104's step to 0.79 s or lower, then run the four-hour run; run 104's official submission sub-b1958898 crashed after 4 h with 'NRT:nrt_tensor_allocate Failed to allocate nrt tensor UNNAMED'.",
+  "mechanism": [
+    "Finalization HBM fix: PackedAnvilAdamW.publish_masters gathers into the dead gradient buffer (grads_buf) instead of allocating a fresh world*chunk fp32 tensor; torch.neuron.empty_cache() after a synchronize before the finalization gathers. Values and training arithmetic unchanged.",
+    "110 C11 memory-for-time settings become the source defaults (the official launch passes no environment): R110_HEAD_CHUNKS 4 -> 1 (full bf16 logits, about 1 GiB more held into the backward) and R110_SAVE_HIDDEN 4 -> 11 (expert hidden activations kept in 11 layers instead of recomputed, about 0.5 GB more)."
+  ],
+  "evidence_before": {
+    "c124-01 (110)": "median update 0.8167 s over updates 50-699; trajectory within 0.0012 of probe-1800-03",
+    "c11-01 (113 launcher, same source with R110_HEAD_CHUNKS=1 R110_SAVE_HIDDEN=11, 300 updates)": "median logged dt 0.785 s (0.785/0.790/0.780 over 20-99/100-199/200-299), 0.030 s below c124-01 at matching updates; mean loss -0.0005 against c124-01 and -0.0064 against probe-1800-03 over updates 50-299; zero allocation failures",
+    "crash": "probe-1800-03 logged 108 retried failed allocations of 1,811,939,328 bytes at finalization; that size is 64 x 7,077,888 x 4 B, the publish_masters buffer. The official four-hour run failed at about 4 h 7 min after submission, at the same stage by timing (the official log was not read)."
+  },
+  "hypothesis": "The sum of the 110 changes and C11 gives a median update of 0.79 s or lower, with no change to the model or data; finalization completes without any failed device allocation. At 1800 s the run makes about 2,250 updates against 1,946, so BPB/CORE are at least level with probe-1800-03 (0.833837 / 0.184789).",
+  "decision_criteria": {
+    "probe-1800-01 (1800 s, scored)": [
+      "exit 0, final.pt written, zero 'Failed to allocate' lines in train.log, both pinned scorers exit 0",
+      "median logged dt over updates 50 to the end at most 0.79 s",
+      "val_bpb at most 0.8358 (probe-1800-03 plus 0.002) and CORE at least 0.1748 (minus 0.01); anything better is expected from the extra updates"
+    ],
+    "full-14400 (four hours)": "run only after probe-1800-01 passes, on the user’s order of October 27 (conditional on reaching 0.79 s). Same checks; scored with both pinned scorers; official submission needs the user’s order."
+  },
+  "attribution_limits": "Changes are combined (110 C1+C2+C4, C11 defaults, finalization fix). C1/C2/C4 were measured together in c124-01 and C11 in c11-01; the finalization fix is exercised only by a full-horizon run.",
+  "compliance": {
+    "initialization_update_provenance": "unchanged from run 104/92: eligible weights start without corpus statistics and train only through the model's own output-loss gradients; 34.36B hashed host-memory rows gradient-trained, initialized without counts",
+    "non_parameter_bytes": "run 104 probe: 76,425 bytes against the 1 GiB allowance; this source adds no stored tensors",
+    "fitted_values": "none",
+    "hyperparameter_provenance": "run 104 plan; C11 settings chosen from the c11-01 screen (a step-time choice, no CORE content)",
+    "training_text": "shards 00000-06499 with run 101's layouts, unchanged; no CORE content"
+  },
+  "budget": {
+    "probe_seconds": 1800,
+    "full_seconds": 14400,
+    "ranks": 64,
+    "lnc": 2,
+    "seed": 42,
+    "global_batch_tokens": 1048576
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "run_id": "15-prefix-prediction",
+  "attempt_id": "probe-1800-01",
+  "stage": "probe",
+  "phase": "failed-startup",
+  "budget_seconds": 1800,
+  "budget_completed": false,
+  "status": {
+    "phase": "training",
+    "exit_code": 1,
+    "finished_at_utc": "2026-10-11T06:37:40.830676+00:00"
+  },
+  "source_sha256": "1fdf600ba12d1e68b3c4b2e0f3dd18c0f8da9170999b444650c0eb9204c58d19",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "training_started_at_utc": "2026-10-11T06:35:46Z",
+  "completed_optimizer_updates": 0,
+  "executed_global_tokens": 0,
+  "checkpoint": null,
+  "results": {
+    "val_bpb": null,
+    "core": null
+  },
+  "reason": "Native zero-coefficient loss failed predeclared exact parent comparison: relativeL2 9.826502668016412e-8/scaledmax6.534682418518636e-7 versus fixed0/0. No optimizer updates/checkpoint/scores; bounds unchanged.",
+  "training_shard_count": 6500,
+  "device_parity": {
+    "path": "out/probe/probe-1800-01/prefix-device-parity.json",
+    "status": "failed",
+    "wall_seconds": 79.44343669200316,
+    "completed_cases": 0,
+    "scope": "Raw first case reached exact-zero-weight parent loss assertion; no completed case or full device-gradient evidence."
+  },
+  "transfer_files": 59,
+  "local_handoff": "complete: all59files checksum verified and local UI inspected",
+  "diagnosis": {
+    "classification": "native numerical parity / exact-zero-coefficient forward equivalence",
+    "observed": "Cloned forward changed native primary-loss rounding by tiny amounts despite mathematically zero auxiliary term. CPU interpretation/simulation did not reproduce this device difference. Compiler arithmetic/scheduling explanation remains an inference, no trace establishes root cause.",
+    "repair_scope": "Preserve17 source/support/outputs and exact bounds. Separate18 identity against06 can reuse unchanged original CE forward loss/LSE, then a separate small auxiliary-gather/correction kernel. Avoid recomputing parent reduction in modified clone; combined backward retains declared fixed tolerance. New source/CPU/harness/device gates and fully accounted extra call required before training."
+  },
+  "scorer_status": "Bothscorers and success-only record_control.py inapplicable without checkpoint. No executed optimizer boundaries or training curve; analyze_control.py cannot provide a completed-budget result.",
+  "ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T06:41:41.303874+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "Failedstartup/zerooptimizerupdates/nocheckpoint/scores;allthreebudgetslotsunmeasured",
+      "30min matchedparent06 BPB0.8412/CORE0.1827; no fabricated timing",
+      "Rendered exact0/0failure, frozen source/provenance/receipt links and proposed separate18 repair",
+      "No training figure applicable: nooptimizerupdates"
+    ]
+  }
+}

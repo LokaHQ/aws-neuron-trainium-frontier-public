@@ -1,0 +1,38 @@
+{
+  "run_id": "76-cooldown70",
+  "submission_id": "sub-f63a0327-rq1",
+  "status": "SCORED",
+  "observed_at": "2026-10-18T16:21:27.470093+00:00",
+  "source_url": "https://d3n62br6wsx257.cloudfront.net/",
+  "source_surface": "Authenticated My Submissions and rendered submission detail card, read through browser accessibility tree",
+  "raw_detail_text": "Scored successfully. val_bpb=0.7312495521803407 core=0.2822490003322217",
+  "val_bpb": 0.7312495521803407,
+  "core": 0.2822490003322217,
+  "mapping_evidence": "runs/76-cooldown70/artifacts/official-retry-20261017-01.json",
+  "mapping_provenance": "Authenticated portal: matching original ID plus -rq1 and retained submission timestamp",
+  "submitted_source_sha256": "f6895a070a5579918eccbea1c5f37fdc4333ce44beb148f25f32caefc8c67510",
+  "leaderboard_evidence": "runs/75-hostmem-4gram/artifacts/leaderboard-20261018-01.json",
+  "leaderboard_updated_at": "2026-10-18T15:32:16.454822+00:00",
+  "official_composite": null,
+  "estimated_composite": 0.43173442675134843,
+  "composite_fit": {
+    "val_bpb": 1.5671976018667213,
+    "core": -2.2587638459288675,
+    "intercept": -0.07674428029180816,
+    "max_residual": 4.413136522884997e-15,
+    "entries": 10
+  },
+  "composite_scope": "Only the public team-best composite is directly published. Other composites are descriptive estimates on this single snapshot scale; normalization constants are not organizer-published.",
+  "delta_from_original_run62": {
+    "val_bpb": -0.0003363565183336359,
+    "core": -0.007624384449548438
+  },
+  "delta_from_run75": {
+    "val_bpb": 0.002403922259384683,
+    "core": -0.020330931547877518
+  },
+  "assessment": "Slight BPB improvement but lower CORE than original run62; worse fitted composite.",
+  "scope": "Official execution only. No new local device training or scoring; local budget slots and parent selection unchanged. Portal exposes no checkpoint download, training log, update count or scorer runtime in this detail card; no local checkpoint handoff claimed.",
+  "retry_of": "sub-f63a0327",
+  "retry_source_provenance": "Source hash inherited from original upload receipt; retry files were not independently downloaded"
+}

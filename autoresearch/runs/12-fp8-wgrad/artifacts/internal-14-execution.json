@@ -1,0 +1,40 @@
+{
+  "run_id": "14-fp8-wgrad-internal",
+  "attempt_id": "probe-1800-01",
+  "stage": "probe",
+  "budget_seconds": 1800,
+  "launched_at_utc": "2026-10-11T03:40:57.320346+00:00",
+  "launch_ssm_command_id": "271df91c-4c11-46fc-8e0c-ce615cac762d",
+  "tmux_session": "frontier-14-fp8-wgrad-internal",
+  "driver_log": "/home/ubuntu/frontier-14-fp8-wgrad-internal-probe-1800-01-driver.log",
+  "latest_observation": {
+    "phase": "training-and-evaluations-complete",
+    "completed_optimizer_steps_observed": 5585,
+    "training_shard_count": 6500,
+    "public_bpb": 0.8468061847636791,
+    "core": 0.17026919303246782,
+    "core_tasks": 22,
+    "device_parity": "Original full-shape rankzero fixture passed; no64-rank agreement claim",
+    "status": {
+      "phase": "complete",
+      "exit_code": 0,
+      "finished_at_utc": "2026-10-11T04:20:22.227495+00:00"
+    }
+  },
+  "training_start_notification_delivered": true,
+  "local_handoff": "complete: all59files checksum/UI verified",
+  "device_parity_observation": "artifacts/device-parity-observation.json",
+  "training_start_notification_note": "Delivered once after103 actualoptimizerupdates; estimate04:15UTC/06:15local time separatefromscorers/export.",
+  "latest_check_ssm_command_id": "2879637e-391f-460d-bdac-651c630aecb7",
+  "observed_at_utc": "2026-10-11T04:25:14.616520+00:00",
+  "ui_inspection": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T04:28:56.362428+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "All three budget slots;1800s BPB/CORE and matched06 deltas",
+      "Rendered report/source/evidence links and retained06 criterion",
+      "Loaded training figure; curve and sampled-step units inspected"
+    ]
+  }
+}

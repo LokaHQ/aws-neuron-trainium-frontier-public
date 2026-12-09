@@ -1,0 +1,69 @@
+{
+  "generated_from": "runs.jsonl",
+  "run_id": "148-best-147",
+  "budget_results": {
+    "600": null,
+    "1800": {
+      "attempt_id": "probe-1800-best-a-01",
+      "schedule_kind": "standalone",
+      "results": {
+        "val_bpb": {
+          "value": 0.8073774737441736,
+          "unit": "bits/byte",
+          "stage": "probe",
+          "evaluator": "prepare.py eval-public",
+          "budget_seconds": 1800
+        },
+        "core": {
+          "value": 0.23237395048324394,
+          "unit": "score",
+          "stage": "probe",
+          "evaluator": "pinned CORE22; 90a7c19e28ee7a52",
+          "budget_seconds": 1800
+        }
+      },
+      "evidence": [
+        "runs/148-best-147/artifacts/import-analysis-20261101-1815.json"
+      ]
+    },
+    "14400": {
+      "attempt_id": "full-14400-best-a-full-01",
+      "schedule_kind": "standalone",
+      "results": {
+        "val_bpb": {
+          "value": 0.7021429046956796,
+          "unit": "bits/byte",
+          "stage": "full",
+          "evaluator": "prepare.py eval-public",
+          "budget_seconds": 14400
+        },
+        "core": {
+          "value": 0.34592330563766904,
+          "unit": "score",
+          "stage": "full",
+          "evaluator": "pinned CORE22; 90a7c19e28ee7a52",
+          "budget_seconds": 14400
+        }
+      },
+      "evidence": [
+        "runs/148-best-147/artifacts/submission-20261101-148-02/readiness-and-compliance.json"
+      ]
+    }
+  },
+  "results": {
+    "val_bpb": {
+      "value": 0.7021429046956796,
+      "unit": "bits/byte",
+      "stage": "full",
+      "evaluator": "prepare.py eval-public",
+      "budget_seconds": 14400
+    },
+    "core": {
+      "value": 0.34592330563766904,
+      "unit": "score",
+      "stage": "full",
+      "evaluator": "pinned CORE22; 90a7c19e28ee7a52",
+      "budget_seconds": 14400
+    }
+  }
+}

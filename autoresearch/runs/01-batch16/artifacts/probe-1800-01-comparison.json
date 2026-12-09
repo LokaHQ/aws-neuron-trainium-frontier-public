@@ -1,0 +1,76 @@
+{
+  "control": "baseline/probe-1800-01",
+  "candidate": "001-batch16/probe-1800-01",
+  "quality": {
+    "val_bpb": {
+      "parent": 0.8422101789288063,
+      "candidate": 0.8412293637645808,
+      "delta": -0.0009808151642255458
+    },
+    "core": {
+      "parent": 0.17788421202150262,
+      "candidate": 0.17978836367677473,
+      "delta": 0.0019041516552721072
+    }
+  },
+  "criterion": "passed provisionally; no short-run KEEP",
+  "timing": {
+    "throughput_parent": 4533972.025415227,
+    "throughput_candidate": 4028265.8346333853,
+    "throughput_relative_change": -0.11153712196438359
+  },
+  "curve_windows": {
+    "parent": [
+      {
+        "update_fraction": [
+          0.25,
+          0.5
+        ],
+        "median_sampled_ema": 2.9474
+      },
+      {
+        "update_fraction": [
+          0.5,
+          0.75
+        ],
+        "median_sampled_ema": 2.8209
+      },
+      {
+        "update_fraction": [
+          0.75,
+          1.0
+        ],
+        "median_sampled_ema": 2.762
+      }
+    ],
+    "candidate": [
+      {
+        "update_fraction": [
+          0.25,
+          0.5
+        ],
+        "median_sampled_ema": 2.9633000000000003
+      },
+      {
+        "update_fraction": [
+          0.5,
+          0.75
+        ],
+        "median_sampled_ema": 2.8474
+      },
+      {
+        "update_fraction": [
+          0.75,
+          1.0
+        ],
+        "median_sampled_ema": 2.76165
+      }
+    ]
+  },
+  "limitations": [
+    "Seed42 evidence only; no repeat uncertainty interval",
+    "EMA loss at different batches/data positions is not a matched-update comparison",
+    "No peak device memory, explicit gradient-finiteness audit or rank parameter-hash measurement",
+    "No official normalized joint score or full-budget validation"
+  ]
+}

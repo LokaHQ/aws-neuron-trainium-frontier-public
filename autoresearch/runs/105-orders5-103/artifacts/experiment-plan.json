@@ -1,0 +1,45 @@
+{
+  "run_id": "105-orders5-103",
+  "created_at_utc": "2026-10-26T11:52:00+00:00",
+  "phase": "phase2",
+  "latest_launch_utc": "2026-11-03T18:00:00Z",
+  "authorization": "the collaborator, 2026-10-26 in the Claude Code session: the collaborator leads device use this week; keep experimenting along the optimization path and redirect follow-ups as results come in.",
+  "idea": "Run 85's never-run 5-gram swap on run 103's model: host-memory heads 6 and 7 (trigram) become 5-gram heads with run 85's multipliers, orders 2, 2, 4, 4, 3, 3, 5, 5. The analogous 4-gram swap gave -0.0027 BPB officially (75 against 62); the 2026-10-14 overnight screen measured about -0.002 matched-update loss for orders including 5-grams. Same head count, rows, dimensions and host work per step.",
+  "hypothesis": "Longer memory contexts lower loss at matched updates. Falsifier for the screen: mean logged loss over updates 1,500-1,999 not at least 0.002 below run 103's control probe ctl-01.",
+  "parent_provenance": {
+    "selected_parent": "103-layouts-noom-97 (running full-14400-01; source f10fa954)",
+    "parent_source_sha256": "f10fa954244ac6312db740433ff8cc28aa68c50a4f67e087b1263316ff64333a",
+    "source_changes": "One statement: HOSTMEM_HEADS heads 6 and 7 carry run 85's 5-gram multipliers (85-orders-5gram/train.py)."
+  },
+  "source_sha256": "d2d76e5b61969804b45e0a4635e6291ae1a1ad5ffaeee6846ce914276847e8a3",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "grad_accumulation": 1,
+  "sequence_length": 1024,
+  "training_shards": "all 6,500 permitted shards 00000-06499, verified before each probe; run 103's data order and re-laid lanes",
+  "checks": "artifacts/local-checks.json (support/check_105.py)",
+  "probe_plan": {
+    "launcher": "support/probe105.sh (run 102's checkpoint-free probe launcher with this run's paths): no checkpoint, no scorer owed",
+    "budget": "NUM_STEPS=2000 on the four-hour schedule horizon (MAX_TRAIN_SECONDS=14400), about 1,600 s of training",
+    "attempts": [{"attempt_id": "orders5-01", "switches": "none (source defaults)", "control": "103-layouts-noom-97 out/short/ctl-01 (run 103's source, defaults, same launcher settings)"}],
+    "decision_criteria": "orders5-01 minus 103's ctl-01, mean logged loss over updates 1,500-1,999: at most -0.002 positive (a four-hour run of this source); otherwise not pursued. A median update time more than 0.01 s above the control's counts against it."
+  },
+  "full_run": {
+    "attempt_id": "full-14400-01",
+    "launch": "only if the probe is positive",
+    "criterion": "against run 103's four-hour result: BPB at least 0.0015 lower and CORE no more than 0.006 lower"
+  },
+  "compliance": {
+    "trained_parameters": "As in run 103: zero-initialized host-memory rows changed only by the model's own output-loss gradients.",
+    "stored_data": "As in run 103 (about 36 KB of non-parameter bytes expected).",
+    "fitted_values": "None.",
+    "hyperparameters": "Run 85's predeclared multipliers; nothing chosen from CORE.",
+    "training_text": "Run 103's: permitted shards with run 97's re-laid lanes (see run 103's compliance note)."
+  },
+  "attempts": []
+}

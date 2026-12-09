@@ -1,0 +1,26 @@
+## CSQA n=1221 acc 0.203±0.012 (n=1221)
+  pred dist {'A': 0.859, 'B': 0.088, 'C': 0.016, 'D': 0.038}  gold dist {'A': 0.196, 'B': 0.209, 'C': 0.403, 'D': 0.192}
+  P(pred==last shot gold) 0.206±0.012 (n=1221) ; independence base 0.203 ; P(gold==last) 0.276±0.013 (n=1221)
+  acc gold==last 0.160±0.020 (n=337) | gold!=last 0.219±0.014 (n=884)
+  errors that copy last-shot letter: 197 of 973 errors (0.202); acc if those were all fixed (upper bound) 0.364
+  unique-majority items 988: P(pred==maj) 0.114±0.010 (n=988) P(gold==maj) 0.332±0.015 (n=988)
+  acc gold==maj 0.076±0.015 (n=328) | gold!=maj 0.276±0.017 (n=660)
+  P(pick letter | shot count c): {0: '0.281/0.186 gold (n=413)', 1: '0.326/0.203 gold (n=1012)', 2: '0.291/0.237 gold (n=1300)', 3: '0.248/0.258 gold (n=956)', 4: '0.173/0.286 gold (n=595)', 5: '0.094/0.352 gold (n=608)'}
+  debiased acc (subtract per-letter mean loss) 0.256±0.012 (n=1221) ; conditional on last-shot letter 0.262±0.013 (n=1221)
+  per-letter mean loss [1.059, 1.476, 1.596, 1.611]
+  wrong-option loss minus gold loss: when wrong letter==last -0.018 (n=884) vs not -0.047 (n=2779)
+  P(pred==2nd-last shot gold) 0.209±0.012 (n=1221) (P(gold==2nd-last) 0.296±0.013 (n=1221))
+## boolq n=3270 acc 0.619±0.008 (n=3270)
+  P(pred yes) 0.633±0.008 (n=3270) ; P(gold yes) 0.622±0.008 (n=3270) ; always-yes acc 0.622
+  P(pred==prev shot gold) 0.540±0.009 (n=3270) ; independence base 0.531
+   prev=n gold=n: acc 0.508±0.023 (n=476) P(pred yes) 0.492
+   prev=n gold=y: acc 0.702±0.016 (n=774) P(pred yes) 0.702
+   prev=y gold=n: acc 0.465±0.018 (n=761) P(pred yes) 0.535
+   prev=y gold=y: acc 0.703±0.013 (n=1259) P(pred yes) 0.703
+  acc gold==prev 0.650±0.011 (n=1735) | gold!=prev 0.584±0.013 (n=1535)
+  P(pred yes | #yes shots): {3: '0.590 (n=134)', 4: '0.608 (n=265)', 5: '0.636 (n=634)', 6: '0.638 (n=810)', 7: '0.613 (n=757)', 8: '0.666 (n=473)', 9: '0.660 (n=197)'}
+  acc by item passage-length quartile: ['0.641±0.017 (n=817)', '0.617±0.017 (n=818)', '0.616±0.017 (n=817)', '0.601±0.017 (n=818)']
+  P(pred yes) by passage quartile: [0.662, 0.658, 0.623, 0.588]
+  truncated contexts 3269/3270; acc truncated 0.619±0.008 (n=3269) vs not 0.000±0.000 (n=1)
+  debiased acc 0.598±0.009 (n=3270) ; debiased conditional on prev shot 0.596±0.009 (n=3270)
+SUMMARY {"csqa": {"acc": 0.2031122031122031, "copy": 0.20556920556920558, "deb": 0.25552825552825553, "deb2": 0.2620802620802621}, "boolq": {"acc": 0.618960244648318, "pyes": 0.6327217125382263, "copy": 0.5397553516819572, "deb": 0.5984709480122324}}

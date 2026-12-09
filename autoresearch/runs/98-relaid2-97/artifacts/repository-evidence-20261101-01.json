@@ -1,0 +1,2136 @@
+{
+  "run_id": "98-relaid2-97",
+  "files": [
+    {
+      "path": "autoresearch/runs/98-relaid2-97/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/train.py",
+      "bytes": 750951,
+      "sha256": "4117d99d56e025f1ff8eee75c88daede6fe42b75e81f0f0636249b7b1a19225d"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/artifacts/experiment-plan.json",
+      "bytes": 5325,
+      "sha256": "9b7fd1ac2ff94a4ce6d048dbd549c6c49d9c27ac925d2f20daffcb29342bd32d"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/artifacts/local-checks.json",
+      "bytes": 2020,
+      "sha256": "39c439cb0892106e78a8d0924660382eae569f70d6e72cd3c509c3a1e6c2d088"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/artifacts/staged-files.json",
+      "bytes": 3361,
+      "sha256": "5370dadec235ddf13163aa60187262efc1a515807c89dbfa3cfa4a820a598b89"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/artifacts/prof98-01/timeline.txt",
+      "bytes": 24001,
+      "sha256": "b7ec305ab52f3a1cc3b87eae11a76988dbf6dc3414931ea7794727382e359ba8"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/artifacts/prof98-01/device-ops.txt",
+      "bytes": 7260,
+      "sha256": "2ce6dfa3b8dfb7f2430e5841defa6bae327d7e4c07089e67a07854eeb20d9150"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/artifacts/prof98-01/main-thread-host-ops.txt",
+      "bytes": 2790,
+      "sha256": "c6f825cb341d6d77545ad5636f217166fc7a86f5b2818a692883b08a764b0584"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/artifacts/prof98-01/boundary-host-ops.txt",
+      "bytes": 2344,
+      "sha256": "0f97bed48f694e3eb847ff5bc56f49553e713cc7bc710e9713a689fc36e237ac"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/support/check_headbwd98.py",
+      "bytes": 4981,
+      "sha256": "4e9ae9d164a021369416d76a28e6a1e9ab4cfbe80a12c05705ecd68cc00813e3"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/support/postprocess_profile.sh",
+      "bytes": 3985,
+      "sha256": "89a8a34eb6cb0a929d0ae28a3136516ba6cd7689022f524dcce70d9275d88437"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/support/check_fused98.py",
+      "bytes": 5800,
+      "sha256": "cfed1d9a22b3e26736be456ddccc71e96bc614d00d756e89096881e7cf4a62da"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/support/check_h2d98.py",
+      "bytes": 4860,
+      "sha256": "919e615ec89ade9b41e2c49bf15c376bd1473ee891862c0751416b7da9f08d0f"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/support/compare_profiles98.py",
+      "bytes": 2458,
+      "sha256": "00ad0c563c31c7d8d88627372d3cdba515354c833d162dfeda19e67968ac7538"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/support/remote.py",
+      "bytes": 5536,
+      "sha256": "21b4f068792ef1ff0709db7ec55ff22046c91c54879703881d0e8ab45611a98d"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/support/profile98.sh",
+      "bytes": 5362,
+      "sha256": "5eb0638c7a055d20af5a8c44a0fccc6bb2e7b253ef2fd2dcd58c2cc2a50946a1"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/support/check_overlap98.py",
+      "bytes": 2714,
+      "sha256": "efe2055f7924a1e1e324da79a75c65b56f23770a459b877187c52902caa82abb"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/support/check_native98.py",
+      "bytes": 4716,
+      "sha256": "84980ffe15f07b828f950cc83a06cc4eb4eaa2444df5b1b59ac9e6dedf911307"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/support/evaluate_core.sh",
+      "bytes": 3458,
+      "sha256": "8d342bf3767c9852cf053c9fcf560bcf35d866a84b7c5c4753b7899eb3b1de45"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/support/check_wgrad98.py",
+      "bytes": 4490,
+      "sha256": "24914a9df449647d240883d4509dd9db279f3130485f6c020c9721ee9e602a6d"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/support/drift_98.py",
+      "bytes": 2471,
+      "sha256": "c11cb305233c93598a68c933bbf55b47dcdf92873c3c3e618b09c43fdd18643d"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/support/check_98.py",
+      "bytes": 25159,
+      "sha256": "e8271564a4500dd61e27d5fb95c9eeead33b0f9afbe5605ac943df6b2bbfd2fd"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/support/probe_bpb98.sh",
+      "bytes": 4924,
+      "sha256": "a4a16957237faa2a4022f5317eef462a5b792b7a603fea289d035a8d0bb9369e"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/support/export_evidence.py",
+      "bytes": 3747,
+      "sha256": "324914956ca86db36b0190be49fc1362d85523ac42187f1603ff205a4a9c1c6e"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/support/profile_wrapper.py",
+      "bytes": 8804,
+      "sha256": "5340ab6037baa621cdafaff1e776590b22063017b54e708d71af863daa51d008"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/support/run_control.sh",
+      "bytes": 7611,
+      "sha256": "c51b721894dee71c66cce5c6e9d76b4994fc4df8579169478d757abc43e8ecb5"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/support/check_cerow98.py",
+      "bytes": 4158,
+      "sha256": "d83f0024fd0f65f11b7a67c5aafd6290b48c0d2a145e55f5ff3a21a67433845b"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/support/analyze_profile.py",
+      "bytes": 23754,
+      "sha256": "21a7c273c7eda0e0ce54e4a623ad273955e140e60da0273743e82071c0bdfef7"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/support/check_head98.py",
+      "bytes": 5605,
+      "sha256": "4291e0f33ac132c292bd184213fd86cc4833c50a5c4351ac4eea59212ca5c0f8"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/support/verify_corpus.py",
+      "bytes": 2618,
+      "sha256": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/full/full-14400-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/full/full-14400-01/preflight.log",
+      "bytes": 3645,
+      "sha256": "f3fc26ecf17c0d4f8b06b47d8a39fd8ac852a763f1e79f1cdd190f5c14e9ee89"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/full/full-14400-01/train.log",
+      "bytes": 90883,
+      "sha256": "6d5f8bf66baa814f14fbe1e96c5cbd784c73ec0cbe11b32d7e147e788ed1f0ac"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/full/full-14400-01/status.json",
+      "bytes": 101,
+      "sha256": "ae70ae8016bc3b30bbd1172e77b6d967eefa3228464e1af50b52df8272210297"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/full/full-14400-01/executed-control.sh",
+      "bytes": 7611,
+      "sha256": "c51b721894dee71c66cce5c6e9d76b4994fc4df8579169478d757abc43e8ecb5"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/full/full-14400-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "1a628281343fabbfa0f97468c76ad161f2c8d247143a73b75fd9a0cb070a1657"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/full/full-14400-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "83aec6fa84f0634240bc897aaec4422d370c6df3be7eb7caac142ad0e6eca106"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-02/train.py",
+      "bytes": 694687,
+      "sha256": "b76bc6d3d629b4be11a769bc2e88b3907d5586b94d1ef97d2227b34025a7fdbf"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-02/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-02/preflight.log",
+      "bytes": 957,
+      "sha256": "aad67051f571a2984b7a208da1c6807865e9ed5100bd7ebca2ca4c581e6560cb"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-02/status.txt",
+      "bytes": 35,
+      "sha256": "74d6d27ee89f8a4f5c069c4d2e40efff3d1647958746fa393f8d4658115f5ba3"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-02/probe_bpb98.sh",
+      "bytes": 4924,
+      "sha256": "a4a16957237faa2a4022f5317eef462a5b792b7a603fea289d035a8d0bb9369e"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-02/train.log",
+      "bytes": 682554,
+      "sha256": "91b32b349f72eec746ccf62f6757bc24f18cc14f8fa47f65ed58c4fcbc03392e"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-02/data-verification.log",
+      "bytes": 666,
+      "sha256": "17946701464e0b7e92d38f89a83ff268b5ab2cde5813e1fa4be7939854fceaf1"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-02/eval-public.log",
+      "bytes": 2322,
+      "sha256": "b6b582eb1bbefa1ef2f52e7809282eba6e4dac697fc6612428e0d6a6c219116d"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-02/steps.log",
+      "bytes": 6890,
+      "sha256": "868c2aedfc2da6f4192fd33477d574c309b189d0ee3356b97a865569d9779bb0"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-02/train.py",
+      "bytes": 729698,
+      "sha256": "7a945f41b20ffe5da1605d44f3620a28eb2ced6e70e3c7a2848053f5d33e07e9"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-02/profile98.sh",
+      "bytes": 5362,
+      "sha256": "5eb0638c7a055d20af5a8c44a0fccc6bb2e7b253ef2fd2dcd58c2cc2a50946a1"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-02/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-02/preflight.log",
+      "bytes": 1359,
+      "sha256": "f8c9338ec23ca9ef88de59cc37a5bec1d505a9918fb16e959505094660d4745a"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-02/status.txt",
+      "bytes": 35,
+      "sha256": "df87fdf286205f581e41daad5793ddc5344f6c0b40faaebd8b6ad4a0db0f0f4e"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-02/train.log",
+      "bytes": 621691,
+      "sha256": "13a8260a19e96604258f57ca1e3c7e5188e6156f5e6e67bd05be9cc2592fa66d"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-02/analyze_profile.py",
+      "bytes": 23754,
+      "sha256": "21a7c273c7eda0e0ce54e4a623ad273955e140e60da0273743e82071c0bdfef7"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-02/profile_wrapper.py",
+      "bytes": 8804,
+      "sha256": "5340ab6037baa621cdafaff1e776590b22063017b54e708d71af863daa51d008"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-02/data-verification.log",
+      "bytes": 666,
+      "sha256": "af24ceeed2a65b92b61b4041ca291c19643d8f317d18be7d3c4f6b027dde488c"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-02/steps.log",
+      "bytes": 12,
+      "sha256": "9d6093db34ed3db1834973eb10698ddb099971d39ac0e4707485d5f5aa5b0595"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-02/postprocess.log",
+      "bytes": 83,
+      "sha256": "95cc44c954151f3d029bb1a4329e392557a2d4ab9728271a7db9c804486ccd4b"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-02/training-finished.txt",
+      "bytes": 21,
+      "sha256": "a2aba35067840498661881bbaccc082b1adea8668f5729f435ff5d17391f3e4e"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-02/training-started.txt",
+      "bytes": 21,
+      "sha256": "b71c4d07243f14b5a906fb1bdc4a6271f2368aa8c49aa8bf3a66f990cd477e3f"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-02/postprocess_profile.sh",
+      "bytes": 3985,
+      "sha256": "89a8a34eb6cb0a929d0ae28a3136516ba6cd7689022f524dcce70d9275d88437"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-02/analysis/explorer-version.txt",
+      "bytes": 89,
+      "sha256": "6b3f39e150c8e5ae03752f743066c078504f1ee4a5c15cfb353dba570a5a0e58"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/train.py",
+      "bytes": 731735,
+      "sha256": "80dd89749c7b69c1649c5c5f3f8153a274c2c89c06d922ed6aa32eadeb698595"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile98.sh",
+      "bytes": 5362,
+      "sha256": "5eb0638c7a055d20af5a8c44a0fccc6bb2e7b253ef2fd2dcd58c2cc2a50946a1"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/preflight.log",
+      "bytes": 1376,
+      "sha256": "6a79887459e7f1945992617c67ca57416efbbdd05a84c42bcf8af428e33d57d4"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/status.txt",
+      "bytes": 35,
+      "sha256": "050838fadfb66e44d299be6508dd403e8e686f5842b9c670dd00b278b2dd9a38"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/train.log",
+      "bytes": 733524,
+      "sha256": "87d9cd04716cc053840f6e365f50b1d830eff40b52b416e6b8dd5ac472cc20f4"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/analyze_profile.py",
+      "bytes": 23754,
+      "sha256": "21a7c273c7eda0e0ce54e4a623ad273955e140e60da0273743e82071c0bdfef7"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile_wrapper.py",
+      "bytes": 8804,
+      "sha256": "5340ab6037baa621cdafaff1e776590b22063017b54e708d71af863daa51d008"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/data-verification.log",
+      "bytes": 666,
+      "sha256": "9fb741cf186d545e0beaf5c457cfe4cd7c3a4e96f5eab8d35168a79ac88ca7b4"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/steps.log",
+      "bytes": 1290,
+      "sha256": "28e6866d8e434fa7ac195ea130ad24c0aaa6cc10974a85c08aeaae5a0a523476"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/postprocess.log",
+      "bytes": 7559,
+      "sha256": "33d62d39d1fddc7e859dd7787abe072ce1aa504e773884a5783ab419a953946d"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/training-finished.txt",
+      "bytes": 21,
+      "sha256": "6bdae18f811e2a1a0ad722fc6878cc97362222b6593a39bcb8f18f90c7442663"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/training-started.txt",
+      "bytes": 21,
+      "sha256": "941d3b3603abc041e480204e31fdaf2520ba36913bc2a486cb81773a308803cd"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/postprocess_profile.sh",
+      "bytes": 3985,
+      "sha256": "89a8a34eb6cb0a929d0ae28a3136516ba6cd7689022f524dcce70d9275d88437"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/analysis/explorer-version.txt",
+      "bytes": 89,
+      "sha256": "6b3f39e150c8e5ae03752f743066c078504f1ee4a5c15cfb353dba570a5a0e58"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/analysis/rank00-view.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/analysis/summary.json",
+      "bytes": 46189,
+      "sha256": "af9b0b06d547e78df98dda7d9dfb150c984292fac7e85bbe5b156fd43ca57107"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/analysis/update-times.txt",
+      "bytes": 344,
+      "sha256": "de0645f4e30bea4d856ac31bed38bb5f398d698894219aa5412b624c86024076"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/analysis/timeline.txt",
+      "bytes": 41233,
+      "sha256": "c8443451591d5967c1f6854b3471e841c7a06d8de6c0084cfb5e57bb8945d752"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/train.py",
+      "bytes": 746203,
+      "sha256": "3e819fc99ab3a5748203f16a901754e1a6da1f2a86ac2903d1065de43fcb2869"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile98.sh",
+      "bytes": 5362,
+      "sha256": "5eb0638c7a055d20af5a8c44a0fccc6bb2e7b253ef2fd2dcd58c2cc2a50946a1"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/preflight.log",
+      "bytes": 1359,
+      "sha256": "3b732b895f391980bc29b9bbc52d3767b30a9c66e0381e6b80632f71347965e3"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/status.txt",
+      "bytes": 35,
+      "sha256": "2b73c37d30772ee8cf214e782000a2c9075e777259be7482cd267f0ccf97ec76"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/train.log",
+      "bytes": 735946,
+      "sha256": "6e81a43c39a2909cc288862209ec6f7da52f10a31d80f4a4a386b4bb96084fa8"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/analyze_profile.py",
+      "bytes": 23754,
+      "sha256": "21a7c273c7eda0e0ce54e4a623ad273955e140e60da0273743e82071c0bdfef7"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile_wrapper.py",
+      "bytes": 8804,
+      "sha256": "5340ab6037baa621cdafaff1e776590b22063017b54e708d71af863daa51d008"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/data-verification.log",
+      "bytes": 666,
+      "sha256": "a8ab999e7457495519e3aa59d81104195c69f2d6019261927242583a9a96849c"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/steps.log",
+      "bytes": 1290,
+      "sha256": "28e6866d8e434fa7ac195ea130ad24c0aaa6cc10974a85c08aeaae5a0a523476"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/postprocess.log",
+      "bytes": 7559,
+      "sha256": "42812a584e9035425acdfa627efad30721c0c5e39a5f131529bb6b43af280855"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/training-finished.txt",
+      "bytes": 21,
+      "sha256": "24d47b49f2cc30ede5012ef5ba19179e51f38c9d65ba2ca293cc56ee640d3c83"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/training-started.txt",
+      "bytes": 21,
+      "sha256": "017ce810df38d1a0bdd8ce50ed002dada3d52f11bcf62457899f0d94d449ec1d"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/postprocess_profile.sh",
+      "bytes": 3985,
+      "sha256": "89a8a34eb6cb0a929d0ae28a3136516ba6cd7689022f524dcce70d9275d88437"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/analysis/explorer-version.txt",
+      "bytes": 89,
+      "sha256": "6b3f39e150c8e5ae03752f743066c078504f1ee4a5c15cfb353dba570a5a0e58"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/analysis/rank00-view.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/analysis/summary.json",
+      "bytes": 45431,
+      "sha256": "cfcaaaf35913eb662fc83c2d9ebcfde5931140dd1bf10380ed0430e532c61c1e"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/analysis/update-times.txt",
+      "bytes": 343,
+      "sha256": "c3000f518a4ef7210130a8e7243c8a454cd5b7dd1c60ef39a0dfc831386c8393"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/analysis/timeline.txt",
+      "bytes": 40676,
+      "sha256": "50b410d68cddd1ae6b2479491ad967fb42050071b4a81cc495e3dd2ad0c0dda7"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-07/train.py",
+      "bytes": 710027,
+      "sha256": "5d4412ba46ef07fb6982f0f18e13b8a142a98ac73a6cae8427d9c50ab3a07264"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-07/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-07/preflight.log",
+      "bytes": 1007,
+      "sha256": "e6ad61425b3d3f23d6df529908506c692e7dfe5fdcc4abd26753ba75ad9129d2"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-07/status.txt",
+      "bytes": 35,
+      "sha256": "136ac385b94c65adf1b050b8442daf5f69c0bff26329b7eb05df88442e4a7614"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-07/probe_bpb98.sh",
+      "bytes": 4924,
+      "sha256": "a4a16957237faa2a4022f5317eef462a5b792b7a603fea289d035a8d0bb9369e"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-07/train.log",
+      "bytes": 682738,
+      "sha256": "a02013ae4206248a1fdea28d650ab904814d802c2064350d531c439e53070627"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-07/data-verification.log",
+      "bytes": 666,
+      "sha256": "a353352bc64bed3cba0a54f7a2662f44cbac48ad5cdbcccaa3a39ab64a63890c"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-07/steps.log",
+      "bytes": 966,
+      "sha256": "bd392faffa54a6db089cbcd9d2c55936b882c39e75ef8096cc8a7c3492ac4601"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-04/train.py",
+      "bytes": 701664,
+      "sha256": "9600c1526dea233e906f8547b78289f47856af868112c085a2fad1f0a814e1f8"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-04/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-04/preflight.log",
+      "bytes": 991,
+      "sha256": "a963c3825d42622984d2b87cf64aad09f7d6e3c77a88a98d795153528d6f39bd"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-04/status.txt",
+      "bytes": 35,
+      "sha256": "850dba347b9e36ef93224b2fd1b2f728a3f0db613d0cd6ff711f5a010eb59f54"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-04/probe_bpb98.sh",
+      "bytes": 4924,
+      "sha256": "a4a16957237faa2a4022f5317eef462a5b792b7a603fea289d035a8d0bb9369e"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-04/train.log",
+      "bytes": 675854,
+      "sha256": "ce0f6bb5037287886995c6e91374892cf2e9702008ea0dff3d286c167af9aba6"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-04/data-verification.log",
+      "bytes": 666,
+      "sha256": "1e3d6f68863b98e736b0089a8e6e4815818a549696ebbe088377cbcdd7a2916f"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-04/eval-public.log",
+      "bytes": 2312,
+      "sha256": "7f37b0bfd0ff233c0fa48c41ca3049d6fe50bfdf296f9568104759efab8cbdbc"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-04/steps.log",
+      "bytes": 6890,
+      "sha256": "868c2aedfc2da6f4192fd33477d574c309b189d0ee3356b97a865569d9779bb0"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-06/train.py",
+      "bytes": 722681,
+      "sha256": "b23a776c5508705a11ca7433d941fdd6f93a9e4a5f09dd82ac9d1bf2150f7713"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-06/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-06/preflight.log",
+      "bytes": 1028,
+      "sha256": "4bfdfdd78cc8601c46aeb581713282a675ff7775d3a970308ed23f29e410dfd8"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-06/status.txt",
+      "bytes": 97,
+      "sha256": "bc4c5ba171cd40abf740d2b6f1fadcca213a0aab0ac0a5bd92b2650dd5fc05d6"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-06/probe_bpb98.sh",
+      "bytes": 4924,
+      "sha256": "a4a16957237faa2a4022f5317eef462a5b792b7a603fea289d035a8d0bb9369e"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-06/train.log",
+      "bytes": 602195,
+      "sha256": "44111ce425a6fff12340eaa7bc4d7ab8b41f46cfac366475e0eaf536c3953845"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-06/data-verification.log",
+      "bytes": 666,
+      "sha256": "7b3c7c4576bfd573c34a04e65648b8ed3e81111ac25feca8025e48ca53263742"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-06/steps.log",
+      "bytes": 458,
+      "sha256": "31e669c6414c7dc9901fbb7c35fbb4dc4e0273726434172ba3f21e8641be3139"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-03/train.py",
+      "bytes": 701664,
+      "sha256": "9600c1526dea233e906f8547b78289f47856af868112c085a2fad1f0a814e1f8"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-03/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-03/preflight.log",
+      "bytes": 974,
+      "sha256": "3dc6cce5ae947695d06c6e61d88841d11f6eb16fd0f89b70c2bcdf8ebc2dd7f8"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-03/status.txt",
+      "bytes": 35,
+      "sha256": "46bdc335a9ec70ea8f1b494c8dd55cf6c89d1a51b95dce4c736ff3f45005cf1f"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-03/probe_bpb98.sh",
+      "bytes": 4924,
+      "sha256": "a4a16957237faa2a4022f5317eef462a5b792b7a603fea289d035a8d0bb9369e"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-03/train.log",
+      "bytes": 672024,
+      "sha256": "d4953b9e28e957f5de719cb486b9cdb15569c817c694bbadc9028b230a477b98"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-03/data-verification.log",
+      "bytes": 666,
+      "sha256": "5944de1480c9c4fff00edc7c051a8179bd110d958a744f39d437300ccf05c1ea"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-03/eval-public.log",
+      "bytes": 2310,
+      "sha256": "2be3326039f215a125eae3b96aca6d770c78cff4e254eb24c677085a6b38268b"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-03/steps.log",
+      "bytes": 6890,
+      "sha256": "868c2aedfc2da6f4192fd33477d574c309b189d0ee3356b97a865569d9779bb0"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-08/train.py",
+      "bytes": 713117,
+      "sha256": "054bf300e8cab9e63334b00d94323142f7120bdbfcdbe54b769d7dbdc316690a"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-08/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-08/preflight.log",
+      "bytes": 1007,
+      "sha256": "d351064f3f962b853987ca9582faba44c1ebf79261731b77bcad16bfab6c1cee"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-08/status.txt",
+      "bytes": 35,
+      "sha256": "dac9614ca495b56560e3e28b5897fb3dd10da85025e21155ca2f859b04571c06"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-08/probe_bpb98.sh",
+      "bytes": 4924,
+      "sha256": "a4a16957237faa2a4022f5317eef462a5b792b7a603fea289d035a8d0bb9369e"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-08/train.log",
+      "bytes": 670112,
+      "sha256": "279d8a7b2ca023d7bd54c842e955cce77dc62a8308d9fa476bca5c21e80c9b32"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-08/data-verification.log",
+      "bytes": 666,
+      "sha256": "3b8f56cd329b0da575a85db751a2add80064f38872d7c9c4deb35c4edb657db0"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-08/eval-public.log",
+      "bytes": 2371,
+      "sha256": "0faff39dc8c00630739e847eb9cc92532edcc9d12a0301d57955719993b4fed9"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-08/steps.log",
+      "bytes": 6890,
+      "sha256": "868c2aedfc2da6f4192fd33477d574c309b189d0ee3356b97a865569d9779bb0"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-04/train.py",
+      "bytes": 731735,
+      "sha256": "80dd89749c7b69c1649c5c5f3f8153a274c2c89c06d922ed6aa32eadeb698595"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-04/profile98.sh",
+      "bytes": 5362,
+      "sha256": "5eb0638c7a055d20af5a8c44a0fccc6bb2e7b253ef2fd2dcd58c2cc2a50946a1"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-04/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-04/preflight.log",
+      "bytes": 1378,
+      "sha256": "720125b09eb52efda692a11ccf217f5b0ecf59d0e1c1081127ad7fb79060b52c"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-04/status.txt",
+      "bytes": 35,
+      "sha256": "d098491b8356ebf993b50a569a994ac292a849ae9545ec3afa5085af8042dca2"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-04/train.log",
+      "bytes": 562127,
+      "sha256": "7b9d6eea1b74b22d9a289b42cb9480aae6f90ff039e171b7196b534db4546681"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-04/analyze_profile.py",
+      "bytes": 23754,
+      "sha256": "21a7c273c7eda0e0ce54e4a623ad273955e140e60da0273743e82071c0bdfef7"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-04/profile_wrapper.py",
+      "bytes": 8804,
+      "sha256": "5340ab6037baa621cdafaff1e776590b22063017b54e708d71af863daa51d008"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-04/data-verification.log",
+      "bytes": 666,
+      "sha256": "0c797512d0a0e19fa06efd4271258ccfc48a4212358f44c4cfc6d7ec2794488d"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-04/steps.log",
+      "bytes": 10,
+      "sha256": "026d8ad3dfa1f2aa9da7964947ddedd4e83c6fc008206ebf898699dea80f9804"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-04/postprocess.log",
+      "bytes": 83,
+      "sha256": "95cc44c954151f3d029bb1a4329e392557a2d4ab9728271a7db9c804486ccd4b"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-04/training-finished.txt",
+      "bytes": 21,
+      "sha256": "756595180abbcde80c75752ba2310d4c31145d4942a25d852cb168659d4416d0"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-04/training-started.txt",
+      "bytes": 21,
+      "sha256": "2ee4459b85efb937c29e39d4a2482219b60d5db1f83d0ab64dd05cee9de7bb85"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-04/postprocess_profile.sh",
+      "bytes": 3985,
+      "sha256": "89a8a34eb6cb0a929d0ae28a3136516ba6cd7689022f524dcce70d9275d88437"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-04/analysis/explorer-version.txt",
+      "bytes": 89,
+      "sha256": "6b3f39e150c8e5ae03752f743066c078504f1ee4a5c15cfb353dba570a5a0e58"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/train.py",
+      "bytes": 724718,
+      "sha256": "63c28c3828d1cd8b9890aec855fc275faa6fbc7ca8c0d7e738d6bda23238ec2c"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile98.sh",
+      "bytes": 5362,
+      "sha256": "5eb0638c7a055d20af5a8c44a0fccc6bb2e7b253ef2fd2dcd58c2cc2a50946a1"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/preflight.log",
+      "bytes": 1359,
+      "sha256": "b56ba08d07332693c501c245741cd2877588612a7563bd08cf10b4092f5c0007"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/status.txt",
+      "bytes": 35,
+      "sha256": "ffb2557e47327afb05b509a5e76eccc46ce5e86148528fcf07a03876bb6b5bfd"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/train.log",
+      "bytes": 728808,
+      "sha256": "7bdb0570d6994b5983b6b3a05c733d3b58074d3ebbf5426f0c7ce8363bd2cb22"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/analyze_profile.py",
+      "bytes": 23754,
+      "sha256": "21a7c273c7eda0e0ce54e4a623ad273955e140e60da0273743e82071c0bdfef7"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile_wrapper.py",
+      "bytes": 8804,
+      "sha256": "5340ab6037baa621cdafaff1e776590b22063017b54e708d71af863daa51d008"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "7cf8bc795a3e253688f8767077db0e253fb2d914984164a83cc789bf981c91dc"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/steps.log",
+      "bytes": 1290,
+      "sha256": "28e6866d8e434fa7ac195ea130ad24c0aaa6cc10974a85c08aeaae5a0a523476"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/postprocess.log",
+      "bytes": 7559,
+      "sha256": "4f9390a02c9afae5f3fe9e2c8ed3852dfbed3e58b94536125bde5f36889f33d7"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "8a1359bc1c487f83b5058286cda61933fd963a8b8a17063eacb1a693a652bea3"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "712e757a8ba4dc893bd1ba1f253f75e53ad065ac3deb10e69ed16b80487e16f7"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/postprocess_profile.sh",
+      "bytes": 3985,
+      "sha256": "89a8a34eb6cb0a929d0ae28a3136516ba6cd7689022f524dcce70d9275d88437"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/analysis/explorer-version.txt",
+      "bytes": 89,
+      "sha256": "6b3f39e150c8e5ae03752f743066c078504f1ee4a5c15cfb353dba570a5a0e58"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/analysis/rank00-view.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/analysis/summary.json",
+      "bytes": 46099,
+      "sha256": "442b95d6db6e59312fb99551cc7442c2f5ac46250b27eb0fa438565e10221d18"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/analysis/update-times.txt",
+      "bytes": 344,
+      "sha256": "2afc0e48c8074ba5991e4340c61584c59dc365f10d0040ae80cc9742cea1aebb"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/analysis/timeline.txt",
+      "bytes": 41412,
+      "sha256": "7355c6f2d5fb88bfe80a4dfd1e223f40f043fe731419c8fef4b7fbc2f29de254"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-03/train.py",
+      "bytes": 731735,
+      "sha256": "80dd89749c7b69c1649c5c5f3f8153a274c2c89c06d922ed6aa32eadeb698595"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-03/profile98.sh",
+      "bytes": 5362,
+      "sha256": "5eb0638c7a055d20af5a8c44a0fccc6bb2e7b253ef2fd2dcd58c2cc2a50946a1"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-03/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-03/preflight.log",
+      "bytes": 1359,
+      "sha256": "f7c5d196f8b697b0315c2c1d63ef9e8d4ed6b92a1477833b41a5c23f3993a7f0"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-03/status.txt",
+      "bytes": 35,
+      "sha256": "b685aa606532ee8bb3a03c6c01fba7875c4823629a9618664248e99c0b708874"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-03/train.log",
+      "bytes": 547893,
+      "sha256": "e6c776ee1ac855556b99da468fd9380619c2152bd074d70aff574c9c078f17fa"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-03/analyze_profile.py",
+      "bytes": 23754,
+      "sha256": "21a7c273c7eda0e0ce54e4a623ad273955e140e60da0273743e82071c0bdfef7"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-03/profile_wrapper.py",
+      "bytes": 8804,
+      "sha256": "5340ab6037baa621cdafaff1e776590b22063017b54e708d71af863daa51d008"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-03/data-verification.log",
+      "bytes": 666,
+      "sha256": "e39d3fa98af92ac14debc50265002a0e4499166d3df32c8fec7e3722786ad211"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-03/steps.log",
+      "bytes": 10,
+      "sha256": "026d8ad3dfa1f2aa9da7964947ddedd4e83c6fc008206ebf898699dea80f9804"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-03/postprocess.log",
+      "bytes": 83,
+      "sha256": "95cc44c954151f3d029bb1a4329e392557a2d4ab9728271a7db9c804486ccd4b"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-03/training-finished.txt",
+      "bytes": 21,
+      "sha256": "a1b4227d643b292938dba2a170d2667f0b0978fe67d089f2052b7bdd37811883"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-03/training-started.txt",
+      "bytes": 21,
+      "sha256": "5a490f4383759be88d9c7f38af87fbc5a3ae5d239caa45ae6eb6160385b89a01"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-03/postprocess_profile.sh",
+      "bytes": 3985,
+      "sha256": "89a8a34eb6cb0a929d0ae28a3136516ba6cd7689022f524dcce70d9275d88437"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-03/analysis/explorer-version.txt",
+      "bytes": 89,
+      "sha256": "6b3f39e150c8e5ae03752f743066c078504f1ee4a5c15cfb353dba570a5a0e58"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-01/train.py",
+      "bytes": 694687,
+      "sha256": "b76bc6d3d629b4be11a769bc2e88b3907d5586b94d1ef97d2227b34025a7fdbf"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-01/preflight.log",
+      "bytes": 943,
+      "sha256": "0121ee4d555c601a0d7a98ff24fbdd037de8de7365f85fefd392f8738fc6d749"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-01/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-01/status.txt",
+      "bytes": 35,
+      "sha256": "6c18353a5f50d10685ee99a5957be66ff4a781fdaabf90de3e8ba27a62cc97bb"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-01/probe_bpb98.sh",
+      "bytes": 4924,
+      "sha256": "a4a16957237faa2a4022f5317eef462a5b792b7a603fea289d035a8d0bb9369e"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-01/train.log",
+      "bytes": 668640,
+      "sha256": "0be133ae88e9db6429e76c3f5b4721d3bbb89d0e221c335d0fa2259f3b139ee1"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-01/core.json",
+      "bytes": 2030,
+      "sha256": "dacb87415e09e9f59151ddfcc55eb95ae59566d34b36738d8358f951fcc5f820"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-01/core.log",
+      "bytes": 80488,
+      "sha256": "a6f8620291a6d3d3f702d3cee87fb3dd6ec5d8373d2b6184e9a8556038b8bcdb"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "ba044946c9082d56dc53c6be973b7bc6ca448eeebb524160734c2966610e5037"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-01/eval-public.log",
+      "bytes": 2321,
+      "sha256": "eefd13bf2dbea01e6ff371b41bd2a0a2844979419aebac264ff470d698c8f7c3"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/bpb98-01/steps.log",
+      "bytes": 3090,
+      "sha256": "ed3ab39535d82256ab44276dc2a1f9ab330604acf3ed69fc6051adae85d627f7"
+    }
+  ],
+  "local_only_profiling_files": [
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-02/profile/rank00/profile-window.json",
+      "bytes": 863,
+      "sha256": "1fe2f35bb739a9103647acef04fe2a95ccfc2f3e2e4472d83f8c0009c113dbc3"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/rank00/profile-window.json",
+      "bytes": 20852,
+      "sha256": "aed1241d1d27dcb2de49712ff345ed7a4730bc9fdba0c0a0b24efb99fb0cf948"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/rank00/i-077b9b01b63c9ecae_pid_598361/1792878395699574588/ntrace.pb",
+      "bytes": 25718492,
+      "sha256": "dc888a336466a3fce50d19f0008eef7c2210573f554fb3bd886e501efe23a6ad"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/rank00/i-077b9b01b63c9ecae_pid_598361/1792878395699574588/cpu_util.pb",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/rank00/i-077b9b01b63c9ecae_pid_598361/1792878395699574588/key_averages.txt",
+      "bytes": 11957,
+      "sha256": "7793814ff20dbfa53e9d33c51d4989bea5aad25af919fa0d2a8747283622699d"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/rank00/i-077b9b01b63c9ecae_pid_598361/1792878395699574588/host_mem.pb",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/rank00/i-077b9b01b63c9ecae_pid_598361/1792878395699574588/trace.json",
+      "bytes": 15316849,
+      "sha256": "a7d8c1c5da6aa328d3d011514ee486f8bf96511f84ad1f3ad86dc2232be5053b"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/rank00/i-077b9b01b63c9ecae_pid_598361/1792878395699574588/trace_info.pb",
+      "bytes": 7873,
+      "sha256": "a3c95652a9e0fc9dfc2f15fae72d48e4a6eb7f7c4f6bfd51f934a7a4b2f9e912"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank21.json",
+      "bytes": 14850,
+      "sha256": "b8828335c6a506df4871abd75be8282413d20e57203a3dc40c7a509440d299c7"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank36.json",
+      "bytes": 14873,
+      "sha256": "bc6bba1793c35934516d1814f4ccbd648ac4bcad26065ccb28ee6a38791ce6b8"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank03.json",
+      "bytes": 14860,
+      "sha256": "0a0b21170611dbf64ebbf48972b655a8a7d5a93e0f160f41057905d3c9d67fa4"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank50.json",
+      "bytes": 14859,
+      "sha256": "91fb27c1a59664464b9ad21349c0610d6275518bf105fd716cdf07f7ce7a166d"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank08.json",
+      "bytes": 14879,
+      "sha256": "ad7bc07f65b7addb9fea679970140ad08e57c6d523754ab4c430e9d7433bf155"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank10.json",
+      "bytes": 14855,
+      "sha256": "a1e3449f830b055a3c9eee3bc31404f76e9a04513cf40479875b243534a8d60c"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank32.json",
+      "bytes": 14874,
+      "sha256": "4d43f7a519e108596d1fd458e70f111e37b65f9b3222efb481bc9b2ac13e5a64"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank41.json",
+      "bytes": 14881,
+      "sha256": "5121b774d8b0ea2c27a0b4e74f3bb9576078429ca918e0fcf229388f23b07802"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank48.json",
+      "bytes": 14831,
+      "sha256": "352f20bd9b0e5dc15867ae14b92c126a1c630d8d650f18940d7d5e3815c6610f"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank05.json",
+      "bytes": 14877,
+      "sha256": "31455e7e50e1e613dce9aa4c11129c2822992fab7ece630aa3e3eb718870bd68"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank62.json",
+      "bytes": 14868,
+      "sha256": "ba7297b6b108ff4196a45cb48d5df25ca14eda186ac15038bc8e624f5b18ea6f"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank04.json",
+      "bytes": 14865,
+      "sha256": "e76a0908f3e1f43b138001756bbf12ec0252a5fae7fb6803d2a7dd2f8badf8c6"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank11.json",
+      "bytes": 14861,
+      "sha256": "414d7f1f68a1540947f65cc3bed615829d47ad18fc4698bd0e69b189a21717b0"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank29.json",
+      "bytes": 14866,
+      "sha256": "20db8bac2146c96d14d61f4043f3fcf562ad2cfc172e0f0de8f4774c4076e9a1"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank52.json",
+      "bytes": 14864,
+      "sha256": "b3fda69556b31eebe19b2bfc31702ed9ae31bc669a1a53c2e715901f511e30c2"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank20.json",
+      "bytes": 14859,
+      "sha256": "0b885b73e51bd75d180ad3b14e6c3b2afc3075667ef5dd35d46d01d6603c196f"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank56.json",
+      "bytes": 14851,
+      "sha256": "5e44dccea5b71b63c6b66bdbfcdbaa0acf7a7064de7fd20470c8af664310d77b"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank49.json",
+      "bytes": 14853,
+      "sha256": "6e5daf5f68e85a599332231f135c5c6931700abb702f84b6bab21ee27aaa57b8"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank38.json",
+      "bytes": 14870,
+      "sha256": "34196301ee6bf616cf7134307250df44dbfa7d1494ea46994de2b9ec264ba67d"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank55.json",
+      "bytes": 14874,
+      "sha256": "771437bd69c599a815c7c3fa7b7cd15a76d2d9b3fda91c3d388a3d5f83244183"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank31.json",
+      "bytes": 14843,
+      "sha256": "b3764ce5cfee0acd363ede72c84904d9f307e8ac94223026767149b1c5d05a76"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank01.json",
+      "bytes": 14868,
+      "sha256": "b7fabac327c6cc176765126b5ffa5de06ed8f0b7ef5022f4053a81b17a7bb003"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank47.json",
+      "bytes": 14875,
+      "sha256": "29d8b5e4bfae3d772b2339f081890392483c03548e0f48075b66e2681b447ecb"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank33.json",
+      "bytes": 14862,
+      "sha256": "110517fa9be0402241aef26dcc949c8360799159b3e99937c665b0b4f8910d83"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank25.json",
+      "bytes": 14859,
+      "sha256": "6f5419e7953781d68a2fa3ff56cabda388daa85c4f2811cc3c8ebbebee3541c5"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank23.json",
+      "bytes": 14864,
+      "sha256": "3d986f7d1eca4cb8e92a538b037fad0299ad6bd3c331a0eb4e260e68ccf51c15"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank59.json",
+      "bytes": 14865,
+      "sha256": "a5b2ece2af15ff832bc370db7b535f14f48ea0cf2e9698781d2441f538d7349f"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank40.json",
+      "bytes": 14857,
+      "sha256": "d8013674fee5637c1ab7349254a7ecb35e9c2d5c403fdcc36e3f1bf13c98c3fb"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank02.json",
+      "bytes": 14861,
+      "sha256": "5aa10ec70e948e2563ed5061d7943a1453a174ec4da202f31abc88d43d06f4fd"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank39.json",
+      "bytes": 14853,
+      "sha256": "4515fe34cf816acfb31318fc93730323d162b7aa63902e42e9066ea0365d092c"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank51.json",
+      "bytes": 14859,
+      "sha256": "35fe2c0224fd0a88e10e5d96c5f0e1cd251c3144fd2505b21b5b79c5c9217f52"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank07.json",
+      "bytes": 14860,
+      "sha256": "f0a4bc3440f2850e679804007fa3e431857e92ceb1f6bb303b4bbfb34e166343"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank34.json",
+      "bytes": 14875,
+      "sha256": "a8b281581d59fa31812ae2c170521a72fafdbc31fac728bd68b5ae11d086a963"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank19.json",
+      "bytes": 14885,
+      "sha256": "790225f0f5a960a52f193cf04dd8a097abc642cb561393c4f570d95126e344a0"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank28.json",
+      "bytes": 14841,
+      "sha256": "b3206dffbc70fa23fb4b3b40497decc5eea5ebe6483a1914a1bd289eedd6abe4"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank43.json",
+      "bytes": 14849,
+      "sha256": "3464ae1b6e4cea85d89c5b75cd6180c32c911343e364c88bc715fd6fc19baa60"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank27.json",
+      "bytes": 14868,
+      "sha256": "37b23184156b71c85f9df15828997a6d0eaf62409ab0e84d7dfc5c44fa3f8720"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank30.json",
+      "bytes": 14863,
+      "sha256": "888cb9a7e308f77c0d690ef9abda86ace75008c24cd21710ca27113f4ff37f6a"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank53.json",
+      "bytes": 14865,
+      "sha256": "371ba490e9eb1467766f459839ecb31c6232e647cbdde0d7e4f610ed1a07a8e9"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank42.json",
+      "bytes": 14869,
+      "sha256": "261b241c1649d84c489d028f545ee18432f9c84aee7ff602f4482418636b32dc"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank60.json",
+      "bytes": 14862,
+      "sha256": "f057a894114c654cceb0f913406ad4e8459204045fb051e915926cdcf4feab47"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank44.json",
+      "bytes": 14859,
+      "sha256": "4dd45311ce040aea4dc8505d387c0a05acb726c9a318fb921819b1cf85184310"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank57.json",
+      "bytes": 14873,
+      "sha256": "1a3f422ba7ec8ec612460591f3017654fca65d04a6c8f64726421338c2db76e8"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank54.json",
+      "bytes": 14854,
+      "sha256": "bedc05ba468a0d8c207d370f59d0d565ad73c76e663c0e1b759e3c92f748955c"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank15.json",
+      "bytes": 14855,
+      "sha256": "edb39f3a3af662ebfe37357eec38ed9946f4176d1a784ad73b0277b90ecc872c"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank46.json",
+      "bytes": 14866,
+      "sha256": "5f56c64a759f3a3cafd3cd7525e39a970e22383b9913e3eba63493a1548c0800"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank13.json",
+      "bytes": 14860,
+      "sha256": "5bb21875f6c5f22f403bb63870d0bf2d74da2116424a05d75adde3d798627299"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank58.json",
+      "bytes": 14855,
+      "sha256": "398cf4102c2d7654b50c2397941692be8c12e2aec8577fa0e29bc2752a62e32d"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank16.json",
+      "bytes": 14868,
+      "sha256": "201c3690ecaa9a53f68070ab8d9b3c5cc2a9f8e1b1e2842f8f689531c8c95258"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank18.json",
+      "bytes": 14856,
+      "sha256": "9c9d6a64e73492fa6c87cc3800f9e90eca9c1c12a6b0824295421f099aa50261"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank24.json",
+      "bytes": 14879,
+      "sha256": "57c4e95449c91b6a9345ab91605f87a86833be082a43b7ccf462c481cfdd0480"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank06.json",
+      "bytes": 14860,
+      "sha256": "00652c008ce8d6d2d79f8a2674e47dd17d20ddf294f0a995d471851ca29db8ef"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank35.json",
+      "bytes": 14853,
+      "sha256": "77af78aa4b144c010fbffbb70e4d08fe2d3cc8b905be419fd972c345220e258c"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank14.json",
+      "bytes": 14853,
+      "sha256": "510485bb6fb6c692e9f9a8ebfea8c7517306596c69574f20cb51a80dfe9b5bea"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank37.json",
+      "bytes": 14862,
+      "sha256": "263bcb0daefe9a0b89ac7e858079cf842afd76bbcafb98fa4f6f6cdc429f0ba8"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank63.json",
+      "bytes": 14870,
+      "sha256": "62d895abe0c3e3fc9620e6a0eba9ef79dbf068aa623b142ae0a3a47b5d3a7926"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank45.json",
+      "bytes": 14873,
+      "sha256": "3fe58173b6ee2703e197c9fc51e566e8b104d2d2978df0a0876aac7b0429893d"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank12.json",
+      "bytes": 14854,
+      "sha256": "a17d93a7a2f696e4f07a2aa54f36a5d2cbd84001c24c3a14139ae89ae53b2087"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank61.json",
+      "bytes": 14863,
+      "sha256": "ecb25394521a64109c08ae120cfb52ad2bb86623b64fcf6af05f41586dc5938f"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank09.json",
+      "bytes": 14869,
+      "sha256": "e142de3d15ecafef301eb7945e001d8e9f81be62395c02ff0e36cdfe17786cb4"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank26.json",
+      "bytes": 14844,
+      "sha256": "0b1d62f449e5dfe0922fa803e1b3b715566e2c6010b3c6e6097878d672969bf6"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank17.json",
+      "bytes": 14856,
+      "sha256": "9a0a1e9085d19667e90dbeb4ff83f3266b422b3a2c7aa7c45e517542a2dd8180"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/profile/boundaries/rank22.json",
+      "bytes": 14894,
+      "sha256": "e46b31447972eaa1e599cbf6835cecf75f514a5c93aa1be946984655a5b529cd"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/rank00/profile-window.json",
+      "bytes": 20855,
+      "sha256": "37021f7127d67d3d21d40a44954118eafada8cc24e8ff7c1e5949a2fb1b72f30"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/rank00/i-077b9b01b63c9ecae_pid_809076/1792879744017177610/ntrace.pb",
+      "bytes": 25817494,
+      "sha256": "95efc0d827e75671ba75c88c945c5c4a2aa6bedcd3c13836cdd2b8c784fc29ef"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/rank00/i-077b9b01b63c9ecae_pid_809076/1792879744017177610/cpu_util.pb",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/rank00/i-077b9b01b63c9ecae_pid_809076/1792879744017177610/key_averages.txt",
+      "bytes": 11957,
+      "sha256": "b0b7ff53cc6edb234b8e411a0df0e001d2736b1020371bf517f871cb3e171926"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/rank00/i-077b9b01b63c9ecae_pid_809076/1792879744017177610/host_mem.pb",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/rank00/i-077b9b01b63c9ecae_pid_809076/1792879744017177610/trace.json",
+      "bytes": 15313004,
+      "sha256": "1dfe341c120f00499eeb2639511dfc421ff90744febd33177eb67aae7a1df8df"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/rank00/i-077b9b01b63c9ecae_pid_809076/1792879744017177610/trace_info.pb",
+      "bytes": 7935,
+      "sha256": "1cdcfe26ef510dc50c0a063bd5abd2ac9a67c50d248b18fd42ec7de924cdc334"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank21.json",
+      "bytes": 14860,
+      "sha256": "30992cb5ee6a9f7b317151c03f539f4ea3543e1f999dae3df59a1ca0e4195be1"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank36.json",
+      "bytes": 14881,
+      "sha256": "c6a8a3a8362128d696fe1d8b53a1327a2ffe6709b20d9b729cacf47bea04f4ec"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank03.json",
+      "bytes": 14871,
+      "sha256": "35cab811d2f54151d13251024a01e6dae34709caba709248e5cf0b2d0b4cb329"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank50.json",
+      "bytes": 14855,
+      "sha256": "85551096e3f59ded69d72dbc7ccff7750f29ee28a685a7b3869694b57f617990"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank08.json",
+      "bytes": 14872,
+      "sha256": "7c54b95a1bd9d089f7f7b39e6e9b0ddf6923c0efa19e316d2c6a656989da8687"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank10.json",
+      "bytes": 14855,
+      "sha256": "3b85ae6964f09f706186815424c356b855ec37dab561353b75aa15b9ed31118d"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank32.json",
+      "bytes": 14850,
+      "sha256": "0b2aba087a8183588ff2f92c0ecb9c8ba070db4f94875996959c3025dde78da9"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank41.json",
+      "bytes": 14880,
+      "sha256": "70e1f09304f5114f22b0b44550df9b8f89dfab97d255ad3fa658f3a8936c8b60"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank48.json",
+      "bytes": 14861,
+      "sha256": "17b0a16c1fe038e7649934e05e20f6ee1ad0ab3a34c710cbe403101e0e6f0680"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank05.json",
+      "bytes": 14858,
+      "sha256": "025f2a7f1c64e36e7c6a17b52aaf1f903271a29a6f716c921df669ccda4761f3"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank62.json",
+      "bytes": 14858,
+      "sha256": "04b81e45ed357f9ff7314c79eaaba2deded3cf5e078c96b8e7dc53f7f6737638"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank04.json",
+      "bytes": 14853,
+      "sha256": "e52226edeadb093d0bc6d3cf47f80d97a9ee230583c6a24df5ff18433c513b62"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank11.json",
+      "bytes": 14870,
+      "sha256": "80876a8792c9a6ac10224740c1519dea531ed0136c7183069bdf86962da220bb"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank29.json",
+      "bytes": 14857,
+      "sha256": "20522daab20e287f11477dc807cca662ff2f5e8935cd92ef3ce4fdfd92f53a1a"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank52.json",
+      "bytes": 14868,
+      "sha256": "f90140b8859063e909230f2cbffd223c6a86e54adb01ec0ae770dcdf2671e7ef"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank20.json",
+      "bytes": 14873,
+      "sha256": "062d7b5e7fab8aac49fb8e2d07416cd3a771e457b5f54e7541f28a5b02b040e2"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank56.json",
+      "bytes": 14877,
+      "sha256": "cc7d1fba796de52391a22f911123b8fe5fe1cf53ecef847a84457089567ecf14"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank49.json",
+      "bytes": 14859,
+      "sha256": "9f913859e68c6b446add41eaa11d807284ff2c54b679f809e5535ccaa14fb36e"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank38.json",
+      "bytes": 14861,
+      "sha256": "0295f8ce6cfef7a6f98e9dc29dbefa5140c787fe2bdd6326e07050cd79b0cd12"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank55.json",
+      "bytes": 14873,
+      "sha256": "3bd81b43064e961ad2c0730f96ae6899ed75eb31e85a075f8c3bbab3516eb259"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank31.json",
+      "bytes": 14881,
+      "sha256": "5af4ce3c018680641c4fab304b5feec78a64662724836e23cc9a3bd75dc68de3"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank01.json",
+      "bytes": 14855,
+      "sha256": "8dca5e10aa679bbaa062d11cf495ccb7467880eb5b8c1fd506bc87aca2bddd9b"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank47.json",
+      "bytes": 14866,
+      "sha256": "2aaa6e4a58234bd6f17d250f818dccce416539de871f3df3f8cc4c912607fb60"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank33.json",
+      "bytes": 14853,
+      "sha256": "d5030e72668442e8ec5e2a21c56c73c82c083b000ca33545aabfd4f53583b687"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank25.json",
+      "bytes": 14856,
+      "sha256": "889d7fabcf6e512af1df74b52a7c0e97b57900adc09eb448556105fc550ea6bb"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank23.json",
+      "bytes": 14871,
+      "sha256": "dab34972a5e00b4d36ca9e4b06ecab131a8c1e94653574f9c104ff457f1437b5"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank59.json",
+      "bytes": 14846,
+      "sha256": "1ccdee6e85ea24a3604937ab3f153fb78f4892c87442e5a2263821b1eb6b3844"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank40.json",
+      "bytes": 14849,
+      "sha256": "ac7fb847fad627bf453adf2bd7beb559355098afed6e270a54880956e40131c5"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank02.json",
+      "bytes": 14872,
+      "sha256": "4052bb33f636cd9b54aa79903862361c7d27fc9567d14aa6cd8c545a9257cd61"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank39.json",
+      "bytes": 14860,
+      "sha256": "cf349c2cb6c26f6670341c4addc41118dc01649e41a526d438aa9bbbd8d6536c"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank51.json",
+      "bytes": 14844,
+      "sha256": "a0066237c9dd8e7207f522d8e7df744031018f4c9e713686bf5a16b9fc78b5a8"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank07.json",
+      "bytes": 14868,
+      "sha256": "228ac843b86d3f6992a9ec35931b77a085c81ceacff8af9daa8116c14bcb9d76"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank34.json",
+      "bytes": 14862,
+      "sha256": "7447365c0f58f66de6113c11ecf8914f0695fae9242d839118af59bb653156b3"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank19.json",
+      "bytes": 14887,
+      "sha256": "d80f28f4f87fcaebf211e24737c46c2da047582f2e838ca7d52f2e68cdd37886"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank28.json",
+      "bytes": 14864,
+      "sha256": "169994852559f59969390e134c0030f6fc55457b70972229ac47f23ff5b62a6e"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank43.json",
+      "bytes": 14865,
+      "sha256": "69122afca65fd2b6f2248f405b8ea93b39f694149a0fa6c53d79d26cbf2fb219"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank27.json",
+      "bytes": 14855,
+      "sha256": "50982585612258020f78467477b1bfcbab0b66c89c0fedaf2241372714d86489"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank30.json",
+      "bytes": 14863,
+      "sha256": "bc52bebf612567025ee0cf560baf1b2fae31fbbef68f168e8fc2075edb8c9440"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank53.json",
+      "bytes": 14873,
+      "sha256": "0394ef7e8f918c7c8767ec76ba1bd8ecc236a1063b20bcbb0df525b5ec97fb45"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank42.json",
+      "bytes": 14859,
+      "sha256": "4f4848718b074dea1a534d202b2e3fdc28f8712d371d494cec383a31902b5dda"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank60.json",
+      "bytes": 14865,
+      "sha256": "87df1ac6a1c94cee018525676b15682f028d0c4f4b53e3a792500abe575e638f"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank44.json",
+      "bytes": 14861,
+      "sha256": "93f0e565e75b5d6f0adcabc717a4869b6f76d9e52495b02b32cbf1618e3c894d"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank57.json",
+      "bytes": 14856,
+      "sha256": "b6b3989dab8c9a32fd7c85d03a09044e29f85ce875e554d8567d84fac02ac437"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank54.json",
+      "bytes": 14849,
+      "sha256": "239e8f823d5555666b183e19c8ab2db879b007614ccb1a6855d59cf0d861af96"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank15.json",
+      "bytes": 14873,
+      "sha256": "fadcd6e7684258eace5c17636df812400886b06169fda32ed48aa738f8f5c178"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank46.json",
+      "bytes": 14872,
+      "sha256": "dadfe39e9aeaafc67c2890dcb3d49f8e5b3ca93361a0771f918c00d77032ab12"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank13.json",
+      "bytes": 14850,
+      "sha256": "026e0636881a22d0e283f95ae8d80d74f8b5ea77c6e8e1fd83cb938c8fbe53e2"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank58.json",
+      "bytes": 14849,
+      "sha256": "1b48b649759bf8a9fd0094633912515492ad9ea1640e7e06e9462de536fa247a"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank16.json",
+      "bytes": 14854,
+      "sha256": "422d58c553470ab956724fd01f356bba9c0bbe281d6fcb230156dbf9966e7862"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank18.json",
+      "bytes": 14857,
+      "sha256": "02e45d71c597ee8bd8b1bcd4221958a4095709303ad9814b26e98b55c89c0c16"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank24.json",
+      "bytes": 14865,
+      "sha256": "a3a991458e2f4688e586f320fe056d91bd2d700794abde43f9485d125e101c30"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank06.json",
+      "bytes": 14879,
+      "sha256": "d5b02be06d2f1d2fc9f68bd5ab3d97d7039c5b14702b0a36553c569124b36230"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank35.json",
+      "bytes": 14862,
+      "sha256": "3821595270d50d780fedf78409ea6f1574388249f0ab4a09f8dc3d65c0c214b0"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank14.json",
+      "bytes": 14855,
+      "sha256": "30ef23815f980fec9539e1fe8fea929d2cd9bb57f08efe38577edb50c96e2dee"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank37.json",
+      "bytes": 14885,
+      "sha256": "9d942ab7fc2d594e6c55c6a522721e057fb3c3bd69269d33563ae654dd7b60f2"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank63.json",
+      "bytes": 14855,
+      "sha256": "6e9bab1fa1dca341338282928eff1953719d7942ce4ae507e81dbaf6f4f75685"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank45.json",
+      "bytes": 14854,
+      "sha256": "bb0d0b868fe4e5c18bbf128afc5e10d0383d66a24217ecbf29f1e2994bd893ff"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank12.json",
+      "bytes": 14860,
+      "sha256": "92a891752c15f85141afae3f56920fa768b96f32272a27df8f5a920486fbd9f9"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank61.json",
+      "bytes": 14849,
+      "sha256": "3758987700ac62327c0f3035c0deaffad6dc2ab27c4f1c92696846f63b483b9d"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank09.json",
+      "bytes": 14863,
+      "sha256": "657ba464e2c9ab6448fcff169cf72ee65cd5e7384aa53a1a983f13ce6a2197f0"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank26.json",
+      "bytes": 14870,
+      "sha256": "f3bdda5de98635b4cde27103505741bcd1a27d504007978b7566f5c193a63465"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank17.json",
+      "bytes": 14864,
+      "sha256": "5a2a1f012e28489bdf63ebd5592b26af7ba1704dc5779bf61db9bbf7ee7a075b"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/profile/boundaries/rank22.json",
+      "bytes": 14878,
+      "sha256": "7a494300898bc67e73b04cf6adb97ed822c75152bc5a4edf2eb0fac061065620"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-04/profile/rank00/profile-window.json",
+      "bytes": 808,
+      "sha256": "0d2eb5571e65bf8b0f58ddcc305090c7ac1767de8640497283e475b38e662eb0"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/rank00/profile-window.json",
+      "bytes": 20844,
+      "sha256": "7f3b358d4672347903b2eee7c62721eee4a84056555cd769b41e2e03681c379f"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/rank00/i-077b9b01b63c9ecae_pid_152911/1792875775066678221/ntrace.pb",
+      "bytes": 25628079,
+      "sha256": "e75dde1b31255564ab6e31175381936f0743bb3e9fee1abce77e76b53b09d467"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/rank00/i-077b9b01b63c9ecae_pid_152911/1792875775066678221/cpu_util.pb",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/rank00/i-077b9b01b63c9ecae_pid_152911/1792875775066678221/key_averages.txt",
+      "bytes": 11957,
+      "sha256": "024d446c897d23e04518f3399de065c4c131aad06e3c97b03e74b87529d0b9d1"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/rank00/i-077b9b01b63c9ecae_pid_152911/1792875775066678221/host_mem.pb",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/rank00/i-077b9b01b63c9ecae_pid_152911/1792875775066678221/trace.json",
+      "bytes": 15263740,
+      "sha256": "e1f5e27772619eabd94542af1498cb11aab05286d3e8666f699be420bb6e065b"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/rank00/i-077b9b01b63c9ecae_pid_152911/1792875775066678221/trace_info.pb",
+      "bytes": 7764,
+      "sha256": "64863ef01c42ad0d70e3cb57321f361b74da220c33a52e8e7b28bb9dea5d05ce"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank21.json",
+      "bytes": 14848,
+      "sha256": "174ab686efb5e06cd798db9d71cada77b3b32ec8351801ea14234cc7eab3705e"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank36.json",
+      "bytes": 14862,
+      "sha256": "1b3aa316956241ef04e2b90cbc394bc6083369894daf37d411bad8bb86bf82b6"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank03.json",
+      "bytes": 14871,
+      "sha256": "4dd3d60fa7369c7132fe4e59c26b5ea1c151e42d3a9505f8512a3db93f9a72cb"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank50.json",
+      "bytes": 14852,
+      "sha256": "da8b3a2aee05bf2f7da7d4655d035d86adff234a224f118821da3bb830156233"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank08.json",
+      "bytes": 14851,
+      "sha256": "f552f23a3c4a93d26323a6b49ab38cbaeafb7a02f89f04975a03902c536fd143"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank10.json",
+      "bytes": 14866,
+      "sha256": "9e33057bf1c13bbacb5b510dff2669e47db2acfe3d8222806d43de22d9d54f4d"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank32.json",
+      "bytes": 14866,
+      "sha256": "fe6969b84cbe0912684921146041d3e22466d1e5694693a3755104c7280cc794"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank41.json",
+      "bytes": 14866,
+      "sha256": "f4b0534a8016c99f710fcbc69becb955278a966fdf69dc57a09c32e87574a641"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank48.json",
+      "bytes": 14848,
+      "sha256": "eae7c2a553c70a27eb303f67cc1f7d4f7bafc7ca39c439bcf5f4c4bcba25ac65"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank05.json",
+      "bytes": 14860,
+      "sha256": "3ed4106b9924028027bf6848e6636dfde3a592e6a0b971a9d2865c4f62a88ac9"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank62.json",
+      "bytes": 14866,
+      "sha256": "0536964afc0e48d1020d9b16f9709519451283336020e1a1b3c84b45a7ba29f2"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank04.json",
+      "bytes": 14859,
+      "sha256": "099ab70faf528b65796177f2554354c39f04c02ec79e465c99ec332a4f3cc5f6"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank11.json",
+      "bytes": 14858,
+      "sha256": "13e49967fe475044a7d775cfb70fd9df1d7db3b3509c5c95269c35f8eaec77b4"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank29.json",
+      "bytes": 14847,
+      "sha256": "6d7c9835657b4b9f188c240926b3e3b71bf5de917befe2c7d9e5107928a1809b"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank52.json",
+      "bytes": 14867,
+      "sha256": "34754c41787c96f3e989bc56fc7c40b93770ac082d842778fd53bc9a9bdb879a"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank20.json",
+      "bytes": 14875,
+      "sha256": "da4e273172367a20696a9b4e58af879bd156bcfbab524a5c87eb02539b020a01"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank56.json",
+      "bytes": 14863,
+      "sha256": "4fcc2763b10d2d338ec9c72cb04da6d9936006285b6f987be9af3f52bfcb0e42"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank49.json",
+      "bytes": 14858,
+      "sha256": "1689713ed990adc0624a7244a68f20b74db8088d4f7b03f3993b576858c60377"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank38.json",
+      "bytes": 14865,
+      "sha256": "d3dd52c608ab911e0e716e955079ecd65a07fa1a3b93dd96b3279a45275db42d"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank55.json",
+      "bytes": 14870,
+      "sha256": "4126c60286799ebf23679b8479b3e4dd340c6c16d15600e27da771989aac49be"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank31.json",
+      "bytes": 14864,
+      "sha256": "dbcda4b306e1a462c6a282a0f0ce932c462ba06be4e90dc8771a8224ac703b78"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank01.json",
+      "bytes": 14877,
+      "sha256": "c2c74a0b4042363e80ff472a215d3fba3ccf70240b1fe8bdf3a5cfd8be75405f"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank47.json",
+      "bytes": 14860,
+      "sha256": "b4be09616a1067ef615352d35fffd99334d4f3baf7ee1e6f7887a4f0272ff02c"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank33.json",
+      "bytes": 14849,
+      "sha256": "0de54602a0db60393a8b20aef29a8ac116839eafd76388cb399060905649970b"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank25.json",
+      "bytes": 14869,
+      "sha256": "69e64f1a3a436975de3cf6ac4b18459f2acd7d9b21e822a58e12bd3b0c24a565"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank23.json",
+      "bytes": 14841,
+      "sha256": "1dec060988a062916bd78a58ad9380ecf82a3f2c6159c33a982cf63ca5c0ccae"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank59.json",
+      "bytes": 14868,
+      "sha256": "72cf30bc58a0e4ece3bea97343a11a2c8f15b48924ceda16816824037f5f05df"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank40.json",
+      "bytes": 14871,
+      "sha256": "4598816385c0d88f45ce7da8dbe97bd231a86e01c0bb834d0a46d8338bc25ff4"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank02.json",
+      "bytes": 14860,
+      "sha256": "b6da167ea3ceafa82a1846951b63560903cefd9630819c0b7b686bb06d786f3e"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank39.json",
+      "bytes": 14864,
+      "sha256": "691615f5f45d94e5ab21e81b4ad35f1a9eaea8ff955245242daec856cdd5581d"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank51.json",
+      "bytes": 14835,
+      "sha256": "48eb7b31aadab8d049dc30f56459a861e83ddd5c9d0a7e43dbe787cc88cda8cb"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank07.json",
+      "bytes": 14850,
+      "sha256": "e587f2d6d2f195009db55daeb3f5c6d9459f490b6fbcb414cfcfc5ec4fae4aa8"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank34.json",
+      "bytes": 14868,
+      "sha256": "83a7ce7802565c8fef0f313f07586efeb89a74e0dbac7a98e5f78b32c0463647"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank19.json",
+      "bytes": 14862,
+      "sha256": "098c7706b2c851b59dba5d5dec5812c76432d448c136baa14ab7682a0c1b7351"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank28.json",
+      "bytes": 14876,
+      "sha256": "ec46df79ff9e7b76fd8f2c5e256d2e20ed0b32dbe42c4b7113f302169b7b4d3e"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank43.json",
+      "bytes": 14867,
+      "sha256": "1aeb2f13336237b13d6527a10e5b158de2f03b604cc898dda823649be243d81a"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank27.json",
+      "bytes": 14866,
+      "sha256": "de7f6d55f91d3c68693675efa9e5e3d8aa600527e337c85d106bed5e0b9c7088"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank30.json",
+      "bytes": 14866,
+      "sha256": "d769edc8f2cdd7e9fa0371a713dd234abfd1bb12cefc48afd83ce15d70e54d78"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank53.json",
+      "bytes": 14850,
+      "sha256": "fe8c64816d1a86f1f82e9574cb6e4c7125388e89311eaa908d9e52b0caa33707"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank42.json",
+      "bytes": 14865,
+      "sha256": "71f9515387d16534a9e993823ecd11c1a7e155eabc450aa93b545fe8bfa2859d"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank60.json",
+      "bytes": 14867,
+      "sha256": "9d5354ce6a41903c1fb733a6aa56c28620d8a14e4c36bdbfa0ac3f4005cb10cf"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank44.json",
+      "bytes": 14867,
+      "sha256": "eb5e688cc914d1c2ea618ee6b774b4bb9f90a5d5dc7fa2bf47c2493a8617958c"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank57.json",
+      "bytes": 14851,
+      "sha256": "215129d12403d8f76d1c4cae620f6e8278bb07565564c01f5859642be8022daf"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank54.json",
+      "bytes": 14845,
+      "sha256": "b90ca5e8719ec5cbe52a33b6127de74f3eddf6506ad9ef184b9c094c859ef147"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank15.json",
+      "bytes": 14880,
+      "sha256": "72ca59ec38acd860a714dd03cd27123d5c94d61a41238d695f9ef66b35adc961"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank46.json",
+      "bytes": 14855,
+      "sha256": "eb23b5533eb439c2913ad2ea1645c28f669d4d499f4c6e399b68ec85a59c09f5"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank13.json",
+      "bytes": 14873,
+      "sha256": "58ffe7dac77423574144dae0dc3b5751beca26abd8aca70a51b830a9e7d96e97"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank58.json",
+      "bytes": 14862,
+      "sha256": "b05712b32d76bf9efd2465538d1d8ec32d6bcedec4231d560e2ae439a3507065"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank16.json",
+      "bytes": 14876,
+      "sha256": "a0af890bb7822d8bfa5c8f4b06a43aacd46b4ac3a7e0e0470de63107ffa7d570"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank18.json",
+      "bytes": 14857,
+      "sha256": "83d8af5d0683f1e11a4993663ab09fd5445dabca6b43b92607fe17ec301de471"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank24.json",
+      "bytes": 14853,
+      "sha256": "b84549efb12dd7b68d9e270985f7bd94bcfce38488ec9f71962f49c142397310"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank06.json",
+      "bytes": 14867,
+      "sha256": "fdcd12647b5698dae91a94129b52402036a9c0dba5b90f3564b38ffbd9a1921e"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank35.json",
+      "bytes": 14870,
+      "sha256": "72a284275a83edea217a181f111796d3fb246b6cacb2c2e9d47846675fe300fc"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank14.json",
+      "bytes": 14862,
+      "sha256": "3bb2d7888776a089e746e1f88cc4ca1ab506b18cefa8589a324349ad64bc5237"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank37.json",
+      "bytes": 14858,
+      "sha256": "a8a87f83dd6ac039723e02777ba024baf4011136cd28f5eb8094e6941b29367e"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank63.json",
+      "bytes": 14856,
+      "sha256": "c2234095adda97f8e2a3c500b19bae1141013e3e25b6b6337ad97d60dbee1988"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank45.json",
+      "bytes": 14858,
+      "sha256": "ee190dd4d897a6bb45c5deb657288214e6d43ccc179b512a97334e5bb288def1"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank12.json",
+      "bytes": 14849,
+      "sha256": "adffb506d89d6b8e4362e3830f8a9ebe1414d6f92928ad7545cb76f11260dba6"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank61.json",
+      "bytes": 14850,
+      "sha256": "967b48df0ac0cb9812f7aeaa0c13d4ef373cea6e5d91980d86b8f0f3acba2ea0"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank09.json",
+      "bytes": 14846,
+      "sha256": "88e23f082427cc2ec766b0e77675bb7ab8923375a813a552744b2998f22e7bd0"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank26.json",
+      "bytes": 14875,
+      "sha256": "de20bc517e8b703e61bd97cbed4b9de7b4237df0a6e4be0b298cf7d15b6e5cea"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank17.json",
+      "bytes": 14865,
+      "sha256": "ea42dcb41bf989f0a578b9c364b848250cf8330df7d693290fc674908e4da902"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/profile/boundaries/rank22.json",
+      "bytes": 14860,
+      "sha256": "b350c3adea32717942c9424522d82e4147df9f520df043180dec5a8e0ca9d8df"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-03/profile/rank00/profile-window.json",
+      "bytes": 809,
+      "sha256": "02b7e0bfca7f9786841e818037969eb760d5248720e39644d273abb8e19f4d1e"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-05/analysis/rank00-sys.json",
+      "bytes": 127318475,
+      "sha256": "9d2d95ef1fffd0e3966a3980de76063f6805b6fe12efdb541e42376b03e880df"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-06/analysis/rank00-sys.json",
+      "bytes": 127666181,
+      "sha256": "d7de77cbe4b35982e86a30d162a64d09c103cc181a107517cfa203b30bd74848"
+    },
+    {
+      "path": "autoresearch/runs/98-relaid2-97/out/short/prof98-01/analysis/rank00-sys.json",
+      "bytes": 126842639,
+      "sha256": "6de6f3396d5ccd46e965e29197d42f47da09ee6b86be4de31a2c28870ffb26cf"
+    }
+  ],
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "archive": {
+    "bytes": 3674397,
+    "sha256": "b9472a104815b0e9d832730e344595072afb492192d047f5e60ebb5cc2a833af"
+  },
+  "parts": [
+    {
+      "name": "repository-evidence-20261101-01.tar.gz.part-000",
+      "bytes": 1000000,
+      "sha256": "ced2011d2a665dfa08dac3447e5775cf1bab4843cb5b4818eccd15c559586c43"
+    },
+    {
+      "name": "repository-evidence-20261101-01.tar.gz.part-001",
+      "bytes": 1000000,
+      "sha256": "9640d471414f7c9e1bef5b2a7fd89495333939f740810a162e452ead723e9233"
+    },
+    {
+      "name": "repository-evidence-20261101-01.tar.gz.part-002",
+      "bytes": 1000000,
+      "sha256": "3f1cabef76bff7bc471fa904e75b33152f31cbb775189a6cca804007136f214d"
+    },
+    {
+      "name": "repository-evidence-20261101-01.tar.gz.part-003",
+      "bytes": 674397,
+      "sha256": "11b87bf96be737f07f9d6c30b8696f4ac153a5d92604a92cd8de9f3f60ec89c3"
+    }
+  ],
+  "restore": "Concatenate parts in listed order, verify the concatenated SHA256, extract gzip tar, then verify each file against _repository-manifest.json.",
+  "raw_snapshot": {
+    "path": "autoresearch/runs/98-relaid2-97/out/import-20261101-01/server-snapshot-20261101-01.tar.gz",
+    "bytes": 62413989,
+    "sha256": "90b036178fb1573e89ab3367b610f2097dc84a6d05651f1f8f7e2acbe2055065",
+    "storage": "Local ignored output; complete source snapshot including large historical profiles."
+  }
+}

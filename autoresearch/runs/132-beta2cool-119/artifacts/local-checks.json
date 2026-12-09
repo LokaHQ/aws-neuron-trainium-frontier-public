@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "source_sha256": "8eec2b3accb9c23e08a4613af145a75bd917ff2d4fcf87198ae38f99f844e28b",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checked_at_utc": "2026-10-29T14:22:20+00:00",
+  "seconds": 20.2,
+  "checks": {
+    "source": "train.py = train_v14.py f0bf1ecf + 8 port132 edits; inference.py = run 119's",
+    "switch": "COOL_BETA2 unset None, empty None, '0.99' 0.99; the loop call sits between set_schedule and step; 1 - 0.99**t at t=1000: 0.999957 (bias correction ~1 when the probe's cooldown starts)",
+    "optimizer (packed, CPU)": "unset bitwise parent at all 12 updates; 0.99 bitwise parent through update 5 (progress 0.5), beta2 in force tables/small ([0.995, 0.96, 0.995], [0.95, 0.95]) -> ([0.995, 0.99, 0.995], [0.99, 0.99]) from update 6 (progress 0.55); float64 reference error (relative to weight movement): parent 3.7e-06, 0.99 3.6e-06, 0.99 against the constant-beta2 reference 1.2e-01",
+    "optimizer (anvil, CPU)": "unset bitwise parent at all 12 updates; 0.99 bitwise parent through update 5 (progress 0.5), beta2 in force tables/small ([0.995, 0.96, 0.995], [0.95, 0.95]) -> ([0.995, 0.99, 0.995], [0.99, 0.99]) from update 6 (progress 0.55); float64 reference error (relative to weight movement): parent 3.7e-06, 0.99 3.6e-06, 0.99 against the constant-beta2 reference 1.2e-01",
+    "optimizer (never lowered, CPU)": "target 0.97: beta2 in force after the boundary tables/small [0.995, 0.97, 0.995] / [0.97, 0.97]",
+    "runner": "run_probe.sh exports the 21 maxcore02 switches exactly, R132_COOL_BETA2 from VALUE, budget 1800",
+    "prepare.py check": "check passed (prepare.check_submission, lifted without torch)",
+    "ruff": "All checks passed!"
+  },
+  "not_checked": "The device path: the Neuron compile of the tensor-beta2 graphs (table_adamw_b2, small_adamw_b2_*: same operations as the parent's, beta2 read from a [2, n] fp32 input), their bitwise agreement with the constant-beta2 graphs before the boundary on device, and the host-to-device beta2 copy at the boundary; the probe's train.log line '(132) cooldown beta2 on at update N' records the switch."
+}

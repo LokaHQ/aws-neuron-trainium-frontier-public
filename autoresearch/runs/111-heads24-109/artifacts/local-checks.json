@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "source_sha256": "492da1910705dc05facaadc4eec41052f873f939efd80a2dc983f1ae6fb7248c",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checked_at_utc": "2026-10-27T03:50:09+00:00",
+  "checks": {
+    "source": "PASS: run 109's source plus exactly port111.py's 2 anchored edits; inference.py identical",
+    "check_111.py defaults (CPU)": "PASS: config is run 109's with 24 hashed heads (orders [2, 2, 4, 4, 3, 3, 3, 3, 5, 5, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 6, 6]): heads 0-9 run 108's set, heads 10-23 random.Random(111) draws of orders [2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 6, 6]; multipliers in [prime/8, prime), reserved rows above the hash range for order 6; memory vector 1536 columns = n_embd in whole 64-column heads per 512-column V block (the fused QKV-gate kernel's assertion); int8 tables, fp8 export, no count/OM heads; reserve 300 s (109: 120 s); R97_HEADS_N=10 gives run 108's ten heads, 16 the first sixteen",
+    "check_111.py rows (CPU)": "PASS: heads 0-9 index exactly run 108's rows; all 24 heads in range, short windows in the reserved rows",
+    "check_111.py hostmem (CPU)": "PASS: small scale with the memory vector as wide as the model (12 heads x 64 = n_embd 768, orders [2, 2, 4, 4, 3, 3, 3, 3, 5, 5, 6, 2], prime 16369): the int8 tables (C++ kernels) over 6 updates train every head; the fp8 export read through the scoring GPT equals the final training gather within fp8 rounding (relative L2 0.0244); a forward/backward on those rows with the memory gains at 0.5 is finite (loss 10.4005), every head's columns and each of the 4 gated blocks' [2, 12] gate scalars get a gradient",
+    "prepare.py check": "check passed (prepare.check_submission, lifted without torch)",
+    "ruff": "All checks passed!"
+  },
+  "not_checked": "No device check. The 24 heads change the device graph: a 1,536-column memory vector (the fused QKV-gate kernel's full V width, three 512-column blocks), 24 per-head gates per gated block and 3x the host-to-device rows. The probe heads24-01 measures the update time and the loss against run 109's onebyte-01 (and 103's ctl-01)."
+}

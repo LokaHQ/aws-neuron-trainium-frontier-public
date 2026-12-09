@@ -1,0 +1,50 @@
+{
+  "run_id": "10-value-gates",
+  "attempt_id": "probe-1800-01",
+  "stage": "probe",
+  "budget_seconds": 1800,
+  "launched_at_utc": "2026-10-11T02:24:58.399256+00:00",
+  "launch_ssm_command_id": "45fd0758-865d-4de4-a7dc-ed40ad3eeb3e",
+  "tmux_session": "frontier-10-value-gates",
+  "driver_log": "/home/ubuntu/frontier-10-value-gates-probe-1800-01-driver.log",
+  "latest_observation": {
+    "phase": "training-and-evaluations-complete",
+    "completed_optimizer_steps_observed": 6742,
+    "training_shard_count": 6500,
+    "public_bpb": 0.8417015375871078,
+    "core": 0.18091823393384898,
+    "core_tasks": 22,
+    "device_parity": "Explicit gradient/rank hashes unmeasured; real training completed",
+    "status": {
+      "phase": "complete",
+      "exit_code": 0,
+      "finished_at_utc": "2026-10-11T03:03:33.260375+00:00"
+    }
+  },
+  "training_start_notification_delivered": true,
+  "local_handoff": "complete: all50files checksum/UI verified",
+  "latest_check_ssm_command_id": "e3c8cbb9-0eda-4176-9aa5-99ab8ffb935f",
+  "observed_at_utc": "2026-10-11T03:07:43.732762+00:00",
+  "ui_inspection": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T03:12:03.704462+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "All three budget slots;1800s BPB/CORE and matched06 deltas",
+      "Rendered report/source/evidence links and retained06 criterion",
+      "Loaded training figure; curve and sampled-step units inspected"
+    ]
+  },
+  "training_start_notification_at_utc": "2026-10-11T02:28:42.631245+00:00",
+  "estimated_training_finish_utc": "2026-10-11T02:58:00+00:00",
+  "progress_ui_inspection": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T02:52:48.773428+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "RUNNING11 with06parent and1800sselected",
+      "All3budgetslotsremainunmeasured",
+      "Rendered report shows at least3941updates/757sremaining02:45UTC; BPB/COREpending"
+    ]
+  }
+}

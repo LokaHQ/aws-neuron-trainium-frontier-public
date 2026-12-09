@@ -1,0 +1,86 @@
+(153) save probe: 8.00 GiB written + fsynced in 85.9 s = 0.100 GB/s into /tmp/f5r-cpu-w7wwrhci; checkpoint estimate 206.2 GB -> write estimate 2062 s; stop reserve 396 s -> 2800 s
+(153) save probe: 8.00 GiB written + fsynced in 28.6 s = 0.300 GB/s into /tmp/f5r-cpu-w7wwrhci; checkpoint estimate 206.2 GB -> write estimate 687 s; stop reserve 396 s -> 1013 s
+(153) save probe: 8.00 GiB written + fsynced in 15.1 s = 0.570 GB/s into /tmp/f5r-cpu-w7wwrhci; checkpoint estimate 206.2 GB -> write estimate 362 s; stop reserve 396 s -> 590 s
+(153) save probe: 8.00 GiB written + fsynced in 5.7 s = 1.500 GB/s into /tmp/f5r-cpu-w7wwrhci; checkpoint estimate 206.2 GB -> write estimate 137 s; stop reserve 396 s -> 396 s
+(153) save probe: 8.00 GiB written + fsynced in 2.9 s = 3.000 GB/s into /tmp/f5r-cpu-w7wwrhci; checkpoint estimate 206.2 GB -> write estimate 137 s; stop reserve 396 s -> 396 s
+(153) save probe failed (OSError: simulated probe failure); stop reserve stays 396 s
+{
+  "status": "PASS",
+  "reserves_seconds_host_tables_only": {
+    "0.1": 2800.059592704,
+    "0.3": 1013.353197568,
+    "0.57": 590.1858934568422,
+    "1.5": 396.33,
+    "3.0": 396.33
+  },
+  "inference": "FP32; causal; batch-independent; state-preserving; active FP8 host and v2+prev store",
+  "limitations": "CPU checks; simulated I/O speeds; no full f5r checkpoint or CORE timing"
+}
+(f5rm) EMA FALLBACK rank 0: no tail EMA samples; the live weights are used unaveraged
+(f5rm) EMA FALLBACK rank 0: no tail EMA samples; the live weights are used unaveraged
+{
+  "status": "PASS",
+  "changed_definitions": [
+    "LateGroupEMA",
+    "main"
+  ],
+  "schedule": [
+    {
+      "disk_GB_s": 0.05,
+      "reserve_seconds": 5998.199999999999,
+      "planned_stop_fraction": 0.5834583333333334,
+      "ema_start": 0.5034583333333335,
+      "build_start": 0.5417916666666668,
+      "fit_start": 0.5034583333333335,
+      "lr_at_stop": 0.601875
+    },
+    {
+      "disk_GB_s": 0.1,
+      "reserve_seconds": 3259.0999999999995,
+      "planned_stop_fraction": 0.7736736111111111,
+      "ema_start": 0.6936736111111111,
+      "build_start": 0.7320069444444445,
+      "fit_start": 0.6936736111111111,
+      "lr_at_stop": 0.265
+    },
+    {
+      "disk_GB_s": 0.3,
+      "reserve_seconds": 1433.0333333333333,
+      "planned_stop_fraction": 0.9004837962962963,
+      "ema_start": 0.8204837962962963,
+      "build_start": 0.8588171296296296,
+      "fit_start": 0.8,
+      "lr_at_stop": 0.111875
+    },
+    {
+      "disk_GB_s": 0.57,
+      "reserve_seconds": 1000.5438596491229,
+      "planned_stop_fraction": 0.9305177875243664,
+      "ema_start": 0.8505177875243665,
+      "build_start": 0.8888511208576998,
+      "fit_start": 0.8,
+      "lr_at_stop": 0.08125
+    },
+    {
+      "disk_GB_s": 1.5,
+      "reserve_seconds": 796.3299999999999,
+      "planned_stop_fraction": 0.9446993055555556,
+      "ema_start": 0.8646993055555556,
+      "build_start": 0.903032638888889,
+      "fit_start": 0.8,
+      "lr_at_stop": 0.08125
+    },
+    {
+      "disk_GB_s": 3.0,
+      "reserve_seconds": 796.3299999999999,
+      "planned_stop_fraction": 0.9446993055555556,
+      "ema_start": 0.8646993055555556,
+      "build_start": 0.903032638888889,
+      "fit_start": 0.8,
+      "lr_at_stop": 0.08125
+    }
+  ],
+  "reserve_broadcast": "CPU fixture executes actual main code; no distributed native proof",
+  "fallback": "live optimizer master used with zero samples",
+  "limitations": "No four-hour exact-package checkpoint, official cutoff or fresh scorer measurement"
+}

@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 1,
+  "ExecutionStartDateTime": "2026-10-15T16:11:55.941Z",
+  "ExecutionElapsedTime": "PT0.133S",
+  "ExecutionEndDateTime": "2026-10-15T16:11:55.941Z",
+  "Status": "Failed",
+  "StatusDetails": "Failed",
+  "StandardOutputContent": "Activecount 65\nJob [{\"pid\": \"4060286\", \"argv\": [\"/home/ubuntu/workspace/native_venv/bin/python3\", \"/home/ubuntu/workspace/native_venv/bin/torchrun\", \"--standalone\", \"--nproc_per_node=64\", \"autoresearch/runs/60-depth-grow/out/probe/probe-600-06/executed-memory-wrapper.py\", \"autoresearch/runs/60-depth-grow/train.py\", \"--\", \"--device-type\"]}]\nFreeGB 138.03\ncompile-low-steps.log 0\n\ncompile-high.log tail ['2026-Oct-15 16:11:03.804965 4060414:4061986 ERROR   ENC:enc_load_operations                     [nec_dev 61] failed to post an operation/function', '2026-Oct-15 16:11:03.806482 4060386:4061299 ERROR  NMGR:dlr_build_and_load_cc_resources         Failed to build and load collectives resources for module.neff, exec_id 1120', '2026-Oct-15 16:11:03.808016 4060414:4061986 ERROR  TDRV:kbl_exec_build_and_load_cc_resources_internal[nec_dev 61, gid 61] failed to load operations, model: (null)', '2026-Oct-15 16:11:04.008721 4060414:4061986 ERROR  NMGR:dlr_build_and_load_cc_resources         Failed to build and load collectives resources for module.neff, exec_id 1117']\nOOMcount 255\n",
+  "StandardErrorContent": "Traceback (most recent call last):\n  File \"<stdin>\", line 15, in <module>\n  File \"/usr/lib/python3.12/ctypes/__init__.py\", line 379, in __init__\n    self._handle = _dlopen(self._name, mode)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: libnrt.so: cannot open shared object file: No such file or directory\nError in sys.excepthook:\nTraceback (most recent call last):\n  File \"/usr/lib/python3/dist-packages/apport_python_hook.py\", line 228, in partial_apport_excepthook\n    return apport_excepthook(binary, exc_type, exc_obj, exc_tb)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3/dist-packages/apport_python_hook.py\", line 114, in apport_excepthook\n    report[\"ExecutableTimestamp\"] = str(int(os.stat(binary).st_mtime))\n                                            ^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/var/snap/amazon-ssm-agent/13349/-'\n\nOriginal exception was:\nTraceback (most recent call last):\n  File \"<stdin>\", line 15, in <module>\n  File \"/usr/lib/python3.12/ctypes/__init__.py\", line 379, in __init__\n    self._handle = _dlopen(self._name, mode)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: libnrt.so: cannot open shared object file: No such file or directory\nfailed to run commands: exit status 1"
+}

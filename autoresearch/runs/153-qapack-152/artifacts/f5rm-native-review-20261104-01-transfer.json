@@ -1,0 +1,57 @@
+{
+  "run_id": "153-qapack-152",
+  "attempt_id": "f5rm-native-review-20261104-01",
+  "stage": "full",
+  "instance_id": "i-REDACTED",
+  "server_checkout": "/home/ubuntu/aws-neuron-trainium-frontier",
+  "server_commit": "4e1a19d98f54bdd187c1cf6928253f64dfe560f5",
+  "exported_at_utc": "2026-11-04T07:49:14.975094+00:00",
+  "archive": {
+    "name": "f5rm-native-review-20261104-01.tar.gz",
+    "bytes": 50648,
+    "sha256": "f281da71495e439f94db3dae05c1613bfcec8cfe3fb523615aa312a7496c460e"
+  },
+  "verified_at_utc": "2026-11-04T07:49:49.877993+00:00",
+  "transport": "Eight loopback HTTP streams through authenticated AWS SSM port-forwarding sessions.",
+  "local_run_path": "autoresearch/runs/153-qapack-152",
+  "files": [
+    {
+      "path": "autoresearch/runs/153-qapack-152/artifacts/native-f5rm-smoke2-20261104-01/eval-public.log",
+      "bytes": 770,
+      "sha256": "b0b77ce5fe1dc56669fc24141e31c880207d78b052634ec73bae130ef5a32e62",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/f5rm-native-review-20261104-01/server-records/autoresearch/runs/153-qapack-152/artifacts/native-f5rm-smoke2-20261104-01/eval-public.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/artifacts/native-f5rm-smoke2-20261104-01/launch-command.txt",
+      "bytes": 834,
+      "sha256": "8814ae34e225d6863c39114928cea3b382acd73e5dbe49e4a791ec1d1ed8ec62",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/f5rm-native-review-20261104-01/server-records/autoresearch/runs/153-qapack-152/artifacts/native-f5rm-smoke2-20261104-01/launch-command.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/artifacts/native-f5rm-smoke2-20261104-01/source-manifest.sha256",
+      "bytes": 6468,
+      "sha256": "c0cb1af7289a34278e003ad4347770d63fb600bbc557afece26d14af7b47e262",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/f5rm-native-review-20261104-01/server-records/autoresearch/runs/153-qapack-152/artifacts/native-f5rm-smoke2-20261104-01/source-manifest.sha256",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/artifacts/native-f5rm-smoke2-20261104-01/steps.log",
+      "bytes": 5070,
+      "sha256": "7116dd3f711bd184a96238f2f55a9f9307f145be8220f9d052f4f8dc963ac3e8",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/f5rm-native-review-20261104-01/server-records/autoresearch/runs/153-qapack-152/artifacts/native-f5rm-smoke2-20261104-01/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/artifacts/native-f5rm-smoke2-20261104-01/train.log",
+      "bytes": 474948,
+      "sha256": "db622c334649ef3bc01d6fa7abc447ff0a44d50de84a8b86021a8a0d7cd39c73",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/f5rm-native-review-20261104-01/server-records/autoresearch/runs/153-qapack-152/artifacts/native-f5rm-smoke2-20261104-01/train.log",
+      "verified": true
+    }
+  ],
+  "server_copies_retained": true,
+  "ui_verification": "pending",
+  "reconciliation": "Divergent report/config/derived metrics and server ledger preserved in per-attempt server-records; local canonical records are updated from verified outputs."
+}

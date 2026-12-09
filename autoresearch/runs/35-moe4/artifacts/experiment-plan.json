@@ -1,0 +1,263 @@
+{
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "step_ceiling": 1000000,
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "global_batch_tokens": 1048576,
+  "averaging": {
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "start_fraction": 0.9,
+    "half_life_fraction": 0.02,
+    "period_updates": 10,
+    "blend": 0.65,
+    "norm_restoration": true,
+    "ema_buffer_bytes_per_rank_est": 4194304,
+    "checkpoint_finalization_reserve_seconds": 15,
+    "extra_reserve_vs_parent_seconds": 0,
+    "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+    "extra_reserve_vs_retained01_seconds": 10
+  },
+  "norm_restoration": {
+    "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "terminal_all_reduce_payload_bytes": 16,
+    "zero_current_norm": "leave unchanged",
+    "norm_ratio_dtype": "float32",
+    "whole_matrix_not_per_shard": true,
+    "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+    "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+  },
+  "latest_launch_utc": "2026-10-16T06:00:00Z",
+  "instance_end": "Capacity block ends 2026-10-16T11:30Z; export required artifacts before 11:00Z",
+  "device_sharing": "Launch only with no train/eval/CORE process or frontier-* tmux session active, after a CLAIM line in /tmp/frontier-collaborator-coordination.txt",
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": null,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "42's schedule with MoE MLPs in nine blocks; the fractional time schedule needs no update estimate."
+  },
+  "run_id": "35-moe4",
+  "created_at_utc": "2026-10-12T17:39:59.926902+00:00",
+  "revised_at_utc": "2026-10-13T15:44:25.257412+00:00",
+  "phase": "probe-1800-03-complete",
+  "source_sha256": "5ea07f2c2e5baa5afa6898e2b0ee07ab95fd1a5aa1cd0013162f854b12ba7be0",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "device_batch_size": 8,
+  "grad_accumulation": 2,
+  "control": {
+    "run_id": "42-width1536-fast",
+    "attempt_id": "probe-1800-02",
+    "budget_seconds": 1800,
+    "source_sha256": "280ede52ae8dd43cf69259a7a5f1354f2dc88e10f7078c24848a3355f6a00080",
+    "recorded": {
+      "val_bpb": 0.8146238187785995,
+      "core": 0.2036536855159647,
+      "optimizer_updates": 2483
+    }
+  },
+  "idea": {
+    "title": "Four-expert top-1 MoE MLPs in nine of 19 blocks at width 1536",
+    "source": "Mixture of experts: capacity without per-token compute. the user’s order of 2026-10-13 (first place holds a very large parameter count; test whether MoE capacity pays on the best probe, 42)."
+  },
+  "hypothesis": "Four routed relu^2 experts in blocks 1, 3, ..., 17 add 382M parameters (1.18B total, 0.80B active) and learn enough more per update to pay for the slower updates (device batch 8 x 2 accumulation, routing, 12.5% capacity padding) at 1800 s, and more at 4 h.",
+  "purpose": "Evidence for a larger-parameter configuration; a 14400 s run needs an explicit user order.",
+  "primary_criterion": {
+    "val_bpb_strict_upper_bound": 0.8146238187785995,
+    "core_inclusive_lower_bound": 0.19865368551596468,
+    "requires_both_scorers": true,
+    "basis": "Architecture change at 1800 s against 42 probe-1800-02: BPB strictly below 42 and CORE not below 42 minus 0.005. The leaderboard composite fit is reported alongside.",
+    "interpretation": "Single seed-42 probe evidence; success stays provisional and KEEP needs fresh 14400 s validation."
+  },
+  "falsifier": "Any device gate failing, device OOM/compile failure, early divergence (logged loss above 7.5 at update 20), BPB not strictly below 42, CORE below 42 minus 0.005, a token-drop fraction above 5% for a sustained stretch, or any corpus/evaluator/checkpoint/handoff failure.",
+  "parent_provenance": {
+    "selected_parent": "42-width1536-fast",
+    "parent_attempt_id": "probe-1800-02",
+    "parent_source_sha256": "280ede52ae8dd43cf69259a7a5f1354f2dc88e10f7078c24848a3355f6a00080",
+    "parent_inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+    "parent_handoff": "42 passed its declared 1800 s criterion against 41; it is the best 1800 s probe so far (the user, 2026-10-13).",
+    "source_lineage": "31 -> 33 -> 41 -> 42 + MoE MLPs (35 repaired in place on the 42 source; the 31-based bring-up-01 source is in Git history)",
+    "selectable_as_parent": "Only by explicit user decision."
+  },
+  "intended_differences": [
+    "MOE_EXPERTS = 4 in blocks MOE_LAYERS = 1, 3, ..., 17; MOE_CAPACITY = 1.125 (cap 2,304 rows per expert at 8,192 tokens per micro-step): fp32 top-1 router (first max; gate = softmax probability)",
+    "Training: exact prefix-count slots in fixed-capacity expert batches; overflow tokens keep the residual; gather-only dispatch/combine/backward; experts on 42's unchanged FP8 MLP kernels (hidden recompute included)",
+    "Switch balance loss 0.01 and z-loss 1e-3 only in the router-logit gradient; router AdamW lr 3e-5 (probe-1800-01 at 0.0075 collapsed the routing: Adam shifts each logit by ~lr*sum|h| per step, ~9 at width 1536), betas (0.9, 0.95), no weight decay",
+    "Scoring: all experts on every token, torch.where selection, no capacity (causal, batch-independent)",
+    "Device batch 8 x 2 accumulation (the 1,048,576-token batch is unchanged): the MoE weights need a Muon chunk multiple of 2 (persistent fp32 gradient buffer +1.8 GB), which does not fit at batch 16 (42 peaks at 23.7 of 24 GiB per core)"
+  ],
+  "numerical_changes": "Dense blocks and expert 0 start bitwise equal to 42 (CPU check); experts 1-3 and the routers are drawn after 42's parameters. Router logits are fp32 by construction.",
+  "device_gates_before_probe": {
+    "stages": [
+      "single-core device checks (route, kernels with all-real rows and production-kernel parity, layer with a same-kernel reference, prep, bench)",
+      "64-rank compile-only smoke at the probe flags (memory sampled)"
+    ],
+    "rules": [
+      "route: slot maps bit-exact, slot_errors 0",
+      "kernels: FP8 bound 0.10/0.15 against unquantized and rows bitwise equal to the production dense shape",
+      "layer: FP8 bound against the fp32 stand-in and 0.01/0.05 against the same-kernel reference; r gradient exact; dropped tokens keep the residual; deterministic",
+      "prep: each entry equals its own expert; scales within twice the production dense blocks' own deviation",
+      "smoke: no OOM or compile failure"
+    ],
+    "recorded_changes_vs_bringup_01": "01's kernels item had its zero rows at the end of the batch and gated on a 0.01 bound against an emulation that the production dense kernel also misses (rows bitwise equal to it); 01's prep gate used 1e-5 on scales that the compiled prep graph, used for dense layers too, deviates on by up to one bf16 rounding. 01's evidence is kept unchanged; its grad_h failure (0.42) still gates through the FP8 bound."
+  },
+  "model_scale": {
+    "depth": 19,
+    "n_embd": 1536,
+    "moe_layers": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17
+    ],
+    "moe_experts": 4,
+    "parameters": 1182850610,
+    "active_parameters": 800644658,
+    "expert_parameters": 509607936,
+    "packed_comm": {
+      "chunks": 59,
+      "chunk_elements": 14155776,
+      "multiple": 2
+    },
+    "control_parameters": 800589362
+  },
+  "costs": {
+    "device_time_estimate_minutes": 120,
+    "expected_step_seconds": "about 0.9 at device batch 8 x 2 (42 is 0.71 at batch 16; 41 was 0.79 with accumulation); measured values replace this",
+    "memory": "bring-up smoke samples per-core device memory; 42 is at 23.7 GiB"
+  },
+  "horizon_mapping": {
+    "probe_seconds": 1800,
+    "full_seconds": 14400,
+    "depth": "unchanged across horizons"
+  },
+  "execution_support_sha256": {
+    "bench_calls.py": "4c48f73ee30b7258b92b0bbd8b567025ad9819bb7bc5b860d1c71c364ebf6bc2",
+    "bringup.sh": "feabc419aea1fd52abb826ab6c40d4589ec51a0f76cc8a14d9ab2fd3ced95103",
+    "check_candidate.py": "be46aa4e029db652780967f6ed77e82e17b1916427887e8c0e5f7590f30cd6db",
+    "device_check_moe.py": "62f034cff7fc14357fb3a8a825a447f5d6cf817163c83d265c4a526454287fc0",
+    "evaluate_core.sh": "ef7d058a74e84b2e5442751557d4b4819ec9b05706a5a7e46bbeeb9ed9793995",
+    "flag_bisect.py": "e80f8c462bffdcb39e144afc35926666d2bafce61c3a33546aeab394d32a2e2a",
+    "memory_snapshot.py": "1f1fdc7a07a28ddfc842ba5bcaf9d8499810342a8832dcbb5956eb42eb0a4b7c",
+    "memory_watch.py": "0ea3c44fc19eb14011061068dca521b2eef78699328c4f277ae6ba9a304ea2f2",
+    "plot_training.py": "f21325f8299a4778b9189f8a3ce7b2b63557d43caca6bd223749c6025c3f986a",
+    "run_control.sh": "ecce131b8a2e4e56902812f37178c0ea92c19dc236075431e2c07fa1695c1592",
+    "smoke.sh": "43273f819f9e218e45da4c91608ba8a10def8415ea99184e621af2047d3efa52",
+    "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420"
+  },
+  "bringup_support_sha256": {
+    "device_check_moe.py": "62f034cff7fc14357fb3a8a825a447f5d6cf817163c83d265c4a526454287fc0",
+    "memory_watch.py": "0ea3c44fc19eb14011061068dca521b2eef78699328c4f277ae6ba9a304ea2f2"
+  },
+  "attempts": [
+    {
+      "attempt_id": "bringup-01",
+      "stage": "smoke",
+      "phase": "failed",
+      "budget_seconds": 0,
+      "stopped": "single-core device checks failed (kernels, layer, prep); later stages not run; no training",
+      "evidence": [
+        "artifacts/bringup-01-summary.json",
+        "artifacts/bringup-01-devcheck-receipt.json"
+      ]
+    },
+    {
+      "attempt_id": "bringup-02",
+      "stage": "smoke",
+      "phase": "failed",
+      "stopped": "layer item missed the predeclared same-kernel bound (0.0177 grad_h, 0.0109 grad_w1): the reference used a CPU fp32 gate while the device router runs at reduced precision; kernels, route, prep, bench passed; FP8-bound errors 0.04-0.06 (01 was 0.47)",
+      "evidence": [
+        "artifacts/bringup-02-devcheck-receipt.json",
+        "artifacts/bringup-02-devcheck.txt"
+      ],
+      "budget_seconds": 0,
+      "source": "42-based; hash in source_sha256 at launch"
+    },
+    {
+      "attempt_id": "bringup-03",
+      "stage": "smoke",
+      "phase": "passed",
+      "budget_seconds": 0,
+      "source": "same train.py; device_check_moe.py reference now uses the device router gate",
+      "evidence": [
+        "artifacts/bringup-03-devcheck-receipt.json",
+        "artifacts/bringup-03-devcheck.txt"
+      ]
+    },
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "phase": "failed",
+      "budget_seconds": 1800,
+      "stopped": "operator stop at update ~35: router lr 0.0075 collapsed the routing (top share 1.0, 72% dropped) and the loss rose to 14.6 at update 20 (falsifier: above 7.5); 0.92 s per update measured",
+      "evidence": [
+        "artifacts/probe-1800-01-steps.txt"
+      ]
+    },
+    {
+      "attempt_id": "probe-1800-02",
+      "stage": "probe",
+      "phase": "failed",
+      "budget_seconds": 1800,
+      "stopped": "preflight: validator rejected an evidence path under the out/ symlink; no device work"
+    },
+    {
+      "attempt_id": "probe-1800-03",
+      "stage": "probe",
+      "phase": "completed-over-budget",
+      "budget_seconds": 1800,
+      "result": {
+        "val_bpb": 0.8237210002529088,
+        "core": 0.18471723302134233,
+        "updates": 1917,
+        "charged_seconds_est": 1854.3,
+        "criterion": "failed (BPB above 42, CORE below the bound)"
+      }
+    }
+  ],
+  "local_checks": "artifacts/local-checks.json",
+  "unique_parameters": 1182850610
+}

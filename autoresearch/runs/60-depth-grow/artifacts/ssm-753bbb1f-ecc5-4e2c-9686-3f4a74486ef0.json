@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 1,
+  "ExecutionStartDateTime": "2026-10-15T14:36:06.705Z",
+  "ExecutionElapsedTime": "PT0.097S",
+  "ExecutionEndDateTime": "2026-10-15T14:36:06.705Z",
+  "Status": "Failed",
+  "StatusDetails": "Failed",
+  "StandardOutputContent": "",
+  "StandardErrorContent": "  File \"<stdin>\", line 8\n    lines=p.read_text(errors='replace').splitlines();print(n,'lines',len(lines),'tail','\n                                                                                       ^\nSyntaxError: unterminated string literal (detected at line 8)\nError in sys.excepthook:\nTraceback (most recent call last):\n  File \"/usr/lib/python3/dist-packages/apport_python_hook.py\", line 228, in partial_apport_excepthook\n    return apport_excepthook(binary, exc_type, exc_obj, exc_tb)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3/dist-packages/apport_python_hook.py\", line 114, in apport_excepthook\n    report[\"ExecutableTimestamp\"] = str(int(os.stat(binary).st_mtime))\n                                            ^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/var/snap/amazon-ssm-agent/13349/-'\n\nOriginal exception was:\n  File \"<stdin>\", line 8\n    lines=p.read_text(errors='replace').splitlines();print(n,'lines',len(lines),'tail','\n                                                                                       ^\nSyntaxError: unterminated string literal (detected at line 8)\nfailed to run commands: exit status 1"
+}

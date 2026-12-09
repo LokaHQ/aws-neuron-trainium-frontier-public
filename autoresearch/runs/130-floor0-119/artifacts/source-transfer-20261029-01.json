@@ -1,0 +1,102 @@
+{
+  "instance_id": "i-REDACTED",
+  "server_checkout": "/home/ubuntu/aws-neuron-trainium-frontier",
+  "server_commit": "f4932ba513de5b6e52daaa1489ae384078f3a437",
+  "exported_at_utc": "2026-10-29T19:19:58.594138+00:00",
+  "checkpoint_policy": "Excluded by the user on 2026-10-29; no checkpoint contents read or transferred.",
+  "run_id": "130-floor0-119",
+  "kind": "missing-experiment-import-excluding-checkpoints",
+  "verified_at_utc": "2026-10-29T19:20:55.136431+00:00",
+  "files": [
+    {
+      "path": "autoresearch/runs/130-floor0-119/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/130-floor0-119/report.md",
+      "bytes": 2049,
+      "sha256": "4fc4696f5abe31d0aa80669974d526b4a4c4d5dfb23c2f7e3c7fb3fb733a8d02",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/130-floor0-119/train.py",
+      "bytes": 743250,
+      "sha256": "9ee1a9612ab567b1321bac8b0af1d7903b656d494eac8f9e7344434c998eaeb6",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/130-floor0-119/artifacts/local-checks-submission-20261029-04.json",
+      "bytes": 699,
+      "sha256": "a47650b16c60a8284f6589c976998f2f39c018d16df63eae1edd8a5d0c2b6b0a",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/130-floor0-119/artifacts/official-submission-20261029-04.json",
+      "bytes": 2089,
+      "sha256": "a7b165b9ca5aa17ece51f19d54876feb44f95e3b982b2193bef636a6a72b5331",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/130-floor0-119/artifacts/queue-package-20261029-04.json",
+      "bytes": 2463,
+      "sha256": "678f205babd0bd5e2693cb9b974b6f9c952fade06c81dcb3275a6ca7b08d3ce6",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/130-floor0-119/artifacts/submission-20261029-04.zip",
+      "bytes": 157873,
+      "sha256": "da5c3781af4ac0cddd28c8f75b73b53b60db4592512b32296b46df62245a60b4",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/130-floor0-119/support/package_130.py",
+      "bytes": 1656,
+      "sha256": "d74bbbdf5639bc445d242f81d13df92f103917e7cd5d256022d015a3e5998a46",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/130-floor0-119/support/port130.py",
+      "bytes": 1824,
+      "sha256": "0caff5144a3af6e262296575bda13abe56e7b1ab4c787e11fa2a0d28081503f6",
+      "verified": true
+    }
+  ],
+  "excluded": [],
+  "archive": {
+    "name": "130-floor0-119.tar.gz",
+    "bytes": 359597,
+    "sha256": "d4802863aafb268b6c13f5556cccab4f062fb6ce142e46f35be6d34f307ca29f",
+    "local_path": "autoresearch/runs/130-floor0-119/artifacts/server-snapshot-20261029-01.tar.gz"
+  },
+  "transport": "Authenticated SSM port forwarding and localhost HTTP; archive and every file size/SHA256 verified.",
+  "server_copies_retained": true,
+  "server_ledger_row_available": false,
+  "ui_verification": "All18 graph entries and canonical report/metrics/transfer/import-analysis routes verified via local UI API. Run126 report and budget table inspected in rendered UI.",
+  "local_adaptations": {
+    "report": "Standard report headings and local import annotation; original bytes preserved in server-report and archive.",
+    "unavailable_server_references": [
+      "../119-autodata-103/support/package_variant.py"
+    ],
+    "raw_output_links": "Raw outputs remain at canonical local paths and in the immutable archive; UI exposes tracked summaries and archive because ignored out/ routes are not graph artifacts.",
+    "non_graph_file_references": []
+  },
+  "http_cleanup": "Owned server localhost HTTP PID606563 terminated; SSM command da9c4e01-4812-404e-a48f-b7014d26c8bc succeeded.",
+  "ssm_tunnel_closed": true,
+  "local_validation": {
+    "required_checks": [
+      "make lint",
+      "make check",
+      "make autoresearch-check"
+    ],
+    "result": "PASS",
+    "environment": "Existing repository .venv; no dependency installation.",
+    "imported_python_ast_files_checked": 93,
+    "canonical_report_links": "PASS",
+    "checkpoint_files_imported": 0,
+    "source_support_output_bytes_unchanged": true,
+    "original_report_bytes_archived": true,
+    "per_run_device_checks": "Not run; import only."
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "run_id": "92-engram-unet-87",
+  "source_sha256": "0eb640c3eb530e37b1b09cb228866b3875c2622d6b2c0a9a401b09b09767fe7f",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "files": {
+    "train.py": {
+      "bytes": 570866,
+      "sha256": "0eb640c3eb530e37b1b09cb228866b3875c2622d6b2c0a9a401b09b09767fe7f"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "label": "20261025-01",
+  "status": "prepared_not_submitted",
+  "prepared_at_utc": "2026-10-25T12:04:43+00:00",
+  "source_changes": "None: the upload is the canonical train.py and inference.py byte for byte.",
+  "checks": {
+    "local_checks": {
+      "receipt": "autoresearch/runs/92-engram-unet-87/artifacts/local-checks.json",
+      "status": "passed",
+      "checked_at_utc": "2026-10-23T08:52:23Z",
+      "names": [
+        "check_92.py (CPU)",
+        "check_memgate.py (device, one core)",
+        "mix-norm-w kernels",
+        "ruff"
+      ]
+    },
+    "prepare_check": "check passed (prepare.check_submission, lifted without torch by 00-baseline/support/submission_check_static_2026_10_25.py)",
+    "upload_settings": "each present exactly once",
+    "plan_hashes": "train.py, inference.py and prepare.py match"
+  },
+  "evidence": {
+    "attempt": "autoresearch/runs/92-engram-unet-87/out/full/full-14400-01",
+    "status": {
+      "phase": "complete",
+      "exit_code": 0,
+      "finished_at_utc": "2026-10-23T13:17:29.204191+00:00"
+    },
+    "val_bpb": 0.7152222220988067,
+    "core": 0.2998467201860993,
+    "core_wall_seconds": 729.6341608120129,
+    "core_limit_seconds": 3600,
+    "stored_data": {
+      "receipt": "autoresearch/runs/00-baseline/artifacts/stored-data-92-2026-10-25.json",
+      "checkpoint_bytes": 71921870939,
+      "non_parameter_bytes": 35631,
+      "allowance_bytes": 1073741824,
+      "fits": true
+    }
+  },
+  "limitations": [
+    "Packaged without torch: prepare's submission check ran through its own functions lifted by syntax tree; `make check`, which imports torch, was not run in this window.",
+    "No new device execution: the evidence is the recorded four-hour attempt of this exact source.",
+    "Plain shard text, no re-laid layouts, so a ruling against the layouts would not affect this package."
+  ],
+  "submission": "Not submitted. The user decides, through the portal.",
+  "archive": {
+    "path": "autoresearch/runs/92-engram-unet-87/artifacts/submission-20261025-01.zip",
+    "bytes": 112974,
+    "sha256": "a429e9e4cbff5809a7e8622cb0e2838db7f1338c28f2db1b203a6b0cb3f915d6"
+  }
+}

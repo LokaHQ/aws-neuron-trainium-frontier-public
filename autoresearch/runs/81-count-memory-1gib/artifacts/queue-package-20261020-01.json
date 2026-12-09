@@ -1,0 +1,44 @@
+{
+  "run_id": "81-count-memory-1gib",
+  "status": "prepared_not_submitted",
+  "checked_at_utc": "2026-10-20T11:05:57.906108+00:00",
+  "original_receipt": "autoresearch/runs/81-count-memory-1gib/artifacts/official-20261020-01.json",
+  "source_sha256": "73f8e0f24f33586aaa07aba2b7b048a8a7a6f212fef2f21a703c4ce7fcfbb580",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "files": {
+    "train.py": {
+      "bytes": 523444,
+      "sha256": "73f8e0f24f33586aaa07aba2b7b048a8a7a6f212fef2f21a703c4ce7fcfbb580"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "cpu_checks": {
+    "scope": "CPU small fixture; no new device run or local full training",
+    "training_bf16_loss_and_all_gradients_bitwise": true,
+    "config_and_data_selection_unchanged": true,
+    "fp32_logits_bitwise_equal_to_canonical_cpu_eval": true,
+    "all_linear_inputs_outputs_fp32": true,
+    "causality_batch_independence_determinism_state_invariance": true,
+    "official_worker_contract": true,
+    "core_time_reference": {
+      "run": "57-inference-precision",
+      "variant": "fp32",
+      "seconds": 612.574247311044,
+      "limit_seconds": 3600,
+      "scope": "Existing run46 checkpoint, same inference architecture; run81 full-score timing unmeasured (its lookups read 940 MB of compact tables)"
+    }
+  },
+  "validation_provenance": "Re-executed inherited preparation CPU checks in this Linux checkout",
+  "prepare_check": "check passed",
+  "limitations": "No new device execution, full-size checkpoint or official scores; current-run CORE/throughput/finalization time unmeasured",
+  "archive": {
+    "path": "autoresearch/runs/81-count-memory-1gib/artifacts/submission-20261020-01.zip",
+    "bytes": 106702,
+    "sha256": "40db46334f767b5b850901646a6904a1360f984140b3bebc75d048a3a902f853"
+  }
+}

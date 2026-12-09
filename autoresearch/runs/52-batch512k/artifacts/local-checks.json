@@ -1,0 +1,30 @@
+{
+  "checked_at_utc": "2026-10-14T08:10:56.147286+00:00",
+  "scope": "CPU only; no Neuron device, NKI kernel or compiled island executed",
+  "source": {
+    "change": "Launch flags --device-batch-size 8 --global-batch-tokens 524288 (33: 16 and 1048576); train.py is 33's, bitwise",
+    "inference_identical_to_control": true,
+    "control_train_sha256": "68b55adb9e7f8bda1113bf8559457a27c2fe9d1f619faa5e16cbabe4c5bf8f98",
+    "train_sha256": "68b55adb9e7f8bda1113bf8559457a27c2fe9d1f619faa5e16cbabe4c5bf8f98",
+    "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+  },
+  "knob": {
+    "tokens_per_update": 524288,
+    "device_batch": 8,
+    "grad_accumulation": 1,
+    "run_control_flags": true,
+    "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 NEURON_CC_FLAGS='--logical-nc-config=2' torchrun --standalone --nproc_per_node=64 train.py --device-batch-size 8 --global-batch-tokens 524288",
+    "launch_command_chars": 168,
+    "prepare_check": "check passed"
+  },
+  "model": {
+    "config_identical_to_control": true,
+    "init_bitwise_equal_to_control": true,
+    "parameters": 402654252
+  },
+  "checkpoint": {
+    "passed": true,
+    "max_abs_logit_diff": 0.0,
+    "checkpoint_bytes": 1610637644
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "run_id": "82-mega-fused",
+  "files": [
+    {
+      "path": "autoresearch/runs/82-mega-fused/report.md",
+      "bytes": 8399,
+      "sha256": "fd4ab06a282a4ee1559a2840921336970f2a741a929a8ceb5ce6762f5afe6c62"
+    },
+    {
+      "path": "autoresearch/runs/82-mega-fused/train-post1.py",
+      "bytes": 523098,
+      "sha256": "5eeb89b3d426ad2d4fcbe570e47e7c6aef2940d18d9fcf8416b5e194da4091e8"
+    },
+    {
+      "path": "autoresearch/runs/82-mega-fused/metrics.json",
+      "bytes": 204,
+      "sha256": "94aa8aef741fa164b73f074941256bfcae6adba17be103982c2ca5507cfda565"
+    },
+    {
+      "path": "autoresearch/runs/82-mega-fused/artifacts/experiment-plan.json",
+      "bytes": 7467,
+      "sha256": "5d8e793c0fcc920adf2c343f51694e4390992282bd5687a0ae751dcfeb88feac"
+    }
+  ],
+  "local_only_profiling_files": [],
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "archive": {
+    "bytes": 105894,
+    "sha256": "158c9f7f2e86fd552b9952b8491d7d9f6f11178379c1f1d0cff7c296f57b5314"
+  },
+  "parts": [
+    {
+      "name": "repository-evidence-20261105-complete.tar.gz.part-000",
+      "bytes": 105894,
+      "sha256": "158c9f7f2e86fd552b9952b8491d7d9f6f11178379c1f1d0cff7c296f57b5314"
+    }
+  ],
+  "restore": "Concatenate parts in listed order, verify the concatenated SHA256, extract gzip tar, then verify each file against _repository-manifest.json.",
+  "raw_snapshot": {
+    "path": "autoresearch/runs/82-mega-fused/out/import-20261105-complete/server-snapshot-20261105-complete.tar.gz",
+    "bytes": 133864,
+    "sha256": "43047ca9c74af76380b183c58f665bffd855ec4f78e0bfe9df62a778e488128c",
+    "storage": "Local ignored output; complete source snapshot including large historical profiles."
+  }
+}

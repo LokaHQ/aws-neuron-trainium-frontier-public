@@ -1,0 +1,97 @@
+    @nki.jit
+    def memgate_bwd_acc2(x, mem, dout, g, cd, acc):
+        """(150 fuse-mem, R150_MEMGATE_V2) memgate_bwd_acc with the per-head sums as VectorE tensor_reduce over
+        [128, K, Dh] tiles and the x-term on ScalarE (acc may be None). Not bitwise to v1 (fp32 reduction order)."""
+        N, C = x.shape
+        KD = mem.shape[1]
+        K = g.shape[0]
+        Dh = KD // K
+        base_row, T, prog_id, num_progs = _block_layout(N)
+        C3 = dout.shape[1]
+        V0 = 2 * C if C3 == 3 * C else 0
+        dmem = nl.ndarray((N, KD), dtype=mem.dtype, buffer=nl.shared_hbm)
+        part = nl.ndarray((num_progs * P_TILE, 3 * K), dtype=nl.float32, buffer=nl.shared_hbm)
+        gb, cdb, eps_t = _mg_setup(g, cd, K)
+        accp = nl.ndarray((P_TILE, 3 * K), dtype=nl.float32, buffer=nl.sbuf)
+        nisa.memset(dst=accp, value=0.0)
+        for j in nl.sequential_range(T):
+            xs = nl.ndarray((P_TILE, K, Dh), dtype=x.dtype, buffer=nl.sbuf)
+            _load(xs, x.ap(pattern=[[T * C, P_TILE], [Dh, K], [1, Dh]], offset=(base_row + j) * C), 0)
+            ms = nl.ndarray((P_TILE, K, Dh), dtype=mem.dtype, buffer=nl.sbuf)
+            _load(ms, mem.ap(pattern=[[T * KD, P_TILE], [Dh, K], [1, Dh]], offset=(base_row + j) * KD), 1)
+            dk = nl.ndarray((P_TILE, K, Dh), dtype=dout.dtype, buffer=nl.sbuf)
+            _load(dk, dout.ap(pattern=[[T * C3, P_TILE], [Dh, K], [1, Dh]], offset=(base_row + j) * C3 + V0), 0)
+            if acc is not None:
+                ab = nl.ndarray((P_TILE, K, Dh), dtype=acc.dtype, buffer=nl.sbuf)
+                _load(ab, acc.ap(pattern=[[T * KD, P_TILE], [Dh, K], [1, Dh]], offset=(base_row + j) * KD), 1)
+            # squares on ScalarE (wide), products on VectorE, all reductions VectorE over the head axis
+            sqx = nl.ndarray((P_TILE, K, Dh), dtype=nl.float32, buffer=nl.sbuf)
+            nisa.activation(dst=sqx, op=nl.square, data=xs)
+            sqm = nl.ndarray((P_TILE, K, Dh), dtype=nl.float32, buffer=nl.sbuf)
+            nisa.activation(dst=sqm, op=nl.square, data=ms)
+            prod = nl.ndarray((P_TILE, K, Dh), dtype=nl.float32, buffer=nl.sbuf)
+            nisa.tensor_tensor(dst=prod, data1=xs, data2=ms, op=nl.multiply)
+            prod2 = nl.ndarray((P_TILE, K, Dh), dtype=nl.float32, buffer=nl.sbuf)
+            nisa.tensor_tensor(dst=prod2, data1=dk, data2=ms, op=nl.multiply)
+            ssx = nl.ndarray((P_TILE, K), dtype=nl.float32, buffer=nl.sbuf)
+            nisa.tensor_reduce(dst=ssx, op=nl.add, data=sqx, axis=2)
+            ssm = nl.ndarray((P_TILE, K), dtype=nl.float32, buffer=nl.sbuf)
+            nisa.tensor_reduce(dst=ssm, op=nl.add, data=sqm, axis=2)
+            dot = nl.ndarray((P_TILE, K), dtype=nl.float32, buffer=nl.sbuf)
+            nisa.tensor_reduce(dst=dot, op=nl.add, data=prod, axis=2)
+            pm = nl.ndarray((P_TILE, K), dtype=nl.float32, buffer=nl.sbuf)
+            nisa.tensor_reduce(dst=pm, op=nl.add, data=prod2, axis=2)
+            xr = nl.ndarray((P_TILE, K), dtype=nl.float32, buffer=nl.sbuf)
+            mr = nl.ndarray((P_TILE, K), dtype=nl.float32, buffer=nl.sbuf)
+            nisa.activation(dst=xr, op=nl.rsqrt, data=ssx, scale=1.0 / Dh, bias=eps_t)
+            nisa.activation(dst=mr, op=nl.rsqrt, data=ssm, scale=1.0 / Dh, bias=eps_t)
+            sc = nl.ndarray((P_TILE, K), dtype=nl.float32, buffer=nl.sbuf)
+            nisa.tensor_tensor(dst=sc, data1=dot, data2=xr, op=nl.multiply)
+            nisa.tensor_tensor(dst=sc, data1=sc, data2=mr, op=nl.multiply)
+            nisa.tensor_scalar(dst=sc, data=sc, op0=nl.multiply, operand0=1.0 / Dh)
+            z = nl.ndarray((P_TILE, K), dtype=nl.float32, buffer=nl.sbuf)
+            nisa.tensor_tensor(dst=z, data1=sc, data2=cdb[0:P_TILE, 0:K], op=nl.multiply)
+            nisa.tensor_tensor(dst=z, data1=z, data2=cdb[0:P_TILE, K:2 * K], op=nl.add)
+            sig = nl.ndarray((P_TILE, K), dtype=nl.float32, buffer=nl.sbuf)
+            nisa.activation(dst=sig, op=nl.sigmoid, data=z)
+            gate = nl.ndarray((P_TILE, K), dtype=nl.float32, buffer=nl.sbuf)
+            nisa.tensor_scalar(dst=gate, data=sig, op0=nl.multiply, operand0=2.0)
+            coef = nl.ndarray((P_TILE, K), dtype=nl.float32, buffer=nl.sbuf)
+            nisa.tensor_tensor(dst=coef, data1=gate, data2=gb, op=nl.multiply)
+            tmp = nl.ndarray((P_TILE, K), dtype=nl.float32, buffer=nl.sbuf)
+            nisa.tensor_tensor(dst=tmp, data1=gate, data2=pm, op=nl.multiply)
+            nisa.tensor_tensor(dst=accp[0:P_TILE, 0:K], data1=accp[0:P_TILE, 0:K], data2=tmp, op=nl.add)
+            om = nl.ndarray((P_TILE, K), dtype=nl.float32, buffer=nl.sbuf)
+            nisa.tensor_scalar(dst=om, data=sig, op0=nl.multiply, operand0=-1.0, op1=nl.add, operand1=1.0)
+            dz = nl.ndarray((P_TILE, K), dtype=nl.float32, buffer=nl.sbuf)
+            nisa.tensor_tensor(dst=dz, data1=pm, data2=gb, op=nl.multiply)
+            nisa.tensor_tensor(dst=dz, data1=dz, data2=gate, op=nl.multiply)
+            nisa.tensor_tensor(dst=dz, data1=dz, data2=om, op=nl.multiply)
+            nisa.tensor_tensor(dst=tmp, data1=dz, data2=sc, op=nl.multiply)
+            nisa.tensor_tensor(dst=accp[0:P_TILE, K:2 * K], data1=accp[0:P_TILE, K:2 * K], data2=tmp, op=nl.add)
+            nisa.tensor_tensor(dst=accp[0:P_TILE, 2 * K:3 * K], data1=accp[0:P_TILE, 2 * K:3 * K], data2=dz, op=nl.add)
+            ds = nl.ndarray((P_TILE, K), dtype=nl.float32, buffer=nl.sbuf)
+            nisa.tensor_tensor(dst=ds, data1=dz, data2=cdb[0:P_TILE, 0:K], op=nl.multiply)
+            nisa.tensor_scalar(dst=ds, data=ds, op0=nl.multiply, operand0=1.0 / Dh)
+            a = nl.ndarray((P_TILE, K), dtype=nl.float32, buffer=nl.sbuf)
+            nisa.tensor_tensor(dst=a, data1=ds, data2=mr, op=nl.multiply)
+            bm = nl.ndarray((P_TILE, K), dtype=nl.float32, buffer=nl.sbuf)
+            nisa.tensor_tensor(dst=bm, data1=a, data2=mr, op=nl.multiply)
+            nisa.tensor_tensor(dst=bm, data1=bm, data2=sc, op=nl.multiply)
+            nisa.tensor_scalar(dst=bm, data=bm, op0=nl.multiply, operand0=-1.0)
+            nisa.tensor_tensor(dst=a, data1=a, data2=xr, op=nl.multiply)
+            dmt = nl.ndarray((P_TILE, K, Dh), dtype=nl.float32, buffer=nl.sbuf)
+            dmo = nl.ndarray((P_TILE, K, Dh), dtype=mem.dtype, buffer=nl.sbuf)
+            for h in range(K):
+                nisa.activation(dst=dmt[0:P_TILE, h, 0:Dh], op=nl.copy, data=xs[0:P_TILE, h, 0:Dh], scale=a[0:P_TILE, h:h + 1])
+                nisa.scalar_tensor_tensor(dst=dmt[0:P_TILE, h, 0:Dh], data=ms[0:P_TILE, h, 0:Dh], op0=nl.multiply,
+                                          operand0=bm[0:P_TILE, h:h + 1], op1=nl.add, operand1=dmt[0:P_TILE, h, 0:Dh])
+                nisa.scalar_tensor_tensor(dst=dmo[0:P_TILE, h, 0:Dh], data=dk[0:P_TILE, h, 0:Dh], op0=nl.multiply,
+                                          operand0=coef[0:P_TILE, h:h + 1], op1=nl.add, operand1=dmt[0:P_TILE, h, 0:Dh])
+            if acc is not None:
+                dsum = nl.ndarray((P_TILE, K, Dh), dtype=mem.dtype, buffer=nl.sbuf)
+                nisa.tensor_tensor(dst=dsum, data1=dmo, data2=ab, op=nl.add)
+                dmo = dsum
+            _store(dmem.ap(pattern=[[T * KD, P_TILE], [Dh, K], [1, Dh]], offset=(base_row + j) * KD), dmo)
+        _store(part.ap(pattern=[[3 * K, P_TILE], [1, 3 * K]], offset=prog_id * P_TILE * 3 * K), accp)
+        return dmem, part

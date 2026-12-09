@@ -1,0 +1,44 @@
+{
+  "run_id": "127-canon-103",
+  "imported_at_utc": "2026-10-29T19:19:58.594138+00:00",
+  "status": "inconclusive",
+  "decision": "reject",
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-canon-01",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-29T00:44:05.265719+00:00"
+      },
+      "results": {
+        "val_bpb": 0.8060468486621113,
+        "core": 0.1959328224257278
+      },
+      "evidence": [
+        "runs/127-canon-103/out/probe/probe-1800-canon-01/status.json",
+        "runs/127-canon-103/out/probe/probe-1800-canon-01/train.log",
+        "runs/127-canon-103/out/probe/probe-1800-canon-01/preflight.log",
+        "runs/127-canon-103/out/probe/probe-1800-canon-01/executed-control.sh",
+        "runs/127-canon-103/out/probe/probe-1800-canon-01/eval-public.log",
+        "runs/127-canon-103/out/probe/probe-1800-canon-01/core.json",
+        "runs/127-canon-103/out/probe/probe-1800-canon-01/core-provenance.json",
+        "runs/127-canon-103/out/probe/probe-1800-canon-01/core-status.json"
+      ],
+      "validation": {
+        "bundle_pin_matches": true,
+        "scorer_sources_match": true,
+        "core_tasks": 22,
+        "core_eval_seconds": 667.3140166060766,
+        "checkpoint_not_imported_by_user_order": true
+      }
+    }
+  ],
+  "selected_attempt": "probe-1800-canon-01",
+  "selection_rule": "Latest finished scored attempt; every prior attempt retained without choosing a different budget.",
+  "checkpoint_policy": "Excluded by the user on 2026-10-29; no checkpoint contents read or transferred.",
+  "execution_validation": "Imported and statically verified evidence; no new training, evaluation or hardware checks run.",
+  "source_sha256": "7d181b077ff248935f96025368e0d7c5f7d168e92c72c100e7c92115854b72d8",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+}

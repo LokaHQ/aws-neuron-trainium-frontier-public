@@ -1,0 +1,86 @@
+{
+  "run_id": "83-control-75",
+  "created_at_utc": "2026-10-21T13:20:00Z",
+  "phase": "predeclared",
+  "authorization": "the collaborator agreed on 2026-10-21 to the plan whose first device slot is a 14400 s local control of the official rank-2 entry. Preparation is authorized; the launch needs the collaborator’s explicit order, a free device after run 82's short probes and a passing workspace validation. No submission or push is implied. Update 2026-10-21 ~14:00 UTC: the collaborator, away for a while, authorized autonomous continuation under the device-sharing policy (launch after ~30 min of idleness; accept stops; relaunch later).",
+  "idea": "Run the exact submitted run 75 trainer (official sub-b34e061a-rq1) for the full budget on the October 21 host with both pinned scorers, so later experiments have a matched local four-hour baseline, a local checkpoint with per-task CORE scores, the local-to-official score offsets and a timing baseline on this machine.",
+  "hypothesis": "The control reproduces the official entry's behaviour locally: training completes within the charged budget with a compliant checkpoint, BPB and CORE land within the previously observed local-to-official offsets (46: +0.0018 BPB / -0.0048 CORE; 31: -0.0012 / -0.0015), and the median update time matches the 734 ms measured by run 82's base-profile-01 on this host. Falsifier: a failed run, an unscorable checkpoint, or scores more than 0.01 BPB or 0.015 CORE away from the official values, which would mean the local pipeline cannot stand in for the organizer's.",
+  "mechanism": "None. Control run: no source change against the submitted package.",
+  "parent_provenance": {
+    "selected_parent": "75-hostmem-4gram",
+    "parent_canonical_source_sha256": "0a87bcc3393eac659da33c0036f63c081cc7848bfa0b4377d84cd5845185590a",
+    "parent_source": "Submitted package runs/75-hostmem-4gram/artifacts/submission-20261017-01.zip train.py (official sub-b34e061a-rq1, rank 2 on 2026-10-21: BPB 0.728845630 / CORE 0.302579932)",
+    "parent_source_sha256": "b68fea87f8a4d0a7ac4ac0950da4be0cfb64810f9c851a565f44355c3bab0648",
+    "packaging_edits": "Device batch 16 / 1,048,576-token updates, allocator and compiler LNC2 settings applied in-source, frozen inference-only fp32 (EVAL_COMPUTE_DTYPE); training arithmetic unchanged from canonical run 75."
+  },
+  "source_sha256": "b68fea87f8a4d0a7ac4ac0950da4be0cfb64810f9c851a565f44355c3bab0648",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "device_batch_size": 16,
+  "grad_accumulation": 1,
+  "global_batch_tokens": 1048576,
+  "budget_seconds": 14400,
+  "optional_probe_seconds": 1800,
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "data_order": "Run 62's deterministic document selection and reader sharding, unchanged (min 100 words, BLAKE2b half of 100-249-word documents, textbook repeats after 50 batches).",
+  "schedule": {
+    "warmup_steps": 20,
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "ema_start_fraction": 0.9,
+    "ema_half_life_fraction": 0.05,
+    "ema_period_updates": 10,
+    "ema_blend": 0.65,
+    "checkpoint_reserve_seconds": 15,
+    "hostmem_reserve_seconds": 75
+  },
+  "launch": {
+    "script": "support/run_control.sh 14400 NN (two-digit attempt number; 01 was interrupted externally at update 941)",
+    "detached": "support/wait_and_launch.sh NN [idle_seconds=1800] [max_wait=86400]: launches tmux frontier-83-control-75-NN after 30 min of continuous device idleness",
+    "trainer_command": "torchrun --standalone --nproc_per_node=64 autoresearch/runs/83-control-75/train.py --device-type neuron --expected-world-size 64 --device-batch-size 16 --global-batch-tokens 1048576 --max-train-seconds 14400 --num-steps 1000000 --no-eval-public --out-dir <attempt>",
+    "official_equivalent": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py (the package embeds the same batch, allocator and compiler settings)",
+    "scorers": "prepare.py eval-public (device neuron, seq 1024, 2,097,152 eval tokens, 1200 s timeout) then core_eval.score on 64 LNC2 ranks with the pinned bundle (support/evaluate_core.sh)",
+    "attempt_identity": "out/full/full-14400-NN (backing /mnt/frontier-data/frontier-attempts/83-control-75/full/full-14400-NN); 01 interrupted, next 02",
+    "preconditions": "Device idle (fuser on /dev/neuron* and a /proc scan), workspace validation via support/validate_workspace.py (strict for every recorded run; tolerates only sibling folders without a ledger row, currently 82-mega-fused), 6,500 shards verified, at least 500 GB free in /dev/shm, local-checks.json passed, launch before latest_launch_utc",
+    "waiter": "support/wait_and_launch.sh: polls fuser on /dev/neuron* every 30 s and launches only after 1800 s of continuous idleness; posts the arming notice and the claim in /tmp/frontier-collaborator-coordination.txt. the collaborator’s 2026-10-21 policy: the user leads device use; stop notices are accepted and the attempt is relaunched later under a new number"
+  },
+  "latest_launch_utc": "2026-11-03T12:00:00Z",
+  "numerical_bounds": "Unchanged parent guards (update-20 loss at most 7.5, finite loss, refuse unaveraged finalization). No new tolerance is introduced; a guard failure ends the attempt and is recorded as such.",
+  "decision_criterion": "Pass: training reaches the charged budget, final.pt passes the official size rule, public BPB and all 22 CORE tasks complete. Record BPB, CORE, per-task CORE, updates, tokens and median update time in the 14400 slot and the local-to-official offsets against the official 0.728845630 / 0.302579932. A control changes no parent; later candidates are compared against this attempt at the same budget.",
+  "expected": {
+    "median_update_ms": 734,
+    "updates_estimate": "about 19,300 (14400 s less startup and the 90 s finalization reserve at 734 ms per update)",
+    "tokens_estimate": "about 20 B"
+  },
+  "compliance": {
+    "trained_parameters": "800,589,362 dense backbone parameters plus 8 host-memory tables of 67,108,864 x 64 bf16 rows (34,359,738,368), all zero- or randomly initialized and updated only by gradients of the model's own loss inside the timed run (host Adam for the tables); total 35,160,327,730, matching the official entry's parameter count.",
+    "stored_data_bytes": "About 27 KB of non-parameter checkpoint bytes (buffers, metadata, serialization overhead), far below 1 GiB; no count tables or other data-derived tensors.",
+    "fitted_values": "None. No constants fitted outside the timed run; hyperparameters are experiment-selected and inherited unchanged from run 75.",
+    "training_text": "Shards 00000-06499 only, through run 62's document selection; no authored text beyond the trainer's fixed separators.",
+    "core_content": "None used; per-task CORE scores of the resulting checkpoint may guide later design selection, as the October 21 clarification allows."
+  },
+  "costs": {
+    "device": "One 64-rank attempt: about 4 h training plus compilation, about 5 min public BPB and about 11 min CORE (613 s reference on the same architecture); no overlap with any other device job",
+    "host_ram": "About 344 GB of /dev/shm host-memory state, removed at exit",
+    "storage": "About 72 GB checkpoint plus logs on the instance-store mount; the same again for the local handoff"
+  },
+  "risks": [
+    "The run occupies the shared device for about 4.5 h; coordinate the window with the user’s run 82 probes.",
+    "Workspace validation fails workspace-wide because runs/82-mega-fused has no ledger row; the preflight validator repeats the full validation on a copy without that folder and records the exclusion in preflight-validation.json.",
+    "A single run gives one local-to-official offset; it is not a noise bound."
+  ]
+}

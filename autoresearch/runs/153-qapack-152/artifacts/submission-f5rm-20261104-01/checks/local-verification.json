@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "train_sha256": "8b66b8bc8f96ad55e2adb4b4951cf449413404cc65ec11a66cda7e1ae4ff2873",
+  "checks": [
+    "organizer exact-package check",
+    "package ZIP/hash/Python3.11 syntax",
+    "FP32 causal batch-independent state-preserving inference",
+    "actual four-hour schedule simulations and zero-sample EMA fallback",
+    "make lint",
+    "make check",
+    "make autoresearch-check after graph refresh"
+  ],
+  "native_evidence": "Existing run154 exact-source 64-rank/LNC2 1800s test: training exit0,14 EMA samples,checkpoint saved; source/evidence only imported",
+  "fresh_four_hour_result": false,
+  "official_submission_performed": true,
+  "ui_verification": "Live UI API report verified, graph rendered in browser; report/review links checked on disk.",
+  "submission_id": "sub-7bfa7515"
+}

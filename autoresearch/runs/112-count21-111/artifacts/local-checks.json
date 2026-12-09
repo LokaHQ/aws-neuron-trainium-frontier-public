@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "source_sha256": "f8d0beeed8a698e24e807a313f9cf47f756d65cbbd2eeaaf8f2323e00b8c884a",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checked_at_utc": "2026-10-27T05:07:52+00:00",
+  "checks": {
+    "source": "PASS: run 111's source plus exactly port112.py's 8 anchored edits; inference.py identical",
+    "check_112.py defaults (CPU)": "PASS: config is run 111's with its first 21 hashed heads, run 106's count memory (every count field equal to 106's config: orders 6, 8, 12, 94's slots, chunk bits, seed, kept rows, minimum counts, pruning, count gate off, compaction at the end) and canonical keys; 21 + 3 = 24 heads x 64 = 1,536 columns = n_embd, the gated blocks' 1,344 hashed columns within the fused QKV-gate kernel's assertion; int8 tables, fp8 export; reserve 420 s",
+    "check_112.py rows (CPU)": "PASS: the 21 hashed heads index exactly run 111's first 21 heads' rows",
+    "check_112.py hostmem (CPU)": "PASS: alphabet 40: count hits per observe 0 -> 126, compaction kept [63, 0]; count rows read back exactly (bf16), hashed rows within fp8 (relative L2 0.0277) || alphabet 6: count hits per observe 0 -> 164, compaction kept [30, 18]; count rows read back exactly (bf16), hashed rows within fp8 (relative L2 0.0280)",
+    "prepare.py check": "check passed (prepare.check_submission, lifted without torch)",
+    "ruff": "All checks passed!"
+  },
+  "not_checked": "No device check: the count heads on the one-byte tables at 64 ranks, the 21 + 3 head device graph, the count memory's host time next to 21 hashed heads and the finalization time are measured on the device (the screen count21-01, then a four-hour run)."
+}

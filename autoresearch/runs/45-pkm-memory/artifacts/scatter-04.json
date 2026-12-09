@@ -1,0 +1,7 @@
+{
+  "passed": false,
+  "cases": [],
+  "scope": "Native scatter kernel only; no training checkpoint",
+  "error": "RuntimeError('Compilation error occurred on Neuron for operation=nki_kernel_global;\\nerror message=\"COMPILATION FAILED: 2026-10-13T20:06:03Z Non-signal exit. Backend exited with code 1 and stderr: [INTERNAL_ERROR] [NCC_IXGM002] Expected function sg0000 in subgraph 0 to have 5 basic blocks, but on core 1 it has 1 basic blocks - Please open a support ticket at https://github.com/aws-neuron/aws-neuron-sdk/issues/new. You may also be able to obtain more information using the \\'XLA_IR_DEBUG\\' and \\'XLA_HLO_DEBUG\\' environment variables.\"\\nneff cache key=nki_21_memory_gradient_scatter_bc189a136d26535f_()_[1]_((torch.Size([384, 16]), torch.float32), (torch.Size([256]), torch.int32), (torch.Size([256, 16]), torch.float32)):cd47b8171ac56a23cc896e6ceb62fa0bfd9e8cf0bf9b08bd2a965094c3965433\\nNote: Neuron errors are reported asynchronously. The Python traceback shows where the\\nerror was detected (synchronization point), not necessarily where the failing operation\\nwas dispatched. For synchronous error reporting, set NEURON_LAUNCH_BLOCKING=1.')",
+  "wall_seconds": 6.9661631470080465
+}

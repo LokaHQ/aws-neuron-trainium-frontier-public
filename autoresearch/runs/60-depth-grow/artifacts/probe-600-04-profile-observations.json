@@ -1,0 +1,58 @@
+{
+  "observed_at_utc": "2026-10-15T15:22:09.792942+00:00",
+  "source_sha256": "f7a2ef963038ee5d89572992c4703b5889d872d06aa539e9093cfedc0c478301",
+  "passed": false,
+  "scope": "Partial low-depth runtime/framework profile only; no validdeviceinstruction/NTFF orhighdepthcapture",
+  "explorer": "release-2.31-7-gf88ee07",
+  "runtime_events": 269752,
+  "timestamp_unit": "ns (everyexporteventexplicitlydeclaresns)",
+  "physical_core_selected": 2,
+  "other_core": 3,
+  "updates_captured": 4,
+  "execs_per_update": 1077,
+  "execs_joined": 4308,
+  "unjoined": 0,
+  "ambiguous_model_cache_keys": 0,
+  "model_binary_identity": "Runtime model/cache key association verified; actualNEFFbytes/NTFFpairingmissing, so no instruction/DMA attribution",
+  "device_span_ms": [
+    1079.340706,
+    1102.343894,
+    1097.156218,
+    1111.867426
+  ],
+  "device_busy_ms": [
+    926.214197,
+    928.188958,
+    935.392771,
+    937.04636
+  ],
+  "device_idle_ms": [
+    153.126509,
+    174.154936,
+    161.763447,
+    174.821066
+  ],
+  "eager_device_ms": [
+    208.175107,
+    208.414377,
+    208.34364,
+    208.209529
+  ],
+  "fix_targets": [
+    "Fuse FP32 residual multiply/add, branch normalization and relatedcasts to reduce measured eagerdispatch andactivationtemporaries",
+    "Scope deviceprofiling to rank0 assignedLNC2 corepair ratherthanallcores; preservefull64training",
+    "EnableearlyNEFFcachebeforemodel loads andvalidatebinaryidentity/tracecoverage",
+    "Revalidate growthmemoryandcompletewholetraininghighdepthcapture beforeperformancepromotion"
+  ],
+  "training_outcome": {
+    "completed_updates": 327,
+    "loss20": 6.2773308754,
+    "loss100": 4.1801147461,
+    "growth_step": 326,
+    "first_grown_update_seconds": 56.118010853,
+    "last_loss": 3.51415658,
+    "failure": "NRT1GiBallocation/rootrank44SIGABRT afterfirstgrownupdate; failedprofilerbufferallocatedacrossallcoresmaycontribute, notprovensolecause",
+    "finished_at_utc": "2026-10-15T15:10:01.788699+00:00"
+  },
+  "analysis_reproducer": "runs/42-width1536-fast/support/analyze_profile.py sha256 21a7c273c7eda0e0ce54e4a623ad273955e140e60da0273743e82071c0bdfef7; input own low-rank63-system.json; offset -1; phase/source labels heuristic, unionbusy/idle fromverifiedruntime clocks"
+}

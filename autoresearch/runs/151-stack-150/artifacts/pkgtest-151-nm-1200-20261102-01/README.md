@@ -1,0 +1,1 @@
+Device-test copy of submission-151-nm-20261102-01/train.py (NOT a submission): identical except R119_HOSTMEM_RESERVE='40' and R119_NGRAM_BUILD_AT='0.83' added to the frozen table, so a 1200 s run (total reserve 100 s) reaches the late-EMA window and exercises the package's end-of-run path on the device.

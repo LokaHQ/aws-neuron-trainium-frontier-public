@@ -1,0 +1,38 @@
+{
+  "run_id": "87-hostmem-out",
+  "attempt_id": "official-20261022-02",
+  "status": "prepared",
+  "prepared_at_utc": "2026-10-21T22:50:28.612551+00:00",
+  "source_sha256": "52454414b8099c4b034e9cc8dd407092bb16bf6d4d1177ae0d6bc1a44633a7ed",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "source_changes": "None: upload bytes identical to canonical run 87c.",
+  "source": "autoresearch/runs/87-hostmem-out/out/full/official-20261022-02/train.py",
+  "inference": "autoresearch/runs/87-hostmem-out/out/full/official-20261022-02/inference.py",
+  "budget_seconds": 14400,
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "files": {
+    "train.py": {
+      "sha256": "52454414b8099c4b034e9cc8dd407092bb16bf6d4d1177ae0d6bc1a44633a7ed",
+      "bytes": 531313
+    },
+    "inference.py": {
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "bytes": 3253
+    }
+  },
+  "cpu_checks": {
+    "scope": "Disposable six-block CPU fixture; no new device execution",
+    "nonzero_memory_gains_receive_gradients": true,
+    "checkpoint_roundtrip_logits_bitwise_equal": true,
+    "linear_inputs_outputs_and_logits_fp32": true,
+    "official_causality_batch_independence_determinism_state_checks": true,
+    "worker_contract": true,
+    "limitations": "Current-run full-size FP32 CORE timing and local checkpoint handoff not established here."
+  },
+  "prepare_check": "check passed",
+  "archive": {
+    "path": "autoresearch/runs/87-hostmem-out/artifacts/submission-20261022-02.zip",
+    "bytes": 104342,
+    "sha256": "e80f9bf669c91488f7680b49611797db9c4cee9ce78b99de9b0499f4df2bc522"
+  }
+}

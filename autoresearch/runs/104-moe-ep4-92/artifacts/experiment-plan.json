@@ -1,0 +1,392 @@
+{
+  "run_id": "104-moe-ep4-92",
+  "created_at_utc": "2026-10-26T10:31:20.766147+00:00",
+  "phase": "fused_cpu_passed_f18",
+  "authorization": "the user,2026-10-26: create next MoE experiment; implement,reserve shared device window,test,debug,optimize; narrowerexpert MLP fallback permitted. Four-hour and official submission remain decisions after concrete probe evidence. Laterexplicitchoice: include101finaltextlayouts/loaderwithordinaryunweightedCEalltargets; no101answerweighting/masking. Latesthumanreiteratedat~15:59UTC: try1536first, smallerwidths1024allowedifMoEtoobig.",
+  "parent_provenance": {
+    "selected_code_base": "92-engram-unet-87",
+    "parent_source_sha256": "0eb640c3eb530e37b1b09cb228866b3875c2622d6b2c0a9a401b09b09767fe7f",
+    "validated_parent_promotion": false,
+    "additional_selected_source": {
+      "run_id": "101-speed-100",
+      "source_sha256": "6df895c1800ba2c8e97ce22621232346f381019fbca814a81c7acaccb66576aa",
+      "scope": "text/tokenproductiononly",
+      "user_selected": true
+    }
+  },
+  "source_sha256": "669ee78ed4f6d4a081becd9f0eb28044285d05cbb81841e968ef553fce380532",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "device_batch_size": 16,
+  "grad_accumulation": 1,
+  "global_batch_tokens": 1048576,
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "device_window": {
+    "status": "released",
+    "after": [
+      "102-countrows-93 probes",
+      "103-layouts-noom-97 training and both scorers"
+    ],
+    "coordination_file": "/tmp/frontier-collaborator-coordination.txt",
+    "reservation_evidence": "artifacts/reservation-20261026-01.json",
+    "requires_colleague_release": true,
+    "background_launcher_created": false,
+    "expected_release_utc": "2026-10-26T15:15:00+00:00",
+    "acknowledgment_evidence": "artifacts/prepared-notice-20261026-01.json",
+    "chat_continuation": "artifacts/continuation.json",
+    "actual_release_utc": "2026-10-26T15:07:16+00:00",
+    "release_evidence": "artifacts/handover-check-20261026-01.json",
+    "telemetry_policy": "artifacts/monitor-policy-20261026-01.json"
+  },
+  "architecture": {
+    "backbone_depth": 15,
+    "backbone_width": 1536,
+    "experts": 4,
+    "expert_hidden": 2048,
+    "active_experts": 1,
+    "expert_parallel": 4,
+    "expert_data_parallel": 16,
+    "dispatch": "fused",
+    "capacity_per_source_expert": 4608,
+    "capacity_per_received_expert": 18432,
+    "overflow": "Zero expert branch; original residual retained; measured counts and strict sustained-drop gate.",
+    "router": "FP32 per-token unbiased softmax gate; top1 selection with frozen-at-eval balancing bias.",
+    "router_lr": 3e-05,
+    "balancing_bias": "Prior completed-batch load only; no auxiliary parameter gradients;304stored bytes.",
+    "gradient_scaling": "Shared SUM/64; experts collect four source local means then SUM over DP16 /64.",
+    "fallback": "Selected expert hidden3072 after compile02 HBM failure, retaining1536 backbone. Smaller1024 widths remain authorized if measured failure requires; no additional fallback selected."
+  },
+  "changes": [
+    "All19MLPs use sharded4experts",
+    "Expert/scoring checkpoint consolidates all4 onCPU",
+    "Chunked headrecompute4 from88 saves persistent logits",
+    "Default host reserve120s plus15s checkpoint reserve",
+    "One world statistics reduction per optimizer step",
+    "Run101 final native/re-laid text layouts, quota2x,multispan3,harvest6000x4,rowfit/one-timeencoding;discardalllossweightsatCPUboundary"
+  ],
+  "schedule": {
+    "budget_seconds": 1800,
+    "full_schedule_seconds": 14400,
+    "probe_schedule": "standalone1800s with same fractional warmup/cooldown semantics as92",
+    "warmup_updates": 20,
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "ema_start_fraction": 0.9,
+    "ema_half_life_fraction": 0.05,
+    "ema_period_updates": 10,
+    "ema_blend": 0.65,
+    "finalization_reserve_seconds": 135,
+    "official_boundaries": "exactly once after each completed optimizer update",
+    "startup": "first5 steps;1800s cap;excess charged"
+  },
+  "bounds": {
+    "same_kernel": {
+      "relative_l2": 0.01,
+      "scaled_max": 0.05
+    },
+    "fp8_vs_unquantized": {
+      "relative_l2": 0.1,
+      "scaled_max": 0.15
+    },
+    "head_chunk": {
+      "loss_relative": 0.001,
+      "dw_relative": 0.001,
+      "dx_error_ratio_to_unchunked_max": 1.25,
+      "dw_error_ratio_to_unchunked_max": 1.25
+    },
+    "cpu_forward_and_gradients": {
+      "rtol": 2e-05,
+      "atol": 2e-06
+    },
+    "loss_at_update20_max": 7.5,
+    "sustained_dropped_tokens_max_fraction": 0.05,
+    "router_collapse_topshare_max_fraction": 0.6,
+    "median_step_target_seconds": 0.85,
+    "never_relax_after_failure": true,
+    "routing_falsifier": "Three consecutive100-update health samples at/after500 above0.5% mean token overflow or60% top-expert share; same explicit gates before every attempt.",
+    "sustained_dropped_tokens_max_fraction_original": 0.005,
+    "sustained_dropped_tokens_max_fraction_note": "waived by the user after probe-1800-02; see drop_gate_waiver"
+  },
+  "criteria": {
+    "native": "Both collectives, head and full-shape expert kernels pass unchangedbounds;64ranksfit; correct globalmean gradients.",
+    "probe": "Complete1800chargedseconds, allshardsavailable, no numericalfailure, bothpinnedscorers complete; report same-walltime BPB/CORE andtokens; targetmedian<=.85s, sustaineddrop<=.5%; capacitylearningcurve may require fullhorizon, not claimKEEP.",
+    "full_campaign_target": "BPB<=.705 andCORE>=.340, or equivalent jointpoint; targetnotforecast; refreshnormalizedboardatdecision.",
+    "no_automatic_full_run": true,
+    "no_automatic_submission": true,
+    "attribution_limits": "MoE plus101textlayouts/unweightedtargettrainingcombinedbyexplicituserselection; final101recipewasnotindependentlyvalidatedat1536width. Pairedscorescannotattributegaintoonecomponent."
+  },
+  "compliance": {
+    "eligible_parameters": "Backbone,independentexpertweights,routers,learnedmemory,gates/skips start random/zero/constant without corpusinformation and change only through fullmodel nexttoken outputloss gradients inside timedrun.",
+    "stored_data": "19x4 FP32 balancing biases304B plus original smallbuffers/serialization; no counttables/tokenstores. Must measure actual checkpoint minuseligibleparameter bytes<=1GiB.",
+    "host_memory": "Original8x67108864x64 gradient rows only; nolargeoutputmemorybanks; optimizer scratchdiscarded.",
+    "fitted_values": "Nonefromoutside selectedrun;balancing biases updated withinbudget frompriortrainingbatchloads.",
+    "training_text": "User-selected101finaltextproductionfrompermittedshards00000-06499 only; harvestlast6000shards00500-06499; nativeanswersverbatimandfixedlabels/separators, masking/reordering/repetitionasallowed; noCOREcontent/generatedanswers. Pipelinebookkeepingweightsdiscardedbeforeloader; ordinaryunweightedCEonALLtargets,includingBOS/context/labels/answers. Allconstructionhappensinsideselectedrunstartup/chargedbudget.",
+    "scoring": "All4experts, independentper-token routing, no capacitycompetition/stateupdates; fixedFP32,1024context; BPB1200s CORE3600s.",
+    "inherited_label_status": "Samefixedlabelsasselected101; priorAWSconfirmationgapretained, no neworganizerapprovalclaimed. No labels/constantsfittedusingCORE."
+  },
+  "latest_launch_utc": "2026-11-03T18:00:00Z",
+  "attempts": [
+    {
+      "attempt": "compile-01",
+      "source_sha256": "45767c123c25a628b25654e0f9b551f91b472060b507fae891c88609f44e7c7f",
+      "action": "compile",
+      "status": "failed",
+      "dispatched_at_utc": "2026-10-26T15:43:35.660020+00:00",
+      "stopped_at_utc": "2026-10-26T15:46:07.344083+00:00",
+      "exit_code": 1,
+      "first_error": "DEVICE memoryallocation48MiB at15:45:55UTC; also54MiB; workerSIGABRT47; no completedoptimizerboundary",
+      "evidence": "artifacts/compile-01-leading-failure-20261026-01.json",
+      "measured_peak_available": false,
+      "checkpoint_produced": false
+    },
+    {
+      "attempt": "native-02",
+      "source_sha256": "0fbb0d256bb0ecd25d0c447b2608bc8db8a418866966bb879e988d9689ed22a3",
+      "action": "native",
+      "status": "complete",
+      "stopped_at_utc": "2026-10-26T16:09:53.302266+00:00",
+      "exit_code": 0,
+      "evidence": "artifacts/native-02-review-20261026-01.json"
+    },
+    {
+      "attempt": "compile-02",
+      "source_sha256": "0fbb0d256bb0ecd25d0c447b2608bc8db8a418866966bb879e988d9689ed22a3",
+      "action": "compile",
+      "status": "failed",
+      "stopped_at_utc": "2026-10-26T16:16:14.834941+00:00",
+      "exit_code": 1,
+      "first_error": "DEVICE memoryallocation256MiB at16:14:05UTC; no completedoptimizerboundary",
+      "runtime_printed_usage": "23.773GB total /23.543GB tensors, unitsasprinted",
+      "evidence": "artifacts/compile-02-observation-20261026-01.json",
+      "checkpoint_produced": false
+    }
+  ],
+  "reference_sources": {
+    "autoresearch/runs/35-moe4/support/device_check_moe.py": "62f034cff7fc14357fb3a8a825a447f5d6cf817163c83d265c4a526454287fc0",
+    "autoresearch/runs/88-hostmem-77b/support/check_88_device.py": "b96e28940afef73a200525187eaa3323d9af5af95817ea9d399cfa89441f8101",
+    "core_eval/score.py": "ef1cd0f757af14e084f3e22bffaa37346ed507fda73bfcf0960d4dc89923841d",
+    "core_eval/evaluator.py": "7c86e2c9c399c9d3a930c6b809fff7ae2a9735b44d85624e4b11a4e07d71c105",
+    "autoresearch/core-bundle.json": "7db9bb10f0ff53f7da65ecb577b5633a732f2ecea8320460c75973ac4baf849c"
+  },
+  "text_source": {
+    "run_id": "101-speed-100",
+    "source_sha256": "6df895c1800ba2c8e97ce22621232346f381019fbca814a81c7acaccb66576aa",
+    "scope": "Final101verbatimnative/re-laid layouts, quota2x,multispan3,harvest6000x4,rowfit,one-time encoding;discardlossweights; ordinaryunweightedCEalltargets",
+    "user_choice_evidence": "artifacts/layout-port-decision-20261026-01.json",
+    "not_a_validated_parent_promotion": true,
+    "objective_difference_from101": "Noanswerweightingormasking. Preserveexacttokenization/packing, discardallweighttensors atCPU _stream_rowsboundary. No loss_wparameteronmodel/head.",
+    "cpu_proofs": [
+      "artifacts/cpu-layout-20261026-04.json",
+      "artifacts/cpu-router-memory-20261026-03.json",
+      "artifacts/real-loader-CPU-20261026-01.json"
+    ]
+  },
+  "run103_reported_before104": {
+    "val_bpb": 0.7159255765599375,
+    "core": 0.30228861951889874,
+    "evidence": "artifacts/run103-before104-20261026-01.json"
+  },
+  "native_proof": "pendingfreshnative03",
+  "diagnostic_screen": {
+    "user_selected": true,
+    "budget_seconds": 300,
+    "checkpoint": false,
+    "purpose": "loss/speed/routing/memory screen before fresh1800s scoredprobe",
+    "status": "current-source3072 CPUwrapper/controllerpassed; pendingnative03/compile03",
+    "standalone_schedule": true,
+    "no_quality_promotion": true,
+    "charged_wall_target_seconds": 300,
+    "charged_wall_ceiling_seconds": 330,
+    "timing_policy": "Fixed300starget+30sstop/drainallowance, actualoverrunreported;above330failsdiagnostic; standalonecheckpoint-free,nopromotion",
+    "controller_receipt": "artifacts/controller-screen-cpu-20261026-02.json",
+    "wrapper_receipt": "artifacts/screen300-cpu-contract-20261026-05.json"
+  },
+  "memory_repair": {
+    "source_before_sha256": "45767c123c25a628b25654e0f9b551f91b472060b507fae891c88609f44e7c7f",
+    "source_after_sha256": "0fbb0d256bb0ecd25d0c447b2608bc8db8a418866966bb879e988d9689ed22a3",
+    "change": "Training-only customrouterlinear savesoriginalBF16input; FP32linearandbackwardrecomputedcasts; scorepathunchanged",
+    "cpu_bitwise_output_gradient_parity": true,
+    "logical_saved_tensor_reduction_bytes": 956301312,
+    "measured_HBM_reduction": null,
+    "receipt": "artifacts/cpu-router-memory-20261026-02.json",
+    "preserved_failed_source": "artifacts/source-before-hbm-repair-20261026-01.zip",
+    "requires_fresh_native_and_compile": true
+  },
+  "hidden3072_fallback": {
+    "selected": true,
+    "reason": "compile02 stillOOM after router storage repair",
+    "changed_constant": "MOE_HIDDEN_DIM4608to3072",
+    "backbone_unchanged": 1536,
+    "before_sha256": "0fbb0d256bb0ecd25d0c447b2608bc8db8a418866966bb879e988d9689ed22a3",
+    "after_sha256": "9aef04b78a63f7c56007a6dbdde90f2d74402cfcd18081b699aa4ae0cf02c3ff",
+    "sizing_receipt": "artifacts/fallback-hidden3072-sizing-20261026-01.json",
+    "preserved_source": "artifacts/source-before-hidden3072-20261026-01.zip",
+    "measured_peak_or_throughput": null
+  },
+  "hidden2048_selection": {
+    "selected": true,
+    "selected_by": "the user, October 26 chat order after compile-03 failed",
+    "reason": "compile-03 (3072) hit the same HBM allocation failure as compile-02 (4608); runtime table showed 23.41 GB tensors vs 23.49 GB, so the width change alone moved occupancy by only ~0.1 GB at the failure point; 2048 is the user-ordered next narrowing",
+    "changed_constant": "MOE_HIDDEN_DIM 3072 to 2048",
+    "backbone_unchanged": 1536,
+    "before_sha256": "9aef04b78a63f7c56007a6dbdde90f2d74402cfcd18081b699aa4ae0cf02c3ff",
+    "after_sha256": "5090dcea17550c209d4fdebcbf49853a520609ae731fce0ac5319273791af756",
+    "before_archive": "artifacts/source-before-hidden2048-20261026-01.zip",
+    "pinned_hash_updates": [
+      "support/compile_memory104.py EXPECTED_SOURCE_SHA256",
+      "support/screen300104.py EXPECTED_SOURCE_SHA256"
+    ],
+    "check_updates": [
+      "check_moe104 allowed widths",
+      "check_optimizer104 asserts width 2048",
+      "check_router_memory104 selected literal 2048 vs pre-fallback 4608 source"
+    ],
+    "cpu_receipts": [
+      "artifacts/cpu-moe-20261026-09.json",
+      "artifacts/cpu-router-memory-20261026-04.json",
+      "artifacts/cpu-optimizer-20261026-05.json",
+      "artifacts/cpu-layout-20261026-05.json",
+      "artifacts/native-harness-cpu-20261026-11.json",
+      "artifacts/screen300-cpu-contract-20261026-06.json",
+      "artifacts/controller-screen-cpu-20261026-03.json"
+    ],
+    "limitation": "Capacity per expert (2x block-matrix vs dense 3x at 4608) is lower; conditional parameters shrink; HBM fit, speed and quality unmeasured until native04/compile04/screen.",
+    "recorded_at_utc": "2026-10-26T16:39:23.304404+00:00"
+  },
+  "fused_moe_layer": {
+    "selected_by": "the user, October 26 chat: make a fast, learning MoE that beats the 1536x19 dense models; free choice of NKI/dimensions/size",
+    "reason": "compile-02/03/04 (hidden 4608/3072/2048) all failed HBM at ~23.1-23.5 GB tensors. Device probes (support/probe_layer_memory104.py, run on 64 ranks): eager MoE layer 95 ms fwd+bwd and 216.6 MiB retained/layer; torch.utils.checkpoint 122 ms and 48 MiB; per-op budget showed eager small-op overhead (index_add 11.6 ms, cumsum 7 ms, argsort 3.5 ms x4) dominates, not the expert matmul (FP8 fwd+bwd 6.8 ms).",
+    "design": "_MoeFused custom autograd Function with explicit backward: each token owns <=1 slot so dispatch/combine and their backwards are row gathers (no index_add); slot plan by two-level matmul scan (no argsort/cumsum); four compiled graph islands for the glue (pre, post, bwd_pre, bwd_post); fp32 router logits computed eagerly (compiled fp32 matmul rounds to bf16 and flips near-tie routes); FP8 expert kernels, a2a collectives and MLP_RECOMPUTE_HIDDEN unchanged; saved tensors: block input, received slab, combined output, small slot maps.",
+    "measured_device_probe": {
+      "fused_eager_islands_ms_per_layer": 38.6,
+      "fused_compiled_islands_ms_per_layer": 21.6,
+      "original_eager_ms_per_layer": 95.0,
+      "retained_MiB_per_layer": {
+        "original": 216.6,
+        "fused": 162.7
+      },
+      "parity_vs_eager_all_to_all_64_ranks": "loads/overflow equal on all ranks; dw1/dw2 bitwise; out 2.7e-3, dx 2.1e-3, router grad 3.0e-3 rel L2 (compiled softmax/gate at bf16-level precision)"
+    },
+    "before_sha256": "5090dcea17550c209d4fdebcbf49853a520609ae731fce0ac5319273791af756",
+    "after_sha256": "91882905a99ff523c9e9bc026fe24d500b8e79f97dc065dae26cf9b42e3fdf16",
+    "before_archive": "artifacts/source-before-fused-20261026-01.zip",
+    "cpu_receipts": [
+      "artifacts/cpu-moe-20261026-10.json",
+      "artifacts/cpu-router-memory-20261026-05.json",
+      "artifacts/cpu-optimizer-20261026-06.json",
+      "artifacts/cpu-layout-20261026-06.json",
+      "artifacts/native-harness-cpu-20261026-12.json",
+      "artifacts/screen300-cpu-contract-20261026-07.json",
+      "artifacts/controller-screen-cpu-20261026-04.json"
+    ],
+    "limitation": "Probe results are synthetic single-stack layers; full-model HBM fit, update time and learning are unmeasured until native05/compile05/screen. Expert hidden stays 2048.",
+    "recorded_at_utc": "2026-10-26T17:34:17.242012+00:00"
+  },
+  "source_history": [
+    {
+      "tag": "f1",
+      "source_sha256": "3c4857ed5e33398f6923a781b13353832b079830b3bc1e85ae1e7905a7f64576",
+      "at": "2026-10-26T17:44:53.547883+00:00"
+    },
+    {
+      "tag": "f2",
+      "source_sha256": "f8f6d2cc028dc7da242a183713623605c2beb182a6a5f3e8099843c6e36412f7",
+      "at": "2026-10-26T18:02:09.782691+00:00"
+    },
+    {
+      "tag": "f3b",
+      "source_sha256": "a865c1b688b09c00b703456862394375ed4d5db46858676bc66df4f5da525462",
+      "at": "2026-10-26T18:33:39.418551+00:00"
+    },
+    {
+      "tag": "f4",
+      "source_sha256": "90f0d6c1b95c7751cd557de66ca4a781d51ddab686fb39c96e0b927158c16a59",
+      "at": "2026-10-26T18:42:29.855318+00:00"
+    },
+    {
+      "tag": "f5",
+      "source_sha256": "0a963c143e416d9164dd09cdecdbe3cf309422e440cc6ffc55413ad39d13e5e7",
+      "at": "2026-10-26T18:55:00.803503+00:00"
+    },
+    {
+      "tag": "f7",
+      "source_sha256": "00631f2a0a99718fcbbb247ae0b6d8d6139f389cfc7af1bffaa0105445529162",
+      "at": "2026-10-26T19:01:33.951656+00:00"
+    },
+    {
+      "tag": "f8",
+      "source_sha256": "ec065c2366b8b5c033ce3b27f3d1d8589c3727993a9bd54c3194abd2202afe9b",
+      "at": "2026-10-26T19:16:44.033802+00:00"
+    },
+    {
+      "tag": "f9",
+      "source_sha256": "c0866d1c9c05af0b3f844d46258fc27021089d9af8c78e8cd22be4439472001c",
+      "at": "2026-10-26T19:38:16.323207+00:00"
+    },
+    {
+      "tag": "f10",
+      "source_sha256": "0705a7ac9daf45cdf9dbac9180c8dbb9a5c3ce8ed8e1a745b2e801803dca1822",
+      "at": "2026-10-26T20:17:38.415816+00:00"
+    },
+    {
+      "tag": "f14",
+      "source_sha256": "5e0741152eefe70a536916f61ddc6571803676d8f54a8fd6a8c38d66d5ffc8e8",
+      "at": "2026-10-26T21:28:51.485889+00:00"
+    },
+    {
+      "tag": "f15",
+      "source_sha256": "056d249839b60e079636ec54979fb451ce965cb1e5e02fe3f106f79d89e6f7e0",
+      "at": "2026-10-26T22:00:11.778915+00:00"
+    },
+    {
+      "tag": "f16",
+      "source_sha256": "cba684e533c631c253ca29b8456548aec82a52352684e6bf7e87340ecf496801",
+      "at": "2026-10-26T22:24:02.915231+00:00"
+    },
+    {
+      "tag": "f18",
+      "source_sha256": "669ee78ed4f6d4a081becd9f0eb28044285d05cbb81841e968ef553fce380532",
+      "at": "2026-10-26T23:00:17.609486+00:00"
+    }
+  ],
+  "drop_gate_waiver": {
+    "decided_by": "the user (chat, 2026-10-26)",
+    "decided_at_utc": "2026-10-26T22:59:37.404084+00:00",
+    "changed": "MOE_DROP_GATE_FRACTION 0.005 -> 0.05 (sustained token-drop falsifier, three consecutive 100-update samples after update 500)",
+    "unchanged": [
+      "MOE_COLLAPSE_GATE_FRACTION 0.6",
+      "MOE_LOSS_GATE_STEP/MAX",
+      "all numerical bounds, scorers and compliance checks"
+    ],
+    "evidence": {
+      "probe": "probe-1800-02 source cba684e5",
+      "stopped_at_step": 700,
+      "dropped_fraction": {
+        "500": 0.020839,
+        "600": 0.017781,
+        "700": 0.014298
+      },
+      "top_share": {
+        "500": 0.293093,
+        "600": 0.276377,
+        "700": 0.279925
+      },
+      "loss_at_step_700": 2.9907,
+      "step_time_s": 0.86
+    },
+    "rationale": "The 0.5% limit was written for the earlier 19x1536 4608-expert design; drops fell steadily from about 4.9% at step 300 to 1.4% at 700 while loss and top share were healthy. A looser gate still stops collapse (top share) and divergence; it does not change training.",
+    "limitation": "Recorded after observing the failure, so it is a post-hoc waiver of a predeclared falsifier, not a prediction."
+  }
+}

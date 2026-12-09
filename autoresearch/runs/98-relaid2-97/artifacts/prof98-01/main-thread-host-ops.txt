@@ -1,0 +1,85 @@
+  22.78 +  3.20  Torch-Compiled Region: 0/0
+  26.16 +  0.24  _EmbeddingNki
+  26.43 +  1.28  _NormSmear
+  28.13 +  4.25  _HashEmbeddingNki
+  28.16 +  4.12  aten::to
+  28.16 +  4.11  aten::_to_copy
+  32.43 +  0.15  _HashEmbeddingNki
+  33.33 +  0.40  _MixNorm
+  33.82 +  0.34  _Fp8QkvRopePM
+  34.22 +  0.32  _FastAttentionPM
+  34.57 +  0.37  _ProjAddNormMlp
+  35.06 +  3.41  _MixNorm
+  38.57 +  0.40  _Fp8QkvRopePM
+  39.00 +  0.34  _FastAttentionPM
+  39.37 +  0.39  _ProjAddNormMlp
+  39.90 +  0.22  _MixNorm
+  40.23 +  0.34  _Fp8QkvRopePM
+  40.59 +  0.29  _FastAttentionPM
+  40.92 +  4.71  _ProjAddNormMlp
+  45.75 +  0.30  _MixNorm
+  46.13 +  1.54  _Fp8QkvRopeGatePM
+  47.70 +  0.35  _FastAttentionPM
+  48.09 +  3.70  _ProjAddNormMlp
+  52.03 +  0.29  _MixNorm
+  52.41 +  1.43  _Fp8QkvRopeGatePM
+  53.87 +  0.38  _FastAttentionPM
+  54.29 +  0.41  _ProjAddNormMlp
+  54.80 +  0.21  _MixNorm
+  55.08 +  4.49  _Fp8QkvRopeGatePM
+  55.11 +  3.16  aten::contiguous
+  55.16 +  3.04  aten::as_strided
+  59.60 +  0.38  _FastAttentionPM
+  60.03 +  0.45  _ProjAddNormMlp
+  60.57 +  0.21  _MixNorm
+  60.85 +  4.42  _Fp8QkvRopeGatePM
+  65.30 +  0.33  _FastAttentionPM
+  65.67 +  0.37  _ProjAddNormMlp
+  67.26 +  0.60  _MixNorm
+  67.96 +  1.62  _Fp8QkvRopeGatePM
+  69.62 +  0.32  _FastAttentionPM
+  69.97 +  0.49  _ProjAddNormMlp
+  70.57 +  0.24  _MixNorm
+  70.90 +  4.21  _Fp8QkvRopeGatePM
+== main-thread inclusive host ms per update (top 40)
+  255.55      69  aten::copy_
+   20.32      13  _Fp8QkvRopeGatePM
+   11.90       3  aten::index
+   10.29      16  _ProjAddNormMlp
+    8.92      19  _FastAttentionPM
+    8.61      88  aten::to
+    7.85     526  aten::empty
+    7.75      27  aten::_to_copy
+    5.84       1  aten::mul_
+    5.63      10  aten::item
+    5.60      10  aten::_local_scalar_dense
+    5.48     188  aten::add
+    5.25       8  c10d::_reduce_scatter_base_
+    4.49     194  aten::mul
+    4.11      58  aten::empty_like
+    4.06       1  Torch-Compiled Region: 0/0
+    3.68       6  _Fp8QkvRopePM
+    3.53      34  aten::remainder
+    3.52       3  aten::nonzero
+    3.42     705  aten::slice
+    3.39      10  _MixNorm
+    3.29      19  aten::contiguous
+    3.17       1  _NormSmear
+    2.72       2  c10d::_allgather_base_
+    2.67     522  aten::narrow
+    2.47       8  aten::cat
+    2.45       3  _EngramGate
+    2.10       2  aten::index_put_
+    2.06       1  Torch-Compiled Region: 12/0
+    2.05     337  aten::view
+    1.90       9  _MixNormW
+    1.84       3  Torch-Compiled Region: 1/0
+    1.84       2  aten::_index_put_impl_
+    1.84      11  TorchDynamo Cache Lookup
+    1.51     862  aten::as_strided
+    1.46       3  CompiledFunction
+    1.26       3  aten::where
+    1.26       2  _HashEmbeddingNki
+    1.23       1  Torch-Compiled Region: 12/1
+    1.06       3  aten::eq
+

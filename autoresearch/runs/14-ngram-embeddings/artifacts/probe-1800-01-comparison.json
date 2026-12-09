@@ -1,0 +1,80 @@
+{
+  "candidate": "14-ngram-embeddings/probe-1800-01",
+  "control": "06-norm-restore/probe-1800-01",
+  "quality": {
+    "val_bpb": {
+      "parent": 0.8412059308205347,
+      "candidate": 0.843518103346324,
+      "delta": 0.002312172525789302
+    },
+    "core": {
+      "parent": 0.18274235237076927,
+      "candidate": 0.17356729663956633,
+      "delta": -0.009175055731202947
+    }
+  },
+  "criterion_passed": false,
+  "selected_provisional_parent": "06-norm-restore",
+  "decision": "pending",
+  "full_validation_required": true,
+  "charged_tokens_per_second_parent": 4055535.7059614523,
+  "charged_tokens_per_second_candidate": 3667783.4872254594,
+  "throughput_relative_change": -0.0956106040851804,
+  "optimizer_updates": 6248,
+  "global_tokens_including_startup": 6551502848,
+  "curve_windows": {
+    "06-norm-restore": [
+      {
+        "update_fraction": [
+          0.25,
+          0.5
+        ],
+        "median_sampled_ema": 2.9617
+      },
+      {
+        "update_fraction": [
+          0.5,
+          0.75
+        ],
+        "median_sampled_ema": 2.8494
+      },
+      {
+        "update_fraction": [
+          0.75,
+          1.0
+        ],
+        "median_sampled_ema": 2.7621
+      }
+    ],
+    "14-ngram-embeddings": [
+      {
+        "update_fraction": [
+          0.25,
+          0.5
+        ],
+        "median_sampled_ema": 2.97325
+      },
+      {
+        "update_fraction": [
+          0.5,
+          0.75
+        ],
+        "median_sampled_ema": 2.86515
+      },
+      {
+        "update_fraction": [
+          0.75,
+          1.0
+        ],
+        "median_sampled_ema": 2.7659000000000002
+      }
+    ]
+  },
+  "device_fixture_status": "passed",
+  "checkpoint_weights_finite": true,
+  "limitations": [
+    "Single seed42 probe; no full-horizon extrapolation or normalized joint score",
+    "Added feature/optimizer work; aggregate fixed-budget throughput is not equivalent-work speed evidence",
+    "Rankzero native fixture only; no64rankgradient/hash/peakmemory evidence"
+  ]
+}

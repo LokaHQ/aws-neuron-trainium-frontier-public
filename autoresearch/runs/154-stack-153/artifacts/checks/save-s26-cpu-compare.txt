@@ -1,0 +1,10 @@
+PASS A off == 0354cd02 (f5r env, 12 updates): {"losses": true, "step_lines": true, "hmstate": true}
+PASS B on == 0354cd02 through F+1 (freeze after update 6): {"equal_through": 7, "first_diff": 8, "hmstate_at_freeze == base after update 6": true}
+PASS D0 R154_ROW_LATE=1 is active in this setup (step LR 0.5 after the warmup): {"base rl1 vs rl0 first differing update": 23}
+PASS D1 off == 0354cd02 with R154_ROW_LATE=1 (24 updates): {"losses": true, "hmstate": true}
+PASS D2 R154_ROW_LATE is a no-op after the freeze (freeze after update 18 < its first update 20: rl1 == rl0): {"losses_24": true, "hmstates (freeze, end)": true, "rl1 frozen == rl1 unfrozen through": 19, "first diff": 20}
+PASS D3 R154_ROW_LATE active before the freeze (freeze after update 21): == base (same threads) through 21, tables at the freeze == base after 21: {"equal_through": 21, "base_updates": 22, "hmstate_at_freeze == base(22)": true}
+PASS E1 off == 0354cd02 with R154_GROW=1-1 (join at update 3): {"losses": true, "hmstate": true, "join_logged": [true, true, true, true]}
+PASS E2 GROW + stream: == base through F+1, tables at the freeze == base after update 6, plan unchanged by GROW: {"equal_through": 7, "first_diff": 8, "hmstate_at_freeze == base(7)": true, "plan_e2 == plan_c3 (no GROW)": true}
+PASS E3 GROW + stream checkpoint == plain save of its payload; tables first; same key set as the base; meta load: {"bit_equal": true, "entries": 52, "stream154": 6}
+ALL PASS

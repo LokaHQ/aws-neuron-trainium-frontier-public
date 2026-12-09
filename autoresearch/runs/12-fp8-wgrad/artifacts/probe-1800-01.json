@@ -1,0 +1,51 @@
+{
+  "run_id": "12-fp8-wgrad",
+  "attempt_id": "probe-1800-01",
+  "stage": "probe",
+  "phase": "failed-startup",
+  "budget_seconds": 1800,
+  "budget_completed": false,
+  "status": {
+    "phase": "training",
+    "exit_code": 1,
+    "finished_at_utc": "2026-10-11T03:29:40.662309+00:00"
+  },
+  "source_sha256": "05e6998fd28ebf128db358dc2911623b7cdde60e246e84a8b4fe55d3b1727dc6",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "training_started_at_utc": "2026-10-11T03:28:58Z",
+  "completed_optimizer_updates": 0,
+  "executed_global_tokens": 0,
+  "checkpoint": null,
+  "results": {
+    "val_bpb": null,
+    "core": null
+  },
+  "reason": "Native Torch-Neuron NKI return mapping rejects legacy float8_e4m3 at the first quantizer output: Unrecognized dtype float8_e4m3. No optimizer update or checkpoint.",
+  "training_shard_count": 6500,
+  "device_parity": {
+    "path": "out/probe/probe-1800-01/fp8-wgrad-device-parity.json",
+    "status": "failed",
+    "wall_seconds": 6.692461117003404,
+    "completed_cases": 0,
+    "scope": "First native quantizer output failed framework metadata mapping; no numerical device correctness claim."
+  },
+  "transfer_files": 49,
+  "local_handoff": "complete: all49files checksum verified and local UI inspected",
+  "diagnosis": {
+    "classification": "framework integration / external dtype mapping",
+    "root_cause": "Legacy nl.float8_e4m3 is valid inside NKI but this installed torch_neuronx map_external_dtype_to_torch rejects it as a returned tensor dtype. Small-shape CPU simulator used an explicit return recast and could not prove native handoff. The required device gate correctly rejected the assumption before optimizer work.",
+    "repair_scope": "Separate new identity against06: keep legacy FP8 intermediates inside NKI and return only supported FP32 gradients; preserve precision/scales/packed contraction/rounding and fixed correctness tolerances. No runtime package change or failed-source edit. Local/private ownership must avoid cross-program dependency."
+  },
+  "scorer_status": "Inapplicable without checkpoint. Success-only record_control.py not run. analyze_control.py rejected absent executed batch log before first optimizer; no fabricated batch/timing normalization.",
+  "ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T03:32:42.126106+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "Failed startup/zero updates/no checkpoint or scores",
+      "All three budget slots unmeasured; retained parent06",
+      "Rendered dtype-mapping diagnosis/device scope/source and immutable receipt links",
+      "No training figure applicable: no optimizer updates"
+    ]
+  }
+}

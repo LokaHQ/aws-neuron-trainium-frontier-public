@@ -1,0 +1,64 @@
+{
+  "idea_number": 8,
+  "state": "implemented-CPU-checked-not-registered-not-launched",
+  "prepared_at_utc": "2026-10-11T01:49:03.698349+00:00",
+  "next_run_prefix": "12",
+  "matched_control": "Select only after11 value-gate both scorers/checksum/UI handoff. Retain latest accepted parent when11 fails; never silently stack failed08 residual mixing or09.",
+  "sources": [
+    {
+      "url": "https://github.com/KellerJordan/modded-nanogpt/pull/315/files",
+      "head_commit": "b017f008fe945d8bc0dd50a09cc265d4fb69ff7b",
+      "pinned_file_url": "https://raw.githubusercontent.com/KellerJordan/modded-nanogpt/b017f008fe945d8bc0dd50a09cc265d4fb69ff7b/train_gpt.py",
+      "sha256": "35f09de8dd6d6bf2c41cb4833ccc438fd656f47835adcad6fdcfa3400d044827",
+      "bytes": 101094,
+      "audit": "Head file calls init_mudd_gate but GPT(nn.Module) defines neither init_mudd_gate nor forward_mudd_gate. AST confirmed. Do not execute/copy it as a complete self-contained reference. Optimizer overrides and attention gate placement are directly inspectable; modular pinned reference supplies generator definitions."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/devenpzak/modded-nanogpt/5fa89a1462e72e8b0c4d3a30f61b682c8eba0051/track_1_short/model/gpt.py",
+      "commit": "5fa89a1462e72e8b0c4d3a30f61b682c8eba0051",
+      "sha256": "fd603cc2e859513f1ba3f415d263f725b2ce004d03ecb919220b6ab5e39cfc87",
+      "bytes": 65738,
+      "definitions": "init_mudd_gate lines470-502, forward_mudd_gate504-506, unpack pre/post516-529; use/causal placement670-707.",
+      "audit": "Two distinct64-wide GELU generators read x0 and residual entering block4. ZeroW2, KaimingW1, output=(linear+bias)*learnable scale initially0.1. Separate per-head XSA/attention lanes and scalar x0/bigram/skip lanes. The post generator supplies a scalar gate for a later skip. No sigmoid/normalization on those emitted skip coefficients."
+    }
+  ],
+  "proposed_restricted_subset": {
+    "mechanism": "Generate only token-dependent coefficients for existing U-skip additions; exclude residual mixing, attention output gates, XSA changes, embedding injections, bigrams and dynamically composable attention.",
+    "candidate_adaptation": "In current9-block topology, one64-wide GELU generator reads residual entering zero-based block4 and emits four scalar lanes for existing skip sites5/6/7/8. Each lane multiplies the corresponding encoder output before unchanged skip/glue operation. No new cached residual taps beyond existing U-skip storage.",
+    "identity_initialization": "ZeroW2, bias10 and scale0.1 emit1 at each skip, preserving parent initial function. Preserve parent RNG when initializingW1. Upstream skip bias0.5 is intentionally adapted to1 because our parent U-skips start at coefficient1. Constructor uses empty parameters; CPU Kaiming initialization under fork_rng(devices=[]) preserves parent constructor and init_weights RNG. Small-depth adapter fixtures with no U-skips omit the generator; nine-block experiment always has four lanes.",
+    "numeric_policy": "Raw residual input; W1/GELU/W2/bias/scale arithmetic inFP32. Gate multiplies skip inFP32, cast once to original residual dtype before unchanged glue/add. Dedicated torch-compiled generator/multiply islands on Neuron; evaluator eager. No new NKI kernel.",
+    "optimizer_proposal": "DedicatedAdam LR0.0008/betas(0.9,0.99)/eps1e-10; W1/W2 decay0.005, bias/learnable scale decay0. Preserve selected parent cadence and all old groups; PR315 multiplier/default mapping stated in source audit. Architecture adaptation not upstream bundle parity.",
+    "scope_limit": "This is an isolated U-skip gate adaptation, not complete upstream MUDD parity. Failed08 routing is excluded; no new NKI kernel currently proposed."
+  },
+  "tier_seconds": 1800,
+  "prediction": "Strictly lower trusted publicBPB and CORE at least matched parent. Numeric thresholds only after verified11selection.",
+  "falsifier": "Either quality direction fails; output/gradient/causality/checkpoint/dispatch/corpus/budget checks fail; instability or deadline fit fails.",
+  "cost_estimates": {
+    "parameters_for_width1024": 65797,
+    "router_hidden_fp32_bytes_per_rank": 4194304,
+    "gate_lanes_fp32_bytes_per_rank": 262144,
+    "generator_forward_macs_per_rank_update": 1077936128,
+    "limitations": "Estimates only; gate backward retains generator input, multiplies existing full-width skips and adds replicated Adam/collective work. Peak memory, compilation, device gradients/rank hashes and whole-step cost unmeasured."
+  },
+  "horizon_policy": "Generator width/sites/initialization/peakLR fixed across1800/14400. Explicitly inherit selected parent warmup/cooldown/EMA/finalization mapping; no automatic full queue.",
+  "required_before_registration": [
+    "Review implemented CPU-checked adaptation after11selection; preserve actual selected runtime/cadence and complete canonical12checks",
+    "Finish11bothscorers/checksumUIhandoff/criterion, then canonical12numericplan/sourcehashes/staging",
+    "Before fresh1800s verify exact mounted6500 inventory/nooverlap/full64LNC2/seed42/deadlinereserve"
+  ],
+  "limitations": "CPU checks passed against06/10 and both possible value-gate drafts. Block glue uses CPU arithmetic stand-ins; no NKI validation. Neuron compilation/integration, device gradients/rank hashes, peak memory, whole-step speed and quality remain unmeasured.",
+  "checks": "local-checks.json",
+  "parity_tolerances": {
+    "initial_weights_rng_logits": "Exact CPU equality",
+    "initial_common_gradients": "rtol2e-6/atol2e-6",
+    "FP32_BF16_identity": "Exact CPU equality",
+    "analytic_derivatives": "FP32 versus independentFP64 rtol2e-6/atol2e-6",
+    "distributed_Adam": "Actual2rankGloo/refAdam weights/moments rtol2e-6/atol2e-6",
+    "glue_contract": "ActualBlock.forward_glue using CPU arithmetic stand-ins; output/skip/input/generator derivatives rtol2e-6/atol2e-6, not NKI validation",
+    "checkpoint_adapter": "Exact learned CPU roundtrip; causal/batch/stateless official checks"
+  },
+  "helper_sha256": {
+    "render_candidate.py": "60892162f810651e0445086de7635cfa6594022b0159ed99847cf785b5d9a578",
+    "check_draft.py": "e8a25a98f3110ff01e937c0b407812485f58c90593e23022a82bb8812fbf22fd"
+  }
+}

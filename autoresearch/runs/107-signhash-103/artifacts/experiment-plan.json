@@ -1,0 +1,56 @@
+{
+  "run_id": "107-signhash-103",
+  "created_at_utc": "2026-10-26T20:53:06+00:00",
+  "phase": "phase2",
+  "latest_launch_utc": "2026-11-03T18:00:00Z",
+  "authorization": "the collaborator, 2026-10-26 in the Claude Code session: the collaborator leads device use this week; keep experimenting along the optimization path and redirect follow-ups as results and official scores come in.",
+  "idea": "Signed hashing for the 8 hashed host-memory heads (candidate 4 of the 2026-10-22 candidates note, never tested). Head k reads its row times a +/-1 vector picked by an independent hash of the same context, and its row gradient is multiplied by the same vector, in the training gather, the push and the scoring lookup alike. A context that owns its row reads exactly what it trained; contexts that share a row with it read and push through different signs, so their reads and gradients no longer align with its vector. By the 2026-10-24 row-crowding diagnostic, a row of a 4-gram head sees about 146 distinct contexts in a four-hour run and 66% of order-4 positions sit in rare contexts.",
+  "hypothesis": "Decorrelating the rare contexts that share a row lowers loss at matched updates. Falsifier for the screen: mean logged loss over updates 1,500-1,999 not at least 0.002 below run 103's control probe ctl-01, or a median update time more than 0.01 s above the control's.",
+  "parent_provenance": {
+    "selected_parent": "103-layouts-noom-97 (four-hour result BPB 0.715926 / CORE 0.302289; official sub-2a469d4b 0.715791 / 0.299739)",
+    "parent_source_sha256": "f10fa954244ac6312db740433ff8cc28aa68c50a4f67e087b1263316ff64333a",
+    "source_changes": "support/train-103-to-107.diff, nine hunks: SIGNED (R97_SIGNED, default on) and its two constants, GPTConfig.hostmem_signed, hostmem_sign_table and hostmem_signs, the signs in HostMemory.gather (rows) and HostMemory.push (gradient), the signs in GPT.hostmem_lookup (scoring), the hostmem log line and build_config. With R97_SIGNED=0 every changed branch is skipped and the config is run 103's plus hostmem_signed False."
+  },
+  "source_sha256": "583778ab36552187d6182957939f5b9df738742bd686eb394caf7c41a886183b",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "grad_accumulation": 1,
+  "sequence_length": 1024,
+  "training_shards": "all 6,500 permitted shards 00000-06499, verified before each probe; run 103's data order and re-laid lanes",
+  "mechanism_constants": {
+    "sign_hash": "per head k, the head's window hashed with `order` multipliers from random.Random(107_000 + k) in [2**20, 2**31), modulo HOSTMEM_SIGN_PRIME = 17,592,186,044,399 (largest prime below 2**44); exact int64 (sums below 2**49)",
+    "sign_table": "bf16 [4 * 2048, 16] of +/-1 from random.Random(107).getrandbits(16); chunk i (11 bits) of the hash picks signs 16 i .. 16 i + 15",
+    "reserved_positions": "+1 (positions without a full window keep their reserved rows unsigned)",
+    "host_cost_cpu": "25 ms median per rank batch [16, 1024] x 8 heads on one thread (signs plus the gather and push multiplies), against run 103's logged gather 406 ms and wait 159 ms per update"
+  },
+  "checks": "artifacts/local-checks.json (support/check_107.py)",
+  "probe_plan": {
+    "launcher": "support/probe107.sh (run 105's checkpoint-free probe launcher with this run's paths): no checkpoint, no scorer owed",
+    "budget": "NUM_STEPS=2000 on the four-hour schedule horizon (MAX_TRAIN_SECONDS=14400), about 1,600 s of training",
+    "attempts": [
+      {
+        "attempt_id": "sign-01",
+        "switches": "none (source defaults)",
+        "control": "103-layouts-noom-97 out/short/ctl-01 (run 103's source, defaults, same launcher settings)"
+      }
+    ],
+    "decision_criteria": "sign-01 minus 103's ctl-01, mean logged loss over updates 1,500-1,999: at most -0.002 passes; a median update time more than 0.01 s above the control's fails it. A pass is baked into the next four-hour source as a default (106's screen_inputs rule, extended to this screen before 106's launch); a fail changes nothing."
+  },
+  "full_run": {
+    "attempt_id": "none planned in this directory",
+    "launch": "A passing screen enters the next four-hour run (106) as a default; this directory keeps the screen and its checks."
+  },
+  "compliance": {
+    "trained_parameters": "As in run 103: zero-initialized host-memory rows changed only by the gradients of the model's own output loss; the signs multiply what each row contributes to the forward and, by the chain rule, its gradient. The tables and their initialization are unchanged.",
+    "stored_data": "As in run 103 (42,765 non-parameter bytes measured on its checkpoint). The sign table and multipliers are recomputed from constants in the source and are not saved.",
+    "fitted_values": "None: the signs are fixed pseudo-random constants, not fitted to data.",
+    "hyperparameters": "HOSTMEM_SIGN_PRIME, HOSTMEM_SIGN_BITS and the seeds 107 / 107_000 + k are chosen before any measurement; nothing is chosen from CORE.",
+    "training_text": "Run 103's: permitted shards with run 97's re-laid lanes (see run 103's compliance note)."
+  },
+  "attempts": []
+}

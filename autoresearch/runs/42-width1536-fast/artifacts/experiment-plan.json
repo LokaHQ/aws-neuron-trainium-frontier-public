@@ -1,0 +1,203 @@
+{
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "step_ceiling": 1000000,
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "global_batch_tokens": 1048576,
+  "averaging": {
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "start_fraction": 0.9,
+    "half_life_fraction": 0.02,
+    "period_updates": 10,
+    "blend": 0.65,
+    "norm_restoration": true,
+    "ema_buffer_bytes_per_rank_est": 4194304,
+    "checkpoint_finalization_reserve_seconds": 15,
+    "extra_reserve_vs_parent_seconds": 0,
+    "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+    "extra_reserve_vs_retained01_seconds": 10
+  },
+  "norm_restoration": {
+    "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "terminal_all_reduce_payload_bytes": 16,
+    "zero_current_norm": "leave unchanged",
+    "norm_ratio_dtype": "float32",
+    "whole_matrix_not_per_shard": true,
+    "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+    "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+  },
+  "latest_launch_utc": "2026-10-16T06:00:00Z",
+  "instance_end": "Capacity block ends 2026-10-16T11:30Z; export required artifacts before 11:00Z",
+  "device_sharing": "Launch only with no train/eval/CORE process or frontier-* tmux session active, after a CLAIM line in /tmp/frontier-collaborator-coordination.txt",
+  "device_batch_size": 16,
+  "grad_accumulation": 1,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": null,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "Same schedule as 33; the fractional time schedule needs no update estimate."
+  },
+  "horizon_mapping": {
+    "probe_seconds": 1800,
+    "full_seconds": 14400,
+    "depth": "unchanged across horizons"
+  },
+  "run_id": "42-width1536-fast",
+  "created_at_utc": "2026-10-13T11:32:39.543786+00:00",
+  "phase": "complete",
+  "source_sha256": "280ede52ae8dd43cf69259a7a5f1354f2dc88e10f7078c24848a3355f6a00080",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "execution_support_sha256": {
+    "analyze_profile.py": "21a7c273c7eda0e0ce54e4a623ad273955e140e60da0273743e82071c0bdfef7",
+    "bench_head_bwd.py": "619a2e7fa88d50a093832632e19f419f383dd7e47f73c9e290b3d2a53e951f7f",
+    "bench_wgrad.py": "4e5dc21c55af7fc2a697650798eb7d68e1e5601ffd4c37f98deb91028e70474b",
+    "check_attn_transposes.py": "3d4ebfd48413520cd1eefb3c503aed752a7136b7f1f0b3e5114b85a10d1ac4ec",
+    "check_candidate.py": "d1af99de1113b4591e87bf84f1651bec4c12b106e956b2519af9f77ed222501f",
+    "check_kernel_variants.py": "4d45396acef21a08134f14014f907959629aec3e3713d2f9ebe8da0166ae5dda",
+    "check_qrg.py": "80594c3d27aeca10b7134dc012f845cf09f3016c96eaf7342810c71689708e98",
+    "check_sync_equivalence.py": "8ee36d6730b76068e8bcef53a5a972b4977e836de6626db7bc26b16aab0ee59f",
+    "device_check_width.py": "bfafe6f14b9c077c0d99d6874809b5868f72e12725ba5667cc834160021a50df",
+    "evaluate_core.sh": "0d426cfa013e53148f77e2a7ab96befb85422edc693e9260811645447b486a31",
+    "plot_training.py": "ac5d19d77082225a8035b46f703b30f3cde97bccadd5c740635275c17b05820e",
+    "postprocess_profile.sh": "89a8a34eb6cb0a929d0ae28a3136516ba6cd7689022f524dcce70d9275d88437",
+    "profile42.sh": "70aa38ceaa5765c3a347355dc7777271b412a7b37783f0ec2f0d1b9678cf3c62",
+    "profile_wrapper.py": "196f8c60cb6302a30de6cd4cbfce42f051bab20c16ac64997e659f792057cad4",
+    "run_control.sh": "9d4ba578f4e84c0de128eb0b68d9d930fa3fa589e6358e5feb5b77c1fedc644b",
+    "smoke.sh": "a26110930c4b715c81c91aba035da8ecab4699a70e694e120aa87e9172396167",
+    "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420"
+  },
+  "control": {
+    "run_id": "41-width1536",
+    "attempt_id": "probe-1800-01",
+    "budget_seconds": 1800,
+    "source_sha256": "92954a7c8a3f299e6f1a7ba0e64e5507a082a95d679de198bc3fb237a59de25f",
+    "recorded": {
+      "val_bpb": 0.8215724189677408,
+      "core": 0.19263563578538453,
+      "optimizer_updates": 2230
+    }
+  },
+  "idea": {
+    "title": "41 with throughput work",
+    "source": "the user 2026-10-13: 41's 19 x 1536 model with every validated step-time optimization (kernels, communication, idle time), then a 1800 s probe"
+  },
+  "hypothesis": "41's model at ~720 ms per update instead of 0.79-0.80 s (42 profile capture-09, device batch 16) gets ~2,480 updates in 1800 s instead of 2,237. With 41's numerics unchanged except for ulp-level reduction order, more updates lower BPB and raise CORE against 41.",
+  "purpose": "Evidence for the 4-hour configuration; not selectable as a parent without an explicit user decision.",
+  "precheck_capture": null,
+  "primary_criterion": {
+    "val_bpb_strict_upper_bound": 0.8215724189677408,
+    "core_inclusive_lower_bound": 0.18763563578538453,
+    "requires_both_scorers": true,
+    "basis": "Step-time change at 1800 s (1800 s by the user’s order) against parent 41 probe-1800-01: BPB strictly below 41 and CORE not below 41 minus 0.005. 33 probe-1800-01 (BPB 0.821058, CORE 0.205378) is reported alongside.",
+    "interpretation": "Single seed-42 probe evidence; probe success stays provisional and KEEP needs fresh 14400 s validation."
+  },
+  "falsifier": "Device OOM/compile failure, early divergence (logged loss above 7.5 at update 20; healthy depth-16 runs are near 6.7), BPB not strictly below 33, CORE below 33 minus 0.005, or any corpus/evaluator/checkpoint/handoff failure.",
+  "parent_provenance": {
+    "selected_parent": "33-bigram-ve",
+    "parent_attempt_id": "probe-1800-01",
+    "parent_source_sha256": "68b55adb9e7f8bda1113bf8559457a27c2fe9d1f619faa5e16cbabe4c5bf8f98",
+    "parent_inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+    "parent_handoff": "33 is the probe parent selected by the user on 2026-10-12",
+    "source_lineage": "23-proj-fused -> 26 -> 31 (VALUE_EMBEDS 3) -> 33 (bigram tables) -> this run",
+    "selectable_as_parent": "Only by explicit user decision."
+  },
+  "intended_differences": [
+    "Device batch 16 without accumulation (same 1,048,576-token batch): MLP hidden recompute (mlp8_hidden, bitwise), r-free MLP forward (mlp8_fwd_y), persistent Muon gradient buffer with per-matrix views, weight all-gathers aliased into that buffer, allocator kMaxSplitSizeBytes 512 MB",
+    "Next update's batches copied at the step's synchronize; FP8 weight prep once per update and freed before the sync; per-table in-place reduce-scatter",
+    "mlp8_bwd_lean (bitwise, -15%), lin8_bwd_v / lin8ve_bwd_v (VectorE abs-max, bitwise, 1.44-1.51x), _QR_G 2 (bitwise, -11%), norm-kernel chunk sizes for width 1536",
+    "Row-blocked MLP weight-gradient GEMMs (8,192-row blocks, fp32 partial sums; max rel diff 4.9e-7)",
+    "Hashed n-gram table gradients on a per-batch compact vocabulary (bitwise after scatter-back), hashed ids computed on the loader thread"
+  ],
+  "numerical_changes": "Bitwise equal to 41 everywhere except: per-table reduce-scatter order and row-blocked MLP weight-gradient fp32 sums (ulp level), and device batch 16 (one 16-row micro-batch instead of two 8-row micro-batches summed: same tokens and loss scale, different summation grouping).",
+  "model_scale": {
+    "depth": 19,
+    "n_embd": 1536,
+    "n_head": 12,
+    "parameters": 800589362,
+    "non_table_parameters": 448267826,
+    "control_parameters": 402654252,
+    "zero_tables": "7 x (32768, 1536)",
+    "packed_comm": {
+      "chunks": 64,
+      "chunk_elements": 7077888
+    }
+  },
+  "costs": {
+    "device_time_estimate_minutes": 75,
+    "expected_step_seconds": "0.71-0.72 (capture-09: 719.8 ms unprofiled median)"
+  },
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "phase": "preflight",
+      "budget_seconds": 1800,
+      "device_work": false,
+      "note": "Preflight `runner.py validate` rejected the workspace because another run's source (40-hostmem) no longer matched its ledger line; no device work. Kept as evidence."
+    },
+    {
+      "attempt_id": "probe-1800-02",
+      "stage": "probe",
+      "phase": "complete",
+      "budget_seconds": 1800,
+      "device_batch_size": 16,
+      "grad_accumulation": 1,
+      "global_batch_tokens": 1048576,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "launched_at_utc": "2026-10-13T13:29:39Z",
+      "launch_method": "tmux on the server via SSM send-command",
+      "note": "Launched by the the user session on the user’s order after devcheck-01 (gate: only the analysed scalar family outside its bound) and capture-09 (719.8 ms/update)."
+    }
+  ],
+  "unique_parameters": 800589362,
+  "local_checks": "artifacts/local-checks.json",
+  "device_batch_note": "smoke-02 (compile-only, device batch 16) ran out of HBM on every rank: about 24.3 of 25.8 GB allocated when the 1 GiB [16,384 x 32,768] bf16 fused-head logits were requested. Device batch 8 with two accumulation steps keeps the 1,048,576-token optimizer batch (autograd sums the two micro-step gradients of loss / 2).",
+  "also_compare": {
+    "run_id": "33-bigram-ve",
+    "attempt_id": "probe-1800-01",
+    "val_bpb": 0.8210576264782301,
+    "core": 0.20537805503713288,
+    "optimizer_updates": 5163
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "run_id": "148-best-147",
+  "imported_at_utc": "2026-11-01T17:16:50.754470+00:00",
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "attempts": [
+    {
+      "attempt_id": "full-14400-best-a-full-01",
+      "stage": "full",
+      "status": null,
+      "source_sha256": null,
+      "step_boundaries": 1996,
+      "training_started_at_utc": "2026-11-01T16:38:35Z",
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true,
+        "source_manifest_pins_verified": true,
+        "executed_source_verified": false
+      },
+      "trainer_summary": {
+        "hostmem": "update 1899 | aggregate 223.9 ms | apply 150.6 ms | busy max 535.7 ms | gather 79.5 ms | wait 0.0 ms | rows/owner 173030 | mem avail 993 shmem 345 anon 739 GB | shm used 345 GB | rss 237.8 GB"
+      },
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/148-best-147/out/full/full-14400-best-a-full-01/preflight.log",
+          "local_path": "autoresearch/runs/148-best-147/out/full/full-14400-best-a-full-01/preflight.log",
+          "bytes": 6134,
+          "sha256": "f22722a6c7cfbe3d3331464d0d5eebfa00b49e8bfb4d2b8e58dee093f2e42da8"
+        },
+        {
+          "path": "autoresearch/runs/148-best-147/out/full/full-14400-best-a-full-01/train.log",
+          "local_path": "autoresearch/runs/148-best-147/out/full/full-14400-best-a-full-01/train.log",
+          "bytes": 585353,
+          "sha256": "57f6bf7f09a92bc3b6a15febb1da48face8c65352391de447175a3ea595e41f7"
+        },
+        {
+          "path": "autoresearch/runs/148-best-147/out/full/full-14400-best-a-full-01/executed-control.sh",
+          "local_path": "autoresearch/runs/148-best-147/out/full/full-14400-best-a-full-01/executed-control.sh",
+          "bytes": 16163,
+          "sha256": "a6028669bff6bf98970dee4ae49aff7d60af56524a1978e6b632bfc31ce99448"
+        },
+        {
+          "path": "autoresearch/runs/148-best-147/out/full/full-14400-best-a-full-01/steps.log",
+          "local_path": "autoresearch/runs/148-best-147/out/full/full-14400-best-a-full-01/steps.log",
+          "bytes": 8870,
+          "sha256": "c3e573cf31ef8a8000262867ea056e1f7bc8a7aa79350ff5e8489ecdf0f8e51c"
+        }
+      ]
+    },
+    {
+      "attempt_id": "probe-1800-best-a-01",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "attempt": "probe-1800-best-a-01",
+        "mode": "probe",
+        "budget_seconds": 1800,
+        "train_py_sha256": "3f6ec9bdf3549c298ef8a73b74f29657fc1c1628a7350b981f53c65e82138b71",
+        "env_sha256": "07b835275bb5a3ec00206273a2739ff4f14862e9458d55a1c9a973ef6eb04a5f",
+        "training": {
+          "start_epoch": 1793546922.8240066,
+          "end_epoch": 1793549139.8336694,
+          "wall_seconds": 2217.0
+        },
+        "public_bpb": {
+          "start_epoch": 1793549149.6896443,
+          "end_epoch": 1793549502.1437492,
+          "wall_seconds": 352.5
+        },
+        "core": {
+          "start_epoch": 1793549502.7057843,
+          "end_epoch": 1793550893.741535,
+          "wall_seconds": 1391.0
+        },
+        "finished_at_utc": "2026-11-01T16:34:54.328252+00:00"
+      },
+      "source_sha256": "3f6ec9bdf3549c298ef8a73b74f29657fc1c1628a7350b981f53c65e82138b71",
+      "step_boundaries": 1762,
+      "training_started_at_utc": "2026-11-01T15:28:42Z",
+      "training_finished_at_utc": "2026-11-01T16:05:39Z",
+      "results": {
+        "val_bpb": 0.8073774737441736,
+        "core": 0.23237395048324394
+      },
+      "validation": {
+        "both_pinned_scorers_verified": true,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true,
+        "source_manifest_pins_verified": true,
+        "executed_source_verified": true
+      },
+      "trainer_summary": {
+        "hostmem": "16 x 201326592x64 host tables (206158.4M parameters), 0 count heads, 1762 updates",
+        "late_ema": "samples=3 start_fraction=0.9 half_life_fraction=0.02 period=10 blend=0.65",
+        "checkpoint_path": "autoresearch/runs/148-best-147/out/probe/probe-1800-best-a-01/final.pt",
+        "training_seconds": "1656.3",
+        "budget_seconds": "14400",
+        "target_steps": "1000000",
+        "max_train_seconds": "1800",
+        "startup_allowance_est": "409.6",
+        "charged_seconds_est": "1785.9",
+        "over_budget": "False",
+        "total_seconds": "2064.6",
+        "num_steps": "1762",
+        "world_size": "64",
+        "lnc": "2",
+        "seq_len": "1024",
+        "xsa_last_n": "3",
+        "bigram_vocab_dim": "3072x128",
+        "ngram_tables": "2 hashed bigram tables on layers 0-2",
+        "compiled": "False"
+      },
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/148-best-147/out/probe/probe-1800-best-a-01/preflight.log",
+          "local_path": "autoresearch/runs/148-best-147/out/probe/probe-1800-best-a-01/preflight.log",
+          "bytes": 6146,
+          "sha256": "e6548f4209aeee57153afe7dad783a90141a421eb5dac318272f17a972bbfcf6"
+        },
+        {
+          "path": "autoresearch/runs/148-best-147/out/probe/probe-1800-best-a-01/core-provenance.json",
+          "local_path": "autoresearch/runs/148-best-147/out/probe/probe-1800-best-a-01/core-provenance.json",
+          "bytes": 1705,
+          "sha256": "f839cd74f6a0900fd803235d9883753ba2580a5e7328be652c0e62d9a14768bf"
+        },
+        {
+          "path": "autoresearch/runs/148-best-147/out/probe/probe-1800-best-a-01/train.log",
+          "local_path": "autoresearch/runs/148-best-147/out/probe/probe-1800-best-a-01/train.log",
+          "bytes": 589008,
+          "sha256": "6d532a3dea4c85b84d98c3b2b8767d2eec5ed769a6d72e5f3edd163c5a7b3a80"
+        },
+        {
+          "path": "autoresearch/runs/148-best-147/out/probe/probe-1800-best-a-01/core.json",
+          "local_path": "autoresearch/runs/148-best-147/out/probe/probe-1800-best-a-01/core.json",
+          "bytes": 2039,
+          "sha256": "725993c9933db69b14fa97049041bb4ca23b59f8a672ca0348f9053cc24ee198"
+        },
+        {
+          "path": "autoresearch/runs/148-best-147/out/probe/probe-1800-best-a-01/status.json",
+          "local_path": "autoresearch/runs/148-best-147/out/probe/probe-1800-best-a-01/status.json",
+          "bytes": 724,
+          "sha256": "6f529d1b7905a3c552d5c368266e20d03940e77d6c948a692400b257ec0da078"
+        },
+        {
+          "path": "autoresearch/runs/148-best-147/out/probe/probe-1800-best-a-01/executed-control.sh",
+          "local_path": "autoresearch/runs/148-best-147/out/probe/probe-1800-best-a-01/executed-control.sh",
+          "bytes": 15800,
+          "sha256": "08a4199f937921f600fe246a7a9d7db5c9eb425d9efcf2da53d68cec2fc6549b"
+        },
+        {
+          "path": "autoresearch/runs/148-best-147/out/probe/probe-1800-best-a-01/core-status.json",
+          "local_path": "autoresearch/runs/148-best-147/out/probe/probe-1800-best-a-01/core-status.json",
+          "bytes": 101,
+          "sha256": "d3b63aa0809762c5446c02d5d965e88caa0252f419d0a68776bee3ad786b738d"
+        },
+        {
+          "path": "autoresearch/runs/148-best-147/out/probe/probe-1800-best-a-01/eval-public.log",
+          "local_path": "autoresearch/runs/148-best-147/out/probe/probe-1800-best-a-01/eval-public.log",
+          "bytes": 2360,
+          "sha256": "483acff36738beae57c58a2661f1ff4adecdeb373f30bc0079d46937cb7a3f06"
+        },
+        {
+          "path": "autoresearch/runs/148-best-147/out/probe/probe-1800-best-a-01/steps.log",
+          "local_path": "autoresearch/runs/148-best-147/out/probe/probe-1800-best-a-01/steps.log",
+          "bytes": 7700,
+          "sha256": "783406604ada3ec7eaf01b6c6d0fae940a6806c80097d952d2dcdceab58a123f"
+        }
+      ]
+    }
+  ],
+  "execution": "Existing server evidence only; no training or evaluation launched by this import.",
+  "active_outputs": "Run148 full logs are a point-in-time snapshot, not terminal evidence."
+}

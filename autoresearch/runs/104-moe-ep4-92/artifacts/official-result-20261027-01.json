@@ -1,0 +1,23 @@
+{
+  "run_id": "104-moe-ep4-92",
+  "attempt_id": "official-20261027-01",
+  "submission_id": "sub-b1958898",
+  "status": "FAILED",
+  "failure_code": "USER_TRAINING_CRASHED",
+  "failure_message": "USER_TRAINING_CRASHED: train.py crashed (exit=1, status=no_checkpoint): 2026-Oct-27 06:07:09.327300 3108562:3108823 ERROR NRT:nrt_tensor_allocate Failed to allocate nrt tensor UNNAMED",
+  "reported_on": "2026-10-27",
+  "provenance": "Text relayed by the user in chat on 2026-10-27 after the organizers' retraining ended; the portal page was not re-observed or screenshotted by this session and the organizers' full log was not read.",
+  "official_val_bpb": null,
+  "official_core": null,
+  "timing_from_records": "Submitted about 02:00Z (portal 3:00 AM display, status EXECUTING at 02:05Z); the failure time stamp 06:07:09 is about 4 h 7 min later, i.e. at the end of the 14,400 s training budget.",
+  "suspected_cause": {
+    "confidence": "inference, not confirmed",
+    "evidence": [
+      "probe-1800-03's train.log logged 108 'Failed to allocate DEVICE memory (1811939328 bytes)' errors during finalization; the run recovered and scored. 1,811,939,328 = 64 x 7,077,888 x 4 B, the fp32 gather buffer allocated by PackedAnvilAdamW.publish_masters.",
+      "Run 110's step-time review (runs/110-moe-steptime-104/artifacts/steptime-review-20261027.md) reaches the same size match; its HBM note puts run 104 at 22.2 GiB reserved with no headroom."
+    ],
+    "reading": "At the end of a four-hour run the finalization gather allocation failed without a successful retry; the same allocation was retried successfully at the end of the 1800 s probe.",
+    "repair": "Run 113 gathers into the dead gradient buffer (no new allocation) and trims cached blocks before the finalization gathers; its 1800 s probe finalized with zero failed allocations (runs/113-moe-fast-104)."
+  },
+  "not_a_score": "No official BPB or CORE exists for run 104. Local probe results (1800 s: BPB 0.833837, CORE 0.184789) are unaffected."
+}

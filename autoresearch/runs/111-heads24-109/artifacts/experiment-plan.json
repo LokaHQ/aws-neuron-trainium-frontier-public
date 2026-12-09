@@ -1,0 +1,103 @@
+{
+  "run_id": "111-heads24-109",
+  "created_at_utc": "2026-10-27T03:50:45+00:00",
+  "phase": "phase2",
+  "latest_launch_utc": "2026-11-03T18:00:00Z",
+  "authorization": "the collaborator, 2026-10-26/27 in the Claude Code session: the collaborator leads device use this week; 'Keep getting results, and adding more experiments to the queue based on the previous ones. The idea is to explore solutions.' (2026-10-27); device order after 106's four-hour run: the 104 MoE step-time work (110) first, this experiment's screens interleaved.",
+  "idea": "Scale the hashed host memory from 8 to 24 heads on run 109's one-byte tables. Run 108's two added 5-gram heads gave -0.0057 at matched updates (2,000 updates), the largest gain of the 2026-10-27 screens, but were host-bound on run 103's tables (+0.0134 s per update). Run 109's tables passed parity with a host update busy ~0.24 s of a 0.76 s step. The board's leaders list 86-146B parameters (about one byte each) against our 35B; 24 heads are 103B, a ~103 GB fp8 checkpoint.",
+  "hypothesis": "More memory heads lower held-out BPB at matched updates by more than their step-time cost. Falsifier: heads24-s01's val BPB not at least 0.003 below 109's onebyte-s01 with an update at most 0.03 s slower, nor at least 0.0015 below with at most 0.01 s.",
+  "parent_provenance": {
+    "selected_parent": "109-onebyte-103 (probe onebyte-01 positive on its predeclared criteria; its own parent is run 103, four-hour BPB 0.715926 / CORE 0.302289)",
+    "parent_source_sha256": "3c17a6dac283b119a59b3e8bf95e8fb7bc423a7b1dc978f301ebdc9097de212c",
+    "source_changes": "support/port111.py: (1) HOSTMEM_HEADS = the first R97_HEADS_N (default 24) of _HEADS_ALL: run 108's ten heads (103's eight and run 85's two 5-gram heads, 108's source 7eedf332...) and 14 new heads of orders 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 6, 6 drawn from random.Random(111) uniform in [prime/8, prime); (2) HOSTMEM_RESERVE_SECONDS 120 -> 300 for the 24-head fp8 checkpoint."
+  },
+  "source_sha256": "492da1910705dc05facaadc4eec41052f873f939efd80a2dc983f1ae6fb7248c",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "grad_accumulation": 1,
+  "sequence_length": 1024,
+  "training_shards": "all 6,500 permitted shards 00000-06499, verified before each probe; run 103's data order and re-laid lanes",
+  "cost": {
+    "dev_shm": "24 x 67,108,864 rows x 204 bytes: ~329 GB of tables plus ~11 GB of exchange buffers (the gradient slots and index grow with the 3x entries per batch); the launcher requires 800 GB free",
+    "checkpoint": "~103 GB of fp8 tables plus the 3.2 GB backbone: ~106 GB (Bagers scores a 211 GB checkpoint; run 99's 103 GB checkpoint scored CORE in 869 s of 3,600)",
+    "finalization": "three times 109's conversion pass (~150 s estimated) and a ~106 GB write (~66 s at 1.6 GB/s) plus the drain: reserve 300 s, ~240 fewer updates than 109's 120 s over four hours",
+    "host_work": "3x the gathered rows (393K per rank per batch) and ~3x the owner rows; 109's onebyte-01 spent ~54 ms aggregating and ~34 ms applying per update for 8 heads, so ~0.3 s of update compute plus barriers is expected, inside the 0.76 s step",
+    "device": "the memory vector grows from 512 to 1,536 columns (layers 0-2's value embeddings filled completely; every gated block's value path reads 24 gated heads), and the host-to-device copy and the gradient copy from 16 to 48 MiB per rank per update: a new compile inside the startup allowance and an unmeasured step-time cost, which the screen measures"
+  },
+  "checks": "artifacts/local-checks.json (support/check_111.py: source = 109 + port111.py; defaults, heads and prefix switch; rows; a full-width memory vector at small scale through the int8 tables, the fp8 export, a forward and backward; prepare; ruff)",
+  "probe_plan": {
+    "launcher": "support/probe111.sh (run 109's checkpoint-free probe launcher with this run's paths): no checkpoint, no scorer owed",
+    "budget": "NUM_STEPS=2000 on the four-hour schedule horizon (MAX_TRAIN_SECONDS=14400), about 1,600 s of training",
+    "attempts": [
+      {
+        "attempt_id": "heads24-s01",
+        "launcher": "support/probe_bpb111.sh",
+        "switches": "none (24 heads); R97_PROBE_SAVE=1 by the launcher",
+        "settings": "NUM_STEPS=2000 on the four-hour horizon; live-weight checkpoint; public BPB and CORE",
+        "control": "109-onebyte-103 onebyte-s01 (support/probe_bpb109.sh, same protocol)"
+      },
+      {
+        "attempt_id": "heads16-s01",
+        "launcher": "support/probe_bpb111.sh",
+        "switches": "R97_HEADS_N=16",
+        "when": "only if heads24-s01 gains at least 0.003 BPB but fails the update-time bound"
+      }
+    ],
+    "decision_criteria": "heads24-s01 against onebyte-s01: public val BPB of the 2,000-update live-weight checkpoints, and the median update time (1,048,576 tokens / logged tok/s, updates 50+): positive if (a) BPB at least 0.003 lower with an update at most 0.03 s slower, or (b) at least 0.0015 lower with at most 0.01 s; the larger bound pays for ~4% fewer updates over four hours (~0.002-0.003 BPB). Positive -> four-hour run of the defaults (or of the combination 112 if its own screen passes). CORE is reported, not judged.",
+    "amendments": [
+      {
+        "amended_utc": "2026-10-27T05:39:54+00:00",
+        "before_any_device_work": true,
+        "why": "training loss overstates held-out gains for memory mechanisms: at four hours, logged loss over updates 16k-18k vs run 92 and held-out BPB vs 92 were -0.0065 / +0.0016 (96, output memory), -0.0252 / -0.0015 (94, count memory), -0.0103 / -0.0013 (95); the training stream's internal redundancy is what the memories exploit",
+        "amendment": "the decision moves to held-out BPB at matched updates: heads24-s01 (support/probe_bpb111.sh, R97_PROBE_SAVE=1, 2,000 updates, live-weight checkpoint, both pinned scorers) against 109's onebyte-s01 (the same protocol on 109's source); the checkpoint-free heads24-01 is dropped"
+      }
+    ],
+    "measurement_attempts": [
+      {
+        "attempt_id": "prof111-01",
+        "added_utc": "2026-10-27T09:47:24+00:00",
+        "before_its_result": true,
+        "launcher": "support/probe111.sh",
+        "settings": "NUM_STEPS=262 PROFILE=1 PROFILE_FIRST=250 PROFILE_ACTIVE=6 BOUNDARY_ALL=1 (rank-0 system profile of updates 250-255 through support/profile_wrapper.py; checkpoint-free, no scorer owed); support/postprocess_profile.sh writes the per-update phase timeline, idle gaps and host-blocking calls",
+        "purpose": "locate heads24-s01's extra 0.134 s per update (median 0.895 vs onebyte-01's 0.761 s): its host detail shows addr 27 vs 7 ms, read 64 vs 22, push 59 vs 14 and h2d (including the wait for queued device work) 555 vs 562, so most of the cost is device time or device idle at the copy synchronizations; compared with 109's prof109-01; measurement only, no criterion. Added after heads24-s01's BPB (0.840070) and before its control onebyte-s01, so it does not depend on the screen's outcome"
+      }
+    ]
+  },
+  "full_run": {
+    "attempt_id": "full-14400-01 after a positive screen",
+    "launch": "support/run_control.sh 14400 01 by hand after review; decision against run 103's four-hour result (BPB 0.715926 / CORE 0.302289) and 106's when available"
+  },
+  "compliance": {
+    "trained_parameters": "As in runs 103 and 109: zero-initialized host-memory rows changed only by the gradients of the model's own output loss (int8 rows with per-row scales during training, not saved; exported as fp8 trained parameters: 24 x 4.29G one-byte values).",
+    "stored_data": "As in run 103 (about 43 KB of non-parameter bytes): the added heads store no tags, counts, scales or statistics.",
+    "fitted_values": "None.",
+    "hyperparameters": "Predeclared multipliers (random.Random(111) for the new heads; runs 48/66/85's for the inherited ones); the head count follows the screens and the board's parameter counts; nothing chosen from CORE.",
+    "training_text": "Run 103's: permitted shards with run 97's re-laid lanes (see run 103's compliance note)."
+  },
+  "attempts": [],
+  "official_attempts": [
+    {
+      "attempt_id": "official-blind-01",
+      "added_utc": "2026-10-27T11:22:46+00:00",
+      "before_its_result": true,
+      "kind": "blind code-only official submission (organizers train it for 14,400 s on their trn2.48xlarge and score it); no local four-hour attempt of this source exists",
+      "source": "train.py at its defaults (24 heads), source_sha256 492da191..., inference.py 8f310afc... (run 109's)",
+      "launch_command": "HOSTMEM_NATIVE_BUILD_ROOT=/tmp/frontier-code-cache NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py (run 99's officially scored form)",
+      "package": "artifacts/submission-20261027-01.zip via 00-baseline/support/package_submission_2026_10_25.py --attempt out/short/heads24-s01",
+      "reference": "run 103's official result sub-2a469d4b: BPB 0.715791, CORE 0.299739, composite 0.140309 (our board entry)",
+      "decision_criteria": "on the official public BPB, which the portal shows for every submission (CORE and composite show only if the entry becomes the team's best): 24 heads pay at four hours if BPB <= 0.712791 (103's official - 0.003); negative if BPB >= 0.715791; in between, inconclusive (the heads may pay only with a cheaper update). The board keeps 103 unless this entry's composite is lower",
+      "why": "the collaborator, 2026-10-27: use blind submissions as well. The device is held by the collaborating session, so the official run is this run's four-hour test of the leaders' main visible difference (stored parameters: ~105B here at one byte each, against 103's 35B at two), at no cost to the board entry",
+      "risks": "never run four hours here: about 15,900 updates at heads24-s01's 0.895 s against 103's 18,721, so the heads must gain about 0.007 held-out BPB to break even; the finalize writes ~106 GB inside the 300 s reserve (heads24-s01: training end to final.pt in ~130 s here; the organizers' disk ~0.85 GB/s); the one-per-rank 1,811,939,328-byte allocation failure at finalize occurs in every four-hour run (92, 99, 103, 106) and is retried; stored data of the same source's checkpoint: 48,829 non-parameter bytes",
+      "submission": {
+        "submission_id": "sub-a8667b40",
+        "reported_utc": "2026-10-27T11:30:03+00:00",
+        "record": "artifacts/official-submission-20261027-01.json"
+      }
+    }
+  ]
+}

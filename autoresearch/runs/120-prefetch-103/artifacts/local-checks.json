@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "source_sha256": "9b20bca414e5c820d0b0fefe20b60aa431f682191d67892b5102b9b6b9836136",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checked_at_utc": "2026-10-28T09:53:40+00:00",
+  "seconds": 2.4,
+  "checks": {
+    "source": "PASS: run 103's source (f10fa954) plus exactly port120.py's 8 edits; inference.py is run 103's",
+    "prefetch (CPU)": "PASS: small scale (12 heads x 64 = n_embd 768, float32 tables, 8 updates): the training-thread gather and the prefetch thread give bitwise-equal rows for all 9 published batches and bitwise-equal exported tables (12 tensors); the prefetch thread had read up to 1 batch(es) beyond each publish (ahead per publish [1, 1, 1, 1, 1, 1, 1, 1, 1]); close() stopped it",
+    "prepare.py check": "check passed (prepare.check_submission, lifted without torch)",
+    "ruff": "All checks passed!"
+  },
+  "not_checked": "The device path: the prefetch thread's timing on 64 ranks and the training trajectory, which the device probe compares with run 103's source at matched updates."
+}

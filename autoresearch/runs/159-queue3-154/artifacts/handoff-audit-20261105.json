@@ -1,0 +1,25 @@
+{
+  "verified_files": 16132,
+  "verified_bytes": 5828501810,
+  "unresolved_files": 0,
+  "different_or_missing_at_start": 3276,
+  "runs_received": 67,
+  "new_runs": [
+    "149-w1024-148",
+    "152-speed-151",
+    "158-layouts-only-157",
+    "159-queue3-154"
+  ],
+  "excluded_checkpoint_files": 34,
+  "checkpoint_policy": "Prior user exclusion retained; checkpoint bytes were not read or copied. Compiler/dependency scratch and duplicate staging directories excluded; server originals retained.",
+  "inventory_package": "server-inventory-package-20261105.json",
+  "checks": {
+    "zip_integrity": "PASS",
+    "three_package_static_checks": "PASS",
+    "repository_checks": "PASS: make lint, make check, make autoresearch-check",
+    "rendered_ui": "PASS: run159 report/package links and latest official #5 header inspected",
+    "repository_evidence": "PASS:82 manifests/186 parts",
+    "inventory_recheck": "PASS:16132files/5828501810bytes",
+    "ui_build": "PASS: corepack yarn build; existing bundle-size advisory"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "instance_id": "i-REDACTED",
+  "files": [
+    {
+      "path": "artifacts/kernel-hang-20261101-01/queue11.sh",
+      "bytes": 994,
+      "sha256": "68b7fc7d757c06c2e23c49dc29fc0e3f31a87258351a199143ff2b742b496b4d"
+    },
+    {
+      "path": "artifacts/kernel-hang-20261101-01/pre-reboot-console.json",
+      "bytes": 66675,
+      "sha256": "c4c3685d4777b55f9d2f29f6058f01348e0a7f0f581593a652e8d32344708e69"
+    },
+    {
+      "path": "artifacts/kernel-hang-20261101-01/scatter-full64.log",
+      "bytes": 150494,
+      "sha256": "8471de6cc5349b344b6701602f65a48664c2cc16f5914c10fb8b4b8b4d5517cc"
+    },
+    {
+      "path": "artifacts/kernel-hang-20261101-01/previous-boot-kernel.log",
+      "bytes": 19054,
+      "sha256": "df4733350a9b9c94eabfdb6061783f704efc549dbba425d344bf80f677270858"
+    },
+    {
+      "path": "artifacts/kernel-hang-20261101-01/xolt3_scatter_oob.sh",
+      "bytes": 984,
+      "sha256": "a5cf7283b3c7008efb3e22e6fe9adb1587060cb32a90184709f2c517c3d398aa"
+    },
+    {
+      "path": "artifacts/kernel-hang-20261101-01/xolt3_scatter_oob.out",
+      "bytes": 374,
+      "sha256": "a018e7bc52657739a40e656051cd61c2afbd950d19463620df413d1daca12c63"
+    },
+    {
+      "path": "artifacts/kernel-hang-20261101-01/queue11.log",
+      "bytes": 669,
+      "sha256": "3cf290c3b298fe10945a7035983dc8846ce32d5276169ed569f9b46132858c9b"
+    },
+    {
+      "path": "artifacts/kernel-hang-20261101-01/pre-reboot-console.log",
+      "bytes": 65535,
+      "sha256": "3e352419a2970de868b18052d79572f6a9ae019eb111b0c5f799111a9b37aaf4"
+    }
+  ],
+  "evidence_scope": "Bounded previous-boot journal excerpt (since 01:22 UTC, excluding repetitive neuron_log_dump lines, final3500 lines); complete captured EC2 console response; verified persisted launch/test logs.",
+  "inference": "New test PIDs match later soft-lockup PIDs; device allocation failed with cores busy and preceding-probe PIDs. Specific driver/kernel cause remains unproven."
+}

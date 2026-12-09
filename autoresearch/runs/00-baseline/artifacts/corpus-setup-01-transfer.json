@@ -1,0 +1,45 @@
+{
+  "run_id": "baseline",
+  "campaign_id": "campaign-full-corpus-01",
+  "instance_id": "i-REDACTED",
+  "server_checkout": "/home/ubuntu/aws-neuron-trainium-frontier",
+  "server_commit": "8248c5542cd9752b37f4bab9c1a1738cf4845e6f",
+  "archive": {
+    "bytes": 20101,
+    "sha256": "ad4545ee96bcb364591cac3321fedd9cd98aec4050baa7c2e74d02bc8dddab13"
+  },
+  "files": [
+    {
+      "path": "autoresearch/runs/baseline/out/campaign-full-corpus-01/executed-sequence.sh",
+      "bytes": 1509,
+      "sha256": "c25f2907dcc346f68f6dc081c5742697d20a4b4a4be54613ce0e841473af44ac",
+      "local_path": "autoresearch/runs/baseline/out/campaign-full-corpus-01/executed-sequence.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/baseline/out/campaign-full-corpus-01/sequence.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/baseline/out/campaign-full-corpus-01/sequence.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/baseline/out/campaign-full-corpus-01/setup.log",
+      "bytes": 311771,
+      "sha256": "5cb8c4201c04a5489f9adfefdf00468c91753a98c654a7501bf91992675016c9",
+      "local_path": "autoresearch/runs/baseline/out/campaign-full-corpus-01/setup.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/baseline/out/campaign-full-corpus-01/status.json",
+      "bytes": 105,
+      "sha256": "f674075c3b5ad1dd8a884e13aa9b36d8ade4e7857878f9a81c0593103add9fc3",
+      "local_path": "autoresearch/runs/baseline/out/campaign-full-corpus-01/status.json",
+      "verified": true
+    }
+  ],
+  "verified_at_utc": "2026-10-10T13:06:54.943996+00:00",
+  "transport": "Two bounded checksum-verified gzip payload chunks via authenticated AWS SSM Run Command",
+  "server_copies_retained": true,
+  "ui_verification": "run status and report inspected; setup-only attempt, no training checkpoint produced"
+}

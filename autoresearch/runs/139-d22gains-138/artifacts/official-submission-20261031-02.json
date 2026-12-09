@@ -1,0 +1,41 @@
+{
+  "run_id": "139-d22gains-138",
+  "attempt_id": "official-blind-01",
+  "source_sha256": "10602de488e7279259ed41a787fcff2842614b048c4841cf3d0a3ce7d35d997e",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "submission_id": "sub-e08c10aa",
+  "status": "INFRA_FAILED",
+  "status_note": "Official run failed before training on the platform's side: the Neuron runtime could not start. No training or scoring happened, so this says nothing about the package; the same archive can be resubmitted.",
+  "reported_at_utc": "2026-10-31T11:20:45+00:00",
+  "authorization": "the collaborator, 2026-10-31: \"Sounds good. Go along with everything!\"; then \"Submitted 139, with id sub-e08c10aa\".",
+  "provenance": "Submission ID as reported by the collaborator. The portal was not viewed from this server and the uploaded file's hash was not reported; the prepared archive below is the package built for the upload (checksum re-verified at recording).",
+  "archive": {
+    "path": "autoresearch/runs/139-d22gains-138/artifacts/submission-20261031-02.zip",
+    "bytes": 202021,
+    "sha256": "0e9dcc610bd13ed64dcbc080c17c4cba63bcdc903582347581cc4da876b35243"
+  },
+  "package_receipt": "autoresearch/runs/139-d22gains-138/artifacts/local-checks-submission-20261031-02.json",
+  "queue_receipt": "autoresearch/runs/139-d22gains-138/artifacts/queue-package-20261031-02.json",
+  "stored_data": "autoresearch/runs/139-d22gains-138/artifacts/stored-data-full-14400-d22x-04-01.json",
+  "blind": true,
+  "configuration": "full-14400-d22x-04-01's model (22 x 1536, xor memory hashing, MATRIX_LR x0.75, SCALAR_LR x0.5, HBM and speed switches) with run 138's gains-only lane switches, on train_lanes4.py 14971a54",
+  "reference": {
+    "submission_id": "sub-38a38700",
+    "note": "team board entry (BPB 0.720008, CORE 0.341636, composite 0.112922 on the 2026-10-31 board); also compared with sub-d69332f7 (same lanes, 19 blocks) once scored"
+  },
+  "decision_criteria": "board composite against sub-38a38700: lower is positive; BPB by the +/-0.0008 rule; CORE changes below ~0.012 are within single-run noise",
+  "official_result": {
+    "val_bpb": null,
+    "core": null,
+    "error": "INFRA_NEURON_DRIVER: The Neuron runtime could not start: Failed to initialize Neuron Runtime",
+    "reported_by": "the collaborator, 2026-11-01: \"sub-e08c10aa got INFRA_NEURON_DRIVER: The Neuron runtime could not start: Failed to initialize Neuron Runtime\"",
+    "recorded_at_utc": "2026-11-01T00:55:59+00:00",
+    "comparison": {
+      "reference": "sub-38a38700",
+      "bpb_verdict": "none (infrastructure failure, not a result)"
+    }
+  }
+}

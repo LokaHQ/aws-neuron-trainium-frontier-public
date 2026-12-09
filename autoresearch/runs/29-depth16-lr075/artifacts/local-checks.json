@@ -1,0 +1,28 @@
+{
+  "checked_at_utc": "2026-10-12T10:03:07.352420+00:00",
+  "scope": "CPU only; no Neuron device, NKI kernel or compiled island executed",
+  "source": {
+    "change": "MATRIX_LR 0.04375 -> 0.0328125 (x0.75) in 26-depth16-fast's source",
+    "inference_identical_to_control": true,
+    "control_train_sha256": "d77676d12583ce30b09646b390cfcb3c74befc09ec56893eae21ef661aeaee56",
+    "parent_train_sha256": "8982db426ad340f9b3e07562befb057d00edaba8a44642586a6ae02ee7766f14",
+    "train_sha256": "124ae2e4c7295b99baecf98acbf3b1ec381110b1bcdbf0c5d856f7026a936e99",
+    "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+  },
+  "model": {
+    "passed": true,
+    "config_identical_to_control": true,
+    "init_bitwise_equal_to_control": true,
+    "anvil_lr": 0.0328125,
+    "control_anvil_lr": 0.04375,
+    "adamw_lrs_unchanged": true,
+    "packed_chunks": 54,
+    "grad_shard_dtype": "torch.float32",
+    "init_loss": 10.398828506469727
+  },
+  "checkpoint": {
+    "passed": true,
+    "max_abs_logit_diff": 0.0,
+    "checkpoint_bytes": 1073764596
+  }
+}

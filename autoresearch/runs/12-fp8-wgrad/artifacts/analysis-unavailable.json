@@ -1,0 +1,6 @@
+{
+  "status": "inapplicable-before-first-update",
+  "command": "python3 autoresearch/runs/00-baseline/support/analyze_control.py --run-root autoresearch/runs/12-fp8-wgrad --attempt probe-1800-01 --stage probe --budget 1800",
+  "error": "Executed global token batch must be recorded in train.log",
+  "reason": "Device gate aborted before loader and executed batch configuration was logged; zero optimizer updates, no training curve/timing or checkpoint."
+}

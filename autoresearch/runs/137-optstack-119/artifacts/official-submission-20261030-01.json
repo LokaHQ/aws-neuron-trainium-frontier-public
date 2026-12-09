@@ -1,0 +1,44 @@
+{
+  "run_id": "137-optstack-119",
+  "attempt_id": "official-blind-01",
+  "source_sha256": "286ca949008787731f160b79b96d59bd9dca2cca557e507e202bd5a9c8e2663a",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "submission_id": "sub-50f81947",
+  "status": "SCORED",
+  "status_note": "Official result reported by the collaborator from the portal.",
+  "reported_at_utc": "2026-10-30T09:57:10+00:00",
+  "authorization": "the collaborator, 2026-10-30: \"Submitted all three; ids incoming: submission-20261030-02 - sub-dfabca33 ; submission-20261029-05 - sub-38a38700; submission-20261030-01 - sub-50f81947\"",
+  "provenance": "Submission ID as reported by the collaborator. The portal was not viewed from this server and the uploaded file's hash was not reported; the prepared archive below is the package built for the upload (checksum re-verified at recording).",
+  "archive": {
+    "path": "autoresearch/runs/137-optstack-119/artifacts/submission-20261030-01.zip",
+    "bytes": 159350,
+    "sha256": "9fe4402ff44bd47afde665b4f2ac6922830ad30a62c50806d56132554a6f26f6"
+  },
+  "package_receipt": "autoresearch/runs/137-optstack-119/artifacts/local-checks-submission-20261030-01.json",
+  "queue_receipt": "autoresearch/runs/137-optstack-119/artifacts/queue-package-20261030-01.json",
+  "blind": true,
+  "configuration": "the maxcore-04 package (sub-38a38700's train.py) with one constant changed: MATRIX_LR 0.04375 -> 0.0328125 (x0.75, run 129's change)",
+  "reference": {
+    "submission_id": "sub-38a38700",
+    "note": "same source except the listed constant; its portal BPB is the comparison"
+  },
+  "decision_criteria": "against sub-38a38700's portal BPB: lower by >= 0.0008 positive; higher by >= 0.0008 negative; between inconclusive",
+  "official_result": {
+    "val_bpb": 0.7185303345921966,
+    "core": 0.3379588936786954,
+    "composite_oct29_fit": 0.09664739231521254,
+    "reported_by": "the collaborator, 2026-10-31: \"sub-dfabca33 - USER_TRAINING_CRASHED: train.py crashed (exit=1, status=no_checkpoint): RuntimeError: bad loss detected: nan; sub-38a38700 - Scored successfully. val_bpb=0.7200080690188564 core=0.34163620962661195; sub-50f81947 - Scored successfully. val_bpb=0.7185303345921966 core=0.3379588936786954\"",
+    "recorded_at_utc": "2026-10-31T10:42:31+00:00",
+    "comparison": {
+      "reference": "sub-38a38700 (BPB 0.720008, CORE 0.341636, composite 0.092829)",
+      "delta_val_bpb": -0.0014777344266597714,
+      "delta_core": -0.0036773159479165374,
+      "delta_composite_oct29_fit": 0.0038186628467976047,
+      "bpb_verdict": "positive",
+      "note": "Predeclared BPB rule (+/-0.0008). Single-seed CORE differences below ~0.012 are within noise; composite uses the 2026-10-29 board fit 0.97425493*BPB - 1.42994319*CORE - 0.12012231."
+    }
+  }
+}

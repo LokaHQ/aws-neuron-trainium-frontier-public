@@ -1,0 +1,95 @@
+{
+ "attempt": "full-14400-03",
+ "source_sha256": "3ab513dbb367c062d437e2a370b90094f0389fb6630b89548bc108fe0e9c25b2",
+ "training_started_utc": "2026-10-21T15:31:43Z",
+ "training_finished_utc": "2026-10-21T19:37:50Z",
+ "status": {
+  "phase": "complete",
+  "exit_code": 0,
+  "finished_at_utc": "2026-10-21T19:55:44.242072+00:00"
+ },
+ "results": {
+  "val_bpb": 0.7249896590007818,
+  "core": 0.2892005228921367,
+  "step_ms": 720.0,
+  "loss": 2.3404,
+  "steps": 19732,
+  "total_tokens": 20690501632
+ },
+ "server_export_manifest": {
+  "attempt": "full-14400-03",
+  "source": "i-REDACTED:/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/82-mega-fused/out/full/full-14400-03",
+  "transfer": "SSM gzip+base64 chunks, per-file SHA256 verified after reassembly",
+  "files": {
+   "core-driver.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "core-provenance.json": {
+    "bytes": 1515,
+    "sha256": "9f88fd09a628f8b0d76d2a3ed64920b9a6bcdf393ed288d99e3dd599e4ea67c6"
+   },
+   "core-status.json": {
+    "bytes": 101,
+    "sha256": "fca7a19d33a5f1d19964cd105cde081db99e463d9ea2ae4562b6df61c0fda81f"
+   },
+   "core.json": {
+    "bytes": 2003,
+    "sha256": "1be40f74c1eb6cf4e3afc1afeb0ad0ceb9e2b6c9cda49d2c20a3680e215c8654"
+   },
+   "core.log": {
+    "bytes": 80922,
+    "sha256": "b6f6b7f5dea1267fc0f02dc28dc0b9ed69a04de96bb5c497d88e154f28995fef"
+   },
+   "data-inventory.json": {
+    "bytes": 930268,
+    "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+   },
+   "data-verification.log": {
+    "bytes": 666,
+    "sha256": "447e2a84e7e6b01df118fac46ceb601efc3c039e5519c1a965901c36d4a0784e"
+   },
+   "eval-public.log": {
+    "bytes": 2315,
+    "sha256": "4f9235448c19681316f89db1ef0423e760dd47d6f7e32bafe411212eee56a822"
+   },
+   "executed-control.sh": {
+    "bytes": 7466,
+    "sha256": "8be461fd9897c01902e3c576f238f9885f1753623b2a8fcccc868170cf5ecb5a"
+   },
+   "preflight.log": {
+    "bytes": 3223,
+    "sha256": "56190b6de5424f221e29425ec43babc32147896304a4b9c5861670cdfead6806"
+   },
+   "status.json": {
+    "bytes": 101,
+    "sha256": "73756a4b92b5c27d710062e2c5253ff7d7a0c9b060e3c9bc04f52ba59533adb8"
+   },
+   "steps.log": {
+    "bytes": 107282,
+    "sha256": "4b991b9be08d3f4864a64f65158a537df22d0a3889b151168f2c27ac6fdd1180"
+   },
+   "train.log": {
+    "bytes": 882800,
+    "sha256": "67bd1280cde9f19d0bc45bfc329a4e326c4d8d3c671f45e3284b789d04441df9"
+   },
+   "training-finished.txt": {
+    "bytes": 21,
+    "sha256": "7e88c64fb98af114bd3ad00593fb64ee1ae245215a1f22e3375b44b9b8d1b4ba"
+   },
+   "training-started.txt": {
+    "bytes": 21,
+    "sha256": "41a5d28651b11e181ab348630961022ff3e59ce8696bdb10ffdf92b0f087c11a"
+   },
+   "final.pt": {
+    "bytes": 71921861024,
+    "location": "server only (retained): /home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/82-mega-fused/out/full/full-14400-03/final.pt",
+    "sha256": null
+   }
+  }
+ },
+ "prior_attempts": {
+  "full-14400-01": "launch-guards: /dev/neuron0 held by the collaborator-session checks; no training",
+  "full-14400-02": "launch-guards: same; no training"
+ }
+}

@@ -1,0 +1,66 @@
+{
+  "run_id": "12-fp8-wgrad",
+  "attempt_id": "probe-1800-repair-03",
+  "status": "failed",
+  "source_sha256": "7030692db22a29bc23cbfecf390aee22a2f296c3d11171329630bbbdff82bb3d",
+  "completed_optimizer_updates_observed": 0,
+  "training_start_notification_delivered": false,
+  "deadline_reassessment": {
+    "authorized_by": "Latest explicit user request to run the waiting FP8 experiment after previous deferral",
+    "hard_cutoff_utc": "2026-10-11T15:00:00Z",
+    "latest_launch_utc": "2026-10-11T12:30:00Z",
+    "total_reserved_minutes": 150,
+    "allocation_minutes": {
+      "startup_and_fixture": 25,
+      "training": 30,
+      "public_bpb": 10,
+      "core": 60,
+      "export": 15,
+      "ui_checks": 5,
+      "spare": 5
+    },
+    "basis": "Previous nativefixtures<=394s,scorerstypically<7mincombined,checkpointtransfersminutes. Conservative planning estimates, not guarantees. Full1800s/64rank/corpus/evaluators/numericalbounds unchanged."
+  },
+  "launched_at_utc": "2026-10-11T12:15:26.986840Z",
+  "launch_ssm_command_id": "18e80eee-ea4e-4124-87ef-45e55c57b4f2",
+  "latest_observation": {
+    "observed_at_utc": "2026-10-11T12:16:41.275147Z",
+    "ssm_command_id": "11ab756c-a36c-4bcf-90ba-9a1b81f52b3e",
+    "status": {
+      "phase": "training",
+      "exit_code": 1,
+      "finished_at_utc": "2026-10-11T12:16:13.194737+00:00"
+    },
+    "device_fixture": {
+      "status": "failed",
+      "started_at_utc": "2026-10-11T12:16:07.534086+00:00",
+      "shape_nch": [
+        16384,
+        1024,
+        3072
+      ],
+      "kernel_grid": 2,
+      "fixture_rank": 0,
+      "transport": "uint8 storage view, legacy FP8 consumer view",
+      "optimizer_updates": 0,
+      "timing_scope": "Before first optimizer boundary; existing startup cap and excess charging apply",
+      "limitations": "Rank-zero device fixture, not64-rank gradient/hash agreement, peak memory or speed evidence",
+      "cases": [],
+      "byte_mismatch": {
+        "count": 69905,
+        "pairs": [
+          {
+            "expected": 128,
+            "actual": 0,
+            "count": 69905
+          }
+        ],
+        "input_signbits_preserved": true
+      },
+      "error": "AssertionError('Legacy byte transport changed encoding')",
+      "wall_seconds": 3.14729773599538
+    },
+    "completed_optimizer_updates": 0
+  },
+  "local_handoff": "88files checksum/UI verified; HTTP/eight tunnels stopped; zero optimizer/checkpoint"
+}

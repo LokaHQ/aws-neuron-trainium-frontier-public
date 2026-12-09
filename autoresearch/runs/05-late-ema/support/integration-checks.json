@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "time_utc": "2026-10-10T22:18:47.445377+00:00",
+  "observations": [
+    {
+      "parent": "01-batch16",
+      "state_keys_preserved": true,
+      "averaged_checkpoint_logits_exact": true
+    },
+    {
+      "parent": "04-anvil2-decay",
+      "state_keys_preserved": true,
+      "averaged_checkpoint_logits_exact": true
+    }
+  ],
+  "checks": [
+    "Both possible parent integrations compile/import",
+    "CPU fixed tokenizer/checkpoint/causality/stateless adapter checks",
+    "Averaged selected groups checkpoint and reload exactly",
+    "Unselected parameters unchanged",
+    "Averaging metadata retained"
+  ],
+  "limitations": "CPU only, temporary unregistered sources. Parent selection and full run predeclaration still pending04handoff."
+}

@@ -1,0 +1,309 @@
+{
+  "control": {
+    "val_bpb": 0.8060545375968764,
+    "core": 0.20200894873286035
+  },
+  "probes": [
+    {
+      "attempt": "probe-1800-core-gemini3pro-step93-01",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-28T02:50:32.920927+00:00"
+      },
+      "updates": 2214,
+      "last_loss": [
+        "02210",
+        "2.4396"
+      ],
+      "val_bpb": 0.8055269302160907,
+      "core": 0.2132842954975671,
+      "d_bpb": -0.0005276073807857218,
+      "d_core": 0.011275346764706762,
+      "d_composite": -0.016842135203391107,
+      "d_composite_vs_random": -0.01769123950771623
+    },
+    {
+      "attempt": "probe-1800-core-gemini3pro-step93-until075-01",
+      "status": {
+        "phase": "launch-guards",
+        "exit_code": 3,
+        "finished_at_utc": "2026-10-28T04:39:24.265965+00:00"
+      },
+      "updates": 0,
+      "last_loss": null,
+      "val_bpb": null,
+      "core": null
+    },
+    {
+      "attempt": "probe-1800-core-gemini3pro-step93-until075-02",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-28T07:20:53.597399+00:00"
+      },
+      "updates": 2214,
+      "last_loss": [
+        "02210",
+        "2.5949"
+      ],
+      "val_bpb": 0.805336610773667,
+      "core": 0.20581379319692453,
+      "d_bpb": -0.0007179268232093694,
+      "d_core": 0.0038048444640641776,
+      "d_composite": -0.006212364821328679,
+      "d_composite_vs_random": -0.007061469125653802
+    },
+    {
+      "attempt": "probe-1800-core-gpt55-step105-01",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-28T01:42:10.666246+00:00"
+      },
+      "updates": 2220,
+      "last_loss": [
+        "02210",
+        "2.6049"
+      ],
+      "val_bpb": 0.8061583016022301,
+      "core": 0.212803437848679,
+      "d_bpb": 0.00010376400535372365,
+      "d_core": 0.01079448911581865,
+      "d_composite": -0.015527258462367221,
+      "d_composite_vs_random": -0.016376362766692344
+    },
+    {
+      "attempt": "probe-1800-core-gpt55-step105-seed43-01",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-28T05:32:40.397623+00:00"
+      },
+      "updates": 2213,
+      "last_loss": [
+        "02210",
+        "2.6430"
+      ],
+      "val_bpb": 0.8188960106179365,
+      "core": 0.1934821290756606,
+      "d_bpb": 0.01284147302106009,
+      "d_core": -0.008526819657199758,
+      "d_composite": 0.02492861863753431,
+      "d_composite_vs_random": 0.024079514333209186
+    },
+    {
+      "attempt": "probe-1800-core-opus47-step63-01",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-28T00:48:26.569249+00:00"
+      },
+      "updates": 2202,
+      "last_loss": [
+        "02200",
+        "2.4772"
+      ],
+      "val_bpb": 0.8103959298490994,
+      "core": 0.18839934757215346,
+      "d_bpb": 0.004341392252222964,
+      "d_core": -0.013609601160706891,
+      "d_composite": 0.023958822702170514,
+      "d_composite_vs_random": 0.02310971839784539
+    },
+    {
+      "attempt": "probe-1800-pos3-consensus-01",
+      "status": {
+        "phase": "launch-guards",
+        "exit_code": 3,
+        "finished_at_utc": "2026-10-28T04:39:29.404644+00:00"
+      },
+      "updates": 0,
+      "last_loss": null,
+      "val_bpb": null,
+      "core": null
+    },
+    {
+      "attempt": "probe-1800-pos3-consensus-02",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-28T08:14:36.826248+00:00"
+      },
+      "updates": 2213,
+      "last_loss": [
+        "02210",
+        "2.5220"
+      ],
+      "val_bpb": 0.805426241784643,
+      "core": 0.19448695281285103,
+      "d_bpb": -0.0006282958122334481,
+      "d_core": -0.007521995920009322,
+      "d_composite": 0.010275166692493697,
+      "d_composite_vs_random": 0.009426062388168573
+    },
+    {
+      "attempt": "probe-1800-relaid-bracketall-01",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-28T09:09:01.858178+00:00"
+      },
+      "updates": 2193,
+      "last_loss": [
+        "02190",
+        "2.3867"
+      ],
+      "val_bpb": 0.8076301834001197,
+      "core": 0.21347277127656578,
+      "d_bpb": 0.0015756458032433196,
+      "d_core": 0.011463822543705426,
+      "d_composite": -0.015054110103083202,
+      "d_composite_vs_random": -0.015903214407408328
+    },
+    {
+      "attempt": "probe-1800-relaid-bracketall-io-01",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-28T10:02:49.745729+00:00"
+      },
+      "updates": 2194,
+      "last_loss": [
+        "02190",
+        "2.4037"
+      ],
+      "val_bpb": 0.8072740758785706,
+      "core": 0.21585735835119707,
+      "d_bpb": 0.001219538281694188,
+      "d_core": 0.013848409618336721,
+      "d_composite": -0.01885560240225652,
+      "d_composite_vs_random": -0.01970470670658164
+    },
+    {
+      "attempt": "probe-1800-relaid-recall20x5-01",
+      "status": {
+        "phase": "training",
+        "exit_code": 1,
+        "finished_at_utc": "2026-10-28T11:34:09.615199+00:00"
+      },
+      "updates": 2198,
+      "last_loss": [
+        "02190",
+        "2.4958"
+      ],
+      "val_bpb": null,
+      "core": null
+    },
+    {
+      "attempt": "probe-1800-relaid-stack-bio-tmfix-01",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-28T12:30:09.098251+00:00"
+      },
+      "updates": 2208,
+      "last_loss": [
+        "02200",
+        "2.4176"
+      ],
+      "val_bpb": 0.8076393368938877,
+      "core": 0.22717430703068792,
+      "d_bpb": 0.0015847992970112745,
+      "d_core": 0.025165358297827567,
+      "d_composite": -0.03488307760853463,
+      "d_composite_vs_random": -0.03573218191285976
+    },
+    {
+      "attempt": "probe-1800-relaid-taskmix-01",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-28T10:58:48.204209+00:00"
+      },
+      "updates": 2221,
+      "last_loss": [
+        "02220",
+        "2.4624"
+      ],
+      "val_bpb": 0.8059095462555917,
+      "core": 0.19384952382041315,
+      "d_bpb": -0.0001449913412846504,
+      "d_core": -0.0081594249124472,
+      "d_composite": 0.011671651031937074,
+      "d_composite_vs_random": 0.010822546727611952
+    },
+    {
+      "attempt": "probe-1800-uniform-random-01",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-28T06:26:52.969090+00:00"
+      },
+      "updates": 2209,
+      "last_loss": [
+        "02200",
+        "2.4329"
+      ],
+      "val_bpb": 0.8049648324707872,
+      "core": 0.20068501596778818,
+      "d_bpb": -0.001089705126089191,
+      "d_core": -0.0013239327650721722,
+      "d_composite": 0.0008491043043251227,
+      "d_composite_vs_random": 0.0
+    },
+    {
+      "attempt": "probe-1800-valbpb-gemini3pro-step112-01",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-28T03:44:31.034474+00:00"
+      },
+      "updates": 2219,
+      "last_loss": [
+        "02210",
+        "2.5839"
+      ],
+      "val_bpb": 0.8042608189581051,
+      "core": 0.21078760558003665,
+      "d_bpb": -0.0017937186387713133,
+      "d_core": 0.008778656847176297,
+      "d_composite": -0.014467894916415269,
+      "d_composite_vs_random": -0.01531699922074039
+    },
+    {
+      "attempt": "probe-1800-valbpb-gpt55-step149-01",
+      "status": {
+        "phase": "training",
+        "exit_code": 1,
+        "finished_at_utc": "2026-10-28T01:56:27.184382+00:00"
+      },
+      "updates": 569,
+      "last_loss": [
+        "00560",
+        "3.0717"
+      ],
+      "val_bpb": null,
+      "core": null
+    },
+    {
+      "attempt": "probe-1800-valbpb-opus47-step93-01",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-28T04:38:30.971676+00:00"
+      },
+      "updates": 2217,
+      "last_loss": [
+        "02210",
+        "2.5880"
+      ],
+      "val_bpb": 0.8057201055485699,
+      "core": 0.2086883808919706,
+      "d_bpb": -0.00033443204830652107,
+      "d_core": 0.006679432159110238,
+      "d_composite": -0.009998597355065994,
+      "d_composite_vs_random": -0.010847701659391116
+    }
+  ]
+}

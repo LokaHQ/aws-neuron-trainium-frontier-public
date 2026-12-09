@@ -1,0 +1,51 @@
+{
+  "idea_number": 2,
+  "state": "draft-not-integrated-not-launched",
+  "next_run_prefix": "05",
+  "parent_policy": "Select parent only after04 both scorers and checksum/UI handoff; retain01 unless04 passes both declared directions.",
+  "mechanism": "Shard-local FP32 EMA for token embedding and output head during final10% of charged time; half-life2% of budget; sample every10 optimizer updates plus final sample; blend65% EMA/35% final iterate. No norm restoration in this experiment.",
+  "source": {
+    "url": "https://github.com/KellerJordan/modded-nanogpt/pull/360/files",
+    "commit": "4f5270e5753b432a10d012bef3b2c4ca2d933707",
+    "file_sha256": "c6da246b1d87a525c0130f212d40e9a32e7eba01738e97686011d0854dd6945a",
+    "lines": "3250-3343 in pinned train_gpt.py",
+    "adaptation": "Upstream298-update tail and65% blend for embed/lm_head inspire a wall-time fractional window. This first test omits matrix/value-embedding ships and norm restoration."
+  },
+  "tier_seconds": 1800,
+  "horizons": {
+    "1800": {
+      "start_seconds": 1620,
+      "half_life_seconds": 36
+    },
+    "14400": {
+      "start_seconds": 12960,
+      "half_life_seconds": 288
+    }
+  },
+  "intended_groups": [
+    "transformer.wte.weight",
+    "lm_head.weight"
+  ],
+  "memory_estimate": {
+    "extra_fp32_ema_bytes_per_rank": 4194304,
+    "basis": "Two32768x1024 matrices, row-sharded across64 ranks; no measured peak-memory claim.",
+    "final_collective": "One all-gather per selected tensor after final blend, charged before checkpoint."
+  },
+  "pending_before_launch": [
+    "Select parent only after04 both evaluations and full local/UI handoff",
+    "Create05canonical run, pin train/inference/support and predeclare actual matched criterion/falsifier/cost",
+    "Full6500-shard verification, no active accelerator job and new deadline feasibility",
+    "Device collective/EMA compilation, peak memory and real runtime costs remain unmeasured"
+  ],
+  "quality_policy": "Strict BPB improvement and no CORE decline relative to selected matched1800s parent; probe provisional only, no short-run KEEP.",
+  "draft_sha256": "1678ee40e37da949a3c164e4b2fb80ce3c1fbef7fd510e6983baa6a2cabcfb33",
+  "preparation_checks": [
+    "Analytic CPU half-life/cadence/forced final sample",
+    "Real two-rank Gloo final gather and exact replica agreement",
+    "Rendered source against both possible parents",
+    "Averaged tiny checkpoint round trip and exact CPU logits",
+    "Official CPU causality/stateless adapter checks"
+  ],
+  "compilation_policy": "Mutable tensor EMA rate avoids a distinct scalar specialization each tick. prime() runs same averaging/blend/gather shapes once after the first real optimizer step, before synchronization/record_step_boundary; exact-copy gathers preserve live weights. No extra optimizer step or hidden eval warmup.",
+  "finalization_policy": "Final forced sample,65% blend and gathers before checkpoint and inside charged clock. Rendered candidate explicitly reserves15seconds for finalization/checkpoint versus parent5seconds; record this conservative10second cost, actual updates/tokens and total charge. No work-equivalent throughput claim."
+}

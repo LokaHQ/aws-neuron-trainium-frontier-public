@@ -1,0 +1,14 @@
+{
+  "Comment": "Read submission diagnostics and stop owned source HTTP service",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-31T16:53:27.654Z",
+  "ExecutionElapsedTime": "PT0.051S",
+  "ExecutionEndDateTime": "2026-10-31T16:53:27.654Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "PROBE STATUS {\n  \"phase\": \"complete\",\n  \"exit_code\": 0,\n  \"finished_at_utc\": \"2026-10-31T14:11:34.313029+00:00\"\n}\n\nPROBE BPB \tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 72622228\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 1777\n\tMinor (reclaiming a frame) page faults: 9052071\n\tVoluntary context switches: 4730644\n\tInvoluntary context switches: 1673812\n\tSwaps: 0\n\tFile system inputs: 19442328\n\tFile system outputs: 2624\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\nmodel_config={'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 22, 'n_head': 12, 'n_embd': 1536, 'use_bigram_hash': False, 'bigram_vocab_size': 3072, 'bigram_dim': 128, 'xsa_last_n': 3, 'use_smear': True, 'use_value_residual': False, 'use_ortho_init': True, 'value_embeds': 3, 'ngram_tables': 2, 'hostmem_heads': 8, 'hostmem_rows': 134217728, 'hostmem_dim': 64, 'hostmem_prime': 134217689, 'hostmem_spec': ((92974685983805, 85890050391949), (92974685983805, 85890050391949), (92974685983805, 85890050391949, 93426256372373, 128906964812555), (92974685983805, 85890050391949, 93426256372373, 128906964812555), (92974685983805, 85890050391949, 93426256372373), (92974685983805, 85890050391949, 93426256372373), (92974685983805, 85890050391949, 93426256372373), (103737437327361, 64229073226101, 110484520381837, 134361780275103, 100798464036179, 130767780452491, 56300055150827, 101601621165517, 29283692971299, 131717922160329)), 'engram_gate': True, 'skip_weights': True, 'norm_scales': False, 'engram_on_h': True, 'engram_query_x': False, 'count_orders': (), 'count_slots': (), 'count_chunk_bits': 0, 'count_seed': 0, 'count_keep': (), 'count_min': (), 'count_prune': False, 'count_gate': False, 'hostmem_canon': True, 'om_orders': (), 'om_rows': (), 'om_primes': (), 'om_seed': 0, 'om_code_seed': 0, 'doc_mask': False, 'hostmem_hash': 'xor', 'hostmem_primes': (134217689, 134217649, 134217617, 134217613, 134217593, 134217541, 134217529, 134217509), 'hostmem_span': (0, 0, 0, 0, 0, 0, 0, 2), 'hostmem_span_cap': 8, 'hostmem_canon_full': True, 'ngram_orders': (6, 8, 12, 16, 24), 'ngram_buckets': 16760832, 'ngram_topm': 2, 'hostmem_table_fp8': True, 'hostmem_fp8_exp': 0}\n(ngram1) non-parameter bytes 1,072,956,032 + 262,144 overhead allowance of 1,073,741,824\nOwned source HTTP service stopped\n",
+  "StandardErrorContent": ""
+}

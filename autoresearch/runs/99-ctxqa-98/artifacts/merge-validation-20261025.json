@@ -1,0 +1,22 @@
+{
+  "checked_at_utc": "2026-10-24T23:52:54.480308+00:00",
+  "purpose": "Save outstanding research work and submission mapping before merging to main",
+  "submission_id": "sub-ef827431",
+  "submission_status": "EXECUTING at last portal observation 2026-10-24T23:42:33.767Z",
+  "checks": {
+    "make_lint": "PASS",
+    "make_check": "PASS",
+    "make_autoresearch_check": "PASS (98 runs; active source hashes, ledger/report structure, baseline static and CPU inference contract)",
+    "research_ui_build": "PASS (TypeScript and Vite; existing large-chunk warning)",
+    "run_cpu_checks": "PASS: run90 check_90/check_hostmem90; run93 check_93/check_rowopt93; run94 check_94/check_count94; run95 check_95/check_count95; run96 check_96/check_bestfit96/check_docmask96; run98 check_98",
+    "run99_prior_checks": "PASS in submission chat: check_98, check_ctxqa99, disposable checkpoint/fp32/causality/worker contract; unchanged source",
+    "rendered_ui": "PASS: run99 drawer displays sub-ef827431, EXECUTING, pending scores, source and evidence links",
+    "credential_pattern_scan": "PASS: changed/new text files and submission ZIP contents; no credential patterns detected"
+  },
+  "limitations": "CPU checks are not new device evidence. Native host extension unavailable locally; torch fallback used. Missing checkpoints and scorer exports remain documented per run. No device work launched.",
+  "excluded_from_commit": [
+    "autoresearch/graph/layout.json (existing unrelated user edits, explicitly protected by repository rules)",
+    ".claude/worktrees/ (separate managed checkout and Git history)",
+    "ignored checkpoints, logs, runtime outputs, dependency caches and frontend build output"
+  ]
+}

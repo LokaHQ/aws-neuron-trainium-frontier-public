@@ -1,0 +1,340 @@
+{
+  "run_id": "36-anvil-margin",
+  "attempt_id": "probe-1800-01",
+  "stage": "probe",
+  "instance_id": "i-REDACTED",
+  "server_checkout": "/home/ubuntu/aws-neuron-trainium-frontier",
+  "server_commit": "9888fe942415d7ee88a376c1489ed9f279bb17d7",
+  "exported_at_utc": "2026-10-13T00:45:04.832143+00:00",
+  "archive": {
+    "name": "probe-1800-01.tar.gz",
+    "bytes": 1501540080,
+    "sha256": "b21ae8527083ca5a0896a7b4876a575751bd7839de3c8f91658ee97460b006bf"
+  },
+  "verified_at_utc": "2026-10-13T00:45:35.946190+00:00",
+  "transport": "Eight same-host loopback HTTP streams (127.0.0.1:16906-16913) served by the existing ssm_transfer_server.py on the instance itself; no SSM port-forwarding sessions were needed because this session runs on the server and the receiving checkout is the server checkout.",
+  "local_run_path": "autoresearch/runs/36-anvil-margin",
+  "files": [
+    {
+      "path": "autoresearch/core-bundle.json",
+      "bytes": 828,
+      "sha256": "7db9bb10f0ff53f7da65ecb577b5633a732f2ecea8320460c75973ac4baf849c",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/server-records/autoresearch/core-bundle.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/artifacts/experiment-plan.json",
+      "bytes": 7516,
+      "sha256": "bbafcf1526ae902ea148430ed0ede7380869ef9ff90fc547b1ee6dd62911016e",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/server-records/autoresearch/runs/36-anvil-margin/artifacts/experiment-plan.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/artifacts/local-checks.json",
+      "bytes": 976,
+      "sha256": "62ffe2a81f516239c9042cb6cf716015f975301362fd64639c9c8dee512dbf4a",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/server-records/autoresearch/runs/36-anvil-margin/artifacts/local-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/server-records/autoresearch/runs/36-anvil-margin/inference.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/metrics.json",
+      "bytes": 206,
+      "sha256": "e91538d1bdda9192a1523b783abb6297759307f83ea25263d882249273d0cbb4",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/server-records/autoresearch/runs/36-anvil-margin/metrics.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/core-driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/core-driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/core-provenance.json",
+      "bytes": 1517,
+      "sha256": "3119b555964f14cb507a39c9a4ae4e6093fe66461f2a81aef02f02bc16d06436",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/core-provenance.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/core-status.json",
+      "bytes": 101,
+      "sha256": "34de05eae4cbd3d5c09da81489eaf6f2d79bd46413b0733f237aee2f7837d28d",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/core-status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/core.json",
+      "bytes": 2055,
+      "sha256": "dca39c40c2b2612263cb8fb1eb2fdf4a9fe51f86e7dd15b5fa6c0a56db190196",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/core.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/core.log",
+      "bytes": 80456,
+      "sha256": "2311a2b0289244eab02e33ac141443b1359572cd167f646edff9159a7ed8d75a",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/core.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "2d5abaa3dde638faaa4969c0d06c40927e97fa2d6ae93f9d0de8f1d5ed9c1463",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/eval-public.log",
+      "bytes": 2256,
+      "sha256": "c8ab0b1becf10952ae5eff660413977d5c9d8c5218e03a9862f9e4626b15e662",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/eval-public.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/executed-control.sh",
+      "bytes": 4978,
+      "sha256": "8e3677ff2d1da45e790df03e8d1642f0e6317e251ae9303b0065119388bc1d56",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/final.pt",
+      "bytes": 1610637772,
+      "sha256": "d1729abc6106835b9c197d5b3bf48b517bc54586b1a2a18fffc046f75583d0b6",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/final.pt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/preflight.log",
+      "bytes": 5128,
+      "sha256": "bc0d831fa3a89bba999dfd91fbb3b74d0872e1141e96c2c593826812e9cddd0c",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/runtime-deps/tiktoken/__init__.py",
+      "bytes": 346,
+      "sha256": "3feb6a819185a05dc4112d0a826f16c92079eda97dd54b0982fb196ffce06f11",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/runtime-deps/tiktoken/__init__.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/runtime-deps/tiktoken/_educational.py",
+      "bytes": 8229,
+      "sha256": "4d414ea7c43dd568eb4ef18a842344cab86dbdaf365257a75df84fcbdcd2ed54",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/runtime-deps/tiktoken/_educational.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 3442848,
+      "sha256": "5f34748b2afcbb453d39a57ed12a53873f3ba4bfe4737f549456bcbdbcafb3fc",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/runtime-deps/tiktoken/core.py",
+      "bytes": 17601,
+      "sha256": "3c136f06b05992855dc329216dfa1fa5b6718cccd3d79f658262de8f871f45f0",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/runtime-deps/tiktoken/core.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/runtime-deps/tiktoken/load.py",
+      "bytes": 5887,
+      "sha256": "43c3cfb29dc48a74e70e0c85bb01cfd96a3de069a98de8778ccab7f72a2836cc",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/runtime-deps/tiktoken/load.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/runtime-deps/tiktoken/model.py",
+      "bytes": 4061,
+      "sha256": "779ee48b1b24b08bfa5444a77558ef9860518fc2eb485180c14095e7166dc519",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/runtime-deps/tiktoken/model.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/runtime-deps/tiktoken/py.typed",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/runtime-deps/tiktoken/py.typed",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/runtime-deps/tiktoken/registry.py",
+      "bytes": 3256,
+      "sha256": "edf92d65b27529c9bcb15c968047c8cbe6717d4bdc5eea4b50d5ca3df486c105",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/runtime-deps/tiktoken/registry.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "bytes": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "bytes": 6669,
+      "sha256": "d7f56e95481c32409b7159ed5e12b15176b82d36b680d17bd66c1350d6b59364",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "bytes": 1577,
+      "sha256": "aa52f6faae4417fa93a76040d1aa37613dc790cec8e63ebdacb478d3ef0ae4c5",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "bytes": 113,
+      "sha256": "a1480a2dc12a7f86f750de7133b0492aeecb253448c1098ffde146e52cc119a4",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "bytes": 1078,
+      "sha256": "418cb499b436128d653d79941333a5437b7be2ea9213dcc2f04d15d5d2c51d86",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "bytes": 22,
+      "sha256": "e781b931c7909ee0fb117be9ee3cc6c430daa40d623b0b21efb8e108df562a47",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/runtime-deps/tiktoken_ext/openai_public.py",
+      "bytes": 5613,
+      "sha256": "954392738e60d0fb6dca1dad80872efc47c8e2733babecbbf0a23970ed66c2cb",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/runtime-deps/tiktoken_ext/openai_public.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/status.json",
+      "bytes": 101,
+      "sha256": "a0baa78615fa10fe95ffb8b7f40eb3e5369877ee2eff456c31c50144bd24d122",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/steps.log",
+      "bytes": 24785,
+      "sha256": "813cc92c989c73ab4c9387de255fd2b2f5c55f235cf32ef16a9f6f09ca4dda4e",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/train.log",
+      "bytes": 145046,
+      "sha256": "19896d6180c64c5a5a57e72391bde94fcd3b26e08ba02ae3eabdc2f73c056d84",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "1d70ee8f3a32d8a0626a357f389cc77f3e8638ce5da6fadbe1bbde93091b43f2",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/training-finished.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "85d169e6765ec9981038b856a040e415bc329284715832365f5721eaba549b73",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/report.md",
+      "bytes": 2054,
+      "sha256": "9ab31574fbac037e48ded6846ff1b87caaaf5bf90a58b153bfacb03cb97850cf",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/server-records/autoresearch/runs/36-anvil-margin/report.md",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/support/check_candidate.py",
+      "bytes": 6310,
+      "sha256": "e579b57ca732479ca8aa50a5c5a94e770ea4b8bbb509061bf22588fcb0af72f5",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/server-records/autoresearch/runs/36-anvil-margin/support/check_candidate.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/support/evaluate_core.sh",
+      "bytes": 3464,
+      "sha256": "5de09be2b2cc5959a1e3b80b2d2826e75b090c407a02f26673a5c6fbfe62bd09",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/server-records/autoresearch/runs/36-anvil-margin/support/evaluate_core.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/support/plot_training.py",
+      "bytes": 4953,
+      "sha256": "5b9ca3be77f02284e71afa79aed6f080a245536f2564e1cda9b0bc628ca71dc2",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/server-records/autoresearch/runs/36-anvil-margin/support/plot_training.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/support/run_control.sh",
+      "bytes": 4978,
+      "sha256": "8e3677ff2d1da45e790df03e8d1642f0e6317e251ae9303b0065119388bc1d56",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/server-records/autoresearch/runs/36-anvil-margin/support/run_control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/support/verify_corpus.py",
+      "bytes": 2618,
+      "sha256": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/server-records/autoresearch/runs/36-anvil-margin/support/verify_corpus.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/36-anvil-margin/train.py",
+      "bytes": 414840,
+      "sha256": "40afeff3d96c9fd3dd14b75e138bcf0834122269090b96fa043e9351224e3c78",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/server-records/autoresearch/runs/36-anvil-margin/train.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs.jsonl",
+      "bytes": 196058,
+      "sha256": "60f81e3de9037a37a7064391b5b0875122381729c62e2d529d088b095a8fae6e",
+      "local_path": "autoresearch/runs/36-anvil-margin/out/probe/probe-1800-01/server-records/autoresearch/runs.jsonl",
+      "verified": true
+    }
+  ],
+  "server_copies_retained": true,
+  "ui_verification": "pending",
+  "reconciliation": "Divergent report/config/derived metrics and server ledger preserved in per-attempt server-records; local canonical records are updated from verified outputs.",
+  "receiving_checkout": "/home/ubuntu/aws-neuron-trainium-frontier (server checkout; out/ symlinks to /mnt/frontier-data/frontier-attempts)",
+  "off_server_copy": "pending: no laptop checkout reachable from this session; export retained at /mnt/frontier-data/frontier-exports/36-anvil-margin-probe-1800-01-handoff-01 for a later SSM receive",
+  "export_directory": "/mnt/frontier-data/frontier-exports/36-anvil-margin-probe-1800-01-handoff-01"
+}

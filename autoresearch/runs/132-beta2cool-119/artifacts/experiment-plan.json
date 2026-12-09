@@ -1,0 +1,50 @@
+{
+  "run": "132-beta2cool-119",
+  "declared_at_utc": "2026-10-29T14:30:00Z",
+  "authority": "the collaborator, 2026-10-29: 'OK, plan everything, even the ideas that might seem very strange ... Every idea is worth to try if we have time, and, of course, results should also guide us.' (reports/Experiment plan to Nov 4.md, item A7; numbers 131-136 claimed in the coordination file at 14:12:55Z)",
+  "mechanism": "Raise the AdamW second-moment decay beta2 during the LR cooldown only. Dremov et al. 2025 (https://arxiv.org/pdf/2508.01483), on cooldown shapes and optimizer settings, report consistent gains from a larger beta2 in the cooldown: as the LR anneals, a longer second-moment average gives a less noisy per-coordinate step size. Our AdamW groups use beta2 0.995 (embedding, value embeddings), 0.96 (lm_head) and 0.95 (scalar and aux groups). R132_COOL_BETA2=0.99 sets beta2 = max(own, 0.99) while the agreed progress is past the cooldown entry (progress > 1 - COOLDOWN_FRACTION = 0.5, lr_multiplier's own test), so the head and the scalar/aux groups go to 0.99 and the 0.995 groups are unchanged (never lowered). Not touched: the Anvil/Muon matrices and the hashed host-memory rows (their own row Adam). Bias correction keeps 1 - beta2**t with the beta2 in force and the global step (1 - 0.99**1000 = 0.99996, so no jump in step size). On the packed optimizer beta2 enters the table and small-group AdamW graphs as an fp32 device tensor written once at the boundary: no mid-run recompile; the graphs compile at the first update, inside the startup allowance.",
+  "parent": {
+    "run": "119-autodata-103",
+    "source": "/mnt/frontier-data/autodata-analysis/taskmix/train_v14.py",
+    "train_py_sha256_prefix": "f0bf1ecf",
+    "configuration": "maxcore02 (package_119.MAXCORE02_ENV), the configuration of 119 probe-1800-relaid-maxcore02-01",
+    "inference_py": "run 119's (run 103's), unchanged"
+  },
+  "source": {
+    "train_py_sha256": "8eec2b3accb9c23e08a4613af145a75bd917ff2d4fcf87198ae38f99f844e28b",
+    "generator": "support/port132.py (8 anchored edits)"
+  },
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "local_checks": "support/check_132.py passed (artifacts/local-checks.json)",
+  "topology": "64 ranks, LNC2, device batch 16, 1,048,576-token updates, seed 42, prepare's reader, all 6,500 permitted shards verified",
+  "attempts": [
+    {
+      "label": "beta2cool099",
+      "attempt": "probe-1800-beta2cool099-01",
+      "env": "R132_COOL_BETA2=0.99 + maxcore02 switches"
+    }
+  ],
+  "budget": "1800 s, then both pinned scorers (support/run_probe.sh beta2cool099 0.99)",
+  "control": {
+    "attempt": "119-autodata-103 probe-1800-relaid-maxcore02-01",
+    "updates": 2091,
+    "val_bpb": 0.811920316087242,
+    "core": 0.22461114086336026,
+    "loss_at": {"10": 7.9773, "100": 3.8909, "300": 3.1464, "500": 2.9964, "1000": 2.7017}
+  },
+  "noise": "probe CORE SD ~0.0034 (pooled); probe BPB between equivalent runs within ~0.0003. Before the cooldown (about update 1,045) the probe should track the control's losses closely: the only pre-cooldown difference is that beta2 enters as a runtime tensor rather than a compile-time constant (bitwise equal on CPU).",
+  "numerical_bounds": "unchanged from run 119/103; any non-finite loss stops the run",
+  "decision_criterion": {
+    "pass": "val BPB <= control - 0.0008 (<= 0.811120) at a similar update count AND CORE not below control - 0.010 (>= 0.2146); probe CORE can only veto",
+    "next": "a pass: propose B3 (beta2 0.99 in the cooldown at four hours) to the collaborator",
+    "fail": "close A7"
+  },
+  "compliance": {
+    "large_tensors": "unchanged from run 119/103: the hashed memory tables start at zero and change only through gradients of the model's own loss; the change is an optimizer hyperparameter of the AdamW groups",
+    "remaining_checkpoint_bytes": "unchanged from run 103 (optimizer state is not saved)",
+    "fitted_values": "none",
+    "hyperparameters": "beta2 0.99 from the literature (Dremov et al. 2025) and plan item A7",
+    "training_text": "prepare's reader over shards 00000-06499 with maxcore02's re-laid layouts of the same text, as 119 probe-1800-relaid-maxcore02-01"
+  },
+  "cost": "about 1 device-hour (1800 s training, public BPB, CORE)"
+}

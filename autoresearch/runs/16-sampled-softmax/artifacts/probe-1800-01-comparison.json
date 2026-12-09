@@ -1,0 +1,118 @@
+{
+  "candidate": "18-sampled-softmax/probe-1800-01",
+  "control": "06-norm-restore/probe-1800-01",
+  "quality": {
+    "val_bpb": {
+      "parent": 0.8412059308205347,
+      "candidate": 0.8401701214657513,
+      "delta": -0.0010358093547834235
+    },
+    "core": {
+      "parent": 0.18274235237076927,
+      "candidate": 0.1786992726982997,
+      "delta": -0.004043079672469585
+    }
+  },
+  "criterion": "strict BPB < 0.8412059308205347 AND CORE >= 0.18274235237076927",
+  "criterion_passed": false,
+  "failed_direction": "core",
+  "selected_provisional_parent": "06-norm-restore",
+  "decision": "pending",
+  "full_validation_required": true,
+  "charged_tokens_per_second_parent": 4055535.7059614523,
+  "charged_tokens_per_second_candidate": 4308162.151501569,
+  "throughput_relative_change": 0.06229175720701141,
+  "optimizer_updates": 7338,
+  "optimizer_updates_parent": 6908,
+  "global_tokens_including_startup": 7694450688,
+  "sampled_softmax_execution": {
+    "switch_step": 3924,
+    "switch_charged_progress": 0.5001,
+    "sampled_steps": 3924,
+    "full_steps_rank0": 3414,
+    "fallback_steps_all_ranks_max": 0,
+    "max_distinct_targets_all_ranks": 5053,
+    "post_switch_recompile_spike": false
+  },
+  "step_time_ms_median_sampled_every_10": {
+    "candidate_sampled_phase": 230.0,
+    "parent_first_half": 260.0,
+    "candidate_full_phase": 260.0,
+    "parent_second_half": 260.0,
+    "basis": "Trainer dt rounded to 0.01s, logged every 10 steps after step 5; halves split at the switch (candidate) or 900s charged remaining (parent)"
+  },
+  "matched_charged_time_ema_loss": {
+    "windows": [
+      {
+        "remaining_window_s": [
+          800,
+          820
+        ],
+        "candidate_mean_ema": 2.8716142857142857,
+        "parent_mean_ema": 2.9180625
+      },
+      {
+        "remaining_window_s": [
+          450,
+          480
+        ],
+        "candidate_mean_ema": 2.7815166666666666,
+        "parent_mean_ema": 2.798990909090909
+      },
+      {
+        "remaining_window_s": [
+          150,
+          180
+        ],
+        "candidate_mean_ema": 2.7583272727272727,
+        "parent_mean_ema": 2.7741818181818183
+      },
+      {
+        "remaining_window_s": [
+          0,
+          30
+        ],
+        "candidate_mean_ema": 2.70708,
+        "parent_mean_ema": 2.75168
+      }
+    ],
+    "note": "Rank-0 bias-corrected EMA of training loss on different data positions; candidate values before the switch are the sampled CE and are not comparable"
+  },
+  "device_fixture_status": "passed",
+  "device_fixture": {
+    "checks": {
+      "distinct_targets": 4153,
+      "loss_device": 10.184929847717285,
+      "loss_reference": 10.18496603887429,
+      "loss_abs": 3.619115700459474e-05,
+      "dx_rel_l2": 0.002002043752602723,
+      "dw_rel_l2": 0.0019875698735948616,
+      "dw_outside_max_abs": 0.0,
+      "all_finite": true
+    },
+    "bounds": {
+      "loss_abs": 0.01,
+      "dx_rel_l2": 0.05,
+      "dw_rel_l2": 0.05,
+      "dw_outside_candidates": "exact zero"
+    },
+    "seconds": 15.701280232999125
+  },
+  "checkpoint_weights_finite": true,
+  "checkpoint_tensors_checked": 43,
+  "checkpoint_sha256": "b9366870b46ed3330f2e8b64d79d577536121686a08216152f072ea4c3a04128",
+  "limitations": [
+    "Single seed42 1800s probe; no full-horizon extrapolation or normalized joint score",
+    "Candidate's own predeclared 8192/first-half schedule and gate bounds; not the upstream ramp or any other prepared sampled-softmax plan",
+    "Rank-zero native gate only; no 64-rank gradient/hash or peak-memory evidence",
+    "Training-loss comparisons use different data positions; trusted BPB/CORE are the only quality evidence"
+  ],
+  "checkpoint_elements_checked": 195036182,
+  "checkpoint_meta": {
+    "step": 7338,
+    "total_train_tokens": 7694450688,
+    "budget_elapsed_before_save": 1784.7783933150058,
+    "world_size": 64,
+    "late_ema_samples": 65
+  }
+}

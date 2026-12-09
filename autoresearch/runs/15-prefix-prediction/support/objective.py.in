@@ -1,0 +1,44 @@
+class _PrefixSoftcapCE(torch.autograd.Function):
+    """Mean primary CE plus masked prefix CE, with one shared normalizer."""
+
+    @staticmethod
+    def forward(ctx, logits, targets, auxiliary, auxiliary_valid, weight):
+        loss_rows, lse = softcap_prefix_ce_fwd(
+            logits, targets, auxiliary, auxiliary_valid, weight, LOGIT_SOFTCAP, mode="tanh")
+        # Runtime schedule tensor is updated in place only at the next boundary;
+        # saved copy avoids silently changing the current backward's coefficient.
+        ctx.save_for_backward(logits, targets, auxiliary, auxiliary_valid, weight.clone(), lse)
+        return loss_rows.mean()
+
+    @staticmethod
+    def backward(ctx, gout):
+        logits, targets, auxiliary, auxiliary_valid, weight, lse = ctx.saved_tensors
+        gscale = (gout.float() / logits.shape[0]).reshape(1)
+        gradient = softcap_prefix_ce_bwd[2](
+            logits, targets, auxiliary, auxiliary_valid, weight, lse, gscale, LOGIT_SOFTCAP)
+        return gradient, None, None, None, None
+
+
+def prefix_objective(logits, targets, prefix_table, weight, native=False):
+    """Apply the selected training-only loss to raw parent BF16 head logits."""
+    if not native:
+        capped = LOGIT_SOFTCAP * torch.tanh(logits.float() / LOGIT_SOFTCAP)
+        return prefix_objective_eager(capped, targets, prefix_table, weight)
+    target = targets.to(torch.int32).reshape(-1)
+    auxiliary = prefix_table[target.long()].to(torch.int32).contiguous()
+    valid = (auxiliary >= 0).to(torch.float32).contiguous()
+    auxiliary = auxiliary.clamp_min(0).contiguous()
+    return _PrefixSoftcapCE.apply(logits, target, auxiliary, valid, weight)
+
+
+def prefix_objective_eager(capped_logits, targets, prefix_table, weight):
+    """Use parent-mean normalization and ignore only absent auxiliary targets."""
+    targets = targets.long().reshape(-1)
+    log_prob = F.log_softmax(capped_logits.reshape(-1, capped_logits.shape[-1]), dim=-1)
+    primary = F.nll_loss(log_prob, targets, reduction="none", ignore_index=-1)
+    auxiliary = prefix_table[targets.clamp_min(0)].long()
+    auxiliary = torch.where(targets >= 0, auxiliary, torch.full_like(auxiliary, -1))
+    aux_loss = F.nll_loss(log_prob, auxiliary, reduction="none", ignore_index=-1)
+    # Training targets are all valid in the unmodified loader; retain the eager
+    # parent's ignore_index normalization for disposable CPU fixtures as well.
+    return (primary + weight.reshape(()) * aux_loss).sum() / (targets >= 0).sum().clamp_min(1)

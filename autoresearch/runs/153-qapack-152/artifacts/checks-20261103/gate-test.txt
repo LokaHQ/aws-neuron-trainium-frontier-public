@@ -1,0 +1,10 @@
+package size 898298 B <= 1 MiB                             PASS
+stream package == source+env (1,200 batches)               PASS
+mutated-container tests kept (review: LIVE_POISON150 and (not _LIVE150['poisoned']);LOSS_NB150 and device.type == 'neuron' and (last_loss.dtype == torch.float32) and (last_loss.numel() == 1);SPDB_WSUM and v1 is not None and (v2 is not None) and (nparts in (1, 2, 4)) and v1.is_contiguous() and v2.is_contiguous() and (v1.dtype == torch.float32) and (v2.dtype == torch.float32);T < order or keys_sorted.numel() == 0;_r151_capped('mixedqa', len(doc)) if R151_PHASED else cap is not None and st['chars'].get('mixedqa', 0) + len(doc) > cap * st['kept_chars'];_r151_capped(base, len(doc)) if R151_PHASED else cap is not None and st['chars'].get(base, 0) + len(doc) > cap * st['kept_chars'];acc is None;cur and size + n + 4 > INTACT_BUDGET - 8;heads and len(head) + len(heads[0][1]) <= INTACT_BUDGET;isinstance(count, torch.Tensor);keep.size == 0 and (not (SELECT_BRACKET_ALL or TASKMIX));layout;len(ids) <= INTACT_BUDGET;len(items) == CAUSAL_PER_DOC;len(parts) == 1;len(parts) == 2;len(pending) >= tokenizer_batch_size;len(pieces) < BESTFIT_BUFFER;len(stream) < need;len(tiles) == 1;not live.any();not stack or BRACKET_OPEN[stack.pop()] != ch;rank == 0 and rows % RELAID_LOG_EVERY == 0;req[i] and kb * _FA_P < Ws[i];st['added'] % 256 == 0 and len(st['scores']) >= LEXSEL_MIN;) FAIL
+device package run: all phases complete, rc 0              FAIL
+no device allocation failure after update 10               PASS
+HBM reserved peak 21.973 GiB <= 21.98 (sub-411229e3 level) PASS
+device run used this inference.py                          PASS
+device run train.py differs from package (6 lines)         FAIL
+GATE FAIL
+rc=1

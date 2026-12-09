@@ -1,0 +1,16 @@
+f5rm rc=0
+f5r rc=1
+LOSSES+HMSTATE EQUAL
+6
+hostmem: 16 hashed heads x [8192, 64] (8,388,608 parameters), orders [2, 2, 4, 4, 3, 3, 3, 10, 5, 5, 2, 2, 3, 3, 3, 3], 0 count heads (orders [], 0 slots), lr 0.162380 x lrm, 2 steps stale, in /dev/shm/frontier-f5rm-f5rm/shm/hostmem-515831-akfqxpgl
+(153) save probe: 8.00 GiB written + fsynced in 2.9 s = 2.957 GB/s into /dev/shm/frontier-f5rm-f5rm/run; checkpoint estimate 2.2 GB -> write estimate 1 s; stop reserve 396 s -> 396 s
+(f5rm) stop reserve 796 s (incl. 400 s end margin, rank 0's value on every rank); planned stop progress 0.7346; late EMA start 0.6546; n-gram build at 0.5346; n-gram fit start 0.6546 (floors 0.5)
+hbm1 mem update 0 rank 0: unavailable (AttributeError("module 'torch' has no attribute 'neuron'"))
+hbm1 mem update 1 rank 0: unavailable (AttributeError("module 'torch' has no attribute 'neuron'"))
+hbm1 mem update 10 rank 0: unavailable (AttributeError("module 'torch' has no attribute 'neuron'"))
+(f5rm) EMA FALLBACK rank 0: no tail EMA samples; the live weights are used unaveraged
+checkpoint_path:    /dev/shm/frontier-f5rm-f5rm/run/final.pt
+Traceback (most recent call last):
+    raise RuntimeError('No tail EMA samples; refuse an unaveraged result')
+RuntimeError: No tail EMA samples; refuse an unaveraged result
+ALLDONE

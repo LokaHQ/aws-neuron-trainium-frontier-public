@@ -1,0 +1,47 @@
+--- f5r/train.py
++++ f5rm/train.py
+@@ -12960,8 +12960,8 @@
+     @torch.no_grad()
+     def blended_shards(self):
+         if self.samples == 0:
+-            pass
+-            raise RuntimeError('No tail EMA samples; refuse an unaveraged result')
++            print(f"(f5rm) EMA FALLBACK rank {self.rank}: no tail EMA samples; the live weights are used unaveraged", flush=True)
++            return {name: self.source(name, parameter).to(parameter.dtype).contiguous() for name, parameter in self.parameters}
+         return {name: torch.lerp(self.source(name, parameter).float(), self.averages[name], self.blend).to(parameter.dtype).contiguous() for name, parameter in self.parameters}
+ 
+     @torch.no_grad()
+@@ -13205,6 +13205,7 @@
+ NGRAM_FIT_START = float(_FROZEN_ENV.get('R119_NGRAM_FIT_START', '0.97'))
+ NGRAM_FIT_ITERS = int(_FROZEN_ENV.get('R119_NGRAM_FIT_ITERS', '60'))
+ NGRAM_BUILD_AT = float(_FROZEN_ENV.get('R119_NGRAM_BUILD_AT', '0.95'))
++F5RM_END_MARGIN = float(_FROZEN_ENV.get('F5RM_END_MARGIN', '400'))
+ NGRAM_RESERVE_SECONDS = float(_FROZEN_ENV.get('R119_NGRAM_RESERVE_SECONDS', '45'))
+ NGRAM_V2 = _FROZEN_ENV.get('R119_NGRAM_V2', '0') == '1'
+ NGRAM_SRC_TOP = int(_FROZEN_ENV.get('R119_NGRAM_SRC_TOP', '6499'))
+@@ -15624,6 +15625,16 @@
+     control_host = torch.zeros(3, dtype=torch.int32)
+     control = control_host.to(device)
+     control_group = dist.new_group(backend='gloo', timeout=timedelta(seconds=HOSTMEM_TIMEOUT_SECONDS)) if CONTROL_ASYNC and distributed else None
++    reserve_seconds += F5RM_END_MARGIN   # (f5rm) AWS 2026-11-04: allow 400 s at the end (server cutoff vs our clock)
++    if distributed and control_group is not None:
++        _f5rm_r = torch.tensor([reserve_seconds], dtype=torch.float64)
++        dist.broadcast(_f5rm_r, src=0, group=control_group)
++        reserve_seconds = float(_f5rm_r[0])
++    _f5rm_stop = max(0.0, 1.0 - reserve_seconds / max(1.0, float(args.max_train_seconds)))
++    late_ema.start_fraction = min(late_ema.start_fraction, max(0.5, _f5rm_stop - 0.08))
++    _f5rm_build_at = min(NGRAM_BUILD_AT, max(0.5, _f5rm_stop - 600.0 / max(1.0, float(args.max_train_seconds))))
++    globals()['NGRAM_FIT_START'] = min(NGRAM_FIT_START, max(0.5, _f5rm_stop - 0.08))
++    print0(f"(f5rm) stop reserve {reserve_seconds:.0f} s (incl. {F5RM_END_MARGIN:.0f} s end margin, rank 0's value on every rank); planned stop progress {_f5rm_stop:.4f}; late EMA start {late_ema.start_fraction:.4f}; n-gram build at {_f5rm_build_at:.4f}; n-gram fit start {NGRAM_FIT_START:.4f} (floors 0.5)")
+     pending_control = None
+     _pyprof150_start(rank)
+     loop_started = time.monotonic()
+@@ -15729,7 +15740,7 @@
+         pass
+         recent_step_times.append(dt)
+         train_loss = float(_loss150[0]) if _loss150 is not None else float(last_loss.item())
+-        if ngram_counter is not None and synced_progress >= NGRAM_BUILD_AT:
++        if ngram_counter is not None and synced_progress >= _f5rm_build_at:
+             ngram_counter.build()
+         if ngram_counter is not None and step + 1 == NGRAM_GO_STEP:
+             ngram_counter.go()

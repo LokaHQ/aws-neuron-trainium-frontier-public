@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "run_id": "104-moe-ep4-92",
+  "attempt_id": "compile-01",
+  "verified_at_utc": "2026-10-26T15:59:35.220684+00:00",
+  "effective_instance_id": "i-REDACTED",
+  "files_verified": 1470,
+  "attempt_output_files": 860,
+  "tmp_files": 768,
+  "tmp_bytes": 6130238592,
+  "source_and_metadata_snapshot_files": 610,
+  "all_file_sizes_and_sha256_verified_twice": true,
+  "archive": {
+    "name": "compile-01.tar.gz",
+    "bytes": 267904001,
+    "sha256": "fde1231cc9e86da14a306657b5fa71bda44de27e7e64f6b4886a455ade49c969"
+  },
+  "source_sha256": "45767c123c25a628b25654e0f9b551f91b472060b507fae891c88609f44e7c7f",
+  "driver_log_present": true,
+  "checkpoint_present": false,
+  "completed_boundaries": 0,
+  "status": {
+    "phase": "synthetic-step",
+    "exit_code": 1,
+    "finished_at_utc": "2026-10-26T15:46:07.344083+00:00",
+    "controller_seconds": 151.45286143099656
+  },
+  "canonical_source_controller_reports_ledger_preserved_under_server_records": true,
+  "owned_tunnel_cleanup_successful": 8,
+  "owned_http_pid_birth_command_verified_and_closed": true,
+  "missing_required_files": [],
+  "transport_logs": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-01/handoff-transport-01",
+  "instance_correction_receipt": "artifacts/compile-01-instance-correction-20261026-01.json",
+  "first_runtime_error": {
+    "line": 723,
+    "utc": "2026-10-26T15:45:55.313545Z",
+    "message": "Failed to allocate DEVICE memory (50331648 bytes), ret=-12",
+    "later_failed_request_bytes": 56623104
+  },
+  "runtime_memory_limit": "NRT device OOM log disabled; rank allocator receipts stop before model and do not establish failure HBM used/free.",
+  "local_transfer_staging": "/tmp/frontier-compile01-receive-20261026-01",
+  "server_export_retained": "/mnt/frontier-data/frontier-exports/104-moe-ep4-92/compile-01-handoff-20261026-01"
+}

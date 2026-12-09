@@ -1,0 +1,91 @@
+{
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "grad_accumulation": 1,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": 55000,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "Planning extrapolation from measured01 batch16; not a full result"
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "run_id": "17-comm-pack",
+  "created_at_utc": "2026-10-11T19:53:26.439109+00:00",
+  "phase": "complete",
+  "source_sha256": "1d6b3de0e5548c2045110944aa559e041b2367ec8aaf5bee706e42a7e6e96884",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "parent_source_sha256": "0615588fe0b43a7baaad9f4c6dff0152111951b22137d5e1b6a035e4dc8d84d2",
+  "control": {
+    "run_id": "06-norm-restore",
+    "attempt_id": "probe-600-01",
+    "budget_seconds": 600
+  },
+  "budget_seconds": 600,
+  "idea": "Profile-driven: 06 spends ~45 ms/step (17%) in fp32 Muon reduce-scatter/all-gather over 64-slot groups that are 72% zero padding, plus fp32 all-reduce of three 32768x1024 tables and a replicated AdamW over them.",
+  "mechanism": "Pack the 54 Muon matrices into 30 owner chunks of 3,145,728 elements (9 c_fc, 9 MLP proj, 9 QKV, 3x3 attention proj); one bf16 reduce-scatter and one bf16 all-gather per step; each owner runs one Anvil core on its chunk with fp32 master/rails. ZeRO-1 the three vocab tables on the LateGroupEMA row partition: fp32 gradient reduce-scatter, AdamW on owned rows with device-side bias correction, bf16 weight all-gather. Live weights become bf16-rounded copies of fp32 masters (the forward already casts to bf16); LateGroupEMA samples exact masters and exact fp32 masters are published before the checkpoint.",
+  "hypothesis": "Communication volume drops ~4.7x for Muon and ~2x for the tables and removes ~3 host-blocking scalar copies per step, cutting step time by >=10% with no material quality change.",
+  "numerical_changes": [
+    "Muon gradient average and live matrix weights in bf16 (fp32 masters kept by owners)",
+    "Table live weights bf16-rounded between steps; table gradients and masters fp32",
+    "Table AdamW in fp32 torch ops with device bias correction instead of the NKI kernel"
+  ],
+  "primary_criterion": "Public BPB strictly below 06-norm-restore probe-600-01 at 600s, with >=2% more optimizer updates.",
+  "secondary_criterion": "CORE not below 06-norm-restore probe-600-01 CORE minus 0.005 (single-seed 600s allowance, fixed before either result was read).",
+  "falsifier": "Compile/runtime failure, NaN, fewer than 2% more updates, BPB not strictly better, or CORE below the allowance.",
+  "local_checks": "support/check_packed.py: 4-rank Gloo parity, fp32 Muon bitwise, tables 5e-7, rank agreement",
+  "profile": "Separate unscored 40-update capture (rank 0, boundaries 21-22) before the scored run",
+  "attempts": [
+    {
+      "attempt_id": "probe-600-01",
+      "stage": "probe",
+      "budget_seconds": 600,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "device_batch_size": 16,
+      "global_batch_tokens": 1048576,
+      "cooldown_start_seconds": 300,
+      "cooldown_end_seconds": 600,
+      "training_hang_limit_seconds": 4200,
+      "phase": "complete",
+      "launched_at_utc": "2026-10-11T19:56:13+00:00",
+      "launch_method": "tmux on the server via SSM send-command",
+      "note": "Separate unscored 40-update profile-01 capture ran first."
+    }
+  ]
+}

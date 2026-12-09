@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 1,
+  "ExecutionStartDateTime": "2026-10-15T15:17:02.305Z",
+  "ExecutionElapsedTime": "PT1.546S",
+  "ExecutionEndDateTime": "2026-10-15T15:17:03.305Z",
+  "Status": "Failed",
+  "StatusDetails": "Failed",
+  "StandardOutputContent": "sources Counter({'neuron_rt': 173066, 'framework': 79478, 'neuron_hw': 17208})\nhwcount 8616 sample [{'device_core_idx': 3, 'display_name': 'nc_exec_running module.neff_2d0626f4fd447e3baa87b201ddb4da79', 'duration': 494167, 'exec_id': 164216, 'flow_id': ['2062'], 'group': 'nc-000', 'id': '223698', 'instance_id': 'i-REDACTED', 'lnc_idx': 0, 'model_id': 818072559758638, 'model_name': 'module.neff_2d0626f4fd447e3baa87b201ddb4da79', 'name': 'nc_exec_running', 'nc_idx': 0, 'nc_start_timestamp_ns': 444562297926048, 'nc_stop_timestamp_ns': 444562298420215, 'primary_group': 'i-REDACTED-pid3837651', 'process_id': '3837651', 'secondary_group': 'gid63-nc0-tid3-pcore3-neuron_hw', 'thread_id': 3, 'timestamp': 1792076710437745773, 'timestamp_unit': 'ns', 'trace_event_source': 'neuron_hw', 'type': 7, 'worker_gid': 63}]\ntimestamp_units Counter({'ns': 269752})\nanalysis_script_exists True\n",
+  "StandardErrorContent": "Traceback (most recent call last):\n  File \"<stdin>\", line 5, in <module>\nNameError: name 'sys' is not defined. Did you forget to import 'sys'?\nfailed to run commands: exit status 1"
+}

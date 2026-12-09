@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "source_sha256": "162177637ac615aaf8c9692d28f409f43b52fcc0219bd4933fdb910c2b3cd31d",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "cpu_only": true,
+  "model_or_checkpoint_created": false,
+  "checks": {
+    "source_reproduction_and_AST_whitelist": "PASS: only ordinary add_docs plus two policy helpers changed",
+    "inference": "byte-identical113",
+    "short_sources_bitwise_all_outputs": true,
+    "context": 1024,
+    "source_weight_alignment_and_disjoint_spans": true,
+    "rank_RNG_reproducible_model_RNG_unchanged": true,
+    "native_full_source_and_row_fit": {
+      "full_source_seen_by_native_extractor": true,
+      "row_zeroed": 0,
+      "placed": {
+        "placed.repeat": 4,
+        "tokens.repeat": 357,
+        "placed.logic": 5,
+        "tokens.logic": 660,
+        "tokens.total": 66553
+      }
+    },
+    "submission_check": "passed"
+  },
+  "not_checked": "No Neuron launch, device performance, four-hour stability,117 checkpoint or scoring."
+}

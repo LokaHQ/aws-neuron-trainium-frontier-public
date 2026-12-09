@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-15T17:02:36.529Z",
+  "ExecutionElapsedTime": "PT0.04S",
+  "ExecutionEndDateTime": "2026-10-15T17:02:36.529Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "{\"name\": \"compile-high.log\", \"bytes\": 89711, \"tail\": \" 1}, skipping injection\\nWARNING:torch_neuronx.neuron_dynamo_backend.fx.passes.vocab_sharding_spmd:ShardIndexInjection: conflicting shard indices {0, 1}, skipping injection\\nWARNING:torch_neuronx.neuron_dynamo_backend.fx.passes.vocab_sharding_spmd:ShardIndexInjection: conflicting shard indices {0, 1}, skipping injection\\nWARNING:torch_neuronx.neuron_dynamo_backend.fx.passes.vocab_sharding_spmd:ShardIndexInjection: conflicting shard indices {0, 1}, skipping injection\\nWARNING:torch_neuronx.neuron_dynamo_backend.fx.passes.vocab_sharding_spmd:ShardIndexInjection: conflicting shard indices {0, 1}, skipping injection\\nWARNING:torch_neuronx.neuron_dynamo_backend.fx.passes.vocab_sharding_spmd:ShardIndexInjection: conflicting shard indices {0, 1}, skipping injection\\nWARNING:torch_neuronx.neuron_dynamo_backend.fx.passes.vocab_sharding_spmd:ShardIndexInjection: conflicting shard indices {0, 1}, skipping injection\\nWARNING:torch_neuronx.neuron_dynamo_backend.fx.passes.vocab_sharding_spmd:ShardIndexInjection: conflicting shard indices {0, 1}, skipping injection\\nWARNING:torch_neuronx.neuron_dynamo_backend.fx.passes.vocab_sharding_spmd:ShardIndexInjection: conflicting shard indices {0, 1}, skipping injection\\nWARNING:torch_neuronx.neuron_dynamo_backend.fx.passes.vocab_sharding_spmd:ShardIndexInjection: conflicting shard indices {0, 1}, skipping injection\\nWARNING:torch_neuronx.neuron_dynamo_backend.fx.passes.vocab_sharding_spmd:ShardIndexInjection: conflicting shard indices {0, 1}, skipping injection\\nWARNING:torch_neuronx.neuron_dynamo_backend.fx.passes.vocab_sharding_spmd:ShardIndexInjection: conflicting shard indices {0, 1}, skipping injection\\nWARNING:torch_neuronx.neuron_dynamo_backend.fx.passes.vocab_sharding_spmd:ShardIndexInjection: conflicting shard indices {0, 1}, skipping injection\\n\"}\n{\"high_rank0_rows\": 50, \"last\": {\"rank\": 0, \"phase\": \"block18/backward\", \"monotonic\": 451621.606059888, \"allocated\": 15978640640, \"reserved\": 17523802112, \"peak_allocated\": 15978640640}, \"selected\": [{\"rank\": 0, \"phase\": \"forward/end\", \"monotonic\": 451617.873294824, \"allocated\": 15106224128, \"reserved\": 16248733696, \"peak_allocated\": 15106224128}]}\ndriver \n",
+  "StandardErrorContent": ""
+}

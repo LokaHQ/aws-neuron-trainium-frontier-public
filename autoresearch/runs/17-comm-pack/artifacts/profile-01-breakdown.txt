@@ -1,0 +1,68 @@
+# Rank-0 device execution per NEFF (nc_exec_running, neuron-explorer system profile) for the second profiled update (boundary 22) of the unscored 40-update capture; columns: total ms, executions, mean us, kernel [enclosing torch op].
+=== step 1: span 231.8 ms, device busy 198.7 ms, idle 33.1 ms, 208 execs
+   24.50 ms   10   2449.7us  model_default                [bwd:CompiledFunctionBackward]
+   16.65 ms    9   1849.6us  nki:fa_attn_bwd_pm2          [_FastAttentionPMBackward < bwd:_FastAttentionPMBackward]
+   16.08 ms    9   1786.1us  model_default                [Torch-Compiled Region: 4/0 < _Fp8MlpBackward]
+   13.66 ms    9   1518.0us  nki:mlp8_fwd                 [_Fp8Mlp]
+   13.65 ms    9   1516.4us  nki:mlp8_bwd                 [_Fp8MlpBackward < bwd:_Fp8MlpBackward]
+   10.89 ms    1  10887.5us  model_default                [Torch-Compiled Region: 3/0]
+   10.44 ms    1  10438.5us  nki:softcap_ce_bwd           [_SoftcapCEBackward < bwd:_SoftcapCEBackward]
+    8.34 ms    2   4171.6us  nki:embedding_bwd8           [_EmbeddingNkiBackward < bwd:_EmbeddingNkiBackward]
+    8.07 ms    9    896.2us  nki:ropenorm_bwd2_pm         [_Fp8QkvRopePMBackward < bwd:_Fp8QkvRopePMBackward]
+    7.05 ms    9    783.8us  nki:lin8rope_fwd_pm          [_Fp8QkvRopePM]
+    6.36 ms    2   3181.7us  reduce_scatter_tensor        [c10d::_reduce_scatter_base_]
+    5.93 ms    7    846.7us  model_default                [Torch-Compiled Region: 6/0 < _Fp8QkvRopePMBackward]
+    5.90 ms    9    655.0us  nki:fa_attn_fwd_pm           [_FastAttentionPM]
+    5.75 ms    9    638.6us  nki:mix_norm_bwd4            [_MixNormBackward < bwd:_MixNormBackward]
+    5.06 ms    2   2530.9us  all_gather_into_tensor       [c10d::_allgather_base_]
+    4.80 ms    7    685.3us  nki:lin8_bwd                 [_Fp8QkvRopePMBackward < bwd:_Fp8QkvRopePMBackward]
+    3.88 ms    1   3881.8us  nki:softcap_ce_fwd           [_SoftcapCE]
+    2.87 ms    9    319.4us  model_default                [Torch-Compiled Region: 1/0]
+    2.79 ms    9    310.4us  nki:add_norm_bwd3            [_AddNormBackward < bwd:_AddNormBackward]
+    2.74 ms    9    304.1us  nki:mix_norm_fwd             [_MixNorm]
+    2.73 ms    3    909.1us  nki:xsa_merge_bwd_pm         [_XsaMergePMBackward < bwd:_XsaMergePMBackward]
+    2.17 ms    9    241.4us  nki:add_norm_fwd             [_AddNorm]
+    2.06 ms    2   1032.2us  model_default                [Torch-Compiled Region: 5/0 < _Fp8QkvRopePMBackward]
+    1.59 ms    1   1587.3us  model_default                [Torch-Compiled Region: 10/0]
+    1.43 ms    2    712.8us  nki:lin8ve_bwd               [_Fp8QkvRopePMBackward < bwd:_Fp8QkvRopePMBackward]
+    1.20 ms    1   1204.5us  model_default                [Torch-Compiled Region: 9/0]
+    1.20 ms    1   1197.2us  model_default                [Torch-Compiled Region: 8/0]
+    1.11 ms    9    123.5us  model_default                [Torch-Compiled Region: 2/0 < _Fp8Mlp]
+    1.11 ms    3    370.0us  nki:xsa_merge_fwd_pm         [_XsaMergePM]
+    1.02 ms    6    170.0us  nki:merge_fwd_pm             [_MergePM]
+    1.00 ms    6    166.7us  nki:merge_bwd_pm             [_MergePMBackward < bwd:_MergePMBackward]
+    0.94 ms    1    938.8us  copy_                        [aten::copy_]
+    0.92 ms    1    920.3us  model_default                [Torch-Compiled Region: 13/0]
+    0.75 ms    1    746.7us  nki:norm_smear_bwd           [_NormSmearBackward < bwd:_NormSmearBackward]
+    0.69 ms    2    346.9us  _to_copy                     [aten::_to_copy < _EmbeddingNki]
+    0.68 ms    1    679.5us  nki:norm_smear_fwd           [_NormSmear]
+    0.61 ms    9     67.7us  model_default                [Torch-Compiled Region: 0/0 < _Fp8QkvRopePM]
+    0.52 ms    3    172.2us  add.out                      [aten::add < bwd:_FastAttentionPMBackward]
+    0.47 ms    2    236.4us  model_default                [Torch-Compiled Region: 7/0 < _EmbeddingNkiBackward]
+    0.37 ms    2    184.3us  all_reduce                   [c10d::allreduce_]
+    0.29 ms    2    143.5us  embedding                    [aten::embedding < _EmbeddingNki]
+    0.17 ms    1    168.6us  add.Tensor                   [aten::add < bwd:ViewBackward0]
+    0.14 ms    1    142.9us  model_default                [Torch-Compiled Region: 11/0]
+    0.03 ms    1     30.0us  model_default                [Torch-Compiled Region: 12/0]
+    0.03 ms    1     25.3us  model_default                [Torch-Compiled Region: 12/1]
+    0.02 ms    1     23.8us  stack                        [aten::stack < bwd:UnbindBackward0]
+    0.02 ms    1     23.2us  cat                          [aten::cat]
+    0.01 ms    1     14.9us  mean                         [aten::mean < _SoftcapCE]
+    0.01 ms    1     14.7us  div.out                      [aten::div < _SoftcapCEBackward]
+    0.01 ms    1     11.9us  ones_like                    [aten::ones_like]
+--- gaps > 0.5 ms (both profiled steps)
+gap     996.8 us before 221bb850a9b0 dur 336us
+gap    1665.5 us before 7690059a2d40 dur 859us
+gap    1098.1 us before d29b263962eb dur 1218us
+gap    5189.3 us before 4827b7a18d52 dur 5662us
+gap     895.4 us before 04e7aef89d50 dur 1612us
+gap     650.6 us before a30dbcf005a5 dur 30us
+gap    1363.8 us before b3c138e5bc74 dur 241us
+gap     915.8 us before 221bb850a9b0 dur 337us
+gap     562.4 us before 45bf60fea0ca dur 680us
+gap    1892.4 us before 7690059a2d40 dur 858us
+gap    1315.6 us before d29b263962eb dur 1197us
+gap   16714.3 us before 4827b7a18d52 dur 3547us
+gap     955.8 us before 04e7aef89d50 dur 1587us
+gap     630.0 us before a30dbcf005a5 dur 30us
+gap     955.7 us before 13ed6cd13ff5 dur 25us

@@ -1,0 +1,30 @@
+{
+  "run_id": "126-lexsel-103",
+  "files": [
+    {
+      "path": "autoresearch/runs/126-lexsel-103/artifacts/final-pt-sha256-probe-1800-lexsel-01.txt",
+      "bytes": 125,
+      "sha256": "7227a69638e79b38ee7fced71318fa5f3d696987d90d9378109783fdcb96f5e9"
+    }
+  ],
+  "local_only_profiling_files": [],
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "archive": {
+    "bytes": 567,
+    "sha256": "79777230de80f39435761cc4d34c5516bbe7c8b792708dc37c90f0c8744f1e6f"
+  },
+  "parts": [
+    {
+      "name": "repository-evidence-20261101-1815.tar.gz.part-000",
+      "bytes": 567,
+      "sha256": "79777230de80f39435761cc4d34c5516bbe7c8b792708dc37c90f0c8744f1e6f"
+    }
+  ],
+  "restore": "Concatenate parts in listed order, verify the concatenated SHA256, extract gzip tar, then verify each file against _repository-manifest.json.",
+  "raw_snapshot": {
+    "path": "autoresearch/runs/126-lexsel-103/out/import-20261101-1815/server-snapshot-20261101-1815.tar.gz",
+    "bytes": 713,
+    "sha256": "c9eb26e7b9694207cad51871d43af068d26648ef7ef50a612665488ffd862890",
+    "storage": "Local ignored output; complete source snapshot including large historical profiles."
+  }
+}

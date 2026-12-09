@@ -1,0 +1,40 @@
+{
+  "run_id": "86-depth22-b16",
+  "files": [
+    {
+      "path": "autoresearch/runs/86-depth22-b16/report.md",
+      "bytes": 4513,
+      "sha256": "0cdc659750d09b80e5c82a5a80032343a789fbece6cad616a3b53d8ac4dd042b"
+    },
+    {
+      "path": "autoresearch/runs/86-depth22-b16/artifacts/IMPLEMENTATION.md",
+      "bytes": 17227,
+      "sha256": "6324ed9a966e9c575e2a0b8a0fd1177fda63aa1809308449ea1e2542310a0d9e"
+    },
+    {
+      "path": "autoresearch/runs/86-depth22-b16/support/check_candidate.py",
+      "bytes": 52640,
+      "sha256": "65033866e749a1986c9fb97574d0deef882206c39e30a8173cc3821681758673"
+    }
+  ],
+  "local_only_profiling_files": [],
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "archive": {
+    "bytes": 24646,
+    "sha256": "327c22f6f6c5250bc527a997da3f323431b6aaf8a5a9c9b9c28eff4a682e6d89"
+  },
+  "parts": [
+    {
+      "name": "repository-evidence-20261105-complete.tar.gz.part-000",
+      "bytes": 24646,
+      "sha256": "327c22f6f6c5250bc527a997da3f323431b6aaf8a5a9c9b9c28eff4a682e6d89"
+    }
+  ],
+  "restore": "Concatenate parts in listed order, verify the concatenated SHA256, extract gzip tar, then verify each file against _repository-manifest.json.",
+  "raw_snapshot": {
+    "path": "autoresearch/runs/86-depth22-b16/out/import-20261105-complete/server-snapshot-20261105-complete.tar.gz",
+    "bytes": 28730,
+    "sha256": "60711488841a7d9c1a6a75e98e5009407c819e36d696ad272377fef06ab47277",
+    "storage": "Local ignored output; complete source snapshot including large historical profiles."
+  }
+}

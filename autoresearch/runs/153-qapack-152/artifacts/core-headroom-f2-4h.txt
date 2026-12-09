@@ -1,0 +1,25 @@
+task                                    n    acc   cent  base  fixable classes (share of items -> CORE if all fixed)
+agi_eval_lsat_ar                      230  0.313  0.141  0.20  position prior removed -0.035 -> -0.0020; near misses (<0.05 nats) 0.039 -> +0.0022; picks [0.139, 0.009, 0.135, 0.717] golds [0.226, 0.226, 0.248, 0.3]
+arc_challenge                        1172  0.403  0.204  0.25  position prior removed -0.003 -> -0.0002; near misses (<0.05 nats) 0.018 -> +0.0011; picks [0.258, 0.247, 0.259, 0.237] golds [0.223, 0.261, 0.265, 0.251]
+arc_easy                             2376  0.699  0.599  0.25  position prior removed -0.000 -> -0.0000; near misses (<0.05 nats) 0.020 -> +0.0012; picks [0.257, 0.237, 0.259, 0.247] golds [0.238, 0.249, 0.267, 0.246]
+bigbench_cs_algorithms               1320  0.448  0.448  0.00  wrong first token 0.333 -> +0.0151; wrong later token 0.220 -> +0.0100
+bigbench_dyck_languages              1000  0.838  0.838  0.00  space/punct only 0.162 -> +0.0074
+bigbench_language_identification    10000  0.259  0.184  0.09  position prior removed +0.002 -> +0.0001; near misses (<0.05 nats) 0.042 -> +0.0021; picks [0.079, 0.04, 0.293, 0.588] golds [0.25, 0.253, 0.245, 0.252]
+bigbench_operators                    210  0.190  0.190  0.00  wrong later token 0.752 -> +0.0342; wrong first token 0.033 -> +0.0015; space/punct only 0.014 -> +0.0006; stops early 0.010 -> +0.0004
+bigbench_qa_wikidata                20321  0.595  0.595  0.00  wrong first token 0.388 -> +0.0176; wrong later token 0.012 -> +0.0006; stops early 0.002 -> +0.0001; case only 0.002 -> +0.0001
+bigbench_repeat_copy_logic             32  0.062  0.062  0.00  wrong later token 0.625 -> +0.0284; wrong first token 0.312 -> +0.0142
+boolq                                3270  0.692  0.189  0.62  position prior removed -0.016 -> -0.0019; near misses (<0.05 nats) 0.016 -> +0.0019; picks [0.424, 0.576] golds [0.378, 0.622]
+commonsense_qa                       1221  0.473  0.342  0.20  position prior removed -0.053 -> -0.0030; near misses (<0.05 nats) 0.004 -> +0.0002; picks [0.19, 0.252, 0.471, 0.087] golds [0.196, 0.209, 0.403, 0.192]
+copa                                  100  0.670  0.340  0.50  position prior removed +0.000 -> +0.0000; near misses (<0.05 nats) 0.030 -> +0.0027; picks [0.44, 0.56] golds [0.55, 0.45]
+coqa                                 7983  0.324  0.324  0.00  wrong first token 0.522 -> +0.0237; wrong later token 0.064 -> +0.0029; case only 0.041 -> +0.0018; space/punct only 0.039 -> +0.0018; stops early 0.011 -> +0.0005
+hellaswag                           10042  0.604  0.473  0.25  position prior removed +0.000 -> +0.0000; near misses (<0.05 nats) 0.028 -> +0.0017; picks [0.256, 0.243, 0.248, 0.253] golds [0.25, 0.247, 0.257, 0.245]
+hellaswag_zeroshot                  10042  0.603  0.471  0.25  position prior removed -0.001 -> -0.0000; near misses (<0.05 nats) 0.028 -> +0.0017; picks [0.255, 0.242, 0.251, 0.252] golds [0.25, 0.247, 0.257, 0.245]
+jeopardy                             2117  0.221  0.221  0.00  wrong first token 0.672 -> +0.0306; wrong later token 0.063 -> +0.0029; case only 0.034 -> +0.0015; stops early 0.009 -> +0.0004; space/punct only 0.002 -> +0.0001
+lambada_openai                       5153  0.478  0.478  0.00  wrong first token 0.512 -> +0.0233; wrong later token 0.005 -> +0.0002; stops early 0.004 -> +0.0002; case only 0.001 -> +0.0001; space/punct only 0.000 -> +0.0000
+openbook_qa                           500  0.416  0.221  0.25  position prior removed -0.002 -> -0.0001; near misses (<0.05 nats) 0.016 -> +0.0010; picks [0.234, 0.274, 0.264, 0.228] golds [0.276, 0.252, 0.264, 0.208]
+piqa                                 1838  0.755  0.510  0.50  position prior removed +0.004 -> +0.0004; near misses (<0.05 nats) 0.037 -> +0.0034; picks [0.491, 0.509] golds [0.495, 0.505]
+squad                               10570  0.594  0.594  0.00  wrong first token 0.349 -> +0.0159; wrong later token 0.035 -> +0.0016; space/punct only 0.016 -> +0.0007; case only 0.004 -> +0.0002; stops early 0.002 -> +0.0001
+winograd                              273  0.659  0.319  0.50  position prior removed +0.007 -> +0.0007; near misses (<0.05 nats) 0.062 -> +0.0057; picks [0.425, 0.575] golds [0.502, 0.498]
+winogrande                           1267  0.573  0.146  0.50  position prior removed -0.002 -> -0.0001; near misses (<0.05 nats) 0.099 -> +0.0090; picks [0.509, 0.491] golds [0.496, 0.504]
+
+CORE weight per task 1/22; an accuracy gain d on a task with random baseline b moves CORE by d / (1 - b) / 22.

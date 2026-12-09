@@ -1,0 +1,158 @@
+{
+ "run_id": "57-inference-precision",
+ "kind": "evaluation-only on 46-hostmem-rows67m full-14400-01 final.pt (sha256 121a11ad1b0fc024e78fa57dc908db0744428c429bafac69273757c8e6112ecf)",
+ "control_reproduces_46_exactly": true,
+ "variants": {
+  "bf16": {
+   "attempt": "eval-bf16-01",
+   "val_bpb": 0.731434377664984,
+   "core": 0.2875551232767472,
+   "bpb_vs_control": 0.0,
+   "core_vs_control": 0.0,
+   "composite_live_fit": 0.31861,
+   "composite_vs_control": 0.0,
+   "public_bpb_eval_seconds": 181.63400737999473,
+   "core_eval_seconds": 518.9721762819681,
+   "core_wall_seconds": 575.151767919946,
+   "core_task_changes_vs_control": {
+    "largest_gains": [
+     [
+      "winogrande",
+      0.0
+     ],
+     [
+      "winograd",
+      0.0
+     ],
+     [
+      "squad",
+      0.0
+     ],
+     [
+      "piqa",
+      0.0
+     ]
+    ],
+    "largest_losses": [
+     [
+      "agi_eval_lsat_ar",
+      0.0
+     ],
+     [
+      "arc_challenge",
+      0.0
+     ],
+     [
+      "arc_easy",
+      0.0
+     ],
+     [
+      "bigbench_cs_algorithms",
+      0.0
+     ]
+    ]
+   }
+  },
+  "head32": {
+   "attempt": "eval-head32-01",
+   "val_bpb": 0.7314285194289725,
+   "core": 0.2883655829840989,
+   "bpb_vs_control": -5.8582360115133625e-06,
+   "core_vs_control": 0.0008104597073517184,
+   "composite_live_fit": 0.31521,
+   "composite_vs_control": -0.0034,
+   "public_bpb_eval_seconds": 172.8029219279997,
+   "core_eval_seconds": 530.5037536019227,
+   "core_wall_seconds": 600.1325843508821,
+   "core_task_changes_vs_control": {
+    "largest_gains": [
+     [
+      "winogrande",
+      0.0079
+     ],
+     [
+      "boolq",
+      0.0064
+     ],
+     [
+      "commonsense_qa",
+      0.0051
+     ],
+     [
+      "bigbench_operators",
+      0.0048
+     ]
+    ],
+    "largest_losses": [
+     [
+      "agi_eval_lsat_ar",
+      -0.0054
+     ],
+     [
+      "arc_easy",
+      -0.0017
+     ],
+     [
+      "bigbench_cs_algorithms",
+      -0.0015
+     ],
+     [
+      "piqa",
+      -0.0011
+     ]
+    ]
+   }
+  },
+  "fp32": {
+   "attempt": "eval-fp32-01",
+   "val_bpb": 0.7314025967346216,
+   "core": 0.28852186087443177,
+   "bpb_vs_control": -3.17809303623795e-05,
+   "core_vs_control": 0.0009667375976845638,
+   "composite_live_fit": 0.31448,
+   "composite_vs_control": -0.00412,
+   "public_bpb_eval_seconds": 225.16147584398277,
+   "core_eval_seconds": 612.574247311044,
+   "core_wall_seconds": 713.471089386032,
+   "core_task_changes_vs_control": {
+    "largest_gains": [
+     [
+      "winogrande",
+      0.0079
+     ],
+     [
+      "commonsense_qa",
+      0.0041
+     ],
+     [
+      "piqa",
+      0.0033
+     ],
+     [
+      "openbook_qa",
+      0.0027
+     ]
+    ],
+    "largest_losses": [
+     [
+      "lambada_openai",
+      -0.0006
+     ],
+     [
+      "hellaswag_zeroshot",
+      -0.0004
+     ],
+     [
+      "coqa",
+      -0.0003
+     ],
+     [
+      "agi_eval_lsat_ar",
+      0.0
+     ]
+    ]
+   }
+  }
+ },
+ "note": "composite on the leaderboard fit fetched 2026-10-14 20:18Z (2.68341641 BPB - 4.17796285 CORE - 0.44274027); local scores; deterministic re-scoring of one checkpoint, so differences are not training noise"
+}

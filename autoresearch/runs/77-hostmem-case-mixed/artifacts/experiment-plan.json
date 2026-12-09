@@ -1,0 +1,139 @@
+{
+  "run_id": "77-hostmem-case-mixed",
+  "created_at_utc": "2026-10-17T09:53:16.460056+00:00",
+  "phase": "predeclared_for_official_execution",
+  "authorization": "the user explicitly ordered new runs prepared for user queueing on this branch; CPU work only. No official submission or server launch authorized here.",
+  "control": {
+    "run_id": "62-data-select",
+    "source_sha256": "a69fcc0056f05a6b590b6655ccf282d7648fc2cccbd498dca091806e19808dd1",
+    "official_submissions": {
+      "sub-04a4a74c": {
+        "val_bpb": 0.7315859086986743,
+        "core": 0.28987338478177016
+      },
+      "sub-c60f7a1e": {
+        "val_bpb": 0.731766366547052,
+        "core": 0.2835371816272817
+      }
+    }
+  },
+  "source_sha256": "2e3fb301b990931512553933e0a8d7e8e402b1752c2473398da356bd15af878a",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "mechanism": "Fixed-capacity learned memory with exact-ASCII-case sharing only in the selected heads; remaining heads retain raw token IDs.",
+  "memory": {
+    "case_heads": [
+      2,
+      3,
+      6,
+      7
+    ],
+    "orders": [
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3
+    ],
+    "rows_per_head": 67108864,
+    "dimension": 64,
+    "parameters": 34359738368,
+    "table_update": "Unchanged gradient-derived sparse Adam; no corpus-count parameters",
+    "map_policy": "exact ASCII bytes modulo A-Z/a-z; whitespace/punctuation/digits/boundaries preserved; non-ASCII and special IDs identity",
+    "canonical_keys": 27005,
+    "vocabulary": 32768,
+    "non_parameter_map_bytes": 131072,
+    "special_and_non_ascii_ids": "identity",
+    "checkpoint_buffer": "hostmem_keys.ids",
+    "map_source": "Only the integrity-pinned shipped vocabulary; deterministic minimum-ID representative"
+  },
+  "unchanged": [
+    "original tokenizer/input IDs/targets/logit vocabulary",
+    "document selection and textbook repeats",
+    "model dimensions/value injection/device kernels",
+    "dense initialization and optimizer",
+    "host Adam/staleness",
+    "schedule and EMA",
+    "trusted evaluators and held-out boundaries"
+  ],
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "sequence_length": 1024,
+  "budget_seconds": 14400,
+  "startup_allowance": {
+    "first_completed_steps": 5,
+    "cap_seconds": 1800
+  },
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "schedule": {
+    "warmup_steps": 20,
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "ema_start_fraction": 0.9,
+    "ema_half_life_fraction": 0.05,
+    "checkpoint_reserve_seconds": 90
+  },
+  "numerical_checks": {
+    "parent_runtime_guard": "Unchanged bad-loss check: NaN or loss>100; original main AST unchanged",
+    "cpu_training_packaging_parity": "bitwise BF16 loss and all gradients",
+    "cpu_host_adam_max_absolute_error_bound": 2e-06,
+    "inference": "frozen FP32, full32768 logits, causal/batch-independent/state-preserving"
+  },
+  "decision_criterion": "Both official metrics complete within organizer limits; lower composite than original best run62 in the same snapshot. Compare the repeat separately. One result is screening evidence, not reproducibility proof.",
+  "competitive_target": {
+    "frozen_reference_fit": {
+      "val_bpb": 1.699714074938915,
+      "core": -3.332074537889556,
+      "intercept": 0.23382542100218487
+    },
+    "third_place_reference_composite": 0.48012892120695116,
+    "example_target_not_forecast": {
+      "val_bpb_at_most": 0.732,
+      "core_at_least": 0.3
+    },
+    "prior62_composite_spread_not_variance_estimate": 0.02141921600000002
+  },
+  "execution_criterion": "Finish full14400s organizer protocol including charged finalization; compare tokens/step time with parent only if matching organizer logs are available. Do not invent missing throughput.",
+  "costs": {
+    "allocation": "one organizer full-server four-hour execution",
+    "trainable_parameters": 35160327730,
+    "checkpoint_reference_bytes": 71921860960,
+    "additional_non_parameter_buffer_bytes": 131072,
+    "host_ram_reference_gb": 344,
+    "throughput_measured_for_this_candidate": false
+  },
+  "risks": [
+    "Negative transfer between case-sensitive meanings, identifiers and names",
+    "Mixed variant reduces independent raw-hash redundancy; all variant removes raw memory heads",
+    "No real-corpus pooling/recurrence estimate: local training shards unavailable",
+    "Shared-array64-rank CPU simulation is not native distributed communication evidence",
+    "No measured Trainium throughput, full-size save, current-run CORE time or quality gain"
+  ],
+  "primary_source": "https://arxiv.org/html/2601.07372v1#S2.SS2",
+  "consultation": {
+    "model": "GPT-6",
+    "effort": "Pro"
+  },
+  "execution_support_sha256": {
+    "build_queue_package.py": "03bb6f82dc9e4bb1a17233c000ee95b92e88c121f4b6ae4ed635f08bc27495a8",
+    "check_candidate.py": "e868da37c42bb1fc81e44179ac845d2e83d24e7e6f741eb8ca92ed3e3813a673",
+    "check_full_inventory.py": "cd6af15848c1fb30f31aed38643251fddf900a8c5622caaff07a5d4f75cbe92c",
+    "prepare_submission.py": "d5c921c2f75d2c0799b72aa309d27d92f76f2f279d88582f1685ecddb48948f6",
+    "render_candidate.py": "478b011c5a91c5e64aba021c3426c23c7a6ef62a472c7dc713ec7375a781acf0"
+  },
+  "evidence_exclusions": "No training/evaluation corpus was read for the map; no CORE prompts/answers or task detectors; no external data/pretrained weights."
+}

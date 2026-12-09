@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/path/to/aws-neuron-trainium-frontier/autoresearch/ideas/drafts/architectural-gates-centered/device_check.py", line 100, in _ag_check_rank0
+    errors['real_glue_' + label + '_gradient'] = _ag_compare(actual, expected_gradient, 0.025, 0.05)
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/path/to/aws-neuron-trainium-frontier/autoresearch/ideas/drafts/architectural-gates-centered/device_check.py", line 11, in _ag_compare
+    assert l2 <= relative and maximum <= scaled, (l2, maximum, relative, scaled)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (0.025158461207458325, 0.01179060033154937, 0.025, 0.05)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/path/to/aws-neuron-trainium-frontier/autoresearch/ideas/drafts/architectural-gates-centered/check_device_harness.py", line 63, in <module>
+    main()
+  File "/path/to/aws-neuron-trainium-frontier/autoresearch/ideas/drafts/architectural-gates-centered/check_device_harness.py", line 48, in main
+    device_check._ag_check_rank0(ns, torch.device('cpu'), 16, report)
+  File "/path/to/aws-neuron-trainium-frontier/autoresearch/ideas/drafts/architectural-gates-centered/device_check.py", line 102, in _ag_check_rank0
+    raise AssertionError((case, label, str(exc))) from exc
+AssertionError: ('initial', 'lane', '(0.025158461207458325, 0.01179060033154937, 0.025, 0.05)')

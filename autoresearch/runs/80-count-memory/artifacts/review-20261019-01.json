@@ -1,0 +1,75 @@
+{
+  "source": {
+    "parent_train_sha256": "0a87bcc3393eac659da33c0036f63c081cc7848bfa0b4377d84cd5845185590a",
+    "train_sha256": "14a4c578e826565b7ba8ce1279a843939bd443210f5f925d98336362616fb978",
+    "edits": 20,
+    "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+    "inference_identical_to_75": true
+  },
+  "count": {
+    "hash_equals_definition": true,
+    "lookup_never_sees_own_batch": true,
+    "count_saturates_at_7": true,
+    "different_token_decays_then_replaces": true,
+    "chunked_equals_single": true,
+    "key_rows_bijective": true
+  },
+  "score": {
+    "passed": true,
+    "count_rows_equal_learned_rows_of_looked_up_keys": true,
+    "misses_read_zeros": true,
+    "round_trip_max_abs_logit_diff": 0.0,
+    "count_tables_are_int32_parameters": true,
+    "param_bytes": 38253432,
+    "non_param_bytes": 15441,
+    "within_cap": true
+  },
+  "save": {
+    "first_attempt_interrupted_save_error": "PytorchStreamReader failed locating file data/110: file not found",
+    "first_attempt_interrupted_after_records": "110 of 120",
+    "passed": true,
+    "interrupted_save_leaves_no_final_pt": true,
+    "finished_save_loads_and_leaves_no_partial": true,
+    "reserve_seconds": 600.0,
+    "parent_reserve_seconds": 360.0
+  },
+  "packaged_cpu_checks": {
+    "scope": "CPU small fixture; no new device run or local full training",
+    "training_bf16_loss_and_all_gradients_bitwise": true,
+    "config_and_data_selection_unchanged": true,
+    "fp32_logits_bitwise_equal_to_canonical_cpu_eval": true,
+    "all_linear_inputs_outputs_fp32": true,
+    "causality_batch_independence_determinism_state_invariance": true,
+    "official_worker_contract": true,
+    "core_time_reference": {
+      "run": "57-inference-precision",
+      "variant": "fp32",
+      "seconds": 612.574247311044,
+      "limit_seconds": 3600,
+      "scope": "Existing run46 checkpoint, same inference architecture; run80 full-score timing unmeasured (its lookups add CPU work to scoring)"
+    }
+  },
+  "packaged_save": {
+    "first_attempt_interrupted_save_error": "PytorchStreamReader failed locating file data/112: file not found",
+    "first_attempt_interrupted_after_records": "112 of 120",
+    "passed": true,
+    "interrupted_save_leaves_no_final_pt": true,
+    "finished_save_loads_and_leaves_no_partial": true,
+    "reserve_seconds": 600.0,
+    "parent_reserve_seconds": 360.0
+  },
+  "contract": {
+    "prepare_check": "check passed",
+    "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py"
+  },
+  "project": "make autoresearch-check: PASS (includes lint, check, workspace validation, baseline CPU probe)",
+  "checked_at_utc": "2026-10-19T07:32:37.722984+00:00",
+  "source_sha256": "8c61b3ef3a2a40bacfc45a130627e9847eb3bdeabccd61cdf49d3aee3b6dbc2c",
+  "archive_sha256": "3e3e1d206cd6ceb428e1a747c00af6be40c8f8f61385a2f4c2a53eb002ac9df5",
+  "assessment": "Checkpoint fix is suitable for an authorized retry. Atomic rename prevents publishing an interrupted write; 615 seconds total finalization reserve is an unmeasured allowance, not proof it will finish.",
+  "limitations": [
+    "CPU fixtures only; no 278 GB checkpoint test or native device execution",
+    "Missing data/124 alone does not prove a 124-of-126 archive or establish timeout, throughput, disk capacity or training duration; organizer log/checkpoint unavailable",
+    "Existing count-memory eligibility conflict remains unchanged; no organizer eligibility determination made"
+  ]
+}

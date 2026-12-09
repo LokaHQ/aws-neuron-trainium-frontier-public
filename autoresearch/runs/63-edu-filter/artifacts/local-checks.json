@@ -1,0 +1,41 @@
+{
+  "checked_at_utc": "2026-10-16T07:12:13.669507+00:00",
+  "scope": "CPU only; no Neuron device, NKI kernel or compiled island executed",
+  "source": {
+    "parent": "62-data-select",
+    "parent_train_sha256": "a69fcc0056f05a6b590b6655ccf282d7648fc2cccbd498dca091806e19808dd1",
+    "train_sha256": "b705b8de5681310d63942383291ccf79f4cba31d3ef29abd16ce12a5c36de000",
+    "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+    "only_selection_block_differs": true,
+    "inference_identical_to_62": true
+  },
+  "selection": {
+    "corpus": "full (NEURON_COMPETITION_R2_CACHE_DIR=/mnt/frontier-data/neuron_competition_r2)",
+    "ranks_sampled": [
+      0,
+      17,
+      33,
+      50
+    ],
+    "documents": 20480,
+    "junk_documents": 1068,
+    "kept_document_share": 0.8504,
+    "kept_word_share": 0.9184,
+    "deterministic": true,
+    "repeats": 0,
+    "key_prefilter_scores_identical_to_plain_search": true,
+    "select_seconds_per_128_documents": 0.0719
+  },
+  "loader": {
+    "row_batches": 120,
+    "rows_per_batch": 16,
+    "row_tokens": 1024,
+    "seconds_per_row_batch": 0.0564,
+    "step_seconds_reference": 0.74,
+    "note": "rank 0 of world size 1 on CPU; the loader thread prefetches ahead of the device step"
+  },
+  "prepare_check": {
+    "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 NEURON_CC_FLAGS=--logical-nc-config=2 TORCH_NEURONX_SEGMENT_ALLOCATOR_CONFIG=kMaxSplitSizeBytes=536870912,kMaxNonSplitRoundingBytes=67108864 torchrun --nproc_per_node=64 train.py --device-batch-size 16 --global-batch 1048576",
+    "result": "check passed"
+  }
+}

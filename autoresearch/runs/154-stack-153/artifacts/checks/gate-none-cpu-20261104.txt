@@ -1,0 +1,11 @@
+package size 947695 B <= 1 MiB                             PASS
+stream package == source+env (1,200 batches)               PASS
+mutated-container tests kept                               PASS
+device package run: all phases complete, rc 0              PASS
+no device allocation failure other than 512 MiB refills    PASS
+HBM reserved peak 21.973 GiB <= 21.98 (sub-411229e3 level) PASS
+device run used this inference.py                          PASS
+device run train.py differs from package (27505 lines)     FAIL
+GATE FAIL
+gate rc=1
+final 1200 931e0e7f695f29635d42baea3db2b98f92cb2fb75d80ab6abc6bc32da3258dee

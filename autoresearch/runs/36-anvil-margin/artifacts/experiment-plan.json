@@ -1,0 +1,163 @@
+{
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": null,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "Same model and step time as 33; the fractional time schedule needs no update estimate."
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "global_batch_tokens": 1048576,
+  "averaging": {
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "start_fraction": 0.9,
+    "half_life_fraction": 0.02,
+    "period_updates": 10,
+    "blend": 0.65,
+    "norm_restoration": true,
+    "ema_buffer_bytes_per_rank_est": 4194304,
+    "checkpoint_finalization_reserve_seconds": 15,
+    "extra_reserve_vs_parent_seconds": 0,
+    "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+    "extra_reserve_vs_retained01_seconds": 10
+  },
+  "norm_restoration": {
+    "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "terminal_all_reduce_payload_bytes": 16,
+    "zero_current_norm": "leave unchanged",
+    "norm_ratio_dtype": "float32",
+    "whole_matrix_not_per_shard": true,
+    "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+    "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+  },
+  "horizon_mapping": {
+    "probe_seconds": 1800,
+    "full_seconds": 14400,
+    "depth": "unchanged across horizons"
+  },
+  "latest_launch_utc": "2026-10-16T06:00:00Z",
+  "instance_end": "Capacity block ends 2026-10-16T11:30Z; export required artifacts before 11:00Z",
+  "device_sharing": "Launch only with no train/eval/CORE process or frontier-* tmux session active, after a CLAIM line in /tmp/frontier-collaborator-coordination.txt",
+  "device_batch_size": 16,
+  "grad_accumulation": 1,
+  "run_id": "36-anvil-margin",
+  "created_at_utc": "2026-10-12T23:20:57.379996+00:00",
+  "phase": "complete",
+  "source_sha256": "40afeff3d96c9fd3dd14b75e138bcf0834122269090b96fa043e9351224e3c78",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "execution_support_sha256": {
+    "run_control.sh": "8e3677ff2d1da45e790df03e8d1642f0e6317e251ae9303b0065119388bc1d56",
+    "evaluate_core.sh": "5de09be2b2cc5959a1e3b80b2d2826e75b090c407a02f26673a5c6fbfe62bd09",
+    "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+    "check_candidate.py": "e579b57ca732479ca8aa50a5c5a94e770ea4b8bbb509061bf22588fcb0af72f5"
+  },
+  "control": {
+    "run_id": "33-bigram-ve",
+    "attempt_id": "probe-1800-01",
+    "budget_seconds": 1800,
+    "source_sha256": "68b55adb9e7f8bda1113bf8559457a27c2fe9d1f619faa5e16cbabe4c5bf8f98",
+    "recorded": {
+      "val_bpb": 0.8210576264782301,
+      "core": 0.20537805503713288,
+      "optimizer_updates": 5163
+    },
+    "recorded_from": "raw outputs of 33 probe-1800-01 (status complete; eval-public.log; core.json; steps.log)"
+  },
+  "idea": {
+    "title": "Wider Anvil normalization margin on the bigram-table model",
+    "source": "Stability repair: the early depth-16 blow-up (26 probe-1800-01, 29, 33 + fused head backward) comes from near-rank-1 early gradients whose normalized top singular value 1/1.05 sits at the edge of the bf16 Anvil maps' stable range; ANVIL_FROBENIUS_MARGIN 1.2 kept 29's trajectory clean (precheck33). Suggested as 36 against 33 by the collaborator (the user’s overnight plan); prerequisite for re-testing the head kernel"
+  },
+  "hypothesis": "Margin 1.2 (top singular value 1/1.2 = 0.833 on rank-1 inputs) removes the early blow-up mode at no measurable quality cost: the maps still orthogonalize every gradient within the cascade, so 1800 s BPB and CORE stay within noise of 33.",
+  "purpose": "Stability default for later stacking (fused head backward); not a parent change without an explicit order.",
+  "precheck_capture": null,
+  "primary_criterion": {
+    "val_bpb_inclusive_upper_bound": 0.8230576264782301,
+    "core_inclusive_lower_bound": 0.20037805503713288,
+    "early_loss_update20_max": 7.5,
+    "requires_both_scorers": true,
+    "basis": "Non-inferiority at 1800 s against 33 probe-1800-01 (the 17-24 implementation-change rule): BPB at most 33 + 0.002 and CORE not below 33 minus 0.005, with a healthy start (update-20 loss at most 7.5). Declared before launch.",
+    "interpretation": "Single seed-42 probe evidence; it shows the repair costs nothing at this trajectory, not that every trajectory is safe."
+  },
+  "falsifier": "Early divergence (update-20 loss above 7.5), BPB above 33 + 0.002, CORE below 33 minus 0.005, or any corpus/evaluator/checkpoint/handoff failure.",
+  "parent_provenance": {
+    "selected_parent": "33-bigram-ve",
+    "parent_attempt_id": "probe-1800-01",
+    "parent_source_sha256": "68b55adb9e7f8bda1113bf8559457a27c2fe9d1f619faa5e16cbabe4c5bf8f98",
+    "parent_inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+    "parent_handoff": "33 passed its declared 1800 s criterion against 31 (BPB 0.821058, CORE 0.205378); recorded by the collaborator session on feature/depth16-campaign; the probe parent by the user’s decision",
+    "four_hour_parent": "31-depth16-ve3 full-14400-01 (BPB 0.778463, CORE 0.250173)",
+    "source_lineage": "33 with ANVIL_FROBENIUS_MARGIN 1.05 -> 1.2",
+    "selectable_as_parent": "Only by explicit decision."
+  },
+  "intended_differences": [
+    "ANVIL_FROBENIUS_MARGIN = 1.2 (was 1.05), plus a comment"
+  ],
+  "numerical_changes": "Every Anvil (matrix) update divides the bf16 momentum blend by 1.2 x its Frobenius norm instead of 1.05 x; on a rank-1 gradient the normalized top singular value drops from 0.952 to 0.833 (CPU check). Everything else is 33's, bitwise (config, init, tables, plan).",
+  "model_scale": {
+    "depth": 16,
+    "parameters": 402654252,
+    "control_parameters": 402654252,
+    "zero_tables": "7 x (32768, 1024): wte, lm_head, 3 value tables, 2 bigram tables",
+    "packed_comm": {
+      "chunks": 54,
+      "chunk_elements": 3145728
+    }
+  },
+  "costs": {
+    "checkpoint_bytes_cpu_check": 1610637644,
+    "device_time_estimate_minutes": 55,
+    "memory": "As 33 (18.04 GiB max per core in its unscored capture)"
+  },
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "phase": "complete",
+      "budget_seconds": 1800
+    }
+  ],
+  "unique_parameters": 402654252,
+  "local_checks": "artifacts/local-checks.json"
+}

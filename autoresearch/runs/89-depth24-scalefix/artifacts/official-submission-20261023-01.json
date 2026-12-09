@@ -1,0 +1,51 @@
+{
+  "run_id": "89-depth24-scalefix",
+  "submission_id": "sub-001902cc",
+  "status": "REVIEWING",
+  "observed_at_utc": "2026-10-22T22:10:55.862142+00:00",
+  "portal_submitted_display": "10/23/26, 12:09 AM Europe/local time",
+  "portal_url": "https://d3n62br6wsx257.cloudfront.net/",
+  "message": "Submitted sub-001902cc — pipeline triggered. View status in My Submissions.",
+  "authorization": "the user requested run 89 submission in the side browser on October 23, 2026",
+  "source_sha256": "3ed922bc4790a298888d95d2cf24c01704667fbaabd38fe3e2d1e90b8329b822",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "measured_attempt": "full-14400-05",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "package": {
+    "path": "autoresearch/runs/89-depth24-scalefix/artifacts/submission-20261023-01.zip",
+    "bytes": 113023,
+    "sha256": "853b78830947704449208f8d89dd80f44e64f462cb5ed86b194e665753a4040d"
+  },
+  "files": {
+    "train.py": {
+      "sha256": "3ed922bc4790a298888d95d2cf24c01704667fbaabd38fe3e2d1e90b8329b822",
+      "bytes": 568750
+    },
+    "inference.py": {
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "bytes": 3253
+    }
+  },
+  "preparation": "runs/89-depth24-scalefix/artifacts/official-20261023-01.json",
+  "val_bpb": null,
+  "core": null,
+  "source_changes": "None; exact measured attempt 05 canonical source with gradient guard and per-matrix commit bound",
+  "limitations": "Official scores pending. Local scores trail run 87 on both metrics; research decision remains reject. Full checkpoint local handoff remains pending. No new local training, push or monitor.",
+  "verification": {
+    "passed": [
+      "UV_NO_SYNC=1 uv run --locked python autoresearch/runs/89-depth24-scalefix/support/prepare_submission.py official-20261023-01",
+      "OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 UV_NO_SYNC=1 uv run --locked python autoresearch/runs/89-depth24-scalefix/support/check_89.py",
+      "make lint (via make autoresearch-check)",
+      "make check (via make autoresearch-check)",
+      "baseline prepare.py check",
+      "uv run --locked python autoresearch/runs/00-baseline/support/check_phase2.py",
+      "git diff --check",
+      "Source/snapshot/screenshot SHA256 and size checks; local report/README/memory links"
+    ],
+    "blocked": {
+      "command": "UV_NO_SYNC=1 make autoresearch-check",
+      "reason": "Concurrent untracked run 90-depth20-memroutes directory has no ledger entry yet: Run folders and ledger IDs must match. Unrelated work untouched."
+    },
+    "graph": "Graph and metrics refreshed from runner.graph_data/read_records; full layout validation and local graph UI inspection blocked by the concurrent incomplete run 90. Submission portal acceptance and REVIEWING visually verified."
+  }
+}

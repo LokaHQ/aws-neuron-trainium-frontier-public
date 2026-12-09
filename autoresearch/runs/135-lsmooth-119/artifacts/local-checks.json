@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "source_sha256": "abee1ab2d9f989d67769a08eddf1c881626c11d277b03f54954ecc51eb29d4e0",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checked_at_utc": "2026-10-29T14:27:08+00:00",
+  "seconds": 5.1,
+  "checks": {
+    "source": "train.py = run 119 f0bf1ecf + 8 port135 edits; inference.py = run 119's",
+    "numeric": {
+      "unset": "loss 14.573134, dz, dx, dw bitwise equal to the parent's _HeadCE",
+      "eps=0.01": {
+        "loss": 14.572797775268555,
+        "loss_float64_label_smoothing": 14.572787308110922,
+        "plain_ce": 14.573134422302246,
+        "added_term": -0.00033664703369140625,
+        "row_blocks": 4,
+        "dz_within_1_ulp_of_float64_gradient": 0.9790430068969727,
+        "dz_worst_err_in_ulps": 3651.4315835813177,
+        "dz_within_two_rounding_bound": 1.0,
+        "dz_worst_err_over_two_rounding_bound": 0.9636718382086195,
+        "dz_unset_within_1_ulp_of_this_gradient": 0.12715911865234375,
+        "dw_rel_err_vs_float64": 0.0026827998407876713,
+        "dw_rel_err_if_unset": 0.01034607439911629,
+        "one_block_vs_blocks": "loss, dz, dx bitwise; dw max rel diff 3.79e-03 (bf16 GEMM outputs summed)"
+      },
+      "eps=0.2": {
+        "loss": 14.566408157348633,
+        "loss_float64_label_smoothing": 14.566397730760519,
+        "plain_ce": 14.573134422302246,
+        "added_term": -0.006726264953613281,
+        "row_blocks": 4,
+        "dz_within_1_ulp_of_float64_gradient": 0.9785051345825195,
+        "dz_worst_err_in_ulps": 2537.753708048382,
+        "dz_within_two_rounding_bound": 1.0,
+        "dz_worst_err_over_two_rounding_bound": 0.9943100737016245,
+        "dz_unset_within_1_ulp_of_this_gradient": 0.004170417785644531,
+        "dw_rel_err_vs_float64": 0.0028077224788836787,
+        "dw_rel_err_if_unset": 0.24992210703331186,
+        "one_block_vs_blocks": "loss, dz, dx bitwise; dw max rel diff 4.67e-03 (bf16 GEMM outputs summed)"
+      },
+      "om_path": "_HeadCEOM (zero memory) loss/dz/dx/dw equal _HeadCE's with smoothing (eps 0.01 and 0.2)",
+      "other_paths": "the refusal precedes _SoftcapCE, the compiled tail and the eager loss in GPT.forward",
+      "bad_loss_check": "unchanged (NaN or > 100 on train_loss = the returned, smoothed loss)"
+    },
+    "runner": "run_probe.sh exports the 21 maxcore02 switches exactly, R135_LABEL_SMOOTH from its argument, budget 1800",
+    "prepare.py check": "check passed (prepare.check_submission, lifted without torch)",
+    "ruff": "All checks passed!"
+  },
+  "not_checked": "The device path: head_ce_fwd ran as a float64 reference, the neuron-compiled helpers ran eagerly, softcap_ce_bwd3 ran in nki.simulate, not on hardware. Speed (two extra passes over the 1 GiB logits, eight row-blocked head-backward GEMM calls instead of one) and device memory (one 2048-row block of the smoothed dz, ~128 MiB, plus one fp32 dw partial, ~201 MB, at the backward peak) are estimates, not measurements."
+}

@@ -1,0 +1,30 @@
+{
+  "run_id": "07-adam-cadence",
+  "attempt_id": "probe-1800-01",
+  "stage": "probe",
+  "budget_seconds": 1800,
+  "launched_at_utc": "2026-10-10T23:52:47.546516+00:00",
+  "launch_ssm_command_id": "2d5fa407-19f7-4d5d-b2d6-a49af8c413da",
+  "tmux_session": "frontier-07-adam-cadence",
+  "driver_log": "/home/ubuntu/frontier-07-adam-cadence-probe-1800-01-driver.log",
+  "latest_check_ssm_command_id": "3dfaffec-7639-41f6-b567-1b9ab408d5bd",
+  "observed_at_utc": "2026-10-10T23:55:57.286575+00:00",
+  "latest_observation": {
+    "phase": "training-and-evaluations-complete",
+    "completed_optimizer_steps_observed": 7116,
+    "adamw_update_events": 3558,
+    "adamw_pending_batches": 0,
+    "training_shard_count": 6500,
+    "public_bpb": 0.8403372276479794,
+    "core": 0.17549153462458397,
+    "core_tasks": 22,
+    "status": {
+      "phase": "complete",
+      "exit_code": 0,
+      "finished_at_utc": "2026-10-11T00:30:47.483462+00:00"
+    },
+    "sample_caveat": "Logged dt samples every10 steps and therefore even Adam-skip steps only; median dt is not overall cadence latency"
+  },
+  "training_start_notification_delivered": true,
+  "local_handoff": "complete:49-file size/SHA256 and UI verification"
+}

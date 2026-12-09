@@ -1,0 +1,30 @@
+{
+  "run_id": "136-bosdrop-119",
+  "files": [
+    {
+      "path": "autoresearch/runs/136-bosdrop-119/report.md",
+      "bytes": 5686,
+      "sha256": "908547608064124f96decebaba134eded6184c6eaa14f6e109517946e2f3f392"
+    }
+  ],
+  "local_only_profiling_files": [],
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "archive": {
+    "bytes": 3124,
+    "sha256": "5b8bb26d0ef1e0a2d15823da7c2e7fc984921a2916341b9ca09be06db21a355d"
+  },
+  "parts": [
+    {
+      "name": "repository-evidence-20261105-complete.tar.gz.part-000",
+      "bytes": 3124,
+      "sha256": "5b8bb26d0ef1e0a2d15823da7c2e7fc984921a2916341b9ca09be06db21a355d"
+    }
+  ],
+  "restore": "Concatenate parts in listed order, verify the concatenated SHA256, extract gzip tar, then verify each file against _repository-manifest.json.",
+  "raw_snapshot": {
+    "path": "autoresearch/runs/136-bosdrop-119/out/import-20261105-complete/server-snapshot-20261105-complete.tar.gz",
+    "bytes": 3405,
+    "sha256": "90858222022baf905afd2afc77dbb1c1fb7c7adaedf383d214dd979c59539b49",
+    "storage": "Local ignored output; complete source snapshot including large historical profiles."
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "run_id": "104-moe-ep4-92",
+  "recorded_at_utc": "2026-10-27T00:25:16.793736+00:00",
+  "scope": "1800 s probes of the 15 x 1536 fused EP4 MoE; local measurements, one seed; dense comparators from run 101's probes",
+  "probe-1800-03": {
+    "source_sha256": "669ee78ed4f6",
+    "native_proof": "native-22",
+    "compile_proof": "compile-26",
+    "started_utc": "2026-10-26T23:11:33Z",
+    "training_exit_code": 0,
+    "charged_seconds_est": 1766.4,
+    "max_train_seconds": 1800,
+    "final_logged_step": 1940,
+    "mean_step_time_s": 0.863,
+    "checkpoint_bytes": 72205395581,
+    "param_bytes": 72205319156,
+    "val_bpb": 0.8338372218814187,
+    "core": 0.18478922697992584,
+    "core_eval_seconds": 802.5,
+    "bpb_exit": 0,
+    "core_exit": 0,
+    "core_centered_results": {
+      "agi_eval_lsat_ar": 0.0978,
+      "arc_challenge": 0.0728,
+      "arc_easy": 0.4798,
+      "bigbench_cs_algorithms": 0.3758,
+      "bigbench_dyck_languages": 0.096,
+      "bigbench_language_identification": 0.1821,
+      "bigbench_operators": 0.1143,
+      "bigbench_qa_wikidata": 0.3436,
+      "bigbench_repeat_copy_logic": 0.0,
+      "boolq": -0.1066,
+      "commonsense_qa": 0.1052,
+      "copa": 0.22,
+      "coqa": 0.217,
+      "hellaswag": 0.225,
+      "hellaswag_zeroshot": 0.2282,
+      "jeopardy": 0.0142,
+      "lambada_openai": 0.3429,
+      "openbook_qa": 0.12,
+      "piqa": 0.4102,
+      "squad": 0.2173,
+      "winograd": 0.2601,
+      "winogrande": 0.0497
+    },
+    "moe_gate_readings": {
+      "500": {
+        "dropped": 0.020839,
+        "top_share": 0.293093
+      },
+      "600": {
+        "dropped": 0.017781,
+        "top_share": 0.276377
+      },
+      "700": {
+        "dropped": 0.014298,
+        "top_share": 0.279925
+      },
+      "1800": {
+        "dropped": 0.010006,
+        "top_share": 0.259842
+      }
+    },
+    "drop_gate_used": 0.05,
+    "collapse_gate_used": 0.6,
+    "steps": 1946,
+    "total_tokens": 2040528896
+  },
+  "probe-1800-02": {
+    "source_sha256": "cba684e5",
+    "stopped_at_step": 700,
+    "stop_reason": "MOE_DROP_GATE_FRACTION 0.005 exceeded for three consecutive samples (steps 500/600/700)",
+    "readings": {
+      "500": 0.020839,
+      "600": 0.017781,
+      "700": 0.014298
+    },
+    "loss_at_step_700": 2.9907,
+    "mean_step_time_s": 0.862,
+    "checkpoint_produced": false
+  },
+  "dense_comparators_run_101": {
+    "probe-1800-03 19x1536": {
+      "val_bpb": 0.8260056390694439,
+      "core": 0.19463045886619562,
+      "step_time_s": 0.787
+    },
+    "probe-1800-01 26x1024": {
+      "val_bpb": 0.831786106997892,
+      "core": 0.18459370153678997,
+      "step_time_s": 0.657
+    },
+    "probe-1800-02 10x2048": {
+      "val_bpb": 0.8361760493810603,
+      "core": 0.19207669350831535,
+      "step_time_s": 0.806
+    }
+  },
+  "parameters": {
+    "dense_side_total": 871500000.0,
+    "active_per_token": 588300000.0,
+    "run92_dense_active": 800700000.0,
+    "host_memory_rows": 34359738368
+  },
+  "limitations": [
+    "one seed per model",
+    "1800 s probes cover about 2,000 updates",
+    "MoE trained with about 27% less active compute per token and about 8% fewer steps than the dense 1536x19 probe",
+    "the drop-rate gate was waived from 0.5% to 5% after probe-1800-02 stopped; a post-hoc waiver by the user, not a prediction",
+    "checkpoints stay on the server"
+  ]
+}

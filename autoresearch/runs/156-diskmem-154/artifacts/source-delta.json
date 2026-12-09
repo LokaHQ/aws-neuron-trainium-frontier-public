@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "parent_sha256": "c4b3b11c804d9e448449fa8c473efc7e688b5adfde1209c7ff2991e320c01fbb",
+  "train_sha256": "e8320452bb3e0103c281e7baa9f3434e0fd52a717ac34c9e03d7d59660819440",
+  "changed_inherited_functions": [
+    "HostMemory.__init__",
+    "HostMemory.export",
+    "HostMemory.encode_fp8",
+    "HostMemory.close",
+    "HostMemory._update",
+    "main"
+  ],
+  "unchanged_inherited_function_groups": 821,
+  "frozen_env_delta": {
+    "R156_DISK_MIRROR": {
+      "before": null,
+      "after": "1"
+    },
+    "R119_HOSTMEM_ROWS_MULT": {
+      "before": "3",
+      "after": "6"
+    }
+  },
+  "native_cpp_unchanged_sha256": "59c0c26c1a6f62bb00f974cc88ca11cf6c8f18950a953705f23c5219378d24cd",
+  "nki": "All inherited NKI function ASTs unchanged; no new NKI kernels"
+}

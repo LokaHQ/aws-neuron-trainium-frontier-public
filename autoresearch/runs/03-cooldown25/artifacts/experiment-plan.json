@@ -1,0 +1,182 @@
+{
+  "source_sha256": "a416aece6d7cec5d7c191950f1b5cca1fcfe7981579fa3dc7e552c507ccc1824",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "grad_accumulation": 1,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.25,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": 55000,
+    "step_ceiling_sufficient": true
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "run_id": "003-cooldown25",
+  "created_at_utc": "2026-10-10T20:25:14.242404+00:00",
+  "phase": "complete",
+  "control": {
+    "run_id": "001-batch16",
+    "attempt_id": "probe-1800-01",
+    "budget_seconds": 1800
+  },
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "hypothesis": "Retaining peak learning rates longer may improve fixed-time quality on the half-batch parent, after earlier cooldown worsened both measured quality metrics.",
+  "evidence_basis": [
+    "001-batch16 passed both quality directions against baseline1800 with complete checksum/UI handoff; it remains the matched learning parent.",
+    "002-cooldown75 failed both quality directions versus that parent at nearly identical update count and throughput; its full local handoff is complete. This motivates testing the opposite schedule direction without assuming causality.",
+    "No whole-step kernel bottleneck has yet been established; batch16 and all kernels remain fixed."
+  ],
+  "prediction": "At1800s, public BPB strictly below0.8412293637645808 and CORE at least0.17978836367677473, with finite sampled losses and compliant data/budget/checkpoint/scorer gates.",
+  "primary_criterion": {
+    "val_bpb": "strictly lower than matched half-batch1800s parent",
+    "core": "no decrease relative to matched half-batch1800s parent",
+    "tolerance": 0.0,
+    "interpretation": "Seed42 probe evidence only; tradeoffs or ambiguous timing/noise stay inconclusive. No normalized or raw-metric average is invented."
+  },
+  "falsifier": "A failed quality direction or stability/scorer/data/budget/size gate prevents provisional acceptance. A metric tradeoff remains inconclusive under unresolved joint scoring.",
+  "intended_differences": "Only COOLDOWN_FRACTION0.50 to0.25 versus001-batch16. Decay begins at75% rather than50% charged time. Same quantized square-root shape,32levels,0.02floor,batch16/rank/global1048576/accumulation1 and peak LRs.",
+  "matched_conditions": "Same full64-rank LNC2 server/native runtime,seed42,complete corpus/tokenizer/order,model/inference,optimizer rules/peak LRs,precision,kernels,batch,warmup and momentum policy. Fresh initialization. Preserve existing caches; record startup,charged and total wall separately. Schedule-dependent update/data progress may differ and is recorded.",
+  "parity_tolerances": "Learning trajectory intentionally changes; no matched-gradient parity claim. Inference bytes match parent; tiny CPU causal/stateless/batch-invariant contract uses existing2e-4 absolute/relative tolerances. Equivalent-kernel parity is not claimed.",
+  "cost": {
+    "training_budget_seconds": 1800,
+    "training_startup_cap_seconds": 1800,
+    "training_hang_limit_seconds": 5400,
+    "bpb_timeout_seconds": 1200,
+    "core_scoring_cap_seconds": 3600,
+    "core_compile_cap_seconds": 3600,
+    "total_expected_minutes": "40\u201360 including warm scoring and local transfer; no guaranteed compilation reuse"
+  },
+  "horizon_mapping": {
+    "1800": {
+      "warmup_steps": 20,
+      "cooldown_start_seconds": 1350,
+      "cooldown_end_seconds": 1800,
+      "floor": 0.02,
+      "levels": 32,
+      "momentum_warmup_steps": 240,
+      "momentum_tail_updates": 50
+    },
+    "14400": {
+      "warmup_steps": 20,
+      "cooldown_start_seconds": 10800,
+      "cooldown_end_seconds": 14400,
+      "floor": 0.02,
+      "levels": 32,
+      "momentum_warmup_steps": 240,
+      "momentum_tail_updates": 50
+    },
+    "policy": "Fractional cooldown0.25 at both horizons;20-update warmup,240-update momentum warmup and50-update momentum tail fixed; peak LRs unchanged. About55000 full updates estimated from measured6900 per1800s;1million step ceiling. No automatic four-hour queue."
+  },
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "device_batch_size": 16,
+      "global_batch_tokens": 1048576,
+      "cooldown_start_seconds": 1350,
+      "cooldown_end_seconds": 1800,
+      "training_hang_limit_seconds": 5400,
+      "phase": "failed-startup",
+      "failure": "NKI tempfile ENOSPC before first optimizer update; no checkpoint or scores",
+      "launch_ssm_command_id": "0e30a3ef-16a4-432f-b136-3ac8172c36f5",
+      "finished_at_utc": "2026-10-10T20:29:30.755570+00:00"
+    },
+    {
+      "attempt_id": "probe-1800-02",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "device_batch_size": 16,
+      "global_batch_tokens": 1048576,
+      "cooldown_start_seconds": 1350,
+      "cooldown_end_seconds": 1800,
+      "training_hang_limit_seconds": 5400,
+      "phase": "complete",
+      "storage": {
+        "temporary_directory": "/mnt/frontier-data/frontier-tmp/003-cooldown25/probe-1800-02",
+        "output_backing": "/mnt/frontier-data/frontier-attempts/003-cooldown25/probe/probe-1800-02",
+        "existing_caches": "preserved; no deletion or relocation"
+      }
+    }
+  ],
+  "local_handoff": "Shared export/receive helpers with --run-id 003-cooldown25; analyze with --run-root; record with --run-id and --plan-name experiment-plan.json. Verify all produced outputs and hashes, both scorers and UI before completion.",
+  "decision_policy": "Probes remain inconclusive status/pending decision under the existing schema until full validation. A passing probe is provisional; no KEEP or promotion without fresh14400s validation and confirmed joint scoring.",
+  "execution_support_sha256": {
+    "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+    "check_candidate.py": "c1d45891a061ac152e902951b454c6346022f9a322e8626ed516f65b0b938398",
+    "run_control.sh": "7302370d107c8076e07cfb7cee483aa7a67beb1865e55dae86a1d3468687795b",
+    "evaluate_core.sh": "b9a44245a394e78910388ad7bfc9e8789e3961a4e3af9c319f2ad3da71f9b440"
+  },
+  "local_checks": "artifacts/local-checks.json",
+  "local_check_repair": "The initial1001-point whole-horizon grid skipped narrow quantization bins for a25% tail. A100001-point grid verifies all33levels without changing training source or schedule.",
+  "storage_fix": "artifacts/storage-diagnosis.json",
+  "execution": {
+    "attempt_id": "probe-1800-02",
+    "tmux_session": "frontier-003-cooldown25",
+    "launch_ssm_command_id": "d285aea9-608e-4fb8-b345-02cb82e7aa18",
+    "observed_ssm_command_id": "5bfc5821-eb0f-420f-8e36-7ddd79cf921c",
+    "training_started_at_utc": "2026-10-10T20:33:22Z",
+    "local_launch_commit": "8c1780f",
+    "server_checkout_commit": "8248c5542cd9752b37f4bab9c1a1738cf4845e6f",
+    "corpus_training_shards": 6500,
+    "inventory_metadata_sha256": "298e07c2711780975bd6fab1d2f707b14c91a2a20216bc5184cb09a20b81a2ed",
+    "status": "Training, both trusted evaluations and checksum/UI local handoff complete",
+    "finished_at_utc": "2026-10-10T21:11:23.571879+00:00"
+  },
+  "provisional_result": {
+    "criterion": "failed BPB direction; CORE improved; tradeoff inconclusive",
+    "comparison": "artifacts/probe-1800-02-comparison.json",
+    "working_parent_retained": "001-batch16",
+    "decision": "pending",
+    "full_validation_absent": true
+  },
+  "ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-10T21:21:52.603649+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "30-minute BPB/CORE and parent deltas",
+      "all budget slots",
+      "rendered report and linked training figure",
+      "source and evidence links"
+    ]
+  }
+}

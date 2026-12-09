@@ -1,0 +1,5789 @@
+{
+  "core": 0.3617537294587642,
+  "tasks": 22,
+  "examples": 91037,
+  "choice_tasks": 13,
+  "lm_tasks": 9,
+  "targets": {
+    "0.38": {
+      "gain_needed": 0.018246270541235787,
+      "fraction_remaining_centered_error_to_remove": 0.028588134993351184,
+      "uniform_raw_choice_accuracy_points_needed_if_lm_unchanged": 1.9208111829922607,
+      "counterfactual_raw_accuracy_floor_all_tasks": 0.2685472762994756
+    },
+    "0.385": {
+      "gain_needed": 0.02324627054123579,
+      "fraction_remaining_centered_error_to_remove": 0.036422101646630616,
+      "uniform_raw_choice_accuracy_points_needed_if_lm_unchanged": 2.4471683853178843,
+      "counterfactual_raw_accuracy_floor_all_tasks": 0.2935586393645304
+    },
+    "0.39": {
+      "gain_needed": 0.028246270541235796,
+      "fraction_remaining_centered_error_to_remove": 0.04425606829991005,
+      "uniform_raw_choice_accuracy_points_needed_if_lm_unchanged": 2.973525587643508,
+      "counterfactual_raw_accuracy_floor_all_tasks": 0.31471670566380155
+    }
+  },
+  "oracle_ceilings": {
+    "case_only": 0.3658016356629548,
+    "f5_f5e_union_oracle": 0.4318694072978032,
+    "all_choice_tasks_perfect_lm_unchanged": 0.7592591789581596,
+    "all_lm_tasks_perfect_choice_unchanged": 0.6024945505006045,
+    "all_choice_errors_within_0.05_fixed": 0.3949663798860983,
+    "all_choice_errors_within_0.1_fixed": 0.4293250440399147,
+    "all_choice_errors_within_0.25_fixed": 0.5056662852823259,
+    "all_choice_errors_within_0.5_fixed": 0.5832856287347058
+  },
+  "task_summary": [
+    {
+      "task": "hellaswag_zeroshot",
+      "kind": "multiple_choice",
+      "n": 10042,
+      "baseline": 0.25,
+      "accuracy": 0.5995817566221868,
+      "centered": 0.46610900882958245,
+      "current_core_contribution": 0.021186773128617383,
+      "perfect_task_core_gain": 0.024267772325928073,
+      "core_gain_per_raw_accuracy_point": 0.0006060606060606061
+    },
+    {
+      "task": "jeopardy",
+      "kind": "language_modeling",
+      "n": 2117,
+      "baseline": 0.0,
+      "accuracy": 0.2172886159659896,
+      "centered": 0.2172886159659896,
+      "current_core_contribution": 0.009876755271181346,
+      "perfect_task_core_gain": 0.035577790183364114,
+      "core_gain_per_raw_accuracy_point": 0.00045454545454545455
+    },
+    {
+      "task": "bigbench_qa_wikidata",
+      "kind": "language_modeling",
+      "n": 20321,
+      "baseline": 0.0,
+      "accuracy": 0.59376999163427,
+      "centered": 0.59376999163427,
+      "current_core_contribution": 0.026989545074285002,
+      "perfect_task_core_gain": 0.018465000380260454,
+      "core_gain_per_raw_accuracy_point": 0.00045454545454545455
+    },
+    {
+      "task": "arc_easy",
+      "kind": "multiple_choice",
+      "n": 2376,
+      "baseline": 0.25,
+      "accuracy": 0.7028619528619529,
+      "centered": 0.6038159371492705,
+      "current_core_contribution": 0.02744617896133048,
+      "perfect_task_core_gain": 0.01800836649321498,
+      "core_gain_per_raw_accuracy_point": 0.0006060606060606061
+    },
+    {
+      "task": "arc_challenge",
+      "kind": "multiple_choice",
+      "n": 1172,
+      "baseline": 0.25,
+      "accuracy": 0.4104095563139932,
+      "centered": 0.21387940841865757,
+      "current_core_contribution": 0.009721791291757162,
+      "perfect_task_core_gain": 0.035732754162788295,
+      "core_gain_per_raw_accuracy_point": 0.0006060606060606061
+    },
+    {
+      "task": "copa",
+      "kind": "multiple_choice",
+      "n": 100,
+      "baseline": 0.5,
+      "accuracy": 0.66,
+      "centered": 0.32000000000000006,
+      "current_core_contribution": 0.014545454545454549,
+      "perfect_task_core_gain": 0.030909090909090907,
+      "core_gain_per_raw_accuracy_point": 0.0009090909090909091
+    },
+    {
+      "task": "commonsense_qa",
+      "kind": "multiple_choice",
+      "n": 1221,
+      "baseline": 0.2,
+      "accuracy": 0.4995904995904996,
+      "centered": 0.37448812448812446,
+      "current_core_contribution": 0.01702218747673293,
+      "perfect_task_core_gain": 0.02843235797781252,
+      "core_gain_per_raw_accuracy_point": 0.0005681818181818182
+    },
+    {
+      "task": "piqa",
+      "kind": "multiple_choice",
+      "n": 1838,
+      "baseline": 0.5,
+      "accuracy": 0.7622415669205659,
+      "centered": 0.5244831338411318,
+      "current_core_contribution": 0.023840142447324172,
+      "perfect_task_core_gain": 0.021614403007221283,
+      "core_gain_per_raw_accuracy_point": 0.0009090909090909091
+    },
+    {
+      "task": "openbook_qa",
+      "kind": "multiple_choice",
+      "n": 500,
+      "baseline": 0.25,
+      "accuracy": 0.402,
+      "centered": 0.2026666666666667,
+      "current_core_contribution": 0.009212121212121213,
+      "perfect_task_core_gain": 0.03624242424242424,
+      "core_gain_per_raw_accuracy_point": 0.0006060606060606061
+    },
+    {
+      "task": "lambada_openai",
+      "kind": "language_modeling",
+      "n": 5153,
+      "baseline": 0.0,
+      "accuracy": 0.479720551135261,
+      "centered": 0.479720551135261,
+      "current_core_contribution": 0.02180547959705732,
+      "perfect_task_core_gain": 0.023649065857488136,
+      "core_gain_per_raw_accuracy_point": 0.00045454545454545455
+    },
+    {
+      "task": "hellaswag",
+      "kind": "multiple_choice",
+      "n": 10042,
+      "baseline": 0.25,
+      "accuracy": 0.601274646484764,
+      "centered": 0.4683661953130187,
+      "current_core_contribution": 0.021289372514228123,
+      "perfect_task_core_gain": 0.024165172940317333,
+      "core_gain_per_raw_accuracy_point": 0.0006060606060606061
+    },
+    {
+      "task": "winograd",
+      "kind": "schema",
+      "n": 273,
+      "baseline": 0.5,
+      "accuracy": 0.673992673992674,
+      "centered": 0.3479853479853481,
+      "current_core_contribution": 0.015817515817515823,
+      "perfect_task_core_gain": 0.029637029637029633,
+      "core_gain_per_raw_accuracy_point": 0.0009090909090909091
+    },
+    {
+      "task": "winogrande",
+      "kind": "schema",
+      "n": 1267,
+      "baseline": 0.5,
+      "accuracy": 0.5951065509076559,
+      "centered": 0.1902131018153117,
+      "current_core_contribution": 0.008646050082514168,
+      "perfect_task_core_gain": 0.036808495372031284,
+      "core_gain_per_raw_accuracy_point": 0.0009090909090909091
+    },
+    {
+      "task": "bigbench_dyck_languages",
+      "kind": "language_modeling",
+      "n": 1000,
+      "baseline": 0.0,
+      "accuracy": 0.867,
+      "centered": 0.867,
+      "current_core_contribution": 0.03940909090909091,
+      "perfect_task_core_gain": 0.006045454545454546,
+      "core_gain_per_raw_accuracy_point": 0.00045454545454545455
+    },
+    {
+      "task": "agi_eval_lsat_ar",
+      "kind": "multiple_choice",
+      "n": 230,
+      "baseline": 0.2,
+      "accuracy": 0.3130434782608696,
+      "centered": 0.14130434782608697,
+      "current_core_contribution": 0.006422924901185772,
+      "perfect_task_core_gain": 0.03903162055335969,
+      "core_gain_per_raw_accuracy_point": 0.0005681818181818182
+    },
+    {
+      "task": "bigbench_cs_algorithms",
+      "kind": "language_modeling",
+      "n": 1320,
+      "baseline": 0.0,
+      "accuracy": 0.4575757575757576,
+      "centered": 0.4575757575757576,
+      "current_core_contribution": 0.020798898071625344,
+      "perfect_task_core_gain": 0.02465564738292011,
+      "core_gain_per_raw_accuracy_point": 0.00045454545454545455
+    },
+    {
+      "task": "bigbench_operators",
+      "kind": "language_modeling",
+      "n": 210,
+      "baseline": 0.0,
+      "accuracy": 0.19523809523809524,
+      "centered": 0.19523809523809524,
+      "current_core_contribution": 0.008874458874458875,
+      "perfect_task_core_gain": 0.03658008658008658,
+      "core_gain_per_raw_accuracy_point": 0.00045454545454545455
+    },
+    {
+      "task": "bigbench_repeat_copy_logic",
+      "kind": "language_modeling",
+      "n": 32,
+      "baseline": 0.0,
+      "accuracy": 0.0,
+      "centered": 0.0,
+      "current_core_contribution": 0.0,
+      "perfect_task_core_gain": 0.045454545454545456,
+      "core_gain_per_raw_accuracy_point": 0.00045454545454545455
+    },
+    {
+      "task": "squad",
+      "kind": "language_modeling",
+      "n": 10570,
+      "baseline": 0.0,
+      "accuracy": 0.6070009460737937,
+      "centered": 0.6070009460737937,
+      "current_core_contribution": 0.027590952094263353,
+      "perfect_task_core_gain": 0.017863593360282103,
+      "core_gain_per_raw_accuracy_point": 0.00045454545454545455
+    },
+    {
+      "task": "coqa",
+      "kind": "language_modeling",
+      "n": 7983,
+      "baseline": 0.0,
+      "accuracy": 0.28610797945634475,
+      "centered": 0.28610797945634475,
+      "current_core_contribution": 0.01300490815710658,
+      "perfect_task_core_gain": 0.032449637297438876,
+      "core_gain_per_raw_accuracy_point": 0.00045454545454545455
+    },
+    {
+      "task": "boolq",
+      "kind": "multiple_choice",
+      "n": 3270,
+      "baseline": 0.62,
+      "accuracy": 0.7015290519877676,
+      "centered": 0.21455013680991475,
+      "current_core_contribution": 0.009752278945905217,
+      "perfect_task_core_gain": 0.035702266508640244,
+      "core_gain_per_raw_accuracy_point": 0.001196172248803828
+    },
+    {
+      "task": "bigbench_language_identification",
+      "kind": "multiple_choice",
+      "n": 10000,
+      "baseline": 0.091,
+      "accuracy": 0.261,
+      "centered": 0.18701870187018702,
+      "current_core_contribution": 0.008500850085008501,
+      "perfect_task_core_gain": 0.03695369536953695,
+      "core_gain_per_raw_accuracy_point": 0.0005000500050005
+    }
+  ],
+  "details": {
+    "hellaswag_zeroshot": {
+      "kind": "multiple_choice",
+      "fewshot": 0,
+      "delimiter": " ",
+      "option_counts": {
+        "4": 10042
+      },
+      "label_output": false,
+      "gold_positions": {
+        "2": 2584,
+        "3": 2458,
+        "0": 2515,
+        "1": 2485
+      },
+      "predicted_positions": {
+        "3": 2521,
+        "1": 2472,
+        "0": 2547,
+        "2": 2502
+      },
+      "position_accuracy": {
+        "0": {
+          "n": 2515,
+          "accuracy": 0.6007952286282306
+        },
+        "1": {
+          "n": 2485,
+          "accuracy": 0.5935613682092555
+        },
+        "2": {
+          "n": 2584,
+          "accuracy": 0.5963622291021672
+        },
+        "3": {
+          "n": 2458,
+          "accuracy": 0.6078112286411717
+        }
+      },
+      "correct_option_rank": {
+        "2": 2193,
+        "3": 1151,
+        "1": 6021,
+        "4": 677
+      },
+      "near_miss": {
+        "0.05": {
+          "errors": 286,
+          "oracle_core_gain": 0.0017260837814512384
+        },
+        "0.1": {
+          "errors": 568,
+          "oracle_core_gain": 0.003428026530994067
+        },
+        "0.25": {
+          "errors": 1337,
+          "oracle_core_gain": 0.008069139915385683
+        },
+        "0.5": {
+          "errors": 2369,
+          "oracle_core_gain": 0.014297526147755186
+        }
+      },
+      "first_option_at_cap": {
+        "n": 0,
+        "accuracy": null
+      }
+    },
+    "jeopardy": {
+      "kind": "language_modeling",
+      "fewshot": 10,
+      "delimiter": "\nAnswer: ",
+      "first_mismatch": {
+        "0": 1523,
+        "1": 103,
+        "2": 21,
+        "3": 5,
+        "4": 4,
+        "7": 1
+      },
+      "first_token_error_fraction": 0.9191309595654797,
+      "gold_token_length": {
+        "1": {
+          "n": 462,
+          "accuracy": 0.30952380952380953
+        },
+        "2": {
+          "n": 498,
+          "accuracy": 0.22690763052208834
+        },
+        "3-5": {
+          "n": 996,
+          "accuracy": 0.178714859437751
+        },
+        "6+": {
+          "n": 161,
+          "accuracy": 0.16149068322981366
+        }
+      },
+      "case_only_errors": 70,
+      "case_only_oracle_core_gain": 0.0015029844977884656,
+      "strip_case_only_errors": 70,
+      "total_sequence_at_cap": {
+        "n": 0,
+        "accuracy": null
+      }
+    },
+    "bigbench_qa_wikidata": {
+      "kind": "language_modeling",
+      "fewshot": 10,
+      "delimiter": " ",
+      "first_mismatch": {
+        "0": 8020,
+        "1": 228,
+        "2": 7
+      },
+      "first_token_error_fraction": 0.9715324046032707,
+      "gold_token_length": {
+        "1": {
+          "n": 16565,
+          "accuracy": 0.6536673709628735
+        },
+        "2": {
+          "n": 2330,
+          "accuracy": 0.37725321888412017
+        },
+        "3-5": {
+          "n": 1408,
+          "accuracy": 0.25355113636363635
+        },
+        "6+": {
+          "n": 18,
+          "accuracy": 0.1111111111111111
+        }
+      },
+      "case_only_errors": 44,
+      "case_only_oracle_core_gain": 9.842035332906845e-05,
+      "strip_case_only_errors": 44,
+      "total_sequence_at_cap": {
+        "n": 0,
+        "accuracy": null
+      }
+    },
+    "arc_easy": {
+      "kind": "multiple_choice",
+      "fewshot": 10,
+      "delimiter": "\nAnswer: ",
+      "option_counts": {
+        "4": 2376
+      },
+      "label_output": false,
+      "gold_positions": {
+        "3": 585,
+        "2": 634,
+        "0": 565,
+        "1": 592
+      },
+      "predicted_positions": {
+        "3": 602,
+        "2": 599,
+        "0": 615,
+        "1": 560
+      },
+      "position_accuracy": {
+        "0": {
+          "n": 565,
+          "accuracy": 0.736283185840708
+        },
+        "1": {
+          "n": 592,
+          "accuracy": 0.660472972972973
+        },
+        "2": {
+          "n": 634,
+          "accuracy": 0.7003154574132492
+        },
+        "3": {
+          "n": 585,
+          "accuracy": 0.7162393162393162
+        }
+      },
+      "correct_option_rank": {
+        "1": 1670,
+        "2": 394,
+        "4": 107,
+        "3": 205
+      },
+      "near_miss": {
+        "0.05": {
+          "errors": 47,
+          "oracle_core_gain": 0.0011988572594633202
+        },
+        "0.1": {
+          "errors": 79,
+          "oracle_core_gain": 0.002015100499948985
+        },
+        "0.25": {
+          "errors": 189,
+          "oracle_core_gain": 0.0048209366391184574
+        },
+        "0.5": {
+          "errors": 301,
+          "oracle_core_gain": 0.0076777879808182835
+        }
+      },
+      "first_option_at_cap": {
+        "n": 0,
+        "accuracy": null
+      }
+    },
+    "arc_challenge": {
+      "kind": "multiple_choice",
+      "fewshot": 10,
+      "delimiter": "\nAnswer: ",
+      "option_counts": {
+        "4": 1172
+      },
+      "label_output": false,
+      "gold_positions": {
+        "3": 294,
+        "2": 311,
+        "0": 261,
+        "1": 306
+      },
+      "predicted_positions": {
+        "3": 287,
+        "0": 300,
+        "1": 299,
+        "2": 286
+      },
+      "position_accuracy": {
+        "0": {
+          "n": 261,
+          "accuracy": 0.47509578544061304
+        },
+        "1": {
+          "n": 306,
+          "accuracy": 0.4019607843137255
+        },
+        "2": {
+          "n": 311,
+          "accuracy": 0.3633440514469453
+        },
+        "3": {
+          "n": 294,
+          "accuracy": 0.41156462585034015
+        }
+      },
+      "correct_option_rank": {
+        "1": 481,
+        "2": 302,
+        "4": 182,
+        "3": 207
+      },
+      "near_miss": {
+        "0.05": {
+          "errors": 32,
+          "oracle_core_gain": 0.0016547729858310063
+        },
+        "0.1": {
+          "errors": 65,
+          "oracle_core_gain": 0.003361257627469232
+        },
+        "0.25": {
+          "errors": 158,
+          "oracle_core_gain": 0.008170441617540594
+        },
+        "0.5": {
+          "errors": 259,
+          "oracle_core_gain": 0.013393318854069709
+        }
+      },
+      "first_option_at_cap": {
+        "n": 0,
+        "accuracy": null
+      }
+    },
+    "copa": {
+      "kind": "multiple_choice",
+      "fewshot": 0,
+      "delimiter": " ",
+      "option_counts": {
+        "2": 100
+      },
+      "label_output": false,
+      "gold_positions": {
+        "1": 45,
+        "0": 55
+      },
+      "predicted_positions": {
+        "1": 51,
+        "0": 49
+      },
+      "position_accuracy": {
+        "0": {
+          "n": 55,
+          "accuracy": 0.6363636363636364
+        },
+        "1": {
+          "n": 45,
+          "accuracy": 0.6888888888888889
+        }
+      },
+      "correct_option_rank": {
+        "1": 66,
+        "2": 34
+      },
+      "near_miss": {
+        "0.05": {
+          "errors": 2,
+          "oracle_core_gain": 0.0018181818181818182
+        },
+        "0.1": {
+          "errors": 5,
+          "oracle_core_gain": 0.004545454545454546
+        },
+        "0.25": {
+          "errors": 13,
+          "oracle_core_gain": 0.01181818181818182
+        },
+        "0.5": {
+          "errors": 20,
+          "oracle_core_gain": 0.018181818181818184
+        }
+      },
+      "first_option_at_cap": {
+        "n": 0,
+        "accuracy": null
+      }
+    },
+    "commonsense_qa": {
+      "kind": "multiple_choice",
+      "fewshot": 10,
+      "delimiter": " ",
+      "option_counts": {
+        "4": 1221
+      },
+      "label_output": true,
+      "gold_positions": {
+        "2": 492,
+        "3": 235,
+        "1": 255,
+        "0": 239
+      },
+      "predicted_positions": {
+        "0": 231,
+        "2": 547,
+        "3": 222,
+        "1": 221
+      },
+      "position_accuracy": {
+        "0": {
+          "n": 239,
+          "accuracy": 0.401673640167364
+        },
+        "1": {
+          "n": 255,
+          "accuracy": 0.396078431372549
+        },
+        "2": {
+          "n": 492,
+          "accuracy": 0.6300813008130082
+        },
+        "3": {
+          "n": 235,
+          "accuracy": 0.43829787234042555
+        }
+      },
+      "correct_option_rank": {
+        "3": 194,
+        "2": 311,
+        "1": 610,
+        "4": 106
+      },
+      "near_miss": {
+        "0.05": {
+          "errors": 14,
+          "oracle_core_gain": 0.0006514779242051969
+        },
+        "0.1": {
+          "errors": 26,
+          "oracle_core_gain": 0.001209887573523937
+        },
+        "0.25": {
+          "errors": 60,
+          "oracle_core_gain": 0.002792048246593701
+        },
+        "0.5": {
+          "errors": 137,
+          "oracle_core_gain": 0.006375176829722284
+        }
+      },
+      "first_option_at_cap": {
+        "n": 0,
+        "accuracy": null
+      }
+    },
+    "piqa": {
+      "kind": "multiple_choice",
+      "fewshot": 10,
+      "delimiter": "\nAnswer: ",
+      "option_counts": {
+        "2": 1838
+      },
+      "label_output": false,
+      "gold_positions": {
+        "1": 928,
+        "0": 910
+      },
+      "predicted_positions": {
+        "1": 947,
+        "0": 891
+      },
+      "position_accuracy": {
+        "0": {
+          "n": 910,
+          "accuracy": 0.7494505494505495
+        },
+        "1": {
+          "n": 928,
+          "accuracy": 0.7747844827586207
+        }
+      },
+      "correct_option_rank": {
+        "1": 1401,
+        "2": 437
+      },
+      "near_miss": {
+        "0.05": {
+          "errors": 57,
+          "oracle_core_gain": 0.0028192699574636462
+        },
+        "0.1": {
+          "errors": 108,
+          "oracle_core_gain": 0.005341774656246909
+        },
+        "0.25": {
+          "errors": 205,
+          "oracle_core_gain": 0.010139479671579781
+        },
+        "0.5": {
+          "errors": 300,
+          "oracle_core_gain": 0.014838262934019191
+        }
+      },
+      "first_option_at_cap": {
+        "n": 0,
+        "accuracy": null
+      }
+    },
+    "openbook_qa": {
+      "kind": "multiple_choice",
+      "fewshot": 0,
+      "delimiter": " ",
+      "option_counts": {
+        "4": 500
+      },
+      "label_output": false,
+      "gold_positions": {
+        "1": 126,
+        "0": 138,
+        "3": 104,
+        "2": 132
+      },
+      "predicted_positions": {
+        "2": 126,
+        "3": 126,
+        "0": 115,
+        "1": 133
+      },
+      "position_accuracy": {
+        "0": {
+          "n": 138,
+          "accuracy": 0.37681159420289856
+        },
+        "1": {
+          "n": 126,
+          "accuracy": 0.3968253968253968
+        },
+        "2": {
+          "n": 132,
+          "accuracy": 0.4090909090909091
+        },
+        "3": {
+          "n": 104,
+          "accuracy": 0.4326923076923077
+        }
+      },
+      "correct_option_rank": {
+        "3": 90,
+        "2": 140,
+        "1": 201,
+        "4": 69
+      },
+      "near_miss": {
+        "0.05": {
+          "errors": 8,
+          "oracle_core_gain": 0.0009696969696969698
+        },
+        "0.1": {
+          "errors": 15,
+          "oracle_core_gain": 0.0018181818181818182
+        },
+        "0.25": {
+          "errors": 31,
+          "oracle_core_gain": 0.0037575757575757577
+        },
+        "0.5": {
+          "errors": 63,
+          "oracle_core_gain": 0.0076363636363636364
+        }
+      },
+      "first_option_at_cap": {
+        "n": 0,
+        "accuracy": null
+      }
+    },
+    "lambada_openai": {
+      "kind": "language_modeling",
+      "fewshot": 0,
+      "delimiter": " ",
+      "first_mismatch": {
+        "0": 2656,
+        "1": 25
+      },
+      "first_token_error_fraction": 0.990675121223424,
+      "gold_token_length": {
+        "1": {
+          "n": 2984,
+          "accuracy": 0.48156836461126007
+        },
+        "2": {
+          "n": 1602,
+          "accuracy": 0.4762796504369538
+        },
+        "3-5": {
+          "n": 563,
+          "accuracy": 0.48312611012433393
+        },
+        "6+": {
+          "n": 4,
+          "accuracy": 0.0
+        }
+      },
+      "case_only_errors": 5,
+      "case_only_oracle_core_gain": 4.4104934460067394e-05,
+      "strip_case_only_errors": 5,
+      "total_sequence_at_cap": {
+        "n": 0,
+        "accuracy": null
+      }
+    },
+    "hellaswag": {
+      "kind": "multiple_choice",
+      "fewshot": 10,
+      "delimiter": " ",
+      "option_counts": {
+        "4": 10042
+      },
+      "label_output": false,
+      "gold_positions": {
+        "2": 2584,
+        "3": 2458,
+        "0": 2515,
+        "1": 2485
+      },
+      "predicted_positions": {
+        "3": 2514,
+        "1": 2469,
+        "0": 2557,
+        "2": 2502
+      },
+      "position_accuracy": {
+        "0": {
+          "n": 2515,
+          "accuracy": 0.6031809145129224
+        },
+        "1": {
+          "n": 2485,
+          "accuracy": 0.5939637826961771
+        },
+        "2": {
+          "n": 2584,
+          "accuracy": 0.5963622291021672
+        },
+        "3": {
+          "n": 2458,
+          "accuracy": 0.611879576891782
+        }
+      },
+      "correct_option_rank": {
+        "2": 2194,
+        "3": 1171,
+        "1": 6038,
+        "4": 639
+      },
+      "near_miss": {
+        "0.05": {
+          "errors": 280,
+          "oracle_core_gain": 0.0016898722335886248
+        },
+        "0.1": {
+          "errors": 580,
+          "oracle_core_gain": 0.003500449626719294
+        },
+        "0.25": {
+          "errors": 1360,
+          "oracle_core_gain": 0.008207950848859035
+        },
+        "0.5": {
+          "errors": 2375,
+          "oracle_core_gain": 0.014333737695617799
+        }
+      },
+      "first_option_at_cap": {
+        "n": 597,
+        "accuracy": 0.5879396984924623
+      }
+    },
+    "winograd": {
+      "kind": "schema",
+      "fewshot": 0,
+      "delimiter": " ",
+      "option_counts": {
+        "2": 273
+      },
+      "label_output": false,
+      "gold_positions": {
+        "1": 136,
+        "0": 137
+      },
+      "predicted_positions": {
+        "1": 155,
+        "0": 118
+      },
+      "position_accuracy": {
+        "0": {
+          "n": 137,
+          "accuracy": 0.6058394160583942
+        },
+        "1": {
+          "n": 136,
+          "accuracy": 0.7426470588235294
+        }
+      },
+      "correct_option_rank": {
+        "1": 184,
+        "2": 89
+      },
+      "near_miss": {
+        "0.05": {
+          "errors": 10,
+          "oracle_core_gain": 0.0033300033300033304
+        },
+        "0.1": {
+          "errors": 24,
+          "oracle_core_gain": 0.007992007992007992
+        },
+        "0.25": {
+          "errors": 54,
+          "oracle_core_gain": 0.01798201798201798
+        },
+        "0.5": {
+          "errors": 76,
+          "oracle_core_gain": 0.025308025308025308
+        }
+      },
+      "first_option_at_cap": {
+        "n": 0,
+        "accuracy": null
+      }
+    },
+    "winogrande": {
+      "kind": "schema",
+      "fewshot": 0,
+      "delimiter": " ",
+      "option_counts": {
+        "2": 1267
+      },
+      "label_output": false,
+      "gold_positions": {
+        "1": 639,
+        "0": 628
+      },
+      "predicted_positions": {
+        "1": 648,
+        "0": 619
+      },
+      "position_accuracy": {
+        "0": {
+          "n": 628,
+          "accuracy": 0.5843949044585988
+        },
+        "1": {
+          "n": 639,
+          "accuracy": 0.6056338028169014
+        }
+      },
+      "correct_option_rank": {
+        "1": 754,
+        "2": 513
+      },
+      "near_miss": {
+        "0.05": {
+          "errors": 119,
+          "oracle_core_gain": 0.008538422903063787
+        },
+        "0.1": {
+          "errors": 220,
+          "oracle_core_gain": 0.01578531965272297
+        },
+        "0.25": {
+          "errors": 391,
+          "oracle_core_gain": 0.028054818110066732
+        },
+        "0.5": {
+          "errors": 473,
+          "oracle_core_gain": 0.03393843725335438
+        }
+      },
+      "first_option_at_cap": {
+        "n": 0,
+        "accuracy": null
+      }
+    },
+    "bigbench_dyck_languages": {
+      "kind": "language_modeling",
+      "fewshot": 10,
+      "delimiter": " ",
+      "first_mismatch": {
+        "1": 34,
+        "0": 71,
+        "2": 28
+      },
+      "first_token_error_fraction": 0.5338345864661654,
+      "gold_token_length": {
+        "1": {
+          "n": 359,
+          "accuracy": 0.9080779944289693
+        },
+        "2": {
+          "n": 348,
+          "accuracy": 0.8879310344827587
+        },
+        "3-5": {
+          "n": 293,
+          "accuracy": 0.7918088737201365
+        }
+      },
+      "case_only_errors": 0,
+      "case_only_oracle_core_gain": 0.0,
+      "strip_case_only_errors": 0,
+      "total_sequence_at_cap": {
+        "n": 0,
+        "accuracy": null
+      }
+    },
+    "agi_eval_lsat_ar": {
+      "kind": "multiple_choice",
+      "fewshot": 3,
+      "delimiter": " ",
+      "option_counts": {
+        "4": 230
+      },
+      "label_output": true,
+      "gold_positions": {
+        "2": 57,
+        "1": 52,
+        "3": 69,
+        "0": 52
+      },
+      "predicted_positions": {
+        "2": 23,
+        "3": 197,
+        "0": 6,
+        "1": 4
+      },
+      "position_accuracy": {
+        "0": {
+          "n": 52,
+          "accuracy": 0.019230769230769232
+        },
+        "1": {
+          "n": 52,
+          "accuracy": 0.019230769230769232
+        },
+        "2": {
+          "n": 57,
+          "accuracy": 0.08771929824561403
+        },
+        "3": {
+          "n": 69,
+          "accuracy": 0.9420289855072463
+        }
+      },
+      "correct_option_rank": {
+        "1": 72,
+        "4": 52,
+        "2": 49,
+        "3": 57
+      },
+      "near_miss": {
+        "0.05": {
+          "errors": 3,
+          "oracle_core_gain": 0.0007411067193675889
+        },
+        "0.1": {
+          "errors": 10,
+          "oracle_core_gain": 0.0024703557312252965
+        },
+        "0.25": {
+          "errors": 24,
+          "oracle_core_gain": 0.005928853754940711
+        },
+        "0.5": {
+          "errors": 70,
+          "oracle_core_gain": 0.017292490118577076
+        }
+      },
+      "first_option_at_cap": {
+        "n": 15,
+        "accuracy": 0.2
+      },
+      "non_d_gold": {
+        "n": 161,
+        "accuracy": 0.043478260869565216
+      }
+    },
+    "bigbench_cs_algorithms": {
+      "kind": "language_modeling",
+      "fewshot": 10,
+      "delimiter": " ",
+      "first_mismatch": {
+        "1": 287,
+        "0": 429
+      },
+      "first_token_error_fraction": 0.5991620111731844,
+      "gold_token_length": {
+        "2": {
+          "n": 752,
+          "accuracy": 0.15691489361702127
+        },
+        "3-5": {
+          "n": 568,
+          "accuracy": 0.8556338028169014
+        }
+      },
+      "case_only_errors": 0,
+      "case_only_oracle_core_gain": 0.0,
+      "strip_case_only_errors": 0,
+      "total_sequence_at_cap": {
+        "n": 0,
+        "accuracy": null
+      },
+      "subtasks": {
+        "balanced_brackets": {
+          "n": 1000,
+          "accuracy": 0.571
+        },
+        "lcs": {
+          "n": 320,
+          "accuracy": 0.103125
+        }
+      },
+      "gold_answer_counts": {
+        "5": 32,
+        "Invalid": 568,
+        "Valid": 432,
+        "9": 32,
+        "4": 32,
+        "1": 32,
+        "8": 32,
+        "0": 32,
+        "6": 32,
+        "7": 32,
+        "3": 32,
+        "2": 32
+      },
+      "validity_by_gold": {
+        "Invalid": {
+          "n": 568,
+          "accuracy": 0.8556338028169014
+        },
+        "Valid": {
+          "n": 432,
+          "accuracy": 0.19675925925925927
+        }
+      }
+    },
+    "bigbench_operators": {
+      "kind": "language_modeling",
+      "fewshot": 10,
+      "delimiter": " ",
+      "first_mismatch": {
+        "1": 156,
+        "2": 5,
+        "0": 8
+      },
+      "first_token_error_fraction": 0.047337278106508875,
+      "gold_token_length": {
+        "2": {
+          "n": 157,
+          "accuracy": 0.22929936305732485
+        },
+        "3-5": {
+          "n": 53,
+          "accuracy": 0.09433962264150944
+        }
+      },
+      "case_only_errors": 0,
+      "case_only_oracle_core_gain": 0.0,
+      "strip_case_only_errors": 0,
+      "total_sequence_at_cap": {
+        "n": 0,
+        "accuracy": null
+      },
+      "operator_types": {
+        "i": {
+          "n": 81,
+          "accuracy": 0.12345679012345678
+        },
+        "i op1 j is the addition of i and j; i op2 j is the product of i and j.": {
+          "n": 4,
+          "accuracy": 0.0
+        },
+        "i op1 j is the addition of i and j; i op2 j is the subtraction of j from i.": {
+          "n": 3,
+          "accuracy": 0.3333333333333333
+        },
+        "i op1 j is the product of i and j; i op2 j is the integer division of i by j.": {
+          "n": 3,
+          "accuracy": 0.0
+        },
+        "i op1 j is the product of i and j; op2 i j selects i when greater than j, j otherwise.": {
+          "n": 3,
+          "accuracy": 0.0
+        },
+        "i op1 j is the product of i and j; op2 i j selects i when smaller than j, j otherwise.": {
+          "n": 3,
+          "accuracy": 0.0
+        },
+        "op i adds just enough digits at the end of i to make a palyndromic number.": {
+          "n": 3,
+          "accuracy": 0.3333333333333333
+        },
+        "op i is either the double of i when i is odd, or its half when it is even.": {
+          "n": 3,
+          "accuracy": 0.0
+        },
+        "op i is either the double of i when i is odd, or its half when it is not.": {
+          "n": 3,
+          "accuracy": 0.0
+        },
+        "op i is either the half of i when i is even, or its double when it is not.": {
+          "n": 3,
+          "accuracy": 0.0
+        },
+        "op i is either the half of i when i is even, or its double when it is odd.": {
+          "n": 3,
+          "accuracy": 0.3333333333333333
+        },
+        "op i is i.": {
+          "n": 1,
+          "accuracy": 0.0
+        },
+        "op i is the absolute value of i.": {
+          "n": 1,
+          "accuracy": 1.0
+        },
+        "op i is the integer part of i.": {
+          "n": 3,
+          "accuracy": 0.6666666666666666
+        },
+        "op i is the ith even positive number.": {
+          "n": 3,
+          "accuracy": 0.0
+        },
+        "op i is the ith odd positive number.": {
+          "n": 3,
+          "accuracy": 0.3333333333333333
+        },
+        "op i is the ith power of 10.": {
+          "n": 3,
+          "accuracy": 0.3333333333333333
+        },
+        "op i is the ith power of 2.": {
+          "n": 3,
+          "accuracy": 0.0
+        },
+        "op i is the ith prime number.": {
+          "n": 3,
+          "accuracy": 0.0
+        },
+        "op i is the largest prime number less than i.": {
+          "n": 2,
+          "accuracy": 0.0
+        },
+        "op i is the number j such that the addition of i and j is 0.": {
+          "n": 3,
+          "accuracy": 1.0
+        },
+        "op i is the number j such that the addition of i and j is i.": {
+          "n": 1,
+          "accuracy": 0.0
+        },
+        "op i is the number j such that the product of i and j is 1.": {
+          "n": 3,
+          "accuracy": 1.0
+        },
+        "op i is the number j such that the product of i and j is i.": {
+          "n": 1,
+          "accuracy": 0.0
+        },
+        "op i is the positive number j such that the product of j with itself is i.": {
+          "n": 3,
+          "accuracy": 0.0
+        },
+        "op i is the smallest prime number greater than i.": {
+          "n": 2,
+          "accuracy": 0.0
+        },
+        "op i j selects i when greater than j, j otherwise.": {
+          "n": 3,
+          "accuracy": 0.3333333333333333
+        },
+        "op i j selects i when less than j, j otherwise.": {
+          "n": 6,
+          "accuracy": 0.6666666666666666
+        },
+        "op i j selects i when not greater than j, j otherwise.": {
+          "n": 3,
+          "accuracy": 0.6666666666666666
+        },
+        "op i reverts the digits of i.": {
+          "n": 3,
+          "accuracy": 0.3333333333333333
+        },
+        "op n1 n2 ... nn averages the n listed numbers.": {
+          "n": 3,
+          "accuracy": 0.0
+        },
+        "op n1 n2 ... nn extracts the first multiple of 3 from the n listed numbers.": {
+          "n": 2,
+          "accuracy": 0.0
+        },
+        "op n1 n2 ... nn extracts the first multiple of 8 from the n listed numbers.": {
+          "n": 2,
+          "accuracy": 0.5
+        },
+        "op n1 n2 ... nn extracts the largest integer which divides each of the n listed numbers.": {
+          "n": 4,
+          "accuracy": 0.5
+        },
+        "op n1 n2 ... nn extracts the last multiple of 8 from the n listed numbers.": {
+          "n": 2,
+          "accuracy": 0.5
+        },
+        "op n1 n2 ... nn multiplies the n listed numbers.": {
+          "n": 9,
+          "accuracy": 0.0
+        },
+        "op n1 n2 ... nn selects the fifth from the n listed numbers.": {
+          "n": 1,
+          "accuracy": 0.0
+        },
+        "op n1 n2 ... nn selects the first from the n listed numbers.": {
+          "n": 1,
+          "accuracy": 0.0
+        },
+        "op n1 n2 ... nn selects the fourth from the n listed numbers.": {
+          "n": 1,
+          "accuracy": 1.0
+        },
+        "op n1 n2 ... nn selects the greatest from the n listed numbers.": {
+          "n": 3,
+          "accuracy": 0.0
+        },
+        "op n1 n2 ... nn selects the second from the n listed numbers.": {
+          "n": 1,
+          "accuracy": 0.0
+        },
+        "op n1 n2 ... nn selects the smallest from the n listed numbers.": {
+          "n": 3,
+          "accuracy": 0.0
+        },
+        "op n1 n2 ... nn selects the smallest prime from the n listed numbers or returns 0 if none is prime.": {
+          "n": 5,
+          "accuracy": 0.2
+        },
+        "op n1 n2 ... nn selects the smallest prime from the n listed numbers.": {
+          "n": 3,
+          "accuracy": 0.3333333333333333
+        },
+        "op n1 n2 ... nn selects the third from the n listed numbers.": {
+          "n": 1,
+          "accuracy": 1.0
+        },
+        "op n1 n2 ... nn sums the n listed numbers.": {
+          "n": 4,
+          "accuracy": 0.0
+        },
+        "op1 i j selects i when less than j, j otherwise; op2 i j selects i when greater than j, j otherwise.": {
+          "n": 3,
+          "accuracy": 0.3333333333333333
+        }
+      }
+    },
+    "bigbench_repeat_copy_logic": {
+      "kind": "language_modeling",
+      "fewshot": 10,
+      "delimiter": " ",
+      "first_mismatch": {
+        "2": 4,
+        "1": 6,
+        "6": 1,
+        "3": 4,
+        "0": 14,
+        "8": 1,
+        "5": 2
+      },
+      "first_token_error_fraction": 0.4375,
+      "gold_token_length": {
+        "3-5": {
+          "n": 1,
+          "accuracy": 0.0
+        },
+        "6+": {
+          "n": 31,
+          "accuracy": 0.0
+        }
+      },
+      "case_only_errors": 0,
+      "case_only_oracle_core_gain": 0.0,
+      "strip_case_only_errors": 0,
+      "total_sequence_at_cap": {
+        "n": 0,
+        "accuracy": null
+      }
+    },
+    "squad": {
+      "kind": "language_modeling",
+      "fewshot": 10,
+      "delimiter": " ",
+      "first_mismatch": {
+        "0": 3623,
+        "2": 81,
+        "1": 195,
+        "3": 58,
+        "5": 41,
+        "4": 46,
+        "15": 2,
+        "8": 7,
+        "9": 13,
+        "7": 24,
+        "16": 5,
+        "10": 5,
+        "6": 22,
+        "14": 8,
+        "20": 2,
+        "36": 1,
+        "21": 4,
+        "18": 4,
+        "13": 3,
+        "11": 3,
+        "22": 1,
+        "30": 1,
+        "12": 5
+      },
+      "first_token_error_fraction": 0.87217140105922,
+      "gold_token_length": {
+        "1": {
+          "n": 1246,
+          "accuracy": 0.687800963081862
+        },
+        "2": {
+          "n": 1700,
+          "accuracy": 0.6541176470588236
+        },
+        "3-5": {
+          "n": 4875,
+          "accuracy": 0.6303589743589744
+        },
+        "6+": {
+          "n": 2749,
+          "accuracy": 0.49981811567842854
+        }
+      },
+      "case_only_errors": 33,
+      "case_only_oracle_core_gain": 0.00014191106906338694,
+      "strip_case_only_errors": 92,
+      "total_sequence_at_cap": {
+        "n": 10570,
+        "accuracy": 0.6070009460737937
+      },
+      "literal_evidence_diagnostic": {
+        "substring_retained": {
+          "n": 10570,
+          "accuracy": 0.6070009460737937
+        }
+      },
+      "current_example_tokens_median": 182.0,
+      "current_example_exceeds_1024": 0,
+      "yes_no_answer": {
+        "other": {
+          "n": 10565,
+          "accuracy": 0.6069096071935637
+        },
+        "yes_no": {
+          "n": 5,
+          "accuracy": 0.8
+        }
+      }
+    },
+    "coqa": {
+      "kind": "language_modeling",
+      "fewshot": 0,
+      "delimiter": " ",
+      "first_mismatch": {
+        "0": 4930,
+        "1": 444,
+        "3": 80,
+        "4": 42,
+        "2": 140,
+        "10": 2,
+        "5": 14,
+        "6": 17,
+        "7": 10,
+        "9": 5,
+        "8": 8,
+        "23": 1,
+        "12": 2,
+        "16": 1,
+        "14": 1,
+        "15": 1,
+        "11": 1
+      },
+      "first_token_error_fraction": 0.8650640463239164,
+      "gold_token_length": {
+        "1": {
+          "n": 2462,
+          "accuracy": 0.43907392363931763
+        },
+        "2": {
+          "n": 1405,
+          "accuracy": 0.2697508896797153
+        },
+        "3-5": {
+          "n": 2645,
+          "accuracy": 0.24839319470699434
+        },
+        "6+": {
+          "n": 1471,
+          "accuracy": 0.11352821210061183
+        }
+      },
+      "case_only_errors": 397,
+      "case_only_oracle_core_gain": 0.002260485349549611,
+      "strip_case_only_errors": 553,
+      "total_sequence_at_cap": {
+        "n": 63,
+        "accuracy": 0.15873015873015872
+      },
+      "literal_evidence_diagnostic": {
+        "substring_retained": {
+          "n": 6248,
+          "accuracy": 0.3362676056338028
+        },
+        "no_literal_substring": {
+          "n": 1734,
+          "accuracy": 0.10553633217993079
+        },
+        "substring_lost_to_crop": {
+          "n": 1,
+          "accuracy": 0.0
+        }
+      },
+      "current_example_tokens_median": 523,
+      "current_example_exceeds_1024": 63,
+      "yes_no_answer": {
+        "other": {
+          "n": 6511,
+          "accuracy": 0.237137152511135
+        },
+        "yes_no": {
+          "n": 1472,
+          "accuracy": 0.5027173913043478
+        }
+      }
+    },
+    "boolq": {
+      "kind": "multiple_choice",
+      "fewshot": 10,
+      "delimiter": "\nAnswer: ",
+      "option_counts": {
+        "2": 3270
+      },
+      "label_output": false,
+      "gold_positions": {
+        "1": 2033,
+        "0": 1237
+      },
+      "predicted_positions": {
+        "1": 2243,
+        "0": 1027
+      },
+      "position_accuracy": {
+        "0": {
+          "n": 1237,
+          "accuracy": 0.5206143896523848
+        },
+        "1": {
+          "n": 2033,
+          "accuracy": 0.8116084604033448
+        }
+      },
+      "correct_option_rank": {
+        "1": 2294,
+        "2": 976
+      },
+      "near_miss": {
+        "0.05": {
+          "errors": 47,
+          "oracle_core_gain": 0.0017192689814611592
+        },
+        "0.1": {
+          "errors": 90,
+          "oracle_core_gain": 0.003292217198542646
+        },
+        "0.25": {
+          "errors": 192,
+          "oracle_core_gain": 0.007023396690224311
+        },
+        "0.5": {
+          "errors": 361,
+          "oracle_core_gain": 0.013205448985265501
+        }
+      },
+      "first_option_at_cap": {
+        "n": 3269,
+        "accuracy": 0.7017436524931172
+      }
+    },
+    "bigbench_language_identification": {
+      "kind": "multiple_choice",
+      "fewshot": 10,
+      "delimiter": " ",
+      "option_counts": {
+        "4": 10000
+      },
+      "label_output": true,
+      "gold_positions": {
+        "2": 2448,
+        "3": 2524,
+        "1": 2526,
+        "0": 2502
+      },
+      "predicted_positions": {
+        "2": 3013,
+        "1": 2774,
+        "3": 2519,
+        "0": 1694
+      },
+      "position_accuracy": {
+        "0": {
+          "n": 2502,
+          "accuracy": 0.1914468425259792
+        },
+        "1": {
+          "n": 2526,
+          "accuracy": 0.28859857482185275
+        },
+        "2": {
+          "n": 2448,
+          "accuracy": 0.2957516339869281
+        },
+        "3": {
+          "n": 2524,
+          "accuracy": 0.26862123613312205
+        }
+      },
+      "correct_option_rank": {
+        "1": 2610,
+        "2": 2473,
+        "3": 2515,
+        "4": 2402
+      },
+      "near_miss": {
+        "0.05": {
+          "errors": 1271,
+          "oracle_core_gain": 0.0063556355635563545
+        },
+        "0.1": {
+          "errors": 2562,
+          "oracle_core_gain": 0.01281128112811281
+        },
+        "0.25": {
+          "errors": 5429,
+          "oracle_core_gain": 0.02714771477147715
+        },
+        "0.5": {
+          "errors": 7010,
+          "oracle_core_gain": 0.03505350535053505
+        }
+      },
+      "first_option_at_cap": {
+        "n": 9987,
+        "accuracy": 0.26103935115650345
+      },
+      "gold_languages": {
+        "Abau": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Abkhazian": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Aboriginal English": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Acatepec Mephaa": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Ache": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Achi": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Achi-de-Cubulco": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Adioukrou": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Adyghe": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Adzera": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Afrikaans": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Agarabi": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Aguacateco": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Aguaruna": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Agutaynen": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Ajyininka Apurucayali": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Akan": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Alamblak": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Albanian": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Alekano aka Gahuku": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Alemannic": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Algerian Arabic": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Alune": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Alyawarr": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Amanab": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Amanab Naineri dialect": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Amarasi": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Amatlan Zapotec": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Ambai": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Ambulas Wosera dialect": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Amele": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Amganad Ifugao": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Amharic": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Ampeeli-Wojokeso": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Ancient Greek": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Ancient Hebrew": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Aneme Wake": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Angaataha": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Angal Heneng": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Angave": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Angika": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Anglo-Saxon": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Angor": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Anjam": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Anmatyerr": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Antipolo Ifugao": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Anuki": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Apalai": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Apinaye": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Arabela": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Arabic": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Aragonese": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Arapaho": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Arapesh": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Ashaninka": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Asheninka Pajonal": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Asheninka Ucayali del Sur": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Assamese": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Assyrian NeoAramaic": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Asturian": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Ata Manobo": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Atatlahuca Mixtec": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Atayal": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Atikamekw": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Au": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Auhelawa": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Awa": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Awabakalkoba": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Awadhi": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Awara": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Ayautla Mazateco": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Aymara": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Azerbaijani": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Azeri": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Baegu": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Baga Sitemu": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Baikeno": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Bakairi": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Bakhtiari": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Baki": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Balangao": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Balinese": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Bambam": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Bandial": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Barai": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Barasana-Eduria": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Bargam": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Bariba": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Bashkir": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Basque": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Basque 1571": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Batak Mandailing": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Bavarian": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Bayash Romanian": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Bedamuni": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Belarusian": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Belize Kriol English": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Bena-bena": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Bengali": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Bhojpuri": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Biangai": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Bimin": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Binandere": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Bine": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Binukid": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Binumarien": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Bislama": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Bisnupriyan": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Blackfoot": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Bo-Ung aka Mara-Gomu": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "Boharic Coptic": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Boko": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Bokobaru": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Bola": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Bolinao": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Bora": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Borei": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Borong": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Bosnian": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Breton": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Bribri": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Brookes Point Palawano": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Buamu": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Bughotu": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Buginese": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Buhutu": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Bukawa": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Bukiyip": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Bulgarian": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Bunama": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Burarra": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Burkina Fulfulde": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Burmese": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Burum-Mindik or Somba-Siawari": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Buryat": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Busa": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Bwaidoka": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Cacua": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Cajamarca Quechua": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Cajonos Zapotec": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Calamian Tagbanwa": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Calo": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Camsa": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Candoshi-Shapra": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Cantonese": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Caquinte": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Carapana": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Carib": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Caribbean Hindustani": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Caribbean Javanese": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Carpathian Romani": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Casiguran Dumagat Agta": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Catalan": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Cavinena": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Cebuano": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Central Atlas Tamazight": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Central Bicolano": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Central Bontok": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Central Buang": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Central Cagayan Agta": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Central Huasteca Nahuatl": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Central Khmer": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Central Malay": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Central Mazahua": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Central Subanen": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Cerma": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Chacobo": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Chakma": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Chamorro": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Chavacano": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Chayahuita": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Chechen": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Cherokee": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Chichicapan Zapotec": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Chimborazo Highland Quichua": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Chipaya": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Chiquihuitlan Mazatec": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Chiquitano": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Choapan Zapotec": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Chol-Tumbala": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Chorti": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Chuj de San Mateo Ixtatan": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Chumburung": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Chuukese": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Chuvash": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Classical Chinese": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Coatecas Altas Zapotec": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Coatlan Mixe": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Coatzospan Mixtec": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Colorado": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Comaltepec Chinantec": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Copala Triqui": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Cora-Presidio-de-Los-Reyes": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Cornish": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Corsican": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Cotabato Manobo": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "Coyutla Totonac": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Croatian": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Crow": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Cubeo": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Cuiba": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Czech": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Dadibi": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Daga": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Dagbani": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Dan Blowo": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Dan Gweetaawu": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Dane Zaa": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Danish": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Dano": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Dargwa": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Dari Afghanistan": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Dawawa": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Dawro": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Dedua": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Desano": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Dhao": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Dhuwa-Dhanumi": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Dhuwaya": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Dibabawon Manobo": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Dieri": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Dinka": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Ditammari": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Diuxi Mixtec-tilantongo": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Divehi": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Djambarrpuynu": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Djimini Senoufo": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Djinang": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Dobu": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Doromu-Koki": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Doteli": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Dupaninan Agta": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Dutch": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Dutch Low Saxon": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Dzongkha": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "East Franconian German": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "East Kewa": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Eastern Armenian": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Eastern Arrente": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Eastern Bolivian Guarani": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Eastern Bontok": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Eastern Durango Nahuatl": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Eastern Highland Chatino": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Eastern Highland Otomi": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Eastern Huasteca Nahuatl": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Eastern Kanjobal": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Eastern Kaqchikel": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Eastern Maroon Creole": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Eastern Panjabi": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Eastern Tamang": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Eastern Tzutujil": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Edolo": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Egyptian Arabic": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Ekajuk": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "El Nayar Cora": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Embera-Catio": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Emilian-Romagnol": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "English": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Epena": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Erzya": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Esperanto": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Estonian": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Ewage-Notu": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Extremaduran": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Ezaa": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Faiwol": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Faroese": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Farsi": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Fiji Hindi": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Fijian": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Filipino": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Finnish": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Folopa": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Francisco Leon Zoque": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "French": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Friulian": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Fulfulde Macrolanguage": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Gagauz": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Galician": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Gamo": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Gan": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Gapapaiwa": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Garifuna": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Garrwa": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Gela": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Georgian": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "German": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Ghayavi": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Gilaki": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Girawa": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Goan Konkani": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Gofa": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Golin": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Gor": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Gorontalo": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Gothic": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Greek": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Guahibo": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Guajajara": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Guambiano": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Guanano": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Guarani": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Guarayu": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Guayabero": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Guerrero Nahuatl": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Guevea de Humboldt Zapotec": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Guhu-Samane": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Guianan Creole": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Gujarati": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Gumatj": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Gwichin": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Haitian Creole": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Hakka": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Halia": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Hamer-Banna": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Hanga Hundi": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Hawaiian": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Hawaiian Pidgin": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Hawu": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Hdi": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Hebrew": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Helong": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Highland Popoluca": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Highland Puebla Nahuatl": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Highland Totonac": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Hill Mari": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Hindi": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Hiri Motu": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Hixkaryana": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Hmar": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Hopi": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Huallaga Huanuco Quechua": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Huambisa": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Huarijio": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Huastec": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Huautla Mazatec": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Huaylas Ancash Quechua": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Huaylla Wanca Quechua": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Huehuetla Tepehua": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Huichol": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Huli": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Hungarian": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Iamalele": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Ibatan": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Icelandic": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Ido": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "Igbo": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Ignaciano": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Ikwo": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Ilianen Manobo": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Ilocano": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Imbo Ungu": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Indonesian": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Inga": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Ingrian": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Inner Mongolian": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Inoke-Yate": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Interlingua": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Inuktitut": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Irigwe": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Irish Gaelic": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Islander-Creole-English": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Isnag": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Isthmus Mixe": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Isthmus Zapotec": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Isthmus-Mecayapan Nahuatl": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Italian": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Ivatan": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Ivbie North-Okpela-Arhe": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Iwal": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Ixil Cotzal": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Izii": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Jabem": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Jakalteko": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Jalapa de Diaz Mazatec": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Jamaican Patois": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Jamiltepec Mixtec": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Japanese": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Javanese": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Jju": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Juquila Mixe": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Kabardian": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Kabiye": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Kabyle": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Kadiweu": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Kagayanen": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Kaingang": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Kala Lagaw": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Kalaallisut": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Kalam": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Kalam Minimib dialect": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Kalmyk": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Kaluli": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Kamano-Kafe": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Kamula": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Kanasi": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Kandas": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Kanela": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Kaninuwa": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Kanite": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Kankanaey": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Kannada": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Kapampangan": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Kapingamarangi": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Kaqchikel": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Kara": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Karachay Balkar": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Karaja": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Karakalpak": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Karelian": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Karkar-Yuri": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Karo Rawa": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Kashubian": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Kasua": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Kate": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Kayabi": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Kayapo": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Kazahk": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Kein": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Kekchi": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Kenga": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Keyagana": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Khakas": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Khowar": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Kikuyu": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Kinyarwanda": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Kire": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Kirundi": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Kobon": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Kogi": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Komba": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Kombio Wampukuamp": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Kombio Yanimoi": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Komi": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Kongo": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Konkomba": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Korean": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Koreguaje": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Kosena": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Kosrae": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Kotava": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Kote": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Kouya": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Krikati Gaviao": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Kriol": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Kuanua aka Tolai": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Kuni-Boazi": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Kunimaipa": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Kunwijku": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Kuo": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Kuot": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Kurdish": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Kurti": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Kutu": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Kwaio": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Kwamera": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Kwaraae": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Kwere": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Kyaka Ena": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Kyenele": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Label": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Lacandon": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Lachixio Zapotec": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Ladin": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Ladino": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Lak": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Lalana Chinantec": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Lamba": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "Lambayeque Quechua": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Lao": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Latgalian": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Latin": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Latvian": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Laz": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Lealao Chinantec": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Lewo": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Lezgian": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Ligurian": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Lik": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Limbu": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Limburgish": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Limos Kalinga": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Lingua Franca Nova": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Lithuanian": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Livonian": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Livvi": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Lojban": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Lokpa": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Lombard": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Lopit": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Lote": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Lower Silesian": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Lower Sorbian": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Luang": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Ludari Romanian": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Luganda": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Luguru": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Luxembourgish": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Maale": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Maasina Fulfulde": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Macedonian": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Macushi": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Madak": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Mag-antsi Ayta": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Maithili": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Maiwa": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Maka": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Makonde": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Malagasy": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Malay": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Malayalam": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Malinaltepec Mephaa": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Maltese": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Mamanwa": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Mamasa": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Manam": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Manchu": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Mandarin Chinese": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Mangga Buang": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Mankanya": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Mansaka": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Manx Gaelic": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Mape": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Mapudungun": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Marathi": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Margos-Yarowilca-Lauricocha Quechua": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Marik": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Marshallese": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Martu Wangka": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Marwari": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Matigsalug Manobo": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Mato": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Matses": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Matumbi": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Matupi Chin": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Maung": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Mayo": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Mayoyao Ifugao": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Mazandarani": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Mazatec Ixcatlan": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Mazatec San Antonio": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Mbya Guarani": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Meadow Mari": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Meankieli": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Mekeo": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Melpa": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Mende": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Mengen": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Meriam Mir": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "Metlatonoc Mixtec": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Mezquital Otomi": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Miahuatlan Zapotec": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Mian Weng": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Middle English": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Migabac": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Min Dong": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Min Nan": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Minankabau": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Minaveha": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Mingrelian": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Mirandese": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Misima-Paneati": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Mitla Zapotec": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Mixtec-Alacatlatzala": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Mixtec-Amoltepec": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Mixtepec Mixtec": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Mixtepec Zapotec": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Mizo Lushai": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Mohawk": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Mokilese": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Moksha": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Molima": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Mon": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Mongolian": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Monkole": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Montenegrin": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Moose Cree": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Mopan Maya": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Motu": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Mountain Koiali": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Mufian": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Muinane": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Mum": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Munduruku": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Murui Huitoto": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Mussau-Emira": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Muyuw": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Mwani": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Mwera": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Naasioi": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Nabak": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Nadeb": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Nafaanra": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Nagamese": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Nahuatl": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Nakanai": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Nali": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Nandi": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Naro": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Natqgu": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Navajo": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Ndamba": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Ndruna": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Neapolitan": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Nehan": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Nek": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Nend": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Nepali": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Newar": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Ngaanyatjarra": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Ngangam": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Ngepma Kwundi": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Ngindo": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Nguu": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Nigerian Fulfulde": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Nii": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Nkonya": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Nobonob": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Nogai": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Nomatsiguenga": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "Noone": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Nopala Chatino": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Norman": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "North Alaskan Inupiat": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "North Bolivian Quechua": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "North Frisian": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "North Junin Quechua": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "North Tairora": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "North Tanna": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Northen Embera": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Northern Kankanay": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Northern Oaxaca Nahuatl": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Northern Pastaza Quichua": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Northern Puebla Nahuatl": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Northern Sami": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Northern Sotho": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Northern Tepehuan": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "Northern Tlaxico Mixtec": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Northwest Alaska Inupiatun": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Norwegian Bokmal": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Novial": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Nukna": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Numangan": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Nyangumarta": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Nyindrou": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Nynorsk": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Nyoongar": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Nyungwe": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Obo Manobo": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Occitan": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Ocotepec Mixtec": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Ocotlan Zapotec": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Odoodee": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Ogea": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Oksapmin": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Olo": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Omwunra Toqura": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Oriya": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Orokaiva": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Orya": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Ossetian": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Ottoman Turkish": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Ozolotepec Zapotec": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Ozumacin Chinantec": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Paama": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Paez": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Palantla Chinantec": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Pali": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Palikur": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Pamona": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Pamplona Atta": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Pangasinan": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Paranan": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Pashto": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Patamona": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Patep": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Paumari": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Pele-Ata": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Pennsylvania Dutch": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Penoles Mixtec": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Persian": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Pfaelzisch": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Piapoco": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Picard": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Pichis Asheninka": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Piedmontese": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Pinotepa Nacional Mixtec": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Pintupi-Luritja": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Piratapuyo": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Pitjantjatjara": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Plateau Malagasy": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Pogolo": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Pohnpeian-apocrypha": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Polish": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Pontic": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Poqomchi": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Portugese": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Pular": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Punjabi": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Pura-train": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Pwo Eastern Karen": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Qaqet": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Quechua-Ayacucho": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Queretaro Otomi": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Quioquitani-Quieri Zapotec": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Quiotepec Chinantec": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Rajasthani": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Ramoaaina": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Rapa Nui": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Rawa": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Rikbaktsa": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Rincon Zapotec": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Romani": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Romanian": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Romansh": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Rote Dela": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Rote Lole": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Rote Rikou": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Rote Tii": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Rotokas": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Roviana": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Russian": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Rusyn": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Sa a": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Sabaot": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Saint Lucian Creole French": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Sakha": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Sakizaya": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Salasaca Highland Quichua": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Salt-Yui": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Sambal": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Sambali Botolan": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Samoan": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "San Blas Kuna": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "San Jeronimo Tecoatl Mazatec": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "San Juan Atzingo Popoloca": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "San Juan Colorado Mixtec": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "San Marcos Tlalcoyalco Popoloca": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "San Mateo del Mar Huave": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "San Miguel el Grande Mixtec": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Saniyo-Hiyewe": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Sankaran Maninka": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Sanskrit": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Sanskrit-HarvardKyoto": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Santa Maria Quiegolani Zapotec": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Santa Maria de Jesus Kaqchikel": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Santa Teresa Cora": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Santali": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Santo Domingo Albarradas Zapotec": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Saraiki": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Sarangani Blaan": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Sarangani Manobo": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Sardinian": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Saterland Frisian": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Saurashtra": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Saveeng Tuam": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Sawiyanu": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Scots": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Scottish Gaelic": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Secoya": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Seimat": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Sembeleke": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Sena": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Sepik Iwam": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Serbian": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Shan": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Sharanahua": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Shatt": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Sheshi Kham": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Shona": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Siane Komongu dialect": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Siane-Lambau": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Siberian Tatar": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Sichuan Yi": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Sicilian": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Sierra de Juarez Zapotec": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Silacayoapan Mixtec": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Silesian": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Sinaugoro": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Sindhi": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Sinhalese": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Sio": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Siona": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Siriono": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Siroi": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Slovak": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Slovenian": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Sob Dora": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Sochiapam Chinantec": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Somali": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Sorani": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Sotuh Tairora Omwunra-Toqura": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Sourthern Kurdish": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "South Azerbaijani": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "South Bolivian Quechua": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Southeast Ambrym": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Southeastern Tepehuan": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Southern Balochi": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Southern Conchucos Ancash Quechua": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Southern Kalinga": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Southern Luri": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Southern Nambikuara": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Southern Pastaza Quechua": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Southern Puebla Mixtec": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Southwest Tanna": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Southwestern Tlaxiaco Mixtec": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Spanish": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Sranan": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Standard Moroccan Tamazight": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Suau": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Suba": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Sudest": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Suena": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Sulka": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Sundanese": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Sunwar": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Sursurunga": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Susu": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Swahili": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Swati": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Swedish": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Sylheti": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Tabaa Zapotec": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Tabasco Chontal": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Tabo Fly River dialect": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Tacana": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Tachelhit": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Tagabawa": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Tagalog": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Taivoan": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Tajik": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Tajio": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Takia": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Takuu": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Talysh": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Tamil": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Tarahumara-del-Centro": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Tarantino": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Tarifit": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Taroko": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Tataltepec Chatino": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Tatar": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Tatuyo": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Tawala": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Tay": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Tektiteko": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Telefol Weng": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Telugu": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Tenango Otomi": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Tenharim": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Tepetotutla Chinantec": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Tepeuxila Cuicatec": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Terena": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Teribe": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Tetelcingo Nahuatl": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Tetun": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Tetun Dili": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Tewa": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Texmelucan Zapotec": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Tezoatlan Mixtec": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Thai": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Tibetan": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Tifal": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Tikar": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Timbe": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Tiruray": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Tlachichilco Tepehua": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Tlahuitoltepec Mixe": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Tojolabal": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Tok Pisin": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Tol": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Toma": {
+          "n": 10,
+          "accuracy": 0.8
+        },
+        "Tongan": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Tosk Albanian": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Triqui-San-Martin-Itunyoso": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Tsishingini": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Tsonga": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Tswana": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Tubetube": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Tulu": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Tuma-Irumu": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Tungag": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Turkish": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Turkmen": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Tuvinian": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Tzotzil": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Tzotzil San Andres": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Tzotzil de Chamula": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Uare": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Ubir": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Udmurt": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Uduk": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Ukrainian": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Ulithian": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Umanakaina": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Umbu-Ungu Andale": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Umbu-Ungu Kala": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Umiray Dumaget Agta": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Upper Necaxa Totonac": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Upper Sorbian": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Upper Tanana": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Urarina": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Urat": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Urdu": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Usan": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Usila Chinantec": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Uyghur": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Uzbek": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Vai": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Vasui aka Tinputz": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Venda": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Venetian": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Vepsian": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Veqaura": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Vidunda": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Vietnamese": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Vlaams": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Volapuk": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Voro": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Waffa": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Waima": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Waimaha": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Waiwai": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Wala": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Walloon": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Walmajarri": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Wangurri": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Wapishana": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Warlpiri": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Washkuk": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Waskia": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Wayampi": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Wayuu": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Wedau": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Welsh": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Weri": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "West Central Oromo": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Western Apache": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Western Armenian": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Western Armenian-1853": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Western Arrarnta": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Western Bukidnon Manobo": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Western Frisian": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Western Huasteca Nahuatl": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Western Kaqchikel": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Western Kayah": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Western Panjabic": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Western Poqomchi": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Western Subanon": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Western Tarahumara": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Whitesands": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Wipi": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Wolaytta": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Worrorra": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Wu": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Wubuy": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Wuvalu-Aua": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Xavante": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Xerente": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Xhosa": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Xicotepec de Juarez Totonac": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Xiriana": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Yagua": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Yakan": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Yalalag Zapotec": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Yalunka": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Yamba": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Yaminahua": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Yanesha": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Yanyuwa": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Yaoure": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Yapese": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Yaqui": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Yareba": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Yareni Zapotec": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Yatee Zapotec": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Yawa": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "Yaweyuha": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Yele Rossel": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Yessan-Mayo Yamano dialect": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Yessan-Mayo Yawu dialect": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Yiddish": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Yine": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Yipma": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Yoruba": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "YucatecMaya": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Yucuna": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Zacatlan-Ahuacatlan-Tepetzintla Nahuatl": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Zaiwa": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Zapotec San Vicente Coatlan": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Zaramo": {
+          "n": 10,
+          "accuracy": 0.1
+        },
+        "Zazaki": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Zealandic": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "Zhuang": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "Zia": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Zigua": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "Zoogocho Zapotec": {
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "Zulu": {
+          "n": 10,
+          "accuracy": 0.0
+        },
+        "Zyphe Chin": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "portugues": {
+          "n": 10,
+          "accuracy": 0.1
+        }
+      }
+    }
+  },
+  "dataset_files": {
+    "eval_data/language_understanding/hellaswag.jsonl": {
+      "sha256": "52a31d32b14dff7713a705be664cbeff77eb66edcf7f8b0a5e9408633929b448",
+      "bytes": 8258653
+    },
+    "eval_data/world_knowledge/jeopardy_all.jsonl": {
+      "sha256": "187e7f270a440c63d6cf11a57459fdc7e0bce889338225e42cc88e24ee13d52e",
+      "bytes": 364582
+    },
+    "eval_data/world_knowledge/bigbench_qa_wikidata.jsonl": {
+      "sha256": "bb0d22727cb25beffb022c8e8c0c3e1159c8b3c7bd7284603c0d6491f8616265",
+      "bytes": 1639702
+    },
+    "eval_data/world_knowledge/arc_easy.jsonl": {
+      "sha256": "d2d12e59543acf9a5ef6079634a72b30215e36c2fd4236fff3bc855d287b87f5",
+      "bytes": 636665
+    },
+    "eval_data/world_knowledge/arc_challenge.jsonl": {
+      "sha256": "1ae3aeedf1951d881cbd5c2e3a31e78a1993d251479afbe4cb413b6707244636",
+      "bytes": 365606
+    },
+    "eval_data/commonsense_reasoning/copa.jsonl": {
+      "sha256": "595dca44dec54c849490bd403a3e24a29e3b944065783222ebb0eb1a55298846",
+      "bytes": 14627
+    },
+    "eval_data/commonsense_reasoning/commonsense_qa.jsonl": {
+      "sha256": "2771f63f8127c0725b1f6b0ef2cd2ef6469168ae5875fc8d276b25b4f32c8c1a",
+      "bytes": 258861
+    },
+    "eval_data/commonsense_reasoning/piqa.jsonl": {
+      "sha256": "d2870e73aec5154df3faf259b7700876e11608eebdf69e9d6667435673dbe4e0",
+      "bytes": 533992
+    },
+    "eval_data/commonsense_reasoning/openbook_qa.jsonl": {
+      "sha256": "adb2e5c7f8db810ddad4d6b2bf53dcc86dcc545499f7aafcaf42a8e179476c09",
+      "bytes": 88043
+    },
+    "eval_data/language_understanding/lambada_openai.jsonl": {
+      "sha256": "411bfbe5b9054346b6a19299c0242670adbefb9162efd958593cbc0290b8c9dc",
+      "bytes": 1895241
+    },
+    "eval_data/language_understanding/winograd_wsc.jsonl": {
+      "sha256": "746336c27cd2e39a554cb1b8b4869d0f1ae2577ac5bfe799842d26bca5a5bf5e",
+      "bytes": 60523
+    },
+    "eval_data/language_understanding/winogrande.jsonl": {
+      "sha256": "ea1592526f3bfdd0948ed3acb1b4dfa3f83d23698917118688ee1df7f8d4b8d7",
+      "bytes": 312369
+    },
+    "eval_data/symbolic_problem_solving/bigbench_dyck_languages.jsonl": {
+      "sha256": "106ba9ac7507c7ab385c5e59c49cd57aa83025abf080d9b2a2661c0d6c6dbcc5",
+      "bytes": 198916
+    },
+    "eval_data/symbolic_problem_solving/agi_eval_lsat_ar.jsonl": {
+      "sha256": "9ffd73480b51746c11627e56239f8b87035eb255cb92c3a58fd64e2e4b65fb56",
+      "bytes": 219517
+    },
+    "eval_data/symbolic_problem_solving/bigbench_cs_algorithms.jsonl": {
+      "sha256": "8485683a8c7e7e6c9fc6ca3cc81140fd85edb27f34406a6736d1539cf7ebcb3a",
+      "bytes": 235435
+    },
+    "eval_data/symbolic_problem_solving/bigbench_operators.jsonl": {
+      "sha256": "41e2964ad619c49edd97c22b2c50f922a0241255d906a754bf81a20f4f66b85f",
+      "bytes": 35375
+    },
+    "eval_data/symbolic_problem_solving/bigbench_repeat_copy_logic.jsonl": {
+      "sha256": "8febd2c0080a15680cd17f92bfa30d87abcfac021e646e55d0b8ad69f0cfa767",
+      "bytes": 7158
+    },
+    "eval_data/reading_comprehension/squad.jsonl": {
+      "sha256": "41fe6c43e725c0dc9161465066932c46edc390bf4019c361c500bbc4b766a350",
+      "bytes": 9810616
+    },
+    "eval_data/reading_comprehension/coqa.jsonl": {
+      "sha256": "0c2b8029776a138f755d065b9506eb8e91bbd38c44dce321a75f9987bb7875aa",
+      "bytes": 18588497
+    },
+    "eval_data/reading_comprehension/boolq.jsonl": {
+      "sha256": "454ff101e614370bb1807fe7ebbda6fdb57e794b9662cc1ccae211bf1ff626c8",
+      "bytes": 2210395
+    },
+    "eval_data/language_understanding/bigbench_language_identification.jsonl": {
+      "sha256": "80c98d8e7ab8213513d1643886229c05c40a6837353b07c19ac7bd860668954e",
+      "bytes": 3940808
+    }
+  },
+  "bundle_archive_sha256": "90a7c19e28ee7a52b4f6e1f87658deb9fde7f63deba2379045bdb1fe9ea5d200",
+  "trace_manifest_sha256": "bc02ae4c05f4ccbde147540308704fb9e2c4ef7c9156ca24fd01b412a16af067",
+  "extracted_bundle_members_verified": 23,
+  "limits": [
+    "Oracle ceilings and target arithmetic are not forecasts or deployable selectors.",
+    "Rounded option losses limit near-miss precision.",
+    "Literal substring evidence is a diagnostic, not a semantic answerability test.",
+    "No training, fitting, inference changes or device execution."
+  ],
+  "live_server_f5_trace_manifest_verified": "18a7b8acb0ee7fd6be93582fccef677ac552965d89f814914404b32fd2409e45"
+}

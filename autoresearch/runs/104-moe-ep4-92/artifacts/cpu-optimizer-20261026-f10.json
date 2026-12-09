@@ -1,0 +1,76 @@
+{
+  "cpu_direct_registry_and_padding": "pass",
+  "meta_plan": {
+    "shape": {
+      "width": 1536,
+      "expert_hidden": 2048,
+      "layers": 15
+    },
+    "shared_dp64": {
+      "world": 64,
+      "muon_chunks": 20,
+      "muon_chunk_elements": 7077888,
+      "muon_padding_ranges": [],
+      "muon_gradient_buffer_bytes": 1811939328,
+      "muon_live_buffer_bytes": 566231040,
+      "muon_owned_master_bytes": 28311552,
+      "muon_velocity_bytes": 56623104,
+      "muon_second_bytes": 18432,
+      "zero_table_count": 7,
+      "persistent_model_and_optimizer_bytes": 4004084740,
+      "first_step_small_adam_state_bytes": 751604
+    },
+    "expert_dp16": {
+      "world": 16,
+      "muon_chunks": 16,
+      "muon_chunk_elements": 6291456,
+      "muon_padding_ranges": [
+        [
+          47185920,
+          50331648
+        ],
+        [
+          97517568,
+          100663296
+        ]
+      ],
+      "muon_gradient_buffer_bytes": 402653184,
+      "muon_live_buffer_bytes": 402653184,
+      "muon_owned_master_bytes": 25165824,
+      "muon_velocity_bytes": 50331648,
+      "muon_second_bytes": 16384,
+      "zero_table_count": 0,
+      "persistent_model_and_optimizer_bytes": 918568980,
+      "first_step_small_adam_state_bytes": 0
+    },
+    "same_expert_bank_dp64_comparison": {
+      "world": 64,
+      "muon_chunks": 30,
+      "muon_chunk_elements": 3145728,
+      "muon_padding_ranges": [],
+      "muon_gradient_buffer_bytes": 805306368,
+      "muon_live_buffer_bytes": 377487360,
+      "muon_owned_master_bytes": 12582912,
+      "muon_velocity_bytes": 25165824,
+      "muon_second_bytes": 8192,
+      "zero_table_count": 0,
+      "persistent_model_and_optimizer_bytes": 1239425044,
+      "first_step_small_adam_state_bytes": 0
+    },
+    "local_persistent_model_and_optimizer_bytes": 4922653720,
+    "excludes": [
+      "activations",
+      "FP8 caches",
+      "temporary compiler/runtime workspaces",
+      "late EMA shards",
+      "host-memory system",
+      "post-step publication temporaries",
+      "model rotary buffers"
+    ]
+  },
+  "passed": true,
+  "source_sha256": "0705a7ac9daf45cdf9dbac9180c8dbb9a5c3ce8ed8e1a745b2e801803dca1822",
+  "checker_sha256": "c84ac0ae7bbad3126ce7caa41e815e27fddf9d6d03d4523fdf1987b565dee115",
+  "timestamp_utc": "2026-10-26T20:17:38.415440+00:00",
+  "scope": "CPU direct-gradient/padding invariants and meta allocations; no device execution"
+}

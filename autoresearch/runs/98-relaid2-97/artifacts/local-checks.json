@@ -1,0 +1,18 @@
+{
+ "status": "passed",
+ "source_sha256": "4117d99d56e025f1ff8eee75c88daede6fe42b75e81f0f0636249b7b1a19225d",
+ "checked_at_utc": "2026-10-24T22:25:00Z",
+ "checks": {
+  "check_98.py (CPU, native kernel built)": "PASS (24 checks): run 97/98 checks, int8 + one-byte moments, fp8 checkpoint tables (lookup ~= gather), speed switches (early snapshot + int8 H2D + async push) == off bitwise on tables and gathered rows",
+  "check_native98.py (CPU)": "PASS: native update/gather vs torch chunk functions (within one code), gather_dequant exact; 41 ms vs 159 ms per 94K-row update",
+  "check_h2d98 (device, h2d98-01/02)": "PASS compiled device dequant bitwise == host bytes; NKI dequant 706,174 mismatches (kept off)",
+  "check_overlap98 (device, ovl98-01)": "host<->device copies wait for the queued device work (both return at the 80 ms chain end): no overlap possible from the training thread",
+  "check_cerow98 (device, cerow98-01)": "CE_ROW_SCALE: 521 of 537M dz values differ, loss and dW bitwise, fwd+bwd 55.15 -> 53.95 ms (enabled; accuracy accepted by the user)",
+  "check_wgrad98 (device, wgrad98-01/02)": "FP8 wgrad accurate (rel L2 0.037) but slower than the bf16 graphs (3.10/2.79/2.62 vs 2.16/2.43/1.59 ms); quantize-once blocked (torch-neuronx cannot return NKI float8_e4m3 tensors). Off.",
+  "check_headbwd98 (device, headbwd98-01)": "current head backward graph 29.7 ms is the fastest: rows8k 30.9, [W|code] 61.7, both 59.8, split 69.5 ms",
+  "profiles (64 ranks, 350 updates, unscored)": "prof98-01 (P3 + native) 811.7 ms/update all-rank median; prof98-05 (+ early snapshot, int8 H2D, GIL 0.5 ms) 793.6; prof98-06 (+ CE_ROW_SCALE, pre-wait addressing, native int8 gather) 792.1; prof98-02/03/04 aborted at update 4 (off-thread device copies during OOM recovery: ASYNC_PUSH, kept off)",
+  "prepare.py check": "check passed",
+  "make lint": "All checks passed",
+  "make autoresearch-check": "FAILS on a pre-existing ledger gap (run folders 90, 93-96, 98 lack runs.jsonl entries); not caused by this source"
+ }
+}

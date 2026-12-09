@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-10-10T22:18:49.445782+00:00",
+  "command": "uv run --locked python autoresearch/runs/05-late-ema/support/check_candidate.py",
+  "source_sha256": "c350700bddc2b7e17abbf9264acebe333a8a596fd2b9e2b52d6f9711601f4056",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checks": [
+    "Only declared EMA integration and explicit reserve differ from selected parent",
+    "Analytic half-life, cadence, forced sample and shard recurrence",
+    "Actual two-rank local Gloo gather, replica agreement and checkpoint",
+    "Averaged tiny checkpoint exact logits after reload",
+    "CPU fixed tokenizer, causality and stateless inference adapter",
+    "64-rank batch and1800/14400horizon mapping"
+  ],
+  "limitations": "CPU fixtures only; Neuron compilation, runtime costs, peak memory, explicit gradients and device rank hashes unmeasured."
+}

@@ -1,0 +1,325 @@
+{
+  "builder": "package_150c.py (compact unparse + original f-strings, from /dev/shm/frontier-154-pkgwork/c315/text)",
+  "source": "/dev/shm/frontier-154-src/build_src_c315.py",
+  "source_sha256": "b4b10d086348e59835a862feba36abc3a68b257c3d6e68785338f8302538c458",
+  "source_bytes": 1644361,
+  "env_file": "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/154-stack-153/support/envs/stack-c315-4h.env",
+  "env_sha256": "1117373a45086ef61abac8ee758de445717f7de76fd9759157f0b5a72a10ea29",
+  "frozen_switches": {
+    "R119_ANS_CASE": "2",
+    "R119_ANS_SPAN": "2",
+    "R119_ANS_SPAN_KEEP": "112",
+    "R119_ANS_STOP": "1",
+    "R119_ANS_TRIM": "1",
+    "R119_BRACKET_ALL": "1",
+    "R119_BRACKET_FULL": "1",
+    "R119_BRACKET_LABELS": "Input:|Output:",
+    "R119_BRACKET_NEST": "1",
+    "R119_BRACKET_TRAIL": "1",
+    "R119_BVALID": "0",
+    "R119_BVALID_MID": "0",
+    "R119_CANON_FULL": "1",
+    "R119_CLEAN": "1",
+    "R119_DEPTH": "22",
+    "R119_EXTQA_EXACT": "1",
+    "R119_HBM_ATTN_T": "1",
+    "R119_HBM_CE_INPLACE": "1",
+    "R119_HBM_HEAD_SCRATCH": "1",
+    "R119_HBM_MIX_RECOMPUTE": "1",
+    "R119_HBM_REPORT": "1",
+    "R119_HOSTMEM_FP8": "1",
+    "R119_HOSTMEM_INT8": "1",
+    "R119_HOSTMEM_MEMLOG": "1",
+    "R119_HOSTMEM_NHEADS": "16",
+    "R119_HOSTMEM_PRIVATE_MOM": "1",
+    "R119_HOSTMEM_ROWS_MULT": "3",
+    "R119_LANE_CAPS": "mixedqa:0.035,arith:0.002,qa2long:0",
+    "R119_MASK": "",
+    "R119_MATRIX_LR_MULT": "0.75",
+    "R119_MC_ALLROT": "1",
+    "R119_MC_FORMS": "1",
+    "R119_MC_LETTERSESS": "1",
+    "R119_MC_LETTER_IID": "1",
+    "R119_MC_NO_NEGATED": "1",
+    "R119_MC_ROTATE": "1",
+    "R119_MEM_HASH": "xor",
+    "R119_MEM_SPAN": "7",
+    "R119_MEM_SPAN_PREV": "7",
+    "R119_MINER_NICE": "5",
+    "R119_MIXED": "qa2short:0.65,qa2longx:0.10,yesno:0.25",
+    "R119_NGRAM": "1",
+    "R119_NGRAM_FIT_START": "0.80",
+    "R119_NGRAM_GATE": "prev",
+    "R119_NGRAM_NICE": "19",
+    "R119_NGRAM_V2": "1",
+    "R119_QA2LONG_EXACT": "1",
+    "R119_QA_LABELLED": "1",
+    "R119_RELAID_EXTRA": "16",
+    "R119_RELAID_EXTRA_PROC": "1",
+    "R119_SCALAR_LR_MULT": "0.5",
+    "R119_SPD1_KEEP_R": "all",
+    "R119_SPD1_WGRAD_ROWS": "4096",
+    "R119_SPD2_EARLY_PREP": "1",
+    "R119_SPD2_H2D": "nb",
+    "R119_SPD2_SCHED_NB": "1",
+    "R119_SPDC_PROJ_INTO": "1",
+    "R119_SPDC_WGRAD_INTO": "1",
+    "R119_TASKMIX": "1",
+    "R119_TASKMIX_DROPPED_BYTE": "128",
+    "R119_TASKMIX_KINDS": "yesno,mc,shortqa,extqa,qa2,arith",
+    "R119_YESNO_LOWER": "1",
+    "R119_YESNO_NATURAL": "1",
+    "R119_YESNO_NOECHO": "1",
+    "R119_YESNO_SESS_EXTRA": "1",
+    "R119_YESNO_SESS_IID": "1",
+    "R149_NGRAM_OVERFILL": "1",
+    "R149_NUMA_LOCAL": "1",
+    "R149_PIN": "1",
+    "R150_D2H_CHUNKS": "2",
+    "R150_D2H_TEMP": "1",
+    "R150_H2D_CHUNKS": "4",
+    "R150_H2D_CODES": "1",
+    "R150_KATTN_BWD": "3",
+    "R150_KCE_BWD": "1",
+    "R150_KMLP_BWD": "1",
+    "R150_KMLP_FWD": "1",
+    "R150_LIVE_LAZY": "1",
+    "R150_MEMACC": "1",
+    "R150_MEMGATE_FWD_V2": "1",
+    "R150_MEMGATE_V2": "1",
+    "R150_SWITCH_INTERVAL": "0.0005",
+    "R151_LANE_CAPS_EARLY": "mixedqa:0.0145",
+    "R151_LANE_CAPS_LATE": "mixedqa:0.0435,qamc:0.025",
+    "R151_LATE_FROM": "0.75",
+    "R151_LATE_REPEATS": "1",
+    "R151_POOL_MAX": "16384",
+    "R152_KBWD_MG": "15",
+    "R152_KBWD_RN": "4",
+    "R152_KBWD_XSA": "1",
+    "R152_KFWD_GATE": "681",
+    "R152_KFWD_LIN": "193",
+    "R152_KFWD_MIXR": "2",
+    "R152_OPT_GATHER_W": "1",
+    "R152_PROLOGUE_PREP": "1",
+    "R153_BRACKET_ALL_LATE": "1",
+    "R153_BRACKET_LATE": "2",
+    "R153_HOWTO_FRAC": "0.25",
+    "R153_HOWTO_LATE": "1",
+    "R153_LATE_ONLY": "1",
+    "R153_MCL_MAX_LATE": "14",
+    "R153_MC_EXT": "1",
+    "R153_MC_QA": "1",
+    "R153_MC_REPLAY": "1",
+    "R153_MIXED_LATE": "qa2short:0.59,qa2longx:0.10,yesno:0.25,mcqa:0.06",
+    "R153_MIX_AVAIL": "1",
+    "R153_QAMC": "0.2",
+    "R153_QA_REPLAY": "extqa,arith",
+    "R153_ROW_LR_FLOOR": "0.4",
+    "R153_SAVE_PROBE_GB": "8",
+    "R153_YN_NATP": "1",
+    "R153_ZB_MASK": "1",
+    "R154_CASE_LATE": "0.75",
+    "R154_GROW": "3-15",
+    "R154_GROW_AT": "0.25",
+    "R154_GROW_DEC": "1",
+    "R154_GROW_INIT": "copy",
+    "R154_STREAM_SAVE": "1"
+  },
+  "dropped_switches": [],
+  "frozen_reads": 306,
+  "flags_folded_on": 193,
+  "if_folds": 185,
+  "lines_removed_unreferenced_defs": 1103,
+  "ifexp_folds": 85,
+  "lines_removed_unreferenced_nested_defs": 3053,
+  "removed_nested_defs": [
+    [
+      "memgate_fwd",
+      34
+    ],
+    [
+      "memgate_bwd",
+      66
+    ],
+    [
+      "memgate_bwd_g3",
+      68
+    ],
+    [
+      "memgate_bwd_acc",
+      73
+    ],
+    [
+      "add_norm_bwd",
+      19
+    ],
+    [
+      "softcap_ce_bwd3_sh",
+      84
+    ],
+    [
+      "softcap_ce_bwd3_ip",
+      86
+    ],
+    [
+      "softcap_ce_bwd3_ip_sh",
+      88
+    ],
+    [
+      "head_ce_fwd_sh",
+      73
+    ],
+    [
+      "head_ce_fwd_into_sh",
+      72
+    ],
+    [
+      "head_ce_bwd_dx_spdd",
+      100
+    ],
+    [
+      "head_ce_bwd_dx_spdd_sh",
+      102
+    ],
+    [
+      "mlp8_fwd_lean",
+      153
+    ],
+    [
+      "mlp8_bwd",
+      134
+    ],
+    [
+      "mlp8_fwd_sr",
+      159
+    ],
+    [
+      "mlp8_fwd_y_sr",
+      157
+    ],
+    [
+      "mlp8_hidden_sr",
+      75
+    ],
+    [
+      "mlp8_bwd_lean_sr",
+      139
+    ],
+    [
+      "spdb_wsum1_into",
+      4
+    ],
+    [
+      "spdb_wsum2_into",
+      4
+    ],
+    [
+      "spdb_wsum4_into",
+      4
+    ],
+    [
+      "lin8_bwd",
+      73
+    ],
+    [
+      "lin8ve_bwd",
+      79
+    ],
+    [
+      "lin8_bwd_v_k150",
+      31
+    ],
+    [
+      "lin8rope_fwd",
+      126
+    ],
+    [
+      "ropenorm_bwd2",
+      61
+    ],
+    [
+      "lin8rope_gate_fwd_pm",
+      152
+    ],
+    [
+      "ropenorm_bwd2_pm_spd2",
+      63
+    ],
+    [
+      "fa_attn_bwd_pm",
+      115
+    ],
+    [
+      "fa_attn_bwd_pm2c",
+      151
+    ],
+    [
+      "fa_attn_bwd_pm2c_t",
+      153
+    ],
+    [
+      "_adam_adam_kernel",
+      32
+    ],
+    [
+      "_o4_id_base",
+      2
+    ],
+    [
+      "_mg_stats",
+      30
+    ],
+    [
+      "_add_bwd_chunk",
+      10
+    ],
+    [
+      "_spdb_wsum_rows",
+      22
+    ],
+    [
+      "_spdb_wsum_done",
+      6
+    ],
+    [
+      "_k150_l8b_stage1",
+      24
+    ],
+    [
+      "_k150_l8b_stage2",
+      28
+    ],
+    [
+      "proj8_fwd_pm",
+      48
+    ],
+    [
+      "proj8_bwd_pm",
+      96
+    ],
+    [
+      "_xsa_tile_fwd",
+      25
+    ],
+    [
+      "_rows_to_fp8T",
+      24
+    ],
+    [
+      "_fp8_rows_matmul",
+      8
+    ]
+  ],
+  "train.py": {
+    "bytes": 944605,
+    "sha256": "66918b5bbce8fdbc2d66315ed5e11bc2daeea59a72aa980a846aa3e2b6b47542"
+  },
+  "inference.py": {
+    "bytes": 3253,
+    "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+  },
+  "config_values_compared": 687,
+  "python311_syntax": "ok",
+  "text_package_train_sha256": "0878328880bf8bb70b8f72e256c78eb2c3fd126a54b73426695dde14ed07085d",
+  "fstrings_restored": 459
+}

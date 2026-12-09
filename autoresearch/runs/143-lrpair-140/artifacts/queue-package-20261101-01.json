@@ -1,0 +1,58 @@
+{
+  "run_id": "143-lrpair-140",
+  "source_sha256": "f0dfcbad9de45c35233a7a3d5d18feb2a2909aecef74a4082d76cdb8bac9f6a4",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "files": {
+    "train.py": {
+      "bytes": 748348,
+      "sha256": "f0dfcbad9de45c35233a7a3d5d18feb2a2909aecef74a4082d76cdb8bac9f6a4"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "label": "20261101-01",
+  "status": "submitted",
+  "prepared_at_utc": "2026-11-01T00:54:43+00:00",
+  "base_package": {
+    "path": "autoresearch/runs/119-autodata-103/artifacts/submission-20261029-05.zip",
+    "train_py_sha256": "3e43ad0925f0e46aec0ce2c3cc71f957c47781c7c848a2f87a935984cc7f0a6f",
+    "submission_id": "sub-38a38700"
+  },
+  "canonical_source_sha256": "9460055845400f238de2edbbd1b9ff8e4811ed091fb149b4afa1b5932dd865ae",
+  "source_changes": "sub-38a38700's train.py (the maxcore-04 package) with SCALAR_LR 0.25 -> 0.125 (x0.5) and MATRIX_LR 0.04375 -> 0.0328125 (x0.75)",
+  "checks": {
+    "package_checks": {
+      "receipt": "autoresearch/runs/143-lrpair-140/artifacts/local-checks-submission-20261101-01.json",
+      "status": "passed",
+      "names": [
+        "base",
+        "diff",
+        "canonical",
+        "value",
+        "inference",
+        "upload_settings",
+        "prepare"
+      ]
+    }
+  },
+  "evidence": {
+    "blind": true,
+    "configuration_evidence": "sub-38a38700 (official BPB 0.720008, CORE 0.341636)",
+    "variant_evidence": "none on the device"
+  },
+  "limitations": [
+    "Blind: no device attempt of this source exists; it is sub-38a38700's upload (official BPB 0.720008, CORE 0.341636) with two constants changed.",
+    "Each change scored positive alone on sub-38a38700 (run 140 sub-e2fa2e01: BPB -0.004468; run 137 sub-50f81947: BPB -0.001478); their sum is not measured. The d22x recipe ran the pair with 22 blocks (local BPB 0.715719).",
+    "Model, checkpoint and inference are run 103's; run 103's four-hour checkpoint stands in for scorer compatibility, scoring time and stored data, as for sub-38a38700."
+  ],
+  "submission": "Submitted by the collaborator as sub-3f3a20d1 (2026-11-01).",
+  "archive": {
+    "path": "autoresearch/runs/143-lrpair-140/artifacts/submission-20261101-01.zip",
+    "bytes": 159362,
+    "sha256": "94776b0caddda60c91cf37b1cde7071e638dc7d75d75f39fade0726779b8f72b"
+  }
+}

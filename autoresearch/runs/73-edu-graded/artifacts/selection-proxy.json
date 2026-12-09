@@ -1,0 +1,83 @@
+{
+  "scope": "CPU proxy on training shards 0 (selection pool) and 1 (first 12,000 unfiltered documents); no evaluation shard, model training or CORE data",
+  "token_budget_per_rule": 13038199,
+  "interpolation_beta": 50.0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "unselected_seed_spread": 0.0010845185521257683,
+  "rules": {
+    "unselected": {
+      "documents_kept_fraction": 1.0,
+      "word_share_kept": 1.0,
+      "score3_share_of_kept_words": 0.37393197756375407,
+      "bigram_bits_per_byte": 1.891895829111798,
+      "shift_vs_unselected": 0.0
+    },
+    "62-data-select": {
+      "documents_kept_fraction": 0.7747744605654762,
+      "word_share_kept": 0.9455443748700433,
+      "score3_share_of_kept_words": 0.3927319163109033,
+      "bigram_bits_per_byte": 1.8929529249507848,
+      "shift_vs_unselected": 0.0010570958389868323
+    },
+    "63-edu-filter": {
+      "documents_kept_fraction": 0.8488537016369048,
+      "word_share_kept": 0.9095338598257171,
+      "score3_share_of_kept_words": 0.41112485645713737,
+      "bigram_bits_per_byte": 1.892524057306358,
+      "shift_vs_unselected": 0.0006282281945599877
+    },
+    "71-length-strict": {
+      "documents_kept_fraction": 0.5441429501488095,
+      "word_share_kept": 0.7997964861273509,
+      "score3_share_of_kept_words": 0.4335842596331255,
+      "bigram_bits_per_byte": 1.8950227980500456,
+      "shift_vs_unselected": 0.0031269689382475985
+    },
+    "72-clean-length": {
+      "documents_kept_fraction": 0.7634858630952381,
+      "word_share_kept": 0.9265317333326254,
+      "score3_share_of_kept_words": 0.4007908644035552,
+      "bigram_bits_per_byte": 1.8928321787907916,
+      "shift_vs_unselected": 0.0009363496789935866
+    },
+    "73-edu-graded": {
+      "documents_kept_fraction": 0.46176292782738093,
+      "word_share_kept": 0.6431909198829457,
+      "score3_share_of_kept_words": 0.5773487199839332,
+      "bigram_bits_per_byte": 1.8962294134825146,
+      "shift_vs_unselected": 0.0043335843707166255
+    },
+    "74-edu-anneal cooldown": {
+      "documents_kept_fraction": 0.1953125,
+      "word_share_kept": 0.3713454542997072,
+      "score3_share_of_kept_words": 1.0,
+      "bigram_bits_per_byte": 1.908684414820363,
+      "shift_vs_unselected": 0.016788585708565007
+    },
+    "62 + junk-free score >= 1": {
+      "documents_kept_fraction": 0.541015625,
+      "word_share_kept": 0.73219775553065,
+      "score3_share_of_kept_words": 0.5071655184610336,
+      "bigram_bits_per_byte": 1.8951620177648068,
+      "shift_vs_unselected": 0.0032661886530087614
+    },
+    "62 + junk-free score >= 2": {
+      "documents_kept_fraction": 0.34141322544642855,
+      "word_share_kept": 0.5357929178765287,
+      "score3_share_of_kept_words": 0.6930764515728114,
+      "bigram_bits_per_byte": 1.9007067815835794,
+      "shift_vs_unselected": 0.00881095247178143
+    },
+    "62 + junk-free score >= 4": {
+      "documents_kept_fraction": 0.10573614211309523,
+      "word_share_kept": 0.2522347365500609,
+      "score3_share_of_kept_words": 1.0,
+      "bigram_bits_per_byte": 1.9178503190371317,
+      "shift_vs_unselected": 0.025954489925333668
+    }
+  }
+}

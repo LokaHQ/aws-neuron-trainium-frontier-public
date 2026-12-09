@@ -1,0 +1,213 @@
+{
+ "run": "146-xolt3-hm8-119",
+ "status": "PREDECLARED 2026-11-01T04:03:09Z by the main agent (Claude Opus 5.5/high, session a0d9c400) for probe-1800-xolt3r-01; drafted by xolt-analysis, finalized after CPU and full-64 device validation on the exact train.py below.",
+ "declared_at_utc": "2026-11-01T04:03:09Z",
+ "authority": {
+  "probe": "the user, handoff artifacts/claude-handoff-20261101T023514Z.md: one full-topology device validation and ONE fresh 1800 s integration probe, after every safety/resource gate passes and coordination shows a free device window. Not a queue.",
+  "full": "the user, artifacts/ORDER-146-FULL-20261101T024450Z.md (02:44:50Z): conditional authorization for ONE fresh 14400 s run 146 only if the measured evidence supports high confidence that it completes and is expected to be our best run; requires a written go/no-go in artifacts/ first. No push, no submission, no queue."
+ },
+ "mechanism": "XOLT v3, Them Bones-style exact output-side logit tables, on run 119's best four-hour stack (d22x backbone 22x1536, hm8 int8 host tables at 2x rows, 1 GiB in-run n-gram store, gains-only lanes). Tables: previous-token [32768 x 32768], skip tables keyed by t-1, t-2, t-3 (R119_XOLT_SKIP=2,3,4), and 90,736 exact order-2 context rows whose keys are count-selected in-run from the batches of updates 0-199 and then frozen; interleaved row layout (row = 4*token + slot, ctx rows after, one zero no-key row). All rows zero-initialized and trained only by row SGD on the model's own next-token loss gradient (p - y summed per row), step lr*lrm/(n0 + max(C_r, hits_r)), hit caps 512 (token tables) / 128 (ctx); summed into the raw logits before the softcap. Device path: acc=3 interleaved fetch from a bf16 copy, one all_to_all, planned one-pass exchange+scatter (no legacy kernel, no overflow fallback), host work at the next-batch fetch point. Scoring: host-resident memory-mapped table, rows gathered on the host, added before the softcap, then the n-gram mixture.",
+ "question": "Does the context branch (rows active from update 200) give a lasting quality gain that survives the throughput and finalization-reserve cost, and does the repaired stack run, export and score end to end at full topology?",
+ "parent": {
+  "best_four_hour": "119-autodata-103 full-14400-fp8x2ng-01: train_fp8n 06efdf34406f525899ca47d55d4e8c585fbca43378ce405c6d5d141f1157b629, env support/parent/fp8x2ng-01.env (a74df0b5...); 16,644 updates, 17,452.5M tokens, training_seconds 14273.0; local BPB 0.711527725558154, CORE 0.352221593631292 (local, not official). Its upload sub-411229e3 is already submitted (do not resubmit); it is not listed on the public board at lastUpdated 2026-11-01T02:27:39Z, which lists only the team's best entry (sub-d69332f7, composite 0.104939), so its official score is either pending or worse than that entry. Check the portal before using it.",
+  "matched_reference_probe": "119-autodata-103 probe-1800-hm8x2ng-01 (/mnt/frontier-data/frontier-attempts/119-autodata-103/probe/probe-1800-hm8x2ng-01): train_hm8 54585c46a06cba36028907b0dc082cb5513d0e007b8d7c0bb9ef824b6aa974d5, launched by /mnt/frontier-data/autodata-analysis/queue8.sh through gen_run.sh 77ffe0658934a257436a71d28a7fa395cefa38810b2f37af520946d009bd46c6 (common + D22X + fp8x2ng RUN_ENV + hm8 four switches), runner run_probe_nocore.sh (BPB only; CORE never scored), git 14b8387f; 1,900 updates, 1,992.3M tokens, training_seconds 1688.2, stop lrm 0.112, step dt ~0.86 s; public BPB 0.8094989606877885 (eval 339.8 s, wall 6:20.6); checkpoint 73,277,957,943 B, non-parameter 1,073,006,883 B (headroom 734,941 B). final.pt is retained.",
+  "other_reference": "probe-1800-fp8x2ng-01 (train_fp8n, same lanes): BPB 0.808921, 1,925 updates; not a matched hm8 control. Nearest 30-min CORE with the same gains-only lanes: probe-1800-d22z-04-02 (lanes4, 1x bf16 tables, no n-gram store) CORE 0.2409, BPB 0.809267 - unmatched.",
+  "failed_attempt": "119-autodata-103 probe-1800-xolt3h-full-01 (train_xolt3h cde399a3, not preserved; same env plus R119_XOLT_PLAN_TCAP=tight): plan overflow at update 200 -> legacy scatter compiled mid-run (49.96 GB of NKI scratch) -> stall; SIGTERM 01:23Z; host hang ~01:24:22Z. No checkpoint."
+ },
+ "source": {
+  "train.py": "26a34bd9fc667ba4acce51b5190743f750f5d4ce176da3ca5f5a722708797116",
+  "inference.py": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "embedded_modules": {
+   "fetch": "xolt3_k_fetch.py 974b71ad (TBD-final)",
+   "scatter": "xolt3_k_scatter.py 2fa719b9 (TBD-final: capacity / multi-pass repair)",
+   "ctx": "xolt3_ctx.py 8d6c9760 (TBD-final)"
+  },
+  "env_file": "support/xolt3r.env sha256 dee35ab2f4e86391d8bcaa4125a17337924697b2f55d061d981115f7d29019f4 (R119_XOLT_PLAN_TCAP='960,704', R119_XOLT_PLAN_PASSES='3')",
+  "runner": {
+   "support/run_attempt.sh": "0c0814f230935e2036b3bc8c23d193ee38666247b8b5b0e022d352c49975d1e3",
+   "support/run_probe.sh": "598b7984eed9b9f67b2f1cd875d5f97469c52c4d0bf5493e643f2b08a9a26318",
+   "support/run_full.sh": "6f58e71cd4d32d9d6e80f278e871fca6be9d575b9c54851cf050938f5c46a7f0",
+   "support/evaluate_core.sh": "f6873a3f6608fa75263e0325b486d3c6f127b43383f77ac4596381786a1269fb",
+   "support/verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420"
+  },
+  "scorers": {
+   "prepare.py": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f (equal to the reference probe's)",
+   "core_eval/score.py": "ef1cd0f757af14e084f3e22bffaa37346ed507fda73bfcf0960d4dc89923841d",
+   "core_eval/evaluator.py": "7c86e2c9c399c9d3a930c6b809fff7ae2a9735b44d85624e4b11a4e07d71c105",
+   "core_bundle_pin": "autoresearch/core-bundle.json 7db9bb10f0ff53f7da65ecb577b5633a732f2ecea8320460c75973ac4baf849c (bundle 90a7c19e28ee7a52b4f6e1f87658deb9fde7f63deba2379045bdb1fe9ea5d200)"
+  },
+  "snapshot": "The runner copies train.py and inference.py into <attempt>/source/ and both training and both scorers run from that copy (run 119 ran the run-root file), so concurrent edits cannot change a running attempt or its scoring; <attempt>/source-manifest.sha256 also hashes prepare.py, the scorers, the bundle pin, the env file and every support file.",
+  "kernels": {
+   "note": "embedded in train.py (fetch xolt3_k_fetch.py 974b71ad, scatter kernels 2fa719b9 unchanged; host planner + multi-pass wrapper + coordinated abort new in 26a34bd9; ctx 8d6c9760 minus one import)"
+  },
+  "prepare.py": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "runner_fix_note": "04:05Z: first launch refused at env parsing (BASH_REMATCH reset by the second [[ =~ ]] under set -u; exit 1 before any directory, guard or device action). Fixed by capturing key/value first; parse-only dry run: 70 switches. No change to the environment, source or criteria. 04:04Z attempt probe-1800-xolt3r-01: corpus verified (6500 shards) then the launch guard refused (exit 3, no training): 'core residue: device_mem present 524288 B, models loaded 0' = a uniform 4,096 B on each of the 128 physical cores left by the clean devtest exits, with no owner process. Guard changed to allow <= 4,096 B per core with 0 models loaded (and to log every core's counter); owner/process/model checks unchanged. The probe runs as probe-1800-xolt3r-02; attempt 01's records stay in out/probe/.",
+  "probe_env_file": "support/xolt3r-probe.env sha256 c00e5df7810028293de0f55156f58c741acafc43e0e13a0608712bfd75b12f78 (R97_PROBE_SAVE='1'; probe mode only; full mode refuses it)"
+ },
+ "environment": {
+  "switches": "support/xolt3r.env: 61 switches identical to probe-1800-hm8x2ng-01's (33 gains-only lane switches = run 138 / sub-d69332f7's lane set exactly; R119_MASK=''; 19 D22X incl. the 7 KEEP; 4 fp8x2ng RUN_ENV; 4 hm8) plus R119_XOLT=1 R119_XOLT_V3=1 R119_XOLT_SKIP=2,3,4 R119_XOLT_CTX=90736 R119_XOLT_LAYOUT=interleaved R119_XOLT_SCATTER=planned R119_XOLT_PLAN_TCAP=TBD R119_XOLT_PLAN_PASSES=TBD(if it exists) R119_XOLT_RESERVE=30 (explicit default).",
+  "xolt_defaults_left": "R119_XOLT_PREV=1, R119_XOLT_LR=1.0, R119_XOLT_LR_SKIP=1.0, R119_XOLT_LR_CTX=1.0, R119_XOLT_N0=1.0, R119_XOLT_HCAP=512, R119_XOLT_HCAP_SKIP=512, R119_XOLT_HCAP_CTX=128, R119_XOLT_LRM=1, R119_XOLT_RULE=ema, R119_XOLT_T=0, R119_XOLT_CLAMP=32, R119_XOLT_CLAMP_EVERY=100, R119_XOLT_CTX_FREEZE=200, R119_XOLT_FETCH='' (bf16 copy under acc=3), R119_XOLT_FETCH_ACC='' (3), R119_XOLT_EXPORT=fwd, R119_XOLT_CHUNKS=16, R119_XOLT_FENCE=1, R119_XOLT_V4=1, R119_XOLT_FP8=1, R119_XOLT_SCREEN_STEPS=0, R119_XOLT_PLAN_MARGIN=1.2 (unused unless tight)",
+  "hidden_switch_audit": "Every os.environ read of run 146 train.py dba375c7 (206 reads, 200 names) against train_hm8 54585c46: no default changed and no read removed; new reads are only the XOLT switches above plus OLT_FUSED_NO_CC_PATCH (default 0), OLT_V3_PIN (1), XOLT3_NATIVE_BUILD_ROOT (TMPDIR), MASTER_PORT (set by torchrun). Every non-XOLT code difference from hm8 is gated on xolt being on. Re-run the audit on the final hash.",
+  "runner_mechanics": "native venv, PATH /opt/aws/neuron/bin, runtime-deps copied from 00-baseline probe-600-01, PYTHONPATH runtime-deps:repo, NEURON_COMPETITION_R2_CACHE_DIR=/mnt/frontier-data/neuron_competition_r2, NEURON_LOGICAL_NC_CONFIG=2, NEURON_CC_FLAGS += --logical-nc-config=2, TORCH_NEURONX_SEGMENT_ALLOCATOR_CONFIG=kMaxSplitSizeBytes=536870912,kMaxNonSplitRoundingBytes=67108864, per-attempt HOSTMEM_SHM_ROOT and TMPDIR, NEURON_COMPETITION_R2_STEP_LOG=<attempt>/steps.log; all recorded in <attempt>/launch-environment.txt"
+ },
+ "differences_from_matched_reference": [
+  "train.py: train_hm8 54585c46 -> run 146 final (XOLT v3 code, gated on R119_XOLT; off-mode equality to be re-proven on the final hash by T1).",
+  "the XOLT switches listed under environment (the only intended change).",
+  "finalization reserve +203 s (XOLT export: 30 s x 221,808/32,768): total 338 s instead of 135 s; with the schedule horizon kept at the budget, the probe stops at progress ~0.81 (lrm ~0.23) instead of ~0.92 (lrm 0.112), and about 11% less training time.",
+  "step time: +110 ms/update measured before the context freeze (0.98 vs 0.87 s); post-freeze cost at the final capacity is unmeasured.",
+  "scoring: both pinned scorers (the reference was BPB-only; its CORE does not exist).",
+  "runner: run 146 paths, coordination label, attempt probe-1800-xolt3r-NN, env from one saved file instead of gen_run.sh's env $common $D22X $RUN_ENV (same values), training and scoring from a frozen snapshot, stronger launch guards, NKI scratch removed after training (recorded first) instead of after CORE.",
+  "host state: fresh boot after the 01:24Z hang; /mnt/frontier-data 205 GiB free instead of 486 GiB; git HEAD 014cead7 instead of 14b8387f (prepare.py hash equal)."
+ ],
+ "topology": "trn2.48xlarge, 64 ranks, runtime LNC2 + compiler --logical-nc-config=2, device batch 16, sequence length 1024, 1,048,576 tokens per update, grad_accum 1",
+ "seed": "42 (the source's fixed seed); fresh initialization, no checkpoint warm start, no keys or tables from any earlier run",
+ "data_order": "prepare's training reader over shards 00000-06499 with the gains-only lanes; identical batch stream to the reference (XOLT reads the loader's CPU batch only). All 6,500 permitted shards verified before training (support/verify_corpus.py: exact filenames, sizes, readable Parquet metadata of 00000-06499 plus public validation 06542 for the scorer); shards 06500-06541 are not used.",
+ "attempts": [
+  {
+   "label": "xolt3r",
+   "attempt": "probe-1800-xolt3r-02",
+   "command": "bash autoresearch/runs/146-xolt3-hm8-119/support/run_probe.sh 02",
+   "budget_seconds": 1800,
+   "condition": "all of: placeholders filled and plan finalized with exact hashes; required CPU checks and coordinated-failure tests pass on the final hash; full-64-rank native scatter/fetch device validation of the exact kernels and capacity passes, with its NKI scratch size measured; storage go (see storage); no residual workers / Neuron owners / core residue; coordination file rechecked and a claim posted; run 82 / the user priority respected.",
+   "history": "attempt 01 refused by the launch guard at 04:03:54Z before training (see source.runner_fix_note)",
+   "result": "INCOMPLETE (04:05:50Z-04:44:32Z, exit 1 at finalization, no checkpoint, no scores). Freeze at update 200 completed (0.87 s, same selection as the crashed run), every update 1 pass at (960,704) (plain 611-638, span 880-891), ooms 0, steady dt 0.98-0.99 s vs reference 0.87 s. Stopped at update ~1462 (charged ~1462 s = 0.81 of budget, lrm 0.234); LateGroupEMA starts at progress 0.9 and its forced terminal sample also requires >= 0.9, so 0 samples -> 'No tail EMA samples; refuse an unaveraged result' on every rank. Cause: total reserve 338 s (XOLT 203 s) > the ~180 s an 1,800 s probe can reserve and still reach 0.9 (the reference stopped at 0.924 with a 135 s reserve). At 14,400 s the same reserve stops at ~0.977 (no failure)."
+  },
+  {
+   "label": "xolt3r",
+   "attempt": "full-14400-xolt3r-01",
+   "command": "bash autoresearch/runs/146-xolt3-hm8-119/support/run_full.sh 01",
+   "budget_seconds": 14400,
+   "condition": "CONDITIONAL. Only after the probe passes every pass criterion below AND a written artifacts/go-nogo-full-14400-xolt3r-01.md contains 'DECISION: GO', the exact train.py and xolt3r.env sha256, the probe evidence, the expected-best rationale with uncertainty, and the storage plan for a second ~88 GB checkpoint (the runner enforces the file, both hashes and the order file, and refuses after any earlier full attempt that started training). Same env file, guards and both scorers.",
+   "result": "NOT LAUNCHED: artifacts/go-nogo-full-14400-xolt3r-01.md says DECISION: NO-GO (not expected to be our best)."
+  },
+  {
+   "label": "xolt3r",
+   "attempt": "probe-1800-xolt3r-04",
+   "declared_at_utc": "2026-11-01T04:46:44Z",
+   "command": "bash autoresearch/runs/146-xolt3-hm8-119/support/run_probe.sh 04",
+   "budget_seconds": 1800,
+   "difference_from_02": "only R97_PROBE_SAVE=1 (support/xolt3r-probe.env): with 0 EMA samples the checkpoint keeps the live weights (established probe mechanism, runs 93/109/111). Same train.py 26a34bd9, same xolt3r.env.",
+   "purpose": "complete the end-to-end validation the four-hour order requires on the device: XOLT export at R_tot 221,808, final.pt save/reload, pinned public BPB and full 22-task CORE with the host-sum scoring path, scorer wall times vs 1,200 s / 3,600 s, measured export/finalization seconds (to size R119_XOLT_RESERVE), stored-data bytes on the real checkpoint.",
+   "quality_caveat": "The checkpoint is unannealed (stops at lrm ~0.23) and un-averaged, so its BPB is biased against XOLT vs probe-1800-hm8x2ng-01 (lrm 0.112 + EMA, 6 samples). The quality decision rests on matched-update training loss (02 and 03 should agree) and is reported separately; the BPB is descriptive.",
+   "condition": "02's outputs preserved; device released (runner verified); guards as before.",
+   "history": "attempt 03 refused by the launch guard at 04:47Z before training: 2 MiB 'tensors' present on one physical core of each LNC2 pair after 02's exception exit, no owner process, nothing in neuron-ls, 0 models loaded. core_residue now fails only on a loaded model or > 64 MiB on a core (counters logged); owner/process checks unchanged. Same source/env/probe switch as 03.",
+   "result": "COMPLETE 04:48:48Z-06:01:29Z: 1,456 updates, charged 1,576.3 s, freeze at 200 completed, every update 1 pass, ooms 0; final.pt 87,814,796,381 B, stored-data headroom 371,127 B; public BPB 0.826559 (eval 508 s); CORE 0.240406 (eval 1,414 s). Matched-update loss vs hm8x2ng-01 over 300-880: about -0.0015 nats (noise level); +0.11 s/update. Four-hour go/no-go: NO-GO."
+  }
+ ],
+ "budget_and_schedule": {
+  "budgets": "1800 s probe; 14400 s full. First five updates in the official startup allowance (cap 1800 s); every reachable kernel signature (fetch, planned scatter at the frozen capacity, clamp, bf16 copy refresh, export path) must compile inside it; any later compile is a failure.",
+  "schedule": "warmup 20 updates, constant, 1 - sqrt(t) cooldown over the last 50% of the budget to floor 0.02 (32 levels); progress = charged time / budget, so the horizon stays at the budget and the reserve ends training early.",
+  "finalization_reserve_seconds": {
+   "checkpoint": 15,
+   "hostmem (R119_HOSTMEM_RESERVE=75, as the reference; hm8's runner rule would give ~134)": 75,
+   "xolt export (30 x R_tot/32768, R_tot=221,808)": 203.1,
+   "ngram build/fit": 45,
+   "total": 338.1
+  },
+  "stop_point_estimate": {
+   "probe": "stop at ~1460 s charged, lrm ~0.23 (reference ~1663 s, lrm 0.112)",
+   "full": "stop at ~14060 s, lrm ~0.05 (fp8x2ng-01 stopped at lrm 0.020)"
+  },
+  "accounting": "Index construction (ctx selection, n-gram counting/fit), the XOLT export, hm8 export and serialization are charged. Record each finalization phase's seconds from train.log; pass needs no budget overrun and export+save <= 0.8 x its reserve. Lowering R119_XOLT_RESERVE is allowed only from this probe's measured export time, declared before the full run."
+ },
+ "numerical_bounds": "Unchanged: the trainer's health stop (non-finite or > 100 loss, collective), XOLT master clamp +-32 every 100 updates, fp8 exchange emulation tolerances and test tolerances as in test_xolt3.py (scatter master error 1.8e-4). No check is loosened after a failure.",
+ "expected_cost": {
+  "probe": "~75-85 min of device time: startup/compile ~7 min (failed attempt: 01:00:53 -> update 0 at ~01:07:32), training 30 min, finalization ~6 min, public BPB ~6-10 min (reference 6:21; XOLT host gather adds an estimated 100-200 s), CORE ~15-20 min (fp8x2ng-01 4 h: 14:45 wall, 754 s eval).",
+  "full": "~4 h 50 min (training 4 h, startup ~7 min, finalization ~6 min, BPB ~10 min, CORE ~20 min).",
+  "updates_estimate": "probe ~1,350-1,500 updates (1.42-1.57 B tokens) vs 1,900 / 1.99 B for the reference; full ~14,300-14,600 vs 16,644 (-12% to -14%), assuming 0.98-1.08 s/update post-freeze."
+ },
+ "storage": {
+  "measured_free_2026-11-01T02:5xZ": {
+   "/mnt/frontier-data": "220,884,197,376 B (205.7 GiB, 98% used)",
+   "/dev/shm": "1,073,711,267,840 B (1000 GiB, empty)",
+   "/": "104,206,061,568 B (97 GiB)",
+   "RAM": "1,999 GiB total, ~1,984 GiB available",
+   "/var/tmp/nki-intermediate-cache (on /)": "21,958,456,777 B"
+  },
+  "final_pt_estimate": "87.82 GB = reference 73,277,957,943 B + XOLT bf16 [221,809 x 32,768] 14,536,474,624 B + ctx keys 362,944 B + metadata (< 0.1 MB). Probe and full checkpoints are the same size (fp8x2ng probe and 4 h were both 73,277,957,943 B).",
+  "nki_scratch_on_TMPDIR": "measured on the failed attempt: 103.07 GB = legacy scatter 49.96 (gone after the repair) + planned tight (928,552) 13.52 + fetch 8.59 + other kernels 31.0. Planned-kernel scratch scaled by tile count (assumption, measure in the device validation): full bound (1448,3496) ~45 GB -> total ~85 GB; conservative (2760,6856) ~88 GB -> total ~127 GB.",
+  "dev_shm": "hm8 measured 184 GB during training (reference memlog) + XOLT export file 14.54 GB at the end -> ~199 GB of 1000 GiB.",
+  "peak_on_mnt": {
+   "tight-like": "53 + 87.8 = 141 GB (margin 80 GB)",
+   "full_bound": "85 + 87.8 = 173 GB (margin 48 GB)",
+   "conservative_bound": "127 + 87.8 = 215 GB (margin 6 GB): NO-GO"
+  },
+  "probe_go_rule": "GO when /mnt free >= 87.8 GB + measured planned-capacity scratch total + 25 GB margin (today: total scratch <= ~108 GB). Runner hard floor 190 GiB free on /mnt, 800 GiB on /dev/shm, 30 GiB on /, 1,400 GiB MemAvailable.",
+  "full_after_probe": "GO on storage with the /dev/shm TMPDIR (see scratch_resolution_main_agent); no deletion needed.",
+  "scratch_resolution_main_agent": "Attempt TMPDIR moved to /dev/shm/frontier-tmp-<run>-<attempt> (RAM; recorded, small logs kept, freed at exit). /mnt then holds final.pt (87.81 GB = 81.8 GiB) + logs only; runner /mnt floor 110 GiB. Probe: 205.7 GiB free -> ~124 GiB after its checkpoint, so a later full run still clears the floor without deleting anything. /dev/shm peak ~199 GB hm8+export + NKI scratch (<~60 GB without the legacy kernel) of 1000 GiB."
+ },
+ "compliance": {
+  "tensors": [
+   {
+    "name": "backbone (GPT, 22 x 1536)",
+    "elements": 871368581,
+    "bytes": "fp32 in checkpoint (part of param_bytes)",
+    "init": "seeded random/orthogonal init (seed 42), no data",
+    "update": "Muon/AdamW on the model's own loss gradient, in-run",
+    "eligible": true
+   },
+   {
+    "name": "hm8 host tables hostmem.{0..7}.weight [134,217,728 x 64] x 8",
+    "elements": 68719476736,
+    "bytes": 68719476736,
+    "init": "zero",
+    "update": "host row optimizer (int8 rows + row scale, one-byte moments in private memory) on backpropagated output-loss gradients, in-run; stochastic rounding from a fixed counter hash (no data); exported as fp8 e4m3 codes of the trained values; row scales and moments are not exported",
+    "eligible": true
+   },
+   {
+    "name": "xolt_host.weight [221,809 x 32,768] bf16",
+    "elements": 7268237312,
+    "bytes": 14536474624,
+    "init": "zero",
+    "update": "row SGD on the model's own next-token loss gradient (sum of p - y per row) inside the timed run; per-row step from in-run hit counters (optimizer state, not exported); periodic clamp to +-32 (a fixed constraint, no data)",
+    "eligible": "rows 0..221,807 yes (7,268,204,544 elements). The final no-key row (32,768 elements, 65,536 B) is zero and never updated: count it as non-eligible stored bytes to be conservative. Context rows are indexed by count-selected keys; their own init and updates meet the trained-parameter definition, the keys do not (below)."
+   },
+   {
+    "name": "xolt_host.keys int32 [90,736]",
+    "bytes": 362944,
+    "provenance": "count-selected from the trainer's own batches of updates 0-199 (shards 00000-06499), inside the timed run",
+    "eligible": false
+   },
+   {
+    "name": "n-gram store",
+    "bytes": 1072956032,
+    "provenance": "counted in-run from training row groups of shards 00000-06499 (rank 0's row groups held out for the fit, also permitted shards)",
+    "eligible": false
+   }
+  ],
+  "stored_data_bytes": "estimate: reference non-parameter 1,073,006,883 + keys 362,944 + XOLT metadata (< 2 KB) = ~1,073,371,000; + no-key row 65,536 if counted = ~1,073,437,000; allowance 1,073,741,824 -> ~305-371 KB headroom. Startup check: store table 1,072,693,248 + keys 362,944 + 307,200 + prepare margin 262,144 = 1,073,625,536 <= allowance (116 KB spare). Pass requires prepare.checkpoint_size_report on the produced final.pt plus the no-key row and every non-eligible tensor (keys, store, buffers, metadata, overhead) <= 1,073,741,824.",
+  "eligible_bytes": "~83.3 GB of eligible parameters (backbone + 68.7 GB fp8 host tables + 14.54 GB XOLT rows); unlimited by the rules if eligibility holds.",
+  "fitted_values": "n-gram mixture fitted in-run from 80% of the budget on held-out training row groups (shards 00000-06499); ctx keys selected in-run at update 200; nothing fitted outside the run is loaded or embedded.",
+  "hyperparameters": "gains-only lanes chosen from run 119's per-task CORE of our own models (allowed); d22x LR multipliers from run 119 probes; XOLT lr/n0/hit caps from CPU row simulations on shards 00100-00199 (xolt2.md); CTX=90,736 rows and the table set inferred from public leaderboard checkpoint arithmetic of Them Bones (a hyperparameter choice, not data); planned-scatter capacity from the safety proof.",
+  "training_text": "shards 00000-06499 only; gains-only lane reorderings, filtering, masking and fixed labels/separators on permitted text; no generated exercises or CORE content (run 138's first-365-shard audit of the same lane set: training shards only; 10 qa2 items share a 13-gram with the CORE bundle as encyclopedic web text, no CORE question/answer pairs).",
+  "open_interpretation_items": [
+   "per-row step sizes from hit counts (optimizer state derived from usage counts, like Adam's per-coordinate state; not exported)",
+   "the +-32 clamp is a non-gradient constraint on trained values",
+   "the never-trained zero no-key row inside a parameter tensor"
+  ]
+ },
+ "decision_criteria": {
+  "probe_pass_required": [
+   "the context freeze at update 200 completes on every rank with the planned kernel at the frozen capacity: no overflow, no fallback, no compile after update 5, no stall; capacity use logged every 100 updates stays within capacity",
+   "post-freeze steady state measured: median dt over updates 300-1000 and its excess over the reference's 0.86 s reported, with no upward drift; HBM 0 OOM after startup",
+   "XOLT export, hm8 export, n-gram build and torch.save complete without errors inside the reserve; the checkpoint loads in both scorers",
+   "pinned public BPB (<= 1200 s) and full 22-task CORE (<= 3600 s) both complete; wall times recorded",
+   "stored-data bytes (as defined in compliance) within the allowance on the produced checkpoint",
+   "no residual workers or Neuron core residue after each phase (the runner waits up to 600 s and stops otherwise)"
+  ],
+  "probe_fail_or_incomplete": "any required item missing: report null scores as incomplete, keep every output, diagnose; no promotion, no four-hour run.",
+  "quality_reporting": "Report against probe-1800-hm8x2ng-01: (a) matched-time public BPB (both 1800 s budgets) with updates, tokens and stop lrm for both; (b) matched-update online training loss (same data stream) in windows 200-299, 300-499, 500-~880 where both runs are still at lrm 1.0 (before progress 0.5), and 880+ separately (lrm differs at matched update there); (c) CORE against the nearest unmatched 30-min CORE (d22z-04-02 0.2409; single-run sd ~0.006), or against a matched CORE if probe-1800-hm8x2ng-01's retained checkpoint is scored first. BPB and CORE stay separate; local scores are not official.",
+  "expected_probe_result": "Honest prior: matched-time BPB is likely WORSE than 0.809499 (estimate 0.815-0.830) because the probe gets ~22-29% fewer tokens and stops at a higher LR (power-law estimate +0.013 to +0.025 BPB before any table gain); token-table train-loss leads vanished by updates 100-150 in v2/v3 pre-freeze. A matched-time BPB loss alone is therefore not a refutation, and a matched-time win would be strong evidence.",
+  "promotion_bar_for_full_go": "All pass items, plus: the post-freeze matched-update lead at lrm 1.0 (updates 500-~880) of at least 0.03 nats (~0.009 BPB at 0.307 BPB/nat on the public split) that is not shrinking across its last 200 updates; projected four-hour gain larger than the throughput cost (~+0.006 BPB for ~14% fewer updates at the 4 h horizon) with a stated uncertainty; CORE not below the reference band by more than noise; storage plan for the second checkpoint resolved. A training-loss lead at update 300 alone never qualifies. A passing probe remains provisional; only the fresh 14400 s run with both scorers can establish a four-hour claim.",
+  "target_context": "Campaign target val_bpb <= 0.6690 needs -0.0425 from the best local base; top-3 composite (board fit 0.97425493*BPB - 1.36721737*CORE - 0.12145863, Them Bones 0.065418) needs BPB <= 0.6861 at CORE 0.3522. Neither is expected from this probe."
+ },
+ "validation_completed_before_declaration": {
+  "cpu_safety": "support/xolt3/test_xolt3_safety.py: 43/43 PASS on 26a34bd9 (planner exactness per pass, multi-pass numerics vs fp64, warm-ups bitwise no-op, 6 gloo world-4 failure-injection cases all ranks exit 1 before any device dispatch, legacy unreachable, real main() abort); NKI simulator multi-pass ALL PASS",
+  "cpu_host": "support/xolt3/test_xolt3.py: 52/52 PASS on 26a34bd9 in 2222 s (T1-T8 incl. world-4 export->save->load bitwise logits/causality/batch-invariance/state preservation, injected export failures raise on all ranks); xolt3_ctx_test.py ALL OK",
+  "device_scatter": "artifacts/devtests/scatter-shakedown2-26a34bd9: 64 ranks LNC2 ALL PASS (7 cases incl. real post-freeze, 2/3-pass exchange=0); 60.70 ms 1 pass, +33.23 ms per extra pass",
+  "device_fetch": "artifacts/devtests/fetch-shakedown-26a34bd9: 64 ranks LNC2 ALL PASS (production prefetch call bitwise, integrated stage->fetch->finish step); 48.27 ms/call",
+  "static_check": "prepare.py check on train.py/inference.py: check passed (no __import__ warning)",
+  "repo_checks": "make check: check passed; baseline prepare check passed; check_phase2 PASS; make lint fails only on untracked autoresearch/runs/99-ctxqa-98/support/check_ctxqa99.py:309 (F541, not run 146); runner.py validate fails 'Run folders and ledger IDs must match' because runs 82-146 have no ledger rows (pre-existing ledger backfill backlog)",
+  "real_stream_capacity": "64 ranks x 213 updates of the parent stream replayed on CPU (reproduces the crashed freeze: threshold 270, coverage 0.564454): span 880-888, plain post-freeze 610-624 tiles/core -> cap (960,704), expected 1 pass"
+ }
+}

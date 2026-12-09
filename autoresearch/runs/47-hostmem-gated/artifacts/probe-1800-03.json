@@ -1,0 +1,67 @@
+{
+ "attempt": "probe-1800-03",
+ "stage": "probe",
+ "budget_seconds": 1800,
+ "run_id": "47-hostmem-gated",
+ "val_bpb": 0.8143965192213533,
+ "public_bpb_eval_seconds": 173.53,
+ "core": 0.18222144797166273,
+ "core_eval_seconds": 530.03389319696,
+ "optimizer_updates": 2164,
+ "tokens_million": 2269.1,
+ "training_seconds": 1711.4,
+ "charged_seconds_est": 1783.9,
+ "over_budget": false,
+ "median_update_seconds": 0.77,
+ "checkpoint_bytes": 71928152919,
+ "parameters": {
+  "backbone": 802162226,
+  "host_tables": 34359738368,
+  "total": 35161900594
+ },
+ "source_sha256": "b84b569a90bb7321ff3d7d9bff265d428014311b3770d35a7026f050aa7503f2",
+ "plan_sha256": "8493281380a323bf54067863fbe73f5d7c7e73337f8de5b91b8f3c6bc081f89c",
+ "criterion": {
+  "val_bpb_strict_upper_bound": 0.8160776159342931,
+  "core_inclusive_lower_bound": 0.18710987331961915,
+  "early_loss_update20_max": 7.5,
+  "bpb_pass": true,
+  "core_pass": false,
+  "update20_pass": true,
+  "passed": false
+ },
+ "vs_48": {
+  "bpb": -0.004681,
+  "core": -0.009888,
+  "updates": 43
+ },
+ "vs_42": {
+  "bpb": -0.000227,
+  "core": -0.021432,
+  "updates": -319
+ },
+ "composite_proxy": {
+  "50": 1.0102,
+  "48": 0.9718,
+  "42": 0.8996,
+  "31": 0.8956,
+  "40": 0.8984,
+  "note": "2.76207341 BPB - 5.18899072 CORE - 0.29366085, refit snapshot 2026-10-13; lower is better"
+ },
+ "core_robust_18_tasks": {
+  "50": 0.2274,
+  "48": 0.2273,
+  "42": 0.2382,
+  "excluded": [
+   "agi_eval_lsat_ar",
+   "bigbench_dyck_languages",
+   "boolq",
+   "commonsense_qa"
+  ]
+ },
+ "attempts": [
+  "probe-1800-01 diverged at update 20 (identity-initialized value projection)",
+  "probe-1800-02 device OOM after update 1 (two branches)",
+  "probe-1800-03 completed (one branch after block 2, zero-initialized value projection)"
+ ]
+}

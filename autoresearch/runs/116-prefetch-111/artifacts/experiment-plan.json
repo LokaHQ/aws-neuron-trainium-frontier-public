@@ -1,0 +1,67 @@
+{
+  "run_id": "116-prefetch-111",
+  "created_at_utc": "2026-10-27T17:23:35+00:00",
+  "phase": "phase2",
+  "latest_launch_utc": "2026-11-03T18:00:00Z",
+  "authorization": "the collaborator, 2026-10-27 in the Claude Code session: \"yes, go ahead with the plan\" (the gather prefetch engineering in parallel with run 115's four-hour run; a probe of the fast gather tonight, then a four-hour run of the fast version).",
+  "idea": "Run 111's 24 heads paid at four hours officially (sub-a8667b40: 0.7123 against 103's 0.715791) at +0.136 s per update. Its profiles put ~100 ms of that in device idle at the first gradient reduce-scatter, waiting for ranks whose training threads spend ~150 ms per update on host memory work (addressing 27, reads 65, push 59 ms). Moving the addressing and reads to a prefetch thread removes ~92 ms of it from the training thread.",
+  "hypothesis": "Equivalent computation: the probe's logged losses are bitwise run 111's heads24-s01's at every logged update, and its median update is at least 0.040 s below heads24-s01's over the same updates.",
+  "parent_provenance": {
+    "selected_parent": "111-heads24-109 (official sub-a8667b40: BPB 0.7123)",
+    "parent_source_sha256": "492da1910705dc05facaadc4eec41052f873f939efd80a2dc983f1ae6fb7248c"
+  },
+  "source_sha256": "d63ebcbc9ddca95585ecdd5a07f11377a7df46c2fc44f4962f87fb5b0bdcf49d",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "grad_accumulation": 1,
+  "sequence_length": 1024,
+  "training_shards": "all 6,500 permitted shards 00000-06499, verified by the launcher; run 103's order and re-laid lanes",
+  "cost": {
+    "host_ram": "4 private row buffers per rank (4 x 48 MiB at 24 heads, ~12 GB over 64 ranks)",
+    "dev_shm": "run 111's (~340 GB at 24 heads)",
+    "device": "two ~15 min probes, then one four-hour run"
+  },
+  "checks": "artifacts/local-checks.json (support/check_116.py: source = 111 + port116.py's 8 edits; bitwise-equal rows and tables through the prefetch thread; prepare; ruff)",
+  "probe_plan": {
+    "launcher": "support/probe116.sh (run 111's checkpoint-free probe launcher with this run's paths): no checkpoint, no scorer owed",
+    "added_utc": "2026-10-27T17:23:35+00:00",
+    "attempts": [
+      {
+        "attempt_id": "pf24-01",
+        "settings": "NUM_STEPS=700 MAX_TRAIN_SECONDS=14400 (24 heads, prefetch on)",
+        "control": "111 heads24-s01 (same source but the training-thread gather; median update 0.90128 s over updates 50-699)",
+        "criteria": "(1) logged loss bitwise heads24-s01's at every logged update through 690; (2) median update over updates 50-699 at most 0.86128 s (0.040 s below heads24-s01's). Both: the prefetch is kept and the four-hour run of this source follows (decided with the collaborator). (1) failing: a bug, not pursued as is."
+      },
+      {
+        "attempt_id": "pf16-01",
+        "settings": "NUM_STEPS=700 MAX_TRAIN_SECONDS=14400 R97_HEADS_N=16",
+        "control": "111 heads16-s01 (median update 0.82762 s over updates 50-699)",
+        "criteria": "reported: bitwise against heads16-s01 and the update-time difference (input for the 16-or-24 choice)"
+      }
+    ]
+  },
+  "full_run": {
+    "attempt_id": "full-14400-01",
+    "launch": "support/run_control.sh 14400 01 by hand, only after pf24-01 passes",
+    "decision_criteria": "against run 111's official 0.7123 and run 103's local four-hour result (BPB 0.715926, CORE 0.302289): positive if val BPB <= 0.712926 and CORE >= 0.290289; reported beside run 115's 16-head result",
+    "submission_gate": {
+      "added_at_utc": "2026-10-27T18:42:00Z",
+      "reason": "The 17:37:00Z board (103/artifacts/leaderboard-20261027-05.json) still lists 103 after run 111's portal score (val BPB 0.7123, -0.0035 against 103): if it includes 111, 111's official CORE is at most 0.2974 and its composite is no better than 103's. A BPB-led positive therefore need not move the board.",
+      "rule": "A submission package is offered for the collaborator’s decision only if the local composite under the 16:31Z board fit (0.979868751*BPB - 1.447862275*CORE - 0.126370425) is below run 103's local four-hour composite, 0.13747 (BPB 0.715926, CORE 0.302289). The BPB/CORE criteria above still give the mechanism's verdict.",
+      "added_before": "any 116 device attempt"
+    }
+  },
+  "compliance": {
+    "trained_parameters": "As in runs 103 and 109: zero-initialized host-memory rows changed only by the gradients of the model's own output loss (int8 rows with per-row scales during training, not saved; exported as fp8 trained parameters: 24 x 4.29G one-byte values).",
+    "stored_data": "As in run 103 (about 43 KB of non-parameter bytes): the added heads store no tags, counts, scales or statistics.",
+    "fitted_values": "None.",
+    "hyperparameters": "Predeclared multipliers (random.Random(111) for the new heads; runs 48/66/85's for the inherited ones); the head count follows the screens and the board's parameter counts; nothing chosen from CORE.",
+    "training_text": "Run 103's: permitted shards with run 97's re-laid lanes (see run 103's compliance note)."
+  },
+  "attempts": []
+}

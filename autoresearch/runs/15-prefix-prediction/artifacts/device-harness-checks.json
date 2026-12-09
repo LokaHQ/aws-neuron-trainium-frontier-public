@@ -1,0 +1,186 @@
+{
+  "status": "passed-CPU-harness-only",
+  "verified_at_utc": "2026-10-11T07:56:39.973107+00:00",
+  "results": [
+    {
+      "parent": "06-norm-restore",
+      "integration": "passed",
+      "cases": [
+        {
+          "name": "mapped-random",
+          "coefficient": 0.0,
+          "errors": {
+            "loss": {
+              "relative_l2": 5.469295988314227e-08,
+              "scaled_max": 1.2457509335136937e-07
+            },
+            "lse": {
+              "relative_l2": 2.4710300419872955e-08,
+              "scaled_max": 5.824715394865289e-08
+            },
+            "gradient": {
+              "relative_l2": 4.87114407546337e-07,
+              "scaled_max": 3.814697265625e-06
+            },
+            "weight_zero_parent_loss": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "weight_zero_parent_gradient": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            }
+          },
+          "wall_seconds": 24.395714936996228
+        },
+        {
+          "name": "mapped-random",
+          "coefficient": 0.25,
+          "errors": {
+            "loss": {
+              "relative_l2": 5.265818919940029e-08,
+              "scaled_max": 1.2363907777886194e-07
+            },
+            "lse": {
+              "relative_l2": 2.4710300419872955e-08,
+              "scaled_max": 5.824715394865289e-08
+            },
+            "gradient": {
+              "relative_l2": 6.462370295086543e-07,
+              "scaled_max": 3.814697265625e-06
+            }
+          },
+          "wall_seconds": 40.19992620899575
+        },
+        {
+          "name": "duplicate-saturated",
+          "coefficient": 0.0,
+          "errors": {
+            "loss": {
+              "relative_l2": 3.8281464772273415e-08,
+              "scaled_max": 1.0755802857165907e-07
+            },
+            "lse": {
+              "relative_l2": 3.789666256334567e-08,
+              "scaled_max": 8.098613363193436e-08
+            },
+            "gradient": {
+              "relative_l2": 2.3313379254747732e-07,
+              "scaled_max": 1.9073486328125e-06
+            },
+            "weight_zero_parent_loss": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "weight_zero_parent_gradient": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            }
+          },
+          "wall_seconds": 23.35112185399339
+        },
+        {
+          "name": "duplicate-saturated",
+          "coefficient": 0.25,
+          "errors": {
+            "loss": {
+              "relative_l2": 4.48617568126492e-08,
+              "scaled_max": 1.44621573652265e-07
+            },
+            "lse": {
+              "relative_l2": 3.789666256334567e-08,
+              "scaled_max": 8.098613363193436e-08
+            },
+            "gradient": {
+              "relative_l2": 2.331578860637164e-07,
+              "scaled_max": 1.52587890625e-06
+            }
+          },
+          "wall_seconds": 38.28896940199775
+        },
+        {
+          "name": "all-missing-zero",
+          "coefficient": 0.0,
+          "errors": {
+            "loss": {
+              "relative_l2": 4.311420487279048e-08,
+              "scaled_max": 4.311420487279053e-08
+            },
+            "lse": {
+              "relative_l2": 4.311420487279048e-08,
+              "scaled_max": 4.311420487279053e-08
+            },
+            "gradient": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "weight_zero_parent_loss": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "weight_zero_parent_gradient": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            }
+          },
+          "wall_seconds": 24.06190574700304
+        },
+        {
+          "name": "all-missing-zero",
+          "coefficient": 0.25,
+          "errors": {
+            "loss": {
+              "relative_l2": 4.311420487279048e-08,
+              "scaled_max": 4.311420487279053e-08
+            },
+            "lse": {
+              "relative_l2": 4.311420487279048e-08,
+              "scaled_max": 4.311420487279053e-08
+            },
+            "gradient": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            }
+          },
+          "wall_seconds": 39.337702755001374
+        },
+        {
+          "name": "actual-compiled-head-and-wrapper",
+          "loss_scaled_error": 4.726138741582568e-08,
+          "gradient": {
+            "relative_l2": 7.219091898697991e-07,
+            "scaled_max": 7.62939453125e-06
+          },
+          "exact_composition": {
+            "head_logits": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "head_input_gradient": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "head_weight_gradient": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            },
+            "wrapper_gradient": {
+              "relative_l2": 0.0,
+              "scaled_max": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "parent": "16-ngram-embeddings",
+      "integration": "passed"
+    }
+  ],
+  "checks": [
+    "N16384/V32768/C1024 full-shape CPU orchestration and FP64 chunked loss/gradient references; mapped/missing/duplicate/saturated/zero/weight0-.25 cases",
+    "Actual custom autograd wrapper and saved-coefficient mutation; CPU sparse head stand-in with original RMS normalization and exact repeated composition",
+    "Both-parent embedded source/dispatch/order/RNG checks; corruption/nonfinite/shape guards; exclusive original/repeat-failed JSON; all-rank MAX status"
+  ],
+  "limitations": "CPU numerical/orchestration stand-ins only; not native fullshape NKI/compiled-head/device gradient/rank agreement/peakmemory/speed/quality. No canonical registration/launch."
+}

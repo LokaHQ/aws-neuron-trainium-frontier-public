@@ -1,0 +1,121 @@
+{
+ "script": "support/check_layout100.py",
+ "script_sha256": "2ea62cde11a4c75728de771a8e67e96b1ffa2b1f344b1afca0c71478319c7219",
+ "passed": 34,
+ "failed": 0,
+ "result": "ALL CHECKS PASSED",
+ "output": "artifacts/check-layout100-output.txt",
+ "scope": "CPU only: synthetic fixtures, eager small-config model, fake character tokenizer; no corpus, scorer or device",
+ "audit": {
+  "script": "support/audit_layout100.py",
+  "artifact": "artifacts/audit-layout100.json",
+  "sha256": "33710b0297e4b4942c06795dffbaf0daf863269c228e722f4df05ad62f518b23",
+  "shards": "00000-00349 (the shards a four-hour run reaches), 29.6M documents, server CPU job (nice 19, 120 processes), train.py as of source 6121e960 (extractors identical to the final source; the final adds only a debug counter)",
+  "answer_weighting": {
+   "docs": 15171493,
+   "share_of_docs": 0.5124662285224482,
+   "pairs": 27964272,
+   "answer_tokens_approx": 420525061.53846157,
+   "answer_share_of_ordinary_tokens": 0.019673332362550856,
+   "provenance_violations": 0
+  },
+  "categories": {
+   "brackets": {
+    "blocks": 587633,
+    "supply_share_of_ordinary_tokens": 0.0,
+    "quota": 0.005,
+    "core_overlap_blocks": 0,
+    "provenance_violations": 0
+   },
+   "cloze": {
+    "blocks": 2337638,
+    "supply_share_of_ordinary_tokens": 0.0,
+    "quota": 0.00375,
+    "core_overlap_blocks": 0,
+    "provenance_violations": 0
+   },
+   "ctx_ext": {
+    "blocks": 65807,
+    "supply_share_of_ordinary_tokens": 0.00087,
+    "quota": 0.003,
+    "core_overlap_blocks": 16,
+    "provenance_violations": 0
+   },
+   "ctx_later": {
+    "blocks": 3440,
+    "supply_share_of_ordinary_tokens": 0.000106,
+    "quota": 0.003,
+    "core_overlap_blocks": 0,
+    "provenance_violations": 0
+   },
+   "ctxqa": {
+    "blocks": 342189,
+    "supply_share_of_ordinary_tokens": 0.005005,
+    "quota": 0.00375,
+    "core_overlap_blocks": 65,
+    "provenance_violations": 0
+   },
+   "langid": {
+    "blocks": 234,
+    "supply_share_of_ordinary_tokens": 1e-06,
+    "quota": 0.001,
+    "core_overlap_blocks": 0,
+    "provenance_violations": 0
+   },
+   "logic": {
+    "blocks": 5,
+    "supply_share_of_ordinary_tokens": 0.0,
+    "quota": 0.0015,
+    "core_overlap_blocks": 0,
+    "provenance_violations": 0
+   },
+   "mc": {
+    "blocks": 60870,
+    "supply_share_of_ordinary_tokens": 0.000229,
+    "quota": 0.004,
+    "core_overlap_blocks": 0,
+    "provenance_violations": 0
+   },
+   "repeat": {
+    "blocks": 989577,
+    "supply_share_of_ordinary_tokens": 0.0,
+    "quota": 0.00125,
+    "core_overlap_blocks": 0,
+    "provenance_violations": 0
+   },
+   "science_mc": {
+    "blocks": 1206,
+    "supply_share_of_ordinary_tokens": 1.1e-05,
+    "quota": 0.003,
+    "core_overlap_blocks": 0,
+    "provenance_violations": 0
+   },
+   "short": {
+    "blocks": 378466,
+    "supply_share_of_ordinary_tokens": 0.002097,
+    "quota": 0.0075,
+    "core_overlap_blocks": 141,
+    "provenance_violations": 0
+   },
+   "worked": {
+    "blocks": 84509,
+    "supply_share_of_ordinary_tokens": 0.000146,
+    "quota": 0.002,
+    "core_overlap_blocks": 0,
+    "provenance_violations": 0
+   },
+   "yn": {
+    "blocks": 2382338,
+    "supply_share_of_ordinary_tokens": 0.023169,
+    "quota": 0.004,
+    "core_overlap_blocks": 300,
+    "provenance_violations": 0
+   }
+  }
+ },
+ "status": "passed",
+ "source_sha256": "67b4275f44f7806e64f330bc4b4183b5e36dbb119a9bb0134fd20d2dc2ce401b",
+ "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+ "loader_profile": "artifacts/stall-diagnosis-20261025.md",
+ "host_kernels": "support/check_host100.py ALL CHECKS PASSED on the server (kernels equal to run 98's within one int8 step on <0.001% of codes; aggregate bitwise; noise statistics; group_keys exact)"
+}

@@ -1,0 +1,19 @@
+bigbench_dyck_languages: n=1000 acc f2 0.838 r148 0.960; only f2 right 18, only r148 right 140
+  f2 errors 162: wrong closing type 152, stops early (prefix of gold) 8, other (length and content differ) 2
+  f2 first wrong position: 0:84, 1:49, 2:29
+  f2 accuracy by gold length (tokens, 8 = 8+): 1:0.88(359), 2:0.86(348), 3:0.76(293)
+  r148 errors 40: wrong closing type 32, stops early (prefix of gold) 7, other (length and content differ) 1
+  r148 first wrong position: 0:16, 1:18, 2:6
+  r148 accuracy by gold length (tokens, 8 = 8+): 1:0.99(359), 2:0.96(348), 3:0.92(293)
+  idx 6: gold ' > > ]' | f2 ' > > >' | r148 ' > > ]' | ctx 485
+  idx 11: gold ' } ] >' | f2 ' } ] }' | r148 ' } ] >' | ctx 742
+  idx 12: gold ' ]' | f2 ' >' | r148 ' ]' | ctx 725
+  idx 16: gold ' }' | f2 ' ]' | r148 ' }' | ctx 649
+  idx 23: gold ' >' | f2 ' ' | r148 ' >' | ctx 516
+  idx 35: gold ' > ]' | f2 ' ] ]' | r148 ' > ]' | ctx 602
+  idx 43: gold ' > )' | f2 ' ) )' | r148 ' > )' | ctx 565
+  idx 51: gold ' ]' | f2 ' }' | r148 ' ]' | ctx 521
+winograd: n=273 acc f2 0.659 r148 0.659; only f2 right 26, only r148 right 26
+  mean gold margin (nats): f2 +0.2132 r148 +0.2083
+winogrande: n=1267 acc f2 0.573 r148 0.575; only f2 right 162, only r148 right 165
+  mean gold margin (nats): f2 +0.0760 r148 +0.0702

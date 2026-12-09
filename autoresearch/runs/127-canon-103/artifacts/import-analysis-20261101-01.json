@@ -1,0 +1,109 @@
+{
+  "run_id": "127-canon-103",
+  "imported_at_utc": "2026-11-01T02:04:37.465378+00:00",
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-canon-01",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-29T00:44:05.265719+00:00"
+      },
+      "source_sha256": "7d181b077ff248935f96025368e0d7c5f7d168e92c72c100e7c92115854b72d8",
+      "step_boundaries": 2222,
+      "training_started_at_utc": "2026-10-28T23:50:03Z",
+      "training_finished_at_utc": "2026-10-29T00:26:18Z",
+      "results": {
+        "val_bpb": 0.8060468486621113,
+        "core": 0.1959328224257278
+      },
+      "validation": {
+        "both_pinned_scorers_verified": true,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {
+        "hostmem": "8 x 67108864x64 host tables (34359.7M parameters), 0 count heads, 2222 updates",
+        "late_ema": "samples=13 start_fraction=0.9 half_life_fraction=0.02 period=10 blend=0.65",
+        "checkpoint_path": "autoresearch/runs/127-canon-103/out/probe/probe-1800-canon-01/final.pt",
+        "training_seconds": "1711.4",
+        "budget_seconds": "14400",
+        "target_steps": "1000000",
+        "max_train_seconds": "1800",
+        "startup_allowance_est": "393.3",
+        "charged_seconds_est": "1777.0",
+        "over_budget": "False",
+        "total_seconds": "2047.5",
+        "num_steps": "2222",
+        "world_size": "64",
+        "lnc": "2",
+        "seq_len": "1024",
+        "xsa_last_n": "3",
+        "bigram_vocab_dim": "3072x128",
+        "ngram_tables": "2 hashed bigram tables on layers 0-2",
+        "compiled": "False"
+      },
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/127-canon-103/out/probe/probe-1800-canon-01/preflight.log",
+          "local_path": "autoresearch/runs/127-canon-103/out/probe/probe-1800-canon-01/preflight.log",
+          "bytes": 3003,
+          "sha256": "eed562165003d8c35335e65657d4235c213347a6e28539744a67ebacc6539509"
+        },
+        {
+          "path": "autoresearch/runs/127-canon-103/out/probe/probe-1800-canon-01/core-provenance.json",
+          "local_path": "autoresearch/runs/127-canon-103/out/probe/probe-1800-canon-01/core-provenance.json",
+          "bytes": 1515,
+          "sha256": "d5919b44f54d188c919ceaf2d109c1cd99ad2509c1b2388c85cbfafd0524f4ca"
+        },
+        {
+          "path": "autoresearch/runs/127-canon-103/out/probe/probe-1800-canon-01/train.log",
+          "local_path": "autoresearch/runs/127-canon-103/out/probe/probe-1800-canon-01/train.log",
+          "bytes": 694196,
+          "sha256": "c7f096a9b1337982e23a0af87a98edd98eeffd952c4b61ed7f60fc9ef4dba5b7"
+        },
+        {
+          "path": "autoresearch/runs/127-canon-103/out/probe/probe-1800-canon-01/core.json",
+          "local_path": "autoresearch/runs/127-canon-103/out/probe/probe-1800-canon-01/core.json",
+          "bytes": 2038,
+          "sha256": "b244f0d644f37e01c952ef6ea2332b2526102010243241b6f8b0f841953d004d"
+        },
+        {
+          "path": "autoresearch/runs/127-canon-103/out/probe/probe-1800-canon-01/status.json",
+          "local_path": "autoresearch/runs/127-canon-103/out/probe/probe-1800-canon-01/status.json",
+          "bytes": 101,
+          "sha256": "fa0552fb90906cacb08a14ac9f3468264347b82fdd70c77e044d28d073473c34"
+        },
+        {
+          "path": "autoresearch/runs/127-canon-103/out/probe/probe-1800-canon-01/executed-control.sh",
+          "local_path": "autoresearch/runs/127-canon-103/out/probe/probe-1800-canon-01/executed-control.sh",
+          "bytes": 5150,
+          "sha256": "d0aa11461d86c9d06098444bc8efc1378c4b7e4516aacff2c7e9c62c04e7a1ee"
+        },
+        {
+          "path": "autoresearch/runs/127-canon-103/out/probe/probe-1800-canon-01/core-status.json",
+          "local_path": "autoresearch/runs/127-canon-103/out/probe/probe-1800-canon-01/core-status.json",
+          "bytes": 101,
+          "sha256": "78df46f4146b4b60ee9265e1ae3a9f1fda73c833277a4861267f48ef67117fdf"
+        },
+        {
+          "path": "autoresearch/runs/127-canon-103/out/probe/probe-1800-canon-01/eval-public.log",
+          "local_path": "autoresearch/runs/127-canon-103/out/probe/probe-1800-canon-01/eval-public.log",
+          "bytes": 2266,
+          "sha256": "ba499c51862e4953f83c5f9b365edb9d6548f799f4fcdc989988dc2ec398d44b"
+        },
+        {
+          "path": "autoresearch/runs/127-canon-103/out/probe/probe-1800-canon-01/steps.log",
+          "local_path": "autoresearch/runs/127-canon-103/out/probe/probe-1800-canon-01/steps.log",
+          "bytes": 10000,
+          "sha256": "7aa5fd606f75ebf2b403413c462ff206afda2e5c5b2422aaa45f889baf473909"
+        }
+      ]
+    }
+  ],
+  "canonical_source_sha256": "7d181b077ff248935f96025368e0d7c5f7d168e92c72c100e7c92115854b72d8",
+  "selection_rule": "Latest finished complete paired pinned-scorer attempt per budget; incomplete and seed43 attempts are retained without selection.",
+  "execution": "No training or evaluation was launched during this handoff."
+}

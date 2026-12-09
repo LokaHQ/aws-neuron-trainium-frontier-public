@@ -1,0 +1,64 @@
+{
+  "run_id": "113-moe-fast-104",
+  "attempt": "probe-1800-01",
+  "budget_seconds": 1800,
+  "recorded_on": "2026-10-27",
+  "source_sha256": "4626ac02b7729a48ba6787f76f3bc0be094fa8b3510203f79a439ba73f2325e6",
+  "training": {
+    "training_seconds": "1670.8",
+    "charged_seconds_est": "1745.3",
+    "num_steps": "2117",
+    "over_budget": "False",
+    "median_update_s": 0.79,
+    "mean_update_s": 0.7868,
+    "failed_allocation_lines": 0
+  },
+  "val_bpb": 0.8287570328401954,
+  "core": 0.19204477852682247,
+  "core_eval_seconds": 789.4925466039567,
+  "core_centered_results": {
+    "agi_eval_lsat_ar": 0.0815217391304348,
+    "arc_challenge": 0.08759954493742887,
+    "arc_easy": 0.4927048260381593,
+    "bigbench_cs_algorithms": 0.425,
+    "bigbench_dyck_languages": 0.085,
+    "bigbench_language_identification": 0.18118811881188115,
+    "bigbench_operators": 0.12380952380952381,
+    "bigbench_qa_wikidata": 0.35293538703803945,
+    "bigbench_repeat_copy_logic": 0.0,
+    "boolq": -0.05424110735554482,
+    "commonsense_qa": 0.08067158067158069,
+    "copa": 0.30000000000000004,
+    "coqa": 0.21896530126518854,
+    "hellaswag": 0.23175994157870275,
+    "hellaswag_zeroshot": 0.235079333466109,
+    "jeopardy": 0.027869626830420408,
+    "lambada_openai": 0.37201630118377643,
+    "openbook_qa": 0.13066666666666663,
+    "piqa": 0.40805223068552765,
+    "squad": 0.21371807000946075,
+    "winograd": 0.20146520146520142,
+    "winogrande": 0.02920284135753759
+  },
+  "comparators": {
+    "104-moe-ep4-92 probe-1800-03": {
+      "val_bpb": 0.8338372218814187,
+      "core": 0.18478922697992584,
+      "updates": 1946,
+      "median_update_s": 0.85
+    },
+    "101-speed-100 probe-1800-03 (dense 1536x19)": {
+      "val_bpb": 0.8260056390694439,
+      "core": 0.19463045886619562,
+      "updates_logged_to": 1820,
+      "median_update_s": 0.79
+    }
+  },
+  "criteria": {
+    "exit_0_final_pt_zero_failed_allocations": true,
+    "median_update_le_0.79": true,
+    "val_bpb_le_0.8358": true,
+    "core_ge_0.1748": true
+  },
+  "checkpoint": "final.pt (72.2 GB) stays on the server; results-only evidence is under out/probe/probe-1800-01 (git-ignored)"
+}

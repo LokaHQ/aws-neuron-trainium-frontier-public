@@ -1,0 +1,344 @@
+{
+  "source_sha256": "95719d8749af252911c92b3cbcbd9924156584f7f5b824eb169aef288e29b0b4",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "grad_accumulation": 1,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "step_ceiling_sufficient": true
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "run_id": "14-ngram-embeddings",
+  "created_at_utc": "2026-10-11T05:33:26.382920+00:00",
+  "phase": "complete",
+  "control": {
+    "run_id": "06-norm-restore",
+    "attempt_id": "probe-1800-01",
+    "budget_seconds": 1800
+  },
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "hypothesis": "A modest dense bigram/trigram memory before input normalization may improve fixed-time language modeling and capabilities despite extra lookup, dense gradient and padded optimizer cost.",
+  "evidence_basis": [
+    "User idea11; pinnedPR201/modular source audit",
+    "Draft CPU analytic/hash/Gloo/checkpoint and full-shape CPU harness only; no native execution yet"
+  ],
+  "prediction": "BPB strictly below 0.8412059308205347 AND CORE at least 0.18274235237076927 at1800s, native device fixture/finite stability passing.",
+  "primary_criterion": {
+    "val_bpb": "strictly lower than matched1800s control",
+    "core": "no decrease relative to matched1800s control",
+    "tolerance": 0.0,
+    "interpretation": "Observed seed42 probe evidence only. Repeat or mark inconclusive if noise/comparability obscures direction; no minimum percentage gain and no raw-metric averaging.",
+    "val_bpb_strict_upper_bound": 0.8412059308205347,
+    "core_inclusive_lower_bound": 0.18274235237076927,
+    "device_fixture_required": "passed"
+  },
+  "falsifier": "Native fixture/compilation/finite stability fails; either quality direction fails; corpus/budget/source/checkpoint/evaluation evidence missing. Never loosen observed tolerances or substitute sparse/alternate feature paths.",
+  "intended_differences": {
+    "scope": "Dense disjoint bigram+trigram channels injected once before existing input RMSNorm/smear; preserve selected embedding and fused norm-smear path. No signed hashing, normalized IDs, sparse gradients/cache/communication or row-RMS/custom-cadence optimizer.",
+    "table": "8192 total rows, two disjoint4096-row channels,128 features/channel; concatenate two lookups into256 features, BF16 256\u21921024 projection and learned0.05 scalar. Shared zero table, nonzero projection;8192 and128 fixed across1800/14400.",
+    "hash": "Original token IDs independently per batch row, signed int32 multiplication/XOR and positive remainder modulo4095. Bigram(current36313,previous27191), trigram(current17351,previous60961,previousprevious45259). Channel offsets0/4096. Reserved4095/8191 rows for first1/2positions are learnable. Interleave2channels for one existing dense embedding backward over32768 rows of128 at B16/T1024.",
+    "boundary": "Reset at each provided context row; no cross-context/batch state/document detector/targets. Unlike PR201 helper, t1 hashes original t0 rather than mutated reserved output. No upstream boundary equivalence claim.",
+    "initialization": "Auxiliary module construction/projection initialization inside CPU fork_rng(devices=[]), preserves shared fresh seed42 weights and RNG. Zero table preserves initial FP32/BF16 CPU logits/common gradients; projection nonzero lets table learn immediately. Parent dormant projection initialization: orthogonal gain1/sqrt(2L), or uniform\u00b1sqrt(3/n_embd) when orthogonal init disabled. Learned scale shape[1] avoids trusted stateless auditor unsupported0-D tensor byte view; no evaluator changes.",
+    "optimizer": "Source-backed parent dormant-group adaptation, not PR201/modular optimizer parity: table joins existing embeddingAdam lr0.5625*(1024/768)^-0.5,betas0.8,0.995,eps1e-10,WD0.000299; projection independent ANVIL unit1024x256 split1,lr0.04375,momentum0.95; scale joins auxAdam0.0625/betas0.9,0.95/eps1e-10/WD0. Existing groups and every-batch cadence retained. Dense table updates/decay include untouched rows.",
+    "selected_path": "Keep USE_BIGRAM_HASH=False. Neuron uses existing _EmbeddingNki for token/VE tables and new8192x128 table; add projected ngram before unchanged _NormSmear, rather than fall back to generic embedding/norm/smear. Hash and BF16projection/scalar are small torch-compiled islands. Scoring removes compiled islands and uses eager same causal equations. No NKI source changes.",
+    "horizon": "Learning change1800s; new dimensions/hash/scale/optimizer peakLRs fixed at14400s. Parent cooldown/20-step warmup/EMA globalnorm and15sreserve unchanged. First five actual boundaries exercise new hash/projection/embedding backward/ANVIL shapes, later compilation charged; no hidden optimizer work."
+  },
+  "matched_conditions": "06-norm-restore: all6500/64LNC2/freshseed42/batch16/global1048576/accum1; unchanged selected attention/XSA/MLP/embedding+normsmear/oldoptimizer/LRs/inference/EMAglobalnorm/15sreserve/50%cooldown/20warmup. Only declared dense ngram feature/parameter groups differ.",
+  "parity_tolerances": {
+    "hash_lookup_initialzero": "exact",
+    "projection_feature_projection_weight_gradient": {
+      "relative_l2": 0.006,
+      "scaled_max": 0.012
+    },
+    "scale_gradient": {
+      "relative_l2": 0.012,
+      "scaled_max": 0.025
+    },
+    "table_gradient_quantized": {
+      "relative_l2": 0.005,
+      "scaled_max": 0.012
+    },
+    "table_gradient_unquantized": {
+      "relative_l2": 0.08,
+      "scaled_max": 0.15
+    },
+    "norm_smear_output": {
+      "relative_l2": 0.015,
+      "scaled_max": 0.03
+    },
+    "norm_smear_embedding_gradient": {
+      "relative_l2": 0.025,
+      "scaled_max": 0.05
+    },
+    "norm_smear_gate_gradient": {
+      "relative_l2": 0.02,
+      "scaled_max": 0.05
+    },
+    "native_module_manual_composition_outputs_gradients": "exact; all tensors finite"
+  },
+  "cost": {
+    "training_budget_seconds": 1800,
+    "training_startup_cap_seconds": 1800,
+    "training_hang_limit_seconds": 5400,
+    "bpb_timeout_seconds": 1200,
+    "core_scoring_cap_seconds": 3600,
+    "core_compile_cap_seconds": 3600,
+    "total_expected_minutes": "60\u2013120 including native compilation/hostreferences/startup,1800s train,bothscorers/checksumexport/UI; reserve180min, launch before12:00UTC for15:00UTC cutoff. Current05:xxUTC leaves over9h; noautomaticfullqueue.",
+    "ngram_embeddings": {
+      "added_parameters": 1310721,
+      "fp32_parameter_bytes": 5242884,
+      "dense_table_gradient_bytes_per_rank": 4194304,
+      "dense_adam_table_moments_bytes_per_rank": 8388608,
+      "projection_forward_macs_per_rank_update": 4294967296,
+      "feature_bf16_bytes_per_rank": 8388608,
+      "matrix_packing_warning": "One new1024x256 ANVIL matrix is padded to64 rank-owned units,63dummy units. Replicated params_packed and grads_packed each64MiB/rank, plus local velocity/statistics and all-gather output. Reduce-scatter/all-gather operate on padded group; this can dominate modest-table cost. No speed/peak-memory claim; do not substitute sparse/customoptimizer to hide it.",
+      "scope": "Static storage/operation estimates, not observed peak memory, traffic timing or throughput. Existing all-reduce adds4MiB table payload and1scalar each batch. Dense gradients preserve accumulation at collisions.",
+      "projected_bf16_feature_bytes_per_rank": 33554432,
+      "combined_bf16_embedding_bytes_per_rank": 33554432,
+      "interleaved_int64_hash_bytes_per_rank": 262144,
+      "table_bf16_cast_bytes_per_rank": 2097152,
+      "projection_bf16_cast_bytes_per_rank": 524288
+    }
+  },
+  "horizon_mapping": {
+    "1800": {
+      "warmup_steps": 20,
+      "cooldown_start_seconds": 900,
+      "cooldown_end_seconds": 1800,
+      "floor": 0.02,
+      "levels": 32,
+      "momentum_warmup_steps": 240,
+      "momentum_tail_updates": 50,
+      "ema_start_seconds": 1620.0,
+      "ema_half_life_seconds": 36.0,
+      "ngram_rows": 8192,
+      "ngram_dim": 128,
+      "ngram_initial_scale": 0.05,
+      "checkpoint_reserve_seconds": 15
+    },
+    "14400": {
+      "warmup_steps": 20,
+      "cooldown_start_seconds": 7200,
+      "cooldown_end_seconds": 14400,
+      "floor": 0.02,
+      "levels": 32,
+      "momentum_warmup_steps": 240,
+      "momentum_tail_updates": 50,
+      "ema_start_seconds": 12960.0,
+      "ema_half_life_seconds": 288.0,
+      "ngram_rows": 8192,
+      "ngram_dim": 128,
+      "ngram_initial_scale": 0.05,
+      "checkpoint_reserve_seconds": 15
+    },
+    "policy": "8192x128 disjoint dense channels/hash/boundary/sites/initialscale/newpeakLRs fixed at1800/14400; fractional50%cooldown/20stepwarmup/EMAstart1620/12960s/half-life36/288s preserved. Device fixture/allcompile/reference/sync included startupcap/excess, no hidden updates."
+  },
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "device_batch_size": 16,
+      "global_batch_tokens": 1048576,
+      "cooldown_start_seconds": 900,
+      "cooldown_end_seconds": 1800,
+      "training_hang_limit_seconds": 5400,
+      "phase": "training",
+      "launched_at_utc": "2026-10-11T05:38:13.612772+00:00",
+      "launch_ssm_command_id": "ea555b71-5e80-4037-96c3-84f630201b2e"
+    }
+  ],
+  "decision_policy": "Probe remains inconclusive/probe/pending. Strict lower BPB and no CORE decline for provisional parent selection. Full fresh14400s and confirmed joint scoring required for KEEP; no automatic full queue.",
+  "campaign_deadline_utc": "2026-10-11T15:00:00Z",
+  "averaging": {
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "start_fraction": 0.9,
+    "half_life_fraction": 0.02,
+    "period_updates": 10,
+    "blend": 0.65,
+    "norm_restoration": true,
+    "ema_buffer_bytes_per_rank_est": 4194304,
+    "checkpoint_finalization_reserve_seconds": 15,
+    "extra_reserve_vs_parent_seconds": 0,
+    "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+    "extra_reserve_vs_retained01_seconds": 10
+  },
+  "local_handoff": "complete: all56files checksum verified and localUI inspected",
+  "ngram_embeddings": {
+    "sources": [
+      {
+        "url": "https://github.com/KellerJordan/modded-nanogpt/pull/201",
+        "head": "b2e8f82f0432618ae12ad33ebc6af68e815e1c32",
+        "file": "train_gpt.py",
+        "cached_source": "/tmp/frontier-ngram-audit/train-201.py",
+        "bytes": 86471,
+        "sha256": "f330b4b3ad4dac4bd2d7899b88c7a17a9440e04acf585fc957ef86728bc91a57"
+      },
+      {
+        "url": "https://github.com/devenpzak/modded-nanogpt/blob/5fa89a1462e72e8b0c4d3a30f61b682c8eba0051/track_1_short/ngram_table.py",
+        "head": "5fa89a1462e72e8b0c4d3a30f61b682c8eba0051",
+        "cached_source": "/tmp/frontier-ngram-audit/ngram_table.py",
+        "bytes": 19839,
+        "sha256": "b5294e2fb7bc2467db84d860adf60d3c764b39ecfc833548a22daa547fbd8570"
+      }
+    ],
+    "upstream_audit": {
+      "PR201": "Zero-initialized bigram lookup; learned scalar injections; integer XOR hash of current/previous token. Table and Adam group differ from parent recipe. Hash helper mutates its first output before vectorized next-position hashing; do not silently equate boundary semantics.",
+      "modular": "Two disjoint bigram/trigram row channels with signed lookups, normalized IDs, sparse row pull/cache and custom row-RMS Adam. These additional mechanisms belong to later queue entries and must be excluded from the initial dense control. Its84.6M rows and768 width are not a modest-table configuration."
+    },
+    "adaptation": {
+      "scope": "Dense disjoint bigram+trigram channels injected once before existing input RMSNorm/smear; preserve selected embedding and fused norm-smear path. No signed hashing, normalized IDs, sparse gradients/cache/communication or row-RMS/custom-cadence optimizer.",
+      "table": "8192 total rows, two disjoint4096-row channels,128 features/channel; concatenate two lookups into256 features, BF16 256\u21921024 projection and learned0.05 scalar. Shared zero table, nonzero projection;8192 and128 fixed across1800/14400.",
+      "hash": "Original token IDs independently per batch row, signed int32 multiplication/XOR and positive remainder modulo4095. Bigram(current36313,previous27191), trigram(current17351,previous60961,previousprevious45259). Channel offsets0/4096. Reserved4095/8191 rows for first1/2positions are learnable. Interleave2channels for one existing dense embedding backward over32768 rows of128 at B16/T1024.",
+      "boundary": "Reset at each provided context row; no cross-context/batch state/document detector/targets. Unlike PR201 helper, t1 hashes original t0 rather than mutated reserved output. No upstream boundary equivalence claim.",
+      "initialization": "Auxiliary module construction/projection initialization inside CPU fork_rng(devices=[]), preserves shared fresh seed42 weights and RNG. Zero table preserves initial FP32/BF16 CPU logits/common gradients; projection nonzero lets table learn immediately. Parent dormant projection initialization: orthogonal gain1/sqrt(2L), or uniform\u00b1sqrt(3/n_embd) when orthogonal init disabled. Learned scale shape[1] avoids trusted stateless auditor unsupported0-D tensor byte view; no evaluator changes.",
+      "optimizer": "Source-backed parent dormant-group adaptation, not PR201/modular optimizer parity: table joins existing embeddingAdam lr0.5625*(1024/768)^-0.5,betas0.8,0.995,eps1e-10,WD0.000299; projection independent ANVIL unit1024x256 split1,lr0.04375,momentum0.95; scale joins auxAdam0.0625/betas0.9,0.95/eps1e-10/WD0. Existing groups and every-batch cadence retained. Dense table updates/decay include untouched rows.",
+      "selected_path": "Keep USE_BIGRAM_HASH=False. Neuron uses existing _EmbeddingNki for token/VE tables and new8192x128 table; add projected ngram before unchanged _NormSmear, rather than fall back to generic embedding/norm/smear. Hash and BF16projection/scalar are small torch-compiled islands. Scoring removes compiled islands and uses eager same causal equations. No NKI source changes.",
+      "horizon": "Learning change1800s; new dimensions/hash/scale/optimizer peakLRs fixed at14400s. Parent cooldown/20-step warmup/EMA globalnorm and15sreserve unchanged. First five actual boundaries exercise new hash/projection/embedding backward/ANVIL shapes, later compilation charged; no hidden optimizer work."
+    },
+    "cost_estimates": {
+      "added_parameters": 1310721,
+      "fp32_parameter_bytes": 5242884,
+      "dense_table_gradient_bytes_per_rank": 4194304,
+      "dense_adam_table_moments_bytes_per_rank": 8388608,
+      "projection_forward_macs_per_rank_update": 4294967296,
+      "feature_bf16_bytes_per_rank": 8388608,
+      "matrix_packing_warning": "One new1024x256 ANVIL matrix is padded to64 rank-owned units,63dummy units. Replicated params_packed and grads_packed each64MiB/rank, plus local velocity/statistics and all-gather output. Reduce-scatter/all-gather operate on padded group; this can dominate modest-table cost. No speed/peak-memory claim; do not substitute sparse/customoptimizer to hide it.",
+      "scope": "Static storage/operation estimates, not observed peak memory, traffic timing or throughput. Existing all-reduce adds4MiB table payload and1scalar each batch. Dense gradients preserve accumulation at collisions.",
+      "projected_bf16_feature_bytes_per_rank": 33554432,
+      "combined_bf16_embedding_bytes_per_rank": 33554432,
+      "interleaved_int64_hash_bytes_per_rank": 262144,
+      "table_bf16_cast_bytes_per_rank": 2097152,
+      "projection_bf16_cast_bytes_per_rank": 524288
+    },
+    "device_fixture_prepared": {
+      "path": "device_check.py",
+      "status": "prepared-not-device-executed",
+      "shape": "B16/T1024/C1024, table8192x128 and32768 interleaved lookup-gradient tokens; projection1024x256; LNC2grid2;rankzero/all64MAXfailure",
+      "cases": [
+        "Random original vocab IDs/nonzero table/projection",
+        "Repeated7-token cycle and high-collision reserved/channel rows",
+        "Zero table/nonzero projection: exact zero injection/projection+scale gradients and live table gradients"
+      ],
+      "references": "Independent original-ID Python signedint32 hashes; FP64 lookup/projection/BF16-intermediate projection and feature/weight/scale derivatives; FP64 dense collision sums on actual BF16 upstream, legacy sharedFP8<=240 quantized and unquantized. Native _EmbeddingNki and _NormSmear wrappers remain unchanged. Full connected base-embedding+actualngram\u2192fusedRMS/smear backward compares manual selected composition exactly and FP64 RMS/sigmoid derivatives. Exact actualnative_feature method/manualchain and native module dispatch checks.",
+      "fixed_bounds_before_device": {
+        "hash_lookup_initialzero": "exact",
+        "projection_feature_projection_weight_gradient": {
+          "relative_l2": 0.006,
+          "scaled_max": 0.012
+        },
+        "scale_gradient": {
+          "relative_l2": 0.012,
+          "scaled_max": 0.025
+        },
+        "table_gradient_quantized": {
+          "relative_l2": 0.005,
+          "scaled_max": 0.012
+        },
+        "table_gradient_unquantized": {
+          "relative_l2": 0.08,
+          "scaled_max": 0.15
+        },
+        "norm_smear_output": {
+          "relative_l2": 0.015,
+          "scaled_max": 0.03
+        },
+        "norm_smear_embedding_gradient": {
+          "relative_l2": 0.025,
+          "scaled_max": 0.05
+        },
+        "norm_smear_gate_gradient": {
+          "relative_l2": 0.02,
+          "scaled_max": 0.05
+        },
+        "native_module_manual_composition_outputs_gradients": "exact; all tensors finite"
+      },
+      "bound_rationale": "Quantized embedding derivative uses actual legacy global240 scale and collision sums; no device FP8 return/recast. BF16 projection/gradients retain parent casting. Scalar reduction and fused RMS/smear derivatives have separately fixed accumulated-rounding bounds. UnquantizedFP8 bounds match earlier precision-tier policy. Never loosen after device observations. CPU stand-ins are not device proof.",
+      "accounting": "Embedded after compiled islands BEFORE trainloader/first optimizer boundary. Rankzero alone fixture;all64MAXfailure. No extra optimizer work/globalCPURNGadvance; every compilation/hostreference/sync included in unchanged startup cap/excess. If15selected, inherited narrowQKfixture also executes and bothcostsdeclared.",
+      "receipt": "Exclusive original ngram-device-parity.json; repeated fixture separate repeat-failed receipt; failbeforetraining on globalMAX. Exportoriginalevenfailure.",
+      "cpu_harness": "check_device_harness.py/device-harness-checks.json: full-shape numerical stand-ins/actual customautograd wrappers/composition/RNG/corruption/receipt/MAX/integration passed; NOT NKI simulation or native validation."
+    },
+    "limitations": "CPU implementation and full-shape CPU orchestration/numerical stand-ins only. Native hash/projection compilation/new-shape embedding backward/connected norm-smear integration/device gradients/rank hashes/peak memory/speed/quality remain unmeasured. Devicegate prepared, not executed. Canonical16 waits15 both scorers/checksumUIhandoff/selection; no registration/launch. Active15 frozen."
+  },
+  "execution_support_sha256": {
+    "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+    "render_candidate.py": "2ea6ebb2dbed05eb2d9788c6bc3af6d934154e20718129b7f4070e0deb36c4b5",
+    "check_draft.py": "f2ef5169cb1f30f1e55834d56f57cf626cb6a78617b663756841c5b8aec86166",
+    "check_candidate.py": "097941c4214716e16561dfa33dcd2db1824764cfb6d084f85515a07eb3f14dcc",
+    "run_control.sh": "fd10bd04bf144446c4ce24e90e26819d13a2cbf55f0ea28bef12a1bca50669e9",
+    "evaluate_core.sh": "b307618ffb5f51bb3cfae283a031277ca3ba34a234cdbe1cae33b25592f9303d",
+    "device_check.py": "bf07e85dc47c5f667cf134bc11fa1b7e0a39ec2a9fc9bca8ccb3d6c533b27d81",
+    "check_device_harness.py": "4b88ee1d48a9a791d57a87f627446ed3d39d4e4f09f0dd6108a0601214e06b1f",
+    "feature.py.in": "a6a4be50a929d427ecc22ccbab1c72b655e0874930fb882cec3f581ca8249e26"
+  },
+  "local_checks": "local-checks.json",
+  "device_harness_checks": "device-harness-checks.json",
+  "prelaunch_ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T05:35:06.371740+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "Planned16/all3budgetslotsnull/parent06 comparison",
+      "Renderedhash/optimizer/startupdevicegate/predeclaredcriteria/horizon and paddedANVILcost inspected",
+      "CPUchecks distinguished from pending native/gradient/rankhash/peakmemory/speed/quality"
+    ]
+  },
+  "provisional_result": {
+    "criterion_passed": false,
+    "selected_provisional_parent": "06-norm-restore",
+    "evidence": "probe-1800-01-comparison.json",
+    "scope": "Probe inconclusive/pending; full validation required"
+  },
+  "ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T06:26:40.944034+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "Allthree budgets:1800s BPB0.8435/CORE0.1736;600/14400 unmeasured",
+      "Parent06 deltas+0.0023BPB/-0.0092CORE,6248updates/6551502848tokens/280ms/-9.56%aggregate throughput",
+      "Rendered criterion/report/source/provenance/evidence links inspected",
+      "Training figure scrolled into view and opened,loaded1458x1023; loss and sampledstep units inspected"
+    ]
+  }
+}

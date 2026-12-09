@@ -1,0 +1,23 @@
+[PASS] pre: one fetch launch with the production arguments (acc 3, shifts (0,1,2,3), chunks 16, fence 1, src = the bf16 copy) first call 74.0 s
+[PASS] pre: ids_g == the all-gathered ids (exact) mismatches 0
+[PASS] pre: rbuf == fp8(fp32 sum of the K bf16-copy rows) moved by all_to_all byte mismatches 0 (0.00e+00), not one fp8 step 0, max |diff| 0
+[PASS] pre: deterministic over 3 repeats (bitwise) flipped bytes 0
+[PASS] pre step: finish() exchange: rbuf == torch all_to_all of the gradient (bitwise) byte mismatches 0; 1 pass(es)
+[PASS] pre step: master == fp64 reference, no-key row 0 max|err| 1.10e-05 (tol 3.1e-05, max|upd| 3.12e-01)
+[PASS] pre step: bf16 copy == bf16(master) (bitwise) differing 0
+[PASS] post: one fetch launch with the production arguments (acc 3, shifts (0,1,2,3), chunks 16, fence 1, src = the bf16 copy) first call 0.1 s
+[PASS] post: ids_g == the all-gathered ids (exact) mismatches 0
+[PASS] post: rbuf == fp8(fp32 sum of the K bf16-copy rows) moved by all_to_all byte mismatches 0 (0.00e+00), not one fp8 step 0, max |diff| 0
+[PASS] post: deterministic over 3 repeats (bitwise) flipped bytes 0
+[time] production fetch (K 5, acc 3, bf16 copy): 48.27 ms per call
+[PASS] post step: finish() exchange: rbuf == torch all_to_all of the gradient (bitwise) byte mismatches 0; 1 pass(es)
+[PASS] post step: master == fp64 reference, no-key row 0 max|err| 1.00e-05 (tol 3.1e-05, max|upd| 3.12e-01)
+[PASS] post step: bf16 copy == bf16(master) (bitwise) differing 0
+[PASS] post, from the refreshed copy: rbuf == fp8(fp32 sum of the K bf16-copy rows) moved by all_to_all byte mismatches 0 (0.00e+00), not one fp8 step 0, max |diff| 0
+[PASS] pad: one fetch launch with the production arguments (acc 3, shifts (0,1,2,3), chunks 16, fence 1, src = the bf16 copy) first call 2.1 s
+[PASS] pad: ids_g == the all-gathered ids (exact) mismatches 0
+[PASS] pad: rbuf == fp8(fp32 sum of the K bf16-copy rows) moved by all_to_all byte mismatches 0 (0.00e+00), not one fp8 step 0, max |diff| 0
+[PASS] pad: deterministic over 3 repeats (bitwise) flipped bytes 0
+[PASS] legacy scatter never called 
+[summary] train.py sha256 26a34bd9fc667ba4acce51b5190743f750f5d4ce176da3ca5f5a722708797116; times {"t": 48.27}
+ALL PASS

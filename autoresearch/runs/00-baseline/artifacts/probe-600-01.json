@@ -1,0 +1,253 @@
+{
+  "attempt_id": "probe-600-01",
+  "run_id": "baseline",
+  "phase": "complete",
+  "created_at_utc": "2026-10-10T11:47:22.655902+00:00",
+  "instance_id": "i-REDACTED",
+  "region": "us-east-2",
+  "server_checkout": "/home/ubuntu/aws-neuron-trainium-frontier",
+  "local_commit": "8248c5542cd9752b37f4bab9c1a1738cf4845e6f",
+  "source_sha256": "102d8eb70247a333e716e2fffb9875437207b4546b2f915de5e3ee94a855e008",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_script": "support/run_probe_600.sh",
+  "budget_seconds": 600,
+  "schedule_kind": "standalone",
+  "seed": 42,
+  "world_size": 64,
+  "logical_nc_config": 2,
+  "device_batch_size": 32,
+  "sequence_length": 1024,
+  "global_batch_tokens": 2097152,
+  "gradient_accumulation": 1,
+  "step_ceiling": 1000000,
+  "total_wall_limit_seconds": 2700,
+  "data_setup_wall_limit_seconds": 1200,
+  "public_bpb_tokens": 2097152,
+  "public_bpb_batch_size": 1,
+  "public_bpb_timeout_seconds": 1200,
+  "training_shards": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "public_validation_shards": [
+    6542
+  ],
+  "schedule": {
+    "warmup_steps": 20,
+    "cooldown_fraction": 0.5,
+    "cooldown_start_seconds": 300,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_cooldown_updates": 50
+  },
+  "hypothesis": "Pinned baseline can complete a fresh full-server 600-second standalone control and save a reloadable consolidated checkpoint.",
+  "falsifier": "Runtime/compiler failure, nonfinite loss, timeout, rank disagreement, checkpoint/evaluator failure, or missing steady-state evidence.",
+  "intended_differences": "None from the pinned baseline; first seed-42 hardware control. No matched measured parent exists.",
+  "limitations": [
+    "Numerical kernel parity and full-budget quality are not established by this run.",
+    "Only eight permitted training shards were cached; rank0 reached reader epoch6. Match this prefix for comparisons.",
+    "Sampled step dt is rounded to 0.01s and excludes health/progress control readback; charged throughput is a trainer-clock estimate, not organizer timing.",
+    "Peak device memory, explicit finite-gradient audit and cross-rank parameter hash parity were not collected.",
+    "Standalone 600s schedule and seed42 only; no 1800s/14400s result, official hidden BPB or normalized score.",
+    "Trainer budget_seconds/over_budget summary refers to its 14400s constant; actual --max-train-seconds was600. The 600s charged estimate is595.5s."
+  ],
+  "results": {
+    "val_bpb": {
+      "value": 0.925024839393586,
+      "unit": "bits/byte",
+      "stage": "probe",
+      "budget_seconds": 600,
+      "evaluator": "prepare.py@c33d6e1089420b7a27f474639f76f41d3fcdf88078ca0f74ef08b43e548a3af3; public_val6542; neuron/b1/s1024/t2097152"
+    },
+    "core": {
+      "value": 0.1246398092226559,
+      "unit": "decimal",
+      "stage": "probe",
+      "budget_seconds": 600,
+      "evaluator": "core_eval.score:46c7ddf2eac0b1485301d2bd4cb4c6de1fa618ef6e5398b899ed02a3449472c0"
+    },
+    "step_ms": {
+      "value": 450.0,
+      "unit": "ms",
+      "stage": "probe",
+      "budget_seconds": 600,
+      "evaluator": "baseline train.log median sampled synchronized dt; 0.01s rounding; control readback excluded"
+    },
+    "tokens_per_second": {
+      "value": 4594130.894418293,
+      "unit": "tok/s",
+      "stage": "probe",
+      "budget_seconds": 600,
+      "evaluator": "baseline trainer charged-clock estimate: (updates-5)*2097152/training_seconds; rounded seconds"
+    },
+    "loss": {
+      "value": 2.6768,
+      "unit": "nats/token",
+      "stage": "probe",
+      "budget_seconds": 600,
+      "evaluator": "baseline rank0 bias-corrected EMA; last logged sample at step1300, not final raw loss"
+    },
+    "steps": {
+      "value": 1308,
+      "unit": "updates",
+      "stage": "probe",
+      "budget_seconds": 600,
+      "evaluator": "prepare.record_step_boundary; consecutive zero-based steps.log"
+    },
+    "total_tokens": {
+      "value": 2743074816,
+      "unit": "tokens",
+      "stage": "probe",
+      "budget_seconds": 600,
+      "evaluator": "completed optimizer updates * global token batch; includes first five startup updates"
+    }
+  },
+  "runtime_dependency_overlay": {
+    "reason": "Native venv lacks tiktoken; reuse the AMI-supplied Python 3.12 tokenizer package without modifying shared environments.",
+    "source": "/opt/aws_neuronx_venv_pytorch_inference_vllm_0_16/lib/python3.12/site-packages",
+    "target": "out/probe/probe-600-01/runtime-deps",
+    "tiktoken_version": "0.13.0"
+  },
+  "staging": {
+    "working_tree_files_verified": 255,
+    "archive_sha256": "c4c90b303f3df89e58d28854573cc05d8ad597b69e4e2a7c8cd590960fc18c1f",
+    "repository_staged": true,
+    "native_venv_modified": false,
+    "data_setup": "completed",
+    "rank_initialization": "64 ranks reached model/optimizer initialization",
+    "completed_optimizer_steps": 1308
+  },
+  "execution": {
+    "status": {
+      "phase": "complete",
+      "exit_code": 0,
+      "finished_at_utc": "2026-10-10T12:11:35.899072+00:00"
+    },
+    "training_started_utc": "2026-10-10T11:51:50Z",
+    "training_finished_utc": "2026-10-10T12:09:07Z",
+    "sources_verified": true,
+    "launch_script_sha256": "7249ce7152716a7eb24065aa01819faf6269d8ecde698f96e7921b0b3e1decce",
+    "runtime": "AMI native venv; PyTorch 2.11.0+cpu; torch-neuronx 2.11.3.0.0+unknown.dev; NKI 0.5.0+28631259367.ga768afa6; neuronx-cc 2.26.6360.0+6f180f47",
+    "trainer_summary": {
+      "checkpoint_path": "autoresearch/runs/baseline/out/probe/probe-600-01/final.pt",
+      "training_seconds": "594.8",
+      "budget_seconds": "14400",
+      "target_steps": "1000000",
+      "max_train_seconds": "600",
+      "startup_allowance_est": "436.5",
+      "charged_seconds_est": "595.5",
+      "over_budget": "False",
+      "total_seconds": "858.3",
+      "num_steps": "1308",
+      "world_size": "64",
+      "lnc": "2",
+      "seq_len": "1024",
+      "xsa_last_n": "3",
+      "bigram_vocab_dim": "3072x128",
+      "compiled": "False"
+    },
+    "public_bpb": {
+      "eval_over_timeout": false,
+      "eval_seconds": 118.58848829800036,
+      "eval_timeout": 1200,
+      "num_bytes": 9850713,
+      "num_tokens": 2097152,
+      "total_nats": 6316064.0,
+      "val_bpb": 0.925024839393586
+    },
+    "checkpoint": {
+      "path": "autoresearch/runs/baseline/out/probe/probe-600-01/final.pt",
+      "bytes": 780156416,
+      "sha256": "1b0488e31c19fc477022c3ea39bc3a3a2da9e336df7ffb0b4c417024d5711efd"
+    },
+    "timing_seconds": {
+      "startup_allowance_trainer_est": 436.5,
+      "training_before_checkpoint_trainer_est": 594.8,
+      "charged_including_checkpoint_trainer_est": 595.5,
+      "checkpoint_save_and_barrier_est": 0.7,
+      "training_launcher_wall": 1037.72,
+      "public_bpb_scoring": 118.58848829800036,
+      "public_bpb_process_wall": 147.95
+    },
+    "step_boundaries_consecutive": true,
+    "peak_host_rss_kib_gnu_time": 6810776,
+    "device_peak_memory_bytes": null,
+    "cross_rank_parameter_hash_parity": null,
+    "finite_gradient_audit": null,
+    "core_status": "complete",
+    "local_handoff": "45 original files and nine CORE follow-up files verified locally; BPB/CORE/report inspected in local UI; server originals retained",
+    "core_evidence": "artifacts/probe-600-01-core-evaluation.json"
+  },
+  "archived_selected_budget_slot": {
+    "attempt_id": "probe-600-01",
+    "schedule_kind": "standalone",
+    "results": {
+      "val_bpb": {
+        "value": 0.925024839393586,
+        "unit": "bits/byte",
+        "stage": "probe",
+        "budget_seconds": 600,
+        "evaluator": "prepare.py@c33d6e1089420b7a27f474639f76f41d3fcdf88078ca0f74ef08b43e548a3af3; public_val6542; neuron/b1/s1024/t2097152"
+      },
+      "core": {
+        "value": 0.1246398092226559,
+        "unit": "decimal",
+        "stage": "probe",
+        "budget_seconds": 600,
+        "evaluator": "core_eval.score:46c7ddf2eac0b1485301d2bd4cb4c6de1fa618ef6e5398b899ed02a3449472c0"
+      },
+      "step_ms": {
+        "value": 450.0,
+        "unit": "ms",
+        "stage": "probe",
+        "budget_seconds": 600,
+        "evaluator": "baseline train.log median sampled synchronized dt; 0.01s rounding; control readback excluded"
+      },
+      "tokens_per_second": {
+        "value": 4594130.894418293,
+        "unit": "tok/s",
+        "stage": "probe",
+        "budget_seconds": 600,
+        "evaluator": "baseline trainer charged-clock estimate: (updates-5)*2097152/training_seconds; rounded seconds"
+      },
+      "loss": {
+        "value": 2.6768,
+        "unit": "nats/token",
+        "stage": "probe",
+        "budget_seconds": 600,
+        "evaluator": "baseline rank0 bias-corrected EMA; last logged sample at step1300, not final raw loss"
+      },
+      "steps": {
+        "value": 1308,
+        "unit": "updates",
+        "stage": "probe",
+        "budget_seconds": 600,
+        "evaluator": "prepare.record_step_boundary; consecutive zero-based steps.log"
+      },
+      "total_tokens": {
+        "value": 2743074816,
+        "unit": "tokens",
+        "stage": "probe",
+        "budget_seconds": 600,
+        "evaluator": "completed optimizer updates * global token batch; includes first five startup updates"
+      }
+    },
+    "evidence": [
+      "runs/baseline/artifacts/probe-600-01.json",
+      "runs/baseline/artifacts/probe-600-01-analysis.json",
+      "runs/baseline/artifacts/probe-600-01-transfer.json",
+      "runs/baseline/artifacts/probe-600-01-checkpoint-check.json",
+      "runs/baseline/artifacts/probe-600-01-core-readiness.json",
+      "runs/baseline/artifacts/probe-600-01-core-evaluation.json",
+      "runs/baseline/artifacts/probe-600-01-core-transfer.json"
+    ]
+  }
+}

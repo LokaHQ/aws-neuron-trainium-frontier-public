@@ -1,0 +1,649 @@
+{
+  "run_id": "86-depth22-b16",
+  "checked_at_utc": "2026-10-21T15:26:07+00:00",
+  "scope": "CPU only: stubbed NKI kernels, identity _compiled, mocked collectives, two gloo ranks; no device numerics",
+  "checks": {
+    "render": {
+      "passed": true,
+      "train_py_equals_render": true,
+      "inference_py_equals_parent": true,
+      "edits": 28,
+      "train_py_sha256": "6beb1023047ccae1da0168a70107b619e670c8d3eebbd37a4ecdce35bda60f78",
+      "parent_sha256": "b68fea87f8a4d0a7ac4ac0950da4be0cfb64810f9c851a565f44355c3bab0648",
+      "seconds": 0.0
+    },
+    "config": {
+      "passed": true,
+      "config_diff": {
+        "n_layer": [
+          19,
+          22
+        ]
+      },
+      "switches": {
+        "DROP_DEAD_V": true,
+        "ATTN_BWD_V_ARG": "none",
+        "FP8_PREP_GROUPS": 4,
+        "MUON_MIXED_PLAN": true,
+        "HEAD_ROW_BLOCK": 4096,
+        "HEAD_BLOCK_VIEWS": true,
+        "NORM_RECOMPUTE": true,
+        "STARTUP_SELF_CHECKS": true,
+        "MEMORY_TRACE": true
+      },
+      "switches_present_in_parent": [],
+      "unchanged_constants": {
+        "DEVICE_BATCH_SIZE": true,
+        "TOTAL_BATCH_SIZE": true,
+        "N_EMBD": true,
+        "HOSTMEM_HEADS": true,
+        "HOSTMEM_ROWS": true,
+        "XSA_LAST_N": true,
+        "VALUE_EMBEDS": true,
+        "NGRAM_TABLES": true,
+        "MATRIX_LR": true,
+        "COOLDOWN_FRACTION": true,
+        "MUON_CHUNK_MAX_MULTIPLE": true,
+        "MUON_GRAD_DTYPE": true,
+        "COMM_DTYPE": true,
+        "LOGIT_SOFTCAP": true,
+        "EVAL_COMPUTE_DTYPE": true
+      },
+      "seconds": 0.0
+    },
+    "muon_plans": {
+      "passed": true,
+      "19": {
+        "line": "packed muon: 76 matrices in 64 chunks of 7077888 elements over 64 ranks; units [((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 3, 0), ((1536, 1536), 3, 0), ((1536, 1536), 3, 0), ((1536, 1536), 3, 0), ((1536, 1536), 3, 0), ((1536, 1536), 3, 0), ((1536, 1536), 1, 2)]",
+        "prefix": "packed muon: 76 matrices in 64 chunks of 7077888 elements over 64 ranks",
+        "count": 64,
+        "chunk": 7077888,
+        "mixed": false,
+        "tail_pad": 4718592,
+        "matrices": 76,
+        "grads_buf_bytes": 1811939328,
+        "live_bytes": 1811939328,
+        "views_consistent": true
+      },
+      "22": {
+        "line": "packed muon: 88 matrices in 55 chunks of 9437184 elements over 64 ranks; mixed units of 2359296 elements, 4 slots per chunk, 9 idle ranks, tail pad 0, chunk types {'(((1536, 4608), 1), ((1536, 1536), 1))': 22, '(((4608, 1536), 1), ((1536, 1536), 1))': 11, '(((1536, 1536), 2), ((1536, 1536), 2))': 11, '(((1536, 1536), 1), ((4608, 1536), 1))': 11}",
+        "prefix": "packed muon: 88 matrices in 55 chunks of 9437184 elements over 64 ranks",
+        "count": 55,
+        "chunk": 9437184,
+        "mixed": true,
+        "tail_pad": 0,
+        "matrices": 88,
+        "grads_buf_bytes": 2415919104,
+        "live_bytes": 2076180480,
+        "views_consistent": true,
+        "rank0_segments": [
+          [
+            0,
+            7077888,
+            1,
+            [
+              1536,
+              4608
+            ]
+          ],
+          [
+            7077888,
+            9437184,
+            1,
+            [
+              1536,
+              1536
+            ]
+          ]
+        ]
+      },
+      "parent_19": {
+        "line": "packed muon: 76 matrices in 64 chunks of 7077888 elements over 64 ranks; units [((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((1536, 4608), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((4608, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 1, 0), ((1536, 1536), 3, 0), ((1536, 1536), 3, 0), ((1536, 1536), 3, 0), ((1536, 1536), 3, 0), ((1536, 1536), 3, 0), ((1536, 1536), 3, 0), ((1536, 1536), 1, 2)]",
+        "prefix": "packed muon: 76 matrices in 64 chunks of 7077888 elements over 64 ranks",
+        "count": 64,
+        "chunk": 7077888,
+        "mixed": false,
+        "tail_pad": 4718592,
+        "matrices": 76,
+        "grads_buf_bytes": 1811939328,
+        "live_bytes": 1811939328,
+        "views_consistent": true
+      },
+      "parent_22": {
+        "line": "packed muon: 88 matrices in 37 chunks of 14155776 elements over 64 ranks; units [((1536, 4608), 2, 0), ((1536, 4608), 2, 0), ((1536, 4608), 2, 0), ((1536, 4608), 2, 0), ((1536, 4608), 2, 0), ((1536, 4608), 2, 0), ((1536, 4608), 2, 0), ((1536, 4608), 2, 0), ((1536, 4608), 2, 0), ((1536, 4608), 2, 0), ((1536, 4608), 2, 0), ((4608, 1536), 2, 0), ((4608, 1536), 2, 0), ((4608, 1536), 2, 0), ((4608, 1536), 2, 0), ((4608, 1536), 2, 0), ((4608, 1536), 2, 0), ((4608, 1536), 2, 0), ((4608, 1536), 2, 0), ((4608, 1536), 2, 0), ((4608, 1536), 2, 0), ((4608, 1536), 2, 0), ((1536, 1536), 2, 0), ((1536, 1536), 2, 0), ((1536, 1536), 2, 0), ((1536, 1536), 2, 0), ((1536, 1536), 2, 0), ((1536, 1536), 2, 0), ((1536, 1536), 2, 0), ((1536, 1536), 2, 0), ((1536, 1536), 2, 0), ((1536, 1536), 2, 0), ((1536, 1536), 2, 0), ((1536, 1536), 6, 0), ((1536, 1536), 6, 0), ((1536, 1536), 6, 0), ((1536, 1536), 4, 2)]",
+        "prefix": "packed muon: 88 matrices in 37 chunks of 14155776 elements over 64 ranks",
+        "count": 37,
+        "chunk": 14155776,
+        "mixed": false,
+        "tail_pad": 4718592,
+        "matrices": 88,
+        "grads_buf_bytes": 3623878656,
+        "live_bytes": 2095054848,
+        "views_consistent": true
+      },
+      "19_line_identical_to_parent": true,
+      "22_bytes_saved_vs_parent": 1226833920,
+      "seconds": 22.5
+    },
+    "muon_equiv": {
+      "passed": true,
+      "depth": 22,
+      "width": 128,
+      "steps": 3,
+      "ranks": 64,
+      "matrices": 88,
+      "chunk_86": 65536,
+      "count_86": 55,
+      "chunk_parent": 98304,
+      "count_parent": 37,
+      "live_not_bitwise": {},
+      "masters_not_bitwise": {},
+      "all_ranks_agree": true,
+      "matrices_changed_by_updates": 88,
+      "live_is_bf16_rounded": true,
+      "seconds": 11.0
+    },
+    "head": {
+      "shape": {
+        "N": 4096,
+        "C": 256,
+        "V": 2048,
+        "row_block": 1024
+      },
+      "float32": {
+        "unblocked_equals_parent": true,
+        "blocks": 4,
+        "logits_bitwise": true,
+        "dz_bitwise": true,
+        "dx_bitwise": true,
+        "dx_max_abs_diff": 0.0,
+        "dw_max_rel_diff": 6.505678129542503e-07,
+        "dw_bitwise": false,
+        "loss_old": 7.920167446136475,
+        "loss_new": 7.920167446136475,
+        "loss_abs_diff": 0.0
+      },
+      "bfloat16": {
+        "unblocked_equals_parent": true,
+        "blocks": 4,
+        "logits_bitwise": true,
+        "dz_bitwise": true,
+        "dx_bitwise": true,
+        "dx_max_abs_diff": 0.0,
+        "dw_max_rel_diff": 0.004266036208719015,
+        "dw_bitwise": false,
+        "loss_old": 7.920183181762695,
+        "loss_new": 7.920182704925537,
+        "loss_abs_diff": 4.76837158203125e-07
+      },
+      "passed": true,
+      "note": "fp32 is the pass criterion: CPU bf16 GEMMs round every row-block partial to bf16 before the .float() (the compiled device graphs accumulate in fp32; run 42 measured 4.9e-7 for the same pattern)",
+      "seconds": 0.3
+    },
+    "norm_chain": {
+      "passed": true,
+      "norm_formula": {
+        "h_bitwise": true,
+        "h2_bitwise": true,
+        "eager_norm_bitwise": true
+      },
+      "output_bitwise_on_vs_parent": true,
+      "output_bitwise_off_vs_parent": true,
+      "grads_on_vs_parent": {
+        "tensors": 21,
+        "missing": [],
+        "not_bitwise": {},
+        "bitwise": true
+      },
+      "grads_off_vs_parent": {
+        "tensors": 21,
+        "missing": [],
+        "not_bitwise": {},
+        "bitwise": true
+      },
+      "gradient_tensors": 21,
+      "block_weight_gradients": 18,
+      "fp8_cache_entries_before_backward": {
+        "86_on": 0,
+        "86_off": 12,
+        "parent": 12
+      },
+      "chain": {
+        "blocks": 4,
+        "width": 256,
+        "batch": 2,
+        "seq": 128,
+        "ve_layers": [
+          0,
+          3
+        ],
+        "xsa_layers": [
+          3
+        ]
+      },
+      "seconds": 1.7
+    },
+    "fp8_regroup": {
+      "passed": true,
+      "per_layer_prep_bitwise_vs_all": true,
+      "subgroup_prep_bitwise_vs_all": true,
+      "group_builder_vs_refresh": {
+        "1": {
+          "bitwise": true,
+          "groups_walked": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          ]
+        },
+        "2": {
+          "bitwise": true,
+          "groups_walked": [
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ]
+        },
+        "4": {
+          "bitwise": true,
+          "groups_walked": [
+            [
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "5": {
+          "bitwise": true,
+          "groups_walked": [
+            [
+              4
+            ],
+            [
+              3
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ],
+            [
+              0
+            ]
+          ]
+        },
+        "7": {
+          "bitwise": true,
+          "groups_walked": [
+            [
+              4
+            ],
+            [
+              3
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ],
+            [
+              0
+            ]
+          ]
+        }
+      },
+      "chain_lookups": {
+        "4": {
+          "lookups": 11,
+          "none": 0,
+          "builds": [
+            [
+              3
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ],
+            [
+              0
+            ]
+          ],
+          "entries_before_backward": 0,
+          "entries_after_backward": 3,
+          "expected_builds": [
+            [
+              3
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ],
+            [
+              0
+            ]
+          ],
+          "builds_as_expected": true,
+          "expected_lookups": 11,
+          "all_found": true
+        },
+        "2": {
+          "lookups": 11,
+          "none": 0,
+          "builds": [
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "entries_before_backward": 0,
+          "entries_after_backward": 6,
+          "expected_builds": [
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "builds_as_expected": true,
+          "expected_lookups": 11,
+          "all_found": true
+        }
+      },
+      "seconds": 2.1
+    },
+    "dead_v": {
+      "passed": true,
+      "parent_saved": 8,
+      "parent_saved_aliasing_v": 1,
+      "off": {
+        "saved": 8,
+        "saved_aliasing_v": 1,
+        "grads_bitwise_vs_parent": true
+      },
+      "on_none": {
+        "saved": 7,
+        "saved_aliasing_v": 0,
+        "grads_bitwise_vs_parent": true
+      },
+      "on_k3": {
+        "saved": 7,
+        "saved_aliasing_v": 0,
+        "grads_bitwise_vs_parent": true
+      },
+      "seconds": 0.0
+    },
+    "eager": {
+      "passed": true,
+      "parent_loss": 10.396005630493164,
+      "gradient_tensors": 20,
+      "switches_on": {
+        "loss_bitwise": true,
+        "logits_bitwise": true,
+        "grads": {
+          "tensors": 20,
+          "missing": [],
+          "not_bitwise": {},
+          "bitwise": true
+        },
+        "loss": 10.396005630493164
+      },
+      "switches_off": {
+        "loss_bitwise": true,
+        "logits_bitwise": true,
+        "grads": {
+          "tensors": 20,
+          "missing": [],
+          "not_bitwise": {},
+          "bitwise": true
+        },
+        "loss": 10.396005630493164
+      },
+      "model": {
+        "depth": 4,
+        "width": 512,
+        "hostmem_rows": 4096,
+        "compute_dtype": "float32"
+      },
+      "seconds": 2.8
+    },
+    "selfchecks": {
+      "passed": false,
+      "lines": {
+        "head_chunked": [
+          {
+            "rows": "2048",
+            "row_block": "128",
+            "views": "True",
+            "dx_bitwise": "False",
+            "dx_max_abs_diff": "1.862645149230957e-09",
+            "dw_max_rel_diff": "0.004738076124340296",
+            "dw_mismatches": "8237670",
+            "loss_abs_diff": "0.0",
+            "loss_old": "10.397445678710938",
+            "loss_new": "10.397445678710938"
+          }
+        ],
+        "attention_dead_v": [
+          {
+            "heads": "4",
+            "drop_dead_v": "True",
+            "v_arg": "none",
+            "mismatches_v_none": "0",
+            "mismatches_v_k3": "0"
+          }
+        ],
+        "norm_recompute": [
+          {
+            "rows": "2048",
+            "h_mismatches": "0",
+            "h_max_abs_diff": "0.0",
+            "h2_mismatches": "0",
+            "h2_max_abs_diff": "0.0"
+          }
+        ],
+        "fp8_prep_regroup": [
+          {
+            "groups": "4",
+            "group_layers": "[0]",
+            "entries": "3",
+            "group_vs_all_mismatches": "0",
+            "group_vs_single_mismatches": "0"
+          }
+        ]
+      },
+      "seconds": 1.1,
+      "memory_trace": {
+        "rows": [
+          [
+            0,
+            "forward"
+          ],
+          [
+            0,
+            "backward"
+          ],
+          [
+            0,
+            "step"
+          ],
+          [
+            0,
+            "peak_reset"
+          ],
+          [
+            1,
+            "running_peak"
+          ],
+          [
+            5,
+            "running_peak"
+          ],
+          [
+            20,
+            "running_peak"
+          ],
+          [
+            100,
+            "running_peak"
+          ]
+        ],
+        "printed": [
+          "memory: update 1 max over ranks allocated 1.00 GiB reserved 2.00 GiB peak 3.00 GiB",
+          "memory: update 5 max over ranks allocated 1.00 GiB reserved 2.00 GiB peak 3.00 GiB",
+          "memory: update 20 max over ranks allocated 1.00 GiB reserved 2.00 GiB peak 3.00 GiB",
+          "memory: update 100 max over ranks allocated 1.00 GiB reserved 2.00 GiB peak 3.00 GiB"
+        ],
+        "peak_reset_calls": 1,
+        "ok": true,
+        "disabled_on_cpu_device": true
+      }
+    },
+    "prepare": {
+      "passed": true,
+      "returncode": 0,
+      "output_tail": "check passed\n[W1021 15:26:51.968879543 OperatorEntry.cpp:208] Warning: Warning only once for all operators,  other operators may also be overridden.\n  Overriding a previously registered kernel for the same operator and the same dispatch key\n  operator: aten::gather.out(Tensor self, int dim, Tensor index, *, bool sparse_grad=False, Tensor(a!) out) -> Tensor(a!)\n    registered at /pytorch/build/aten/src/ATen/RegisterSchema.cpp:6\n  dispatch key: PrivateUse1\n  previous kernel: registered at /pytorch/build/aten/src/ATen/RegisterCPU_3.cpp:7637\n       new kernel: registered at NeuronDispatcher.cpp:0 (function operator())\n",
+      "seconds": 2.7
+    },
+    "main_cpu": {
+      "returncode": 0,
+      "ranks": 2,
+      "model": {
+        "depth": 6,
+        "n_embd": 512,
+        "dim": 32,
+        "batch": 2
+      },
+      "seconds": 102.3,
+      "logged_losses": [
+        [
+          0,
+          10.3974
+        ],
+        [
+          1,
+          10.3888
+        ],
+        [
+          2,
+          10.3584
+        ],
+        [
+          3,
+          10.2979
+        ],
+        [
+          4,
+          10.1777
+        ],
+        [
+          10,
+          9.1358
+        ],
+        [
+          20,
+          8.4511
+        ],
+        [
+          30,
+          7.701
+        ]
+      ],
+      "log_tail": "1\nstep 00004 | loss 10.1777 | lrm 0.250 | dt 2.85s | tok/s 1,437 | remaining_steps 99995 | remaining_time 78s | epoch 1\nstep 00010 | loss 9.1358 | lrm 0.550 | dt 2.81s | tok/s 1,459 | remaining_steps 99989 | remaining_time 61s | epoch 1\nstep 00020 | loss 8.4511 | lrm 0.602 | dt 2.47s | tok/s 1,661 | remaining_steps 99979 | remaining_time 36s | epoch 1\nstep 00030 | loss 7.7010 | lrm 0.173 | dt 2.49s | tok/s 1,642 | remaining_steps 99969 | remaining_time 11s | epoch 1\nlate_ema: samples=2 start_fraction=0.9 half_life_fraction=0.02 period=10 blend=0.65\n---\ncheckpoint_path:    /tmp/claude-86-main-zmbc6jsl/main86/final.pt\ntraining_seconds:  89.3\nbudget_seconds:    14400\ntarget_steps:      100000\nmax_train_seconds: 90\nstartup_allowance_est: 5.7\ncharged_seconds_est:   90.1\nover_budget:       False\ntotal_seconds:     94.3\nnum_steps:         35\ntotal_tokens_M:    0.1\nworld_size:        2\nlnc:               \nseq_len:           1024\nnum_params_M:      133.169688\nxsa_last_n:        3\nbigram_vocab_dim:  3072x128\nngram_tables:      2 hashed bigram tables on layers 0-2\nhostmem:           8 x 1048576x32 host tables (268.4M parameters), 35 updates\ncompiled:          False\n[W1021 15:26:54.602743552 OperatorEntry.cpp:208] Warning: Warning only once for all operators,  other operators may also be overridden.\n  Overriding a previously registered kernel for the same operator and the same dispatch key\n  operator: aten::gather.out(Tensor self, int dim, Tensor index, *, bool sparse_grad=False, Tensor(a!) out) -> Tensor(a!)\n    registered at /pytorch/build/aten/src/ATen/RegisterSchema.cpp:6\n  dispatch key: PrivateUse1\n  previous kernel: registered at /pytorch/build/aten/src/ATen/RegisterCPU_3.cpp:7637\n       new kernel: registered at NeuronDispatcher.cpp:0 (function operator())\n[W1021 15:26:56.820445887 OperatorEntry.cpp:208] Warning: Warning only once for all operators,  other operators may also be overridden.\n  Overriding a previously registered kernel for the same operator and the same dispatch key\n  operator: aten::gather.out(Tensor self, int dim, Tensor index, *, bool sparse_grad=False, Tensor(a!) out) -> Tensor(a!)\n    registered at /pytorch/build/aten/src/ATen/RegisterSchema.cpp:6\n  dispatch key: PrivateUse1\n  previous kernel: registered at /pytorch/build/aten/src/ATen/RegisterCPU_3.cpp:7637\n       new kernel: registered at NeuronDispatcher.cpp:0 (function operator())\n[W1021 15:26:56.862582894 OperatorEntry.cpp:208] Warning: Warning only once for all operators,  other operators may also be overridden.\n  Overriding a previously registered kernel for the same operator and the same dispatch key\n  operator: aten::gather.out(Tensor self, int dim, Tensor index, *, bool sparse_grad=False, Tensor(a!) out) -> Tensor(a!)\n    registered at /pytorch/build/aten/src/ATen/RegisterSchema.cpp:6\n  dispatch key: PrivateUse1\n  previous kernel: registered at /pytorch/build/aten/src/ATen/RegisterCPU_3.cpp:7637\n       new kernel: registered at NeuronDispatcher.cpp:0 (function operator())\n",
+      "steps": 35,
+      "hostmem_updates": 35,
+      "all_logged_losses_finite": true,
+      "first_logged_loss": 10.3974,
+      "last_logged_loss": 7.701,
+      "loss_decreased": true,
+      "no_bad_loss_raise": true,
+      "shm_directory_removed": true,
+      "memory_trace_files_on_cpu": [],
+      "non_param_bytes": 10357,
+      "within_cap": true,
+      "checkpoint_loadable": true,
+      "passed": true
+    }
+  },
+  "status": "failed",
+  "train_py_sha256": "6beb1023047ccae1da0168a70107b619e670c8d3eebbd37a4ecdce35bda60f78"
+}

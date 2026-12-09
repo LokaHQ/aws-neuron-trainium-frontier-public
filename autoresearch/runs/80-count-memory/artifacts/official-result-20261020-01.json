@@ -1,0 +1,53 @@
+{
+  "run_id": "80-count-memory",
+  "submission_id": "sub-6cdced0d",
+  "retry_of": "sub-eaed3336",
+  "status": "SCORED",
+  "observed_at": "2026-10-20T06:46:00.421229+00:00",
+  "source_url": "https://d3n62br6wsx257.cloudfront.net/",
+  "source_surface": "Authenticated Chrome My Submissions and rendered submission detail card; independent public leaderboard API refresh",
+  "raw_detail_text": "Scored successfully. val_bpb=0.6718828835896251 core=0.28745862203596884",
+  "val_bpb": 0.6718828835896251,
+  "core": 0.28745862203596884,
+  "official_composite": 0.3570856535463104,
+  "rank": 3,
+  "leaderboard_entries": 10,
+  "checkpoint_bytes": 278180969219,
+  "parameter_count": 86750266930,
+  "mapping_evidence": "runs/80-count-memory/artifacts/official-submission-20261019-01.json",
+  "submitted_source_sha256": "8c61b3ef3a2a40bacfc45a130627e9847eb3bdeabccd61cdf49d3aee3b6dbc2c",
+  "canonical_source_sha256": "14a4c578e826565b7ba8ce1279a843939bd443210f5f925d98336362616fb978",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "source_provenance": "Hashes inherited from exact upload receipt; organizer source/checkpoint not independently downloaded",
+  "leaderboard_evidence": "runs/80-count-memory/artifacts/leaderboard-20261020-01.json",
+  "leaderboard_updated_at": "2026-10-20T04:03:39.205815+00:00",
+  "composite_fit": {
+    "val_bpb": 1.5671976018666374,
+    "core": -2.0484468449057496,
+    "intercept": -0.1070438830000555,
+    "max_residual": 7.494005416219807e-15,
+    "entries": 10
+  },
+  "comparison_to_run75": {
+    "submission_id": "sub-b34e061a-rq1",
+    "val_bpb": 0.728845629920956,
+    "core": 0.30257993188009924,
+    "estimated_composite_current_scale": 0.4153823335514596,
+    "val_bpb_delta": -0.056962746331330916,
+    "val_bpb_reduction_percent": 7.815474771730274,
+    "core_delta": -0.015121309844130404,
+    "composite_delta_current_scale": -0.058296680005149204,
+    "composite_reduction_percent_current_scale": 14.034463022709927
+  },
+  "composite_scope": "Run80 composite is published. Run75 composite is a descriptive estimate from this single current snapshot fit; do not compare historical composite values across normalization scales. Constants are not organizer-published.",
+  "assessment": "New best official team composite; large BPB improvement with CORE regression versus run75. Rank remains3/10. Predeclared official-composite criterion passes; this does not promote the local research parent.",
+  "scope": "Official training/checkpoint validation and both scorers completed. No organizer checkpoint, training log, update count, save duration or scorer runtimes exposed in the detail card; no local device run or checkpoint handoff claimed. Local budget slots remain null.",
+  "eligibility_caveat": "Existing October17 user-relayed AWS-DM conflict about 206 GB count tables versus 1 GiB stored-data allowance remains unchanged. Static checks and queue acceptance do not establish eligibility.",
+  "validation": {
+    "project": "make autoresearch-check PASS, including make lint, make check, workspace validation and baseline CPU probe",
+    "result_integrity": "PASS: public API/portal score agreement, ledger values, exact source/render/package/screenshot SHA256, evidence paths and Markdown links/anchors",
+    "rendered_ui": "PASS: official rank3/run80 mapping, BPB0.6719/CORE0.2875/composite0.3571 card, refreshed report and evidence links inspected",
+    "preserved_layout_sha256": "0d29f2bf1075c37d7552e54cb6e57493854f26e7b12c0120d1df12b9d01b5293",
+    "scope": "Results/documentation update only; no new native training, scoring or checkpoint transfer"
+  }
+}

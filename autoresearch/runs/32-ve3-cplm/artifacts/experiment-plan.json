@@ -1,0 +1,157 @@
+{
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": null,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "Unmeasured at 16 blocks and 2,097,152 tokens per update; the fractional time schedule needs no update estimate."
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "averaging": {
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "start_fraction": 0.9,
+    "half_life_fraction": 0.02,
+    "period_updates": 10,
+    "blend": 0.65,
+    "norm_restoration": true,
+    "ema_buffer_bytes_per_rank_est": 4194304,
+    "checkpoint_finalization_reserve_seconds": 15,
+    "extra_reserve_vs_parent_seconds": 0,
+    "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+    "extra_reserve_vs_retained01_seconds": 10
+  },
+  "norm_restoration": {
+    "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "terminal_all_reduce_payload_bytes": 16,
+    "zero_current_norm": "leave unchanged",
+    "norm_ratio_dtype": "float32",
+    "whole_matrix_not_per_shard": true,
+    "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+    "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+  },
+  "latest_launch_utc": "2026-10-16T06:00:00Z",
+  "instance_end": "Capacity block ends 2026-10-16T11:30Z; export required artifacts before 11:00Z",
+  "budget_seconds": 1800,
+  "device_batch_size": 16,
+  "grad_accumulation": 1,
+  "global_batch_tokens": 1048576,
+  "run_id": "32-ve3-cplm",
+  "created_at_utc": "2026-10-12T13:51:10.358814+00:00",
+  "phase": "complete",
+  "source_sha256": "e889afe6871245764b99bac37fc9bad687ee05ce814ea8a36a67181f065aef03",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "parent_provenance": {
+    "base": "31-depth16-ve3 probe-1800-01 source 03f7eedc1667fdd4a22783dfc779caf5070a2d1e69a041921a4edbc1b32b7f4f",
+    "upstream": "KellerJordan/modded-nanogpt PR #379 (CPLM, head NathanGodey/modded-nanogpt@c44cc41e1219d3c7f8b0b0e64b02a9ac39f64d85): shipped flags CPLM=1, CPLM_QK_NORM=1, CPLM_EVAL_BLOCK=8192, others default (training band 2048, no pointer aux loss, softmax-slot gate, no warmups, pointer Adam lr_mul 1, betas 0.9/0.99)",
+    "user_decision": "2026-10-12 ~13:40 UTC: the user asked to try the learned copy head on 31."
+  },
+  "control": {
+    "run_id": "31-depth16-ve3",
+    "attempt_id": "probe-1800-01",
+    "budget_seconds": 1800,
+    "source_sha256": "03f7eedc1667fdd4a22783dfc779caf5070a2d1e69a041921a4edbc1b32b7f4f",
+    "recorded": {
+      "val_bpb": 0.8223583745566337,
+      "core": 0.20854340663521198,
+      "optimizer_updates": 5479
+    }
+  },
+  "intended_differences": [
+    "Copy-sink pointer: one head (D = 128) on the final normed hidden state; q and k RMS-normed, q times a learnable gain; keys at strictly earlier positions of the 1024-token sequence (the backbone's attention span, within upstream's 2048 band) plus a learned sink key",
+    "Gate alpha = sigmoid(c - lse): the softmax share of an extra <copy> logit next to the real vocabulary, c the softcapped logit of a new lm_head-like row (upstream used an lm_head padding row; our 32768 vocabulary has none, so the row is a separate parameter with lm_head's AdamW settings)",
+    "Training loss -log(p_lm(y) (1 - alpha (1 - a_sink)) + alpha p_copy(y) + 1e-9), computed in one compiled graph from the fused head's (lse, softcapped target logit); the head backward uses softcap_ce_bwd_ab with per-row coefficients from autograd",
+    "Scoring returns log p of the same mixture over the full vocabulary (pointer mass scattered onto earlier token ids)",
+    "Pointer parameters: AdamW at the lm_head learning rate, betas 0.9/0.99, no weight decay (upstream: Adam at its lm_head rate)"
+  ],
+  "numerical_changes": [
+    "Output distribution is the copy mixture (training and scoring)",
+    "+263,297 parameters (2 x 128 x 1024 bank, 128 sink, 1 gain, 1024 <copy> row)"
+  ],
+  "idea": "modded-nanogpt PR #379 reached record #92's loss with 12% fewer steps by mixing the LM softmax with a learned pointer over the document's earlier tokens; 31 showed that token identity is the strongest lever at 16 blocks.",
+  "hypothesis": "The copy mixture lowers BPB at 1800s (more than its ~1-2% step cost) and helps CORE's copy-heavy tasks (LAMBADA, SQuAD, CoQA, repeat-copy).",
+  "primary_criterion": {
+    "val_bpb_strict_upper_bound": 0.8223583745566337,
+    "core_inclusive_lower_bound": 0.20354340663521198,
+    "requires_both_scorers": true,
+    "basis": "Learning change at 1800s against 31 probe-1800-01: BPB strictly below 31 and CORE not below 31 minus 0.005.",
+    "interpretation": "Single seed-42 probe evidence; no KEEP implied."
+  },
+  "falsifier": "Compile/memory failure, divergence or gate collapse, BPB at or above 31, or CORE below 31 minus 0.005.",
+  "pre_check": "Unscored 21-update capture (support/flag_bisect.py, no checkpoint) for compile, memory, step time and finite loss before the scored probe.",
+  "device_sharing": "Launch only when no training/scoring process is active (guarded) and after a CLAIM with an objection window.",
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "device_batch_size": 16,
+      "grad_accumulation": 1,
+      "global_batch_tokens": 1048576,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "training_hang_limit_seconds": 5400,
+      "phase": "complete (training, BPB); CORE from eval-1800-01",
+      "launched_at_utc": "2026-10-12T14:00:54Z",
+      "launch_method": "tmux on the server via SSM send-command",
+      "training_source_sha256": "2a69895210400e183d33ce7ddb6722648ecb03c28c266a9ea01d3e6c242caceb",
+      "note": "Training and public BPB completed (BPB 0.817488, eager scoring path, 12.5 min). CORE was stopped at the user's request at ~25 min (2026-10-12 15:10Z) because the eager copy-mixture scatter made scoring ~14x slower; no CORE score from this attempt."
+    }
+  ],
+  "local_checks": "artifacts/cplm-cpu-checks.json (CPU) and artifacts/cplm-device-checks.json (device)",
+  "evaluation_attempts": {
+    "eval-1800-01": {
+      "training_attempt_id": "probe-1800-01",
+      "checkpoint": "out/probe/probe-1800-01/final.pt",
+      "checkpoint_sha256": "151dbc961a81c97aac12f111834ef3e97b220a3bba1700c70463fc8e37844e43",
+      "training_source_sha256": "2a69895210400e183d33ce7ddb6722648ecb03c28c266a9ea01d3e6c242caceb",
+      "evaluation_source_sha256": "e889afe6871245764b99bac37fc9bad687ee05ce814ea8a36a67181f065aef03",
+      "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "change": "Scoring path only: cplm_mix_logp NKI kernel replaces the eager scatter_add of pointer mass (training code unchanged). Device check: log-prob max abs 5e-5 vs the eager path, NLL equal to 6 decimals; forward 156 -> 20 ms (batch 1), 695 -> 43 ms (batch 4).",
+      "declared_at_utc": "2026-10-12T15:17:57.889590+00:00",
+      "user_decision": "2026-10-12 ~15:10 UTC: stop the slow CORE run and make the scoring path an NKI kernel, then re-score.",
+      "phase": "complete"
+    }
+  }
+}

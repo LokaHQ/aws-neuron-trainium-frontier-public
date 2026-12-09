@@ -1,0 +1,108 @@
+{
+  "switches": {
+    "R119_BRACKET_ALL": "1",
+    "R119_BRACKET_LABELS": "Input:|Output:",
+    "R119_BRACKET_FULL": "1",
+    "R119_BVALID": "1",
+    "R119_CLEAN": "1",
+    "R119_TASKMIX": "1",
+    "R119_TASKMIX_KINDS": "yesno,mc,shortqa,extqa,qa2,arith",
+    "R119_YESNO_LOWER": "1",
+    "R119_MC_NO_NEGATED": "1",
+    "R119_TASKMIX_DROPPED_BYTE": "128",
+    "R119_RELAID_EXTRA": "16",
+    "R119_RELAID_EXTRA_PROC": "1",
+    "R119_YESNO_NATURAL": "1",
+    "R119_YESNO_NOECHO": "1",
+    "R119_MIXED": "qa2short:0.75,yesno:0.25",
+    "R119_MC_FORMS": "1",
+    "R119_MC_ROTATE": "1",
+    "R119_QA_LABELLED": "1",
+    "R119_EXTQA_EXACT": "1",
+    "R119_LANE_CAPS": "mixedqa:0.035,arith:0.002,qa2long:0",
+    "R119_MASK": ""
+  },
+  "train_shards": [
+    0,
+    6499,
+    6500
+  ],
+  "train_shards_ok": true,
+  "document_level": {
+    "shards": 365,
+    "docs": 373760,
+    "kept_docs": 289836,
+    "bracket_spans": 7586,
+    "items_per_lane": {
+      "qa2": 427085,
+      "yesno": 2830,
+      "extqa": 969,
+      "arith": 1276,
+      "shortqa": 997,
+      "mc": 558
+    },
+    "chars_per_lane_vs_kept_text": {
+      "qa2": 0.083,
+      "yesno": 0.0008,
+      "extqa": 0.0006,
+      "arith": 0.0,
+      "shortqa": 0.0001,
+      "mc": 0.0001
+    },
+    "yes_no_answers": {
+      "yes": 2038,
+      "no": 792
+    },
+    "mc_letters": {
+      "B": 158,
+      "A": 156,
+      "C": 141,
+      "D": 99,
+      "E": 4
+    },
+    "span_lengths": {
+      "1-4": 0,
+      "5-12": 0,
+      "13-32": 0
+    },
+    "core_13gram_overlap_items": {
+      "qa2": 10
+    },
+    "core_13grams": 6492523,
+    "items_per_shard_min_max": [
+      1000,
+      1349
+    ],
+    "examples": {
+      "qa2": "Question: According to the data, what is the percentage of children living in poverty in the United States?\nAnswer: 22%",
+      "yesno": "Walnut shells contain tannins, which are bitter compounds that make them unpalatable to many animals. However, cockatiels do not seem to mind eating them. You can feed your cockatiel walnuts if you wish, but remember that they are toxic to cats and dogs. The best way to feed your cockatiel is to soak the walnuts overnight in water first.\nQuestion: Are walnuts good for cockatiels?\nAnswer: yes",
+      "extqa": " struggling with emotional or behavioral difficulties, offer guidance and support during academic transitions, and implement interventions to improve students' learning and social skills. School Psychologists also contribute to the development of Individualized Education Programs (IEPs) and collaborate with teachers to create inclusive classrooms that cater to diverse learning styles. What assessments do School Psychologists conduct?\nQuestion: What is one of the key documents that School Psychologists help create for students with special needs?\nAnswer: Individualized Education Programs (IEPs)",
+      "arith": "Input: 4 x 4\nOutput: 16",
+      "shortqa": "Question: What is one of the waste materials used in the lecture as a filler in Portland cement-based pastes?\nAnswer: Dolomite-based quarry-dust (QD) waste material.",
+      "mc": "Question: Which of the following best describes the anticipation pattern in DM1?\nA. Symptoms improve over generations\nB. Symptoms worsen and appear earlier over generations\nC. Symptoms remain the same over generations || Symptoms worsen and appear earlier over generations"
+    }
+  },
+  "stream_level": {
+    "batches": 120,
+    "batch_shapes": {
+      "(16, 1024)": 120
+    },
+    "token_share": {
+      "ordinary": 0.9403,
+      "relaid": 0.0597
+    },
+    "relaid_share": 0.0597,
+    "counters": {
+      "miner_wait_s": 26.699925422668457,
+      "dup_questions": 230,
+      "capped_docs:qa2long": 1931
+    }
+  },
+  "checks": {
+    "train_shards_only": true,
+    "rows_1024": true,
+    "lanes_within_caps": true,
+    "relaid_share_below_12pct": true
+  },
+  "status": "passed"
+}

@@ -1,0 +1,51 @@
+{
+  "run_id": "62-data-select",
+  "attempt_id": "official-20261015-01",
+  "status": "QUEUED",
+  "prepared_at_utc": "2026-10-15T21:37:47.134044+00:00",
+  "canonical_source_sha256": "a69fcc0056f05a6b590b6655ccf282d7648fc2cccbd498dca091806e19808dd1",
+  "source_sha256": "e0b5b4ba47a4489880b974c3434b7988e1988277ca713657d8e5818cfc5937dc",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "local_scores": {
+    "val_bpb": null,
+    "core": null
+  },
+  "source": "autoresearch/runs/62-data-select/out/full/official-20261015-01/train.py",
+  "inference": "autoresearch/runs/62-data-select/out/full/official-20261015-01/inference.py",
+  "changes": "Batch16/1048576 launch defaults; allocator/compiler LNC2 settings; frozen inference-only FP32. Canonical training source unchanged.",
+  "cpu_checks": {
+    "scope": "CPU small fixture; no new device run or local full training",
+    "training_bf16_loss_and_all_gradients_bitwise": true,
+    "config_and_data_selection_unchanged": true,
+    "fp32_logits_bitwise_equal_to_canonical_cpu_eval": true,
+    "all_linear_inputs_outputs_fp32": true,
+    "causality_batch_independence_determinism_state_invariance": true,
+    "official_worker_contract": true,
+    "core_time_reference": {
+      "run": "57-inference-precision",
+      "variant": "fp32",
+      "seconds": 612.574247311044,
+      "limit_seconds": 3600,
+      "scope": "Existing run46 checkpoint, same inference architecture; run62 full-score timing unmeasured"
+    }
+  },
+  "prepare_check": "check passed",
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "project_checks": {
+    "make lint": "PASS",
+    "make check": "PASS",
+    "make autoresearch-check": "PASS",
+    "git diff --check": "PASS"
+  },
+  "submission_id": "sub-04a4a74c",
+  "confirmed_at_utc": "2026-10-15T21:39:42.362067+00:00",
+  "portal_confirmation": "Submitted sub-04a4a74c — pipeline triggered. View status in My Submissions.",
+  "portal_status_history": [
+    "SUBMITTED",
+    "REVIEWING",
+    "QUEUED"
+  ],
+  "packager_sha256": "9058b1d1c8df520659d7f8b323a5c0db7877b4a238140ce462d016f8ffcaab52"
+}

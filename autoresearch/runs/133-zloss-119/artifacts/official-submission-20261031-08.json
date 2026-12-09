@@ -1,0 +1,30 @@
+{
+  "run_id": "133-zloss-119",
+  "attempt_id": "official-blind-01",
+  "source_sha256": "a77728c411125cdaa9c1f168c43889cca96f1bf8706b5662906560c187234276",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "submission_id": "sub-597188d3",
+  "status": "SUBMITTED",
+  "status_note": "Awaiting the official result. The portal shows val_bpb and CORE per submission; the board lists only the team best.",
+  "reported_at_utc": "2026-11-01T00:42:53+00:00",
+  "authorization": "the collaborator, 2026-10-31: \"Sounds good. Go along with everything!\"; then \"Submitted 133, with id sub-597188d3\".",
+  "provenance": "Submission ID as reported by the collaborator. The portal was not viewed from this server and the uploaded file's hash was not reported; the prepared archive below is the package built for the upload (checksum re-verified at recording).",
+  "archive": {
+    "path": "autoresearch/runs/133-zloss-119/artifacts/submission-20261031-08.zip",
+    "bytes": 159769,
+    "sha256": "21cb40fe08b848609c159211eead67c2d96cb89c47d7c880f7d0cb7a668a2139"
+  },
+  "package_receipt": "autoresearch/runs/133-zloss-119/artifacts/local-checks-submission-20261031-08.json",
+  "queue_receipt": "autoresearch/runs/133-zloss-119/artifacts/queue-package-20261031-08.json",
+  "blind": true,
+  "configuration": "sub-38a38700's train.py with run 133's port (support/port133.py, applied to v16 7cd4167d): z-loss 1e-4 * mean(lse^2) on the softcapped training logits",
+  "reference": {
+    "submission_id": "sub-38a38700",
+    "note": "same source except the declared change; its portal BPB is the comparison"
+  },
+  "decision_criteria": "against sub-38a38700's portal BPB: lower by >= 0.0008 positive; higher by >= 0.0008 negative; between inconclusive; board composite reported alongside",
+  "official_result": null
+}

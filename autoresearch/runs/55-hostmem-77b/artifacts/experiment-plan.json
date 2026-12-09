@@ -1,0 +1,182 @@
+{
+ "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+ "training_shards": {
+  "first": 0,
+  "last": 6499,
+  "count": 6500,
+  "reduced_prefix_allowed": false
+ },
+ "evaluation_only_shards": {
+  "first": 6500,
+  "last": 6542
+ },
+ "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+ "seed": 42,
+ "world_size": 64,
+ "lnc": 2,
+ "sequence_length": 1024,
+ "step_ceiling": 1000000,
+ "schedule_policy": {
+  "warmup_steps": 20,
+  "warmup_policy": "Keep step based; do not scale peak learning rates.",
+  "cooldown_fraction": 0.5,
+  "cooldown_floor": 0.02,
+  "cooldown_levels": 32,
+  "momentum_levels": 8,
+  "momentum_warmup_steps": 240,
+  "momentum_tail_updates": 50,
+  "full_estimated_updates": null,
+  "step_ceiling_sufficient": true,
+  "full_estimate_basis": "46's measured 0.75-0.77 s per update (about 18.6k updates in 14,400 s); the fractional time schedule needs no update estimate."
+ },
+ "public_bpb": {
+  "tokens": 2097152,
+  "batch_size": 1,
+  "seq_len": 1024,
+  "timeout_seconds": 1200
+ },
+ "core": {
+  "tasks": 22,
+  "max_per_task": -1,
+  "timeout_seconds": 3600,
+  "setup_timeout_seconds": 3600,
+  "bundle_pin": "autoresearch/core-bundle.json"
+ },
+ "global_batch_tokens": 1048576,
+ "averaging": {
+  "groups": [
+   "transformer.wte.weight",
+   "lm_head.weight"
+  ],
+  "start_fraction": 0.9,
+  "half_life_fraction": 0.02,
+  "period_updates": 10,
+  "blend": 0.65,
+  "norm_restoration": true,
+  "ema_buffer_bytes_per_rank_est": 4194304,
+  "checkpoint_finalization_reserve_seconds": 15,
+  "extra_reserve_vs_parent_seconds": 125,
+  "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+  "extra_reserve_vs_retained01_seconds": 10
+ },
+ "norm_restoration": {
+  "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+  "groups": [
+   "transformer.wte.weight",
+   "lm_head.weight"
+  ],
+  "terminal_all_reduce_payload_bytes": 16,
+  "zero_current_norm": "leave unchanged",
+  "norm_ratio_dtype": "float32",
+  "whole_matrix_not_per_shard": true,
+  "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+  "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+ },
+ "horizon_mapping": {
+  "probe_seconds": 1800,
+  "full_seconds": 14400,
+  "depth": "unchanged across horizons"
+ },
+ "latest_launch_utc": "2026-10-16T06:00:00Z",
+ "instance_end": "Capacity block ends 2026-10-16T11:30Z; export required artifacts before 11:00Z",
+ "device_sharing": "Launch only with no train/eval/CORE process or frontier-* tmux session active, after a CLAIM line in /tmp/frontier-collaborator-coordination.txt",
+ "device_batch_size": 16,
+ "grad_accumulation": 1,
+ "run_id": "55-hostmem-77b",
+ "created_at_utc": "2026-10-14T23:06:32.012826+00:00",
+ "phase": "predeclared",
+ "source_sha256": "fd2a72651812715402660f54d1cff25dcea43857b08c83350de2ada7253b4633",
+ "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+ "execution_support_sha256": {
+  "run_control.sh": "aec42325f56f3322e18c2eeba37eba2096f80dabae5459d17634c21181e35a53",
+  "evaluate_core.sh": "9ede2c4fdae90604c65d1d90afe76e1ace3c7cab3ae043066ac8a2c80b796480",
+  "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+  "check_candidate.py": "924e8d6949300dce756edf25d781cd49da191d16e84958d43b487028635a5060"
+ },
+ "control": {
+  "run_id": "46-hostmem-rows67m",
+  "attempt_id": "full-14400-01",
+  "budget_seconds": 14400,
+  "source_sha256": "379e5ac66f5c4b5b385e7a5a39f23358ea03c77ab6e11699d781c6967e2b2b81",
+  "recorded": {
+   "val_bpb": 0.731434377664984,
+   "core": 0.2875551232767472,
+   "optimizer_updates": 18639
+  },
+  "recorded_from": "46 ledger record (full-14400-01, finished 2026-10-14T16:57Z): identical backbone and pipeline, 67,108,864 rows per head"
+ },
+ "also_compare": {
+  "run_id": "48-narrow-hostmem67m",
+  "attempt_id": "full-14400-01",
+  "budget_seconds": 14400,
+  "recorded": {
+   "val_bpb": 0.7451705497809005,
+   "core": 0.25528043201531336,
+   "optimizer_updates": 36893
+  },
+  "recorded_from": "48 ledger record (full-14400-01); the leaderboard standing of 42 (sub-731a58af, official 0.7464 / 0.2831) is a further reference"
+ },
+ "idea": {
+  "title": "Host-memory n-gram tables scaled 2.22x in rows (67.1M to 149.1M per head) to 77.149B parameters on the 19 x 1536 backbone",
+  "source": "46 four-hour result (BPB 0.731434, CORE 0.287555 local; best local four-hour run) and the leaderboard leader shiv at 77.149B parameters (checkpoint bytes fit about 1.12B fp32 dense plus about 76B one-byte sparse parameters; an inference, not disclosed). the user’s order of 2026-10-14: if 46 is good, scale the table to about shiv's size on 46.",
+  "single_change": "rows per head only (plus the finalization reserve the larger checkpoint needs)"
+ },
+ "hypothesis": "Raising the rows per head from 67,108,864 to 149,118,000 (table 76.35B parameters, 77.149B in total; same heads, orders, width 64, optimizer, staleness and touched rows per step) removes more hash collisions and lowers the four-hour BPB below 46's 0.731434 without a CORE loss beyond the 0.007 noise, at the same 0.75-0.77 s per update. The size of the effect is a bet: 16x more rows gave -0.004 BPB at 1800 s on 40's backbone and the table's gain grew with the horizon on 48; I expect about 0.003-0.010 BPB here and no reliable CORE change.",
+ "purpose": "Test whether table capacity continues to pay at shiv's scale on our best backbone; candidate for the leaderboard submission if it beats 46.",
+ "device_gates_before_probe": {
+  "stages": [
+   "CPU checks at full size on the server (done: 35.16B parameters, 71.9 GB checkpoint round trip exact)",
+   "live gate on probe-1800-01: median update at most 0.76 s over updates 100-290, else stop and record"
+  ],
+  "update20_loss_max": 7.5,
+  "step_time": "median update at 100-290 at most 0.76 s (about 7% above 42); 44 ran 0.80 s",
+  "finalization": "charged finalization within 15 + 75 s; the probe must sample the EMA tail"
+ },
+ "primary_criterion": {
+  "val_bpb_strict_upper_bound": 0.731434377664984,
+  "core_inclusive_lower_bound": 0.2805551232767472,
+  "early_loss_update20_max": 7.5,
+  "requires_both_scorers": true,
+  "basis": "BPB strictly below 46's local four-hour 0.731434 and CORE not below 46's 0.287555 minus the 0.007 CORE noise. Declared before launch. The composite on the live leaderboard fit (2.6834 BPB - 4.1780 CORE - 0.4427, fetched 2026-10-14 20:18Z) is reported.",
+  "interpretation": "single seed; a BPB gain below the 0.0015 noise is not a win"
+ },
+ "falsifier": "CPU-check, startup or live-gate failure, update-20 loss above 7.5, BPB not strictly below 46, CORE below 46 minus 0.007, or any corpus/evaluator/checkpoint/handoff failure.",
+ "parent_provenance": {
+  "selected_parent": "46-hostmem-rows67m",
+  "parent_attempt_id": "full-14400-01",
+  "parent_source_sha256": "379e5ac66f5c4b5b385e7a5a39f23358ea03c77ab6e11699d781c6967e2b2b81",
+  "parent_inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "source_lineage": "46 source plus 5 replacements in support/check_candidate.py CHANGES (rows, prime and multipliers; finalization reserve; three comments/docstrings)"
+ },
+ "intended_differences": [
+  "HOSTMEM_ROWS 67,108,864 -> 149,118,000 and HOSTMEM_PRIME 67,108,859 -> 149,117,959 (largest prime below rows - 1)",
+  "multipliers redrawn uniformly in [prime/8, prime) with random.Random(55); same orders (4 bigram, 4 trigram heads)",
+  "HOSTMEM_RESERVE_SECONDS 75 -> 200 (finalization writes 152.7 GB; 46 took 66 s for 68.7 GB); the declared schedule horizon is unchanged and the reserve stays under 10% of the budget"
+ ],
+ "numerical_changes": "None to training arithmetic: optimizer, learning rates, staleness, batch, schedule and backbone are 46's. Row indices and first-touch statistics differ.",
+ "model_scale": {
+  "backbone_parameters": 800589362,
+  "host_memory_parameters": 76348416000,
+  "total_parameters": 77149005362,
+  "host_state_bytes_estimate": 763484160000.0
+ },
+ "costs": {
+  "host_ram": "~763 GB /dev/shm (611 GB masters+moments, 153 GB bf16 copy) plus a 153 GB rank-0 checkpoint copy; /dev/shm is 1,000 GB",
+  "checkpoint": "~154 GB bf16 tables + backbone; written inside the charged finalization reserve",
+  "budget_note": "finalization reserve 15 + 200 s inside 14,400 s"
+ },
+ "unique_parameters": 77149005362,
+ "budgets": {
+  "planned_budget_seconds": 14400,
+  "probe_1800": "not planned: 1800 s probes did not predict four-hour results for the memory models (46 and 48 reversed their probe ranking); the first updates are gated live"
+ },
+ "device_gates_before_launch": {
+  "stages": [
+   "CPU checks: small sections (source, hash, exchange, main) now; full-size sections (model, checkpoint, contract) on the idle server before the launch: 76.35B-parameter build, rank-0 clone, save and load round trip of the 152.7 GB checkpoint",
+   "run_control guards: no device job, /dev/shm available at least 850 GB, latest launch 2026-10-16T06:00Z"
+  ],
+  "live_gates": "loss at update 20 at most 7.5; median update at most 0.85 s over updates 100-290 (46: 0.81 s over the same window, 0.75 s later), no host-memory pipeline error or divergence; otherwise stop and record. No gap-based early stop: the table effect appeared late in 48."
+ },
+ "attempts": [],
+ "local_checks": "artifacts/local-checks.json"
+}

@@ -1,0 +1,89 @@
+{
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "grad_accumulation": 1,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": 55000,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "Planning extrapolation from measured01 batch16; not a full result"
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "budget_seconds": 600,
+  "profile": "Separate unscored 40-update capture (rank 0 device+runtime, ranks 0,13,31,47,63 runtime, all-rank loader timing)",
+  "run_id": "23-proj-fused",
+  "created_at_utc": "2026-10-12T00:31:53.994724+00:00",
+  "phase": "complete",
+  "source_sha256": "8982db426ad340f9b3e07562befb057d00edaba8a44642586a6ae02ee7766f14",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "parent_source_sha256": "4b9c0ce4f2e7cbbbe10a20ee5f643e32dc2fc17c1dbd91f6948d2dbf3d910997",
+  "parent_selection": "20-kernel-trim remains parent: 21-host-pipeline (2792 updates, BPB 0.869822, CORE 0.160284) and 22-bf16-live (2776, 0.870275, 0.163127) did not improve on it.",
+  "control": {
+    "run_id": "20-kernel-trim",
+    "attempt_id": "probe-600-01",
+    "budget_seconds": 600
+  },
+  "idea": "Improvement-table item #3. Non-XSA layers run merge_fwd_pm (0.17 ms) then a compiled out-projection (0.35 ms) forward and a compiled projection backward (0.57 ms) then merge_bwd_pm (0.17 ms), with launches between.",
+  "mechanism": "proj_pm_fwd gathers each 128-token tile of all heads straight from the PM attention output, transposes on TensorE and multiplies by a resident W^T. proj_pm_bwd computes the input gradient (dy transposes, resident W) scattered back to PM, and the weight gradient gathered from PM (programs split output rows), rounded to bf16 like autograd. bf16 out-projection weights join the hoisted per-forward prep graph. XSA layers keep the existing path.",
+  "hypothesis": "Standalone 0.32 ms forward and 0.56 ms backward vs ~0.61 and ~0.80 ms including launches: about -3 ms per update, at least 1% more updates, numerics at bf16 rounding (forward bitwise vs production).",
+  "numerical_changes": [
+    "Out-projection backward GEMMs by NKI (fp32 PSUM accumulation order differs from XLA; outputs bf16-rounded as autograd)"
+  ],
+  "primary_criterion": "At least 1% more optimizer updates than 20-kernel-trim probe-600-01 at 600s, BPB within 0.002 of 20, CORE not below 20 minus 0.005.",
+  "falsifier": "Failure, fewer than 1% more updates, or quality outside the allowances.",
+  "local_checks": "CPU compile gate (CHECK_NEFF) for both kernels; standalone profiles (fwd 0.33 ms PE-bound, bwd 0.56 ms PE-bound); device checks: forward bitwise vs merge_fwd_pm + compiled projection, backward vs production merge_bwd_pm and bf16 weight gradient within 0.45% max relative (bf16 rounding).",
+  "attempts": [
+    {
+      "attempt_id": "probe-600-01",
+      "stage": "probe",
+      "budget_seconds": 600,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "device_batch_size": 16,
+      "global_batch_tokens": 1048576,
+      "cooldown_start_seconds": 300,
+      "cooldown_end_seconds": 600,
+      "training_hang_limit_seconds": 4200,
+      "phase": "complete",
+      "launched_at_utc": "2026-10-12T00:36:17Z",
+      "launch_method": "tmux on the server via SSM send-command",
+      "note": "Separate unscored 40-update profile-01 capture ran first (ends at the expected tail-EMA guard). An earlier launch of this source under the provisional id 24-proj-fused was stopped during compilation at the user's request and its outputs deleted before any training step."
+    }
+  ]
+}

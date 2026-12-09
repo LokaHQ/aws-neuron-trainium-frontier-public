@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "execution": "nki.simulate, LNC2 grid, CPU only",
+  "train_sha256": "73aa487ba27d9ab2c3a237ae73b4f0224b5bbf552995bac9a5311b6f186f39bc",
+  "cases": [
+    {
+      "dtype": "torch.float32",
+      "shape": [
+        512,
+        2048
+      ],
+      "all_ones_bitwise": true,
+      "signed_bitwise": true,
+      "max_error": 0.0
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        512,
+        2048
+      ],
+      "all_ones_bitwise": true,
+      "signed_bitwise": true,
+      "max_error": 0.0
+    }
+  ],
+  "limitations": "Simulator does not validate native compilation, HBM, runtime scheduling or speed."
+}

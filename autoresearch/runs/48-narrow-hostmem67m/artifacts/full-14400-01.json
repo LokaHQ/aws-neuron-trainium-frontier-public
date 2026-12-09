@@ -1,0 +1,86 @@
+{
+ "attempt": "full-14400-01",
+ "stage": "full",
+ "budget_seconds": 14400,
+ "run_id": "48-narrow-hostmem67m",
+ "val_bpb": 0.7451705497809005,
+ "core": 0.25528043201531336,
+ "core_eval_seconds": 446.4452781879809,
+ "public_bpb_eval_seconds": 142.256636651,
+ "optimizer_updates": 36893,
+ "tokens_million": 38685.1,
+ "training_seconds": 14310.0,
+ "charged_seconds_est": 14376.5,
+ "over_budget": false,
+ "median_update_seconds": 0.38,
+ "checkpoint_bytes": 70330117532,
+ "checkpoint_sha256": "c9c66668baaaa4aec86914cb880d41dda5df542e8487b5cad4fb1ba891a9357d",
+ "parameters": {
+  "backbone": 402654252,
+  "host_tables": 34359738368,
+  "total": 34762392620
+ },
+ "source_sha256": "1a57a54d41ea31a7d98bd68d5ca4aec593161d0773f8ad5df3161a9c496aa3ee",
+ "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+ "launched_at_utc": "2026-10-14T06:35Z",
+ "finished_at_utc": "2026-10-14T10:50:54Z",
+ "launch_method": "tmux frontier-48-full: bash autoresearch/runs/48-narrow-hostmem67m/support/run_control.sh 14400 (explicit user order 2026-10-14)",
+ "vs_31_full": {
+  "bpb": -0.033292,
+  "core": 0.005108,
+  "updates": -7034,
+  "core_robust_18_tasks": [
+   0.3027,
+   0.2901
+  ]
+ },
+ "composite_proxy": {
+  "48": 0.4399,
+  "31": 0.5584,
+  "note": "2.76207341 BPB - 5.18899072 CORE - 0.29366085 (snapshot 2026-10-13, stale); lower is better; local scores, not official"
+ },
+ "core_task_movers_vs_31": {
+  "largest_gains": [
+   [
+    "bigbench_qa_wikidata",
+    0.093
+   ],
+   [
+    "jeopardy",
+    0.0435
+   ],
+   [
+    "bigbench_cs_algorithms",
+    0.0432
+   ],
+   [
+    "bigbench_repeat_copy_logic",
+    0.0312
+   ]
+  ],
+  "largest_losses": [
+   [
+    "commonsense_qa",
+    -0.1515
+   ],
+   [
+    "winograd",
+    -0.0513
+   ],
+   [
+    "squad",
+    -0.0184
+   ],
+   [
+    "coqa",
+    -0.0144
+   ]
+  ]
+ },
+ "loss_mean_by_updates_48_vs_31_note": "see report; EMA 0.9 logged every 10 updates in both runs",
+ "official_estimate_from_31_offsets": {
+  "bpb": 0.744,
+  "core": 0.2538,
+  "basis": "offsets of run 31 (official - local); an estimate, not a measurement"
+ }
+}

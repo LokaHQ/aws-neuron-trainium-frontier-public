@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-15T16:07:34.965Z",
+  "ExecutionElapsedTime": "PT0.086S",
+  "ExecutionEndDateTime": "2026-10-15T16:07:34.965Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "Activecount 65\nJob [{\"pid\": \"4060286\", \"argv\": [\"/home/ubuntu/workspace/native_venv/bin/python3\", \"/home/ubuntu/workspace/native_venv/bin/torchrun\", \"--standalone\", \"--nproc_per_node=64\", \"autoresearch/runs/60-depth-grow/out/probe/probe-600-06/executed-memory-wrapper.py\", \"autoresearch/runs/60-depth-grow/train.py\", \"--\", \"--device-type\"]}]\nFreeGB 164.92\ncompile-low-steps.log 0\n\ncompile-low.log tail ['2026-Oct-15 16:06:14.038870 4014800:4015144 ERROR   NRT:nrt_tensor_allocate                     Failed to allocate nrt tensor UNNAMED', '2026-Oct-15 16:06:14.069952 4014784:4018627 ERROR   NRT:nrt_tensor_allocate                     Failed to allocate nrt tensor UNNAMED', 'compile-only synthetic training step completed']\nOOMcount 320\ncompile-high.log tail ['device=neuron dtype=torch.bfloat16 world_size=64', 'training target=1000000 steps max_seconds=14400 official_budget=14400s', \"model_config={'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 22, 'n_head': 12, 'n_embd': 1536, 'use_bigram_hash': False, 'bigram_vocab_size': 3072, 'bigram_dim': 128, 'xsa_last_n': 3, 'use_smear': True, 'use_value_residual': False, 'use_ortho_init': True, 'value_embeds': 3, 'ngram_tables': 2, 'hostmem_heads': 8, 'hostmem_rows': 67108864, 'hostmem_dim': 64, 'hostmem_prime': 67108859, 'hostmem_spec': ((45174856, 29558340), (17239693, 45761885), (56139707, 44277663), (28672264, 61616819), (42299560, 21321716, 56295449), (59524555, 37638516, 19504623), (18766443, 62532714, 67015473), (52503613, 15604122, 41478665)), 'base_depth': 19, 'grow_core_start': 6, 'grow_core_layers': 3, 'growth_active': True, 'residual_multiplier': 0.75, 'anchor_alpha': 0.5, 'init_gain': 0.75}\"]\nOOMcount 0\n",
+  "StandardErrorContent": ""
+}

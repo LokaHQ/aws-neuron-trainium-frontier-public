@@ -1,0 +1,113 @@
+{
+  "run_id": "110-moe-steptime-104",
+  "created_at_utc": "2026-10-27T04:01:22+00:00",
+  "phase": "phase2",
+  "latest_launch_utc": "2026-11-03T18:00:00Z",
+  "authorization": "the collaborator, directly in the Claude Code session, 2026-10-27 02:2xZ: 'MoE after 106; launch the four-hour run yourself' (the 104 MoE step-time work, requested by the user, gets the device after run 106's four-hour run); 'Keep getting results, and adding more experiments to the queue based on the previous ones.'",
+  "idea": "Make run 104's fused EP4 MoE (depth 15 x 1536, 4 experts of 2048, top-1) faster without changing its arithmetic: target below 0.80 s per update from 0.863 s (dense 1536 x 19: ~0.79 s). The candidate list is the read-only step-time review of 2026-10-27 (artifacts/steptime-review-20261027.md; its per-op splits are estimates until a device profile exists); C1 first: shared Muon owner chunks of one unit.",
+  "hypothesis": "C1 removes ~12-18 ms per update (reduce-scatter 1.81 -> 0.60 GB, all-gather 0.91 -> 0.30 GB, owner core 3 -> 1 unit), C2 ~6-11 ms (7 of 8 transposes of the 32768 x 1536 head weight), C4 ~2.5-4 ms (one kernel instead of two and a 48 MB round trip in 12 blocks), all with unchanged arithmetic. Falsifier for probe c124-01: logged losses differ from run 104's probe-1800-03 by more than 0.002 on average over updates 300-690, or the median update time (updates 50-699) is not at least 0.010 s below probe-1800-03's over the same updates.",
+  "parent_provenance": {
+    "selected_parent": "104-moe-ep4-92 (the user; probe-1800-03 BPB 0.8338 / CORE 0.1848; no four-hour run)",
+    "parent_source_sha256": "669ee78ed4f6d4a081becd9f0eb28044285d05cbb81841e968ef553fce380532",
+    "source_changes": "support/port110.py: C1 in PackedAnvilAdamW._setup_muon (5 anchored edits), C2 in _HeadCEChunked plus a _head_norm helper (4), C4 a _ProjAddNorm unit used by the MoE blocks' forward_glue in the 12 non-XSA blocks (2); nothing else; C11 probe switches R110_HEAD_CHUNKS and R110_SAVE_HIDDEN (2 edits; defaults run 104's 4 and 4, so the default source computes what c124-01's 81cd9222 did)"
+  },
+  "source_sha256": "4e1af8f31641d6e49b9704b80fa1e5ef02de0323fd7898fc575b609d091af446",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "grad_accumulation": 1,
+  "sequence_length": 1024,
+  "training_shards": "all 6,500 permitted shards 00000-06499, verified before each probe; run 104's data order and layouts",
+  "checks": "artifacts/local-checks.json (support/check_110.py: source = 104 + port110.py; run 104's check_optimizer104.py; the C1 spanning layout; per-unit bitwise core; production plans on meta against 104's)",
+  "probe_plan": {
+    "launcher": "support/probe110.sh (run 109's checkpoint-free probe launcher with run 104's controller environment: one OMP/MKL thread, no allocator override, 104's 1800 s schedule); no checkpoint, no scorer owed",
+    "attempts": [
+      {
+        "attempt_id": "prof110-01",
+        "source": "autoresearch/runs/104-moe-ep4-92/train.py (unchanged)",
+        "settings": "NUM_STEPS=262 PROFILE=1 PROFILE_FIRST=250 PROFILE_ACTIVE=6 BOUNDARY_ALL=1",
+        "purpose": "the first device profile of run 104: per-phase and per-op device time, idle gaps, host-blocking points; no criterion"
+      },
+      {
+        "attempt_id": "c124-01",
+        "source": "train.py (C1 + C2 + C4)",
+        "settings": "NUM_STEPS=700",
+        "control": "104-moe-ep4-92 out/probe/probe-1800-03 (same schedule; its learning rate stays at 1.0 until the cooldown at ~900 s)"
+      },
+      {
+        "attempt_id": "c12-01 then c1-01",
+        "source": "port110.py's first 9 / first 5 edits, written to support/train-c12.py / support/train-c1.py",
+        "settings": "NUM_STEPS=700",
+        "when": "only if c124-01's losses are neither bitwise nor equivalent, to find the change responsible"
+      },
+      {
+        "attempt_id": "c11-01",
+        "added_utc": "2026-10-27T09:15:53+00:00",
+        "source": "train.py (C1 + C2 + C4; C11 switches set)",
+        "settings": "NUM_STEPS=300 R110_HEAD_CHUNKS=1 R110_SAVE_HIDDEN=11",
+        "control": "c124-01 (the same source with the switches at their defaults)",
+        "criteria": "runs 300 finite updates without a device-memory failure; median update over updates 50-299 at least 0.008 s below c124-01's over the same updates; mean logged loss over updates 100-299 within +-0.002 of c124-01's. All three: the switches' values become the defaults (a recorded source edit) before the next speed probe."
+      },
+      {
+        "attempt_id": "probe-1800-01",
+        "added_utc": "2026-10-27T09:23:06+00:00",
+        "launcher": "support/run_control.sh 1800 01 (run 109's scored launcher with run 104's controller environment: one OMP/MKL thread, no allocator override; refuses R9x_/R1xx_ switches)",
+        "source": "train.py at its defaults after c11-01 is decided (C1 + C2 + C4, plus C11's values if c11-01 passes and they become the defaults)",
+        "settings": "1800 s budget, both pinned scorers",
+        "references": {
+          "dense": "101-speed-100 probe-1800-03 (1536 x 19 dense, 1800 s): BPB 0.826006, CORE 0.1946",
+          "moe": "104-moe-ep4-92 probe-1800-03 (this code base before the step-time work): BPB 0.833837, CORE 0.1848"
+        },
+        "criteria": "'matches dense' if val BPB at most 0.826006 and CORE at least 0.1946 - 0.012 (one run's CORE noise): the MoE goes to a four-hour decision; 'behind' if BPB below 0.833837 but above 0.826006: the MoE line pauses (no more device time without a new reason); 'not better' if BPB not below 0.833837: negative.",
+        "why": "the collaborator, 2026-10-27: continue the MoE work; the step-time gains help only if the faster MoE scores at least as well as the dense model at the same budget"
+      }
+    ],
+    "decision_criteria": "c124-01 against probe-1800-03: (1) 700 finite updates; (2) logged losses bitwise equal at every logged update ('bitwise'), or else a mean difference over updates 300-690 within +-0.002 ('equivalent'); (3) median update time (1,048,576 tokens / logged tok/s, updates 50-699) at least 0.010 s below probe-1800-03's over the same updates. All three: C1, C2 and C4 are kept and the next changes stack on them. (2) failing: c12-01 and c1-01 bisect; a change whose probe fails (2) is not kept.",
+    "amended_utc": "2026-10-27T04:12:00Z",
+    "amendment": "before any device work: C2 added to the source; the first speed probe tests C1 + C2 together (c12-01), with c1-01 as the bisection fallback",
+    "amendments": [
+      {
+        "amended_utc": "2026-10-27T04:30:00Z",
+        "amendment": "before any device work: C4 added; the first speed probe is c124-01 (C1 + C2 + C4) with c12-01 / c1-01 as the bisection"
+      },
+      {
+        "amended_utc": "2026-10-27T11:06:35+00:00",
+        "why": "2026-10-27T10:09:48Z: the collaborating session took device priority on the user’s order for the same goal (run 104 at a 0.79 s median update, then one four-hour run) as run 113-moe-fast-104, building on c124-01; the collaborator, directly: \"Accept their priority; let 113 take the MoE work\"",
+        "amendment": "prof110-01, c11-01 and probe-1800-01 are dropped from this run without device time (run 113 runs its own c11-01 and probe-1800-01); the run closes on c124-01; no further device work is planned here"
+      }
+    ]
+  },
+  "full_run": {
+    "attempt_id": "none",
+    "launch": "none: the MoE step-time work continues as run 113-moe-fast-104 (the collaborator, 2026-10-27)"
+  },
+  "compliance": {
+    "trained_parameters": "As in run 104: unchanged parameters, initialization and updates (the optimizer's owner layout changes, not its arithmetic).",
+    "stored_data": "As in run 104 (304 B of routing biases plus metadata).",
+    "fitted_values": "None.",
+    "hyperparameters": "Run 104's.",
+    "training_text": "Run 104's (run 101's layouts with ordinary CE; see run 104's compliance note)."
+  },
+  "attempts": [
+    {
+      "attempt_id": "prof110-01",
+      "status": "not started (rc=3 at 08:43:57Z): the launcher's busy check matched its own .../train.py SOURCE argument; probe110.sh fixed (grep -v probe110.sh) for the rerun",
+      "device_time": "none"
+    },
+    {
+      "attempt_id": "c124-01",
+      "started_utc": "2026-10-27T08:44:01Z",
+      "finished_utc": "2026-10-27T08:59:37Z",
+      "source_sha256": "81cd922211ba56e7076243ae46d742b4da1c5425d3046f0168c0c9793e63c3a7",
+      "outcome": "positive: equivalent trajectory (not bitwise from update 10) and 0.039 s faster per update; C1, C2 and C4 kept",
+      "median_update": 0.81665,
+      "ref_median_update": 0.85577,
+      "d_loss_300_690": -0.00119,
+      "record": "artifacts/short-attempts-20261027.json"
+    }
+  ]
+}

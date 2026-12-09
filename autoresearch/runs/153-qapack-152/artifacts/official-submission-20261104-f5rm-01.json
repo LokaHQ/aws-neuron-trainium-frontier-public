@@ -1,0 +1,37 @@
+{
+  "run_id": "153-qapack-152",
+  "variant": "f5rm",
+  "submission_id": "sub-7bfa7515",
+  "status": "EXECUTING",
+  "submission_confirmed": true,
+  "observed_at_utc": "2026-11-04T07:56:20.102328+00:00",
+  "submitted_display": "11/4/26, 8:54 AM Europe/local time",
+  "portal_url": "https://d3n62br6wsx257.cloudfront.net/",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py --device-type neuron --expected-world-size 64 --device-batch-size 16 --global-batch-tokens 1048576 --max-train-seconds 14400 --num-steps 1000000 --no-eval-public",
+  "upload_files": {
+    "train.py": {
+      "bytes": 905578,
+      "sha256": "8b66b8bc8f96ad55e2adb4b4951cf449413404cc65ec11a66cda7e1ae4ff2873"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "authorization": "the user explicitly requested opening the leaderboard beside this chat and submitting the locally reviewed fix.",
+  "previous_submission_id": "sub-4a18f4f8",
+  "exact_f5rm_full_run_completed": false,
+  "native_check": "Existing run154 exact-source 64-rank/LNC2 1800s test completed training and checkpoint save;14 EMA samples.",
+  "previous_submission_portal_status": "FAILED",
+  "review_passed": true,
+  "official_execution_started": true,
+  "status_history": [
+    {
+      "status": "REVIEWING"
+    },
+    {
+      "status": "EXECUTING",
+      "observed_at_utc": "2026-11-04T07:56:20.102328+00:00"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-15T13:29:05.494Z",
+  "ExecutionElapsedTime": "PT0.066S",
+  "ExecutionEndDateTime": "2026-10-15T13:29:05.494Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "active_jobs 65\n[{\"pid\": \"3158824\", \"argv\": [\"/home/ubuntu/workspace/native_venv/bin/python3\", \"/home/ubuntu/workspace/native_venv/bin/torchrun\", \"--standalone\", \"--nproc_per_node=64\", \"-m\", \"core_eval.score\", \"--inference-py\", \"autoresearch/runs/59-hostmem-ema05/inference.py\"]}]\n59-hostmem-ema05 not yet complete\ncore.log 6-Oct-15 13:24:06.0355 3158955:3158955 [63] net_plugin.cc:104 CCOM WARN OFI plugin initNet() failed is EFA enabled?\n2026-Oct-15 13:24:06.0357 3158954:3158954 [62] ncclResult_t nccl_net_ofi_init(ncclDebugLogger_t):78 CCOM WARN NET/OFI Initializing plugin failed\n2026-Oct-15 13:24:06.0370 3158954:3158954 [62] net_plugin.cc:104 CCOM WARN OFI plugin initNet() failed is EFA enabled?\n/home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.\n  return func(*args, **kwargs)\n\ncore-driver.log \n60-depth-grow not yet complete\nrun60 driver {\"waiting_for\": \"run59 training and both scorers\", \"active_jobs\": 65}\n\nreservation present True\nsubsequent notices \n\n",
+  "StandardErrorContent": ""
+}

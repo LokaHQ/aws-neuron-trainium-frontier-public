@@ -1,0 +1,67 @@
+{
+  "run_id": "88-hostmem-77b",
+  "imported_at_utc": "2026-11-01T01:51:03.326910+00:00",
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "attempts": [
+    {
+      "attempt_id": "full-14400-01",
+      "stage": "full",
+      "status": {
+        "phase": "training",
+        "exit_code": 1,
+        "finished_at_utc": "2026-10-22T09:05:48.209389+00:00"
+      },
+      "source_sha256": "811f19cf83418ba5439b95749dd9302a180e3c6fa2b6f8dc8a04045c2ea090e8",
+      "step_boundaries": 12962,
+      "training_started_at_utc": "2026-10-22T05:13:33Z",
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {
+        "hostmem": "update 12898 | aggregate 102.4 ms | apply 351.3 ms | busy max 488.7 ms | gather 665.5 ms | wait 118.4 ms | rows/owner 93389"
+      },
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/88-hostmem-77b/out/full/full-14400-01/preflight.log",
+          "local_path": "autoresearch/runs/88-hostmem-77b/out/full/full-14400-01/preflight.log",
+          "bytes": 3302,
+          "sha256": "8325ed65d970f508521f958c95fe45af8b87ef562f51d7347a8c995a1e381e3e"
+        },
+        {
+          "path": "autoresearch/runs/88-hostmem-77b/out/full/full-14400-01/train.log",
+          "local_path": "autoresearch/runs/88-hostmem-77b/out/full/full-14400-01/train.log",
+          "bytes": 333536,
+          "sha256": "8b8c7973eafc8700364f31ad6099f54e34c68adcbae73fc494e2890401f70809"
+        },
+        {
+          "path": "autoresearch/runs/88-hostmem-77b/out/full/full-14400-01/status.json",
+          "local_path": "autoresearch/runs/88-hostmem-77b/out/full/full-14400-01/status.json",
+          "bytes": 101,
+          "sha256": "05e5c424e37be680b2c4f355f44d3eb3d141e2ebf9dacd723f449bbf0db44c73"
+        },
+        {
+          "path": "autoresearch/runs/88-hostmem-77b/out/full/full-14400-01/executed-control.sh",
+          "local_path": "autoresearch/runs/88-hostmem-77b/out/full/full-14400-01/executed-control.sh",
+          "bytes": 7463,
+          "sha256": "5a654984d5c514c9c8fba5e01cfd7dbe9a4824937c0217d773aece59546bf4f5"
+        },
+        {
+          "path": "autoresearch/runs/88-hostmem-77b/out/full/full-14400-01/steps.log",
+          "local_path": "autoresearch/runs/88-hostmem-77b/out/full/full-14400-01/steps.log",
+          "bytes": 66662,
+          "sha256": "03a4fdbe15a5d2e678fdfec665cbe7fe70cc1c2220ba810c29e080faa41494a7"
+        }
+      ]
+    }
+  ],
+  "canonical_source_sha256": "50ba9a44630bb85b3c7c93bb3b3bd372ea645ac1fa35bef832a352c892cfc4ad",
+  "selection_rule": "Latest finished complete paired pinned-scorer attempt per budget; incomplete and seed43 attempts are retained without selection.",
+  "execution": "No training or evaluation was launched during this handoff."
+}

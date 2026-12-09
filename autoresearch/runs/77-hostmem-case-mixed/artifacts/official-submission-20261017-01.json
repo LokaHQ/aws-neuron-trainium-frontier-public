@@ -1,0 +1,27 @@
+{
+  "run_id": "77-hostmem-case-mixed",
+  "attempt_id": "official-20261017-01",
+  "submission_id": "sub-9863b772",
+  "status": "NEEDS_MANUAL_REVIEW",
+  "observed_at_utc": "2026-10-17T10:03:13.021396+00:00",
+  "submitted_at_portal": "10/17/26, 11:59 AM",
+  "portal_display_timezone": "Europe/local time",
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "provenance": "Authenticated portal upload success followed by My Submissions and submission detail card",
+  "source_commit": "8ecbcd96",
+  "source_sha256": "026700417fefcc948ef0b069f23d295b85fd9f142784cf028724f0890c3a28a4",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "package_receipt": "autoresearch/runs/77-hostmem-case-mixed/artifacts/queue-package-20261017-01.json",
+  "archive": {
+    "path": "autoresearch/runs/77-hostmem-case-mixed/artifacts/submission-20261017-01.zip",
+    "bytes": 164144,
+    "sha256": "7b10d1fa5aec24250f91b41311a9dbbe95e509df2a1f9a7c68c01ca57b2f12c4"
+  },
+  "evidence": {},
+  "val_bpb": null,
+  "core": null,
+  "organizer_notice": "Flagged for manual review by an organizer. No action is needed from you; this record will be updated when the review completes.",
+  "limitations": "Official scores and current-run device timing pending. No local training or checkpoint."
+}

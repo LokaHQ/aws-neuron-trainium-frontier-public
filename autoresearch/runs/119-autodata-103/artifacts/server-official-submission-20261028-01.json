@@ -1,0 +1,42 @@
+{
+  "run_id": "119-autodata-103",
+  "attempt_id": "official-blind-01",
+  "source_sha256": "c395c142048f065e847e33dc3411fe51726a4c92f34e4a28fd24ddd96b675cf9",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "submission_id": "sub-ff830171",
+  "status": "SUBMITTED",
+  "status_note": "Scored: portal val_bpb 0.7194 (negative against 103).",
+  "reported_at_utc": "2026-10-28T13:08:48+00:00",
+  "authorization": "the collaborator, after the recommendation to probe first (2026-10-28): \"No need. I would gamble a submission anyway, we don't have a submission limite\"; submitted through the portal and reported \"Submitted 119, with id sub-ff830171\".",
+  "provenance": "Submission ID as reported by the collaborator. The portal was not viewed from this server and the uploaded file's hash was not reported; the prepared archive below is the package built for the upload (checksums re-verified 2026-10-28 ~13:05Z).",
+  "archive": {
+    "path": "autoresearch/runs/119-autodata-103/artifacts/submission-20261028-01.zip",
+    "bytes": 144725,
+    "sha256": "a21e4347c16541a183474cfea4b1b3ab8ef9ec1c25594da2b5e1ec99705b27b4"
+  },
+  "package_receipt": "autoresearch/runs/119-autodata-103/artifacts/local-checks-submission-20261028-01.json",
+  "blind": true,
+  "configuration": "run 103's model with 119's frozen data layouts and no selection mask (no AutoData feature bank, which AWS does not allow): bracket layout over the far-end documents with Input:/Output: labels, task layouts yesno and mc (lower-case yes/no, no negated multiple choice, TASKMIX_DROPPED_BYTE 128), RELAID_EXTRA 16 (a second per-rank reader from the far end of prepare's row groups feeding only the layouts' pools)",
+  "local_evidence": {
+    "kind": "none of this exact configuration on the device: CPU stream parity only (40 batches, package against canonical fffc813b with the probe switches). Nearest device evidence: 119 probe-1800-relaid-stack-bio-tmfix-01 (same layouts with the AutoData core_gemini3pro_step93 mask): 2,208 updates, val BPB 0.807639 (+0.0016 vs 114 ctl), CORE 0.2272 (+0.0252), probe composite change -0.0349.",
+    "risks": "the far-end reader is untested on the device (loader throughput, late failure); the mask's own contribution (+0.0113 CORE alone) is absent; 114's data change looked fine locally but scored +0.0044 BPB officially",
+    "parent_official": {
+      "submission_id": "sub-2a469d4b",
+      "val_bpb": 0.715791,
+      "core": 0.299739,
+      "composite": 0.140309
+    }
+  },
+  "decision_criteria": "positive if this entry replaces 103 as our board entry (official composite below 0.140309), then report its CORE and BPB against 103's; otherwise negative, with the portal's BPB bounding its CORE from above",
+  "leaderboard_mapping": "Not added to graph/leaderboard.json: 119 has no ledger row on this branch yet.",
+  "official_result": {
+    "val_bpb": 0.7194,
+    "reported_by": "the collaborator, 2026-10-29: \"Submission id sub-ff830171 got 0.7194 val_bpb\"",
+    "recorded_at_utc": "2026-10-29T09:27:49+00:00",
+    "core": null,
+    "comparison": "+0.0036 BPB against 103's official 0.715791: negative; not the team's best entry, so CORE is not shown. The local four-hour attempt of this configuration (full-14400-package-02) scored BPB 0.718862 and CORE 0.301745 (composite +0.0037 against 103's local attempt)."
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "candidate": "09-xsa-strength/probe-1800-repair-01",
+  "control": "06-norm-restore/probe-1800-repair-01",
+  "quality": {
+    "val_bpb": {
+      "parent": 0.8412059308205347,
+      "candidate": 0.8426092712570898,
+      "delta": 0.0014033404365551005
+    },
+    "core": {
+      "parent": 0.18274235237076927,
+      "candidate": 0.18094335271403314,
+      "delta": -0.0017989996567361333
+    }
+  },
+  "criterion_passed": false,
+  "selected_provisional_parent": "06-norm-restore",
+  "decision": "pending",
+  "full_validation_required": true,
+  "charged_tokens_per_second_parent": 4055535.7059614523,
+  "charged_tokens_per_second_candidate": 4033346.1154061626,
+  "throughput_relative_change": -0.005471432669837406,
+  "optimizer_updates": 6871,
+  "reserve_parent_seconds": 15,
+  "reserve_candidate_seconds": 15,
+  "curve_windows": {
+    "06-norm-restore": [
+      {
+        "update_fraction": [
+          0.25,
+          0.5
+        ],
+        "median_sampled_ema": 2.9617
+      },
+      {
+        "update_fraction": [
+          0.5,
+          0.75
+        ],
+        "median_sampled_ema": 2.8492
+      },
+      {
+        "update_fraction": [
+          0.75,
+          1.0
+        ],
+        "median_sampled_ema": 2.7618
+      }
+    ],
+    "09-xsa-strength": [
+      {
+        "update_fraction": [
+          0.25,
+          0.5
+        ],
+        "median_sampled_ema": 2.9687
+      },
+      {
+        "update_fraction": [
+          0.5,
+          0.75
+        ],
+        "median_sampled_ema": 2.8533999999999997
+      },
+      {
+        "update_fraction": [
+          0.75,
+          1.0
+        ],
+        "median_sampled_ema": 2.76625
+      }
+    ]
+  },
+  "limitations": [
+    "Single seed42; no repeated quality interval or full-horizon extrapolation",
+    "Learned XSA changes arithmetic/learning; fixed-budget throughput does not establish equivalent-kernel speedup",
+    "Rank-zero selected PM fixture passed; no64-rank gradient/rank-hash or peak memory audit",
+    "No full-budget validation or normalized joint score"
+  ]
+}

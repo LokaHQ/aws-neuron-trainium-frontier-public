@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "cpu_only": true,
+  "checkpoint_created": false,
+  "input_tokens": 128000000,
+  "context": 1024,
+  "batch": 8,
+  "reference_input_sha256": "c4d2165f7da73e51d26980e1b15d89aa43aa87568269ddf757e7c1b58ef489c1",
+  "run117_policy_input_sha256": "c4d2165f7da73e51d26980e1b15d89aa43aa87568269ddf757e7c1b58ef489c1",
+  "policy_sha256": "d495e8ed22dd63a36ca063519606441abf74de37ae602005a1faaa0cec78615f",
+  "reference_policy_sha256": "bfc63c8216f25eace7527e330b2954601dba4b53a8cfa41e167321963ec9582c",
+  "study_path": "/path/to/aws-neuron-trainium-frontier/tmp/local-data-study-20261027",
+  "counters": {
+    "documents": 227545,
+    "source_tokens": 128000256,
+    "duplicate_documents_skipped": 12,
+    "epochs": 1,
+    "already_selected_document_proposals_skipped": 4463,
+    "unique_shards": 3001,
+    "uniform_tokens": 64000243,
+    "quality_tokens": 64000013,
+    "curated_giant_documents_capped": 0,
+    "ngram_v2": false,
+    "curriculum_stage": 0,
+    "current_uniform_quality_targets": [
+      0.5,
+      0.5
+    ],
+    "maximum_source_tokens_per_document": 2048,
+    "exposure_capped_uniform_documents": 0,
+    "exposure_capped_quality_documents": 0,
+    "source_rule": "short documents unchanged; long documents two disjoint1023-token spans plus original fixed BOS"
+  },
+  "scope": "Cap algorithm parity inside the original proxy sampler and RNG. Production117 uses parent113 sampling and independent rank-local RNG, not proxy sampling or fitted arrays."
+}

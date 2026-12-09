@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-15T17:41:25.464Z",
+  "ExecutionElapsedTime": "PT0.044S",
+  "ExecutionEndDateTime": "2026-10-15T17:41:25.464Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "{\"observed_at_utc\": \"2026-10-15T17:41:25.500980+00:00\", \"updates\": 148, \"last\": {\"step\": 148, \"raw_loss\": 3.8710403442382812, \"dt\": 1.0638479189947248, \"lrm\": 1.0, \"progress\": 0.253063, \"active_blocks\": 19, \"growth_step\": null}, \"loss100\": 4.18011474609375, \"median_after100\": 1.0572065899614245, \"profiler_buffer_failures\": 1, \"status\": null}\n{\"rank\": 0, \"windows\": [{\"phase\": \"low\", \"status\": \"recording\", \"active_boundary_ids\": [], \"session_dir\": null, \"failed_c_api\": [{\"function\": \"nrt_profile_session_start\", \"status\": 4, \"monotonic_ns\": 453968984324270}]}], \"training_error\": \"RuntimeError('nrt_profile_session_start failed with NRT status 4; capture incomplete')\"}\n{\"rank\": 63, \"windows\": [{\"phase\": \"low\", \"status\": \"recording\", \"active_boundary_ids\": [], \"session_dir\": null, \"failed_c_api\": []}], \"training_error\": \"RuntimeError('NRT Execution error occurred on Neuron for operation=allreduce\\\\nerror message=\\\"NRT EXECUTION FAILED: NRT model scheduling failed, Non-specific failure\\\"\\\\nNote: Neuron errors are reported asynchronously. The Python traceback shows where the\\\\nerror was detected (synchronization point), not necessarily where the failing operation\\\\nwas dispatched. For synchronous error reporting, set NEURON_LAUNCH_BLOCKING=1.')\"}\ncpu_ingest_pid 186037\n",
+  "StandardErrorContent": ""
+}

@@ -1,0 +1,466 @@
+{
+  "run_id": "100-nativelay-backout-99",
+  "imported_at_utc": "2026-11-01T01:57:49.717306+00:00",
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "attempts": [
+    {
+      "attempt_id": "full-14400-01",
+      "stage": "full",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-25T20:25:47.297112+00:00"
+      },
+      "source_sha256": "67b4275f44f7806e64f330bc4b4183b5e36dbb119a9bb0134fd20d2dc2ce401b",
+      "step_boundaries": 26806,
+      "training_started_at_utc": "2026-10-25T16:06:41Z",
+      "training_finished_at_utc": "2026-10-25T20:08:01Z",
+      "results": {
+        "val_bpb": 0.7404577453655484,
+        "core": 0.24833948210012
+      },
+      "validation": {
+        "both_pinned_scorers_verified": true,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {
+        "hostmem": "8 x 67108864x64 host tables (34359.7M parameters), 0 count heads, 26806 updates",
+        "late_ema": "samples=211 start_fraction=0.9 half_life_fraction=0.02 period=10 blend=0.65",
+        "checkpoint_path": "autoresearch/runs/100-nativelay-backout-99/out/full/full-14400-01/final.pt",
+        "training_seconds": "14054.7",
+        "budget_seconds": "14400",
+        "target_steps": "1000000",
+        "max_train_seconds": "14400",
+        "startup_allowance_est": "225.3",
+        "charged_seconds_est": "14248.5",
+        "over_budget": "False",
+        "total_seconds": "14417.4",
+        "num_steps": "26806",
+        "world_size": "64",
+        "lnc": "2",
+        "seq_len": "1024",
+        "xsa_last_n": "3",
+        "bigram_vocab_dim": "3072x128",
+        "ngram_tables": "2 hashed bigram tables on layers 0-2",
+        "compiled": "False"
+      },
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/full/full-14400-01/preflight.log",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/full/full-14400-01/preflight.log",
+          "bytes": 3781,
+          "sha256": "022f55a53a4259920b2bffe7d297684037b0915f48fb5d6c28e4d3c822619e45"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/full/full-14400-01/core-provenance.json",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/full/full-14400-01/core-provenance.json",
+          "bytes": 1526,
+          "sha256": "2e584304db979c983bdbd438b0fa6923858c0d0f67c7810be2eafa18e46855cf"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/full/full-14400-01/train.log",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/full/full-14400-01/train.log",
+          "bytes": 637377,
+          "sha256": "8e16d71baa4f47a94dfb91ab449d3fdf241e1bc0c284a7aa008ef68d851c436d"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/full/full-14400-01/core.json",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/full/full-14400-01/core.json",
+          "bytes": 2006,
+          "sha256": "88a39540778d2ba131be75d2075d4eebfd748462cb85cf54952c84121a03a185"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/full/full-14400-01/status.json",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/full/full-14400-01/status.json",
+          "bytes": 101,
+          "sha256": "dde4f251c739a5ddca1d8067ac97705d40883b527153d8916b143fe90642e6da"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/full/full-14400-01/executed-control.sh",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/full/full-14400-01/executed-control.sh",
+          "bytes": 8432,
+          "sha256": "9e41da35f47226baaf5ed7f7a64af3508f0e076eff83b6aaf5b379bad99ceaf4"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/full/full-14400-01/core-status.json",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/full/full-14400-01/core-status.json",
+          "bytes": 101,
+          "sha256": "41fe1f165d4c07cbac5352020d9a1359d450859b0823bbb72b878c252f636f31"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/full/full-14400-01/eval-public.log",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/full/full-14400-01/eval-public.log",
+          "bytes": 2295,
+          "sha256": "da2c8c3994d682f471f4effc95e696dd731e3021710973c2c20657ec899ae118"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/full/full-14400-01/steps.log",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/full/full-14400-01/steps.log",
+          "bytes": 149726,
+          "sha256": "ef6948885182eb9d0182ba79ba1f57f78b7e656dc3662f3bc9bd409c1746d58e"
+        }
+      ]
+    },
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "status": {
+        "phase": "training",
+        "exit_code": 1,
+        "finished_at_utc": "2026-10-25T11:38:59.390071+00:00"
+      },
+      "source_sha256": "8cc3173f8822ebf77d19600cfdedd99a29a92948d0150100212404cb0e4e6ca2",
+      "step_boundaries": 1375,
+      "training_started_at_utc": "2026-10-25T11:07:47Z",
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {
+        "hostmem": "update 1298 | aggregate 249.9 ms | apply 363.9 ms | busy max 1102.4 ms | gather 440.1 ms | wait 397.2 ms | rows/owner 94132 | om use 0.0065/0.0327/0.0271/0.0241 claim 0.0025/0.0279/0.0243/0.0222 | detail gather: addr 50.0 read 28.2 h2d 386.7 push 20.5; update: part 17.1 barA 37.2 agg 195.7 waitB 30.2 barB 515.3 apply 260.4 barC 103.5 | threads 1/96"
+      },
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-01/preflight.log",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-01/preflight.log",
+          "bytes": 3782,
+          "sha256": "0a6830ef1cf62710bf274fa321c3c4b4b0026969128b9392109eced07ae2433b"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-01/train.log",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-01/train.log",
+          "bytes": 765378,
+          "sha256": "cc93d535a40d1907e7dbd2521f33dfeb868a5f428fddc05d85ce37005c662a74"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-01/status.json",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-01/status.json",
+          "bytes": 101,
+          "sha256": "b57ac26b2adecf16ebf85f5ed592e4cc1a7f9da7719c9b20a226221a155a336a"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-01/executed-control.sh",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-01/executed-control.sh",
+          "bytes": 7910,
+          "sha256": "a74355114ac0fe824dc64022193ef560c4908c31d9fae8dc11d8dcdf7ef38682"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-01/steps.log",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-01/steps.log",
+          "bytes": 5765,
+          "sha256": "8710ae7704e43967e240b8bc5815fa06228ac1d5345792bdf2e9739d5aa4809e"
+        }
+      ]
+    },
+    {
+      "attempt_id": "probe-1800-02",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-25T12:35:08.761962+00:00"
+      },
+      "source_sha256": "8cc3173f8822ebf77d19600cfdedd99a29a92948d0150100212404cb0e4e6ca2",
+      "step_boundaries": 1370,
+      "training_started_at_utc": "2026-10-25T11:41:04Z",
+      "training_finished_at_utc": "2026-10-25T12:14:27Z",
+      "results": {
+        "val_bpb": 0.8620209024209482,
+        "core": 0.16424685477746712
+      },
+      "validation": {
+        "both_pinned_scorers_verified": true,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {
+        "hostmem": "8 x 67108864x64 host tables (34359.7M parameters), 0 count heads, 1370 updates",
+        "probe": "no tail EMA samples; the checkpoint keeps the live weights (R98_PROBE_SAVE, probes only)",
+        "late_ema": "samples=0 start_fraction=0.9 half_life_fraction=0.02 period=10 blend=0.65",
+        "checkpoint_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-02/final.pt",
+        "training_seconds": "1452.6",
+        "budget_seconds": "14400",
+        "target_steps": "1000000",
+        "max_train_seconds": "1800",
+        "startup_allowance_est": "347.8",
+        "charged_seconds_est": "1649.7",
+        "over_budget": "False",
+        "total_seconds": "1925.5",
+        "num_steps": "1370",
+        "world_size": "64",
+        "lnc": "2",
+        "seq_len": "1024",
+        "xsa_last_n": "3",
+        "bigram_vocab_dim": "3072x128",
+        "ngram_tables": "2 hashed bigram tables on layers 0-2",
+        "compiled": "False"
+      },
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-02/preflight.log",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-02/preflight.log",
+          "bytes": 3782,
+          "sha256": "5b561b4a71a0434a9f6bd3b48944194ea6d974ef34267bbf8c9e242a1105b1c8"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-02/core-provenance.json",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-02/core-provenance.json",
+          "bytes": 1526,
+          "sha256": "2e584304db979c983bdbd438b0fa6923858c0d0f67c7810be2eafa18e46855cf"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-02/train.log",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-02/train.log",
+          "bytes": 677866,
+          "sha256": "0eb27c1e0800cf7f5053b95f2a92a1ebac01f24577377e251b74253527753414"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-02/core.json",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-02/core.json",
+          "bytes": 2046,
+          "sha256": "876e38467be748ad13167b41c5f9f1c645920a9d663ba68a6453ce12ad552269"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-02/status.json",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-02/status.json",
+          "bytes": 101,
+          "sha256": "e7c6e9985509ef4abb98e8b89f9d8b6b18aef357fbdd0fb8026b9675237e35ad"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-02/executed-control.sh",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-02/executed-control.sh",
+          "bytes": 8414,
+          "sha256": "ce266db202ce662c094daefaf33e68c997bc7f443c4a24daae731a1cb56980a4"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-02/core-status.json",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-02/core-status.json",
+          "bytes": 101,
+          "sha256": "65f1f097cddc25811d1a2ea3e9410d3ff48cb3c2f588c16f8591399678243f1a"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-02/eval-public.log",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-02/eval-public.log",
+          "bytes": 2341,
+          "sha256": "599a29c6fb7e10a6a14ec492a4ab214d1e4c7efc6751e12b3cd72bfea02334e1"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-02/steps.log",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-02/steps.log",
+          "bytes": 5740,
+          "sha256": "37a48dfea64750d49d9ccd42f880d6adc479a5fa84b6dc2a7ca00f1fa479f410"
+        }
+      ]
+    },
+    {
+      "attempt_id": "probe-1800-03",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-25T13:25:39.079791+00:00"
+      },
+      "source_sha256": "8cc3173f8822ebf77d19600cfdedd99a29a92948d0150100212404cb0e4e6ca2",
+      "step_boundaries": 1538,
+      "training_started_at_utc": "2026-10-25T12:35:11Z",
+      "training_finished_at_utc": "2026-10-25T13:07:16Z",
+      "results": {
+        "val_bpb": 0.8676172752827349,
+        "core": 0.15154763917364864
+      },
+      "validation": {
+        "both_pinned_scorers_verified": true,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {
+        "hostmem": "8 x 67108864x64 host tables (34359.7M parameters), 0 count heads, 1538 updates",
+        "probe": "no tail EMA samples; the checkpoint keeps the live weights (R98_PROBE_SAVE, probes only)",
+        "late_ema": "samples=0 start_fraction=0.9 half_life_fraction=0.02 period=10 blend=0.65",
+        "checkpoint_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-03/final.pt",
+        "training_seconds": "1456.4",
+        "budget_seconds": "14400",
+        "target_steps": "1000000",
+        "max_train_seconds": "1800",
+        "startup_allowance_est": "249.6",
+        "charged_seconds_est": "1671.4",
+        "over_budget": "False",
+        "total_seconds": "1859.7",
+        "num_steps": "1538",
+        "world_size": "64",
+        "lnc": "2",
+        "seq_len": "1024",
+        "xsa_last_n": "3",
+        "bigram_vocab_dim": "3072x128",
+        "ngram_tables": "2 hashed bigram tables on layers 0-2",
+        "compiled": "False"
+      },
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-03/preflight.log",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-03/preflight.log",
+          "bytes": 3782,
+          "sha256": "74552dcea87efe3430ac47181d4af641027179048a1612e4d00f8ab64ed01f94"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-03/core-provenance.json",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-03/core-provenance.json",
+          "bytes": 1526,
+          "sha256": "2e584304db979c983bdbd438b0fa6923858c0d0f67c7810be2eafa18e46855cf"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-03/train.log",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-03/train.log",
+          "bytes": 131303,
+          "sha256": "9288446909cc2a19d3c242358c64a7d2c06e80286f9c443a7d92e0467d7ca4e8"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-03/core.json",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-03/core.json",
+          "bytes": 2050,
+          "sha256": "a6bf5135660d7c8211a447b8083c3d54027619f82d89876a42b8331c2fb627e9"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-03/status.json",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-03/status.json",
+          "bytes": 101,
+          "sha256": "76d09ed4ab8a72e138660da677f09b5666806d429f78e92f421a87950b3c2542"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-03/executed-control.sh",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-03/executed-control.sh",
+          "bytes": 8414,
+          "sha256": "ce266db202ce662c094daefaf33e68c997bc7f443c4a24daae731a1cb56980a4"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-03/core-status.json",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-03/core-status.json",
+          "bytes": 101,
+          "sha256": "4cf651277b623d9bda66dabc5a34a39094f3bd83da9fdaadcb8f12ce5544c0fa"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-03/eval-public.log",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-03/eval-public.log",
+          "bytes": 2350,
+          "sha256": "be51f4ac49aa93473f5912485edc3134637ab4886b4d23654765bac74c8d506f"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-03/steps.log",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-03/steps.log",
+          "bytes": 6580,
+          "sha256": "d5eddd0d1101abf5f2eb0f53d2b8da161959bc9a8e27a23350b40b5b575d8c2c"
+        }
+      ]
+    },
+    {
+      "attempt_id": "probe-1800-04",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-25T16:00:08.402197+00:00"
+      },
+      "source_sha256": "67b4275f44f7806e64f330bc4b4183b5e36dbb119a9bb0134fd20d2dc2ce401b",
+      "step_boundaries": 2733,
+      "training_started_at_utc": "2026-10-25T15:10:57Z",
+      "training_finished_at_utc": "2026-10-25T15:42:24Z",
+      "results": {
+        "val_bpb": 0.8386352636307381,
+        "core": 0.1782309506825148
+      },
+      "validation": {
+        "both_pinned_scorers_verified": true,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {
+        "hostmem": "8 x 67108864x64 host tables (34359.7M parameters), 0 count heads, 2733 updates",
+        "probe": "no tail EMA samples; the checkpoint keeps the live weights (R98_PROBE_SAVE, probes only)",
+        "late_ema": "samples=0 start_fraction=0.9 half_life_fraction=0.02 period=10 blend=0.65",
+        "checkpoint_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-04/final.pt",
+        "training_seconds": "1455.0",
+        "budget_seconds": "14400",
+        "target_steps": "1000000",
+        "max_train_seconds": "1800",
+        "startup_allowance_est": "233.3",
+        "charged_seconds_est": "1649.8",
+        "over_budget": "False",
+        "total_seconds": "1828.4",
+        "num_steps": "2733",
+        "world_size": "64",
+        "lnc": "2",
+        "seq_len": "1024",
+        "xsa_last_n": "3",
+        "bigram_vocab_dim": "3072x128",
+        "ngram_tables": "2 hashed bigram tables on layers 0-2",
+        "compiled": "False"
+      },
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-04/preflight.log",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-04/preflight.log",
+          "bytes": 3782,
+          "sha256": "b4825e0a4e67d0dce2cc368dbcd81003aa8fb58ee63dba007ee4914c85be98af"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-04/core-provenance.json",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-04/core-provenance.json",
+          "bytes": 1526,
+          "sha256": "2e584304db979c983bdbd438b0fa6923858c0d0f67c7810be2eafa18e46855cf"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-04/train.log",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-04/train.log",
+          "bytes": 157571,
+          "sha256": "0e41cdeb9ef647b6e13f90abfd246db9378e5226294d29b91176ca92bb589b37"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-04/core.json",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-04/core.json",
+          "bytes": 2038,
+          "sha256": "1ca60037a2a0fb8acf0d114a8aedb98ba524ceeeeb223b8eda80bc74f16bf17a"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-04/status.json",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-04/status.json",
+          "bytes": 101,
+          "sha256": "84a4863d5951cabfcd1f8ee6d14c07630a07f5e46ca9a43f2dadceebc5939388"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-04/executed-control.sh",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-04/executed-control.sh",
+          "bytes": 8432,
+          "sha256": "9e41da35f47226baaf5ed7f7a64af3508f0e076eff83b6aaf5b379bad99ceaf4"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-04/core-status.json",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-04/core-status.json",
+          "bytes": 101,
+          "sha256": "5ceb232eea3b434037ba1f09605cb6a5bd9f2490afa9461e8af220690b124d09"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-04/eval-public.log",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-04/eval-public.log",
+          "bytes": 2294,
+          "sha256": "e4c7a04253e61bc14bf51a0f247134d5bef40f084b19916d2bffd2bfe42952c0"
+        },
+        {
+          "path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-04/steps.log",
+          "local_path": "autoresearch/runs/100-nativelay-backout-99/out/probe/probe-1800-04/steps.log",
+          "bytes": 12555,
+          "sha256": "6a355ae3def5f74906b22a5d87a6c3ceed622a114e8501c7cc27e3347824a4a2"
+        }
+      ]
+    }
+  ],
+  "canonical_source_sha256": "67b4275f44f7806e64f330bc4b4183b5e36dbb119a9bb0134fd20d2dc2ce401b",
+  "selection_rule": "Latest finished complete paired pinned-scorer attempt per budget; incomplete and seed43 attempts are retained without selection.",
+  "execution": "No training or evaluation was launched during this handoff."
+}

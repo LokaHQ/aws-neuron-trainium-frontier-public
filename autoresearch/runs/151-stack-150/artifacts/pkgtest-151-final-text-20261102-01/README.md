@@ -1,0 +1,1 @@
+Device-test copy of package_150b's TEXT package of 151-final (no compact unparse), with R119_HOSTMEM_RESERVE=100 and R119_NGRAM_BUILD_AT=0.83 added to the frozen table (probe settings). Bisects the package-vs-source divergence seen in pkgcheck-1800-151-final-probe-date withheld-01-01.

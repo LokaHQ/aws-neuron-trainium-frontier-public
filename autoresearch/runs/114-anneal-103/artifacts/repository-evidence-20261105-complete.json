@@ -1,0 +1,35 @@
+{
+  "run_id": "114-anneal-103",
+  "files": [
+    {
+      "path": "autoresearch/runs/114-anneal-103/report.md",
+      "bytes": 9441,
+      "sha256": "f61bf29f390f68adcc77ab9a48ffddb1f2cf9ba78944528ee78ba8df81845ded"
+    },
+    {
+      "path": "autoresearch/runs/114-anneal-103/artifacts/experiment-plan.json",
+      "bytes": 8786,
+      "sha256": "dd9571c501c9a99413330678ebe080255e7f41ff0786e8561fd25bf40cf58e04"
+    }
+  ],
+  "local_only_profiling_files": [],
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "archive": {
+    "bytes": 7593,
+    "sha256": "fa2ef365afb9bc79c61782c19ff6abb2e30bb85a78897b9e4fb01b5a310a9d38"
+  },
+  "parts": [
+    {
+      "name": "repository-evidence-20261105-complete.tar.gz.part-000",
+      "bytes": 7593,
+      "sha256": "fa2ef365afb9bc79c61782c19ff6abb2e30bb85a78897b9e4fb01b5a310a9d38"
+    }
+  ],
+  "restore": "Concatenate parts in listed order, verify the concatenated SHA256, extract gzip tar, then verify each file against _repository-manifest.json.",
+  "raw_snapshot": {
+    "path": "autoresearch/runs/114-anneal-103/out/import-20261105-complete/server-snapshot-20261105-complete.tar.gz",
+    "bytes": 8755,
+    "sha256": "15381ffc14176cbf283a88445d7bcf23d317de57bb0b0418faef436466780550",
+    "storage": "Local ignored output; complete source snapshot including large historical profiles."
+  }
+}

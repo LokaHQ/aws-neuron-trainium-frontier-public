@@ -1,0 +1,246 @@
+{
+  "run_id": "119-autodata-103",
+  "attempt_id": "probe-1800-relaid-stack-bio-tmfix-01",
+  "stage": "probe",
+  "instance_id": "i-REDACTED",
+  "server_checkout": "/home/ubuntu/aws-neuron-trainium-frontier",
+  "server_commit": "f4932ba513de5b6e52daaa1489ae384078f3a437",
+  "exported_at_utc": "2026-10-28T12:53:26.115350+00:00",
+  "archive": {
+    "name": "probe-1800-relaid-stack-bio-tmfix-01.tar.gz",
+    "bytes": 410113,
+    "sha256": "d9844db8910a8bdeb87d91ebbb2a3666266bbffac16bf351825bd8563a9a8eef"
+  },
+  "verified_at_utc": "2026-10-28T12:53:47.393421+00:00",
+  "transport": "Eight loopback HTTP streams through authenticated AWS SSM port-forwarding sessions.",
+  "local_run_path": "autoresearch/runs/119-autodata-103",
+  "files": [
+    {
+      "path": "autoresearch/runs/119-autodata-103/artifacts/local-checks-submission-20261028-01.json",
+      "bytes": 1696,
+      "sha256": "881c660cfd81f0f32fe91404d52d31ffa6b2ae00af48936918f175cb34bae81e",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/runs/119-autodata-103/artifacts/local-checks-submission-20261028-01.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/artifacts/mask-sha256.txt",
+      "bytes": 1093,
+      "sha256": "4a503a8347aa809570ac511221f4c7c6e90b71701f031bb7ec8baab653b18da2",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/runs/119-autodata-103/artifacts/mask-sha256.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/artifacts/probe-results.json",
+      "bytes": 8404,
+      "sha256": "ca097347deee181e4990f7eac521cf0ab9e14134c7c055649d1e186ba307b46e",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/runs/119-autodata-103/artifacts/probe-results.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/artifacts/queue-package-20261028-01.json",
+      "bytes": 3430,
+      "sha256": "160e063e35c5c9befe3bc96fa918b9a6600a79f5eeeb38dddd3892bd2fd218d5",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/runs/119-autodata-103/artifacts/queue-package-20261028-01.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/artifacts/recipe-runs-31M.jsonl",
+      "bytes": 846,
+      "sha256": "61e4e7c732b26260c246fb5d6b78da5a1572ce0e91a7374cfad2735affeb97b2",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/runs/119-autodata-103/artifacts/recipe-runs-31M.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/artifacts/submission-20261028-01.zip",
+      "bytes": 144725,
+      "sha256": "a21e4347c16541a183474cfea4b1b3ab8ef9ec1c25594da2b5e1ec99705b27b4",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/runs/119-autodata-103/artifacts/submission-20261028-01.zip",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/runs/119-autodata-103/inference.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/report.md",
+      "bytes": 4194,
+      "sha256": "0dfb384e85ea80bb8814d9570ed755c8bd4968e93f542ce03202b1d59f91570f",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/runs/119-autodata-103/report.md",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/build_mask.py",
+      "bytes": 1165,
+      "sha256": "409dc230e57d54cd8ec31fcd54a4cf968e0e0996946560cc906f17c39d562ed8",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/runs/119-autodata-103/support/build_mask.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/characterize.py",
+      "bytes": 1193,
+      "sha256": "2fb25a4aa73d4a22aa949ef492742e566a6a0af9ada87d1f0f550cce921d0c3c",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/runs/119-autodata-103/support/characterize.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/check_package_119.py",
+      "bytes": 5516,
+      "sha256": "0ddd96ae31327ec4509453cec3152821bf72aadda80f9ccd46365feadfc3be2f",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/runs/119-autodata-103/support/check_package_119.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/collect_probes.py",
+      "bytes": 2823,
+      "sha256": "628162c3391aec6ac787404af57a9e753fd587ea27c18661ebf543adde39b13d",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/runs/119-autodata-103/support/collect_probes.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/evaluate_core.sh",
+      "bytes": 3467,
+      "sha256": "84d331b4d8106dd5030f38c18d6c7363c9d48c8d2bf1e60110f7572a6b4e802e",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/runs/119-autodata-103/support/evaluate_core.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/followup_probes.sh",
+      "bytes": 985,
+      "sha256": "30d8a29c6f30ff7e5f170392d2bc13da756c01a036ca75baece1a67b5679c435",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/runs/119-autodata-103/support/followup_probes.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/package_119.py",
+      "bytes": 11427,
+      "sha256": "61237b9a90e346c17b28976f8f6a82e923b93479a0aa5438c7ffdf0c26b9e6b0",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/runs/119-autodata-103/support/package_119.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/queue_gemini_seed43.sh",
+      "bytes": 2102,
+      "sha256": "34bb710466e6bf0845109903c446ef81f4bfcbae50d2b9b9941fe700cdbe8e11",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/runs/119-autodata-103/support/queue_gemini_seed43.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/queue_main.sh",
+      "bytes": 2967,
+      "sha256": "205fa33995c4466ade8561903437fac5fabe36cd08bd749ed3821ab2acbb2b04",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/runs/119-autodata-103/support/queue_main.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/queue_next.sh",
+      "bytes": 807,
+      "sha256": "b5999c85cb1af9fb48012bde9cdc356384c96895f80fc437af6f670c84068ffc",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/runs/119-autodata-103/support/queue_next.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/queue_probes.sh",
+      "bytes": 718,
+      "sha256": "da77cb4a92734c30dab0836c569d5cca6809f4066bd162b4b2c98fed687882ea",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/runs/119-autodata-103/support/queue_probes.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/queue_recall_after_taskmix.sh",
+      "bytes": 713,
+      "sha256": "6764d98b769c6ad18891381930e97721d9f6d0821ec3e5593ffbb5691a6faa72",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/runs/119-autodata-103/support/queue_recall_after_taskmix.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/queue_relaid.sh",
+      "bytes": 1960,
+      "sha256": "61c0af71fb664bf52a42223daa5e87dccd59ab98455dad31afe655ca6455c475",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/runs/119-autodata-103/support/queue_relaid.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/queue_stack.sh",
+      "bytes": 1763,
+      "sha256": "23583b2f1548e70803370970be0ff6c1b890acd427f1ffa5bb39a6dce0e44d23",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/runs/119-autodata-103/support/queue_stack.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/queue_taskmix.sh",
+      "bytes": 1143,
+      "sha256": "c1caaf26cc4f9009aca7f9ba31a0c6eb92c97e8d73291eb79813aec490bb8b25",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/runs/119-autodata-103/support/queue_taskmix.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/recipe_lex_only.py",
+      "bytes": 2254,
+      "sha256": "da6125ac619db92c8c2e63bbf944c143d39f49c0467d943667c937badcc982c1",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/runs/119-autodata-103/support/recipe_lex_only.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/run_probe.sh",
+      "bytes": 5526,
+      "sha256": "f0b3c30f82ca07d254db4b0c40ab49f81a1fe658e1b6496a3a8fc17d5c0c7a81",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/runs/119-autodata-103/support/run_probe.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/run_recipe.py",
+      "bytes": 689,
+      "sha256": "29244b26309adefa70ea9d2b2a6184f7ce93b420893ee4bf4da2b0feefee651d",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/runs/119-autodata-103/support/run_recipe.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/scan_shards.py",
+      "bytes": 1664,
+      "sha256": "14ab4de0761347f8386319b7c8c9f09c7de01754e54dbb72f29bb55acfe69297",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/runs/119-autodata-103/support/scan_shards.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/shard_hetero.py",
+      "bytes": 1380,
+      "sha256": "57a1b5f0cab2401a0c6d6c4244be578f31d5473785f58340569bf12ba94fc541",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/runs/119-autodata-103/support/shard_hetero.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/support/verify_corpus.py",
+      "bytes": 2618,
+      "sha256": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/runs/119-autodata-103/support/verify_corpus.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/train.py",
+      "bytes": 698067,
+      "sha256": "fffc813badb8988e4f49a8841eaba8ba9860117f57a44c7076fe865e405984ca",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/runs/119-autodata-103/train.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs.jsonl",
+      "bytes": 381123,
+      "sha256": "77d643a58467a07574fd10c8a1b451e121bad92db2923f59097b8d244c9e44be",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/runs.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/core-bundle.json",
+      "bytes": 828,
+      "sha256": "7db9bb10f0ff53f7da65ecb577b5633a732f2ecea8320460c75973ac4baf849c",
+      "local_path": "autoresearch/runs/119-autodata-103/out/probe/probe-1800-relaid-stack-bio-tmfix-01/server-records/autoresearch/core-bundle.json",
+      "verified": true
+    }
+  ],
+  "server_copies_retained": true,
+  "ui_verification": "passed for source/package/logs/scores/report and empty exact-upload score slots; full checkpoint handoff incomplete (server-only checkpoints)",
+  "reconciliation": "Divergent report/config/derived metrics and server ledger preserved in per-attempt server-records; local canonical records are updated from verified outputs."
+}

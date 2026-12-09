@@ -1,0 +1,256 @@
+{
+  "run_id": "150-fast-148",
+  "scope": "Recovered server observations only; no new training/scoring. Existing selected measurements are preserved.",
+  "canonical_source_sha256": "7663ed8ae7abc2cdcf1b053507b6d2e036ac1aaae9475e54006294e41cd8a23e",
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-fm3p-01",
+      "output_kind": "probe",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "attempt": "probe-1800-fm3p-01",
+        "mode": "probe",
+        "budget_seconds": 1800,
+        "train_py_sha256": "6a182aee43d58a02e2fd70f06d38f3711feab78532a4691674745caafd75a548",
+        "env_sha256": "e1e85dbab716fed8cc5e1a0df8ba173dcaac30927b91b7440f9f532c2a4740f2",
+        "training": {
+          "start_epoch": 1793586062.9978,
+          "end_epoch": 1793588318.629654,
+          "wall_seconds": 2255.6
+        },
+        "public_bpb": {
+          "start_epoch": 1793588328.9090698,
+          "end_epoch": 1793588676.903977,
+          "wall_seconds": 348.0
+        },
+        "core": {
+          "start_epoch": 1793588677.4727101,
+          "end_epoch": 1793589718.3124754,
+          "wall_seconds": 1040.8
+        },
+        "finished_at_utc": "2026-11-02T03:21:58.909882+00:00"
+      },
+      "source_sha256": "6a182aee43d58a02e2fd70f06d38f3711feab78532a4691674745caafd75a548",
+      "results": {
+        "val_bpb": 0.8033014595832717,
+        "core": 0.23928764706525607
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": true,
+        "core_all22_tasks": true,
+        "core_process_exit0": true,
+        "controller_exit0": true,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/150-fast-148/out/probe/probe-1800-fm3p-01"
+    },
+    {
+      "attempt_id": "probe-1800-fm3p-ms-01",
+      "output_kind": "probe",
+      "stage": "probe",
+      "status": {
+        "phase": "complete-core-deferred",
+        "exit_code": 0,
+        "attempt": "probe-1800-fm3p-ms-01",
+        "mode": "probe",
+        "budget_seconds": 1800,
+        "train_py_sha256": "6a182aee43d58a02e2fd70f06d38f3711feab78532a4691674745caafd75a548",
+        "env_sha256": "6674e28a08f140edb81461dcd19e7945296fa15a12038edbaac2bde11b6e9f1c",
+        "training": {
+          "start_epoch": 1793590595.2229333,
+          "end_epoch": 1793592818.5535583,
+          "wall_seconds": 2223.3
+        },
+        "public_bpb": {
+          "start_epoch": 1793592829.0715919,
+          "end_epoch": 1793593212.1305223,
+          "wall_seconds": 383.1
+        },
+        "core": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "finished_at_utc": "2026-11-02T04:20:12.722777+00:00"
+      },
+      "source_sha256": "6a182aee43d58a02e2fd70f06d38f3711feab78532a4691674745caafd75a548",
+      "results": {
+        "val_bpb": 0.8066093125471656,
+        "core": 0.23630331626206427
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": true,
+        "core_all22_tasks": true,
+        "core_process_exit0": true,
+        "controller_exit0": true,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/150-fast-148/out/probe/probe-1800-fm3p-ms-01"
+    },
+    {
+      "attempt_id": "probe-1800-fm3pa-01",
+      "output_kind": "probe",
+      "stage": "probe",
+      "status": {
+        "phase": "launch-guards",
+        "exit_code": 3,
+        "attempt": "probe-1800-fm3pa-01",
+        "mode": "probe",
+        "budget_seconds": 1800,
+        "train_py_sha256": "b40f331d2f72383a695932652018bc1bef08dbb13f8277c7e6959a3a30329771",
+        "env_sha256": "af7bd366ccd243ef744f3d7c4b026d6ebc629ffd67e0fb9512bbac3a706ce5df",
+        "training": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "public_bpb": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "core": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "finished_at_utc": "2026-11-02T05:09:01.018813+00:00"
+      },
+      "source_sha256": "b40f331d2f72383a695932652018bc1bef08dbb13f8277c7e6959a3a30329771",
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": false,
+        "core_all22_tasks": false,
+        "core_process_exit0": false,
+        "controller_exit0": false,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/150-fast-148/out/probe/probe-1800-fm3pa-01"
+    },
+    {
+      "attempt_id": "probe-1800-fm3pa-02",
+      "output_kind": "probe",
+      "stage": "probe",
+      "status": {
+        "phase": "launch-guards",
+        "exit_code": 3,
+        "attempt": "probe-1800-fm3pa-02",
+        "mode": "probe",
+        "budget_seconds": 1800,
+        "train_py_sha256": "b40f331d2f72383a695932652018bc1bef08dbb13f8277c7e6959a3a30329771",
+        "env_sha256": "af7bd366ccd243ef744f3d7c4b026d6ebc629ffd67e0fb9512bbac3a706ce5df",
+        "training": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "public_bpb": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "core": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "finished_at_utc": "2026-11-02T05:10:43.329632+00:00"
+      },
+      "source_sha256": "b40f331d2f72383a695932652018bc1bef08dbb13f8277c7e6959a3a30329771",
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": false,
+        "core_all22_tasks": false,
+        "core_process_exit0": false,
+        "controller_exit0": false,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/150-fast-148/out/probe/probe-1800-fm3pa-02"
+    },
+    {
+      "attempt_id": "probe-1800-fm3pa-03",
+      "output_kind": "probe",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "attempt": "probe-1800-fm3pa-03",
+        "mode": "probe",
+        "budget_seconds": 1800,
+        "train_py_sha256": "b40f331d2f72383a695932652018bc1bef08dbb13f8277c7e6959a3a30329771",
+        "env_sha256": "af7bd366ccd243ef744f3d7c4b026d6ebc629ffd67e0fb9512bbac3a706ce5df",
+        "training": {
+          "start_epoch": 1793596485.8526416,
+          "end_epoch": 1793598717.182346,
+          "wall_seconds": 2231.3
+        },
+        "public_bpb": {
+          "start_epoch": 1793598728.0116453,
+          "end_epoch": 1793599081.652211,
+          "wall_seconds": 353.6
+        },
+        "core": {
+          "start_epoch": 1793599082.490578,
+          "end_epoch": 1793600123.4727943,
+          "wall_seconds": 1041.0
+        },
+        "finished_at_utc": "2026-11-02T06:15:24.336286+00:00"
+      },
+      "source_sha256": "b40f331d2f72383a695932652018bc1bef08dbb13f8277c7e6959a3a30329771",
+      "results": {
+        "val_bpb": 0.8035756250286099,
+        "core": 0.23935159045575957
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": true,
+        "core_all22_tasks": true,
+        "core_process_exit0": true,
+        "controller_exit0": true,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/150-fast-148/out/probe/probe-1800-fm3pa-03"
+    },
+    {
+      "attempt_id": "screen-14400-fm3-01",
+      "output_kind": "probe",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "attempt": "screen-14400-fm3-01",
+        "train_sha256": "6a182aee43d58a02e2fd70f06d38f3711feab78532a4691674745caafd75a548",
+        "env_sha256": "a5ebac39aa37d688eb9852c985bd63bf9d240510ab5e8aac4560bade2e7922d6",
+        "finished": "2026-11-02T01:56:07Z"
+      },
+      "source_sha256": "6a182aee43d58a02e2fd70f06d38f3711feab78532a4691674745caafd75a548",
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": false,
+        "core_all22_tasks": false,
+        "core_process_exit0": false,
+        "controller_exit0": true,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/150-fast-148/out/probe/screen-14400-fm3-01"
+    }
+  ],
+  "checkpoint_policy": "Excluded under prior user order.",
+  "selection": "No automatic budget selection or source/parent promotion. Failed controller validation remains visible even when scorers produced values."
+}

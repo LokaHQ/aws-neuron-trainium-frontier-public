@@ -1,0 +1,43 @@
+{
+  "idea_number": 7,
+  "state": "implemented-CPU-checked-not-registered-not-launched",
+  "prepared_at_utc": "2026-10-11T01:05:30.028684+00:00",
+  "next_run_prefix": "11",
+  "matched_control": "Latest accepted06 or10 only after10 both scorers/checksumUI handoff and declared parent selection. CPU compatibility against both06/10passed; no failed09 stacking.",
+  "source": {
+    "url": "https://paradigma.inc/research/limite-1b-violetto.pdf",
+    "sha256": "ffca87fadefcadcb6f5c6f3b8e6b419b73d8d98baf1ec46ac5fe2c46056f58af",
+    "section": "2.3 printed page4 and Table1 printed page6; cached previously extracted source text inspected",
+    "equation": "alpha=2*sigmoid(Wgate*x_normalized[:12]); add per-token/per-head alpha*value_embedding",
+    "optimizer": "Table1 gates/XSA Adam peakLR0.0019,betas(0.9,0.99),WD0; upstream auxiliary cadence is paired, local selected parent cadence retained.",
+    "upstream_difference": "PinnedPR360 instead reads six normalized residual channels concatenated with six value-embedding channels, and final layer combines MUDD/value gates. Those bundle dependencies are excluded; this proposal follows the paper residual-only12-channel equation."
+  },
+  "mechanism": "At existing value-embedding sites only, multiply the token embedding contribution by a per-token/per-head 2*sigmoid gate from the first12 channels of normalized attention input, before the unchanged learned two-scalar value mixture. Keep value embedding tables, projections, scalar lambdas and layer placement.",
+  "intended_differences": [
+    "Zero-initialized bias-free Wgate[H,12] at each existing VE site; initial gate exactly1 preserves parent outputs/gradients for shared parameters and RNG. Local canonical model VALUE_EMBEDS=1 has sites0/8, so2*8*12=192new parameters. Verify selected parent config before registration.",
+    "Existing mixture remains lambda0*projectedV+lambda1*(gate*VE), rather than replacing it with the full upstream unscaledV+gate*VE recipe. No additional value sites, tables, widths, attention gates or MUDD interactions.",
+    "Use a small compiled torch gate/multiply island before the existing fused QKV/VE kernel. Preserve its QKV/FP8/PM and VE backward contracts; autograd propagates existing dve into gate and original VE. CPU evaluator applies the same logical function once. No new NKI kernel proposed.",
+    "Gate projection/reduction inFP32, output cast to original VE dtype before unchanged fused mixture; declare numerical policy and measured costs. New dedicated Adam LR0.0019/betas(0.9,0.99)/eps1e-10/WD0 follows selected parent update cadence, without changing old groups."
+  ],
+  "prediction": "Strictly lower publicBPB and CORE no lower than matched parent at1800s. Both required; tradeoffs inconclusive.",
+  "falsifier": "Either quality direction fails, gate/VE gradient path or checkpoint/causality tests fail, instability or compilation/deadline constraints fail.",
+  "cost": {
+    "tier_seconds": 1800,
+    "parameter_estimate": 192,
+    "gate_output_fp32_bytes_per_site_rank": 524288,
+    "estimate_basis": "B16*T1024*H8*4; two existing sites. Additional FP32 VE multiply intermediates and activation lifetimes/peakmemory remain unmeasured.",
+    "startup": "Actual gate and gradient shapes execute within first5real optimizer boundaries, all compile/check work within selected tier; no hidden updates. Keep selected parent reserve and data semantics."
+  },
+  "horizon_policy": "Gate width12,placement,zero initialization and peakLR fixed at1800/14400. Inherit selected parent warmup/cooldown/EMA/globalnorm/finalization schedule mapping explicitly before launch.",
+  "pending_before_launch": [
+    "Finish10XSArepair and bothscorers/checksumUIhandoff/declaredparentselection",
+    "Canonical11numericcriteria/sourcehashes/checks/staging",
+    "Full6500mount/inventory/nooverlap/deadlinereserve beforefresh1800s"
+  ],
+  "limitations": "CPU checks passed; Neuron fused VE backward integration, device gradients/rank hashes, peak memory, speed and quality remain unmeasured.",
+  "helper_sha256": {
+    "render_candidate.py": "0f5bb3a24082ae8882fc705decc1483c8f375b820fd182ae80b647affea0de2e",
+    "check_draft.py": "3d3136db0723d39971db510c780ea6e3e2566846a4112962d7558f7541616896"
+  },
+  "checks": "local-checks.json"
+}

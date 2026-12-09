@@ -1,0 +1,36 @@
+{
+  "run_id": "79-hostmem-4gram-77b",
+  "submission_id": "sub-e059d68a",
+  "status": "SCORED",
+  "observed_at": "2026-10-18T16:21:18.502173+00:00",
+  "source_url": "https://d3n62br6wsx257.cloudfront.net/",
+  "source_surface": "Authenticated My Submissions and rendered submission detail card, read through browser accessibility tree",
+  "raw_detail_text": "Scored successfully. val_bpb=0.7268816883523364 core=0.281762013864499",
+  "val_bpb": 0.7268816883523364,
+  "core": 0.281762013864499,
+  "mapping_evidence": "runs/79-hostmem-4gram-77b/artifacts/official-submission-20261017-01.json",
+  "mapping_provenance": "Authenticated in-app browser submission confirmation and exact prepared upload hashes",
+  "submitted_source_sha256": "418e0884dc96ad6620296ab9ee2da0d19e149ada65e85480bdc3b608a32da15c",
+  "leaderboard_evidence": "runs/75-hostmem-4gram/artifacts/leaderboard-20261018-01.json",
+  "leaderboard_updated_at": "2026-10-18T15:32:16.454822+00:00",
+  "official_composite": null,
+  "estimated_composite": 0.42598910846156823,
+  "composite_fit": {
+    "val_bpb": 1.5671976018667213,
+    "core": -2.2587638459288675,
+    "intercept": -0.07674428029180816,
+    "max_residual": 4.413136522884997e-15,
+    "entries": 10
+  },
+  "composite_scope": "Only the public team-best composite is directly published. Other composites are descriptive estimates on this single snapshot scale; normalization constants are not organizer-published.",
+  "delta_from_original_run62": {
+    "val_bpb": -0.004704220346337995,
+    "core": -0.008111370917271155
+  },
+  "delta_from_run75": {
+    "val_bpb": -0.001963941568619676,
+    "core": -0.020817918015600234
+  },
+  "assessment": "Lower BPB but lower CORE than run75; worse fitted composite. Fresh hash multipliers and finalization reserve also differ, so this does not isolate table size.",
+  "scope": "Official execution only. No new local device training or scoring; local budget slots and parent selection unchanged. Portal exposes no checkpoint download, training log, update count or scorer runtime in this detail card; no local checkpoint handoff claimed."
+}

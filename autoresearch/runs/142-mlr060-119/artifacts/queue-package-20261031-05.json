@@ -1,0 +1,58 @@
+{
+  "run_id": "142-mlr060-119",
+  "source_sha256": "10c6198817d64bb5a6f1874c4d7ef97b628f961e3be99251fdbdbc75bb1ed0f5",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "files": {
+    "train.py": {
+      "bytes": 748277,
+      "sha256": "10c6198817d64bb5a6f1874c4d7ef97b628f961e3be99251fdbdbc75bb1ed0f5"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "label": "20261031-05",
+  "status": "submitted",
+  "prepared_at_utc": "2026-10-31T11:09:13+00:00",
+  "base_package": {
+    "path": "autoresearch/runs/119-autodata-103/artifacts/submission-20261029-05.zip",
+    "train_py_sha256": "3e43ad0925f0e46aec0ce2c3cc71f957c47781c7c848a2f87a935984cc7f0a6f",
+    "submission_id": "sub-38a38700"
+  },
+  "canonical_source_sha256": "14a3cb371aa1de438c7502b126705bc9d9a7e203cb8eae6b0c73465207f55a3d",
+  "source_changes": "sub-38a38700's train.py (the maxcore-04 package) with MATRIX_LR 0.04375 -> 0.02625 (x0.6)",
+  "checks": {
+    "package_checks": {
+      "receipt": "autoresearch/runs/142-mlr060-119/artifacts/local-checks-submission-20261031-05.json",
+      "status": "passed",
+      "names": [
+        "base",
+        "diff",
+        "canonical",
+        "value",
+        "inference",
+        "upload_settings",
+        "prepare"
+      ]
+    }
+  },
+  "evidence": {
+    "blind": true,
+    "configuration_evidence": "sub-38a38700 (official BPB 0.720008, CORE 0.341636)",
+    "variant_evidence": "none on the device"
+  },
+  "limitations": [
+    "Blind: no device attempt of this source exists; it is sub-38a38700's upload (official BPB 0.720008, CORE 0.341636) with one constant changed.",
+    "Evidence for the step: a further step past MATRIX_LR x0.75 (run 129 on maxcore02: BPB -0.0017; run 137 on maxcore-04, sub-50f81947: BPB -0.0015).",
+    "Model, checkpoint and inference are run 103's; run 103's four-hour checkpoint stands in for scorer compatibility, scoring time and stored data, as for sub-38a38700."
+  ],
+  "submission": "Submitted by the collaborator as sub-eaf4b433 (2026-10-31).",
+  "archive": {
+    "path": "autoresearch/runs/142-mlr060-119/artifacts/submission-20261031-05.zip",
+    "bytes": 159345,
+    "sha256": "e8e88d3ea140967aa948f65565c577ca8e5df940f0bd94b13389251da863a4d6"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "run_id": "124-valres-103",
+  "imported_at_utc": "2026-11-01T02:04:22.082878+00:00",
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-vres-01",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-28T20:42:05.231898+00:00"
+      },
+      "source_sha256": "3e680a0a9be7e48cd242d6296e03dd6eec99c62d52bec11859571e1c0867ba8e",
+      "step_boundaries": 2106,
+      "training_started_at_utc": "2026-10-28T19:47:48Z",
+      "training_finished_at_utc": "2026-10-28T20:23:59Z",
+      "results": {
+        "val_bpb": 0.8482584414709301,
+        "core": 0.1600887652456754
+      },
+      "validation": {
+        "both_pinned_scorers_verified": true,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {
+        "hostmem": "8 x 67108864x64 host tables (34359.7M parameters), 0 count heads, 2106 updates",
+        "late_ema": "samples=12 start_fraction=0.9 half_life_fraction=0.02 period=10 blend=0.65",
+        "checkpoint_path": "autoresearch/runs/124-valres-103/out/probe/probe-1800-vres-01/final.pt",
+        "training_seconds": "1711.1",
+        "budget_seconds": "14400",
+        "target_steps": "1000000",
+        "max_train_seconds": "1800",
+        "startup_allowance_est": "389.1",
+        "charged_seconds_est": "1777.8",
+        "over_budget": "False",
+        "total_seconds": "2046.9",
+        "num_steps": "2106",
+        "world_size": "64",
+        "lnc": "2",
+        "seq_len": "1024",
+        "xsa_last_n": "3",
+        "bigram_vocab_dim": "3072x128",
+        "ngram_tables": "2 hashed bigram tables on layers 0-2",
+        "compiled": "False"
+      },
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/124-valres-103/out/probe/probe-1800-vres-01/preflight.log",
+          "local_path": "autoresearch/runs/124-valres-103/out/probe/probe-1800-vres-01/preflight.log",
+          "bytes": 3014,
+          "sha256": "c5a0e2d342aed34f6468357cab12f811034e55c9ae4f3f8c333af95773e0c93f"
+        },
+        {
+          "path": "autoresearch/runs/124-valres-103/out/probe/probe-1800-vres-01/core-provenance.json",
+          "local_path": "autoresearch/runs/124-valres-103/out/probe/probe-1800-vres-01/core-provenance.json",
+          "bytes": 1516,
+          "sha256": "4a8199fd15c9b58a82d9e77939effa9ad9e728bfa7abb682e8de916b39a3d0df"
+        },
+        {
+          "path": "autoresearch/runs/124-valres-103/out/probe/probe-1800-vres-01/train.log",
+          "local_path": "autoresearch/runs/124-valres-103/out/probe/probe-1800-vres-01/train.log",
+          "bytes": 763347,
+          "sha256": "17f170aa4e422382810bf1ad40ad1b5edc6e6f91513472274efe3e957fd09594"
+        },
+        {
+          "path": "autoresearch/runs/124-valres-103/out/probe/probe-1800-vres-01/core.json",
+          "local_path": "autoresearch/runs/124-valres-103/out/probe/probe-1800-vres-01/core.json",
+          "bytes": 2035,
+          "sha256": "a9d04582b63d9d746ad032f37af8435071415d3373a2ede38015964c925e2f5b"
+        },
+        {
+          "path": "autoresearch/runs/124-valres-103/out/probe/probe-1800-vres-01/status.json",
+          "local_path": "autoresearch/runs/124-valres-103/out/probe/probe-1800-vres-01/status.json",
+          "bytes": 101,
+          "sha256": "e99dea807362669bc00c8f63a3bc50597a9ba90933a41c660a2ab729d6260864"
+        },
+        {
+          "path": "autoresearch/runs/124-valres-103/out/probe/probe-1800-vres-01/executed-control.sh",
+          "local_path": "autoresearch/runs/124-valres-103/out/probe/probe-1800-vres-01/executed-control.sh",
+          "bytes": 5138,
+          "sha256": "3c9a5a18aa2154336733ad174bc46abab27827ce9f99ce4912ec5de1026efaaf"
+        },
+        {
+          "path": "autoresearch/runs/124-valres-103/out/probe/probe-1800-vres-01/core-status.json",
+          "local_path": "autoresearch/runs/124-valres-103/out/probe/probe-1800-vres-01/core-status.json",
+          "bytes": 101,
+          "sha256": "c025d0c21ef463dbf66fd08bfd5720e6110dda8e811e5e7dfa95cca526eaf095"
+        },
+        {
+          "path": "autoresearch/runs/124-valres-103/out/probe/probe-1800-vres-01/eval-public.log",
+          "local_path": "autoresearch/runs/124-valres-103/out/probe/probe-1800-vres-01/eval-public.log",
+          "bytes": 2266,
+          "sha256": "ad167b463128802385c7a119bef7cf85499235ca7d2ce22aac33ec3a4a59ca13"
+        },
+        {
+          "path": "autoresearch/runs/124-valres-103/out/probe/probe-1800-vres-01/steps.log",
+          "local_path": "autoresearch/runs/124-valres-103/out/probe/probe-1800-vres-01/steps.log",
+          "bytes": 9420,
+          "sha256": "e726e6355a2533b77c49460e5da008c94a67f8c1821035760979afdafeb33455"
+        }
+      ]
+    }
+  ],
+  "canonical_source_sha256": "3e680a0a9be7e48cd242d6296e03dd6eec99c62d52bec11859571e1c0867ba8e",
+  "selection_rule": "Latest finished complete paired pinned-scorer attempt per budget; incomplete and seed43 attempts are retained without selection.",
+  "execution": "No training or evaluation was launched during this handoff."
+}

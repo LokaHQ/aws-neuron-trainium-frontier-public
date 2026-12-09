@@ -1,0 +1,173 @@
+{
+  "source_sha256": "c350700bddc2b7e17abbf9264acebe333a8a596fd2b9e2b52d6f9711601f4056",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "grad_accumulation": 1,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": 55000,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "Planning extrapolation from measured01 batch16; not a full result"
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "run_id": "05-late-ema",
+  "created_at_utc": "2026-10-10T22:18:40.636405+00:00",
+  "phase": "complete",
+  "control": {
+    "run_id": "01-batch16",
+    "attempt_id": "probe-1800-01",
+    "budget_seconds": 1800
+  },
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "hypothesis": "Tail smoothing of token embedding and output head improves fixed-time final quality without lowering CORE.",
+  "evidence_basis": [
+    "User idea2, pinned PR360 terminal tail EMA for embed/lm_head; simplified two-group adaptation with a wall-time fractional window.",
+    "Draft analytic recurrence, real two-rank CPU gather and averaged checkpoint/inference checks passed; device costs unmeasured."
+  ],
+  "prediction": "BPB strictly below0.8412293637645808 and CORE at least0.17978836367677473 at1800s; finite loss and compliant checkpoint/scorers.",
+  "primary_criterion": {
+    "val_bpb": "strictly lower than matched1800s control",
+    "core": "no decrease relative to matched1800s control",
+    "tolerance": 0.0,
+    "interpretation": "Observed seed42 probe evidence only. Repeat or mark inconclusive if noise/comparability obscures direction; no minimum percentage gain and no raw-metric averaging."
+  },
+  "falsifier": "Either quality criterion fails, finite/stability or scorer gates fail, required data/outputs are missing, or charged budget/size cap is exceeded. A quality tradeoff is inconclusive under unresolved joint normalization, never silently accepted.",
+  "intended_differences": "Only post-update EMA of selected token embedding/output-head row shards and terminal65% EMA blend; averaging starts at90% charged time, half-life2% budget, period10 optimizer updates plus terminal sample. No norm restoration. Reserve15s for finalization/checkpoint versus parent5s, explicitly costing10s of potential optimization time.",
+  "matched_conditions": "01-batch16 full64-rank LNC2/native runtime, seed42 fresh init, all6500 shards, batch16/rank/global1048576/accum1, model and optimizer settings unchanged. All averaging and terminal gather costs charged except first-step exact-copy shape priming under existing startup allowance.",
+  "parity_tolerances": "Learning recipe change; no final trajectory parity claim. Pre-finalization live weights/gradients/optimizer states unaffected by EMA, first-step prime exact on CPU; selected-shard EMA/blend analytic tolerances2e-6. Tiny averaged checkpoint logits exact after round trip; causal/stateless adapter checks. Device gradient/rank hashes and peak memory remain unmeasured.",
+  "cost": {
+    "training_budget_seconds": 1800,
+    "training_startup_cap_seconds": 1800,
+    "training_hang_limit_seconds": 5400,
+    "bpb_timeout_seconds": 1200,
+    "core_scoring_cap_seconds": 3600,
+    "core_compile_cap_seconds": 3600,
+    "total_expected_minutes": "45\u201370 including startup, both scorers and export; conservative launch guard reserves3h before deadline"
+  },
+  "horizon_mapping": {
+    "1800": {
+      "warmup_steps": 20,
+      "cooldown_start_seconds": 900,
+      "cooldown_end_seconds": 1800,
+      "floor": 0.02,
+      "levels": 32,
+      "momentum_warmup_steps": 240,
+      "momentum_tail_updates": 50,
+      "ema_start_seconds": 1620.0,
+      "ema_half_life_seconds": 36.0
+    },
+    "14400": {
+      "warmup_steps": 20,
+      "cooldown_start_seconds": 7200,
+      "cooldown_end_seconds": 14400,
+      "floor": 0.02,
+      "levels": 32,
+      "momentum_warmup_steps": 240,
+      "momentum_tail_updates": 50,
+      "ema_start_seconds": 12960.0,
+      "ema_half_life_seconds": 288.0
+    },
+    "policy": "Keep fractional cooldown and step-based warmup/tails unchanged. Do not scale peak LRs. No four-hour run queued automatically; review this probe first."
+  },
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "device_batch_size": 16,
+      "global_batch_tokens": 1048576,
+      "cooldown_start_seconds": 900,
+      "cooldown_end_seconds": 1800,
+      "training_hang_limit_seconds": 5400,
+      "phase": "complete",
+      "launched_at_utc": "2026-10-10T22:20:31Z",
+      "launch_ssm_command_id": "4ff53444-571c-4839-afb6-93582be5f8a9"
+    }
+  ],
+  "local_handoff": "complete: all55files checksum verified and local UI inspected",
+  "decision_policy": "Probe remains inconclusive/probe/pending. Strict lower BPB and no CORE decline for provisional parent selection. Full fresh14400s and confirmed joint scoring required for KEEP; no automatic full queue.",
+  "execution_support_sha256": {
+    "run_control.sh": "6dc5e09b8f2b234a10327067fe3ec13b764be0aced4bd096c40514971211e8d5",
+    "evaluate_core.sh": "b39e5fff7e1825a333945e2825106c161204aa6fb33de85b9f193a4cb79353d2",
+    "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+    "late_ema.py": "1678ee40e37da949a3c164e4b2fb80ce3c1fbef7fd510e6983baa6a2cabcfb33",
+    "render_candidate.py": "94dd2b91bb7d0db2dc77f2398c4f7eb82ab5b15da1cb514baa2c42da49633a32",
+    "check_draft.py": "cf9dc8af36dd2e201dcee08abb7437bf460d2541173cbed3db22d189b2b060b0",
+    "check_collective.py": "983c35b897bdd162958eb27a699b238801ce068d69b32525df4f18ffaa99c976",
+    "check_render.py": "98e798f5c0b9cdcd8522fa9627a8b1c814036e99fd7d0395043476d4d488b045",
+    "check_candidate.py": "38b3991db9852fe1b7ca52f84f2969d5f1dc7ad64a4995ae8094cd017a053ddb"
+  },
+  "campaign_deadline_utc": "2026-10-11T15:00:00Z",
+  "averaging": {
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "start_fraction": 0.9,
+    "half_life_fraction": 0.02,
+    "period_updates": 10,
+    "blend": 0.65,
+    "norm_restoration": false,
+    "ema_buffer_bytes_per_rank_est": 4194304,
+    "checkpoint_finalization_reserve_seconds": 15,
+    "extra_reserve_vs_parent_seconds": 10,
+    "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update."
+  },
+  "local_checks": "artifacts/local-checks.json",
+  "provisional_result": {
+    "criterion": "failed",
+    "selected_parent": "01-batch16",
+    "comparison": "artifacts/probe-1800-01-comparison.json",
+    "decision": "pending",
+    "full_validation_required": true
+  },
+  "ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-10T23:03:18.750715+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "30-minute BPB/CORE and parent deltas",
+      "All three budget slots",
+      "Rendered report and loaded training figure (1458px)",
+      "Source and evidence links"
+    ]
+  }
+}

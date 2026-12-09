@@ -1,0 +1,137 @@
+{
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": null,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "42 plus 40's host-memory pipeline (cost measured by an unscored capture first); the fractional time schedule needs no update estimate."
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "global_batch_tokens": 1048576,
+  "averaging": {
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "start_fraction": 0.9,
+    "half_life_fraction": 0.02,
+    "period_updates": 10,
+    "blend": 0.65,
+    "norm_restoration": true,
+    "ema_buffer_bytes_per_rank_est": 4194304,
+    "checkpoint_finalization_reserve_seconds": 15,
+    "extra_reserve_vs_parent_seconds": 0,
+    "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+    "extra_reserve_vs_retained01_seconds": 10
+  },
+  "norm_restoration": {
+    "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "terminal_all_reduce_payload_bytes": 16,
+    "zero_current_norm": "leave unchanged",
+    "norm_ratio_dtype": "float32",
+    "whole_matrix_not_per_shard": true,
+    "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+    "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+  },
+  "horizon_mapping": {
+    "probe_seconds": 1800,
+    "full_seconds": 14400,
+    "depth": "unchanged across horizons"
+  },
+  "latest_launch_utc": "2026-10-16T06:00:00Z",
+  "instance_end": "Capacity block ends 2026-10-16T11:30Z; export required artifacts before 11:00Z",
+  "device_sharing": "Launch only with no train/eval/CORE process or frontier-* tmux session active, after a CLAIM line in /tmp/frontier-collaborator-coordination.txt",
+  "device_batch_size": 16,
+  "grad_accumulation": 1,
+  "run_id": "63-edu-filter",
+  "created_at_utc": "2026-10-16T07:12:32.581826+00:00",
+  "phase": "predeclared",
+  "source_sha256": "b705b8de5681310d63942383291ccf79f4cba31d3ef29abd16ce12a5c36de000",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "execution_support_sha256": {
+    "run_control.sh": "d7c68c6080d1b7d0b89540847e8712c53d5d583c542d5e617f990f71f074ac6c",
+    "evaluate_core.sh": "717801ee8f5dc691963b1d6241abf47769e18585c56d86332604b6a22be80057",
+    "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+    "check_candidate.py": "5bcdb1f3342ac9ef7532bb01d0613da205d5909d3d62a4e7b30e1c7a26552076"
+  },
+  "control": {
+    "run_id": "62-data-select",
+    "source_sha256": "a69fcc0056f05a6b590b6655ccf282d7648fc2cccbd498dca091806e19808dd1",
+    "official_submission": "sub-c60f7a1e"
+  },
+  "also_compare": [
+    "46-hostmem-rows67m",
+    "59-hostmem-ema05"
+  ],
+  "idea": "Replace 62's length-based selection with a content-based one: Gopher-style junk rules plus an educational-minus-commercial keyword score, no length cut and no repeats.",
+  "hypothesis": "Shifting the mix toward explanatory text raises CORE, while keeping short documents as a class preserves official BPB better than 62.",
+  "purpose": "Code-only official submission candidate (the collaborator, 2026-10-16); the device is held by 62 full-14400-03 until the instance ends.",
+  "primary_criterion": {
+    "basis": "Official result versus 62 (sub-c60f7a1e) and 46 (sub-22ee431d): lower composite. Reported, decided by the collaborator.",
+    "early_loss_update20_max": 7.5,
+    "requires_both_scorers": true
+  },
+  "parent_provenance": {
+    "selected_parent": "43-width1536-hostmem",
+    "parent_attempt_id": "probe-1800-01",
+    "parent_source_sha256": "79bd616e7aaf035cacf6a23b85635c4fd7d0efae71a717a935397df59ee21a8f",
+    "parent_inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+    "parent_handoff": "44 failed its own criterion; used as the exact source for a single declared change, not as a selected parent",
+    "source_lineage": "44 source plus 6 replacements in support/check_candidate.py CHANGES (constants, HostEmbedding, host-side lookup, loader comment, reserve)",
+    "selectable_as_parent": "Only by explicit decision."
+  },
+  "model_scale": {
+    "backbone_parameters": 800589362,
+    "host_memory_parameters": 34359738368,
+    "total_parameters": 35160327730,
+    "host_state_bytes_estimate": 344000000000.0
+  },
+  "costs": {
+    "host_ram": "~344 GB /dev/shm (275 GB masters+moments, 69 GB bf16 copy) plus 69 GB rank-0 checkpoint copy",
+    "checkpoint": "~72 GB bf16 tables + backbone; written inside the charged finalization reserve",
+    "budget_note": "finalization reserve 15 + 75 s keeps the 1800 s schedule horizon"
+  },
+  "attempts": [],
+  "unique_parameters": 35160327730,
+  "latest_launch_note": "No local run: no device time remains before the instance ends.",
+  "intended_differences": "Only the selection block of 62's train.py: _select_junk, _select_score and _select_documents (returns no repeats). Loader, model, optimizer, schedule and launch are 62's."
+}

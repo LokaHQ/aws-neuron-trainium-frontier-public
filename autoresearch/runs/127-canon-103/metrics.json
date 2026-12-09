@@ -1,0 +1,35 @@
+{
+  "generated_from": "runs.jsonl",
+  "run_id": "127-canon-103",
+  "budget_results": {
+    "600": null,
+    "1800": {
+      "attempt_id": "probe-1800-canon-01",
+      "schedule_kind": "standalone",
+      "results": {
+        "val_bpb": {
+          "value": 0.8060468486621113,
+          "unit": "bits/byte",
+          "stage": "probe",
+          "evaluator": "prepare.py eval-public",
+          "budget_seconds": 1800
+        },
+        "core": {
+          "value": 0.1959328224257278,
+          "unit": "score",
+          "stage": "probe",
+          "evaluator": "pinned CORE22; 90a7c19e28ee7a52",
+          "budget_seconds": 1800
+        }
+      },
+      "evidence": [
+        "runs/127-canon-103/artifacts/import-analysis-20261029-01.json"
+      ]
+    },
+    "14400": null
+  },
+  "results": {
+    "val_bpb": null,
+    "core": null
+  }
+}

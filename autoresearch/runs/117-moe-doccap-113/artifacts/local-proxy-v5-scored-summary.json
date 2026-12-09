@@ -1,0 +1,47 @@
+{
+  "training_seconds": 1956.334394040001,
+  "preparation_seconds": 3.563517275997583,
+  "experiment_seconds_including_preparation_and_checkpoint": 1960.033432469998,
+  "data_seconds": 3.26923626500502,
+  "tokens": 128000000,
+  "steps": 15625,
+  "final_training_loss": 4.404514312744141,
+  "final_optimization_loss": 4.339374542236328,
+  "stream": {
+    "documents": 227545,
+    "source_tokens": 128000256,
+    "duplicate_documents_skipped": 12,
+    "epochs": 1,
+    "already_selected_document_proposals_skipped": 4463,
+    "unique_shards": 3001,
+    "uniform_tokens": 64000243,
+    "quality_tokens": 64000013,
+    "curated_giant_documents_capped": 0,
+    "ngram_v2": false,
+    "curriculum_stage": 0,
+    "current_uniform_quality_targets": [
+      0.5,
+      0.5
+    ],
+    "maximum_source_tokens_per_document": 2048,
+    "exposure_capped_uniform_documents": 3499,
+    "exposure_capped_quality_documents": 2386,
+    "source_rule": "short documents unchanged; long documents two disjoint1023-token spans plus original fixed BOS"
+  },
+  "checkpoint_sha256": "254262f7afd0b4caf6004bcc1d1a3b7cc72e62f89aa121d0bebe2cd36a0cd5cd",
+  "checkpoint_bytes": 123216429,
+  "peak_gpu_allocated_bytes": 7034975744,
+  "pinned_bpb": 1.3050651589763718,
+  "full_core": null,
+  "core_omitted_by_user": true,
+  "heldout": {
+    "development": {
+      "loss_nats": 4.257474741898477,
+      "tokens": 1048576
+    },
+    "confirmation": {
+      "loss_nats": 4.2538956589996815,
+      "tokens": 1048576
+    }
+  }
+}

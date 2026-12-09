@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-15T17:44:08.451Z",
+  "ExecutionElapsedTime": "PT0.907S",
+  "ExecutionEndDateTime": "2026-10-15T17:44:08.451Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "status {\n  \"phase\": \"training\",\n  \"exit_code\": 1,\n  \"finished_at_utc\": \"2026-10-15T17:41:42.032005+00:00\"\n}\n\nactive_jobs_count 0\nmemory_failures 2026-Oct-15 17:41:15.771871 102680:102680 ERROR  TDRV:log_dev_mem                             Failed to allocate 128.000MB (alignment: none, usage: profiler buffers) on ND 0:NC 5\nruntime_profile_env NEURON_RT_INSPECT_ON_FAIL is enabled.  Will only capture device profiles.\nNEURON_RT_INSPECT_PRECACHE_ENABLE\nNEURON_RT_PROFILE_BUF_\nNEURON_RT_INSPECT_ENABLE\nNEURON_RT_INSPECT_ON_FAIL\nNEURON_RT_INSPECT_OUTPUT_DIR\nNEURON_RT_INSPECT_HOST_MEMORY\nNEURON_RT_INSPECT_CPU_UTIL\nnative_ingest time=\"2026-10-15T17:41:25Z\" level=error msg=\"Error processing device profiles: unable to get NEFFs by UID\"\ntime=\"2026-10-15T17:41:25Z\" level=error msg=\"Processing completed with errors:\"\ntime=\"2026-10-15T17:41:25Z\" level=error msg=\"  error: unable to get NEFFs by UID\"\ntime=\"2026-10-15T17:41:25Z\" level=error msg=\"  profile: name= type=device status=fail\"\ntime=\"2026-10-15T17:41:25Z\" level=error msg=\"  profile: name= type=system status=success\"\nneuron-explorer exited with an error.neuron-explorer release-2.31-7-gf88ee07 built on 2026-06-28T01:10:53Z (commit f88ee07d)\n\nunable to get NEFFs by UID\n\n",
+  "StandardErrorContent": ""
+}

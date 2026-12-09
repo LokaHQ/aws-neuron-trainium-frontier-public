@@ -1,0 +1,107 @@
+{
+  "run": "155-native-rank-154",
+  "created_at": "2026-11-04T15:31:45.287191+00:00",
+  "authority": "the user requested creation on the server; preparation/CPU checks only. No launch, queue, full run, push or submission authorized.",
+  "base": {
+    "run": "154-stack-153",
+    "selected_package": "submission-f5s-20261104-01",
+    "source_sha256": "c4b3b11c804d9e448449fa8c473efc7e688b5adfde1209c7ff2991e320c01fbb",
+    "measured_quality_reference": {
+      "run": "153-qapack-152",
+      "attempt": "full-14400-f5-20261103-01-01",
+      "val_bpb": 0.6962517893345644,
+      "core": 0.3617537294587642
+    },
+    "limitation": "Exact four-hour F5S local quality is unmeasured."
+  },
+  "source_sha256": "185c712a8ec819f2fc60bff34e79be0d67c22fce8c0a31381810dd9b26e819e6",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "hypothesis": "Explicit correct-versus-incorrect full-continuation margins plus normalized correct-answer loss can improve broad choice discrimination beyond positive-only replay while the LM anchor preserves BPB.",
+  "topology": {
+    "hardware": "trn2.48xlarge",
+    "ranks": 64,
+    "lnc": 2,
+    "device_batch": 16,
+    "sequence_length": 1024,
+    "global_batch_tokens": 1048576,
+    "seed": 42,
+    "depth": 22,
+    "width": 1536,
+    "heads": 12,
+    "training_dtype": "bfloat16",
+    "inference_dtype": "float32"
+  },
+  "objective": {
+    "paired": "0.6*LM+0.2*mean_correct_CE+0.2*0.5*mean(relu(0.10+correct_mean_CE-incorrect_mean_CE))",
+    "unpaired": "LM",
+    "cadence": "every other update",
+    "peak_mean_coefficients": {
+      "lm": 0.8,
+      "answer": 0.1,
+      "ranking": 0.1
+    },
+    "normalization": "Global valid LM positions and valid pairs; DDP gradients are averaged; inactive hinges stay in denominator."
+  },
+  "full_schedule": {
+    "budget_seconds": 14400,
+    "start": 0.6,
+    "peak": 0.65,
+    "hold_to": 0.9,
+    "end": "actual host-freeze fraction, capped at planned stop minus0.02",
+    "end_margin_seconds": 400,
+    "require_ema_samples": true
+  },
+  "probe_schedule": {
+    "budget_seconds": 1800,
+    "start": 0.1,
+    "peak": 0.15,
+    "hold_to": 0.25,
+    "end": "actual host-freeze fraction, capped at planned stop minus0.02",
+    "purpose": "Signed-path, native parity, stability, HBM, serialization and both scorer checks; not a four-hour quality forecast."
+  },
+  "source_gate": {
+    "allowed_shards": "00000-06499",
+    "training_shards": 6500,
+    "native_options": "All original3-5 options and native key, before legacy reduction; QAMC excluded.",
+    "global_unique_full_minimum": 90000,
+    "global_unique_probe_minimum": 512,
+    "max_presentations_per_question": 2,
+    "ownership": "Globally deduplicated; one rank per question; conflicting keys excluded.",
+    "minimum_valid_ranks_for_auxiliary_round": "at least half the ranks",
+    "minimum_paired_updates": {
+      "1800": 32,
+      "14400": 1000
+    }
+  },
+  "engineering_gate": {
+    "native_ce": "All-ones and signed bitwise parity against inherited CE on all64 ranks, inside update0.",
+    "numerical_bounds": "All inherited checks unchanged; no live-weight EMA fallback.",
+    "steady_state_slowdown_max_fraction": 0.05,
+    "extra_peak_hbm_max_gib": 0.5,
+    "absolute_reserved_hbm_max_gib": 21.98,
+    "comparison": "Matched native control required to establish incremental overhead; CPU/simulator checks do not establish it."
+  },
+  "decision": {
+    "promotion": "Both pinned full scores, complete timing/export evidence and checksum/UI handoff; joint score must improve the selected incumbent.",
+    "campaign_target": "Composite <=0.02599862199626698 on the saved Nov4 board normalization; re-evaluate current board.",
+    "counterfactual": "At unchanged F5 BPB, CORE>=0.388284629; +0.032 raw accuracy across11 choice/schema tasks adds0.026979 CORE if other scores hold. Not a prediction.",
+    "probe": "Implementation/stability evidence only. Full launch and submission require separate user orders."
+  },
+  "compliance": {
+    "parameters": "No new parameters/buffers; inherited random/constant initialization and whole-model-output gradients only.",
+    "loss": "Signed full-vocabulary output-loss gradients reach backbone, head and learned host rows; no separate predictor.",
+    "training_text": "Original source questions/options/keys with fixed labels. No authored questions, computed answers, external teacher or CORE content.",
+    "timing": "Pool/tokenization/global dedup built during timed training. First-update parity is inside startup accounting.",
+    "scratch": "Question records, hashes, ownership, masks and presentation counts are never exported in final.pt.",
+    "stored_data": "No new saved tensors; inherited1GiB allowance still checked by trainer and checkpoint checks.",
+    "ngram": "Original corpus counter unchanged; fitting excludes the two candidate rows.",
+    "inference": "Unchanged source, FP32, full vocabulary, causal/stateless/batch-independent; no ranking metadata."
+  },
+  "unmeasured": [
+    "Native compile/parity",
+    "Actual all-rank eligible bank",
+    "Device memory and throughput",
+    "Exact checkpoint/export timing",
+    "Both scores"
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": null,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "Same 16-block model and step time as 26 (~0.31 s); the fractional time schedule needs no update estimate."
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "global_batch_tokens": 1048576,
+  "averaging": {
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "start_fraction": 0.9,
+    "half_life_fraction": 0.02,
+    "period_updates": 10,
+    "blend": 0.65,
+    "norm_restoration": true,
+    "ema_buffer_bytes_per_rank_est": 4194304,
+    "checkpoint_finalization_reserve_seconds": 15,
+    "extra_reserve_vs_parent_seconds": 0,
+    "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+    "extra_reserve_vs_retained01_seconds": 10
+  },
+  "norm_restoration": {
+    "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "terminal_all_reduce_payload_bytes": 16,
+    "zero_current_norm": "leave unchanged",
+    "norm_ratio_dtype": "float32",
+    "whole_matrix_not_per_shard": true,
+    "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+    "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+  },
+  "horizon_mapping": {
+    "probe_seconds": 1800,
+    "full_seconds": 14400,
+    "depth": "unchanged across horizons"
+  },
+  "latest_launch_utc": "2026-10-16T06:00:00Z",
+  "instance_end": "Capacity block ends 2026-10-16T11:30Z; export required artifacts before 11:00Z",
+  "device_sharing": "Launch only with no train/eval/CORE process or frontier-* tmux session active, after a CLAIM line in /tmp/frontier-collaborator-coordination.txt",
+  "device_batch_size": 16,
+  "grad_accumulation": 1,
+  "run_id": "29-depth16-lr075",
+  "created_at_utc": "2026-10-12T10:02:45.920257+00:00",
+  "phase": "failed",
+  "source_sha256": "124ae2e4c7295b99baecf98acbf3b1ec381110b1bcdbf0c5d856f7026a936e99",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "execution_support_sha256": {
+    "run_control.sh": "399acbc14ab9291622d06cfe3f525ae9535579986c78d4517c1527448392ad75",
+    "evaluate_core.sh": "41235e7bd0f55a25bd7de98492b3572ccbb4c8bddd6dc4eddda93d4d94df57ed",
+    "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+    "check_candidate.py": "9c105e63c2c0d88bdf68fb15974e14b495c053d1f1e3a7f438881f884eee4db5"
+  },
+  "control": {
+    "run_id": "26-depth16-fast",
+    "attempt_id": "probe-1800-02",
+    "budget_seconds": 1800,
+    "source_sha256": "d77676d12583ce30b09646b390cfcb3c74befc09ec56893eae21ef661aeaee56",
+    "recorded": {
+      "val_bpb": 0.8247634001232053,
+      "core": 0.1997826136213371,
+      "optimizer_updates": 5727
+    }
+  },
+  "idea": {
+    "title": "16 blocks with a lower matrix learning rate",
+    "source": "MATRIX_LR tuned at 9 blocks; never retuned at depth"
+  },
+  "hypothesis": "Scaling MATRIX_LR by 0.75 lowers the 1800 s loss of the 16-block fast model; throughput is unchanged.",
+  "purpose": "Evidence for the 4-hour configuration; like 26/27 not selectable as a parent without an explicit user decision.",
+  "primary_criterion": {
+    "val_bpb_strict_upper_bound": 0.8247634001232053,
+    "core_inclusive_lower_bound": 0.1947826136213371,
+    "requires_both_scorers": true,
+    "basis": "BPB strictly below 26's; CORE with the 0.005 allowance used by 17-24 and 27 (1800 s CORE SD ~0.004). Declared before launch.",
+    "interpretation": "Observed seed-42 probe evidence only; probe success stays provisional and KEEP needs fresh 14400 s validation."
+  },
+  "falsifier": "BPB at or above 26's, CORE below 26 minus 0.005, or any compile/corpus/evaluator/checkpoint/handoff failure.",
+  "parent_provenance": {
+    "selected_parent": "23-proj-fused",
+    "parent_attempt_id": "probe-600-01",
+    "parent_source_sha256": "8982db426ad340f9b3e07562befb057d00edaba8a44642586a6ae02ee7766f14",
+    "parent_inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+    "source_lineage": "26's source (23 + DEPTH 16 + fp32 Muon gradients) with MATRIX_LR x0.75",
+    "selectable_as_parent": "Only by explicit user decision."
+  },
+  "intended_differences": [
+    "MATRIX_LR 0.04375 -> 0.0328125 (x0.75) in 26-depth16-fast source; nothing else"
+  ],
+  "numerical_changes": "Anvil (Muon) step size x0.75; AdamW tables, head and scalars unchanged.",
+  "model_scale": {
+    "depth": 16,
+    "parameters": 268436516
+  },
+  "costs": {
+    "device_time_estimate_minutes": 50,
+    "checkpoint_bytes_cpu_check": 1073764596
+  },
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "phase": "failed",
+      "budget_seconds": 1800,
+      "source_sha256": "124ae2e4c7295b99baecf98acbf3b1ec381110b1bcdbf0c5d856f7026a936e99",
+      "execution_support_sha256": {
+        "run_control.sh": "399acbc14ab9291622d06cfe3f525ae9535579986c78d4517c1527448392ad75",
+        "evaluate_core.sh": "41235e7bd0f55a25bd7de98492b3572ccbb4c8bddd6dc4eddda93d4d94df57ed",
+        "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+        "check_candidate.py": "9c105e63c2c0d88bdf68fb15974e14b495c053d1f1e3a7f438881f884eee4db5"
+      },
+      "stopped": "trainer NaN guard after update 303 (2026-10-12T11:13:45Z), no checkpoint",
+      "evidence": [
+        "artifacts/probe-1800-01-status.json",
+        "artifacts/probe-1800-01-transfer.json"
+      ]
+    }
+  ],
+  "unique_parameters": 268436516,
+  "local_checks": "artifacts/local-checks.json"
+}

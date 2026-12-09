@@ -1,0 +1,133 @@
+{
+ "attempt": "full-14400-01",
+ "stage": "full",
+ "budget_seconds": 14400,
+ "run_id": "46-hostmem-rows67m",
+ "val_bpb": 0.731434377664984,
+ "core": 0.2875551232767472,
+ "core_eval_seconds": 433.2607302409597,
+ "public_bpb_eval_seconds": 162.63017109397333,
+ "optimizer_updates": 18639,
+ "tokens_million": 19544.4,
+ "training_seconds": 14311.5,
+ "charged_seconds_est": 14377.6,
+ "over_budget": false,
+ "median_update_seconds": 0.76,
+ "checkpoint_bytes": 71921860960,
+ "checkpoint_sha256": "121a11ad1b0fc024e78fa57dc908db0744428c429bafac69273757c8e6112ecf",
+ "parameters": {
+  "backbone": 800589362,
+  "host_tables": 34359738368,
+  "total": 35160327730
+ },
+ "source_sha256": "379e5ac66f5c4b5b385e7a5a39f23358ea03c77ab6e11699d781c6967e2b2b81",
+ "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+ "launched_at_utc": "2026-10-14T12:39Z",
+ "finished_at_utc": "2026-10-14T16:57:29Z",
+ "launch_method": "tmux frontier-46-full via /home/ubuntu/launch46.sh after a 2-minute CLAIM window: bash autoresearch/runs/46-hostmem-rows67m/support/run_control.sh 14400 (explicit user order 2026-10-14)",
+ "vs_48_full": {
+  "bpb": -0.013736,
+  "core": 0.032275,
+  "updates": -18254,
+  "core_robust_18_tasks": [
+   0.3396,
+   0.3027
+  ]
+ },
+ "vs_31_full": {
+  "bpb": -0.047029,
+  "core": 0.037382,
+  "updates": -25288,
+  "core_robust_18_tasks": [
+   0.3396,
+   0.2901
+  ]
+ },
+ "composite_proxy": {
+  "46": 0.2345,
+  "48": 0.4399,
+  "31": 0.5584,
+  "note": "2.76207341 BPB - 5.18899072 CORE - 0.29366085 (snapshot 2026-10-13, stale; the 2026-10-14 refit differs); lower is better; local scores, not official"
+ },
+ "core_task_movers_vs_48": {
+  "largest_gains": [
+   [
+    "winograd",
+    0.1392
+   ],
+   [
+    "squad",
+    0.0922
+   ],
+   [
+    "boolq",
+    0.0909
+   ],
+   [
+    "hellaswag",
+    0.0652
+   ]
+  ],
+  "largest_losses": [
+   [
+    "agi_eval_lsat_ar",
+    -0.0326
+   ],
+   [
+    "bigbench_dyck_languages",
+    -0.027
+   ],
+   [
+    "bigbench_operators",
+    -0.019
+   ],
+   [
+    "bigbench_language_identification",
+    -0.0068
+   ]
+  ]
+ },
+ "core_task_movers_vs_31": {
+  "largest_gains": [
+   [
+    "boolq",
+    0.0982
+   ],
+   [
+    "bigbench_qa_wikidata",
+    0.0945
+   ],
+   [
+    "hellaswag",
+    0.0929
+   ],
+   [
+    "winograd",
+    0.0879
+   ]
+  ],
+  "largest_losses": [
+   [
+    "commonsense_qa",
+    -0.1372
+   ],
+   [
+    "bigbench_dyck_languages",
+    -0.018
+   ],
+   [
+    "bigbench_operators",
+    -0.0143
+   ],
+   [
+    "agi_eval_lsat_ar",
+    -0.0109
+   ]
+  ]
+ },
+ "official_estimate_from_31_offsets": {
+  "bpb": 0.7303,
+  "core": 0.2861,
+  "basis": "offsets of run 31 (official - local); an estimate, not a measurement"
+ }
+}

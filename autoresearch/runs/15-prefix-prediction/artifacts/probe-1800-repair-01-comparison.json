@@ -1,0 +1,90 @@
+{
+  "candidate": "15-prefix-prediction/probe-1800-repair-01",
+  "control": "06-norm-restore/probe-1800-repair-01",
+  "quality": {
+    "val_bpb": {
+      "parent": 0.8412059308205347,
+      "candidate": 0.8955390194446001,
+      "delta": 0.054333088624065384
+    },
+    "core": {
+      "parent": 0.18274235237076927,
+      "candidate": 0.17814465419429323,
+      "delta": -0.004597698176476039
+    }
+  },
+  "criterion_passed": false,
+  "selected_provisional_parent": "06-norm-restore",
+  "decision": "pending",
+  "full_validation_required": true,
+  "charged_tokens_per_second_parent": 4055535.7059614523,
+  "charged_tokens_per_second_candidate": 3903959.8386373823,
+  "throughput_relative_change": -0.03737505432420696,
+  "optimizer_updates": 6650,
+  "global_tokens_including_startup": 6973030400,
+  "curve_windows": {
+    "06-norm-restore": [
+      {
+        "update_fraction": [
+          0.25,
+          0.5
+        ],
+        "median_sampled_ema": 2.9617
+      },
+      {
+        "update_fraction": [
+          0.5,
+          0.75
+        ],
+        "median_sampled_ema": 2.8494
+      },
+      {
+        "update_fraction": [
+          0.75,
+          1.0
+        ],
+        "median_sampled_ema": 2.7621
+      }
+    ],
+    "15-prefix-prediction": [
+      {
+        "update_fraction": [
+          0.25,
+          0.5
+        ],
+        "median_sampled_ema": 4.08845
+      },
+      {
+        "update_fraction": [
+          0.5,
+          0.75
+        ],
+        "median_sampled_ema": 3.96725
+      },
+      {
+        "update_fraction": [
+          0.75,
+          1.0
+        ],
+        "median_sampled_ema": 3.8545
+      }
+    ]
+  },
+  "device_fixture_status": "passed",
+  "checkpoint_weights_finite": true,
+  "limitations": [
+    "Single seed42 probe; no full-horizon extrapolation or normalized joint score",
+    "Actualconstant.25 auxiliary objective differs from declared decay; curves include auxiliary CE and are not comparable primary CE. Fixed-budget throughput is not equivalent-work speed evidence",
+    "Rankzero native fixture only; no64rankgradient/hash/peakmemory evidence"
+  ],
+  "schedule_integration_issue": {
+    "status": "noncompliant-with-predeclared-schedule",
+    "actual_weight": 0.25,
+    "intended_weight": ".25firstthird,linear0secondthird,0lastthird",
+    "cause": "synced_progress fraction passed into elapsed_seconds helper; division by budget keeps helper in firstthird",
+    "frozen_source_sha256": "296b57b39da3c45bd8b707fec1f2cdbe9559119a34ae683ce187ceda39cb34df",
+    "proof": "../../../ideas/drafts/prefix-prediction-clock/schedule-checks.json",
+    "interpretation": "Both scores fail; cannot infer declared decaying-objective quality from this constant-weight attempt",
+    "repair": "new19-prefix-prediction-clock against06 after18completehandoff; no frozen18edit/relaunch"
+  }
+}

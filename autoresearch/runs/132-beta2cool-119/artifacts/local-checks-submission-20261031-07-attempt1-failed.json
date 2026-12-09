@@ -1,0 +1,32 @@
+{
+  "status": "failed",
+  "label": "20261031-07",
+  "checked_at_utc": "2026-10-31T11:13:12+00:00",
+  "base_package_sha256": "3e43ad0925f0e46aec0ce2c3cc71f957c47781c7c848a2f87a935984cc7f0a6f",
+  "v16_sha256": "7cd4167dd94cdb215b51918e58c6506267a9e1a8c3029dc0921c2d0e94fd4153",
+  "port_on_v16_sha256": "64e96cdcb560b2e5791c45713cd575ec9175dcb24e7aaf1f73ddbe480b03ae1c",
+  "package_sha256": "d8d381cac1a705e120aa7b27f13182c1c3b5a79417990192fcb2f161938d8c06",
+  "checks": {
+    "base": true,
+    "reads": false,
+    "diff": true,
+    "values": true,
+    "stream": true,
+    "inference": true,
+    "upload_settings": true,
+    "prepare": true
+  },
+  "values": {
+    "_R132_COOL_BETA2": "'0.99'"
+  },
+  "stream": {
+    "batches": 40,
+    "equal": true,
+    "bos_tokens_base": 877,
+    "bos_tokens_package": 877
+  },
+  "frozen_lines": [
+    "_R132_COOL_BETA2 = \"0.99\"   # (132 submission) frozen: predeclared probe value"
+  ],
+  "device_evidence": "none: CPU checks only"
+}

@@ -1,0 +1,40 @@
+{
+ "attempt": "probe-1800-03",
+ "stage": "probe",
+ "budget_seconds": 1800,
+ "run_id": "42-width1536-fast",
+ "purpose": "exact repeat of probe-1800-02 (same source, same command) to measure run-to-run variation",
+ "val_bpb": 0.8159468281538468,
+ "core": 0.1968838944592054,
+ "optimizer_updates": 2418,
+ "charged_seconds_est": 1788.3,
+ "median_update_seconds": 0.73,
+ "vs_probe_1800_02": {
+  "bpb": 0.001323,
+  "core": -0.00677,
+  "updates": -65,
+  "median_update_seconds": [
+   0.71,
+   0.73
+  ]
+ },
+ "training_loss_at_matched_steps": {
+  "logged_points_compared": 246,
+  "first_step": 0,
+  "last_step": 2410,
+  "max_abs_difference": 0.013799999999999812,
+  "first_step_with_a_difference": 1220
+ },
+ "composite_proxy": {
+  "probe-1800-02": 0.8996,
+  "probe-1800-03": 0.9384
+ },
+ "core_robust_18_tasks": {
+  "probe-1800-02": 0.2382,
+  "probe-1800-03": 0.2319
+ },
+ "conclusion": "Training is bitwise identical at matched steps until the time-based cooldown schedules diverge (first differing logged step: 1220); the final scores move because the cooldown starts at a different update count when the step time jitters (0.73 s against 0.71 s): 65 fewer updates (-2.6%) gave BPB +0.0013, CORE -0.0068, composite proxy +0.039.",
+ "source_sha256": "280ede52ae8dd43cf69259a7a5f1354f2dc88e10f7078c24848a3355f6a00080",
+ "checkpoint_bytes": 3202381200,
+ "training_seconds": 1785.9
+}

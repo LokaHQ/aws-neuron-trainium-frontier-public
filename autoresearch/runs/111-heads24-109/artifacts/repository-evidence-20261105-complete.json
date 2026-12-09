@@ -1,0 +1,40 @@
+{
+  "run_id": "111-heads24-109",
+  "files": [
+    {
+      "path": "autoresearch/runs/111-heads24-109/report.md",
+      "bytes": 14273,
+      "sha256": "34150d60cb7bf63c2d5f1581d62fd11239cbebd4294655f5546bf832cd653f4e"
+    },
+    {
+      "path": "autoresearch/runs/111-heads24-109/artifacts/official-submission-20261027-01.json",
+      "bytes": 4717,
+      "sha256": "56313d2fb3735464e4f4edcff03a11fb107f689ec206538ae6776dde20fbc7f2"
+    },
+    {
+      "path": "autoresearch/runs/111-heads24-109/artifacts/experiment-plan.json",
+      "bytes": 11782,
+      "sha256": "412952b41a4e36ae260fb26d86c8cd7d29911326ca258750d20e43436ea33b47"
+    }
+  ],
+  "local_only_profiling_files": [],
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "archive": {
+    "bytes": 11843,
+    "sha256": "b1bc2e3903644e0f613dbc7ea00081a283888510e36813a4c19abb46d4e6ed24"
+  },
+  "parts": [
+    {
+      "name": "repository-evidence-20261105-complete.tar.gz.part-000",
+      "bytes": 11843,
+      "sha256": "b1bc2e3903644e0f613dbc7ea00081a283888510e36813a4c19abb46d4e6ed24"
+    }
+  ],
+  "restore": "Concatenate parts in listed order, verify the concatenated SHA256, extract gzip tar, then verify each file against _repository-manifest.json.",
+  "raw_snapshot": {
+    "path": "autoresearch/runs/111-heads24-109/out/import-20261105-complete/server-snapshot-20261105-complete.tar.gz",
+    "bytes": 13868,
+    "sha256": "1d6ce49ff222a856f64b5e4b1ab25209cf64115c25764e392c17939b2921ffad",
+    "storage": "Local ignored output; complete source snapshot including large historical profiles."
+  }
+}

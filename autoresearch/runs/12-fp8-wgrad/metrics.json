@@ -1,0 +1,72 @@
+{
+  "generated_from": "runs.jsonl",
+  "run_id": "12-fp8-wgrad",
+  "budget_results": {
+    "600": null,
+    "1800": {
+      "attempt_id": "probe-1800-repair-04",
+      "schedule_kind": "standalone",
+      "results": {
+        "val_bpb": {
+          "value": 0.8459980411058925,
+          "unit": "bits/byte",
+          "stage": "probe",
+          "budget_seconds": 1800,
+          "evaluator": "prepare.py@41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f; public_val6542; neuron/b1/s1024/t2097152"
+        },
+        "core": {
+          "value": 0.16946375439469855,
+          "unit": "decimal",
+          "stage": "probe",
+          "budget_seconds": 1800,
+          "evaluator": "core_eval.score:63c9a9825fafeb5b2e5ee82c1722e55fdf907d464dd80e3ed469df0f213def78"
+        },
+        "step_ms": {
+          "value": 310.0,
+          "unit": "ms",
+          "stage": "probe",
+          "budget_seconds": 1800,
+          "evaluator": "baseline train.log median sampled synchronized dt; 0.01s rounding; control readback excluded"
+        },
+        "tokens_per_second": {
+          "value": 3392831.9139399375,
+          "unit": "tok/s",
+          "stage": "probe",
+          "budget_seconds": 1800,
+          "evaluator": "baseline trainer charged-clock estimate: (updates-5)*1048576/training_seconds; rounded seconds"
+        },
+        "loss": {
+          "value": 2.7645,
+          "unit": "nats/token",
+          "stage": "probe",
+          "budget_seconds": 1800,
+          "evaluator": "baseline rank0 bias-corrected EMA; last logged sample at step5770, not final raw loss"
+        },
+        "steps": {
+          "value": 5780,
+          "unit": "updates",
+          "stage": "probe",
+          "budget_seconds": 1800,
+          "evaluator": "prepare.record_step_boundary; consecutive zero-based steps.log"
+        },
+        "total_tokens": {
+          "value": 6060769280,
+          "unit": "tokens",
+          "stage": "probe",
+          "budget_seconds": 1800,
+          "evaluator": "completed optimizer updates * global token batch; includes first five startup updates"
+        }
+      },
+      "evidence": [
+        "runs/12-fp8-wgrad/artifacts/probe-1800-repair-04.json",
+        "runs/12-fp8-wgrad/artifacts/probe-1800-repair-04-analysis.json",
+        "runs/12-fp8-wgrad/artifacts/probe-1800-repair-04-transfer.json"
+      ]
+    },
+    "14400": null
+  },
+  "results": {
+    "val_bpb": null,
+    "core": null
+  }
+}

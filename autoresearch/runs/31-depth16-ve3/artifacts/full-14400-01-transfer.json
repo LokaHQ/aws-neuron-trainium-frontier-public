@@ -1,0 +1,358 @@
+{
+  "run_id": "31-depth16-ve3",
+  "attempt_id": "full-14400-01",
+  "stage": "full",
+  "instance_id": "i-REDACTED",
+  "server_checkout": "/home/ubuntu/aws-neuron-trainium-frontier",
+  "server_commit": "9888fe942415d7ee88a376c1489ed9f279bb17d7",
+  "exported_at_utc": "2026-10-12T19:59:53.009892+00:00",
+  "archive": {
+    "name": "full-14400-01.tar.gz",
+    "bytes": 1251009721,
+    "sha256": "956a5b39a624a62c241d92b2cf3f7b885c1ac61fc3506a7e68de69f80aec9678"
+  },
+  "verified_at_utc": "2026-10-12T20:03:55.978471+00:00",
+  "transport": "Eight loopback HTTP streams through authenticated AWS SSM port-forwarding sessions.",
+  "local_run_path": "autoresearch/runs/31-depth16-ve3",
+  "files": [
+    {
+      "path": "autoresearch/core-bundle.json",
+      "bytes": 828,
+      "sha256": "7db9bb10f0ff53f7da65ecb577b5633a732f2ecea8320460c75973ac4baf849c",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/server-records/autoresearch/core-bundle.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/artifacts/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/server-records/autoresearch/runs/31-depth16-ve3/artifacts/.gitkeep",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/artifacts/experiment-plan.json",
+      "bytes": 6465,
+      "sha256": "b6d5ca6d500eb5112feece56916669dc38f1071b766657ba809d26393bbfbece",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/server-records/autoresearch/runs/31-depth16-ve3/artifacts/experiment-plan.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/artifacts/probe-1800-01-analysis.json",
+      "bytes": 120828,
+      "sha256": "de0c8068c75e533c1458717543dc908e4f90a0be408a207fc873354ff38ed48e",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/server-records/autoresearch/runs/31-depth16-ve3/artifacts/probe-1800-01-analysis.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/artifacts/probe-1800-01-training.png",
+      "bytes": 114748,
+      "sha256": "7e6bcebeafb7df7d826366c93df1fca09421b6c9b534967e4bf8a5ef45196306",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/server-records/autoresearch/runs/31-depth16-ve3/artifacts/probe-1800-01-training.png",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/artifacts/probe-1800-01-transfer.json",
+      "bytes": 16339,
+      "sha256": "6ba4b4848625038457395c9e2455912436f794cc0dc51a5fa5347eaa12024834",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/server-records/autoresearch/runs/31-depth16-ve3/artifacts/probe-1800-01-transfer.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/artifacts/probe-1800-01.json",
+      "bytes": 8942,
+      "sha256": "b0273028fdcc2afe0988e348eca5629443c7013aeb824eea9ce94193440227fa",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/server-records/autoresearch/runs/31-depth16-ve3/artifacts/probe-1800-01.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/server-records/autoresearch/runs/31-depth16-ve3/inference.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/metrics.json",
+      "bytes": 2422,
+      "sha256": "16f2c095db9de996ac8febe3de8e67d8fb76a197a329fb05eaa36363deba0126",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/server-records/autoresearch/runs/31-depth16-ve3/metrics.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/core-driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/core-driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/core-provenance.json",
+      "bytes": 1516,
+      "sha256": "2342b4e674150342016fd2d8dc74def991943582a60ba9f58cdeb2978f784543",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/core-provenance.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/core-status.json",
+      "bytes": 101,
+      "sha256": "e1157f4837bbdad03028627e734a68a53a57e64bfba5928a59253dfa4817d030",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/core-status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/core.json",
+      "bytes": 2026,
+      "sha256": "850b1475006a07a8e823bc4c1047f497d1d6543f72e37e5326189923fe2e1857",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/core.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/core.log",
+      "bytes": 80937,
+      "sha256": "8ea3960992ffff05dffc3b048a41ebd3438602d9a7d925885fbfa6f8de7b5a5d",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/core.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "f44224842c99f930949c86d8745c58c9d318b67987c8578b3fe09e6e3429d6e3",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/eval-public.log",
+      "bytes": 2253,
+      "sha256": "27178072c9de4ae07b84af8ab4149783a10e971df8aa9928095a1d5747d9f41b",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/eval-public.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/executed-control.sh",
+      "bytes": 5303,
+      "sha256": "03abe31085142bb1d8c46a368f1f593a04d81252bc1900e17fa78075feb3525e",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/final.pt",
+      "bytes": 1342201814,
+      "sha256": "0e64c0e1735579466dac277c7e00a33786bb816a67ac08a815df9f6df2e551d4",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/final.pt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/preflight.log",
+      "bytes": 4800,
+      "sha256": "87d8ade5ed9052cb3444fc059d1615272c9fa4e6e986c76357031738f57d780f",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/runtime-deps/tiktoken/__init__.py",
+      "bytes": 346,
+      "sha256": "3feb6a819185a05dc4112d0a826f16c92079eda97dd54b0982fb196ffce06f11",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/runtime-deps/tiktoken/__init__.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/runtime-deps/tiktoken/_educational.py",
+      "bytes": 8229,
+      "sha256": "4d414ea7c43dd568eb4ef18a842344cab86dbdaf365257a75df84fcbdcd2ed54",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/runtime-deps/tiktoken/_educational.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 3442848,
+      "sha256": "5f34748b2afcbb453d39a57ed12a53873f3ba4bfe4737f549456bcbdbcafb3fc",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/runtime-deps/tiktoken/core.py",
+      "bytes": 17601,
+      "sha256": "3c136f06b05992855dc329216dfa1fa5b6718cccd3d79f658262de8f871f45f0",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/runtime-deps/tiktoken/core.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/runtime-deps/tiktoken/load.py",
+      "bytes": 5887,
+      "sha256": "43c3cfb29dc48a74e70e0c85bb01cfd96a3de069a98de8778ccab7f72a2836cc",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/runtime-deps/tiktoken/load.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/runtime-deps/tiktoken/model.py",
+      "bytes": 4061,
+      "sha256": "779ee48b1b24b08bfa5444a77558ef9860518fc2eb485180c14095e7166dc519",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/runtime-deps/tiktoken/model.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/runtime-deps/tiktoken/py.typed",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/runtime-deps/tiktoken/py.typed",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/runtime-deps/tiktoken/registry.py",
+      "bytes": 3256,
+      "sha256": "edf92d65b27529c9bcb15c968047c8cbe6717d4bdc5eea4b50d5ca3df486c105",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/runtime-deps/tiktoken/registry.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "bytes": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "bytes": 6669,
+      "sha256": "d7f56e95481c32409b7159ed5e12b15176b82d36b680d17bd66c1350d6b59364",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "bytes": 1577,
+      "sha256": "aa52f6faae4417fa93a76040d1aa37613dc790cec8e63ebdacb478d3ef0ae4c5",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "bytes": 113,
+      "sha256": "a1480a2dc12a7f86f750de7133b0492aeecb253448c1098ffde146e52cc119a4",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "bytes": 1078,
+      "sha256": "418cb499b436128d653d79941333a5437b7be2ea9213dcc2f04d15d5d2c51d86",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "bytes": 22,
+      "sha256": "e781b931c7909ee0fb117be9ee3cc6c430daa40d623b0b21efb8e108df562a47",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/runtime-deps/tiktoken_ext/openai_public.py",
+      "bytes": 5613,
+      "sha256": "954392738e60d0fb6dca1dad80872efc47c8e2733babecbbf0a23970ed66c2cb",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/runtime-deps/tiktoken_ext/openai_public.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/status.json",
+      "bytes": 101,
+      "sha256": "f1386ed2fc3f44d81ccf0a6ec5849468432ca2734b8b5907b511e3d78ced419f",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/steps.log",
+      "bytes": 252452,
+      "sha256": "282984e60614261bacb3be3972446c39833d23bc9737d50afd32a05b887bbe2f",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/train.log",
+      "bytes": 626817,
+      "sha256": "6968deb27d26b6324f946d969a0ac545d430bdcf774438db5db948d98f646c4c",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "d222761d648fb6c2cb2dba247e4f0841744fa4c818cec80a5ff407f230bf6fac",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/training-finished.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "abfe204d3d0867aabafd5b5bc7f2b6aedce9f9e59e57c4428542a0f8ccbf8864",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/report.md",
+      "bytes": 2137,
+      "sha256": "f9447ca005f7dd2f6b2ab3eefe11137b67c0e90a6732dfb657fa2a9e79b89e7c",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/server-records/autoresearch/runs/31-depth16-ve3/report.md",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/support/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/server-records/autoresearch/runs/31-depth16-ve3/support/.gitkeep",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/support/evaluate_core.sh",
+      "bytes": 3461,
+      "sha256": "1df0e9f4a7d48b0dd882f71fb7ec8bf971e3f06a4464cce865e8e7e11b37d764",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/server-records/autoresearch/runs/31-depth16-ve3/support/evaluate_core.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/support/run_control.sh",
+      "bytes": 5303,
+      "sha256": "03abe31085142bb1d8c46a368f1f593a04d81252bc1900e17fa78075feb3525e",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/server-records/autoresearch/runs/31-depth16-ve3/support/run_control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/support/verify_corpus.py",
+      "bytes": 2618,
+      "sha256": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/server-records/autoresearch/runs/31-depth16-ve3/support/verify_corpus.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/31-depth16-ve3/train.py",
+      "bytes": 411457,
+      "sha256": "03f7eedc1667fdd4a22783dfc779caf5070a2d1e69a041921a4edbc1b32b7f4f",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/server-records/autoresearch/runs/31-depth16-ve3/train.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs.jsonl",
+      "bytes": 187423,
+      "sha256": "52f54a4dfd6e5535619367a8cf78547407c94ce911bb031d87d937165023cc4e",
+      "local_path": "autoresearch/runs/31-depth16-ve3/out/full/full-14400-01/server-records/autoresearch/runs.jsonl",
+      "verified": true
+    }
+  ],
+  "server_copies_retained": true,
+  "ui_verification": "pending",
+  "reconciliation": "Divergent report/config/derived metrics and server ledger preserved in per-attempt server-records; local canonical records are updated from verified outputs."
+}

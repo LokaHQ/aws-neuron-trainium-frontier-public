@@ -1,0 +1,63 @@
+{
+  "checked_at_utc": "2026-10-12T14:58:17.963374+00:00",
+  "scope": "CPU only; no Neuron device, NKI kernel or compiled island executed",
+  "source": {
+    "change": "31-depth16-ve3 plus two hashed-bigram value tables on layers 0-2 (CHANGES in this script)",
+    "replacements": 10,
+    "inference_identical_to_control": true,
+    "control_train_sha256": "03f7eedc1667fdd4a22783dfc779caf5070a2d1e69a041921a4edbc1b32b7f4f",
+    "train_sha256": "68b55adb9e7f8bda1113bf8559457a27c2fe9d1f619faa5e16cbabe4c5bf8f98",
+    "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+  },
+  "hash": {
+    "passed": true,
+    "prime": 32749,
+    "hashes": [
+      [
+        31337,
+        27191
+      ],
+      [
+        30011,
+        19997
+      ]
+    ],
+    "first_position_row": 32767,
+    "causal_window": "positions p and p+1 only",
+    "int32_matches_int64_reference": true,
+    "head_agreement_rate": 0.0002443792764097452
+  },
+  "model": {
+    "passed": true,
+    "config_identical_except_ngram_tables": true,
+    "new_parameters": [
+      "ngram_embeds.0.weight",
+      "ngram_embeds.1.weight"
+    ],
+    "init_bitwise_equal_to_control_on_shared_parameters": true,
+    "ngram_tables_zero": true,
+    "initial_logits_bitwise_equal_to_control": true,
+    "init_loss": 10.397486686706543,
+    "ngram_rows_with_gradient": [
+      254,
+      255
+    ],
+    "ngram_distinct_ids": [
+      254,
+      255
+    ],
+    "value_group_tables": 5,
+    "value_group_lr": 0.16237976320958225,
+    "other_groups_unchanged": true,
+    "packed_chunks": 54,
+    "grad_shard_dtype": "torch.float32",
+    "packed_tables": 7
+  },
+  "checkpoint": {
+    "passed": true,
+    "max_abs_logit_diff": 0.0,
+    "ngram_table_logit_effect": 0.058433882892131805,
+    "checkpoint_bytes": 1610637644,
+    "non_param_bytes": 20636
+  }
+}

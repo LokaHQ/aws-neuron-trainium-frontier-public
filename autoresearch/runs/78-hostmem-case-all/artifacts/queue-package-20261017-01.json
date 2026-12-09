@@ -1,0 +1,53 @@
+{
+  "run_id": "78-hostmem-case-all",
+  "status": "prepared_not_submitted",
+  "checked_at_utc": "2026-10-17T09:51:37.152758+00:00",
+  "original_receipt": "autoresearch/runs/78-hostmem-case-all/artifacts/official-20261017-01.json",
+  "source_sha256": "4827474d52ebc6db3ac8725e6f0f8eddfec34938728a63e7d5ef813c43e51d23",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "files": {
+    "train.py": {
+      "bytes": 588426,
+      "sha256": "4827474d52ebc6db3ac8725e6f0f8eddfec34938728a63e7d5ef813c43e51d23"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "cpu_checks": {
+    "scope": "CPU small fixture; no new device run or local full training",
+    "training_bf16_loss_and_all_gradients_bitwise": true,
+    "config_and_data_selection_unchanged": true,
+    "fp32_logits_bitwise_equal_to_canonical_cpu_eval": true,
+    "all_linear_inputs_outputs_fp32": true,
+    "causality_batch_independence_determinism_state_invariance": true,
+    "official_worker_contract": true,
+    "case_key_map_roundtrip_and_non_parameter_allowance": {
+      "checkpoint_bytes": 34188067,
+      "param_bytes": 34048616,
+      "param_count": 8512746,
+      "non_param_bytes": 139451,
+      "allowance_bytes": 1073741824,
+      "headroom_bytes": 1073602373,
+      "within_cap": true
+    },
+    "core_time_reference": {
+      "run": "57-inference-precision",
+      "variant": "fp32",
+      "seconds": 612.574247311044,
+      "limit_seconds": 3600,
+      "scope": "Existing run46 checkpoint, same inference architecture; run78 full-score timing unmeasured"
+    }
+  },
+  "validation_provenance": "Exact original preparation CPU checks performed in this checkout; not repeated",
+  "prepare_check": "check passed",
+  "limitations": "No new device execution, full-size checkpoint or official scores; current-run CORE/throughput/finalization time unmeasured",
+  "archive": {
+    "path": "autoresearch/runs/78-hostmem-case-all/artifacts/submission-20261017-01.zip",
+    "bytes": 164148,
+    "sha256": "c720ea2a017ae38c0d103ccc0e3f86afd73e420e9df74a720e5f93b017a8915d"
+  }
+}

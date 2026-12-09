@@ -1,0 +1,58 @@
+{
+  "run_id": "132-beta2cool-119",
+  "source_sha256": "d8d381cac1a705e120aa7b27f13182c1c3b5a79417990192fcb2f161938d8c06",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "files": {
+    "train.py": {
+      "bytes": 754302,
+      "sha256": "d8d381cac1a705e120aa7b27f13182c1c3b5a79417990192fcb2f161938d8c06"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "label": "20261031-07",
+  "status": "submitted",
+  "prepared_at_utc": "2026-10-31T11:15:52+00:00",
+  "base_package": {
+    "path": "autoresearch/runs/119-autodata-103/artifacts/submission-20261029-05.zip",
+    "train_py_sha256": "3e43ad0925f0e46aec0ce2c3cc71f957c47781c7c848a2f87a935984cc7f0a6f",
+    "submission_id": "sub-38a38700"
+  },
+  "source_changes": "sub-38a38700's train.py with run 132's port (support/port132.py, applied to v16 7cd4167d): AdamW beta2 raised to at least 0.99 from the cooldown entry",
+  "checks": {
+    "package_checks": {
+      "receipt": "autoresearch/runs/132-beta2cool-119/artifacts/local-checks-submission-20261031-07.json",
+      "status": "passed",
+      "names": [
+        "base",
+        "reads",
+        "diff",
+        "values",
+        "stream",
+        "inference",
+        "upload_settings",
+        "prepare"
+      ]
+    }
+  },
+  "evidence": {
+    "blind": true,
+    "configuration_evidence": "sub-38a38700 (official BPB 0.720008, CORE 0.341636)",
+    "variant_evidence": "none on the device; the port's CPU checks ran on v14 (artifacts/local-checks.json)"
+  },
+  "limitations": [
+    "Blind: the change has never run on the device; it was prepared for a 1,800 s probe on maxcore02 (v14).",
+    "The value is the probe's predeclared value, not tuned.",
+    "Model, checkpoint and inference are run 103's; run 103's four-hour checkpoint stands in for scorer compatibility, scoring time and stored data, as for sub-38a38700."
+  ],
+  "submission": "Submitted by the collaborator as sub-b81a89ae (2026-11-01).",
+  "archive": {
+    "path": "autoresearch/runs/132-beta2cool-119/artifacts/submission-20261031-07.zip",
+    "bytes": 160642,
+    "sha256": "3656b3e48c06494dd7019f193b0887cc53148dc9eaa68f05d9fb47b399667d0f"
+  }
+}

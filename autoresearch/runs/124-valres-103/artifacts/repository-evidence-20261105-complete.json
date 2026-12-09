@@ -1,0 +1,30 @@
+{
+  "run_id": "124-valres-103",
+  "files": [
+    {
+      "path": "autoresearch/runs/124-valres-103/report.md",
+      "bytes": 3614,
+      "sha256": "378a6c6156326e5431393e4d4c053714ef6eade3bf9bc779f16c4b85ab863f2c"
+    }
+  ],
+  "local_only_profiling_files": [],
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "archive": {
+    "bytes": 2331,
+    "sha256": "67731ebae97daf20de95e7532a141fe74d23b6aa6085a1ef8e9f83b5979bacf2"
+  },
+  "parts": [
+    {
+      "name": "repository-evidence-20261105-complete.tar.gz.part-000",
+      "bytes": 2331,
+      "sha256": "67731ebae97daf20de95e7532a141fe74d23b6aa6085a1ef8e9f83b5979bacf2"
+    }
+  ],
+  "restore": "Concatenate parts in listed order, verify the concatenated SHA256, extract gzip tar, then verify each file against _repository-manifest.json.",
+  "raw_snapshot": {
+    "path": "autoresearch/runs/124-valres-103/out/import-20261105-complete/server-snapshot-20261105-complete.tar.gz",
+    "bytes": 2543,
+    "sha256": "924952b70f766460e174ef3da564f3ca6d52c59415c637845397c16a431538c6",
+    "storage": "Local ignored output; complete source snapshot including large historical profiles."
+  }
+}

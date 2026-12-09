@@ -1,0 +1,41 @@
+{
+  "run_id": "09-xsa-strength",
+  "attempt_id": "probe-1800-01",
+  "phase": "failed-startup",
+  "budget_seconds": 1800,
+  "status": {
+    "phase": "training",
+    "exit_code": 1,
+    "finished_at_utc": "2026-10-11T01:25:52.802814+00:00"
+  },
+  "source_sha256": "983e41550bf19a942c99526490aea895b34ce145a6a704f1d662b5e932745be6",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "training_started_at_utc": "2026-10-11T01:24:10Z",
+  "completed_optimizer_updates": 0,
+  "checkpoint": null,
+  "results": {
+    "val_bpb": null,
+    "core": null
+  },
+  "reason": "Selected-parent PROJ8_PM=False but learned XSA trainer requires PROJ8_PM=True; guard fails before first optimizer update. Rank-zero fixture exercised explicit fused kernels, not the selected model dispatch.",
+  "training_shard_count": 6500,
+  "device_parity": {
+    "path": "out/probe/probe-1800-01/xsa-device-parity.json",
+    "status": "passed",
+    "wall_seconds": 39.955344916001195,
+    "scope": "Rank-zero full-shape fused kernel fixture only. Does not validate selected training dispatch or64-rank agreement."
+  },
+  "training_launcher_wall_seconds": 102.29,
+  "transfer_files": 46,
+  "local_handoff": "complete: all46files checksum verified and local UI inspected",
+  "ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T01:29:02.614332+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "Failed state, zero optimizer updates/no checkpoint or scores",
+      "All three budgets unmeasured; parent06unchanged",
+      "Rendered diagnosis, parity scope, source/evidence/receipt links"
+    ]
+  }
+}

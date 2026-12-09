@@ -1,0 +1,22 @@
+{
+  "world": 4,
+  "steps": 4,
+  "anvil_engage_step": 2,
+  "gradients": "dyadic k/1024, exact rank sums",
+  "fp32_max_rel_err": {
+    "block_scales": 2.4571471489598774e-07,
+    "transformer.wte.weight": 2.568442573476721e-07,
+    "transformer.h.0.attn.c_qkv.weight": 0.0,
+    "transformer.h.0.attn.c_proj.weight": 0.0,
+    "transformer.h.0.mlp.c_fc.weight": 0.0,
+    "transformer.h.0.mlp.c_proj.weight": 0.0,
+    "smear.gate": 2.8126390718178556e-07,
+    "lm_head.weight": 4.896240959965397e-07,
+    "value_embeds.0.weight": 1.9281299212503537e-07
+  },
+  "bf16_table_small_max_rel_err": 4.896240959965397e-07,
+  "bf16_max_rel_muon_grad_err": 0.0,
+  "rank_agreement": true,
+  "note": "Parent CPU AdamW uses the eager formula; packed tables use the NKI-equivalent formula (fp32 round-off).",
+  "passed": true
+}

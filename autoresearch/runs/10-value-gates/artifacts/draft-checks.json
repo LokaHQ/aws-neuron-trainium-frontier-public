@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-10-11T01:38:28.112462+00:00",
+  "parents": [
+    "06-norm-restore",
+    "10-xsa-strength-pm"
+  ],
+  "checks": [
+    "Gate outputs and normalized-input/VE/weight gradients versus FP64 within2e-6",
+    "Exact FP32/BF16 identity at zero weight; shared initialization/RNG/logits preserved",
+    "Common gradients within2e-6; existing VE sites0/8 and old optimizer groups retained",
+    "Every parameter assigned once; dedicated Adam0.0019/betas0.9,0.99/WD0",
+    "Actual two-rank Gloo/referenceAdam weights and moments at every-batch parent cadence",
+    "Nonzero gate gradients after nonzero projection; finite learned-model gradients",
+    "Exact learned CPU checkpoint; causal/batch-invariant/stateless adapter checks"
+  ],
+  "limitations": "CPU only. Gloo AVG uses SUM/world. Neuron compilation, fused VE backward integration, device gradients/rank hashes, peak memory, speed and quality remain unmeasured. No11registration or launch; wait10both scorers/checksumUI handoff and declared selection."
+}

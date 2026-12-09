@@ -1,0 +1,41 @@
+{
+  "run": "61-depth-grow-fast",
+  "snapshot": "backup-20261015T211937Z",
+  "changes": {
+    "source_sha256": {
+      "server_ledger": "ab4260cb5e6aa6583e44f7805d27f707bef4572a30704d2a6fe69bc1677cc249",
+      "copied_source": "b4585d69fb3b6946d6b7e1bdd0b0dc5be807769b8041e3bcd0a1b407cda9be57"
+    },
+    "budget_results": "Removed unsupported empty 300 slot; all raw 300s attempts remain in attempt_history and copied outputs.",
+    "evidence": {
+      "server_ledger": [
+        "runs/61-depth-grow-fast/artifacts/probe-summary.json"
+      ],
+      "local": []
+    },
+    "settings": {
+      "hostmem_orders": {
+        "server_value": [
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5
+        ],
+        "local_scalar": "2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5"
+      }
+    }
+  },
+  "source_arithmetic_changed": false
+}

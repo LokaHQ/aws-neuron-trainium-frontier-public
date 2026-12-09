@@ -1,0 +1,76 @@
+{
+  "control": "001-batch16/probe-1800-01",
+  "candidate": "002-cooldown75/probe-1800-01",
+  "quality": {
+    "val_bpb": {
+      "parent": 0.8412293637645808,
+      "candidate": 0.8419335969611134,
+      "delta": 0.0007042331965325666
+    },
+    "core": {
+      "parent": 0.17978836367677473,
+      "candidate": 0.1763679647466817,
+      "delta": -0.0034203989300930215
+    }
+  },
+  "criterion": "failed both quality directions; do not stack",
+  "timing": {
+    "throughput_parent": 4028265.8346333853,
+    "throughput_candidate": 4027681.604635614,
+    "throughput_relative_change": -0.00014503263234222352
+  },
+  "curve_windows": {
+    "parent": [
+      {
+        "update_fraction": [
+          0.25,
+          0.5
+        ],
+        "median_sampled_ema": 2.9633000000000003
+      },
+      {
+        "update_fraction": [
+          0.5,
+          0.75
+        ],
+        "median_sampled_ema": 2.8474
+      },
+      {
+        "update_fraction": [
+          0.75,
+          1.0
+        ],
+        "median_sampled_ema": 2.76165
+      }
+    ],
+    "candidate": [
+      {
+        "update_fraction": [
+          0.25,
+          0.5
+        ],
+        "median_sampled_ema": 2.91525
+      },
+      {
+        "update_fraction": [
+          0.5,
+          0.75
+        ],
+        "median_sampled_ema": 2.8227
+      },
+      {
+        "update_fraction": [
+          0.75,
+          1.0
+        ],
+        "median_sampled_ema": 2.7592999999999996
+      }
+    ]
+  },
+  "limitations": [
+    "Seed42 evidence only; no repeat uncertainty interval",
+    "Sampled EMA and different time-dependent trajectories do not establish causality",
+    "Peak device memory, explicit gradient audit and rank parameter hashes unmeasured",
+    "No full-budget validation or official normalized joint score"
+  ]
+}

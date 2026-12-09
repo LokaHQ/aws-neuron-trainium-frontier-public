@@ -1,0 +1,222 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-10-11T08:42:28.353349+00:00",
+  "checks": [
+    "Full N16384/C1024/H3072 CPU stand-ins; actual rendered _Fp8Mlp wrapper",
+    "Native handoff orchestration retains uint8 storage bytes, independent legacy decode, no device recast",
+    "Quantized/unquantized references and zero/random/structured cases",
+    "NaN/nonzero-zero-reference corruption rejection; global CPU RNG preserved",
+    "Startup call after compiled islands and before loader/first optimizer step",
+    "CPU status protocol: MAX failure propagation and immutable original receipt on repeat"
+  ],
+  "errors": {
+    "cases": [
+      {
+        "name": "random",
+        "errors": {
+          "scales": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "post": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "quantized_operand_0": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "quantized_operand_1": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "quantized_operand_2": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "quantized_operand_3": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dw1_quantized": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dw1_unquantized": {
+            "relative_l2": 0.037471939240953586,
+            "scaled_max": 0.037444234868989894
+          },
+          "dw2_quantized": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dw2_unquantized": {
+            "relative_l2": 0.037391593457213,
+            "scaled_max": 0.033935333321677606
+          }
+        },
+        "wall_seconds": 12.74936329999764
+      },
+      {
+        "name": "zero",
+        "errors": {
+          "scales": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "post": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "quantized_operand_0": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "quantized_operand_1": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "quantized_operand_2": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "quantized_operand_3": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dw1_quantized": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dw1_unquantized": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dw2_quantized": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dw2_unquantized": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          }
+        },
+        "wall_seconds": 12.003809364003246
+      },
+      {
+        "name": "structured",
+        "errors": {
+          "scales": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "post": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "quantized_operand_0": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "quantized_operand_1": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "quantized_operand_2": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "quantized_operand_3": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dw1_quantized": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dw1_unquantized": {
+            "relative_l2": 3.051850947599719e-05,
+            "scaled_max": 3.051850947599719e-05
+          },
+          "dw2_quantized": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dw2_unquantized": {
+            "relative_l2": 0.006944444444444444,
+            "scaled_max": 0.006944444444444444
+          }
+        },
+        "wall_seconds": 12.379479985000216
+      }
+    ],
+    "finite_byte_roundtrip": {
+      "encodings": 240,
+      "exact": true,
+      "signed_zero_subnormals_extremes": true
+    },
+    "wrapper": {
+      "scales": {
+        "relative_l2": 0.0,
+        "scaled_max": 0.0
+      },
+      "post": {
+        "relative_l2": 0.0,
+        "scaled_max": 0.0
+      },
+      "quantized_operand_0": {
+        "relative_l2": 0.0,
+        "scaled_max": 0.0
+      },
+      "quantized_operand_1": {
+        "relative_l2": 0.0,
+        "scaled_max": 0.0
+      },
+      "quantized_operand_2": {
+        "relative_l2": 0.0,
+        "scaled_max": 0.0
+      },
+      "quantized_operand_3": {
+        "relative_l2": 0.0,
+        "scaled_max": 0.0
+      },
+      "dw1_quantized": {
+        "relative_l2": 0.0,
+        "scaled_max": 0.0
+      },
+      "dw1_unquantized": {
+        "relative_l2": 0.03753421655886194,
+        "scaled_max": 0.037068604965352546
+      },
+      "dw2_quantized": {
+        "relative_l2": 0.0,
+        "scaled_max": 0.0
+      },
+      "dw2_unquantized": {
+        "relative_l2": 0.036758389228592495,
+        "scaled_max": 0.04047555132985405
+      },
+      "wrapper_forward": {
+        "relative_l2": 0.0,
+        "scaled_max": 0.0
+      },
+      "wrapper_dx": {
+        "relative_l2": 0.0,
+        "scaled_max": 0.0
+      },
+      "wrapper_residual": {
+        "relative_l2": 0.0,
+        "scaled_max": 0.0
+      },
+      "wrapper_dw1": {
+        "relative_l2": 0.0,
+        "scaled_max": 0.0
+      },
+      "wrapper_dw2": {
+        "relative_l2": 0.0,
+        "scaled_max": 0.0
+      }
+    }
+  },
+  "limitations": "CPU stand-ins only; no NKI/FP8 device compilation, native framework format mapping, gradients or rank agreement measured"
+}

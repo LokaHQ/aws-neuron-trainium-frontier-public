@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "mode": "nki.simulate CPU only",
+  "target": "trn2",
+  "precise_fp": true,
+  "grid": 2,
+  "cap": 10.0,
+  "cases": [
+    {
+      "shape": [
+        256,
+        512
+      ],
+      "weight": 0.0,
+      "loss_max_absolute": 1.3067229431840133e-06,
+      "gradient_relative_l2": 5.440492145680764e-07
+    },
+    {
+      "shape": [
+        256,
+        512
+      ],
+      "weight": 0.25,
+      "loss_max_absolute": 1.7861569432398028e-06,
+      "gradient_relative_l2": 2.9358370738918893e-06
+    },
+    {
+      "shape": [
+        384,
+        768
+      ],
+      "weight": 0.0,
+      "loss_max_absolute": 2.3402327187227456e-06,
+      "gradient_relative_l2": 4.1344222267980513e-07
+    },
+    {
+      "shape": [
+        384,
+        768
+      ],
+      "weight": 0.25,
+      "loss_max_absolute": 2.9439914719375793e-06,
+      "gradient_relative_l2": 4.260479045115062e-07
+    }
+  ],
+  "source_hashes": {
+    "helpers.py": "95b6b7c8a818532fdb8d1604da90d0ea2620919884fecc8883580f8b44734767",
+    "kernels.py": "27c2c2d9f04dbde71248cdaceffe8c08166128391b83b649da19a37736282c8a",
+    "simulate_check.py": "d91f954074e7a91bb5e5d8919457abbaf30da0511bb0da9e8bc2b96713dc50f9"
+  },
+  "wall_seconds": 0.1916481280059088,
+  "limitations": "CPU simulation only; no accelerator/native framework/fullshape/compiler/resource/speed/quality proof"
+}

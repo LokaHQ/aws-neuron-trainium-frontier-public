@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-15T13:39:01.970Z",
+  "ExecutionElapsedTime": "PT0.045S",
+  "ExecutionEndDateTime": "2026-10-15T13:39:01.970Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "{\"payload\": {\"world\": 64, \"shape\": [16384, 1536, 3072], \"arithmetic\": \"FP8 gate/up input projection, bf16 output GEMM, fp32 nonlinear intermediates\", \"checks\": {\"forward\": {\"relative_rms_error_worst_rank\": 0.053907494992017746, \"bound\": 0.08, \"finite\": true}, \"dx\": {\"relative_rms_error_worst_rank\": 0.05583563819527626, \"bound\": 0.1, \"finite\": true}, \"dw1\": {\"relative_rms_error_worst_rank\": 0.04154759645462036, \"bound\": 0.12, \"finite\": true}, \"dw2\": {\"relative_rms_error_worst_rank\": 0.0538882315158844, \"bound\": 0.08, \"finite\": true}}, \"status\": \"PASS\"}, \"sha256\": \"6a36bd799b9194c6740a4ecfc683050f7b51652698f6e39465bcffa01cdf26d1\", \"raw\": \"{\\\"world\\\": 64, \\\"shape\\\": [16384, 1536, 3072], \\\"arithmetic\\\": \\\"FP8 gate/up input projection, bf16 output GEMM, fp32 nonlinear intermediates\\\", \\\"checks\\\": {\\\"forward\\\": {\\\"relative_rms_error_worst_rank\\\": 0.053907494992017746, \\\"bound\\\": 0.08, \\\"finite\\\": true}, \\\"dx\\\": {\\\"relative_rms_error_worst_rank\\\": 0.05583563819527626, \\\"bound\\\": 0.1, \\\"finite\\\": true}, \\\"dw1\\\": {\\\"relative_rms_error_worst_rank\\\": 0.04154759645462036, \\\"bound\\\": 0.12, \\\"finite\\\": true}, \\\"dw2\\\": {\\\"relative_rms_error_worst_rank\\\": 0.0538882315158844, \\\"bound\\\": 0.08, \\\"finite\\\": true}}, \\\"status\\\": \\\"PASS\\\"}\", \"source_sha256\": \"8c5df539bd5041a4c77fda991823d980b5c6a33fc16be19ab3596d7f45c22f76\"}",
+  "StandardErrorContent": ""
+}

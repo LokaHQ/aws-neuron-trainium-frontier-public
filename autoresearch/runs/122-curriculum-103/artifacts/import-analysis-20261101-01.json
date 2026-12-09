@@ -1,0 +1,67 @@
+{
+  "run_id": "122-curriculum-103",
+  "imported_at_utc": "2026-11-01T02:04:12.109736+00:00",
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-flesch45-until040-01",
+      "stage": "probe",
+      "status": {
+        "phase": "training",
+        "exit_code": 1,
+        "finished_at_utc": "2026-10-28T22:51:44.209213+00:00"
+      },
+      "source_sha256": "42d764ee5759087f08795f7f6eaa16eca639b8091654f74bc9c7b9117e76cbfe",
+      "step_boundaries": 645,
+      "training_started_at_utc": "2026-10-28T22:36:14Z",
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {
+        "hostmem": "update 598 | aggregate 93.7 ms | apply 385.7 ms | busy max 631.5 ms | gather 368.9 ms | wait 193.4 ms | rows/owner 90485"
+      },
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/122-curriculum-103/out/probe/probe-1800-flesch45-until040-01/preflight.log",
+          "local_path": "autoresearch/runs/122-curriculum-103/out/probe/probe-1800-flesch45-until040-01/preflight.log",
+          "bytes": 3051,
+          "sha256": "404c089834052b48d2df0f54a0bd61b1b1845eb1c83b252c360bfec30d19043b"
+        },
+        {
+          "path": "autoresearch/runs/122-curriculum-103/out/probe/probe-1800-flesch45-until040-01/train.log",
+          "local_path": "autoresearch/runs/122-curriculum-103/out/probe/probe-1800-flesch45-until040-01/train.log",
+          "bytes": 717894,
+          "sha256": "cbbc88517cd7d1efb855c9a07f3e6ec003e7b36ecfb14249edf4fa082d1b7871"
+        },
+        {
+          "path": "autoresearch/runs/122-curriculum-103/out/probe/probe-1800-flesch45-until040-01/status.json",
+          "local_path": "autoresearch/runs/122-curriculum-103/out/probe/probe-1800-flesch45-until040-01/status.json",
+          "bytes": 101,
+          "sha256": "f1d7e884e8710fce92a0ff513c44cc137587ae0511083becbed5b4d713c0cda9"
+        },
+        {
+          "path": "autoresearch/runs/122-curriculum-103/out/probe/probe-1800-flesch45-until040-01/executed-control.sh",
+          "local_path": "autoresearch/runs/122-curriculum-103/out/probe/probe-1800-flesch45-until040-01/executed-control.sh",
+          "bytes": 5234,
+          "sha256": "97ff909213c044183476db482b51bba19bd88665eeae40cdeb8bbcd18a1cf51c"
+        },
+        {
+          "path": "autoresearch/runs/122-curriculum-103/out/probe/probe-1800-flesch45-until040-01/steps.log",
+          "local_path": "autoresearch/runs/122-curriculum-103/out/probe/probe-1800-flesch45-until040-01/steps.log",
+          "bytes": 2470,
+          "sha256": "183f1b1123ca9001b7375995957367219d747ac0e4431944342530377102266a"
+        }
+      ]
+    }
+  ],
+  "canonical_source_sha256": "42d764ee5759087f08795f7f6eaa16eca639b8091654f74bc9c7b9117e76cbfe",
+  "selection_rule": "Latest finished complete paired pinned-scorer attempt per budget; incomplete and seed43 attempts are retained without selection.",
+  "execution": "No training or evaluation was launched during this handoff."
+}

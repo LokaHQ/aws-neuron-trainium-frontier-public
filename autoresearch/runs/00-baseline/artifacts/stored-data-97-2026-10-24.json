@@ -1,0 +1,33 @@
+{
+ "checkpoint": "/mnt/frontier-data/frontier-attempts/97-omscale-93/full/full-14400-01/final.pt",
+ "file_bytes": 201777532880,
+ "payload_keys": [
+  "model_state",
+  "model_config",
+  "meta"
+ ],
+ "tensors": 141,
+ "storages": 141,
+ "irregular_storages": [],
+ "parameter_bytes": 200770854204,
+ "buffer_bytes": 1006632960,
+ "buffers": {
+  "om_tags.0.tags": 335544320,
+  "om_tags.1.tags": 268435456,
+  "om_tags.2.tags": 201326592,
+  "om_tags.3.tags": 201326592
+ },
+ "other_bytes": 45716,
+ "non_parameter_bytes": 1006678676,
+ "allowance_bytes": 1073741824,
+ "headroom_bytes": 67063148,
+ "fits": true,
+ "meta": {
+  "step": 17808,
+  "total_train_tokens": 18673041408,
+  "budget_elapsed_before_save": 14056.428042013984,
+  "world_size": 64,
+  "late_ema_samples": 140,
+  "hostmem_updates": 17808
+ }
+}

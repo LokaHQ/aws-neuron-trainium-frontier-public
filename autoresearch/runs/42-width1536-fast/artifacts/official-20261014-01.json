@@ -1,0 +1,72 @@
+{
+  "run_id": "42-width1536-fast",
+  "attempt_id": "official-20261014-01",
+  "status": "EXECUTING",
+  "parent_source_sha256": "280ede52ae8dd43cf69259a7a5f1354f2dc88e10f7078c24848a3355f6a00080",
+  "source_sha256": "2fdcbdb1f23e713c701e841020abfe4decc9c97c3c674e5a8def01d69254845d",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "changes": "Only launch defaults: batch 16, 1048576 tokens, allocator and compiler LNC2 settings",
+  "source": "autoresearch/runs/42-width1536-fast/out/full/official-20261014-01/train.py",
+  "inference": "autoresearch/runs/42-width1536-fast/out/full/official-20261014-01/inference.py",
+  "previous_submission": {
+    "id": "sub-fd8ddbdc",
+    "status": "FAILED",
+    "error": "USER_TRAINING_CRASHED: Rank 58 exited with code -6 without a Python traceback: Signal 6 (SIGABRT) received by PID 3874171",
+    "cause": "Unconfirmed; the portal exposes no earlier traceback or submitted launch configuration"
+  },
+  "cpu_checks": {
+    "argument_defaults": {
+      "device_batch_size": 16,
+      "global_batch_tokens": 1048576,
+      "expected_world_size": 64,
+      "device_type": "",
+      "num_steps": 1000000,
+      "max_train_seconds": 14400,
+      "out_dir": "out",
+      "eval_public": false,
+      "eval_tokens": 2097152,
+      "compile": false,
+      "compile_only": false
+    },
+    "batch_and_accumulation": "PASS",
+    "runtime_settings_before_torch_import": "PASS",
+    "submission_compliance": "PASS",
+    "hardware_execution": "not performed locally"
+  },
+  "submission_id": "sub-731a58af",
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "confirmed_at_utc": "2026-10-14T10:57:02.455Z",
+  "project_checks": {
+    "make lint": "PASS",
+    "make check": "PASS",
+    "make autoresearch-check": "BLOCKED: pre-existing stale graph JSON; no research ledger or layout changed",
+    "baseline_submission_check": "PASS",
+    "baseline_cpu_phase2_check": "PASS"
+  },
+  "monitor": {
+    "automation_id": "monitor-run-42-official-submission",
+    "status": "PAUSED",
+    "interval_minutes": 5,
+    "scope": "Observe official portal only; report meaningful changes and pause at terminal result",
+    "blocker": {
+      "observed_at_utc": "2026-10-14T23:04:03.508Z",
+      "error": "you can only view your own team's submissions",
+      "source": "Official logged-in My Submissions page after refresh and reload",
+      "current_run_status": "unknown; last confirmed EXECUTING"
+    }
+  },
+  "status_history": [
+    {
+      "status": "EXECUTING",
+      "observed_at_utc": "2026-10-14T10:57:02.455Z",
+      "source": "Official My Submissions list and submission detail",
+      "note": "No training steps or scores exposed; executing is the portal status, not proof of completed optimizer steps."
+    }
+  ],
+  "notifications": {
+    "executing": "2026-10-14T10:57:02.455Z",
+    "access_blocked": "2026-10-14T23:04:03.508Z"
+  }
+}

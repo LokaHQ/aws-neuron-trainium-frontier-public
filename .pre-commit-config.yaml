@@ -1,0 +1,43 @@
+# Local pre-flight checks — the same rules CI enforces remotely. One-time setup
+# per clone (not automatic on `git clone`):
+#   uv run pre-commit install --hook-type pre-commit
+# or simply: make hooks
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      # autoresearch/runs/ holds frozen, hardware-captured experiment artifacts.
+      # Never reformat them — a whitespace "fix" silently mutates a recorded result.
+      - id: trailing-whitespace
+        exclude: ^(autoresearch/runs/|autoresearch-anvil-loop/runs/|autoresearch-anvil-loop-retry/runs/|autoresearch-anvil-fsdp/runs/|autoresearch-archive/)
+      - id: end-of-file-fixer
+        exclude: ^(autoresearch/runs/|autoresearch-anvil-loop/runs/|autoresearch-anvil-loop-retry/runs/|autoresearch-anvil-fsdp/runs/|autoresearch-archive/)
+      - id: check-yaml
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]
+
+  # Makefile owns local tooling and launcher settings; reuse it in hooks and CI.
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: make lint
+        language: system
+        pass_filenames: false
+        files: ^(train\.py|inference\.py|prepare\.py|core_eval/.*\.py|autoresearch/.*\.py|autoresearch-anvil-loop/.*\.py|autoresearch-anvil-loop-retry/.*\.py|autoresearch-anvil-fsdp/.*\.py|Makefile|pyproject\.toml)$
+
+      - id: submission-check
+        name: prepare.py check (competition static submission rules)
+        entry: make check
+        language: system
+        pass_filenames: false
+        files: ^(train\.py|inference\.py|prepare\.py|core_eval/|artifacts/tokenizer_32768\.zip|Makefile)$
+
+      - id: autoresearch-check
+        name: autoresearch structure and candidate static checks
+        entry: make autoresearch-check
+        language: system
+        pass_filenames: false
+        files: ^(autoresearch/|autoresearch-anvil-loop/|autoresearch-anvil-loop-retry/|autoresearch-anvil-fsdp/|train\.py|inference\.py|prepare\.py|core_eval/|artifacts/tokenizer_32768\.zip|Makefile|pyproject\.toml)$

@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-15T17:00:19.834Z",
+  "ExecutionElapsedTime": "PT0.127S",
+  "ExecutionEndDateTime": "2026-10-15T17:00:19.834Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "{\"cleanup\": {\"status\": \"PASS\", \"observed_at_utc\": \"2026-10-15T17:00:19.935349+00:00\", \"restored_paths\": 384, \"unique_device_inode_pairs\": 1, \"original_sha256\": \"5cbd04eee031184d46c076b1ad869a6e4f0cf0f9aad490da9b53d73e0a1d3744\", \"restored_from\": \"/mnt/frontier-data/frontier-tmp/60-depth-grow/probe-600-07/nki_sc0pylos/run60_memory_bringup.fa_attn_bwd_pm2_lnc0_6179f016519bd314.json\", \"original_bytes\": 45854085, \"audit_sha256\": \"1f9895f836ee8f5b8b621e331bb794505e2ec8d536c25b7aa2790702d05b838d\", \"repair_sha256\": \"01d10eb6e6b8c1222e3dedf7889fc2bd2e701145eefc7e3bebc9d862f43860e8\"}}\n{\"low_memory_summary\": {\"ranks\": 64, \"all_optimizer_completed\": true, \"max_peak_allocated\": 15125884672, \"median_peak_allocated\": 15125884672.0, \"max_peak_reserved\": 20342374400, \"rank0\": {\"rank\": 0, \"last_phase\": \"optimizer-step/after\", \"peak_allocated\": 15125884672, \"peak_reserved\": 20191379456, \"forward_end\": {\"rank\": 0, \"phase\": \"forward/end\", \"monotonic\": 451331.480049732, \"allocated\": 14102473216, \"reserved\": 15292432384, \"peak_allocated\": 14102473216}}}}\n",
+  "StandardErrorContent": ""
+}

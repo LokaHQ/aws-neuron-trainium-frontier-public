@@ -1,0 +1,260 @@
+{
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "grad_accumulation": 1,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": null,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "Unmeasured for 16 layers on these kernels; the fractional time schedule needs no update estimate and the 1,000,000 step ceiling is not reached."
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "averaging": {
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "start_fraction": 0.9,
+    "half_life_fraction": 0.02,
+    "period_updates": 10,
+    "blend": 0.65,
+    "norm_restoration": true,
+    "ema_buffer_bytes_per_rank_est": 4194304,
+    "checkpoint_finalization_reserve_seconds": 15,
+    "extra_reserve_vs_parent_seconds": 0,
+    "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+    "extra_reserve_vs_retained01_seconds": 10
+  },
+  "norm_restoration": {
+    "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "terminal_all_reduce_payload_bytes": 16,
+    "zero_current_norm": "leave unchanged",
+    "norm_ratio_dtype": "float32",
+    "whole_matrix_not_per_shard": true,
+    "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+    "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+  },
+  "run_id": "26-depth16-fast",
+  "created_at_utc": "2026-10-12T05:53:25.785300+00:00",
+  "phase": "predeclared",
+  "source_sha256": "d77676d12583ce30b09646b390cfcb3c74befc09ec56893eae21ef661aeaee56",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "execution_support_sha256": {
+    "run_control.sh": "1bc0a771036356556b3884b870576b5cc76c3fc3a4070e5d5a367c6ad780bedd",
+    "evaluate_core.sh": "268c0f02fe23904ed60b4c4990a6162b93e52119790d8107c4026b627b788e47",
+    "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+    "check_candidate.py": "bf78b610b0302827e43062935adf0552d08e6e9775747c706d818b6a472176f5"
+  },
+  "control": {
+    "run_id": "25-depth16",
+    "attempt_id": "probe-1800-01",
+    "budget_seconds": 1800,
+    "source_sha256": "e4abf2c7624b444f38e1e17b585cd04160b8ac952e4c550ed56086cc62a7a86e",
+    "recorded": {
+      "val_bpb": 0.8328658531227617,
+      "core": 0.1745004737938093,
+      "optimizer_updates": 4910
+    }
+  },
+  "idea": {
+    "title": "16 blocks on the 23-proj-fused kernels",
+    "source": "Follow-up named in 25-depth16's plan: port the depth change to the faster kernel lineage"
+  },
+  "hypothesis": "The 17-23 implementation changes keep their per-block speedup at 16 blocks and leave the learning curve unchanged, so the same model completes clearly more updates in 1800 s and reaches equal or lower loss than 25-depth16.",
+  "purpose": "Evidence run: 25-depth16 failed its strict CORE criterion (BPB -0.0083, CORE -0.0082 vs 06), so the depth change is not an accepted parent change and this run cannot be selected as a parent without an explicit user decision. It measures throughput/memory of the 16-block model on the fast kernels, gives an independent CORE/BPB draw, and readies a possible user-authorized 14400 s validation.",
+  "reference_only": {
+    "run_id": "06-norm-restore",
+    "attempt_id": "probe-1800-01",
+    "val_bpb": 0.8412059308205347,
+    "core": 0.18274235237076927
+  },
+  "evidence_basis": {
+    "kernel_campaign": "23-proj-fused completed 2,851 updates at 9 blocks and 600 s, about 26% more than 06-norm-restore, with BPB/CORE inside the campaign allowances at every step 17-23.",
+    "control_result": "25-depth16 probe-1800-01: 4910 updates, BPB 0.832866, CORE 0.174500 (16 blocks on the 06 kernels).",
+    "why_not_24": "24-head-bwd-fused failed its predeclared CORE allowance at 600 s, so it is not stacked."
+  },
+  "prediction": "Steady-state step ~0.31 s against 25's ~0.363 s (about 15-17% more updates); training loss tracks 25 at matched updates; BPB slightly below 25 and CORE within noise.",
+  "primary_criterion": {
+    "optimizer_updates_inclusive_lower_bound": 5401,
+    "val_bpb_strict_upper_bound": 0.8348658531227617,
+    "core_inclusive_lower_bound": 0.1695004737938093,
+    "requires_both_scorers": true,
+    "basis": "The campaign's equivalent-implementation criterion (BPB within 0.002 and CORE not below the parent minus 0.005), with the throughput threshold raised to 10% at 1800 s.",
+    "interpretation": "Observed seed-42 probe evidence only; probe success stays provisional and KEEP needs fresh 14400 s validation."
+  },
+  "falsifier": "Device OOM/compile failure, packed-communication plan error, NaN or divergence from 25's curve, fewer than 10% more updates, a BPB/CORE bound miss, or any corpus/evaluator/checkpoint/handoff failure.",
+  "parent_provenance": {
+    "selected_parent": "23-proj-fused",
+    "parent_attempt_id": "probe-600-01",
+    "parent_source_sha256": "8982db426ad340f9b3e07562befb057d00edaba8a44642586a6ae02ee7766f14",
+    "parent_inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+    "parent_handoff": "verified both scorers/checksum/UI (ledger decision recorded as campaign parent)",
+    "depth_source": "25-depth16 (control only; failed its strict CORE criterion, so not a parent)",
+    "selection": "Last kernel parent whose predeclared criterion passed; 24 failed its CORE allowance and is not stacked.",
+    "selectable_as_parent": "Only by explicit user decision, because the depth change failed 25's criterion."
+  },
+  "intended_differences": [
+    "DEPTH 9 -> 16 in the 23-proj-fused source; inference adapter byte-identical",
+    "Repair after probe-1800-01: MUON_GRAD_DTYPE = torch.float32 for the packed Muon reduce-scatter input and owner gradient shard (23 used COMM_DTYPE bf16); weights still all-gather in COMM_DTYPE"
+  ],
+  "numerical_changes": "Relative to 25's model: identical configuration, parameter layout and seed-42 initialization (CPU-checked bitwise); the 17-23 implementation paths differ as measured at 9 blocks, except that packed Muon gradients now reduce in fp32 like the unpacked optimizer of 06/25.",
+  "model_scale": {
+    "depth": 16,
+    "parent_depth": 9,
+    "parameters": 268436516,
+    "parent_parameters": 195036182,
+    "added_parameters": 73400334,
+    "per_block_parameters": 10485760,
+    "block_parameters": 167772160,
+    "parent_block_parameters": 94371840,
+    "anvil_groups": {
+      "1024x1024": 64,
+      "1024x3072": 16,
+      "3072x1024": 16
+    },
+    "anvil_matrices_per_rank_at_64": {
+      "1024x1024": 1,
+      "1024x3072": 1,
+      "3072x1024": 1
+    },
+    "xsa_layers": [
+      13,
+      14,
+      15
+    ],
+    "value_embed_layers": {
+      "0": 0,
+      "15": 0
+    },
+    "skip_pairs": 7,
+    "packed_comm": {
+      "chunks": 54,
+      "parent_chunks": 30,
+      "chunk_elements": 3145728,
+      "max_depth_without_chunk_change": 19
+    }
+  },
+  "costs": {
+    "extra_parameters": 73400334,
+    "checkpoint_bytes_cpu_check": 1073764596,
+    "checkpoint_change": "fp32 checkpoint 0.78 GB -> 1.07 GB; non-parameter bytes unchanged and within the 1 GiB allowance",
+    "inference_change": "none (byte-identical adapter; model_config in the checkpoint carries n_layer=16)",
+    "optimizer": "Packed owner chunks 30 -> 54 of 64 ranks; one 3,145,728-element chunk per owner as in the parent",
+    "memory": "Activations ~16/9 of the parent per rank; peak device memory unmeasured (OOM is a falsifier)",
+    "startup": "Same island and kernel shapes; compile time unmeasured, inside the existing startup allowance/excess accounting",
+    "device_time_estimate_minutes": 50
+  },
+  "horizon_mapping": {
+    "probe_seconds": 1800,
+    "full_seconds": 14400,
+    "depth": "unchanged across horizons"
+  },
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "phase": "interrupted",
+      "budget_seconds": 1800,
+      "source_sha256": "478d04da7d08c721852b7903ee3ba18ae9a045c8e318c884648038d313c4c62f",
+      "execution_support_sha256": {
+        "run_control.sh": "e013e450cc15aab0c01def3c9f88871bf1c1a2e94ec2f1cecd966fd8cad573e6",
+        "evaluate_core.sh": "268c0f02fe23904ed60b4c4990a6162b93e52119790d8107c4026b627b788e47",
+        "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+        "check_candidate.py": "aefaf8f8e78c21673be4742dd3a5ff9ec72117c1b6e476abc97298bfe8c5c7fc"
+      },
+      "stopped": "operator, 2026-10-12T06:44:37Z at update 1365, no checkpoint",
+      "evidence": [
+        "artifacts/probe-1800-01-status.json",
+        "artifacts/probe-1800-01-transfer.json",
+        "artifacts/probe-1800-01-diagnosis.json"
+      ]
+    },
+    {
+      "attempt_id": "probe-1800-02",
+      "stage": "probe",
+      "phase": "complete",
+      "budget_seconds": 1800,
+      "source_sha256": "d77676d12583ce30b09646b390cfcb3c74befc09ec56893eae21ef661aeaee56",
+      "execution_support_sha256": {
+        "run_control.sh": "d4058b18a3dad4fa7f3483e3779f3386ca32754ef64df3e110d110e3a313de4a",
+        "evaluate_core.sh": "268c0f02fe23904ed60b4c4990a6162b93e52119790d8107c4026b627b788e47",
+        "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+        "check_candidate.py": "bf78b610b0302827e43062935adf0552d08e6e9775747c706d818b6a472176f5"
+      }
+    },
+    {
+      "attempt_id": "full-14400-01",
+      "stage": "full",
+      "phase": "prepared, awaiting user authorization",
+      "budget_seconds": 14400,
+      "source_sha256": "d77676d12583ce30b09646b390cfcb3c74befc09ec56893eae21ef661aeaee56"
+    }
+  ],
+  "latest_launch_utc": "2026-10-16T06:00:00Z",
+  "instance_end": "Capacity block ends 2026-10-16T11:30Z; export required artifacts before 11:00Z",
+  "device_sharing": "Launch only with no train/eval/CORE process or frontier-* tmux session active, after a CLAIM line in /tmp/frontier-collaborator-coordination.txt",
+  "unique_parameters": 268436516,
+  "local_checks": "artifacts/local-checks.json",
+  "repair": {
+    "after_attempt": "probe-1800-01",
+    "diagnosis": "artifacts/probe-1800-01-diagnosis.json",
+    "summary": "bf16 reduce-scatter of near-low-rank Muon gradients made the Anvil Newton-Schulz maps diverge on device for one owner unit (layer 11 attention output projection, optimizer step 4, update norm 6727.9); fp32 gradient reduce-scatter restores the control trajectory (update 10: 8.2441 vs 25's 8.2446) at the packed step time (~0.31 s) in a 21-update unscored capture.",
+    "criterion_unchanged": true
+  },
+  "full_validation": {
+    "attempt_id": "full-14400-01",
+    "stage": "full",
+    "budget_seconds": 14400,
+    "authorized": null,
+    "authorization_required": "Explicit user order (no automatic 14400 s queue). Prepared on 2026-10-12 after probe-1800-02 passed; not launched.",
+    "source_sha256": "d77676d12583ce30b09646b390cfcb3c74befc09ec56893eae21ef661aeaee56",
+    "run_control_sha256": "1bc0a771036356556b3884b870576b5cc76c3fc3a4070e5d5a367c6ad780bedd",
+    "launch": "bash autoresearch/runs/26-depth16-fast/support/run_control.sh 14400 (after a CLAIM in the shared coordination file)",
+    "criterion": "Report BPB and CORE against the complete 14400 s references 00-baseline/full-14400-01 (BPB 0.807847, CORE 0.205588) and 24-head-bwd-fused/full-14400-01 (BPB 0.809087, CORE 0.204059); a parent/KEEP decision stays with the user.",
+    "expected": "Rough extrapolation from the 1800 s result with the 00-baseline token exponent: about 46,000 updates (48.7B tokens) and BPB near 0.785-0.79; the same method over-predicted the 9-block 4-hour results by 0.003-0.004. Not evidence.",
+    "costs": {
+      "device_time_hours": 4.4,
+      "checkpoint_bytes": 1073764596
+    }
+  }
+}

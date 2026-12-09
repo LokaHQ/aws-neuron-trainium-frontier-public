@@ -1,0 +1,165 @@
+{
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": null,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "Unmeasured at 16 blocks and 2,097,152 tokens per update; the fractional time schedule needs no update estimate."
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "averaging": {
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "start_fraction": 0.9,
+    "half_life_fraction": 0.02,
+    "period_updates": 10,
+    "blend": 0.65,
+    "norm_restoration": true,
+    "ema_buffer_bytes_per_rank_est": 4194304,
+    "checkpoint_finalization_reserve_seconds": 15,
+    "extra_reserve_vs_parent_seconds": 0,
+    "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+    "extra_reserve_vs_retained01_seconds": 10
+  },
+  "norm_restoration": {
+    "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "terminal_all_reduce_payload_bytes": 16,
+    "zero_current_norm": "leave unchanged",
+    "norm_ratio_dtype": "float32",
+    "whole_matrix_not_per_shard": true,
+    "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+    "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+  },
+  "latest_launch_utc": "2026-10-16T06:00:00Z",
+  "instance_end": "Capacity block ends 2026-10-16T11:30Z; export required artifacts before 11:00Z",
+  "budget_seconds": 1800,
+  "device_batch_size": 16,
+  "grad_accumulation": 1,
+  "global_batch_tokens": 1048576,
+  "control": {
+    "run_id": "26-depth16-fast",
+    "attempt_id": "probe-1800-02",
+    "budget_seconds": 1800,
+    "recorded": {
+      "val_bpb": 0.8247634001232053,
+      "core": 0.1997826136213371,
+      "optimizer_updates": 5727,
+      "global_batch_tokens": 1048576
+    }
+  },
+  "run_id": "31-depth16-ve3",
+  "created_at_utc": "2026-10-12T12:38:18.361518+00:00",
+  "phase": "complete",
+  "source_sha256": "03f7eedc1667fdd4a22783dfc779caf5070a2d1e69a041921a4edbc1b32b7f4f",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "parent_provenance": {
+    "base": "26-depth16-fast probe-1800-02 source d77676d12583ce30b09646b390cfcb3c74befc09ec56893eae21ef661aeaee56",
+    "user_decision": "2026-10-12 ~12:40 UTC: the user chose idea #1 (three value-embedding tables) on parent 26."
+  },
+  "intended_differences": [
+    "VALUE_EMBEDS 1 -> 3 in 26's source: value tables on layers 0-2 and 13-15 (table i shared by layer i and layer 13+i), as modded-nanogpt's three-table layout; nothing else"
+  ],
+  "numerical_changes": [
+    "Two extra [32768, 1024] value-embedding tables (+67.1M parameters) trained by the existing ZeRO-sharded AdamW table group at VALUE_EMBED_LR; four more layers mix a value embedding through their existing ve_lambdas"
+  ],
+  "idea": "Every run in this repository used one value-embedding table, inherited from the 9-block model, so at 16 blocks only layers 0 and 15 receive token identity in their values. modded-nanogpt uses three tables on the first and last three layers.",
+  "hypothesis": "More token-identity capacity in attention values lowers BPB and raises CORE at 1800s, at a small throughput cost from two extra lookups and table gradients.",
+  "primary_criterion": {
+    "val_bpb_strict_upper_bound": 0.8247634001232053,
+    "core_inclusive_lower_bound": 0.1947826136213371,
+    "requires_both_scorers": true,
+    "basis": "Learning change at 1800s against 26 probe-1800-02: BPB strictly below 26 and CORE not below 26 minus 0.005 (as 27 and 29).",
+    "interpretation": "Single seed-42 probe evidence; no KEEP implied."
+  },
+  "falsifier": "Compile/memory failure, divergence, BPB at or above 26, or CORE below 26 minus 0.005.",
+  "model_scale": {
+    "depth": 16,
+    "value_embedding_tables": 3,
+    "parameter_increase": 67108864
+  },
+  "device_sharing": "Launch only when no training/scoring process is active (guarded) and after a CLAIM with an objection window in the coordination file.",
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "device_batch_size": 16,
+      "grad_accumulation": 1,
+      "global_batch_tokens": 1048576,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "training_hang_limit_seconds": 5400,
+      "phase": "complete",
+      "launched_at_utc": "2026-10-12T12:44:40Z",
+      "launch_method": "tmux on the server via SSM send-command"
+    },
+    {
+      "attempt_id": "full-14400-01",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "device_batch_size": 16,
+      "grad_accumulation": 1,
+      "global_batch_tokens": 1048576,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "training_hang_limit_seconds": 18000,
+      "phase": "complete",
+      "launched_at_utc": "2026-10-12T15:37:20Z",
+      "launch_method": "tmux on the server via SSM send-command",
+      "note": "User-ordered four-hour validation of the unchanged source; see full_validation."
+    }
+  ],
+  "local_checks": "Source differs from 26 only in VALUE_EMBEDS (diff); ZeRO table sharding handles N same-shape tables; inference loads through train.load_for_eval with the checkpoint config.",
+  "full_validation": {
+    "attempt_id": "full-14400-01",
+    "stage": "full",
+    "budget_seconds": 14400,
+    "device_batch_size": 16,
+    "global_batch_tokens": 1048576,
+    "authorized": "2026-10-12 ~15:35 UTC: the user ordered a 14400s run of this exact source with both scorers, as the leaderboard candidate, after 32 (copy head) improved BPB but lost 0.027 CORE.",
+    "launch": "bash support/run_control.sh full full-14400-01 16 (no profile capture)",
+    "comparison": "00-baseline full-14400-01 (BPB 0.807847, CORE 0.205588) and 24-head-bwd-fused full-14400-01 (BPB 0.809087, CORE 0.204059)",
+    "declared_at_utc": "2026-10-12T15:36:53.194997+00:00"
+  }
+}

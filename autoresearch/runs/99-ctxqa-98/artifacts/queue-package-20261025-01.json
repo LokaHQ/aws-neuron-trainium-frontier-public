@@ -1,0 +1,69 @@
+{
+  "run_id": "99-ctxqa-98",
+  "source_sha256": "921e40719bdc5945248a29053df2de0c618f3f36e0d172eeca84a390a6caa5f6",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "HOSTMEM_NATIVE_BUILD_ROOT=/tmp/frontier-code-cache NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "files": {
+    "train.py": {
+      "bytes": 754468,
+      "sha256": "921e40719bdc5945248a29053df2de0c618f3f36e0d172eeca84a390a6caa5f6"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "label": "20261025-01",
+  "status": "prepared_not_submitted",
+  "prepared_at_utc": "2026-10-25T12:04:42+00:00",
+  "source_changes": "None: the upload is the canonical train.py and inference.py byte for byte.",
+  "checks": {
+    "local_checks": {
+      "receipt": "autoresearch/runs/99-ctxqa-98/artifacts/local-checks.json",
+      "status": "passed",
+      "checked_at_utc": "2026-10-25T00:00:00Z",
+      "names": [
+        "check_98.py (CPU, run 99 source)",
+        "check_ctxqa99.py (CPU, Codex-written)",
+        "data yield (local shards 00000-00004)",
+        "make lint / make check / make autoresearch-check"
+      ]
+    },
+    "prepare_check": "check passed (prepare.check_submission, lifted without torch by 00-baseline/support/submission_check_static_2026_10_25.py)",
+    "upload_settings": "each present exactly once",
+    "plan_hashes": "train.py, inference.py and prepare.py match"
+  },
+  "evidence": {
+    "attempt": "autoresearch/runs/99-ctxqa-98/out/full/full-14400-01",
+    "status": {
+      "phase": "complete",
+      "exit_code": 0,
+      "finished_at_utc": "2026-10-25T03:21:58.519901+00:00"
+    },
+    "val_bpb": 0.7175877778002506,
+    "core": 0.3028341130312975,
+    "core_wall_seconds": 868.7730928639648,
+    "core_limit_seconds": 3600,
+    "stored_data": {
+      "receipt": "autoresearch/runs/00-baseline/artifacts/stored-data-99-2026-10-25.json",
+      "checkpoint_bytes": 102993285328,
+      "non_parameter_bytes": 1006678932,
+      "allowance_bytes": 1073741824,
+      "fits": true
+    }
+  },
+  "limitations": [
+    "Packaged without torch: prepare's submission check ran through its own functions lifted by syntax tree; `make check`, which imports torch, was not run in this window.",
+    "No new device execution: the evidence is the recorded four-hour attempt of this exact source.",
+    "The launch command sets HOSTMEM_NATIVE_BUILD_ROOT=/tmp/frontier-code-cache. The C++ host kernel (torch.utils.cpp_extension.load_inline, built at startup) otherwise builds under /mnt/frontier-data, this server's data mount; without a writable build root the source falls back to its slower torch path (0.93 s per update against 0.79 s in run 98's ladder). The recorded four-hour attempt used the default root and loaded the build cached at 2026-10-24 21:59Z (tag 4ae55a7f98ce, about 13 s to build). A build into /tmp has not been tested yet.",
+    "The training text includes re-laid layouts of permitted shard text (brackets, Q&A, repeat, cloze and passage-preserving Q&A blocks, answers weighted 8). Their acceptability is left to the organizers' review (the collaborator’s decision, 2026-10-24).",
+    "The one-byte host state puts about 315 GB in /dev/shm by the source (an estimate, not a measurement)."
+  ],
+  "submission": "Not submitted. The user decides, through the portal.",
+  "archive": {
+    "path": "autoresearch/runs/99-ctxqa-98/artifacts/submission-20261025-01.zip",
+    "bytes": 159597,
+    "sha256": "ef48886044e8af0da1c33f6f60bf499c35ad752818662761850e91484dbc9d7f"
+  }
+}

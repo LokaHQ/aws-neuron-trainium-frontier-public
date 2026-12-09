@@ -1,0 +1,340 @@
+{
+  "run_id": "39-trigram-ve",
+  "attempt_id": "probe-1800-01",
+  "stage": "probe",
+  "instance_id": "i-REDACTED",
+  "server_checkout": "/home/ubuntu/aws-neuron-trainium-frontier",
+  "server_commit": "9888fe942415d7ee88a376c1489ed9f279bb17d7",
+  "exported_at_utc": "2026-10-13T06:48:03.438557+00:00",
+  "archive": {
+    "name": "probe-1800-01.tar.gz",
+    "bytes": 1751508661,
+    "sha256": "1a1c76c980b6e7fd58673fcd72a49b8809d3152aa62f1489f32cda08ced06e2b"
+  },
+  "verified_at_utc": "2026-10-13T06:48:41.576192+00:00",
+  "transport": "Eight same-host loopback HTTP streams (127.0.0.1:17206-17213) served by the existing ssm_transfer_server.py on the instance itself; no SSM port-forwarding sessions were needed because this session runs on the server and the receiving checkout is the server checkout.",
+  "local_run_path": "autoresearch/runs/39-trigram-ve",
+  "files": [
+    {
+      "path": "autoresearch/core-bundle.json",
+      "bytes": 828,
+      "sha256": "7db9bb10f0ff53f7da65ecb577b5633a732f2ecea8320460c75973ac4baf849c",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/server-records/autoresearch/core-bundle.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/artifacts/experiment-plan.json",
+      "bytes": 7436,
+      "sha256": "ee438c92b08c3a54ebed186d390c9ba45ed5a1173de06523db4987c2f8c2625c",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/server-records/autoresearch/runs/39-trigram-ve/artifacts/experiment-plan.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/artifacts/local-checks.json",
+      "bytes": 1882,
+      "sha256": "12e0b2f87a0a67b533465fbbce1e3e66ac686d21ca5ab3faf125bebfc1d38efa",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/server-records/autoresearch/runs/39-trigram-ve/artifacts/local-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/server-records/autoresearch/runs/39-trigram-ve/inference.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/metrics.json",
+      "bytes": 204,
+      "sha256": "f847288e95530f74b2c5067513433266a8ac5a345a7035804c8f19bc5b7d0433",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/server-records/autoresearch/runs/39-trigram-ve/metrics.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/core-driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/core-driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/core-provenance.json",
+      "bytes": 1515,
+      "sha256": "fa3b62db68e5659b59f77d55506fe1c8d03609d26dac0ea858e5e90651e63cc3",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/core-provenance.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/core-status.json",
+      "bytes": 101,
+      "sha256": "81f12c11fc31e34b26e6127c826be73aba4c7921c65ded2738a5f2aeea6a3617",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/core-status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/core.json",
+      "bytes": 2010,
+      "sha256": "7131f17d800453e26b439048c61ed4946ec2636951ccc0b263191a10e1b6f543",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/core.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/core.log",
+      "bytes": 80921,
+      "sha256": "0127beafeecdb12c24d25aa46a9c7780c1859d05fbb890e1193b1645ce33e71e",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/core.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "41ce2edb52e67096d5b937daecd47124f1a1742ebe551166e36f9a99ca22aa21",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/eval-public.log",
+      "bytes": 2302,
+      "sha256": "b12a6be4d6c22e47ff5578dbf336ddbebabe7a49c3f832b967b75aa4db0db499",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/eval-public.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/executed-control.sh",
+      "bytes": 4970,
+      "sha256": "64864cfcf67f41eb79a702dd1018c9615e390b8b6df30828fe3ab47be61fbc2c",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/final.pt",
+      "bytes": 1879073730,
+      "sha256": "675c80ca0c007eaa710eedee52713cb1043b4212d0a7dae2c4a85ac325048f07",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/final.pt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/preflight.log",
+      "bytes": 5193,
+      "sha256": "54175b10d3e3924b4bb35e3c5090e44c5a159318246aac3e73ac0cbf2d0eeea7",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/runtime-deps/tiktoken/__init__.py",
+      "bytes": 346,
+      "sha256": "3feb6a819185a05dc4112d0a826f16c92079eda97dd54b0982fb196ffce06f11",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/runtime-deps/tiktoken/__init__.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/runtime-deps/tiktoken/_educational.py",
+      "bytes": 8229,
+      "sha256": "4d414ea7c43dd568eb4ef18a842344cab86dbdaf365257a75df84fcbdcd2ed54",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/runtime-deps/tiktoken/_educational.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 3442848,
+      "sha256": "5f34748b2afcbb453d39a57ed12a53873f3ba4bfe4737f549456bcbdbcafb3fc",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/runtime-deps/tiktoken/core.py",
+      "bytes": 17601,
+      "sha256": "3c136f06b05992855dc329216dfa1fa5b6718cccd3d79f658262de8f871f45f0",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/runtime-deps/tiktoken/core.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/runtime-deps/tiktoken/load.py",
+      "bytes": 5887,
+      "sha256": "43c3cfb29dc48a74e70e0c85bb01cfd96a3de069a98de8778ccab7f72a2836cc",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/runtime-deps/tiktoken/load.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/runtime-deps/tiktoken/model.py",
+      "bytes": 4061,
+      "sha256": "779ee48b1b24b08bfa5444a77558ef9860518fc2eb485180c14095e7166dc519",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/runtime-deps/tiktoken/model.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/runtime-deps/tiktoken/py.typed",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/runtime-deps/tiktoken/py.typed",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/runtime-deps/tiktoken/registry.py",
+      "bytes": 3256,
+      "sha256": "edf92d65b27529c9bcb15c968047c8cbe6717d4bdc5eea4b50d5ca3df486c105",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/runtime-deps/tiktoken/registry.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "bytes": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "bytes": 6669,
+      "sha256": "d7f56e95481c32409b7159ed5e12b15176b82d36b680d17bd66c1350d6b59364",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "bytes": 1577,
+      "sha256": "aa52f6faae4417fa93a76040d1aa37613dc790cec8e63ebdacb478d3ef0ae4c5",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "bytes": 113,
+      "sha256": "a1480a2dc12a7f86f750de7133b0492aeecb253448c1098ffde146e52cc119a4",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "bytes": 1078,
+      "sha256": "418cb499b436128d653d79941333a5437b7be2ea9213dcc2f04d15d5d2c51d86",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "bytes": 22,
+      "sha256": "e781b931c7909ee0fb117be9ee3cc6c430daa40d623b0b21efb8e108df562a47",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/runtime-deps/tiktoken_ext/openai_public.py",
+      "bytes": 5613,
+      "sha256": "954392738e60d0fb6dca1dad80872efc47c8e2733babecbbf0a23970ed66c2cb",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/runtime-deps/tiktoken_ext/openai_public.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/status.json",
+      "bytes": 101,
+      "sha256": "864177aedf4f699607b525908fa56c8479a33435c2776a1438c4fab0d80dd207",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/steps.log",
+      "bytes": 23345,
+      "sha256": "fac694608cc05655a7ef406b091b90785418ac9f757bef8fe671bd60afe313a2",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/train.log",
+      "bytes": 142647,
+      "sha256": "48237a6279e1ea1a075c18508269ec24f5eef4ccb18f836218210754d3d015af",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "b87b191b03bd592b23321bb677f7e4273a12dba6176fc20a2a6a3e2dbef0f71d",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/training-finished.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "1a617c5e9f08cc00774edc852f04fe871506670568155d987bcfd47b293c510c",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/report.md",
+      "bytes": 2087,
+      "sha256": "d862238b2c4917e09f23a8c95bb88e12cfabf95764789523729549049d1ce86a",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/server-records/autoresearch/runs/39-trigram-ve/report.md",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/support/check_candidate.py",
+      "bytes": 13878,
+      "sha256": "49d9b11a37a14fd7dca7dd130487f523b2f5f4d5933ffe8702b91f6a16368ba8",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/server-records/autoresearch/runs/39-trigram-ve/support/check_candidate.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/support/evaluate_core.sh",
+      "bytes": 3458,
+      "sha256": "f3eb36f6bcaa12e6d173bee35084abf90cd75ebd339a2d5ff2e07925f7c7d5cb",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/server-records/autoresearch/runs/39-trigram-ve/support/evaluate_core.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/support/plot_training.py",
+      "bytes": 4966,
+      "sha256": "20bb2709ae887832c22e9e072a2843ffd9d9ae2f4fad79971a59d236304bce4e",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/server-records/autoresearch/runs/39-trigram-ve/support/plot_training.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/support/run_control.sh",
+      "bytes": 4970,
+      "sha256": "64864cfcf67f41eb79a702dd1018c9615e390b8b6df30828fe3ab47be61fbc2c",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/server-records/autoresearch/runs/39-trigram-ve/support/run_control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/support/verify_corpus.py",
+      "bytes": 2618,
+      "sha256": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/server-records/autoresearch/runs/39-trigram-ve/support/verify_corpus.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/39-trigram-ve/train.py",
+      "bytes": 416431,
+      "sha256": "204ffd38546ac0ced213e54729053b8934abbacc88665d469100f3b59b69d194",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/server-records/autoresearch/runs/39-trigram-ve/train.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs.jsonl",
+      "bytes": 205574,
+      "sha256": "c7751e09bdce85603ad3cb8547b43c18ab86b1308456af5f6b55c7a703df6b15",
+      "local_path": "autoresearch/runs/39-trigram-ve/out/probe/probe-1800-01/server-records/autoresearch/runs.jsonl",
+      "verified": true
+    }
+  ],
+  "server_copies_retained": true,
+  "ui_verification": "pending",
+  "reconciliation": "Divergent report/config/derived metrics and server ledger preserved in per-attempt server-records; local canonical records are updated from verified outputs.",
+  "receiving_checkout": "/home/ubuntu/aws-neuron-trainium-frontier (server checkout; out/ symlinks to /mnt/frontier-data/frontier-attempts)",
+  "off_server_copy": "pending: no laptop checkout reachable from this session; export retained at /mnt/frontier-data/frontier-exports/39-trigram-ve-probe-1800-01-handoff-01 for a later SSM receive",
+  "export_directory": "/mnt/frontier-data/frontier-exports/39-trigram-ve-probe-1800-01-handoff-01"
+}

@@ -1,0 +1,48 @@
+{
+  "run_id": "99-ctxqa-98",
+  "attempt_id": "official-20261025-01",
+  "status": "prepared",
+  "prepared_at_utc": "2026-10-24T23:30:08.535527+00:00",
+  "source_sha256": "921e40719bdc5945248a29053df2de0c618f3f36e0d172eeca84a390a6caa5f6",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "source_changes": "None: identical to full-14400-01 preflight source.",
+  "local_scoring_pending": true,
+  "source": "autoresearch/runs/99-ctxqa-98/out/full/official-20261025-01/train.py",
+  "inference": "autoresearch/runs/99-ctxqa-98/out/full/official-20261025-01/inference.py",
+  "budget_seconds": 14400,
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "files": {
+    "train.py": {
+      "sha256": "921e40719bdc5945248a29053df2de0c618f3f36e0d172eeca84a390a6caa5f6",
+      "bytes": 754468
+    },
+    "inference.py": {
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "bytes": 3253
+    }
+  },
+  "local_val_bpb": null,
+  "local_core": null,
+  "local_core_wall_seconds": null,
+  "checkpoint_size": null,
+  "compliance": {
+    "eligible_parameters": "Backbone, hashed rows and OM rows initialize without training statistics and update via model output-loss gradients. Count scratch discarded. OM tags classified as stored data.",
+    "eligible_parameter_bytes": null,
+    "non_parameter_bytes": null,
+    "stored_data_plan": "1,006,632,960 uint8 OM tags plus small buffers/metadata; below 1 GiB by plan, final checkpoint unmeasured.",
+    "label_confirmation": "Fixed-label wording remains unconfirmed by AWS; prior run 97 waiver retained in memory. the user explicitly ordered run 99 submission October 25, 2026; no organizer approval claimed."
+  },
+  "cpu_checks": {
+    "scope": "Disposable six-block CPU fixture, 64-token context, nonzero hashed/OM rows and tags",
+    "checkpoint_roundtrip_logits_bitwise_equal": true,
+    "linear_inputs_outputs_and_logits_fp32": true,
+    "causality_batch_independence_determinism_worker_contract": true,
+    "limitations": "CPU fixture; run 99 full-size device scoring and checkpoint handoff pending."
+  },
+  "prepare_check": "check passed",
+  "archive": {
+    "path": "autoresearch/runs/99-ctxqa-98/artifacts/submission-20261025-01.zip",
+    "bytes": 159364,
+    "sha256": "e6e630fd1faa0803a65f939d1def2cdb817a5b7128a990b68a9a11fa41b6853b"
+  }
+}

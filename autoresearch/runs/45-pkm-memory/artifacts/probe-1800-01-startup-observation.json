@@ -1,0 +1,39 @@
+{
+  "observed_at_utc": "2026-10-13T20:24:30.396709+00:00",
+  "training_started": "2026-10-13T20:18:36Z\n",
+  "logged_step_boundaries": 6,
+  "last_boundaries": [
+    "3",
+    "4",
+    "5"
+  ],
+  "train_lines": [
+    "device=neuron dtype=torch.bfloat16 world_size=64",
+    "model_config={'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 16, 'n_head': 8, 'n_embd': 1024, 'use_bigram_hash': False, 'bigram_vocab_size': 3072, 'bigram_dim': 128, 'xsa_last_n': 3, 'use_smear': True, 'use_value_residual': False, 'use_ortho_init': True, 'value_embeds': 3, 'ngram_tables': 2, 'memory_layer': 8, 'memory_keys_a': 2048, 'memory_keys_b': 4096, 'memory_heads': 2, 'memory_half': 32, 'memory_top_k': 8, 'memory_value_width': 1024}",
+    "num_params=8,995,210,284",
+    "step 00000 | loss 10.3971 | lrm 0.050 | dt 157.53s | tok/s 6,656 | remaining_steps 999999 | remaining_time 1632s | epoch 1",
+    "step 00001 | loss 10.3670 | lrm 0.100 | dt 25.82s | tok/s 40,617 | remaining_steps 999998 | remaining_time 1606s | epoch 1",
+    "step 00002 | loss 10.2989 | lrm 0.150 | dt 25.70s | tok/s 40,801 | remaining_steps 999997 | remaining_time 1580s | epoch 1",
+    "step 00003 | loss 10.1512 | lrm 0.200 | dt 25.71s | tok/s 40,790 | remaining_steps 999996 | remaining_time 1555s | epoch 1",
+    "step 00004 | loss 9.8568 | lrm 0.250 | dt 25.69s | tok/s 40,812 | remaining_steps 999995 | remaining_time 1800s | epoch 1"
+  ],
+  "tail": "0), ((1024, 1024), 1, 0), ((1024, 1024), 1, 0), ((1024, 1024), 1, 0), ((1024, 1024), 1, 0), ((1024, 1024), 1, 0), ((1024, 1024), 1, 0), ((1024, 1024), 1, 0), ((1024, 1024), 1, 0), ((1024, 1024), 1, 0), ((1024, 1024), 3, 0), ((1024, 1024), 3, 0), ((1024, 1024), 3, 0), ((1024, 1024), 3, 0), ((1024, 1024), 3, 0), ((1024, 1024), 3, 0)]\nzero tables: 7 x (32768, 1024) -> 512 rows per rank\nstep 00000 | loss 10.3971 | lrm 0.050 | dt 157.53s | tok/s 6,656 | remaining_steps 999999 | remaining_time 1632s | epoch 1\nstep 00001 | loss 10.3670 | lrm 0.100 | dt 25.82s | tok/s 40,617 | remaining_steps 999998 | remaining_time 1606s | epoch 1\nstep 00002 | loss 10.2989 | lrm 0.150 | dt 25.70s | tok/s 40,801 | remaining_steps 999997 | remaining_time 1580s | epoch 1\nstep 00003 | loss 10.1512 | lrm 0.200 | dt 25.71s | tok/s 40,790 | remaining_steps 999996 | remaining_time 1555s | epoch 1\nstep 00004 | loss 9.8568 | lrm 0.250 | dt 25.69s | tok/s 40,812 | remaining_steps 999995 | remaining_time 1800s | epoch 1\n",
+  "smoke_completed": "exit=0\n",
+  "smoke_consolidation": [
+    "synthetic memory consolidation seconds=24.749",
+    "compile-only synthetic training step completed"
+  ],
+  "data_inventory": {
+    "cache": "/mnt/frontier-data/neuron_competition_r2/data",
+    "training_shard_count": 6500,
+    "public_validation_shards": [
+      6542
+    ],
+    "inventory_metadata_sha256": "298e07c2711780975bd6fab1d2f707b14c91a2a20216bc5184cb09a20b81a2ed",
+    "verification": "Exact filenames, sizes and readable Parquet metadata; metadata fingerprint is not a content checksum.",
+    "source": "Unchanged official prepare.py setup downloader; HTTPS ClimbMix",
+    "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+    "cache_environment": "/mnt/frontier-data/neuron_competition_r2"
+  },
+  "status": null
+}

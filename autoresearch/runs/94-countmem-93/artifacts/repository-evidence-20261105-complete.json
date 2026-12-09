@@ -1,0 +1,35 @@
+{
+  "run_id": "94-countmem-93",
+  "files": [
+    {
+      "path": "autoresearch/runs/94-countmem-93/artifacts/final-pt-sha256-bpb93-01.txt",
+      "bytes": 113,
+      "sha256": "016e3fb1ad2aa085b3e50a57bc218606d2a32f64c99c4b1b40ac3939d645af2e"
+    },
+    {
+      "path": "autoresearch/runs/94-countmem-93/artifacts/final-pt-sha256-bpb94-01.txt",
+      "bytes": 113,
+      "sha256": "fd7ee3e2c5deea8f4a21cf46af563add28c5e133ad9d32f966efc955cae68868"
+    }
+  ],
+  "local_only_profiling_files": [],
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "archive": {
+    "bytes": 707,
+    "sha256": "2ce1086b17c106ec717ef2b24bc58d6a73e8574b3cc3d936774aa9f850ef5273"
+  },
+  "parts": [
+    {
+      "name": "repository-evidence-20261105-complete.tar.gz.part-000",
+      "bytes": 707,
+      "sha256": "2ce1086b17c106ec717ef2b24bc58d6a73e8574b3cc3d936774aa9f850ef5273"
+    }
+  ],
+  "restore": "Concatenate parts in listed order, verify the concatenated SHA256, extract gzip tar, then verify each file against _repository-manifest.json.",
+  "raw_snapshot": {
+    "path": "autoresearch/runs/94-countmem-93/out/import-20261105-complete/server-snapshot-20261105-complete.tar.gz",
+    "bytes": 887,
+    "sha256": "506b216181fa93be60286e0f35263bd1a099232016f72ff78e35d9c77521fbff",
+    "storage": "Local ignored output; complete source snapshot including large historical profiles."
+  }
+}

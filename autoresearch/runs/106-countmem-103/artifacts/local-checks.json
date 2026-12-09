@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "source_sha256": "4134bfc18e8c25d4162bf712108b529e1784fcc04ae4411c83ef1f648e769310",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checked_at_utc": "2026-10-27T03:14:41+00:00",
+  "checks": {
+    "source": "PASS: run 103's source plus exactly the four count-memory edits and the screens ['canon']; inference.py identical",
+    "check_106.py defaults (CPU)": "PASS: count settings equal run 94's (COUNT_ORDERS, COUNT_SLOTS, COUNT_CHUNK_BITS, COUNT_SEED, COUNT_TAGS, COUNT_MINS, COUNT_KEEP, COUNT_BUCKET, COUNT_PRUNE, COUNT_SCAN_BLOCK, COUNT_KEYS, COUNT_KEY_MULT); 11 host-memory heads, no count gate, compaction at the end, reserve 240 s; no OM heads, layouts on, canonical ids True, signed hashing False, head orders [2, 2, 4, 4, 3, 3, 3, 3], global row optimizer; count tables and canonical ids 940,131,072 bytes",
+    "check_count106.py (CPU)": "PASS: check_count106.py; count gate off == run 94 (loss 10.396832, count-dim gradients) True",
+    "check_106.py hostmem (CPU)": "PASS (alphabet 40): count hits per observe [0, 250, 126, 126, 126, 126, 126, 126, 126, 126, 126, 126, 126, 126], compaction kept [63, 0] (pruned [0, 62]); export -> scoring hostmem_lookup == training gather after compaction (count rows read, hashed rows trained); count rows are parameters [COUNT_KEYS, d]; the only exported buffers are ['countmem.0.table', 'countmem.1.table'] || PASS (alphabet 6): count hits per observe [0, 250, 164, 164, 164, 164, 164, 164, 164, 164, 164, 164, 164, 164], compaction kept [30, 18] (pruned [0, 34]); export -> scoring hostmem_lookup == training gather after compaction (count rows read, hashed rows trained); count rows are parameters [COUNT_KEYS, d]; the only exported buffers are ['countmem.0.table', 'countmem.1.table']",
+    "prepare.py check": "check passed (prepare.check_submission, lifted without torch)",
+    "ruff": "All checks passed!"
+  },
+  "not_checked": "No device check: the count heads have not run on the device in run 97's code base (runs 94 and 95 ran them in theirs); the multi-rank exchange is not exercised here. The probe count-01 does."
+}

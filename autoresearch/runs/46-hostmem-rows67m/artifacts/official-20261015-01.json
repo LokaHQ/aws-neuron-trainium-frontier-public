@@ -1,0 +1,42 @@
+{
+  "run_id": "46-hostmem-rows67m",
+  "attempt_id": "official-20261015-01",
+  "status": "SUBMITTED",
+  "measured_attempt": "full-14400-01",
+  "parent_source_sha256": "379e5ac66f5c4b5b385e7a5a39f23358ea03c77ab6e11699d781c6967e2b2b81",
+  "source_sha256": "96b081d140f69978c4080b23f20ada763f8459c82694a02479abeec55f000bef",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "changes": "Only launch defaults: batch 16, 1048576 tokens, allocator and compiler LNC2 settings",
+  "source": "autoresearch/runs/46-hostmem-rows67m/out/full/official-20261015-01/train.py",
+  "inference": "autoresearch/runs/46-hostmem-rows67m/out/full/official-20261015-01/inference.py",
+  "local_scores": {
+    "val_bpb": 0.731434377664984,
+    "core": 0.2875551232767472
+  },
+  "host_memory": "Unchanged: 8 x 67108864 x 64 BF16 checkpoint tables; training uses unique temporary /dev/shm directory with source-owned cleanup",
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "cpu_checks": {
+    "canonical_hashes_match_measured_server_preflight": "PASS",
+    "inverse_packaging_diff_matches_canonical_source_exactly": "PASS",
+    "batch_and_accumulation": "PASS",
+    "runtime_settings_before_torch_import": "PASS",
+    "host_memory_configuration_and_reserve_unchanged": "PASS",
+    "hardware_execution": "not repeated; measured canonical full run is the device evidence"
+  },
+  "project_checks": {
+    "make lint": "PASS",
+    "make check": "PASS",
+    "make autoresearch-check": "BLOCKED: existing untracked run 55 report lacks required sections",
+    "standalone_submission_check": "PASS"
+  },
+  "submission_id": "sub-84847d08",
+  "confirmed_at_utc": "2026-10-14T23:07:41.647Z",
+  "portal_confirmation": "Submitted sub-84847d08 — pipeline triggered. View status in My Submissions.",
+  "status_visibility": {
+    "status": "blocked",
+    "error": "you can only view your own team's submissions",
+    "pipeline_status": "unknown; submission receipt confirmed"
+  }
+}

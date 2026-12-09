@@ -1,0 +1,44 @@
+[W1013 20:06:50.711708471 OperatorEntry.cpp:208] Warning: Warning only once for all operators,  other operators may also be overridden.
+  Overriding a previously registered kernel for the same operator and the same dispatch key
+  operator: aten::gather.out(Tensor self, int dim, Tensor index, *, bool sparse_grad=False, Tensor(a!) out) -> Tensor(a!)
+    registered at /pytorch/build/aten/src/ATen/RegisterSchema.cpp:6
+  dispatch key: PrivateUse1
+  previous kernel: registered at /pytorch/build/aten/src/ATen/RegisterCPU_3.cpp:7637
+       new kernel: registered at NeuronDispatcher.cpp:0 (function operator())
+{"rows": 256, "requests": 256, "mode": "all-same", "relative_l2": 1.87485255872564e-07, "max_abs": 9.5367431640625e-07, "passed": true, "seconds": 1.392520143010188}
+{"rows": 256, "requests": 512, "mode": "many-repeats", "relative_l2": 8.879119156148977e-08, "max_abs": 2.384185791015625e-07, "passed": true, "seconds": 1.4109962850343436}
+{"rows": 8388608, "requests": 8192, "mode": "mixed", "relative_l2": 5.828999657018277e-09, "max_abs": 2.9802322387695312e-08, "passed": true, "seconds": 10.770894948975183}
+{
+  "passed": true,
+  "cases": [
+    {
+      "rows": 256,
+      "requests": 256,
+      "mode": "all-same",
+      "relative_l2": 1.87485255872564e-07,
+      "max_abs": 9.5367431640625e-07,
+      "passed": true,
+      "seconds": 1.392520143010188
+    },
+    {
+      "rows": 256,
+      "requests": 512,
+      "mode": "many-repeats",
+      "relative_l2": 8.879119156148977e-08,
+      "max_abs": 2.384185791015625e-07,
+      "passed": true,
+      "seconds": 1.4109962850343436
+    },
+    {
+      "rows": 8388608,
+      "requests": 8192,
+      "mode": "mixed",
+      "relative_l2": 5.828999657018277e-09,
+      "max_abs": 2.9802322387695312e-08,
+      "passed": true,
+      "seconds": 10.770894948975183
+    }
+  ],
+  "scope": "Native scatter kernel only; no training checkpoint",
+  "wall_seconds": 22.00922659301432
+}

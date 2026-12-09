@@ -1,0 +1,330 @@
+{
+  "run_id": "34-depth24-ve3",
+  "attempt_id": "probe-1800-01",
+  "stage": "probe",
+  "instance_id": "i-REDACTED",
+  "server_checkout": "/home/ubuntu/aws-neuron-trainium-frontier",
+  "server_commit": "4b49fe67377a082c23ddb6715ffa177849872a73",
+  "exported_at_utc": "2026-10-13T14:29:26.406243+00:00",
+  "archive": {
+    "name": "probe-1800-01.tar.gz",
+    "bytes": 1814138923,
+    "sha256": "be6d6de4819beb2e59c8424056120d0c889fc1e289d6f16c549557e740bc6f62"
+  },
+  "verified_at_utc": "2026-10-13T14:35:04.019936+00:00",
+  "transport": "Eight loopback HTTP streams through authenticated AWS SSM port-forwarding sessions.",
+  "local_run_path": "autoresearch/runs/34-depth24-ve3",
+  "files": [
+    {
+      "path": "autoresearch/core-bundle.json",
+      "bytes": 828,
+      "sha256": "7db9bb10f0ff53f7da65ecb577b5633a732f2ecea8320460c75973ac4baf849c",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/server-records/autoresearch/core-bundle.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/artifacts/experiment-plan.json",
+      "bytes": 7808,
+      "sha256": "7b2146bdd855079b6587ff7513c3f4895fe2c5885a8e4811b2450c1d56e0ac5e",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/server-records/autoresearch/runs/34-depth24-ve3/artifacts/experiment-plan.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/artifacts/local-checks.json",
+      "bytes": 1373,
+      "sha256": "cb05042bd4922e0cda33d6c5858b0fe7fbf5618db105183d3e3fe751b49e94bc",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/server-records/autoresearch/runs/34-depth24-ve3/artifacts/local-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/server-records/autoresearch/runs/34-depth24-ve3/inference.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/metrics.json",
+      "bytes": 205,
+      "sha256": "b46cb029e5100d061bbefe4c0c6d6b32c617faf319b85bc25bf92b191efb83aa",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/server-records/autoresearch/runs/34-depth24-ve3/metrics.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/core-driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/core-driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/core-provenance.json",
+      "bytes": 1516,
+      "sha256": "be667f71bc5fe55d50cf7b830e46585a31d7d62808976e5daeeeb49a0f7b5863",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/core-provenance.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/core-status.json",
+      "bytes": 101,
+      "sha256": "5fe7dfeccf4f2670308127f17abf8f7aafbc4086f979715051570e15e017f7fc",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/core-status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/core.json",
+      "bytes": 2028,
+      "sha256": "9eb0e942432c9fe3ce3cbcd613ca5d8e8b29e04bdfbbf595698e064db71e7640",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/core.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/core.log",
+      "bytes": 80944,
+      "sha256": "c592f1f2901518efe1474492505540ca6da621e0b154feb7a50d905089eecf01",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/core.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "aee5f72e8adac39dbc14b79f83b6376eaaf5ad580a2b59c0f754a4b88896aad1",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/eval-public.log",
+      "bytes": 2254,
+      "sha256": "9c42ad86a8092e545ff6855501642e7518e5c96648279e51be96c5dead2ea8dd",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/eval-public.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/executed-control.sh",
+      "bytes": 4974,
+      "sha256": "93b0e3925723b107aba71491444cb00a8ebc6cc1a987789d612d04ae9f36b0b2",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/final.pt",
+      "bytes": 1946190071,
+      "sha256": "29897e5a97b22a0a38d64290b83fb63f706e909a0e39b6fbf979ea23a453de00",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/final.pt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/preflight.log",
+      "bytes": 5046,
+      "sha256": "68e2b09e51b2218682bb76cbf2c8786aecb43dc1f63ee32ac848528db13f6963",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/runtime-deps/tiktoken/__init__.py",
+      "bytes": 346,
+      "sha256": "3feb6a819185a05dc4112d0a826f16c92079eda97dd54b0982fb196ffce06f11",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/runtime-deps/tiktoken/__init__.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/runtime-deps/tiktoken/_educational.py",
+      "bytes": 8229,
+      "sha256": "4d414ea7c43dd568eb4ef18a842344cab86dbdaf365257a75df84fcbdcd2ed54",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/runtime-deps/tiktoken/_educational.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 3442848,
+      "sha256": "5f34748b2afcbb453d39a57ed12a53873f3ba4bfe4737f549456bcbdbcafb3fc",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/runtime-deps/tiktoken/core.py",
+      "bytes": 17601,
+      "sha256": "3c136f06b05992855dc329216dfa1fa5b6718cccd3d79f658262de8f871f45f0",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/runtime-deps/tiktoken/core.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/runtime-deps/tiktoken/load.py",
+      "bytes": 5887,
+      "sha256": "43c3cfb29dc48a74e70e0c85bb01cfd96a3de069a98de8778ccab7f72a2836cc",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/runtime-deps/tiktoken/load.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/runtime-deps/tiktoken/model.py",
+      "bytes": 4061,
+      "sha256": "779ee48b1b24b08bfa5444a77558ef9860518fc2eb485180c14095e7166dc519",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/runtime-deps/tiktoken/model.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/runtime-deps/tiktoken/py.typed",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/runtime-deps/tiktoken/py.typed",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/runtime-deps/tiktoken/registry.py",
+      "bytes": 3256,
+      "sha256": "edf92d65b27529c9bcb15c968047c8cbe6717d4bdc5eea4b50d5ca3df486c105",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/runtime-deps/tiktoken/registry.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "bytes": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "bytes": 6669,
+      "sha256": "d7f56e95481c32409b7159ed5e12b15176b82d36b680d17bd66c1350d6b59364",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "bytes": 1577,
+      "sha256": "aa52f6faae4417fa93a76040d1aa37613dc790cec8e63ebdacb478d3ef0ae4c5",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "bytes": 113,
+      "sha256": "a1480a2dc12a7f86f750de7133b0492aeecb253448c1098ffde146e52cc119a4",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "bytes": 1078,
+      "sha256": "418cb499b436128d653d79941333a5437b7be2ea9213dcc2f04d15d5d2c51d86",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "bytes": 22,
+      "sha256": "e781b931c7909ee0fb117be9ee3cc6c430daa40d623b0b21efb8e108df562a47",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/runtime-deps/tiktoken_ext/openai_public.py",
+      "bytes": 5613,
+      "sha256": "954392738e60d0fb6dca1dad80872efc47c8e2733babecbbf0a23970ed66c2cb",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/runtime-deps/tiktoken_ext/openai_public.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/status.json",
+      "bytes": 101,
+      "sha256": "9a14001fb158bed293d2f8597a7f60b9357706dd19902839509babc786a809c7",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/steps.log",
+      "bytes": 17475,
+      "sha256": "2e37d38c3cfa6355d72a54e9f3ae03763a1e9603c95a6b4f4edf71835ae71a06",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/train.log",
+      "bytes": 127748,
+      "sha256": "eab7f7418548f31abb9de1b55608dea1d9b1a357e962e1e4914733fc15aa3ec6",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "187781ba1f0f9f2ff707e6ab6e8b4adb56ae80c0b084f89d51d109858dc8da78",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/training-finished.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "066badc489131641877debdbc59c596ed9a43c6cb9ae989c3279e7a4f73534b5",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/report.md",
+      "bytes": 2101,
+      "sha256": "4a5c29b9f83a6eed0d018e4bf9c306ac13db8ad4468b1c54254764784ddd94c9",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/server-records/autoresearch/runs/34-depth24-ve3/report.md",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/support/check_candidate.py",
+      "bytes": 7374,
+      "sha256": "42c77e722704612497c9e4ea3d6aed187e1722b38dabfac980a639a0808a6ee6",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/server-records/autoresearch/runs/34-depth24-ve3/support/check_candidate.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/support/evaluate_core.sh",
+      "bytes": 3461,
+      "sha256": "fe78cb66a3b3f33a82b2aee5f84b5a1b4a623ed3a59c69a1fc125f729bead18b",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/server-records/autoresearch/runs/34-depth24-ve3/support/evaluate_core.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/support/plot_training.py",
+      "bytes": 4932,
+      "sha256": "707a715f5f4584f99f6f497fa9a4bebdc3ed2721a0aa50376c1086af5e90f5b3",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/server-records/autoresearch/runs/34-depth24-ve3/support/plot_training.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/support/run_control.sh",
+      "bytes": 4974,
+      "sha256": "93b0e3925723b107aba71491444cb00a8ebc6cc1a987789d612d04ae9f36b0b2",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/server-records/autoresearch/runs/34-depth24-ve3/support/run_control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/support/verify_corpus.py",
+      "bytes": 2618,
+      "sha256": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/server-records/autoresearch/runs/34-depth24-ve3/support/verify_corpus.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/34-depth24-ve3/train.py",
+      "bytes": 415064,
+      "sha256": "8317a7620131331441ab48bbaa1b5982cc4db9e30393419e75511634d52281fb",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/server-records/autoresearch/runs/34-depth24-ve3/train.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs.jsonl",
+      "bytes": 213167,
+      "sha256": "ed8823ae9c32dd6a5e7a662d7edc0d4717761364af184269edc8098ce4593365",
+      "local_path": "autoresearch/runs/34-depth24-ve3/out/probe/probe-1800-01/server-records/autoresearch/runs.jsonl",
+      "verified": true
+    }
+  ],
+  "server_copies_retained": true,
+  "ui_verification": "pending",
+  "reconciliation": "Divergent report/config/derived metrics and server ledger preserved in per-attempt server-records; local canonical records are updated from verified outputs."
+}

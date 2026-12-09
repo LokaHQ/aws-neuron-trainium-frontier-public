@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-15T15:05:47.952Z",
+  "ExecutionElapsedTime": "PT0.721S",
+  "ExecutionEndDateTime": "2026-10-15T15:05:47.952Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "explorer /opt/aws/neuron/bin/neuron-explorer\n{\"at_utc\": \"2026-10-15T15:05:48.660566+00:00\", \"version\": \"neuron-explorer release-2.31-7-gf88ee07 built on 2026-06-28T01:10:53Z (commit f88ee07d)\\n\\n\", \"schema_bytes\": 169558, \"schema_sha256\": \"7cf8118aa965d10f687c467b9ba7d837cb168cdf657953b9ecc09e157c4e1504\"}\nupdates 182 last {\"step\": 182, \"raw_loss\": 3.9359426498413086, \"dt\": 1.1375669420231134, \"lrm\": 1.0, \"progress\": 0.377212, \"active_blocks\": 19, \"growth_step\": null}\nloss100 4.18011474609375\nrank63 windows [{\"phase\": \"low\", \"first_update\": 150, \"status\": \"captured\", \"session_dir\": \"/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/60-depth-grow/out/probe/probe-600-04/profiles/rank63/low/i-0f259ec394ce86059_pid_3837651/1792076707657700087\", \"export_seconds\": 3.415328169008717}]\nrank00 windows [{\"phase\": \"low\", \"first_update\": 150, \"status\": \"captured\", \"session_dir\": \"/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/60-depth-grow/out/probe/probe-600-04/profiles/rank00/low/i-0f259ec394ce86059_pid_3837588/1792076707660191427\", \"export_seconds\": 1.5685116319800727}]\n",
+  "StandardErrorContent": ""
+}

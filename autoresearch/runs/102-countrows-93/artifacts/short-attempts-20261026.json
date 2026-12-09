@@ -1,0 +1,79 @@
+{
+  "run_id": "102-countrows-93",
+  "recorded_at_utc": "2026-10-26T10:43:40+00:00",
+  "comparison": "logged training loss (every 10th update, each batch scored before it is trained on) at matched updates; support/compare_probes.py printed the same windows (artifacts/compare-count-01.txt)",
+  "attempts": {
+    "global-01": {
+      "attempt_id": "global-01",
+      "storage": "/mnt/frontier-data/frontier-attempts/102-countrows-93/short/global-01",
+      "source_sha256": "f892dfc3f245f46e34858fb5aaa45d4b3d30bbd500509325ec859c842a0b1c10",
+      "switches": [
+        "R93_ROWOPT=global"
+      ],
+      "settings": "NUM_STEPS=2000 MAX_TRAIN_SECONDS=14400",
+      "status": "rc=0 finished=2026-10-26T10:07:07Z",
+      "expected_exit": "expected short-probe finalize refusal after update 1999",
+      "update_boundaries": 2000,
+      "corpus": "Complete permitted corpus verified: 6500 training shards",
+      "median_dt_seconds_updates_ge_50": 0.76,
+      "last_logged": [
+        1990,
+        2.6686
+      ],
+      "non_finite_losses": 0
+    },
+    "count-01": {
+      "attempt_id": "count-01",
+      "storage": "/mnt/frontier-data/frontier-attempts/102-countrows-93/short/count-01",
+      "source_sha256": "f892dfc3f245f46e34858fb5aaa45d4b3d30bbd500509325ec859c842a0b1c10",
+      "switches": [
+        "R93_ROWOPT=count"
+      ],
+      "settings": "NUM_STEPS=2000 MAX_TRAIN_SECONDS=14400",
+      "status": "rc=0 finished=2026-10-26T10:39:45Z",
+      "expected_exit": "expected short-probe finalize refusal after update 1999",
+      "update_boundaries": 2000,
+      "corpus": "Complete permitted corpus verified: 6500 training shards",
+      "median_dt_seconds_updates_ge_50": 0.76,
+      "last_logged": [
+        1990,
+        2.6724
+      ],
+      "non_finite_losses": 0
+    }
+  },
+  "windows": {
+    "0-500": {
+      "global": 4.29692,
+      "count": 4.3057,
+      "count_minus_global": 0.00878,
+      "logged_updates": 54
+    },
+    "500-1000": {
+      "global": 2.91664,
+      "count": 2.92435,
+      "count_minus_global": 0.00771,
+      "logged_updates": 50
+    },
+    "1000-1500": {
+      "global": 2.79136,
+      "count": 2.79537,
+      "count_minus_global": 0.00401,
+      "logged_updates": 50
+    },
+    "1500-2000": {
+      "global": 2.72185,
+      "count": 2.72489,
+      "count_minus_global": 0.00303,
+      "logged_updates": 50
+    }
+  },
+  "decision_window": {
+    "updates": "1500-1999",
+    "count_minus_global": 0.00303,
+    "paired_se": 0.00029,
+    "logged_updates": 50,
+    "criterion": "<= -0.003 positive; >= +0.003 negative (reject kappa 1); otherwise inconclusive",
+    "outcome": "negative: reject the count row optimizer at kappa 1"
+  }
+}

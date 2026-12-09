@@ -1,0 +1,124 @@
+{
+  "idea_number": 11,
+  "state": "implemented-cpu-checked-full-shape-device-gate-prepared-not-executed-not-registered-not-launched",
+  "updated_at_utc": "2026-10-11T04:54:27.458025+00:00",
+  "next_run_prefix": "16 only after15 verified handoff/selection; advance identities on failures",
+  "tier_seconds": 1800,
+  "sources": [
+    {
+      "url": "https://github.com/KellerJordan/modded-nanogpt/pull/201",
+      "head": "b2e8f82f0432618ae12ad33ebc6af68e815e1c32",
+      "file": "train_gpt.py",
+      "cached_source": "/tmp/frontier-ngram-audit/train-201.py",
+      "bytes": 86471,
+      "sha256": "f330b4b3ad4dac4bd2d7899b88c7a17a9440e04acf585fc957ef86728bc91a57"
+    },
+    {
+      "url": "https://github.com/devenpzak/modded-nanogpt/blob/5fa89a1462e72e8b0c4d3a30f61b682c8eba0051/track_1_short/ngram_table.py",
+      "head": "5fa89a1462e72e8b0c4d3a30f61b682c8eba0051",
+      "cached_source": "/tmp/frontier-ngram-audit/ngram_table.py",
+      "bytes": 19839,
+      "sha256": "b5294e2fb7bc2467db84d860adf60d3c764b39ecfc833548a22daa547fbd8570"
+    }
+  ],
+  "upstream_audit": {
+    "PR201": "Zero-initialized bigram lookup; learned scalar injections; integer XOR hash of current/previous token. Table and Adam group differ from parent recipe. Hash helper mutates its first output before vectorized next-position hashing; do not silently equate boundary semantics.",
+    "modular": "Two disjoint bigram/trigram row channels with signed lookups, normalized IDs, sparse row pull/cache and custom row-RMS Adam. These additional mechanisms belong to later queue entries and must be excluded from the initial dense control. Its84.6M rows and768 width are not a modest-table configuration."
+  },
+  "parent_audit": {
+    "run_id": "06-norm-restore",
+    "source_sha256": "0615588fe0b43a7baaad9f4c6dff0152111951b22137d5e1b6a035e4dc8d84d2",
+    "existing_dormant_feature": "USE_BIGRAM_HASH=False; dormant3072x128 table,128-to-model projection and0.05 learned scale. Enabling it bypasses fused embedding/norm-smear path and uses generic embedding/norm/smear. Old source comments report earlier poor cost/quality; they are historical claims, not this campaign matched evidence.",
+    "integration_risk": "Dense embedding gradients and Adam state/collectives can dominate modest-table cost; do not silently claim sparse-equivalent semantics. Preserve selected embedding/NKI path through explicit integration if chosen, rather than attributing all path changes to a table."
+  },
+  "pending_policy": [
+    "Wait15 both scorers/checksum/UI handoff and declared selection; choose06or15, fill numeric quality thresholds/canonical sources/hashes/horizon/cost/checks/staging/deadline reserve. No16registration/launch yet.",
+    "Nativefullshape devicegate mustexecute/pass in selected1800s startup before firstoptimizerboundary. No acceleratorwork while15active. Preserve fixedbounds; failurerequiresALLoutputs handoff/newidentity forsourcefix."
+  ],
+  "limitations": "CPU implementation and full-shape CPU orchestration/numerical stand-ins only. Native hash/projection compilation/new-shape embedding backward/connected norm-smear integration/device gradients/rank hashes/peak memory/speed/quality remain unmeasured. Devicegate prepared, not executed. Canonical16 waits15 both scorers/checksumUIhandoff/selection; no registration/launch. Active15 frozen.",
+  "possible_parents": [
+    "06-norm-restore",
+    "15-narrow-qk"
+  ],
+  "selected_parent": null,
+  "adaptation": {
+    "scope": "Dense disjoint bigram+trigram channels injected once before existing input RMSNorm/smear; preserve selected embedding and fused norm-smear path. No signed hashing, normalized IDs, sparse gradients/cache/communication or row-RMS/custom-cadence optimizer.",
+    "table": "8192 total rows, two disjoint4096-row channels,128 features/channel; concatenate two lookups into256 features, BF16 256\u21921024 projection and learned0.05 scalar. Shared zero table, nonzero projection;8192 and128 fixed across1800/14400.",
+    "hash": "Original token IDs independently per batch row, signed int32 multiplication/XOR and positive remainder modulo4095. Bigram(current36313,previous27191), trigram(current17351,previous60961,previousprevious45259). Channel offsets0/4096. Reserved4095/8191 rows for first1/2positions are learnable. Interleave2channels for one existing dense embedding backward over32768 rows of128 at B16/T1024.",
+    "boundary": "Reset at each provided context row; no cross-context/batch state/document detector/targets. Unlike PR201 helper, t1 hashes original t0 rather than mutated reserved output. No upstream boundary equivalence claim.",
+    "initialization": "Auxiliary module construction/projection initialization inside CPU fork_rng(devices=[]), preserves shared fresh seed42 weights and RNG. Zero table preserves initial FP32/BF16 CPU logits/common gradients; projection nonzero lets table learn immediately. Parent dormant projection initialization: orthogonal gain1/sqrt(2L), or uniform\u00b1sqrt(3/n_embd) when orthogonal init disabled. Learned scale shape[1] avoids trusted stateless auditor unsupported0-D tensor byte view; no evaluator changes.",
+    "optimizer": "Source-backed parent dormant-group adaptation, not PR201/modular optimizer parity: table joins existing embeddingAdam lr0.5625*(1024/768)^-0.5,betas0.8,0.995,eps1e-10,WD0.000299; projection independent ANVIL unit1024x256 split1,lr0.04375,momentum0.95; scale joins auxAdam0.0625/betas0.9,0.95/eps1e-10/WD0. Existing groups and every-batch cadence retained. Dense table updates/decay include untouched rows.",
+    "selected_path": "Keep USE_BIGRAM_HASH=False. Neuron uses existing _EmbeddingNki for token/VE tables and new8192x128 table; add projected ngram before unchanged _NormSmear, rather than fall back to generic embedding/norm/smear. Hash and BF16projection/scalar are small torch-compiled islands. Scoring removes compiled islands and uses eager same causal equations. No NKI source changes.",
+    "horizon": "Learning change1800s; new dimensions/hash/scale/optimizer peakLRs fixed at14400s. Parent cooldown/20-step warmup/EMA globalnorm and15sreserve unchanged. First five actual boundaries exercise new hash/projection/embedding backward/ANVIL shapes, later compilation charged; no hidden optimizer work."
+  },
+  "cost_estimates": {
+    "added_parameters": 1310721,
+    "fp32_parameter_bytes": 5242884,
+    "dense_table_gradient_bytes_per_rank": 4194304,
+    "dense_adam_table_moments_bytes_per_rank": 8388608,
+    "projection_forward_macs_per_rank_update": 4294967296,
+    "feature_bf16_bytes_per_rank": 8388608,
+    "matrix_packing_warning": "One new1024x256 ANVIL matrix is padded to64 rank-owned units,63dummy units. Replicated params_packed and grads_packed each64MiB/rank, plus local velocity/statistics and all-gather output. Reduce-scatter/all-gather operate on padded group; this can dominate modest-table cost. No speed/peak-memory claim; do not substitute sparse/customoptimizer to hide it.",
+    "scope": "Static storage/operation estimates, not observed peak memory, traffic timing or throughput. Existing all-reduce adds4MiB table payload and1scalar each batch. Dense gradients preserve accumulation at collisions.",
+    "projected_bf16_feature_bytes_per_rank": 33554432,
+    "combined_bf16_embedding_bytes_per_rank": 33554432,
+    "interleaved_int64_hash_bytes_per_rank": 262144,
+    "table_bf16_cast_bytes_per_rank": 2097152,
+    "projection_bf16_cast_bytes_per_rank": 524288
+  },
+  "cpu_checks": "local-checks.json",
+  "source_sha256": {
+    "feature.py.in": "a6a4be50a929d427ecc22ccbab1c72b655e0874930fb882cec3f581ca8249e26",
+    "render_candidate.py": "2ea6ebb2dbed05eb2d9788c6bc3af6d934154e20718129b7f4070e0deb36c4b5",
+    "check_draft.py": "f2ef5169cb1f30f1e55834d56f57cf626cb6a78617b663756841c5b8aec86166",
+    "device_check.py": "bf07e85dc47c5f667cf134bc11fa1b7e0a39ec2a9fc9bca8ccb3d6c533b27d81",
+    "check_device_harness.py": "4b88ee1d48a9a791d57a87f627446ed3d39d4e4f09f0dd6108a0601214e06b1f"
+  },
+  "device_fixture_prepared": {
+    "path": "device_check.py",
+    "status": "prepared-not-device-executed",
+    "shape": "B16/T1024/C1024, table8192x128 and32768 interleaved lookup-gradient tokens; projection1024x256; LNC2grid2;rankzero/all64MAXfailure",
+    "cases": [
+      "Random original vocab IDs/nonzero table/projection",
+      "Repeated7-token cycle and high-collision reserved/channel rows",
+      "Zero table/nonzero projection: exact zero injection/projection+scale gradients and live table gradients"
+    ],
+    "references": "Independent original-ID Python signedint32 hashes; FP64 lookup/projection/BF16-intermediate projection and feature/weight/scale derivatives; FP64 dense collision sums on actual BF16 upstream, legacy sharedFP8<=240 quantized and unquantized. Native _EmbeddingNki and _NormSmear wrappers remain unchanged. Full connected base-embedding+actualngram\u2192fusedRMS/smear backward compares manual selected composition exactly and FP64 RMS/sigmoid derivatives. Exact actualnative_feature method/manualchain and native module dispatch checks.",
+    "fixed_bounds_before_device": {
+      "hash_lookup_initialzero": "exact",
+      "projection_feature_projection_weight_gradient": {
+        "relative_l2": 0.006,
+        "scaled_max": 0.012
+      },
+      "scale_gradient": {
+        "relative_l2": 0.012,
+        "scaled_max": 0.025
+      },
+      "table_gradient_quantized": {
+        "relative_l2": 0.005,
+        "scaled_max": 0.012
+      },
+      "table_gradient_unquantized": {
+        "relative_l2": 0.08,
+        "scaled_max": 0.15
+      },
+      "norm_smear_output": {
+        "relative_l2": 0.015,
+        "scaled_max": 0.03
+      },
+      "norm_smear_embedding_gradient": {
+        "relative_l2": 0.025,
+        "scaled_max": 0.05
+      },
+      "norm_smear_gate_gradient": {
+        "relative_l2": 0.02,
+        "scaled_max": 0.05
+      },
+      "native_module_manual_composition_outputs_gradients": "exact; all tensors finite"
+    },
+    "bound_rationale": "Quantized embedding derivative uses actual legacy global240 scale and collision sums; no device FP8 return/recast. BF16 projection/gradients retain parent casting. Scalar reduction and fused RMS/smear derivatives have separately fixed accumulated-rounding bounds. UnquantizedFP8 bounds match earlier precision-tier policy. Never loosen after device observations. CPU stand-ins are not device proof.",
+    "accounting": "Embedded after compiled islands BEFORE trainloader/first optimizer boundary. Rankzero alone fixture;all64MAXfailure. No extra optimizer work/globalCPURNGadvance; every compilation/hostreference/sync included in unchanged startup cap/excess. If15selected, inherited narrowQKfixture also executes and bothcostsdeclared.",
+    "receipt": "Exclusive original ngram-device-parity.json; repeated fixture separate repeat-failed receipt; failbeforetraining on globalMAX. Exportoriginalevenfailure.",
+    "cpu_harness": "check_device_harness.py/device-harness-checks.json: full-shape numerical stand-ins/actual customautograd wrappers/composition/RNG/corruption/receipt/MAX/integration passed; NOT NKI simulation or native validation."
+  }
+}

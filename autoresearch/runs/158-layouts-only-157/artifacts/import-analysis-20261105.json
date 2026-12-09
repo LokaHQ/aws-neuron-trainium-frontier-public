@@ -1,0 +1,36 @@
+{
+  "run_id": "158-layouts-only-157",
+  "scope": "Recovered server observations only; no new training/scoring. Existing selected measurements are preserved.",
+  "canonical_source_sha256": "41a1589d5ddea0361dfbb28a6b81ce741e0a87a2669dcf8aa6dd3dc2a1cdf23c",
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-layouts-only-01",
+      "output_kind": "probe",
+      "stage": "probe",
+      "status": {
+        "phase": "result-validation",
+        "exit_code": 1,
+        "train_sha256": "41a1589d5ddea0361dfbb28a6b81ce741e0a87a2669dcf8aa6dd3dc2a1cdf23c",
+        "budget_seconds": 1800,
+        "local_handoff": "pending after actual completion",
+        "finished_at": "2026-11-05T01:56:13.839100+00:00"
+      },
+      "source_sha256": "41a1589d5ddea0361dfbb28a6b81ce741e0a87a2669dcf8aa6dd3dc2a1cdf23c",
+      "results": {
+        "val_bpb": 0.8035335921852274,
+        "core": 0.23533235508111383
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": true,
+        "core_all22_tasks": true,
+        "core_process_exit0": true,
+        "controller_exit0": false,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/158-layouts-only-157/out/probe/probe-1800-layouts-only-01"
+    }
+  ],
+  "checkpoint_policy": "Excluded under prior user order.",
+  "selection": "No automatic budget selection or source/parent promotion. Failed controller validation remains visible even when scorers produced values."
+}

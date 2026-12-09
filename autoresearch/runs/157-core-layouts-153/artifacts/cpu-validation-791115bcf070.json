@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "execution": "disposable CPU fixtures, no training/device work",
+  "train_sha256": "791115bcf070b0b29fe037af55a0c44232d98130ad80cd9e4482784ed16b6afe",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "parent_sha256": "85c8f2ef36a81111050bb3e5d273524eb4fb144437bc408519398fca118193fd",
+  "preserved_AST": [
+    "GPT",
+    "GPTConfig",
+    "HostMemory",
+    "PackedAnvilAdamW",
+    "Stream154",
+    "softcap_ce_bwd3_ip_k150"
+  ],
+  "signed_kernel": "AST-identical to run155",
+  "parser_packing": "native MC text/letter views, conflicts/ownership/caps, contiguous QA, official answer boundaries, numeric whitespace/content entry",
+  "max_full_model_gradient_error": 2.7755575615628914e-17,
+  "distributed_gradient_normalization": "PASS, unequal local LM counts",
+  "finalization_plan": {
+    "reserve": 532.0,
+    "stop": 0.7044444444444444,
+    "bounds": [
+      0.2,
+      0.25,
+      0.5,
+      0.6590931342222222
+    ],
+    "first_freeze_seconds": 220.0,
+    "last_planned_freeze_seconds": 1186.3676415999998,
+    "slot_seconds": 64.42450944,
+    "note": "Auxiliary learning continues while later rolling heads and the backbone remain trainable; actual freezes are logged by the parent."
+  },
+  "zero_sample_ema": "refuses actual branch",
+  "inference": "FP32,32768logits,causal,batch-independent,state-preserving",
+  "unmeasured": [
+    "native device compilation/parity",
+    "global native supply",
+    "HBM/speed",
+    "both full scorer results"
+  ]
+}

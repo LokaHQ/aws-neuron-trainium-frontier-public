@@ -1,0 +1,68 @@
+{
+  "status": "passed",
+  "source_sha256": "855d46891fe1e003fc54ef0ce892590b16466468c5dacde090a4c78c3ec71ed1",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checked_at_utc": "2026-10-27T11:56:00+00:00",
+  "checks": {
+    "source": "PASS: run 103's source (f10fa954) plus exactly port114.py's 5 edits; inference.py identical to run 103",
+    "selection (shard 0)": "PASS: 86,016 documents, 41,432,065 words; 103 keeps 0.7748 of documents, 0.9455 of words; 114 equals 103 before progress 0.75 and with R97_ANNEAL=0; from 0.75 it keeps a subset: 0.1953 of documents, 0.3713 of words; selection 282 us per document annealed (103: 19 us)",
+    "layout mix": "PASS: bracket-layout words as a share of the trained words (before repeats): 103 0.0007; 114 anneal, every raw document 0.0017; 114 anneal, fixed share (as trained) 0.0006; before the anneal every raw document is scanned, as in run 103",
+    "thresholds": "PASS: synthetic clean documents with cue scores [2, 3, 4]: the anneal keeps scores 3 and 4, drops 2 and the junk document",
+    "progress hook": "PASS: one assignment _SELECT_STATE['progress'] = synced_progress, the line after synced_progress is computed (rank-agreed, all-reduced with MAX)",
+    "prepare.py check": "check passed (prepare.check_submission, lifted without torch)",
+    "ruff": "All checks passed!"
+  },
+  "selection_rows": {
+    "114 at progress 0.0": {
+      "documents_kept": 66643,
+      "documents_share": 0.7748,
+      "words_share": 0.9455,
+      "textbook_repeats": 579,
+      "seconds": 1.68,
+      "equals_103": true,
+      "subset_of_103": true
+    },
+    "114 at progress 0.7499": {
+      "documents_kept": 66643,
+      "documents_share": 0.7748,
+      "words_share": 0.9455,
+      "textbook_repeats": 579,
+      "seconds": 1.63,
+      "equals_103": true,
+      "subset_of_103": true
+    },
+    "114 at progress 0.75": {
+      "documents_kept": 16800,
+      "documents_share": 0.1953,
+      "words_share": 0.3713,
+      "textbook_repeats": 448,
+      "seconds": 23.21,
+      "equals_103": false,
+      "subset_of_103": true
+    },
+    "114 at progress 0.95": {
+      "documents_kept": 16800,
+      "documents_share": 0.1953,
+      "words_share": 0.3713,
+      "textbook_repeats": 448,
+      "seconds": 24.25,
+      "equals_103": false,
+      "subset_of_103": true
+    },
+    "114 with R97_ANNEAL=0 at progress 0.95": {
+      "documents_kept": 66643,
+      "documents_share": 0.7748,
+      "words_share": 0.9455,
+      "textbook_repeats": 579,
+      "seconds": 1.79,
+      "equals_103": true,
+      "subset_of_103": true
+    }
+  },
+  "bracket_share": {
+    "103": 0.00068,
+    "114 anneal, every raw document": 0.00174,
+    "114 anneal, fixed share (as trained)": 0.00063
+  },
+  "not_checked": "No device check: the model, optimizer, schedule, packer and launch are run 103's, which ran four hours on the device and scored officially; the change is loader-side document selection, checked here on real documents."
+}

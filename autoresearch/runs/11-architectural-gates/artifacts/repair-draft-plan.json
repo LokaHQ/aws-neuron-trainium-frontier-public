@@ -1,0 +1,118 @@
+{
+  "idea_number": 8,
+  "state": "implemented-CPU-checked-native-harness-prepared-not-registered-not-launched",
+  "repair_of_run": "11-architectural-gates",
+  "reserved_prefix": 20,
+  "authorized_order": "After19 both scorers/checksumUI/selection; before21 repair13 and22copyhead",
+  "prepared_at_utc": "2026-10-11T08:31:23.091005+00:00",
+  "mechanism": "Identity-centered gate coefficient1 + scale*(W2 GELU(W1 raw_residual)+bias), zeroW2/zeroBias/scale.1. Preserve64hidden/fourUskip sites/FP32math/cast/optimizerLR.0008-betas.9,.99/decay and old groups. No clamp, new normalization or changed learning rate.",
+  "prediction": "Removing initial identity bias from learned scale may prevent common-scale feedback while preserving parent initial outputs/shared gradients/RNG. It is a new learning parameterization, not equivalent optimizer behavior.",
+  "analytic_difference": "Original coefficient=(zero+10)*.1=1 and partial_scale=10 perlane. Repair coefficient=1+(zero+0)*.1=1 and partial_scale=0 at initialization. W2/bias/input/shared-parameter derivatives otherwise agree initially; after learning scale remains trainable and gates remain unbounded.",
+  "root_cause_status": "Unresolved. Original12 has no savedgate/gradient/activationstate. No claim that scale coupling caused NaN or that this fixes a compiledgradient bug.",
+  "source_basis": "Pinned original architectural source audit retained;64-wideGELU with zeroW2/learnedscale supported upstream. Identity-centered skip adaptation is a declared local repair, not upstream bundle parity.",
+  "source_inputs": [
+    {
+      "path": "autoresearch/runs/11-architectural-gates/train.py",
+      "bytes": 365688,
+      "sha256": "2589b56301f78313c41f3dc8f587eaef56a4e20639f9ebca7692712d68c142fb"
+    },
+    {
+      "path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-01/train.log",
+      "bytes": 135360,
+      "sha256": "326c35bd29ccf84c87d79698b83bb4e2c201463730d3b25fcd201af8d3aa4278"
+    },
+    {
+      "path": "autoresearch/runs/12-fp8-wgrad/train.py",
+      "bytes": 376124,
+      "sha256": "05e6998fd28ebf128db358dc2911623b7cdde60e246e84a8b4fe55d3b1727dc6"
+    },
+    {
+      "path": "autoresearch/runs/14-fp8-wgrad-internal/train.py",
+      "bytes": 376136,
+      "sha256": "7c4690371223f391465bbda38eb6f43a25aa28f36c612e314fd1c2229d1b4942"
+    }
+  ],
+  "tier_seconds": 1800,
+  "parent_guard": "Select retained parent only after19 full verifiedhandoff/criterion. Draft CPU06/19 checks do not authorize canonical20 beforeselection. No frozen12/13/14 edits.",
+  "required_before_registration": [
+    "19bothscorers/checksumUIhandoff/criterionselection and exactselectedparent canonicalrender/inference/distributedoptimizer checks",
+    "All CPU harness/status/diagnostic checks pass for frozennewcanonicalsource; sourcehash/cost/horizon/fixedbounds predeclared",
+    "Complete checksumserverstaging; exact6500/full64LNC2/seed42/nooverlap/deadline reserve. Nativegate then executes inside selected1800startup; first5realAdam/first128finite checks belong to actual attempt."
+  ],
+  "limitations": "Full-shape CPU arithmetic orchestration and actual control-flow checks only. Native compilation/gradients/smallAdam/distributed execution/64rankhash/peakmemory/speed/quality unmeasured. Unconstrained learned gates can still diverge; no proven NaN root cause. Canonical20 awaits19completehandoff/selection/exactcanonicalchecks/stage/reserve.",
+  "CPU_checks": "local-checks.json",
+  "initial_scale_check": "initial-scale-checks.json",
+  "helper_sha256": {
+    "render_candidate.py": "4deb97b6dfdb301dcc8316b1083f15df5ebad8589bfdc11182da0a8bd73f34a2",
+    "check_draft.py": "820bf903c9520f95cdde5888abbe76dc02fa9ae30a255ff49e7de17ab55330aa",
+    "check_initial_scale.py": "b31d5488fe19fea81c000d640595bb17d734b3919e91996f390593a865424ba0",
+    "check_pending_skip.py": "ebccdf82e960e61a56f7fe1fc410efe92f852e638e4170f9b6c08ff788b28e0a",
+    "device_check.py": "809b3ee48fa54dfca7f8eb3ab9a6dcf09b1b6832efdee09174aa9c429dc77f87",
+    "check_device_harness.py": "0da68fefc624345734720ab8f19e30a02d34512db1072fcef0cedcb4d6d8bdb0",
+    "training_diagnostics.py": "7dc2e798ca985e32e7a4be37f9e1464b40f4849de5ffea7ed36b3c858ea184f9",
+    "check_training_diagnostics.py": "fefbf2bd27738cda644233a0f87be6db79702caa1dcb0108d1cda0c9e881f580",
+    "check_status_protocol.py": "a3eff29fc76b89eded5806ead167a333429cb3b9d24f1b8196f5bd31316860f7"
+  },
+  "integration_diagnosis": "Frozen12 GRAD_ACC_FUSED=True stores the weighted-skip gradient in _GRAD_PENDING and returns None to its gate autograd edge. Actual custom-autograd CPU control-flow reproducer has gate.grad=None and retained pointer entry; scoped _GatedMixNorm returns dt directly and leaves x0/main-path pending fusion intact. This establishes an integration defect, not the NaN cause.",
+  "intended_additional_change": "Direct weighted-skip derivative return restores generator/encoder autograd edges. Learned BF16 accumulation rounding can differ from parent pending fusion; no exact learned-gradient equivalence claim.",
+  "pending_skip_check": "pending-skip-checks.json",
+  "device_harness_check": "device-harness-checks.json",
+  "training_diagnostics_check": "training-diagnostics-checks.json",
+  "status_protocol_check": "status-protocol-checks.json",
+  "fullshape_gate": {
+    "shape": [
+      16,
+      1024,
+      1024,
+      64,
+      4
+    ],
+    "cases": [
+      "initial",
+      "learned",
+      "zero",
+      "large_residual"
+    ],
+    "reference": "Independent FP64 exact GELU, generator/multiply derivatives; independent analytic rounded residual/RMS/backward including BF16(x+skip) scale-gradient convention.",
+    "glue_scope": "Actual Block.forward_glue and selected native MixNorm/AddNorm with deterministic attention/MLP arithmetic stand-ins; all actual trainer paths run afterward.",
+    "fixed_bounds": {
+      "output": [
+        0.006,
+        0.012
+      ],
+      "generator_gradients": [
+        0.02,
+        0.04
+      ],
+      "skip_gradients": [
+        0.006,
+        0.012
+      ],
+      "glue_output": [
+        0.015,
+        0.03
+      ],
+      "glue_gradients": [
+        0.025,
+        0.05
+      ]
+    },
+    "protocol": "Rankzero beforeloader/firstoptimizer, all64MAXfailure; exclusive architectural-device-parity.json/repeatfailedseparate; no hidden updates/globalCPU RNG advance."
+  },
+  "real_training_diagnostics": {
+    "updates": 128,
+    "Adam_reference_updates": 5,
+    "parameter_bounds": [
+      5e-06,
+      2e-05
+    ],
+    "moment_bounds": [
+      1e-05,
+      3e-05
+    ],
+    "scope": "All64 finite gradients/parameters/gates on every first128 real boundaries; rank0 first5 actual native smallAdam parameters/moments vs FP64 CPU reference over actual synchronized gradients. No synthetic campaign updates.",
+    "failure_evidence": "Per-rank small gate parameter/gradient/coefficients snapshot on failure; JSONL gradient norms/gate min-max-mean retained.",
+    "cost": "Host copies of65797parameters/gradients plus65536gate coefficients and twoMAXstatuses per first128updates; fiveCPUAdam references. Allcompile/reference/sync through fifthrealboundary inside unchanged1800startupcap/excess; later128 diagnostics charged. No uninstrumented throughput claim."
+  },
+  "evaluator_compatibility": "Prelaunch one-element scale preserves scalar broadcast math and single parameter count while allowing unchanged trusted CORE tensor byte hashing. Learned nine-block state hashing explicitly checked; native fixture exercises shape[1]. Original staged source was never launched."
+}

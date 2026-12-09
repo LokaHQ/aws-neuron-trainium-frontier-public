@@ -1,0 +1,12 @@
+{
+  "submission_id": "sub-eaed3336",
+  "status": "FAILED",
+  "observed": "2026-10-19 (relayed by the user in chat; not read from the portal by Claude)",
+  "failure_detail": "USER_CHECKPOINT_BAD_LAYOUT: final.pt must load with torch.load(weights_only=True): RuntimeError: PytorchStreamReader failed locating file data/124: file not found. This is an internal miniz error. If you are seeing this error, there is a high likelihood that your chec[kpoint is corrupted] (message truncated in the relay)",
+  "val_bpb": null,
+  "core": null,
+  "assessment": "Checkpoint validation reports missing data/124. A local interrupted torch.save reproduces this error, supporting interruption as a plausible cause. Without the organizer checkpoint or logs, the exact missing record count, write throughput, disk capacity, deadline cause and completed training duration are unverified. The retry increases the host finalization reserve from360s to600s and publishes final.pt only after torch.save completes. See runs/80-count-memory/report.md and artifacts/review-20261019-01.json.",
+  "training": "Checkpoint validation was attempted; completed optimizer steps and charged training duration are unavailable.",
+  "see": "runs/80-count-memory/report.md",
+  "run_id": "80-count-memory"
+}

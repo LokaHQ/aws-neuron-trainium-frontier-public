@@ -1,0 +1,31 @@
+[PASS] real_post exchange: rbuf == torch all_to_all (bitwise) byte mismatches 0
+[PASS] real_post 1-pass master == fp64 reference, no-key row 0 max|err| 7.70e-06 (tol 1.2e-04, max|upd| 1.92e+01)
+[PASS] real_post deterministic (second run bitwise, all rows / columns) differing 0
+[PASS] real_post all-pad exchange=0 warm-up leaves rows 0..R_tot bitwise unchanged differing 0
+[time] real_post at cap (960, 704): 1 pass (exchange=1) 60.70 ms; exchange=0 pass alone 33.23 ms; 2 passes 108.34 ms per update
+[PASS] real_pre exchange: rbuf == torch all_to_all (bitwise) byte mismatches 0
+[PASS] real_pre 1-pass master == fp64 reference, no-key row 0 max|err| 7.21e-06 (tol 1.2e-04, max|upd| 2.02e+01)
+[PASS] real_pre deterministic (second run bitwise, all rows / columns) differing 0
+[PASS] real_pre all-pad exchange=0 warm-up leaves rows 0..R_tot bitwise unchanged differing 0
+[PASS] zipf_post exchange: rbuf == torch all_to_all (bitwise) byte mismatches 0
+[PASS] zipf_post 1-pass master == fp64 reference, no-key row 0 max|err| 2.21e-05 (tol 2.0e-04, max|upd| 3.42e+01)
+[PASS] zipf_post deterministic (second run bitwise, all rows / columns) differing 0
+[PASS] zipf_post all-pad exchange=0 warm-up leaves rows 0..R_tot bitwise unchanged differing 0
+[PASS] repeat exchange: rbuf == torch all_to_all (bitwise) byte mismatches 0
+[PASS] repeat 2-pass master == fp64 reference, no-key row 0 max|err| 7.70e-05 (tol 4.7e-04, max|upd| 7.79e+01)
+[PASS] repeat deterministic (second run bitwise, all rows / columns) differing 0
+[PASS] repeat all-pad exchange=0 warm-up leaves rows 0..R_tot bitwise unchanged differing 0
+[PASS] skew1 exchange: rbuf == torch all_to_all (bitwise) byte mismatches 0
+[PASS] skew1 2-pass master == fp64 reference, no-key row 0 max|err| 1.35e-04 (tol 4.1e-04, max|upd| 6.88e+01)
+[PASS] skew1 deterministic (second run bitwise, all rows / columns) differing 0
+[PASS] skew1 all-pad exchange=0 warm-up leaves rows 0..R_tot bitwise unchanged differing 0
+[PASS] nokey exchange: rbuf == torch all_to_all (bitwise) byte mismatches 0
+[PASS] nokey 1-pass master == fp64 reference, no-key row 0 max|err| 0.00e+00 (tol 5.4e-06, max|upd| 0.00e+00)
+[PASS] nokey deterministic (second run bitwise, all rows / columns) differing 0
+[PASS] nokey all-pad exchange=0 warm-up leaves rows 0..R_tot bitwise unchanged differing 0
+[PASS] zipf_3pass exchange: rbuf == torch all_to_all (bitwise) byte mismatches 0
+[PASS] zipf_3pass 3-pass master == fp64 reference, no-key row 0 max|err| 2.23e-05 (tol 2.0e-04, max|upd| 3.42e+01)
+[PASS] zipf_3pass deterministic (second run bitwise, all rows / columns) differing 0
+[PASS] zipf_3pass all-pad exchange=0 warm-up leaves rows 0..R_tot bitwise unchanged differing 0
+[summary] train.py sha256 26a34bd9fc667ba4acce51b5190743f750f5d4ce176da3ca5f5a722708797116; tcap (960, 704); times {"t1": 60.7, "t0x": 33.23, "t2": 108.34}
+ALL PASS

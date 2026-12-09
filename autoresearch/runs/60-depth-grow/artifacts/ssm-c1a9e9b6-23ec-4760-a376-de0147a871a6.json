@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-15T17:31:23.950Z",
+  "ExecutionElapsedTime": "PT0.035S",
+  "ExecutionEndDateTime": "2026-10-15T17:31:23.950Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "{\"name\": \"validation-reuse.log\", \"bytes\": 76, \"tail\": \"{\\\"status\\\": \\\"PASS\\\", \\\"reference_attempt\\\": \\\"probe-600-07\\\", \\\"proof_files\\\": 131}\\n\"}\n{\"name\": \"native-capture.log\", \"bytes\": 76694, \"tail\": \"cl_net_ofi_init(ncclDebugLogger_t):78 CCOM WARN NET/OFI Initializing plugin failed\\n2026-Oct-15 17:30:44.0159 66494:66494 [60] net_plugin.cc:104 CCOM WARN OFI plugin initNet() failed is EFA enabled?\\n2026-Oct-15 17:30:45.0152 66495:66495 [61] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):273 CCOM WARN NET/OFI Failed to initialize rdma protocol\\n2026-Oct-15 17:30:45.0154 66495:66495 [61] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):416 CCOM WARN NET/OFI aws-ofi-nccl initialization failed\\n2026-Oct-15 17:30:45.0157 66495:66495 [61] ncclResult_t nccl_net_ofi_init(ncclDebugLogger_t):78 CCOM WARN NET/OFI Initializing plugin failed\\n2026-Oct-15 17:30:45.0159 66495:66495 [61] net_plugin.cc:104 CCOM WARN OFI plugin initNet() failed is EFA enabled?\\n2026-Oct-15 17:30:46.0160 66437:66437 [3] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):273 CCOM WARN NET/OFI Failed to initialize rdma protocol\\n2026-Oct-15 17:30:46.0163 66437:66437 [3] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):416 CCOM WARN NET/OFI aws-ofi-nccl initialization failed\\n2026-Oct-15 17:30:46.0165 66437:66437 [3] ncclResult_t nccl_net_ofi_init(ncclDebugLogger_t):78 CCOM WARN NET/OFI Initializing plugin failed\\n2026-Oct-15 17:30:46.0167 66437:66437 [3] net_plugin.cc:104 CCOM WARN OFI plugin initNet() failed is EFA enabled?\\n/home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.\\n  return func(*args, **kwargs)\\n\"}\nnative_capture_pass_ranks 0\n",
+  "StandardErrorContent": ""
+}

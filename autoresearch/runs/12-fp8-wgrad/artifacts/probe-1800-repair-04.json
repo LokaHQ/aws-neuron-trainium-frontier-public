@@ -1,0 +1,277 @@
+{
+  "run_id": "12-fp8-wgrad",
+  "attempt_id": "probe-1800-repair-04",
+  "phase": "complete",
+  "budget_seconds": 1800,
+  "schedule_kind": "standalone",
+  "seed": 42,
+  "source_sha256": "e193e07085b7a651848064122063eb4a9990b4eb725d28559b3aa53dc4bd8754",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "results": {
+    "val_bpb": {
+      "value": 0.8459980411058925,
+      "unit": "bits/byte",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "evaluator": "prepare.py@41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f; public_val6542; neuron/b1/s1024/t2097152"
+    },
+    "core": {
+      "value": 0.16946375439469855,
+      "unit": "decimal",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "evaluator": "core_eval.score:63c9a9825fafeb5b2e5ee82c1722e55fdf907d464dd80e3ed469df0f213def78"
+    },
+    "step_ms": {
+      "value": 310.0,
+      "unit": "ms",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "evaluator": "baseline train.log median sampled synchronized dt; 0.01s rounding; control readback excluded"
+    },
+    "tokens_per_second": {
+      "value": 3392831.9139399375,
+      "unit": "tok/s",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "evaluator": "baseline trainer charged-clock estimate: (updates-5)*1048576/training_seconds; rounded seconds"
+    },
+    "loss": {
+      "value": 2.7645,
+      "unit": "nats/token",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "evaluator": "baseline rank0 bias-corrected EMA; last logged sample at step5770, not final raw loss"
+    },
+    "steps": {
+      "value": 5780,
+      "unit": "updates",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "evaluator": "prepare.record_step_boundary; consecutive zero-based steps.log"
+    },
+    "total_tokens": {
+      "value": 6060769280,
+      "unit": "tokens",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "evaluator": "completed optimizer updates * global token batch; includes first five startup updates"
+    }
+  },
+  "predeclared_plan": "artifacts/experiment-plan.json",
+  "executed_configuration": {
+    "attempt_id": "probe-1800-repair-04",
+    "stage": "probe",
+    "budget_seconds": 1800,
+    "phase": "dispatched",
+    "device_batch_size": 16,
+    "global_batch_tokens": 1048576,
+    "training_hang_limit_seconds": 5400,
+    "launched_at_utc": "2026-10-11T12:26:37.968826Z"
+  },
+  "checkpoint": {
+    "path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-repair-04/final.pt",
+    "bytes": 780156480,
+    "sha256": "28238cbf4430199755b88b252186018672c7db43bf906d5962f30c13345fb667",
+    "official_size_check": {
+      "allowance_bytes": 1073741824,
+      "checkpoint_bytes": 780156480,
+      "headroom_bytes": 1073730072,
+      "non_param_bytes": 11752,
+      "param_bytes": 780144728,
+      "param_count": 195036182,
+      "within_cap": true
+    }
+  },
+  "training": {
+    "late_ema": "samples=55 start_fraction=0.9 half_life_fraction=0.02 period=10 blend=0.65",
+    "checkpoint_path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-repair-04/final.pt",
+    "training_seconds": "1784.8",
+    "budget_seconds": "14400",
+    "target_steps": "1000000",
+    "max_train_seconds": "1800",
+    "startup_allowance_est": "269.7",
+    "charged_seconds_est": "1785.4",
+    "over_budget": "False",
+    "total_seconds": "1897.7",
+    "num_steps": "5780",
+    "world_size": "64",
+    "lnc": "2",
+    "seq_len": "1024",
+    "xsa_last_n": "3",
+    "bigram_vocab_dim": "3072x128",
+    "compiled": "False"
+  },
+  "public_bpb": {
+    "checkpoint_size": {
+      "allowance_bytes": 1073741824,
+      "checkpoint_bytes": 780156480,
+      "headroom_bytes": 1073730072,
+      "non_param_bytes": 11752,
+      "param_bytes": 780144728,
+      "param_count": 195036182,
+      "within_cap": true
+    },
+    "eval_over_timeout": false,
+    "eval_seconds": 85.44425269099884,
+    "eval_timeout": 1200,
+    "num_bytes": 9850713,
+    "num_tokens": 2097152,
+    "total_nats": 5776469.5,
+    "val_bpb": 0.8459980411058925
+  },
+  "core": {
+    "centered_results": {
+      "agi_eval_lsat_ar": 0.0326086956521739,
+      "arc_challenge": 0.07508532423208192,
+      "arc_easy": 0.47979797979797983,
+      "bigbench_cs_algorithms": 0.42272727272727273,
+      "bigbench_dyck_languages": 0.033,
+      "bigbench_language_identification": 0.1724972497249725,
+      "bigbench_operators": 0.12380952380952381,
+      "bigbench_qa_wikidata": 0.3215885045027312,
+      "bigbench_repeat_copy_logic": 0.0,
+      "boolq": -0.14839851923386455,
+      "commonsense_qa": 0.15950040950040947,
+      "copa": 0.19999999999999996,
+      "coqa": 0.20781661029688087,
+      "hellaswag": 0.20480647945296418,
+      "hellaswag_zeroshot": 0.20958640377082918,
+      "jeopardy": 0.02975909305621162,
+      "lambada_openai": 0.35552105569571124,
+      "openbook_qa": 0.09866666666666668,
+      "piqa": 0.3884657236126223,
+      "squad": 0.19403973509933775,
+      "winograd": 0.1428571428571428,
+      "winogrande": 0.02446724546172052
+    },
+    "compile_seconds": 5.210128371996689,
+    "core_metric": 0.16946375439469855,
+    "eval_seconds": 195.43357812199974,
+    "results": {
+      "agi_eval_lsat_ar": 0.22608695652173913,
+      "arc_challenge": 0.30631399317406144,
+      "arc_easy": 0.6098484848484849,
+      "bigbench_cs_algorithms": 0.42272727272727273,
+      "bigbench_dyck_languages": 0.033,
+      "bigbench_language_identification": 0.2478,
+      "bigbench_operators": 0.12380952380952381,
+      "bigbench_qa_wikidata": 0.3215885045027312,
+      "bigbench_repeat_copy_logic": 0.0,
+      "boolq": 0.5636085626911315,
+      "commonsense_qa": 0.3276003276003276,
+      "copa": 0.6,
+      "coqa": 0.20781661029688087,
+      "hellaswag": 0.40360485958972314,
+      "hellaswag_zeroshot": 0.4071898028281219,
+      "jeopardy": 0.02975909305621162,
+      "lambada_openai": 0.35552105569571124,
+      "openbook_qa": 0.324,
+      "piqa": 0.6942328618063112,
+      "squad": 0.19403973509933775,
+      "winograd": 0.5714285714285714,
+      "winogrande": 0.5122336227308603
+    },
+    "setup_timeout_seconds": 3600,
+    "timeout_seconds": 3600,
+    "wall_seconds": 200.64370649399643,
+    "worker_count": 64,
+    "world_size": 64
+  },
+  "core_protocol": {
+    "sources": {
+      "core_eval/score.py": "ef1cd0f757af14e084f3e22bffaa37346ed507fda73bfcf0960d4dc89923841d",
+      "core_eval/evaluator.py": "7c86e2c9c399c9d3a930c6b809fff7ae2a9735b44d85624e4b11a4e07d71c105",
+      "autoresearch/runs/12-fp8-wgrad/inference.py": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    },
+    "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+    "bundle_sha256": "90a7c19e28ee7a52b4f6e1f87658deb9fde7f63deba2379045bdb1fe9ea5d200",
+    "sequence_length": 1024,
+    "world_size": 64,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600
+  },
+  "training_started_at_utc": "2026-10-11T12:26:43Z",
+  "training_finished_at_utc": "2026-10-11T13:01:03Z",
+  "timing_seconds": {
+    "startup_allowance_trainer_est": 269.7,
+    "training_before_checkpoint_trainer_est": 1784.8,
+    "charged_including_checkpoint_trainer_est": 1785.4,
+    "checkpoint_and_barrier_est": 0.6,
+    "training_launcher_wall": 2060.06,
+    "public_bpb_scoring": 85.44425269099884,
+    "public_bpb_process_wall": 116.41,
+    "core_scoring": 195.43357812199974,
+    "core_compilation": 5.210128371996689,
+    "core_scorer_wall": 200.64370649399643,
+    "core_process_wall": 230.82
+  },
+  "core_protocol_id": "core_eval.score:63c9a9825fafeb5b2e5ee82c1722e55fdf907d464dd80e3ed469df0f213def78",
+  "core_examples": 91037,
+  "execution_support_sha256": {
+    "run_control.sh": "50bdd8b059b5628a44e945b7f5fabf8138f42989fb3c744747974fec6beffdb6",
+    "evaluate_core.sh": "81a4eb03b49f74cf38ba402d014dbf09c7e6821b43607e45d2df56107f913f0e",
+    "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420"
+  },
+  "inventory_metadata_sha256": "298e07c2711780975bd6fab1d2f707b14c91a2a20216bc5184cb09a20b81a2ed",
+  "verification": "Transferred sizes/SHA256, sources, consecutive boundaries, timing, size cap and all 22 CORE task scores verified locally.",
+  "local_handoff": "All103exportfiles size/SHAverified; UIverified; serveroriginalsretained; ownedHTTP/eighttunnelsstopped",
+  "limitations": [
+    "Seed42 standalone schedule; no official hidden evaluation or normalized score.",
+    "Metadata fingerprint is not a corpus content checksum.",
+    "Peak device memory, finite-gradient audit and rank parameter hash parity unmeasured.",
+    "Trainer timing estimates are not organizer runner timing; sampled dt omits control readback.",
+    "Bundle SHA256 is a local pin; independently published competition digest unverified."
+  ],
+  "selection": {
+    "candidate": "12-fp8-wgrad/probe-1800-repair-04",
+    "control": "06-norm-restore/probe-1800-01",
+    "quality": {
+      "val_bpb": {
+        "parent": 0.8412059308205347,
+        "candidate": 0.8459980411058925,
+        "delta": 0.0047921102853577535
+      },
+      "core": {
+        "parent": 0.18274235237076927,
+        "candidate": 0.16946375439469855,
+        "delta": -0.013278597976070727
+      }
+    },
+    "criterion_passed": false,
+    "selected_provisional_parent": "06-norm-restore",
+    "decision": "pending",
+    "full_validation_required": true,
+    "charged_tokens_per_second_parent": 4055535.7059614523,
+    "charged_tokens_per_second_candidate": 3392831.9139399375,
+    "throughput_relative_change": -0.16340721425467186,
+    "optimizer_updates": 5780,
+    "global_tokens_including_startup": 6060769280,
+    "limitations": [
+      "Single seed42 precision probe; no fullbudget/jointscore",
+      "Rankzero nativefixture is not64rankgradient/hash agreement orpeakmemory",
+      "Sampledstep and chargedclock estimates; no uninstrumentedwholestep speedproof"
+    ]
+  },
+  "device_parity": {
+    "path": "autoresearch/runs/12-fp8-wgrad/out/probe/probe-1800-repair-04/fp8-wgrad-device-parity.json",
+    "sha256": "fcc8f4d96675ba654e7b13338300b418fcb284c317520db34e46144c03b9a16f",
+    "status": "passed",
+    "wall_seconds": 125.26951829300378,
+    "scope": "Rankzero fullshape/fixedbounds, all64MAXfailure status only"
+  },
+  "ui_verification": {
+    "status": "verified",
+    "at_utc": "2026-10-11T13:12:29.764702+00:00",
+    "tab": "IAB9 localhost8765",
+    "checks": [
+      "30minuteBPB/CORE/parentdeltas",
+      "10minute/4hour null",
+      "report/rawlinks",
+      "lazytrainingfigure loaded1458x1023"
+    ],
+    "receipt_inputs_verified": 2378
+  }
+}

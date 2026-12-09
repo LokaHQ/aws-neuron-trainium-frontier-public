@@ -1,0 +1,49 @@
+{
+  "type": "run",
+  "id": "157-core-layouts-153",
+  "role": "experiment",
+  "status": "planned",
+  "measurement_campaign": "phase2",
+  "target_hardware": "trn2.48xlarge",
+  "source": "runs/157-core-layouts-153/train.py",
+  "inference": "runs/157-core-layouts-153/inference.py",
+  "report": "runs/157-core-layouts-153/report.md",
+  "baseline": "AGENTS.md#current-baseline",
+  "seed": 42,
+  "source_sha256": "73aa487ba27d9ab2c3a237ae73b4f0224b5bbf552995bac9a5311b6f186f39bc",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "title": "Native answers and entry loss on f5ssafe2",
+  "summary": "Prepared only:1800s,f5ssafe2,dual-view native ranking,intact QA and prefix entry. No launch or queue.",
+  "decision": "pending",
+  "parent_ids": [
+    "154-stack-153"
+  ],
+  "control": "153-qapack-152",
+  "categories": [
+    "training"
+  ],
+  "parallelism": "64-rank data parallelism,LNC2,shared learned host rows,full trn2.48xlarge",
+  "settings": {
+    "target_lnc": 2,
+    "target_ranks": 64,
+    "device_batch_size": 16,
+    "sequence_length": 1024,
+    "global_batch_tokens": 1048576,
+    "depth": 22,
+    "width": 1536,
+    "budget_seconds": 1800,
+    "native_ranking": true,
+    "entry_loss": true,
+    "stream_save": true,
+    "base_sha256": "85c8f2ef36a81111050bb3e5d273524eb4fb144437bc408519398fca118193fd",
+    "authority": "PREPARE ONLY; no launch/queue"
+  },
+  "created_at": "2026-11-04T22:48:17.310000+00:00",
+  "analysis_stage": "none",
+  "evidence": [],
+  "budget_results": {
+    "600": null,
+    "1800": null,
+    "14400": null
+  }
+}

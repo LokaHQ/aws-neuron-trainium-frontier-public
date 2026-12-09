@@ -1,0 +1,81 @@
+{
+  "candidate": "15-prefix-prediction/probe-1800-repair-02",
+  "control": "06-norm-restore/probe-1800-repair-02",
+  "quality": {
+    "val_bpb": {
+      "parent": 0.8412059308205347,
+      "candidate": 0.8424319131618416,
+      "delta": 0.001225982341306886
+    },
+    "core": {
+      "parent": 0.18274235237076927,
+      "candidate": 0.18175319948215254,
+      "delta": -0.000989152888616729
+    }
+  },
+  "criterion_passed": false,
+  "selected_provisional_parent": "06-norm-restore",
+  "decision": "pending",
+  "full_validation_required": true,
+  "charged_tokens_per_second_parent": 4055535.7059614523,
+  "charged_tokens_per_second_candidate": 3904109.8577030813,
+  "throughput_relative_change": -0.03733806314065535,
+  "optimizer_updates": 6651,
+  "global_tokens_including_startup": 6974078976,
+  "curve_windows": {
+    "06-norm-restore": [
+      {
+        "update_fraction": [
+          0.25,
+          0.5
+        ],
+        "median_sampled_ema": 2.9617
+      },
+      {
+        "update_fraction": [
+          0.5,
+          0.75
+        ],
+        "median_sampled_ema": 2.8494
+      },
+      {
+        "update_fraction": [
+          0.75,
+          1.0
+        ],
+        "median_sampled_ema": 2.7621
+      }
+    ],
+    "15-prefix-prediction": [
+      {
+        "update_fraction": [
+          0.25,
+          0.5
+        ],
+        "median_sampled_ema": 3.97445
+      },
+      {
+        "update_fraction": [
+          0.5,
+          0.75
+        ],
+        "median_sampled_ema": 3.0805
+      },
+      {
+        "update_fraction": [
+          0.75,
+          1.0
+        ],
+        "median_sampled_ema": 2.76585
+      }
+    ]
+  },
+  "device_fixture_status": "passed",
+  "checkpoint_weights_finite": true,
+  "schedule_observed": "declared .25/decline/0 confirmed existing host samples; observed-prefix-schedule.json",
+  "limitations": [
+    "Single seed42 probe; no full-horizon extrapolation or normalized jointscore",
+    "AuxiliaryCE changes during training; early EMA losses are not directly comparable parentprimaryCE",
+    "Rankzero native fixture only; no64rankgradient/hash/peakmemory evidence"
+  ]
+}

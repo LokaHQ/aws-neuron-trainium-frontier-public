@@ -1,0 +1,53 @@
+{
+  "run_id": "149-w1024-148",
+  "scope": "Recovered server observations only; no new training/scoring. Existing selected measurements are preserved.",
+  "canonical_source_sha256": "d07094188ce9779e6e0769faecb91cd6ee485739cdeebe8a2454b4129f059afe",
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-w1024-01",
+      "output_kind": "probe",
+      "stage": "probe",
+      "status": {
+        "phase": "core",
+        "exit_code": 1,
+        "attempt": "probe-1800-w1024-01",
+        "mode": "probe",
+        "budget_seconds": 1800,
+        "train_py_sha256": "d07094188ce9779e6e0769faecb91cd6ee485739cdeebe8a2454b4129f059afe",
+        "env_sha256": "90431f3e4724bc60590fff33c165e4f18962236438d5e0743bd0640f5fbc51ae",
+        "training": {
+          "start_epoch": 1793569535.0043213,
+          "end_epoch": 1793571679.8643532,
+          "wall_seconds": 2144.9
+        },
+        "public_bpb": {
+          "start_epoch": 1793571689.3964674,
+          "end_epoch": 1793572002.4288952,
+          "wall_seconds": 313.0
+        },
+        "core": {
+          "start_epoch": 1793572002.9757264,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "finished_at_utc": "2026-11-01T22:28:05.480355+00:00"
+      },
+      "source_sha256": "d07094188ce9779e6e0769faecb91cd6ee485739cdeebe8a2454b4129f059afe",
+      "results": {
+        "val_bpb": 0.8416948738436447,
+        "core": null
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": true,
+        "core_all22_tasks": false,
+        "core_process_exit0": false,
+        "controller_exit0": false,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/149-w1024-148/out/probe/probe-1800-w1024-01"
+    }
+  ],
+  "checkpoint_policy": "Excluded under prior user order.",
+  "selection": "No automatic budget selection or source/parent promotion. Failed controller validation remains visible even when scorers produced values."
+}

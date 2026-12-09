@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "source_sha256": "43eb61670101e7a9c6321b92d22477c6828de85244492d32ceb0d472c2870d5b",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checked_at_utc": "2026-10-28T15:58:41+00:00",
+  "seconds": 6.7,
+  "checks": {
+    "source": "train.py = run 103 + 11 port123 edits; inference.py = run 103's",
+    "defaults": "gate off: run 103's parameters and bitwise logits/loss (loss 10.3985)",
+    "gate": "zero gate = identity (bitwise); random gate changes logits; gate gradients reach all 6 blocks",
+    "pm": "out_gate on the PM layout == PM layout of the natural gate (bitwise, T = 1024)",
+    "optim": "every gate in the aux-scalar AdamW group (lr 0.0625)",
+    "reload": "reload: config.attn_gate True, logits within 1e-5 (max diff 0.0e+00)",
+    "prepare.py check": "check passed (prepare.check_submission, lifted without torch)",
+    "ruff": "All checks passed!"
+  },
+  "not_checked": "The device path: the gate on the PM kernels' outputs inside the compiled training graph on 64 ranks, its step-time cost and the trajectory, which the probe measures."
+}

@@ -1,0 +1,67 @@
+{
+  "run_id": "104-moe-ep4-92",
+  "attempt_id": "official-20261027-01",
+  "source_sha256": "669ee78ed4f6d4a081becd9f0eb28044285d05cbb81841e968ef553fce380532",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "files": {
+    "train.py": {
+      "bytes": 678839,
+      "sha256": "669ee78ed4f6d4a081becd9f0eb28044285d05cbb81841e968ef553fce380532"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "source_changes": "None. Canonical source is byte-identical to the completed probe-1800-03.",
+  "architecture": {
+    "depth": 15,
+    "width": 1536,
+    "experts": 4,
+    "active_experts": 1,
+    "expert_hidden": 2048
+  },
+  "authorization": "the user explicitly ordered run 104 competition submission in this chat on October 27, 2026, through the side panel.",
+  "probe": {
+    "budget_seconds": 1800,
+    "val_bpb": 0.8338372218814187,
+    "core": 0.18478922697992584,
+    "core_wall_seconds": 872.5369031580049,
+    "checkpoint_size": {
+      "allowance_bytes": 1073741824,
+      "checkpoint_bytes": 72205395581,
+      "headroom_bytes": 1073665399,
+      "non_param_bytes": 76425,
+      "param_bytes": 72205319156,
+      "param_count": 35231198973,
+      "within_cap": true
+    }
+  },
+  "verification": {
+    "project_checks": [
+      "make lint",
+      "make check",
+      "make autoresearch-check"
+    ],
+    "project_checks_status": "passed",
+    "prepare_submission_check": "passed for the exact launch command",
+    "cpu_receipt": "artifacts/submission-cpu-20261027-01.json",
+    "cpu_receipt_sha256": "f8480b2c98c22b382447f945ee5c738df1b23d9e6829691a181ed3bce119bd5c",
+    "cpu_scope": "Disposable CPU/Gloo 4-rank and 8-rank fixtures: expert dispatch, gradients, optimizer reductions, consolidated checkpoint reload, FP32 scoring, causal/batch-independent/state-preserving inference."
+  },
+  "limitations": [
+    "No local four-hour result; organizer retrains fresh seed 42 for 14400 seconds.",
+    "The probe checkpoint remains server-only; this submission uploads source, not checkpoint weights.",
+    "The 5% routing-drop gate is the explicit prior user waiver retained in the exact scored source.",
+    "Probe scored behind the dense 1536x19 comparator; no parent promotion."
+  ],
+  "status": "prepared_not_submitted",
+  "prepared_at_utc": "2026-10-27T01:59:58.416166+00:00",
+  "archive": {
+    "path": "autoresearch/runs/104-moe-ep4-92/artifacts/submission-20261027-01.zip",
+    "bytes": 145690,
+    "sha256": "53969a870770531b2cc6fa1615e35dfaad81fe9490f1bd3e533082682987d071"
+  }
+}

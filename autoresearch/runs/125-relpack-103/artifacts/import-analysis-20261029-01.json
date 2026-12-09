@@ -1,0 +1,44 @@
+{
+  "run_id": "125-relpack-103",
+  "imported_at_utc": "2026-10-29T19:19:58.594138+00:00",
+  "status": "inconclusive",
+  "decision": "reject",
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-relpack1024-01",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-28T21:38:19.793055+00:00"
+      },
+      "results": {
+        "val_bpb": 0.8105746060474501,
+        "core": 0.18183509863628514
+      },
+      "evidence": [
+        "runs/125-relpack-103/out/probe/probe-1800-relpack1024-01/status.json",
+        "runs/125-relpack-103/out/probe/probe-1800-relpack1024-01/train.log",
+        "runs/125-relpack-103/out/probe/probe-1800-relpack1024-01/preflight.log",
+        "runs/125-relpack-103/out/probe/probe-1800-relpack1024-01/executed-control.sh",
+        "runs/125-relpack-103/out/probe/probe-1800-relpack1024-01/eval-public.log",
+        "runs/125-relpack-103/out/probe/probe-1800-relpack1024-01/core.json",
+        "runs/125-relpack-103/out/probe/probe-1800-relpack1024-01/core-provenance.json",
+        "runs/125-relpack-103/out/probe/probe-1800-relpack1024-01/core-status.json"
+      ],
+      "validation": {
+        "bundle_pin_matches": true,
+        "scorer_sources_match": true,
+        "core_tasks": 22,
+        "core_eval_seconds": 670.6169707359513,
+        "checkpoint_not_imported_by_user_order": true
+      }
+    }
+  ],
+  "selected_attempt": "probe-1800-relpack1024-01",
+  "selection_rule": "Latest finished scored attempt; every prior attempt retained without choosing a different budget.",
+  "checkpoint_policy": "Excluded by the user on 2026-10-29; no checkpoint contents read or transferred.",
+  "execution_validation": "Imported and statically verified evidence; no new training, evaluation or hardware checks run.",
+  "source_sha256": "f89413d978fe07766ec2895cc4647ede28d1cd6bebe9e9344e2725f075605026",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+}

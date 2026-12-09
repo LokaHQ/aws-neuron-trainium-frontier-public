@@ -1,0 +1,22 @@
+{
+  "source_directory": "/mnt/frontier-data/frontier-cpu-fixtures/fp8-negative-zero-sim-01",
+  "files": [
+    {
+      "name": "kernels.py",
+      "bytes": 4301,
+      "sha256": "373e32c5af8becd75d329c6d3f03d465b284e72a69250acc2fc594b519599d8d"
+    },
+    {
+      "name": "simulate_check.py",
+      "bytes": 3657,
+      "sha256": "6bbc74a9d430b3a0877563e049b940fa3c006df13006101dae305447cc3c81ed"
+    },
+    {
+      "name": "simulator-result.json",
+      "bytes": 763,
+      "sha256": "123de0138ec92c77a54d7931f4d4f6526c1682ca3ab128392e3d494b9ca98fac"
+    }
+  ],
+  "mode": "NKI_PRECISE_FP=1 NEURON_PLATFORM_TARGET_OVERRIDE=trn2; explicit CPU simulation only",
+  "ssm_command_id": "aa39bca1-b21f-40d2-b62a-5e0b3d6cf5fd"
+}

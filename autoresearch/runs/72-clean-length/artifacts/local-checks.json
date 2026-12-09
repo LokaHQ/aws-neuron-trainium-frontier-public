@@ -1,0 +1,21 @@
+{
+  "scope": "Synthetic CPU fixtures on local Mac; no ClimbMix scan, tokenizer benchmark or device training",
+  "source_sha256": "77eec4a6d94ef9341f1ec49b2fcdc5a98cb3af9e2b3645c6b960e1af01db8d22",
+  "ast_only_declared_selector_changes": true,
+  "run63_structural_helper_identical": true,
+  "inference_byte_identical_to_run62": true,
+  "rejection_cases": [
+    "short",
+    "duplicate_lines",
+    "ellipsis_lines",
+    "symbol_words",
+    "long_words",
+    "no_stopwords"
+  ],
+  "clean_text_and_textbook_repeat_preserved": true,
+  "deterministic_hash_boundary": true,
+  "rejected_batches_and_contiguous_stream_alignment": true,
+  "synthetic_seconds_per_128_documents": 0.007084537500031729,
+  "real_corpus_retention": null,
+  "device_throughput": null
+}

@@ -1,0 +1,14 @@
+{
+  "Comment": "",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-26T10:57:24.792Z",
+  "ExecutionElapsedTime": "PT0.047S",
+  "ExecutionEndDateTime": "2026-10-26T10:57:24.792Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "{\"path\": \"/home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/torch/distributed/argparse_util.py\", \"sha256\": \"345c63c366ac62dd3a6857df72eeab849a42dc516d87028bbbdc2f5849bfa905\", \"source\": \"61: class check_env(Action):\\n62:     \\\"\\\"\\\"\\n63:     Check whether the env var ``PET_{dest}`` exists before defaulting to the given ``default`` value.\\n64: \\n65:     Equivalent to\\n66:     ``store_true`` argparse built-in action except that the argument can\\n67:     be omitted from the commandline if the env var is present and has a\\n68:     non-zero value.\\n69: \\n70:     .. note:: it is redundant to pass ``default=True`` for arguments\\n71:               that use this action because a flag should be ``True``\\n72:               when present and ``False`` otherwise.\\n73: \\n74:     Example:\\n75:     ::\\n76: \\n77:      parser.add_argument(\\\"--verbose\\\", action=check_env)\\n78: \\n79:      ./program                                  -> args.verbose=False\\n80:      ./program --verbose                        -> args.verbose=True\\n81:      PET_VERBOSE=1 ./program           -> args.verbose=True\\n82:      PET_VERBOSE=0 ./program           -> args.verbose=False\\n83:      PET_VERBOSE=0 ./program --verbose -> args.verbose=True\\n84: \\n85:     Anti-pattern (don't do this):\\n86: \\n87:     ::\\n88: \\n89:      parser.add_argument(\\\"--verbose\\\", action=check_env, default=True)\\n90: \\n91:      ./program                                  -> args.verbose=True\\n92:      ./program --verbose                        -> args.verbose=True\\n93:      PET_VERBOSE=1 ./program           -> args.verbose=True\\n94:      PET_VERBOSE=0 ./program           -> args.verbose=False\\n95: \\n96:     \\\"\\\"\\\"\\n97: \\n98:     def __init__(self, dest, default=False, **kwargs) -> None:\\n99:         env_name = f\\\"PET_{dest.upper()}\\\"\\n100:         default = bool(int(os.environ.get(env_name, \\\"1\\\" if default else \\\"0\\\")))\\n101:         super().__init__(dest=dest, const=True, default=default, nargs=0, **kwargs)\\n102: \\n103:     def __call__(self, parser, namespace, values, option_string=None):\\n104:         setattr(namespace, self.dest, self.const)\"}",
+  "StandardErrorContent": ""
+}

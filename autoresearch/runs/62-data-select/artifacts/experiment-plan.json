@@ -1,0 +1,155 @@
+{
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": null,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "42 plus 40's host-memory pipeline (cost measured by an unscored capture first); the fractional time schedule needs no update estimate."
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "global_batch_tokens": 1048576,
+  "averaging": {
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "start_fraction": 0.9,
+    "half_life_fraction": 0.02,
+    "period_updates": 10,
+    "blend": 0.65,
+    "norm_restoration": true,
+    "ema_buffer_bytes_per_rank_est": 4194304,
+    "checkpoint_finalization_reserve_seconds": 15,
+    "extra_reserve_vs_parent_seconds": 0,
+    "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+    "extra_reserve_vs_retained01_seconds": 10
+  },
+  "norm_restoration": {
+    "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "terminal_all_reduce_payload_bytes": 16,
+    "zero_current_norm": "leave unchanged",
+    "norm_ratio_dtype": "float32",
+    "whole_matrix_not_per_shard": true,
+    "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+    "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+  },
+  "horizon_mapping": {
+    "probe_seconds": 1800,
+    "full_seconds": 14400,
+    "depth": "unchanged across horizons"
+  },
+  "latest_launch_utc": "2026-10-16T07:15:00Z",
+  "instance_end": "Capacity block ends 2026-10-16T11:30Z; export required artifacts before 11:00Z",
+  "device_sharing": "Launch only with no train/eval/CORE process or frontier-* tmux session active, after a CLAIM line in /tmp/frontier-collaborator-coordination.txt",
+  "device_batch_size": 16,
+  "grad_accumulation": 1,
+  "run_id": "62-data-select",
+  "created_at_utc": "2026-10-16T06:43:29.562654+00:00",
+  "phase": "predeclared",
+  "source_sha256": "a69fcc0056f05a6b590b6655ccf282d7648fc2cccbd498dca091806e19808dd1",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "execution_support_sha256": {
+    "run_control.sh": "9d3481e791bc97d04bc3ce0a09ecac9702168dfae82a2fbe4d8e1ad8411985b6",
+    "evaluate_core.sh": "3f2d2f7d61a26154abd5beb98628c5c3133db2bbfe07c1d4007ff344c2d01e70",
+    "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420"
+  },
+  "control": {
+    "run_id": "59-hostmem-ema05",
+    "attempt": "full-14400-01",
+    "source_sha256": "e8c5426ccc17ac699b419feb866ab1727466c8254586676fb6f98869e8d7dc6d",
+    "recorded": {
+      "val_bpb": 0.7306450535903845,
+      "core": 0.2912005878532313,
+      "official_val_bpb": 0.734
+    }
+  },
+  "also_compare": [
+    "46-hostmem-rows67m"
+  ],
+  "idea": "59 trained on a deterministic text-based selection of the fixed prepare document stream (see report.md).",
+  "hypothesis": "Skipping very short documents and repeating textbook-style documents raises CORE without a BPB loss that outweighs it.",
+  "purpose": "the collaborator’s order 2026-10-16 ~06:40Z: train 62 on the server to see its loss curve; scoring may not complete before the 11:30Z shutdown.",
+  "primary_criterion": {
+    "basis": "Loss-curve observation only (the collaborator’s order). If both scorers complete: BPB and CORE against 59/46, reported, not decisive.",
+    "early_loss_update20_max": 7.5,
+    "requires_both_scorers": true
+  },
+  "parent_provenance": {
+    "selected_parent": "43-width1536-hostmem",
+    "parent_attempt_id": "probe-1800-01",
+    "parent_source_sha256": "79bd616e7aaf035cacf6a23b85635c4fd7d0efae71a717a935397df59ee21a8f",
+    "parent_inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+    "parent_handoff": "44 failed its own criterion; used as the exact source for a single declared change, not as a selected parent",
+    "source_lineage": "44 source plus 6 replacements in support/check_candidate.py CHANGES (constants, HostEmbedding, host-side lookup, loader comment, reserve)",
+    "selectable_as_parent": "Only by explicit decision."
+  },
+  "model_scale": {
+    "backbone_parameters": 800589362,
+    "host_memory_parameters": 34359738368,
+    "total_parameters": 35160327730,
+    "host_state_bytes_estimate": 344000000000.0
+  },
+  "costs": {
+    "host_ram": "~344 GB /dev/shm (275 GB masters+moments, 69 GB bf16 copy) plus 69 GB rank-0 checkpoint copy",
+    "checkpoint": "~72 GB bf16 tables + backbone; written inside the charged finalization reserve",
+    "budget_note": "finalization reserve 15 + 75 s keeps the 1800 s schedule horizon"
+  },
+  "attempts": [
+    {
+      "attempt_id": "full-14400-01",
+      "stage": "full",
+      "phase": "failed",
+      "budget_seconds": 14400,
+      "failure": "preflight: repository validation stopped on 60-depth-grow's stale source hash (2026-10-16 01:48Z); no training"
+    },
+    {
+      "attempt_id": "full-14400-02",
+      "stage": "full",
+      "phase": "planned",
+      "budget_seconds": 14400,
+      "authorization": "the collaborator, 2026-10-16 ~06:40Z, loss-curve run"
+    }
+  ],
+  "unique_parameters": 35160327730,
+  "latest_launch_note": "Moved from 06:00Z by the collaborator’s explicit order 2026-10-16 ~06:40Z; training ends ~10:50Z and both scorers will likely not finish before the 11:30Z instance end.",
+  "intended_differences": "Document selection in _stream_rows only (skip <100 words; fixed BLAKE2b half of 100-249 words; textbook-style documents repeated once 50 tokenizer batches later). Model, optimizer, schedule and launch are 59's."
+}

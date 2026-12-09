@@ -1,0 +1,91 @@
+{
+ "run_id": "96-outmem-93",
+ "created_at_utc": "2026-10-24T02:00:00Z",
+ "phase": "phase2",
+ "authorization": "the user, 2026-10-24 ~01:20Z: 'create run 96 that will bring us on the top 1 place ... run a small probe of 800 updates to test that and then run a full 4h run'; ~02:00Z: 'implement a run that has ideas that will bring us on the first place ... TRY HARDER'.",
+ "goal": "First place on the public board: composite below shiv's 0.000486 (fit 0.984054*BPB - 1.447862*CORE - 0.131314, October 23 23:46Z pool). From run 92 (0.715222 / 0.299847, 0.1384) that needs about -0.14 composite: e.g. BPB -0.04 and CORE +0.07. Each lever below targets one part of that gap; none has a measured effect of that size here.",
+ "idea": "Run 93's model (run 92 + fused Engram gate; no count features) with (A) a gradient-trained output memory: two tagged host-memory heads (orders 6 and 12, 268M rows x 64 each, zero-init) read through a fixed random +-1/8 token codebook into the LM-head logits before the softcap, rows claimed only by contexts whose discarded scratch count reached 3/2, abstaining (zero read, no update) otherwise, no cooldown on their learning rate; (B) best-fit packing of the training documents (Ding et al. 2024, arXiv:2404.10830) instead of the contiguous stream: short documents are trained whole from their own BOS, as CORE prompts are scored; (C) intra-document causal attention masking (NKI kernels fa_attn_fwd_pm_doc / fa_attn_bwd_pm2_doc; sdpa mask in scoring) (Zhao et al. 2024, arXiv:2402.13991). (B) was dropped after bpb96-01.",
+ "hypothesis": "(A) Run 80's full count tables gave -0.057 BPB but cannot be saved; the count table's gain comes from writing a next-token identity on one occurrence and decoding it with a reader shared by all contexts. A fixed codebook makes the first gradient write a row towards its target's code (sign-exact, checked), the tags give the membership/abstention the hashed rows lacked, and the predictive bytes are trained parameters (unlimited); only 537 MB of tags are stored data. (B, C) CORE is 22 few-shot tasks scored from BOS at position 0; the stream packer trains most documents cut and preceded by unrelated text. Published results: best-fit packing +4.7% relative reading comprehension, +16.8% context following; intra-document masking improves downstream accuracy. CORE carries 2/3 of the gap to first place, and no earlier run changed packing or masking.",
+ "parent_provenance": {
+  "selected_parent": "93-rowopt-fused-92 (run 92's model at 0.76 s; run 92 is the best scored composite)",
+  "parent_source_sha256": "f892dfc3f245f46e34858fb5aaa45d4b3d30bbd500509325ec859c842a0b1c10",
+  "built_from": "95-countgate-94/train.py 31d6291d with COUNT_ORDERS=() (bitwise run 93's model: check_96 base)"
+ },
+ "source_sha256": "3a8e21439c696228fe6227d3bfe85d12d4a65dee184d473f56f2d1230a076491",
+ "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+ "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+ "seed": 42,
+ "world_size": 64,
+ "lnc": 2,
+ "sequence_length": 1024,
+ "device_batch_size": 16,
+ "grad_accumulation": 1,
+ "global_batch_tokens": 1048576,
+ "training_shards": "00000-06499 (all 6,500)",
+ "evaluation_only_shards": "06500-06542",
+ "latest_launch_utc": "2026-11-03T18:00:00Z",
+ "instance_end": "2026-11-04T11:00:00Z (termination begins)",
+ "probe_plan": {
+  "device_check": "head96-01 PASS (one core): 1664-column fused head with zero OM columns == 1536-column logits and lse bitwise; loss/dx/dW/dom within 0.2% of fp32 reference; 50.5 vs 47.6 ms fwd+bwd",
+  "bpb96-01": "NUM_STEPS=800 support/probe_bpb96.sh bpb96-01 (14400 s schedule, live-weight checkpoint, public BPB with and without the OM term); source 875989fd (OM slots 4 + 8; the full run uses 4 + 4 for /dev/shm), launched 2026-10-24 01:44Z",
+  "control": "bpb93-01: run 93, same protocol, val BPB 0.896176",
+  "criterion": "no errors; median update <= 0.80 s; val BPB <= 0.8962 (not worse than run 93 at 800 updates); OM-off rescoring worse than OM-on (the memory contributes); OM claims and use rates non-zero and growing. Packing (B) moves BPB and CORE in ways an 800-update probe cannot resolve; it is judged on the four-hour run.",
+  "bpb96-01_result": {
+   "source": "875989fd (OM 4 + 8 slots, best-fit on, no document masking)",
+   "val_bpb": 0.9126400890975725,
+   "val_bpb_om_off": 0.9128686335299713,
+   "vs_bpb93-01": 0.016464,
+   "median_update_s": 0.78,
+   "om_gain_end": [
+    0.124,
+    0.739
+   ],
+   "om_use_end": [
+    0.0254,
+    0.0034
+   ],
+   "verdict": "FAIL: the regression is best-fit packing (the OM term is worth -0.0002 on the same checkpoint); BESTFIT off by default from db8d165b"
+  },
+  "device_check_attn": "attn96-01 PASS (one core): unmasked path bitwise; masked with one document per row bitwise vs unmasked; multi-document o/dq/dk/dv rel 1.9e-3/3.4e-3/3.4e-3/2.5e-3 vs fp32 CPU reference; fwd+bwd 3.91 -> 5.25 ms per call",
+  "bpb96-02": "source 3a8e2143 (OM 4 + 4 slots, document masking on, best-fit off), same protocol, launched 2026-10-24 02:19Z",
+  "bpb96-02_result": {
+   "val_bpb": 0.8944243435875119,
+   "vs_bpb93-01": -0.001752,
+   "median_update_s": 0.8,
+   "train_loss_vs_bpb93-01": {
+    "100": -0.03,
+    "200": -0.011,
+    "400": -0.006,
+    "500": -0.003,
+    "700": -0.002
+   },
+   "verdict": "PASS (no errors, BPB <= 0.8962, 0.80 s <= 0.80 s)",
+   "val_bpb_om_off": 0.894712202659527,
+   "om_contribution": -0.000288
+  }
+ },
+ "compliance": {
+  "trained_parameters": "dense backbone, the 8 hashed host heads (34.36B), the OM rows (2 x 268,435,456 x 64 = 34.36B, bf16) and 2 OM gains: zero/constant/random-initialized without data, changed only by the backpropagated next-token loss of the whole model (owner Adam, full-size first steps allowed by the clarification). Which rows receive gradients is decided by the tag match and a training-only count scratch (filtering which positions update a row); rows are never reset, overwritten or count-initialized.",
+  "stored_data": "OM tags: 2 x 268,435,456 uint8 = 536,870,912 bytes (buffers om_tags.{k}.tags) plus run 93's ~27 KB of non-parameter bytes; below 1 GiB (1,073,741,824). No count or token data saved. Document masking adds no tensors (document ids are computed from the input).",
+  "constants": "the token codebook is generated from a fixed seed (data-independent, not saved: non-persistent buffer); hash multipliers from fixed seeds",
+  "scratch": "OM count scratch (2 x 17.18B int32 slots in /dev/shm), visit counters, exchange buffers: training only, removed at exit",
+  "fitted_values": "none from outside the run",
+  "training_text": "run 62/75's document selection on shards 00000-06499 unchanged; best-fit packing only reorders/regroups the same tokens (no token dropped or repeated beyond run 62's textbook repeat)",
+  "core": "no CORE content in training; design choices may use our own CORE scores (October 21 clarification)"
+ },
+ "full_run": {
+  "attempt_id": "full-14400-01",
+  "budget_seconds": 14400,
+  "launch": "support/run_control.sh 14400 01 (no R9x_* switches), then both pinned scorers; ordered by the user",
+  "criterion": "local public BPB and CORE vs run 92 (0.715222 / 0.299847); fit-composite below run 92's 0.1384 to advance, below Eldrun's 0.1106 for second place, below 0.000486 for first",
+  "risks": "/dev/shm ~835 GB at the end (claims touch every page of the OM state); OM bias may lower CORE (memory has lowered CORE before); best-fit packing changes the data order and removes the row overlap; a 143 GB checkpoint (reserve 330 s)"
+ },
+ "attempts": [
+  {
+   "attempt_id": "full-14400-01",
+   "launched_utc": "2026-10-24T02:51:45Z",
+   "source_sha256": "3a8e21439c696228fe6227d3bfe85d12d4a65dee184d473f56f2d1230a076491",
+   "authorization": "the user’s order: 4 h run after a passing 800-update probe (bpb96-02 PASS)"
+  }
+ ]
+}

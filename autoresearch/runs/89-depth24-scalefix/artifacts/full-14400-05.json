@@ -1,0 +1,102 @@
+{
+  "run_id": "89-depth24-scalefix",
+  "attempt_id": "full-14400-05",
+  "source_sha256": "3ed922bc4790a298888d95d2cf24c01704667fbaabd38fe3e2d1e90b8329b822",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "status": {
+    "phase": "complete",
+    "exit_code": 0,
+    "finished_at_utc": "2026-10-22T21:46:24.398662+00:00"
+  },
+  "training_started_utc": "2026-10-22T17:15:20Z",
+  "training_finished_utc": "2026-10-22T21:23:22Z",
+  "updates": 13947,
+  "median_update_s": 1.02,
+  "total_tokens": 14624489472,
+  "public": {
+    "checkpoint_size": {
+      "allowance_bytes": 1073741824,
+      "checkpoint_bytes": 156371086779,
+      "headroom_bytes": 1073704405,
+      "non_param_bytes": 37419,
+      "param_bytes": 156371049360,
+      "param_count": 77266970340,
+      "within_cap": true
+    },
+    "eval_over_timeout": false,
+    "eval_seconds": 282.36752213600266,
+    "eval_timeout": 1200,
+    "num_bytes": 9850713,
+    "num_tokens": 2097152,
+    "total_nats": 4906934.0,
+    "val_bpb": 0.7186494366214349
+  },
+  "core": {
+    "centered_results": {
+      "agi_eval_lsat_ar": 0.0326086956521739,
+      "arc_challenge": 0.217292377701934,
+      "arc_easy": 0.6122334455667788,
+      "bigbench_cs_algorithms": 0.43333333333333335,
+      "bigbench_dyck_languages": 0.107,
+      "bigbench_language_identification": 0.17986798679867988,
+      "bigbench_operators": 0.16666666666666666,
+      "bigbench_qa_wikidata": 0.5583878746124699,
+      "bigbench_repeat_copy_logic": 0.03125,
+      "boolq": 0.01014002897151145,
+      "commonsense_qa": 0.1431203931203931,
+      "copa": 0.30000000000000004,
+      "coqa": 0.3067769009144432,
+      "hellaswag": 0.44300604129323506,
+      "hellaswag_zeroshot": 0.44035052778331013,
+      "jeopardy": 0.1913084553613604,
+      "lambada_openai": 0.4748690083446536,
+      "openbook_qa": 0.21066666666666664,
+      "piqa": 0.5103373231773667,
+      "squad": 0.43982970671712396,
+      "winograd": 0.3772893772893773,
+      "winogrande": 0.1428571428571428
+    },
+    "compile_seconds": 132.95835093400092,
+    "core_metric": 0.28769054331039184,
+    "eval_seconds": 888.8885159240017,
+    "results": {
+      "agi_eval_lsat_ar": 0.22608695652173913,
+      "arc_challenge": 0.4129692832764505,
+      "arc_easy": 0.7091750841750841,
+      "bigbench_cs_algorithms": 0.43333333333333335,
+      "bigbench_dyck_languages": 0.107,
+      "bigbench_language_identification": 0.2545,
+      "bigbench_operators": 0.16666666666666666,
+      "bigbench_qa_wikidata": 0.5583878746124699,
+      "bigbench_repeat_copy_logic": 0.03125,
+      "boolq": 0.6238532110091743,
+      "commonsense_qa": 0.3144963144963145,
+      "copa": 0.65,
+      "coqa": 0.3067769009144432,
+      "hellaswag": 0.5822545309699263,
+      "hellaswag_zeroshot": 0.5802628958374826,
+      "jeopardy": 0.1913084553613604,
+      "lambada_openai": 0.4748690083446536,
+      "openbook_qa": 0.408,
+      "piqa": 0.7551686615886833,
+      "squad": 0.43982970671712396,
+      "winograd": 0.6886446886446886,
+      "winogrande": 0.5714285714285714
+    },
+    "setup_timeout_seconds": 3600,
+    "timeout_seconds": 3600,
+    "wall_seconds": 1021.8468668580026,
+    "worker_count": 64,
+    "world_size": 64
+  },
+  "guard_events": [
+    "gradguard rank 12 step 5500 muon_skip: 1 matrix updates restored (non-finite or oversized) since last report",
+    "gradguard rank 12 step 9700 muon_skip: 40 matrix updates restored (non-finite or oversized) since last report",
+    "gradguard rank 12 step 9800 muon_skip: 7 matrix updates restored (non-finite or oversized) since last report"
+  ],
+  "checkpoint": {
+    "server_path": "/mnt/frontier-data/frontier-attempts/89-depth24-scalefix/full/full-14400-05/final.pt",
+    "bytes": 156371086779,
+    "handoff": "retained on the server; local copy pending (as run 87)"
+  }
+}

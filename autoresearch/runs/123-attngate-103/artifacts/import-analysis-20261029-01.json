@@ -1,0 +1,33 @@
+{
+  "run_id": "123-attngate-103",
+  "imported_at_utc": "2026-10-29T19:19:58.594138+00:00",
+  "status": "failed",
+  "decision": "reject",
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-gate12-01",
+      "stage": "probe",
+      "status": {
+        "phase": "training",
+        "exit_code": 1,
+        "finished_at_utc": "2026-10-28T19:45:44.150308+00:00"
+      },
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "evidence": [
+        "runs/123-attngate-103/out/probe/probe-1800-gate12-01/status.json",
+        "runs/123-attngate-103/out/probe/probe-1800-gate12-01/train.log",
+        "runs/123-attngate-103/out/probe/probe-1800-gate12-01/preflight.log",
+        "runs/123-attngate-103/out/probe/probe-1800-gate12-01/executed-control.sh"
+      ]
+    }
+  ],
+  "selected_attempt": null,
+  "selection_rule": "Latest finished scored attempt; every prior attempt retained without choosing a different budget.",
+  "checkpoint_policy": "Excluded by the user on 2026-10-29; no checkpoint contents read or transferred.",
+  "execution_validation": "Imported and statically verified evidence; no new training, evaluation or hardware checks run.",
+  "source_sha256": "43eb61670101e7a9c6321b92d22477c6828de85244492d32ceb0d472c2870d5b",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+}

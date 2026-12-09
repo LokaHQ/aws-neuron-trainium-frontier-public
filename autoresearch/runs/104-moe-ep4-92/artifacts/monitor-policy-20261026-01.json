@@ -1,0 +1,136 @@
+{
+  "status": "documented_bounded_telemetry_exception",
+  "official_reference": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/tools/neuron-sys-tools/neuron-monitor-user-guide.html",
+  "reference_observation": "AWS describes neuron-monitor as aws-neuron-tools metric collector that emitsJSON from running applications; it is not a training/inference job.",
+  "device_flags_observation": "Actualmonitoropens16RDWRand1WRONLYdevicehandles; NEVERclaimtheseFDsareO_RDONLY. File-accessmodealoneisnotcomputeoccupancy.",
+  "scope": "OnlyrecordedPID350762,birth43497259,officialbinarypath+SHAandobserveddeviceFDfingerprint;expireswith104window;allunknownholdersorcomputeprocessesblock",
+  "process": {
+    "pid": 350762,
+    "start_ticks": 43497259,
+    "comm": "neuron-monitor",
+    "executable": "/opt/aws/neuron/bin/neuron-monitor",
+    "executable_sha256": "71f644cc239e400df0c8426b9cb16d7ae9b8c442edad10faaf2993e511735480",
+    "device_fds": [
+      {
+        "fd": 4,
+        "target": "/dev/neuron0",
+        "flags_octal": "0o100002",
+        "access_mode": 2,
+        "read_only": false
+      },
+      {
+        "fd": 7,
+        "target": "/dev/neuron1",
+        "flags_octal": "0o100002",
+        "access_mode": 2,
+        "read_only": false
+      },
+      {
+        "fd": 8,
+        "target": "/dev/neuron2",
+        "flags_octal": "0o100002",
+        "access_mode": 2,
+        "read_only": false
+      },
+      {
+        "fd": 9,
+        "target": "/dev/neuron3",
+        "flags_octal": "0o100002",
+        "access_mode": 2,
+        "read_only": false
+      },
+      {
+        "fd": 10,
+        "target": "/dev/neuron4",
+        "flags_octal": "0o100002",
+        "access_mode": 2,
+        "read_only": false
+      },
+      {
+        "fd": 11,
+        "target": "/dev/neuron5",
+        "flags_octal": "0o100002",
+        "access_mode": 2,
+        "read_only": false
+      },
+      {
+        "fd": 12,
+        "target": "/dev/neuron6",
+        "flags_octal": "0o100002",
+        "access_mode": 2,
+        "read_only": false
+      },
+      {
+        "fd": 13,
+        "target": "/dev/neuron7",
+        "flags_octal": "0o100002",
+        "access_mode": 2,
+        "read_only": false
+      },
+      {
+        "fd": 14,
+        "target": "/dev/neuron8",
+        "flags_octal": "0o100002",
+        "access_mode": 2,
+        "read_only": false
+      },
+      {
+        "fd": 15,
+        "target": "/dev/neuron9",
+        "flags_octal": "0o100002",
+        "access_mode": 2,
+        "read_only": false
+      },
+      {
+        "fd": 16,
+        "target": "/dev/neuron10",
+        "flags_octal": "0o100002",
+        "access_mode": 2,
+        "read_only": false
+      },
+      {
+        "fd": 17,
+        "target": "/dev/neuron11",
+        "flags_octal": "0o100002",
+        "access_mode": 2,
+        "read_only": false
+      },
+      {
+        "fd": 18,
+        "target": "/dev/neuron12",
+        "flags_octal": "0o100002",
+        "access_mode": 2,
+        "read_only": false
+      },
+      {
+        "fd": 19,
+        "target": "/dev/neuron13",
+        "flags_octal": "0o100002",
+        "access_mode": 2,
+        "read_only": false
+      },
+      {
+        "fd": 20,
+        "target": "/dev/neuron14",
+        "flags_octal": "0o100002",
+        "access_mode": 2,
+        "read_only": false
+      },
+      {
+        "fd": 21,
+        "target": "/dev/neuron15",
+        "flags_octal": "0o100002",
+        "access_mode": 2,
+        "read_only": false
+      },
+      {
+        "fd": 22,
+        "target": "/dev/neuron0",
+        "flags_octal": "0o100001",
+        "access_mode": 1,
+        "read_only": false
+      }
+    ],
+    "all_device_fds_read_only": false
+  }
+}

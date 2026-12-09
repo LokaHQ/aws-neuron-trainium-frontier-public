@@ -1,0 +1,426 @@
+{
+  "run_id": "14-ngram-embeddings",
+  "attempt_id": "probe-1800-01",
+  "stage": "probe",
+  "instance_id": "i-REDACTED",
+  "server_checkout": "/home/ubuntu/aws-neuron-trainium-frontier",
+  "server_commit": "8248c5542cd9752b37f4bab9c1a1738cf4845e6f",
+  "exported_at_utc": "2026-10-11T06:21:12.760223+00:00",
+  "archive": {
+    "name": "probe-1800-01.tar.gz",
+    "bytes": 732737148,
+    "sha256": "fab09e9b03c9d17ba9ede230a0ab5f5ad561046a147fd8b27388519c77ad7ccc"
+  },
+  "verified_at_utc": "2026-10-11T06:24:03.184031+00:00",
+  "transport": "Eight loopback HTTP streams through authenticated AWS SSM port-forwarding sessions.",
+  "local_run_path": "autoresearch/runs/14-ngram-embeddings",
+  "files": [
+    {
+      "path": "autoresearch/core-bundle.json",
+      "bytes": 828,
+      "sha256": "7db9bb10f0ff53f7da65ecb577b5633a732f2ecea8320460c75973ac4baf849c",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/server-records/autoresearch/core-bundle.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/artifacts/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/server-records/autoresearch/runs/16-ngram-embeddings/artifacts/.gitkeep",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/artifacts/device-harness-checks.json",
+      "bytes": 18514,
+      "sha256": "fbd25658231c70615c467c987f9e4645e381eab2b22878f6cb61f371f6bba99e",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/server-records/autoresearch/runs/16-ngram-embeddings/artifacts/device-harness-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/artifacts/draft-checks.json",
+      "bytes": 1025,
+      "sha256": "61dc28fec3aa97d7f352c4580fe8303fce20f6045ca2372b01e7b3975b972ef7",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/server-records/autoresearch/runs/16-ngram-embeddings/artifacts/draft-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/artifacts/draft-device-harness-checks.json",
+      "bytes": 18515,
+      "sha256": "729df3e576367b4e7ce0ccd51a3e7d05dc67153f3c2fd3e47614af48dde11bdc",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/server-records/autoresearch/runs/16-ngram-embeddings/artifacts/draft-device-harness-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/artifacts/experiment-plan.json",
+      "bytes": 21750,
+      "sha256": "80407822667891e78622a1248913ab364b7a9ae639302b354bafe1836542c35a",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/server-records/autoresearch/runs/16-ngram-embeddings/artifacts/experiment-plan.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/artifacts/local-checks.json",
+      "bytes": 1401,
+      "sha256": "530c0d7ad527423d1b8b0aed7cb984fd107c10ee7dec14ac3df0d1ed12924731",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/server-records/autoresearch/runs/16-ngram-embeddings/artifacts/local-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/artifacts/ngram-source-audit.json",
+      "bytes": 11135,
+      "sha256": "a435faa2dd65178984f58edc4f3e56d75f03fbde8b2b20d96b992ba521ad308a",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/server-records/autoresearch/runs/16-ngram-embeddings/artifacts/ngram-source-audit.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/server-records/autoresearch/runs/16-ngram-embeddings/inference.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/metrics.json",
+      "bytes": 210,
+      "sha256": "2f674e83ce95c5b3c694955f0c68c26493092f23a2f6a0a97ececcaf8b5a430f",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/server-records/autoresearch/runs/16-ngram-embeddings/metrics.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/core-driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/core-driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/core-provenance.json",
+      "bytes": 1521,
+      "sha256": "a752cce187f2c0d58263d2a4d053395f2d78fc7376e92a287e1c82e1a0bb1d44",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/core-provenance.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/core-status.json",
+      "bytes": 101,
+      "sha256": "a714e9a04ce3523ac0b30f9e4521adbad5483ca06f9083bd96994e4d889eb3d6",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/core-status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/core.json",
+      "bytes": 2042,
+      "sha256": "f70a8b0d80b1a0047c71f31cd2007302f3216465d08bf808fcbd228f48a5175a",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/core.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/core.log",
+      "bytes": 80971,
+      "sha256": "83f16b15a987db1897f8268d91cb2228677156a9eae21e15fe70068028b1ffe9",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/core.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "a9ecd7d1165f883d3c0318ab7dfdcee7fc54b056c52be5c84f8bd52d859f3ad9",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/eval-public.log",
+      "bytes": 2313,
+      "sha256": "4928ef3b9125bf44478c45e0f260b07dd0058f4bc9fccebfaf92b8d79533999a",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/eval-public.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/executed-control.sh",
+      "bytes": 4529,
+      "sha256": "fd10bd04bf144446c4ce24e90e26819d13a2cbf55f0ea28bef12a1bca50669e9",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/final.pt",
+      "bytes": 785400177,
+      "sha256": "041ee0e651ef7a198bd53869fc162d51706fa998ad3824b977663cc8fcc22da3",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/final.pt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/ngram-device-parity.json",
+      "bytes": 9401,
+      "sha256": "67f2806af68aea8c94409fdbc5dbb6a94ea257c86de30b1d91b02c64df2f253b",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/ngram-device-parity.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/preflight.log",
+      "bytes": 4963,
+      "sha256": "9691679b1ca4d7498b3bb60889ab29265de54af6ad50dbb119992633c41a1cdd",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/runtime-deps/tiktoken/__init__.py",
+      "bytes": 346,
+      "sha256": "3feb6a819185a05dc4112d0a826f16c92079eda97dd54b0982fb196ffce06f11",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/runtime-deps/tiktoken/__init__.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/runtime-deps/tiktoken/_educational.py",
+      "bytes": 8229,
+      "sha256": "4d414ea7c43dd568eb4ef18a842344cab86dbdaf365257a75df84fcbdcd2ed54",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/runtime-deps/tiktoken/_educational.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 3442848,
+      "sha256": "5f34748b2afcbb453d39a57ed12a53873f3ba4bfe4737f549456bcbdbcafb3fc",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/runtime-deps/tiktoken/core.py",
+      "bytes": 17601,
+      "sha256": "3c136f06b05992855dc329216dfa1fa5b6718cccd3d79f658262de8f871f45f0",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/runtime-deps/tiktoken/core.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/runtime-deps/tiktoken/load.py",
+      "bytes": 5887,
+      "sha256": "43c3cfb29dc48a74e70e0c85bb01cfd96a3de069a98de8778ccab7f72a2836cc",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/runtime-deps/tiktoken/load.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/runtime-deps/tiktoken/model.py",
+      "bytes": 4061,
+      "sha256": "779ee48b1b24b08bfa5444a77558ef9860518fc2eb485180c14095e7166dc519",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/runtime-deps/tiktoken/model.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/runtime-deps/tiktoken/py.typed",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/runtime-deps/tiktoken/py.typed",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/runtime-deps/tiktoken/registry.py",
+      "bytes": 3256,
+      "sha256": "edf92d65b27529c9bcb15c968047c8cbe6717d4bdc5eea4b50d5ca3df486c105",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/runtime-deps/tiktoken/registry.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "bytes": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "bytes": 6669,
+      "sha256": "d7f56e95481c32409b7159ed5e12b15176b82d36b680d17bd66c1350d6b59364",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "bytes": 1577,
+      "sha256": "aa52f6faae4417fa93a76040d1aa37613dc790cec8e63ebdacb478d3ef0ae4c5",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "bytes": 113,
+      "sha256": "a1480a2dc12a7f86f750de7133b0492aeecb253448c1098ffde146e52cc119a4",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "bytes": 1078,
+      "sha256": "418cb499b436128d653d79941333a5437b7be2ea9213dcc2f04d15d5d2c51d86",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "bytes": 22,
+      "sha256": "e781b931c7909ee0fb117be9ee3cc6c430daa40d623b0b21efb8e108df562a47",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/runtime-deps/tiktoken_ext/openai_public.py",
+      "bytes": 5613,
+      "sha256": "954392738e60d0fb6dca1dad80872efc47c8e2733babecbbf0a23970ed66c2cb",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/runtime-deps/tiktoken_ext/openai_public.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/status.json",
+      "bytes": 101,
+      "sha256": "6d7c12dc9d336486229b396e6e490e0e6d19e556141661f47d4303dc2671eb13",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/steps.log",
+      "bytes": 30130,
+      "sha256": "0cb357d104526ebc392499a31a821a67b036d055c53d6dd084e9f90349f46732",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/train.log",
+      "bytes": 164737,
+      "sha256": "eaa4174a3ef6f9b6ca1677ac8e644536a4ab1d66c6a791b43b9cba8bbef76d95",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "1364a53ab5a7a527f62ffac640d163ae6ead79001ea2c0fcc97bbb02cf329a9f",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/training-finished.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/out/probe/probe-1800-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "120b11328bae05412cea57cececf92dcbdac2ae3f95cc8fffb5f168cb7f2b34f",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/report.md",
+      "bytes": 3749,
+      "sha256": "2fc4381d8e05dc3f2416913f377b39a1770bc4bb829e7deda2fd1d5f2e932ae8",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/server-records/autoresearch/runs/16-ngram-embeddings/report.md",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/support/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/server-records/autoresearch/runs/16-ngram-embeddings/support/.gitkeep",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/support/check_candidate.py",
+      "bytes": 1617,
+      "sha256": "097941c4214716e16561dfa33dcd2db1824764cfb6d084f85515a07eb3f14dcc",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/server-records/autoresearch/runs/16-ngram-embeddings/support/check_candidate.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/support/check_device_harness.py",
+      "bytes": 9589,
+      "sha256": "4b88ee1d48a9a791d57a87f627446ed3d39d4e4f09f0dd6108a0601214e06b1f",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/server-records/autoresearch/runs/16-ngram-embeddings/support/check_device_harness.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/support/check_draft.py",
+      "bytes": 14833,
+      "sha256": "f2ef5169cb1f30f1e55834d56f57cf626cb6a78617b663756841c5b8aec86166",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/server-records/autoresearch/runs/16-ngram-embeddings/support/check_draft.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/support/device_check.py",
+      "bytes": 14603,
+      "sha256": "bf07e85dc47c5f667cf134bc11fa1b7e0a39ec2a9fc9bca8ccb3d6c533b27d81",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/server-records/autoresearch/runs/16-ngram-embeddings/support/device_check.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/support/evaluate_core.sh",
+      "bytes": 3476,
+      "sha256": "b307618ffb5f51bb3cfae283a031277ca3ba34a234cdbe1cae33b25592f9303d",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/server-records/autoresearch/runs/16-ngram-embeddings/support/evaluate_core.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/support/feature.py.in",
+      "bytes": 3423,
+      "sha256": "a6a4be50a929d427ecc22ccbab1c72b655e0874930fb882cec3f581ca8249e26",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/server-records/autoresearch/runs/16-ngram-embeddings/support/feature.py.in",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/support/render_candidate.py",
+      "bytes": 4816,
+      "sha256": "2ea6ebb2dbed05eb2d9788c6bc3af6d934154e20718129b7f4070e0deb36c4b5",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/server-records/autoresearch/runs/16-ngram-embeddings/support/render_candidate.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/support/run_control.sh",
+      "bytes": 4529,
+      "sha256": "fd10bd04bf144446c4ce24e90e26819d13a2cbf55f0ea28bef12a1bca50669e9",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/server-records/autoresearch/runs/16-ngram-embeddings/support/run_control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/support/verify_corpus.py",
+      "bytes": 2618,
+      "sha256": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/server-records/autoresearch/runs/16-ngram-embeddings/support/verify_corpus.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/16-ngram-embeddings/train.py",
+      "bytes": 382252,
+      "sha256": "95719d8749af252911c92b3cbcbd9924156584f7f5b824eb169aef288e29b0b4",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/server-records/autoresearch/runs/16-ngram-embeddings/train.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs.jsonl",
+      "bytes": 62075,
+      "sha256": "6642fe99b18501a5f96e148e40545be1aa8f63953ea963b27edf4fbb5bec3fa8",
+      "local_path": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/server-records/autoresearch/runs.jsonl",
+      "verified": true
+    }
+  ],
+  "server_copies_retained": true,
+  "ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T06:26:40.944034+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "Allthree budgets:1800s BPB0.8435/CORE0.1736;600/14400 unmeasured",
+      "Parent06 deltas+0.0023BPB/-0.0092CORE,6248updates/6551502848tokens/280ms/-9.56%aggregate throughput",
+      "Rendered criterion/report/source/provenance/evidence links inspected",
+      "Training figure scrolled into view and opened,loaded1458x1023; loss and sampledstep units inspected"
+    ]
+  },
+  "reconciliation": "Divergent report/config/derived metrics and server ledger preserved in per-attempt server-records; local canonical records are updated from verified outputs.",
+  "local_handoff": "complete: all56files checksum verified and localUI inspected",
+  "historical_run_id": "16-ngram-embeddings"
+}

@@ -1,0 +1,30 @@
+{
+  "run_id": "123-attngate-103",
+  "files": [
+    {
+      "path": "autoresearch/runs/123-attngate-103/report.md",
+      "bytes": 3546,
+      "sha256": "98a095b3af303e8183a515fe971f50388934de048ae18dcd0a12a924689f3151"
+    }
+  ],
+  "local_only_profiling_files": [],
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "archive": {
+    "bytes": 2267,
+    "sha256": "34fd72a7797c12d21f67164b9bbfbdb241b88236c2102363d976e1894b8b717e"
+  },
+  "parts": [
+    {
+      "name": "repository-evidence-20261105-complete.tar.gz.part-000",
+      "bytes": 2267,
+      "sha256": "34fd72a7797c12d21f67164b9bbfbdb241b88236c2102363d976e1894b8b717e"
+    }
+  ],
+  "restore": "Concatenate parts in listed order, verify the concatenated SHA256, extract gzip tar, then verify each file against _repository-manifest.json.",
+  "raw_snapshot": {
+    "path": "autoresearch/runs/123-attngate-103/out/import-20261105-complete/server-snapshot-20261105-complete.tar.gz",
+    "bytes": 2485,
+    "sha256": "30222bdfe36c62093cd3c5ad8310c71996424aa27ed5645108a8fba25fb9123a",
+    "storage": "Local ignored output; complete source snapshot including large historical profiles."
+  }
+}

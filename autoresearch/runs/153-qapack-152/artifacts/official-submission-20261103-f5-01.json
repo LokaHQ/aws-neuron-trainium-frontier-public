@@ -1,0 +1,30 @@
+{
+  "run_id": "153-qapack-152",
+  "variant": "f5",
+  "attempt_id": "full-14400-f5-20261103-01-01",
+  "submission_id": "sub-3cabeb85",
+  "status": "REVIEWING",
+  "submission_confirmed": true,
+  "observed_at_utc": "2026-11-03T16:49:45.918060+00:00",
+  "submitted_display": "11/3/26, 5:49 PM Europe/local time",
+  "portal_url": "https://d3n62br6wsx257.cloudfront.net/",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py --device-type neuron --expected-world-size 64 --device-batch-size 16 --global-batch-tokens 1048576 --max-train-seconds 14400 --num-steps 1000000 --no-eval-public",
+  "upload_files": {
+    "train.py": {
+      "bytes": 897217,
+      "sha256": "aa36a34e165fa80bb0e0fcadb0036068a4f8f161d20a38f6a774113bbfa0003b"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "local_results": {
+    "val_bpb": 0.6962517893345644,
+    "core": 0.3617537294587642
+  },
+  "authorization": "the user explicitly requested opening the leaderboard and submitting the identified f5 candidate on November3,2026.",
+  "verification": "checks/local-verification.json and checks/project-checks.log; make lint, check, autoresearch-check PASS",
+  "checkpoint_handoff": "Pending: server-only roughly197GiB checkpoint exceeds local free capacity",
+  "official_execution_started": false
+}

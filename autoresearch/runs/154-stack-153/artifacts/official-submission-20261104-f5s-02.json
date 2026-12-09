@@ -1,0 +1,34 @@
+{
+  "run_id": "154-stack-153",
+  "variant": "f5s",
+  "submission_id": "sub-a8a44e81",
+  "status": "QUEUED",
+  "submission_confirmed": true,
+  "observed_at_utc": "2026-11-04T13:10:15.612884+00:00",
+  "submitted_display": "11/4/26, 2:08 PM Europe/local time",
+  "portal_url": "https://d3n62br6wsx257.cloudfront.net/",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py --device-type neuron --expected-world-size 64 --device-batch-size 16 --global-batch-tokens 1048576 --max-train-seconds 14400 --num-steps 1000000 --no-eval-public",
+  "upload_files": {
+    "train.py": {
+      "bytes": 946100,
+      "sha256": "c4b3b11c804d9e448449fa8c473efc7e688b5adfde1209c7ff2991e320c01fbb"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "authorization": "the user explicitly ordered: Submit it again!",
+  "exact_f5s_native_validation": false,
+  "server_gate": "Stream parity 1200 batches PASS; mutated container checks PASS; device source identity FAIL (72-line difference against C315M); GATE FAIL",
+  "import_scope": "Selected exact F5S source/support snapshot only. Other server run154 candidates/checkpoints/results remain outside this import.",
+  "previous_submission_id": "sub-23bfb97a",
+  "previous_submission_portal_status": "CANCELLED",
+  "identical_retry": true,
+  "review_passed": true,
+  "status_history": [
+    "UPLOAD_PENDING",
+    "REVIEWING",
+    "QUEUED"
+  ]
+}

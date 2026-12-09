@@ -1,0 +1,3382 @@
+{
+  "run_id": "60-depth-grow",
+  "attempt_id": "probe-600-07",
+  "stage": "probe",
+  "instance_id": "i-REDACTED",
+  "server_checkout": "/home/ubuntu/aws-neuron-trainium-frontier",
+  "server_commit": "4b49fe67377a082c23ddb6715ffa177849872a73",
+  "exported_at_utc": "2026-10-15T17:15:42.375887+00:00",
+  "archive": {
+    "name": "probe-600-07.tar.gz",
+    "bytes": 63484312,
+    "sha256": "81763cf9781051f64dde73c99c07a93f317e95104b8c0e1b07c33c4ea6ed190d"
+  },
+  "verified_at_utc": "2026-10-15T17:18:58.633538+00:00",
+  "transport": "Eight loopback HTTP streams through authenticated AWS SSM port-forwarding sessions.",
+  "local_run_path": "autoresearch/runs/60-depth-grow",
+  "files": [
+    {
+      "path": "autoresearch/core-bundle.json",
+      "bytes": 828,
+      "sha256": "7db9bb10f0ff53f7da65ecb577b5633a732f2ecea8320460c75973ac4baf849c",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/core-bundle.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/campaign-state.json",
+      "bytes": 2413,
+      "sha256": "f22c05e8615a0a3c4c53b9a7c5c71dd946a4c6c7510d766084e8acb8b1a5ce3f",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/campaign-state.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-02.log",
+      "bytes": 2574,
+      "sha256": "07f300a93c72583ca2a76abdb9b3a9ccb0b13fed57bd86ab36dd1e4359ba2934",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-02.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-03.log",
+      "bytes": 2574,
+      "sha256": "07f300a93c72583ca2a76abdb9b3a9ccb0b13fed57bd86ab36dd1e4359ba2934",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-03.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-04.log",
+      "bytes": 2574,
+      "sha256": "07f300a93c72583ca2a76abdb9b3a9ccb0b13fed57bd86ab36dd1e4359ba2934",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-04.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-05.log",
+      "bytes": 2574,
+      "sha256": "07f300a93c72583ca2a76abdb9b3a9ccb0b13fed57bd86ab36dd1e4359ba2934",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-05.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-06.log",
+      "bytes": 2574,
+      "sha256": "07f300a93c72583ca2a76abdb9b3a9ccb0b13fed57bd86ab36dd1e4359ba2934",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-06.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-07.log",
+      "bytes": 2574,
+      "sha256": "07f300a93c72583ca2a76abdb9b3a9ccb0b13fed57bd86ab36dd1e4359ba2934",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-07.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-08.log",
+      "bytes": 2574,
+      "sha256": "07f300a93c72583ca2a76abdb9b3a9ccb0b13fed57bd86ab36dd1e4359ba2934",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-08.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-09.log",
+      "bytes": 2574,
+      "sha256": "07f300a93c72583ca2a76abdb9b3a9ccb0b13fed57bd86ab36dd1e4359ba2934",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-09.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-10.log",
+      "bytes": 2574,
+      "sha256": "07f300a93c72583ca2a76abdb9b3a9ccb0b13fed57bd86ab36dd1e4359ba2934",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-10.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-11.log",
+      "bytes": 2574,
+      "sha256": "07f300a93c72583ca2a76abdb9b3a9ccb0b13fed57bd86ab36dd1e4359ba2934",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check-11.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check.log",
+      "bytes": 10002,
+      "sha256": "0f6b6223a1bde35127955e192c31bd30e7bfe1aac22ff9fa2fe81bf63edca733",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/cpu-distributed-check.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/experiment-plan.json",
+      "bytes": 91063,
+      "sha256": "9faed86b9a67a0981e6a833c7671e58e87ec6adf456074caf6009b898c71c8e2",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/experiment-plan.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/library-review.json",
+      "bytes": 1163,
+      "sha256": "5d535d71b87525f1ed0a86f11ef18f456ccc8d657e44254666e0fe0ba9407e12",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/library-review.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/local-checks.json",
+      "bytes": 858,
+      "sha256": "d6a47087c448bb863979444fc54eaad100912346294c42facc81558b7159491d",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/local-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/probe-600-01-native-check.json",
+      "bytes": 1717,
+      "sha256": "179e13e13ae05111c5f695ce981ee228aee5f24609919d761056227f3a761ace",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/probe-600-01-native-check.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/probe-600-01-transfer.json",
+      "bytes": 22111,
+      "sha256": "7623549fb2416b52a92acecf5b05f5bb4b9443d2d189b5b2ea141f976e2b9d3c",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/probe-600-01-transfer.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/probe-600-02-transfer.json",
+      "bytes": 47228,
+      "sha256": "dd4cb56c091e82eca1d0fe26a539796a048fd38ef883f0b80f219121a65ee080",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/probe-600-02-transfer.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/probe-600-03-native-check.json",
+      "bytes": 2247,
+      "sha256": "5584caa6ad0a55c2d1655dc1beb4058656e356cd59591f692818ad005857adc1",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/probe-600-03-native-check.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/probe-600-03-transfer.json",
+      "bytes": 74314,
+      "sha256": "e0c1c09108c342247244670db9cee1ef75cf0c74beda49909a108ca1702d7f4a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/probe-600-03-transfer.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/probe-600-04-native-check.json",
+      "bytes": 2247,
+      "sha256": "13e61cf39db477baeccb5485cd99e83f58d0774df8df71bb679d51ecc29c26de",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/probe-600-04-native-check.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/probe-600-04-profile-observations.json",
+      "bytes": 2245,
+      "sha256": "956e623c8febdde292ccb0132649c3ffcfe1f016027726859df77a2bcf88a57e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/probe-600-04-profile-observations.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/probe-600-04-transfer-recovery-01.json",
+      "bytes": 966,
+      "sha256": "fcdc2216bf7a5eaaa569142e35522399b2e80f50b14299777bd1c114a57a2e9e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/probe-600-04-transfer-recovery-01.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/probe-600-04-transfer.json",
+      "bytes": 85845,
+      "sha256": "f133b4a1bae7271aeddf1fb2ba60aa0925e09426643f61528fb4ddb915e2c584",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/probe-600-04-transfer.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/probe-600-05-transfer.json",
+      "bytes": 27980,
+      "sha256": "ce3b26f8203742bc2a97143e317ea7d17c363e4bc6e7645181eaffb6e4d41008",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/probe-600-05-transfer.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/probe-600-06-native-check.json",
+      "bytes": 2950,
+      "sha256": "45fc9250fe3199d7604a86da004e27c589229a7dc47b03cb3b7eb679c93eff41",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/probe-600-06-native-check.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/probe-600-06-transfer.json",
+      "bytes": 76480,
+      "sha256": "dbd45ee5f4f3d311045bd6f6949f657da8e124603ce898b576e5c8b59ea522a5",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/probe-600-06-transfer.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/probe-600-07-export.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/probe-600-07-export.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/profile-capture-cpu-check.json",
+      "bytes": 376,
+      "sha256": "caa840055a888910725d76b8893785218f88f7f30a725476b1f4133bf1fb47af",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/profile-capture-cpu-check.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/server-ledger-row-before07.json",
+      "bytes": 4301,
+      "sha256": "352e5afc9d383aeff3e5c03cc54ed6d6856ebf05e1f78443fed5c7211bdee779",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/server-ledger-row-before07.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/staged-files.json",
+      "bytes": 5651,
+      "sha256": "9901fe4a6c556724de4f1cc3fb4a49daaa5931171854c056034e500f866ee7ba",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/staged-files.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/artifacts/staging-reconciliation-06.json",
+      "bytes": 6446,
+      "sha256": "2f852cb319acfeb86c07a11c006784f035b31215665a834e3642a71ee4691be0",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/artifacts/staging-reconciliation-06.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/inference.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/metrics.json",
+      "bytes": 204,
+      "sha256": "4f26de6161948605b778330494697540f7f6b86bad422ae461d28e34b2bb54dc",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/metrics.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank00.jsonl",
+      "bytes": 11317,
+      "sha256": "2926ee5873960f0da1e34ff0bcce74a43e8849d55566640d9140124d2251667d",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank00.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank01.jsonl",
+      "bytes": 11323,
+      "sha256": "f2d565a59f5ab10024aa61f4c0187711fdfef0aab9465b715dd2e28ecee8127c",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank01.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank02.jsonl",
+      "bytes": 11327,
+      "sha256": "1a0803183bea696a8d196ed70b7efe0bb3e7850a61b469951b9edf11a00c2ac8",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank02.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank03.jsonl",
+      "bytes": 11321,
+      "sha256": "3beafd720df5183a32f12fbe9c4c8b9cf2ba92f4fb585609984282e16c62b22a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank03.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank04.jsonl",
+      "bytes": 11330,
+      "sha256": "b6a5e6b35e2e7f303c366fef276b43c1edd2f9cc03e4c8d159b556884a68f9d1",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank04.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank05.jsonl",
+      "bytes": 11328,
+      "sha256": "0a6e2d2d3f451b731a051ea10b1a6714ab98be7ace43182d8efb6276397dc546",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank05.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank06.jsonl",
+      "bytes": 11331,
+      "sha256": "e0f881cf1fe6b18d93851e493a29f44362ab654b5cc18b7e638b65b3b8967b60",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank06.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank07.jsonl",
+      "bytes": 11328,
+      "sha256": "cb36826382382a2d5b5277414bd911066b885795c194a5bab700f797a54d9732",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank07.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank08.jsonl",
+      "bytes": 11327,
+      "sha256": "6f1434ec43df3d338fcfb38c053707f2e3d957fb2199fb5b14a1a61d814795fc",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank08.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank09.jsonl",
+      "bytes": 11331,
+      "sha256": "0469a682b46150dc1712675f1a7c380ec8cfbc7b42d2d03a8ab33a0a1c40507e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank09.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank10.jsonl",
+      "bytes": 11401,
+      "sha256": "8dbb4ea3b29131c168d868a3824a360f9cb9d9a5477d995edede1f482bf30a88",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank10.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank11.jsonl",
+      "bytes": 11401,
+      "sha256": "32868edd2963dabf9af69f48bed2caa6937143fcbab9708a2be100e93d086560",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank11.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank12.jsonl",
+      "bytes": 11400,
+      "sha256": "def0545ef1059dc5a50b4af6c7223f24028bc57b8e209eafd4aa856559763407",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank12.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank13.jsonl",
+      "bytes": 11401,
+      "sha256": "9dbbe28768639f556387638f45b11d79b7dc9542ec9ffb848e03bf3e299ddf7e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank13.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank14.jsonl",
+      "bytes": 11404,
+      "sha256": "fb560d6570c8e9ef606d3e66f3bcadd14b96abe192f27d7080e2ccfddcbd4619",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank14.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank15.jsonl",
+      "bytes": 11398,
+      "sha256": "7169e921b00a0d652359bdc4646ba3e006cffeee0becfdd067ad66b010ec0972",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank15.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank16.jsonl",
+      "bytes": 11400,
+      "sha256": "3a335e37b18a3c2f88d2d95c299b17a5e1e969977f80cb627e1fc5126ae3692f",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank16.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank17.jsonl",
+      "bytes": 11405,
+      "sha256": "84041bd7514b9843b7ab484bea800151b95de764e118f315ed918e2ebdd49d54",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank17.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank18.jsonl",
+      "bytes": 11399,
+      "sha256": "80811d3322eb365c41fff9b91a080f4b9fe93f6017150dea3d21243989a032e3",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank18.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank19.jsonl",
+      "bytes": 11402,
+      "sha256": "0f2747b2f5900d30bad79ea16b6b8df7402ed87cfb284f885cbcdc540f1d26bc",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank19.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank20.jsonl",
+      "bytes": 11399,
+      "sha256": "b7eea4f6209c7e09ee95fb5e96151736f49eccf02b0e17247ab657b4c17be220",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank20.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank21.jsonl",
+      "bytes": 11403,
+      "sha256": "07e7ac782cc0bbed6d1ffa352c4e949aca76b7b83f32f3fd6412b1fcde42946e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank21.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank22.jsonl",
+      "bytes": 11402,
+      "sha256": "93e492980ab1a91d762ad6af653213b80c9dedc552aaca7dac964b1a6329b98b",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank22.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank23.jsonl",
+      "bytes": 11403,
+      "sha256": "9b9ff94a544651e0c8f0f164033f47e3c9b63fff81b4a72dab6ac8dfefcf8ca2",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank23.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank24.jsonl",
+      "bytes": 11400,
+      "sha256": "18fd0c9c0d13f85a1418241076992643268f72fc6a57e806cfbd7df9ccb5277e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank24.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank25.jsonl",
+      "bytes": 11404,
+      "sha256": "40513d1e75f5afb7c069c47f4dace94b58b7272295c8354e3c2c588402ab0e90",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank25.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank26.jsonl",
+      "bytes": 11401,
+      "sha256": "be4cc09cef1145b3118d71dfc9fa5ca02796e05c3f72e0453590d67743628ce0",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank26.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank27.jsonl",
+      "bytes": 11400,
+      "sha256": "8d48218906b91f6b43261d67ebb036e066636ee633e2cf6b5404ccb4d65aa45b",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank27.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank28.jsonl",
+      "bytes": 11402,
+      "sha256": "ebf672ab9642113fe7131c1e82db315b8c78e2587a938a21978c73d95763642b",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank28.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank29.jsonl",
+      "bytes": 11404,
+      "sha256": "1fe5fc2f4c014af0905b02a9d53b02efdc94569c1e3a57eccb0bd276f960a35d",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank29.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank30.jsonl",
+      "bytes": 11403,
+      "sha256": "a4963b426fb2d22e8cc437bd5179b17f11a0a1b0aa7efdedc78272a0c709d016",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank30.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank31.jsonl",
+      "bytes": 11401,
+      "sha256": "e4b2056dd51ce1b0360f90fee59af51b4427862cdd1c76436b4f224b1c0afd70",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank31.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank32.jsonl",
+      "bytes": 11398,
+      "sha256": "88a6d0b3e45ad0c192237e2b7910f5c7325e6c01551f982acb3f6f1d5fc4a4ac",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank32.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank33.jsonl",
+      "bytes": 11401,
+      "sha256": "f8e040bf9d7f26f0e5cfb2a29ef79567e6a2d8039b00698e7ac0bb1a7bf738d2",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank33.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank34.jsonl",
+      "bytes": 11401,
+      "sha256": "32559dd2edf7cf8dd1dd7cc6d72592f2dd047d61116598a588ce35842c8d0abc",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank34.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank35.jsonl",
+      "bytes": 11402,
+      "sha256": "742dfcc19ffbc37acf9c36279c4b9dba4b9e520b1270dd40963b65ad305d67fa",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank35.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank36.jsonl",
+      "bytes": 11404,
+      "sha256": "a37fe7a15abcf25a8e949ac70453d8af79e67fe901d220bcb8fb30739bef6717",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank36.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank37.jsonl",
+      "bytes": 11404,
+      "sha256": "cbc2d92c7812b3419bb25d9bfee5bf284537b533aa46579b23aba6d6a82d5a5f",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank37.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank38.jsonl",
+      "bytes": 11402,
+      "sha256": "55e8adbcf8ee8499e837708b01f97d0729d7ce4e8f1093d0d2ee8d422ad4a538",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank38.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank39.jsonl",
+      "bytes": 11402,
+      "sha256": "fded37352cc413bbec1118f7ce973c2d82ca51eeeeae72eb78e2558168ed9b8b",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank39.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank40.jsonl",
+      "bytes": 11398,
+      "sha256": "43352c43a3abfdaa40cf7c4b0ddd2fca649ca1d05d13095a8a5e692c3881df3a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank40.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank41.jsonl",
+      "bytes": 11402,
+      "sha256": "fe33e68b6bf6746ad6e58180ce416f1e118768ae6d8b9e66e8072e2b33d41a56",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank41.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank42.jsonl",
+      "bytes": 11402,
+      "sha256": "a836d67ca211e60cb4bb7d35228bf4f53764a82ddfcfc6f4bf49de9e6f7cdd3f",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank42.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank43.jsonl",
+      "bytes": 11403,
+      "sha256": "ca968f1992d0ec714590e12d66ee11999354d4e2adf7fb63f955342cf3a41d77",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank43.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank44.jsonl",
+      "bytes": 11398,
+      "sha256": "dd276f8d1fcbb72f723c8f2713ce05d8bacab5ab7381283dd2eaa6f5ed04bfaf",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank44.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank45.jsonl",
+      "bytes": 11402,
+      "sha256": "1de5733c2718b6328b9253cdcbd2122aeb4779498b16de053fdcbb59ca794549",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank45.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank46.jsonl",
+      "bytes": 11402,
+      "sha256": "569990bd89218c982c97f67edf665e31c7d200e64aa7f2be5055e15425a45765",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank46.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank47.jsonl",
+      "bytes": 11394,
+      "sha256": "e3a015ac14e86861aa73842d2d5a89151889cc457e586dbc028caefac38febe7",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank47.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank48.jsonl",
+      "bytes": 11400,
+      "sha256": "2fe213c5d1735998d46d3eb9c1f5bcbd7e551b66d2dd52a38ff5f61e48638a8a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank48.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank49.jsonl",
+      "bytes": 11401,
+      "sha256": "2e63fd72e87b2119dff3b52e1e2622b1772c3fab50de7666c73fdc78a370ab67",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank49.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank50.jsonl",
+      "bytes": 11402,
+      "sha256": "4c95d66fdd502361b79b8191f63271a87b88e2e20fb559c949f807a87a800edc",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank50.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank51.jsonl",
+      "bytes": 11406,
+      "sha256": "b4da5c8e289a9735cece31cee0f487f3a9853af482c59ac303cc4f7b4099d24e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank51.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank52.jsonl",
+      "bytes": 11402,
+      "sha256": "da8acc457037c24e1210203ebabe8fc1fd1f58c08f8bc6f3340644362b09171f",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank52.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank53.jsonl",
+      "bytes": 11403,
+      "sha256": "a02e53f317b89725b0930046a27c598ad6388413ce0634583651563f2d1a3a19",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank53.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank54.jsonl",
+      "bytes": 11402,
+      "sha256": "352e7584887c5af9d5b0d1f97948dd1aff4fd4c572203bc00d02fcc3c07af079",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank54.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank55.jsonl",
+      "bytes": 11400,
+      "sha256": "33735a34636b50996b0491a7a50c827dfd6e42612396e0603b7afa46894ac3f6",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank55.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank56.jsonl",
+      "bytes": 11398,
+      "sha256": "55a6782830f6d6a6e91d8a63dab766d79eaa981ad7e5c13e5f8efe290eaa2837",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank56.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank57.jsonl",
+      "bytes": 11397,
+      "sha256": "3dfc8e0e59ca88260b5ca952d55de2c8ea085e71ae239e5e8dc44f2e3208983c",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank57.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank58.jsonl",
+      "bytes": 11401,
+      "sha256": "efa9f1fc31e0c728357c39cdc7e6d1b1c83c176e966c59b53c298acce2232960",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank58.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank59.jsonl",
+      "bytes": 11397,
+      "sha256": "962567b243ccc6875bf87a609f3e6a4aa64e365843c21f40aee71cc7ef64e83d",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank59.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank60.jsonl",
+      "bytes": 11401,
+      "sha256": "b97b34f48b6868258c8bfc45175d21edcd66c61d5927ef223a87216cbdc5f090",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank60.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank61.jsonl",
+      "bytes": 11396,
+      "sha256": "6d87443e0b7eb13faa8a2bf427395c09096bd2eb1807c1d79038ca49a8aedd1e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank61.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank62.jsonl",
+      "bytes": 11403,
+      "sha256": "20a8403f32861499a2588dcb74d5cbbd9f121e43d8fb186f1a69302213849bc3",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank62.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank63.jsonl",
+      "bytes": 11405,
+      "sha256": "82ae62df888e37bd390c1336b0cc93bb0774c44425ae444bf9248110b5da7a59",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-memory/rank63.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-steps.log",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high-steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high.log",
+      "bytes": 89758,
+      "sha256": "aaefa3c2a04ccb7a83c2d9dc9157d2d82d729cbca3f9746741d8efed84e7283f",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-high.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank00.jsonl",
+      "bytes": 9967,
+      "sha256": "431919eb2659569838db019239317d7766e4ff30736cec44026801603680ae76",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank00.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank01.jsonl",
+      "bytes": 9966,
+      "sha256": "b7b0bf769198e90e798b6c88928518a1acbc4df091080f6bea3f3ad6d7887721",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank01.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank02.jsonl",
+      "bytes": 9969,
+      "sha256": "6e1ad9aaa979395f06df1ab07aa0bba4bcb66b7e42be6f7f1cdaa13fd6a410d7",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank02.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank03.jsonl",
+      "bytes": 9970,
+      "sha256": "35cf5628d36fa6e6ffd7c19123f6f09b897d726c06da10d4bb8d0e512769c87b",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank03.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank04.jsonl",
+      "bytes": 9967,
+      "sha256": "0d5a0a5cf57c273c4c96912eac1a1e3cef157e2f0a8130bfb74857eaa7b26fbb",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank04.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank05.jsonl",
+      "bytes": 9967,
+      "sha256": "56083f99373e08a88f2df66a4726296a3b3bfef3003973669c99d4cf530daa0d",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank05.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank06.jsonl",
+      "bytes": 9965,
+      "sha256": "21c586fc3a1272af5e319609765f59ea00be8999c40faf2c7d6d505f498ffbed",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank06.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank07.jsonl",
+      "bytes": 9969,
+      "sha256": "885ab8535f439165023b09e2cd6fcd1b8f4b5dc6a6dd017c2e0ec0519d22a491",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank07.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank08.jsonl",
+      "bytes": 9969,
+      "sha256": "d7ccdbe4634dd824f4684e7fd71cc1cf7046c3e2cb3b8fc2966d13a33ff0a270",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank08.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank09.jsonl",
+      "bytes": 9968,
+      "sha256": "96e9ce0e6997b539a70e96e0a77b5c8deb4f1e17d10f2dbb03cf36ebbfcc1d31",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank09.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank10.jsonl",
+      "bytes": 10033,
+      "sha256": "8a92e93a7aff509e511193559078bcf396bef4b0504440efc1f56f3c3306e6aa",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank10.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank11.jsonl",
+      "bytes": 10032,
+      "sha256": "1d59b4ee294ad146aac14b81bea64192bf152dd85cb19a238e811e8612bb40a2",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank11.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank12.jsonl",
+      "bytes": 10036,
+      "sha256": "ff40c66352c91ba0c6fc9964b19bc605ec24e1d5d0a47847e85baf24ee1ee2a6",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank12.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank13.jsonl",
+      "bytes": 10036,
+      "sha256": "1b4935f2dec11ddf4acf2fc29b62ea4f49282c934903831bde4f021ee3751be1",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank13.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank14.jsonl",
+      "bytes": 10033,
+      "sha256": "a04bb3c4595e219828e50a30e6b92590f890526eda5cdb2c4591662ed9c2351c",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank14.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank15.jsonl",
+      "bytes": 10037,
+      "sha256": "ddfed1c19b86931dafe8ca4a71262a9359b756ff02c5b7b65574619cf06f3cd8",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank15.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank16.jsonl",
+      "bytes": 10033,
+      "sha256": "bfd0770ce17a18a9bd87a76d5c86e3a950f45a237db641da24e1b62ed68c0d1c",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank16.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank17.jsonl",
+      "bytes": 10035,
+      "sha256": "58fd3432c4e18720515f7c69f37b4eea5a5103e91a48496caa63ccaca9f0245a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank17.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank18.jsonl",
+      "bytes": 10032,
+      "sha256": "c8f4dc285ab978c8906c8abeaf3ee0518596dabc05f91a1c42f54961a334f6ba",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank18.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank19.jsonl",
+      "bytes": 10035,
+      "sha256": "1d3ad3c7c85533064514793d5e487f5f8de322f435152e44e1bfca9bb1b6fa68",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank19.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank20.jsonl",
+      "bytes": 10035,
+      "sha256": "ef89403f77fb2838605fedfbebbda1a9431d76cf112747f85f2b541951016011",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank20.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank21.jsonl",
+      "bytes": 10031,
+      "sha256": "247cf70ab25b544445b30a5a7fcd59744ca704fea0e7512a6eb7c0d3d4c81cc3",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank21.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank22.jsonl",
+      "bytes": 10039,
+      "sha256": "fd5866ce4692d4420f09b6f21c1e83ab925e9f8284a8f3322fc64f5221b4281f",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank22.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank23.jsonl",
+      "bytes": 10035,
+      "sha256": "375b3ccb3fa443c5d44932c71b6b0112d934df2cb43b9e48ab45045b9cdfff01",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank23.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank24.jsonl",
+      "bytes": 10038,
+      "sha256": "6504ba76083c3371053f310e79bab1699d5f09838ba19ca7ef9c040c7489f9ce",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank24.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank25.jsonl",
+      "bytes": 10031,
+      "sha256": "4055fcefded38c80220e8a26540768763110ae9555d92c34e65b5f7051944e51",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank25.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank26.jsonl",
+      "bytes": 10036,
+      "sha256": "6d126705624af5abe645a2cf8b486307473af703a883e09a75c485de1bd95393",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank26.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank27.jsonl",
+      "bytes": 10036,
+      "sha256": "b8d1703727db09292782322f1cb553f33064bca0f7e7ac60f73f1a1b99dbcd42",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank27.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank28.jsonl",
+      "bytes": 10035,
+      "sha256": "4b2714ffcfd875026a392a46641c151b686f9cf0bfdb63cd77bac91a99e0a265",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank28.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank29.jsonl",
+      "bytes": 10034,
+      "sha256": "80a775320360f82ae9a09d0c85991c2735fd73035aa6c4ed8352a75cbd919189",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank29.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank30.jsonl",
+      "bytes": 10036,
+      "sha256": "144fc8e9a8e26d85e8d141aa8c62e429d8299e79975082119b77c519613c29a1",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank30.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank31.jsonl",
+      "bytes": 10034,
+      "sha256": "4cd3c90627f6056c30960e196f0a2e883e5ad85e0f08737370616589189a55ed",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank31.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank32.jsonl",
+      "bytes": 10033,
+      "sha256": "1fc67b380bce78201e89139721841f9b6a8ee6a5b0de2ff16fbdbcd6891d56b9",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank32.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank33.jsonl",
+      "bytes": 10030,
+      "sha256": "44823cfdfe3326bb63511e77f81fc61d12b436472ce445554a3ab69ef2888d7b",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank33.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank34.jsonl",
+      "bytes": 10030,
+      "sha256": "eaa4c93ccbe3653a1e2b817acd374ff8d3783e815fd4f162194cc7d5914bd41d",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank34.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank35.jsonl",
+      "bytes": 10036,
+      "sha256": "9ce108c6605cff091cc6bc3924e7a2bf94c3790662cb4762e05e794e18f8b757",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank35.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank36.jsonl",
+      "bytes": 10032,
+      "sha256": "370057ae12000df9c41f7b9c1b2b8b289bcab63d0960da6fb8993fee7524f17f",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank36.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank37.jsonl",
+      "bytes": 10033,
+      "sha256": "fe9eaa67a3b875665c17d5e46f1eae3433390c73483765eff2d3b048279738e1",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank37.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank38.jsonl",
+      "bytes": 10033,
+      "sha256": "d6bc2fc56388cb9c06a1ff0fccfaf3b6c882cb7b0a3b6b992296a5e5f2fe6820",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank38.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank39.jsonl",
+      "bytes": 10032,
+      "sha256": "387813a54ae7d01481df90b349a92e04d13eb7a4dc6fb06b1268286d2de0e082",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank39.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank40.jsonl",
+      "bytes": 10039,
+      "sha256": "12de592d3f12b957be30a65035a4da7de6ea3c34547cbc60b4d10e5204be2ebd",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank40.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank41.jsonl",
+      "bytes": 10034,
+      "sha256": "6104e37f83ce6e35a69e99ce1486de609b5ee722d4a9f12eea16360ddf778327",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank41.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank42.jsonl",
+      "bytes": 10033,
+      "sha256": "483f2aa12f8a85edfe41a63ab5527e93fa184df960ff2b8da09fc0cc4492cf53",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank42.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank43.jsonl",
+      "bytes": 10036,
+      "sha256": "2f32749da201028655a4b75ac6826a48431d9cf8e9ba0152bdb65c03e149b409",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank43.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank44.jsonl",
+      "bytes": 10037,
+      "sha256": "bdf08bf0493571fdab7bf4768a917488128f25b612d43a12def1191e6646b506",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank44.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank45.jsonl",
+      "bytes": 10036,
+      "sha256": "041e91536b511c7b9ad1c71531798a58af88c53923537b10707e1db23b5f7ce2",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank45.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank46.jsonl",
+      "bytes": 10032,
+      "sha256": "7cd45f1341b85781515e07cc3d60a11e95be045b220549f80b3a453c53179809",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank46.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank47.jsonl",
+      "bytes": 10033,
+      "sha256": "bd5a4acf28dc4132b7d42e729de6464434225407c11930b1088e5a176401748f",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank47.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank48.jsonl",
+      "bytes": 10037,
+      "sha256": "e06f8480e8f7f25933908875140083d3062f0d048375520cc52cd6131c2e620e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank48.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank49.jsonl",
+      "bytes": 10031,
+      "sha256": "e4c01856d9b84d657ee1d8dc9f2634ce981bb76fc87524762b21627f34a1748b",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank49.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank50.jsonl",
+      "bytes": 10029,
+      "sha256": "8e3893d34e3a75a7b550fb943e843e2e0682124095d15e49ae779876d33ac953",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank50.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank51.jsonl",
+      "bytes": 10035,
+      "sha256": "cac24e7c360f846aee38a048d81bc25b963cb5cf043d2f969bb3932e7f30a8c3",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank51.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank52.jsonl",
+      "bytes": 10037,
+      "sha256": "ed7bc2c734af1ec503711cf5af993b36f8a0b3545fad73defa1e8ecc654bc7b2",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank52.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank53.jsonl",
+      "bytes": 10034,
+      "sha256": "f02efc1be7cf994630b42a51d9067b5fd2714def08e5da0b43f7336c9d58ac6a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank53.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank54.jsonl",
+      "bytes": 10036,
+      "sha256": "eaf12f2d8fcc195a5b90028016a6436bf3212766ff2f062f90abf2aa2ffa5af0",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank54.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank55.jsonl",
+      "bytes": 10030,
+      "sha256": "c2058338b81c21a0f50516be896c997c0a4b20edcb119a1fbe2e5257f04ca754",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank55.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank56.jsonl",
+      "bytes": 10039,
+      "sha256": "6b6f23d9c138d35e7906fc9d37c1c00158f64b3cea4ba5397830049e814e005c",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank56.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank57.jsonl",
+      "bytes": 10034,
+      "sha256": "e94ca39adbabc7895de0daea2375ad9e7ae5023fbbcce606c98eb0434d916a74",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank57.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank58.jsonl",
+      "bytes": 10035,
+      "sha256": "050e5d1f675431cfd751bca91fd002cd42314a805fe747e9ff7c4dd65ff4dc4c",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank58.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank59.jsonl",
+      "bytes": 10036,
+      "sha256": "939cb0199c4217ae145551fc639f4b6dd8a4f937fbfdd5277e022ed77a15eb4b",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank59.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank60.jsonl",
+      "bytes": 10037,
+      "sha256": "ebaf3bbdb12118e57c2af42a1d27642ea5414ba8f81c4cda2b0fb95155c8749c",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank60.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank61.jsonl",
+      "bytes": 10032,
+      "sha256": "dfe9f9aa20b642974a8a1427b755b9c5dd0bacc32477df186483f93777639fd5",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank61.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank62.jsonl",
+      "bytes": 10031,
+      "sha256": "0a0db97bc60ab1b274738d7d97ca478ee7e529af3dd91b52ca989bc699e7d660",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank62.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank63.jsonl",
+      "bytes": 10035,
+      "sha256": "c37c8c24e0c0700b51b24aa3fdea35d3cca475b98a39351fba0117f5aece5dbb",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-memory/rank63.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-steps.log",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low-steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low.log",
+      "bytes": 89759,
+      "sha256": "b42f8d85ed86f2b09fc3896f122efe783c9a7c5a3470c57bfe0d35008962bf22",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/compile-low.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/data-verification.log",
+      "bytes": 666,
+      "sha256": "055873be32a52140889655caa2e679a307cb5f8716fe27c75c43392a6df98265",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/diagnostics.jsonl",
+      "bytes": 21757,
+      "sha256": "1654a8f03739b91f044801114a181b082eb3d28f19597f150bd4ad8397d6e7c6",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/diagnostics.jsonl",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/executed-control.sh",
+      "bytes": 8539,
+      "sha256": "78a36c5cfaf2e592c985a4cb59385f69625388f1a0ef7998ca0bc0fc5ec0a6bc",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/executed-memory-wrapper.py",
+      "bytes": 2800,
+      "sha256": "6742bfc197187d3537ba7eb33d48e05811c3a14b728de4d601ca3c9022a08a0a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/executed-memory-wrapper.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/executed-native-check.py",
+      "bytes": 4919,
+      "sha256": "96e73731be34ab8e8884e58b9f17d5912d0720b85f2040947b85c2059bc81912",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/executed-native-check.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/executed-nrt-capture.py",
+      "bytes": 8030,
+      "sha256": "d54970f3a21259c00454bb21c944a119e7d6b39499d3cde56046695a1223a690",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/executed-nrt-capture.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/executed-probe-check.py",
+      "bytes": 2743,
+      "sha256": "853e0fb48a01c5d1d68af71016cbf1e639fb771fc7b3ebdab6fa404c87140939",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/executed-probe-check.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/executed-profile-wrapper.py",
+      "bytes": 10599,
+      "sha256": "0d9dba1f9d9b48fa16495fea0471896c845973c9ec6a9c5e5eb4bd5294a10680",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/executed-profile-wrapper.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/experiment-plan.json",
+      "bytes": 91063,
+      "sha256": "9faed86b9a67a0981e6a833c7671e58e87ec6adf456074caf6009b898c71c8e2",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/experiment-plan.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/inference.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/native-check.json",
+      "bytes": 2950,
+      "sha256": "45fc9250fe3199d7604a86da004e27c589229a7dc47b03cb3b7eb679c93eff41",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/native-check.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/native-check.log",
+      "bytes": 89305,
+      "sha256": "ad240d853a310abb7c88116f9d8eebfbb7b8735a808541b5d54b814c9a1bc84e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/native-check.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/preflight.log",
+      "bytes": 2720,
+      "sha256": "f7fcff7c9dbb460354077dcd96bcb22807615c718aed2c37a50f505d01a16bc4",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/capture.json",
+      "bytes": 57733,
+      "sha256": "c381f03661993962ce715b93c9b454457dcb2cb4f4404ef19a9aaf9de7141dcb",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/capture.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/low/i-0f259ec394ce86059_pid_4173252/1792084409584235562/cpu_util.pb",
+      "bytes": 3134,
+      "sha256": "87128fd4f3abbddaac02aff76e244d6f9ef3b170df9887329ccc461ffb80ec6a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/low/i-0f259ec394ce86059_pid_4173252/1792084409584235562/cpu_util.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/low/i-0f259ec394ce86059_pid_4173252/1792084409584235562/host_mem.pb",
+      "bytes": 21,
+      "sha256": "d85f5a9c3adfcbea0cef9a2870d577ab4531602f0a30e1ee258660e6d6c71fb6",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/low/i-0f259ec394ce86059_pid_4173252/1792084409584235562/host_mem.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/low/i-0f259ec394ce86059_pid_4173252/1792084409584235562/key_averages.txt",
+      "bytes": 548,
+      "sha256": "e7626f690af164b52675e4947eea2b494a41d81dedd1ebb7193efb9e9b4d910b",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/low/i-0f259ec394ce86059_pid_4173252/1792084409584235562/key_averages.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/low/i-0f259ec394ce86059_pid_4173252/1792084409584235562/trace.json",
+      "bytes": 9945,
+      "sha256": "b15ca82dc6d9a7bd81833f17ebd563a6310b68b788071af149b949fecb991f32",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/low/i-0f259ec394ce86059_pid_4173252/1792084409584235562/trace.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/low/i-0f259ec394ce86059_pid_4173252/1792084409584235562/trace_info.pb",
+      "bytes": 2306,
+      "sha256": "0a08a45a81f489f33db57196d13b4a191b6babadcdbb5674ed2c537d2e13617d",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/low/i-0f259ec394ce86059_pid_4173252/1792084409584235562/trace_info.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/00/72/0072cae4837a6f68d5f153e6d6d79343.neff",
+      "bytes": 8604198,
+      "sha256": "76a001dd784ca4800ef66e9538671ed0e41553919a29c96906156ebc4ec89f3d",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/00/72/0072cae4837a6f68d5f153e6d6d79343.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/01/27/0127f958b4362707dde0c3d7f85e8ca2.neff",
+      "bytes": 12575,
+      "sha256": "3142de9dfc04bf14b90d0a21f450ade49f2ac203cd31c42644fa0aa76f224b1b",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/01/27/0127f958b4362707dde0c3d7f85e8ca2.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/01/88/01880f80996f62f5225e9163efb7d420.neff",
+      "bytes": 15078,
+      "sha256": "0b4d6617ad1584c1b253621c41730704be1d2f3ceaf89bf66e231c4af4f67661",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/01/88/01880f80996f62f5225e9163efb7d420.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/04/62/0462fd95526c4a00bdcb380e87262fca.neff",
+      "bytes": 63466,
+      "sha256": "f714034f3d34d9d514dd027df40231a04b0489f61e9696e01fe7631492e8141d",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/04/62/0462fd95526c4a00bdcb380e87262fca.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/05/2d/052d4ff93d4c1f244949e57b3ff461cd.neff",
+      "bytes": 690624,
+      "sha256": "fadeca741d9b0f26fe033ea13a7622c6d3940ec8c22b7d3736803c4fb0ee4a9e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/05/2d/052d4ff93d4c1f244949e57b3ff461cd.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/05/4a/054af93acb18bc9a00ae61e7d982dbf2.neff",
+      "bytes": 15305,
+      "sha256": "33ea24e72b7826748c3fd6951d627859ac705078df63c086ad8a0f7644ea3bbd",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/05/4a/054af93acb18bc9a00ae61e7d982dbf2.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/08/4a/084ad3211773839dfa23f7c998cd74e9.neff",
+      "bytes": 50537,
+      "sha256": "d45b201a3d3b0b746739b8aa16009c29c878f1482a9a4a2753550477f569cdc9",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/08/4a/084ad3211773839dfa23f7c998cd74e9.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/08/6f/086fa308f136e5a7e4bddde8f3b0fa43.neff",
+      "bytes": 46324,
+      "sha256": "189ac195d2da6ccd5653e7bad0daa548e5994f26b6b4f7ae399db5670d4d1c90",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/08/6f/086fa308f136e5a7e4bddde8f3b0fa43.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/0f/c6/0fc6afdbebc41c3c4ad82aef14a810dd.neff",
+      "bytes": 585686,
+      "sha256": "34e775ba51ed59328c44be2753bef990b0f2696f3e1672bdba82644404fc1e1b",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/0f/c6/0fc6afdbebc41c3c4ad82aef14a810dd.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/11/f6/11f6589b3d1641a3f131e691f85d0ce2.neff",
+      "bytes": 839770,
+      "sha256": "cb2456397b43b3a2fe6ee358a9959dc9fbf61b16bfd30d332e0a6e85d58d061e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/11/f6/11f6589b3d1641a3f131e691f85d0ce2.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/14/eb/14ebe6c45bad096383dc298da71a4fe2.neff",
+      "bytes": 14969,
+      "sha256": "4f8579d7a8cb345505f5e7bbb26d48c185dad95ddb620a2e733cc4395ea4f772",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/14/eb/14ebe6c45bad096383dc298da71a4fe2.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/17/f7/17f7db2fcadc8bc81957d17aa4072428.neff",
+      "bytes": 29514,
+      "sha256": "682bf00b9e09e5145d13684e6b9d6d9d7b72ab4fa52b8717ba09627d85b0cc4e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/17/f7/17f7db2fcadc8bc81957d17aa4072428.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/18/a3/18a36781170def28520c33337b30431b.neff",
+      "bytes": 47178,
+      "sha256": "7d021975b9d1450056bbdc3173863355bb8d6b216b5ed4bc70e8be7daa6bbf71",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/18/a3/18a36781170def28520c33337b30431b.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/19/5f/195ffbe3c85c9569f7998988b4f42d5b.neff",
+      "bytes": 169395,
+      "sha256": "5ebc3f9558917c02f1c926ed85d1319105433b4a23852224f811f8bbf0f6527f",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/19/5f/195ffbe3c85c9569f7998988b4f42d5b.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/1b/b4/1bb47377c0d5e846b026260048471605.neff",
+      "bytes": 9797,
+      "sha256": "ce4d82f6ee26a06053664321a09181cf6f6fd869eb81866ba8af392a4989eb17",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/1b/b4/1bb47377c0d5e846b026260048471605.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/1e/39/1e39ba8362a355ac9d5447b18caf514e.neff",
+      "bytes": 65926,
+      "sha256": "03b7238520c327c4bebfb9c1559082872416ad2564208cdd3add2327fb6efe46",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/1e/39/1e39ba8362a355ac9d5447b18caf514e.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/1e/6e/1e6ec8df1e2b5ffacf663be57fe62d2c.neff",
+      "bytes": 565904,
+      "sha256": "61d72fce59885b24d731376f9ece4262472e3792551063dbe7d0e5963883c2ff",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/1e/6e/1e6ec8df1e2b5ffacf663be57fe62d2c.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/27/7b/277b1174556bb8e7fb1b09bded3c5507.neff",
+      "bytes": 167324,
+      "sha256": "acc59dedad54351fb2afc46a57b765ed704954bcd330bb89b65608b0c30eb2cd",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/27/7b/277b1174556bb8e7fb1b09bded3c5507.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/27/a1/27a164eae55e9d77ce681a8d2a9d2e87.neff",
+      "bytes": 9022,
+      "sha256": "900224453ac3d5976676499d88f5c12d70c67e6c61f1cb0d90f9341b007ce205",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/27/a1/27a164eae55e9d77ce681a8d2a9d2e87.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/29/2e/292eba8d35e6eacf10cd005b5b19c63b.neff",
+      "bytes": 51038,
+      "sha256": "3a0313fdb809534b4ab16cd4d78d328c5807beed29731b5a72d028d4f1f4f408",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/29/2e/292eba8d35e6eacf10cd005b5b19c63b.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/29/6c/296c787f5a143cb0d28c03729f624350.neff",
+      "bytes": 30522,
+      "sha256": "f15d80dade1ab7efe5ff4b930a920f9cb8ab9954b80f04c1a03986d523c2c1bd",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/29/6c/296c787f5a143cb0d28c03729f624350.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/2a/a1/2aa1582a8808ef0ba96a5bc2b8fcf669.neff",
+      "bytes": 53730,
+      "sha256": "37fb13527266e129f6e712a9ff3fb1cd9f8db316f4f79e751852dc54727c12c1",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/2a/a1/2aa1582a8808ef0ba96a5bc2b8fcf669.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/2c/9a/2c9a7b4644ca731df7b54c0fa800be7b.neff",
+      "bytes": 13247,
+      "sha256": "4c555da5a236e9036752c423df3d4c9e9a132a98e99b31bd313a70442045db77",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/2c/9a/2c9a7b4644ca731df7b54c0fa800be7b.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/31/16/3116f7064abdfc085517a8a61afcf73f.neff",
+      "bytes": 130336,
+      "sha256": "7bf5046c1b3ab5ac46080689fc30b22e05f08671f881d244d300aae38e2e5180",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/31/16/3116f7064abdfc085517a8a61afcf73f.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/33/9b/339becfba328c9e74c8c2ab40477d0be.neff",
+      "bytes": 291846,
+      "sha256": "7bed1160c96d0e1833df23a56b86164e03d0a7dc003f42f58e4099786e3d7df1",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/33/9b/339becfba328c9e74c8c2ab40477d0be.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/36/8a/368a42ba7ace54abfb14a132b67506aa.neff",
+      "bytes": 8993,
+      "sha256": "734bbcb93d03c36f4b32746ab26ac424ff79b46384e8b6b384923911e1170ce8",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/36/8a/368a42ba7ace54abfb14a132b67506aa.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/36/a7/36a7d43fc1d352a7a82783ab1e797a70.neff",
+      "bytes": 158789,
+      "sha256": "16c0aeb8f8bbbf0868a9a80d9b9db1ac1b93bc526ef372245f9b93d9f5cd7d25",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/36/a7/36a7d43fc1d352a7a82783ab1e797a70.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/37/d8/37d8e0176d5b4389dade7b056d419854.neff",
+      "bytes": 50247,
+      "sha256": "78c7bfa8829a0658fd5ab89e0d2d7a820f7615760ca1b78dc374c20365f7cff6",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/37/d8/37d8e0176d5b4389dade7b056d419854.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/3d/79/3d7927dcd866c701ddb5a0da1543b9ec.neff",
+      "bytes": 8810,
+      "sha256": "9f650844e6c7960b28753be96ec7349716c76ba8e6ac42595fa50ef55cf82128",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/3d/79/3d7927dcd866c701ddb5a0da1543b9ec.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/3d/83/3d835175d643d2a2c744cb4c5c34d651.neff",
+      "bytes": 56946,
+      "sha256": "b861905dfbc6bc48f52b05d36f40ab64a4286a11af0dba26599f18ec7f6236fa",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/3d/83/3d835175d643d2a2c744cb4c5c34d651.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/3d/8b/3d8bf9379cb39cd31f402db7e31dff01.neff",
+      "bytes": 9018,
+      "sha256": "930e4a0879d3488da01833c0d8e7b21ebada519b540be7b46f4b81d77b41c23a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/3d/8b/3d8bf9379cb39cd31f402db7e31dff01.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/3d/97/3d970b36ec319c9f5430ad7beb59c210.neff",
+      "bytes": 995402,
+      "sha256": "69c688114d9a594bf7cc6133d87c891b5f4738c898b68b52c3c35429097e778a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/3d/97/3d970b36ec319c9f5430ad7beb59c210.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/3f/bb/3fbb5cf734cb5f6794a686658effc13b.neff",
+      "bytes": 8895,
+      "sha256": "e2ac8daf1d124cd7438ca5a415efd63cc0d6b9d539a33aa76e65610179453658",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/3f/bb/3fbb5cf734cb5f6794a686658effc13b.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/43/2a/432a1d0bf6b4a3e1d14331b985ff7e59.neff",
+      "bytes": 526817,
+      "sha256": "7daec557ba6784bf9852e61ad3e20eb0108372317f6887eb7dbfb4084206c001",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/43/2a/432a1d0bf6b4a3e1d14331b985ff7e59.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/48/1d/481d7e2c466bfe7b431a93f6c391eb09.neff",
+      "bytes": 372117,
+      "sha256": "b86f580c09549f48c93c46efba44c3aa66ceaf3014e83a473aab6a2132b39175",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/48/1d/481d7e2c466bfe7b431a93f6c391eb09.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/4a/50/4a50943914a9a644c6d167c73bb79332.neff",
+      "bytes": 54953,
+      "sha256": "e0890d99cfc37c4282bf742574c06a65f515a5e5cbdca8e57b972544a13c67e3",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/4a/50/4a50943914a9a644c6d167c73bb79332.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/4b/d1/4bd150781bf0f2c6c0c570e3fac70422.neff",
+      "bytes": 11548,
+      "sha256": "a49e774591d7b5a63744251ddbe065a2ecf91bb91d4ac6487d816d29b3cf9cfb",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/4b/d1/4bd150781bf0f2c6c0c570e3fac70422.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/4d/e8/4de8cb22183600479cbb258745d6a4a7.neff",
+      "bytes": 54957,
+      "sha256": "c5d9809894bfac636a85752f42b1f9c74744a2f1d0380790476b1194cc1d01c8",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/4d/e8/4de8cb22183600479cbb258745d6a4a7.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/4e/bb/4ebb2359cb531554f7e036a477c141c9.neff",
+      "bytes": 32257,
+      "sha256": "c8aeb459a2f6e67605bc3e126ec0a5cdb831c002ad7593703b98791e3446bd34",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/4e/bb/4ebb2359cb531554f7e036a477c141c9.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/54/90/5490a8d3615c9cf2f1c4b1c6ad4588b1.neff",
+      "bytes": 29768,
+      "sha256": "cd5afa08cee419acdb7f09980c8cc2b5ce2507acbe46df0e7a36d1c2e36737e3",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/54/90/5490a8d3615c9cf2f1c4b1c6ad4588b1.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/55/05/550567de7e7598e1267a8531969088e7.neff",
+      "bytes": 8969,
+      "sha256": "2cf5870d1bff9cbfb44deaa64663b150a6d6f95dbee73846553c35824c655020",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/55/05/550567de7e7598e1267a8531969088e7.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/55/3b/553b4e0e4b82583245b69a9ba6a26ff3.neff",
+      "bytes": 753366,
+      "sha256": "c63a52b00ef9831954690cb796f80e78e4b8744569b67ed7ef78ad79cb1c346f",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/55/3b/553b4e0e4b82583245b69a9ba6a26ff3.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/55/a3/55a39380c7ed0e0395595bc2c5f16adf.neff",
+      "bytes": 8813,
+      "sha256": "c6c68a7ce0e3849d4d5e643c1d78daa2fdc0c1c9ad9c4c51029ce819585bb103",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/55/a3/55a39380c7ed0e0395595bc2c5f16adf.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/57/6e/576e91b9ea84d3771d2740cb1a8f9c3c.neff",
+      "bytes": 504746,
+      "sha256": "346319810f1fe4159e976453188b88b5ea17193247e7633dd5831a6511dff63e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/57/6e/576e91b9ea84d3771d2740cb1a8f9c3c.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/57/de/57deba0f7b284cf8c7de8fbd91b8f430.neff",
+      "bytes": 323135,
+      "sha256": "99b649622226562c938733532ec97ac9833132f323c6a980a55942c0ce708d84",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/57/de/57deba0f7b284cf8c7de8fbd91b8f430.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/58/01/58011cc06891a52a28b2306cd513684e.neff",
+      "bytes": 111970,
+      "sha256": "a0114a8283f065bc8ce9a132447a1cc92e723b80a9988a5be57b8c5d54c3beda",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/58/01/58011cc06891a52a28b2306cd513684e.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/58/2a/582a144b67026370a94bf866254c4996.neff",
+      "bytes": 73135,
+      "sha256": "74b9badb8785bd8fe11fa22789b70a508476251470f1cac9eedf655df4ab1a19",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/58/2a/582a144b67026370a94bf866254c4996.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/59/e7/59e7a898b73f2b75400fe7953c113ef2.neff",
+      "bytes": 189651,
+      "sha256": "eaaf8fd770a57f947b8176c2a2766ceb66621fc6eef6ffadace22250e29bd1f1",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/59/e7/59e7a898b73f2b75400fe7953c113ef2.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/5c/aa/5caa186c6ebef011bac34c1f6a151e8b.neff",
+      "bytes": 812821,
+      "sha256": "2e9c1ba108595b684d1888cf62fccf8d158a1d5ff2f0999a83e023e30879e334",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/5c/aa/5caa186c6ebef011bac34c1f6a151e8b.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/5d/13/5d1359d4147a2315cae6c76fd1153e6a.neff",
+      "bytes": 14707,
+      "sha256": "13ca74e2fcc2c33b985d04d37e16894bfec63c0f1967e20a2691ad70c02a5be6",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/5d/13/5d1359d4147a2315cae6c76fd1153e6a.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/5d/ab/5dabb31707cffdb7d95c57ff11a39238.neff",
+      "bytes": 111925,
+      "sha256": "3264c5b9fda5871c23ba140257fd1c3777b37fe61d791e9815bfeaeb406cc7dc",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/5d/ab/5dabb31707cffdb7d95c57ff11a39238.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/5e/0c/5e0c98729e0e5c330926b6f68f7f07f5.neff",
+      "bytes": 8980,
+      "sha256": "c382de2a1a143966ccf2500863edea0693eb2464012faf45ab36295ea458e7c1",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/5e/0c/5e0c98729e0e5c330926b6f68f7f07f5.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/67/27/67278c33d8eaab2addbfafb48655d43f.neff",
+      "bytes": 9588,
+      "sha256": "e92b843f410c0916bfc7b00afe9860a94bc93b1c7dbe2a00c73f1aced1e8e9e2",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/67/27/67278c33d8eaab2addbfafb48655d43f.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/6d/62/6d6204e1e03e13eba0009febd24a4cc1.neff",
+      "bytes": 77467,
+      "sha256": "6b2c450d469c9bb85df505da93e2d8bd06ce257940ef524222e630627e79b0ee",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/6d/62/6d6204e1e03e13eba0009febd24a4cc1.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/6e/de/6ede9f725d23464cd2537f957da9b902.neff",
+      "bytes": 480518,
+      "sha256": "85c5446dee9655e4c572f5ef83b881c4369f941d6c011e2ec9c32eb65428e647",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/6e/de/6ede9f725d23464cd2537f957da9b902.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/71/b8/71b8a6049e603cc9696254e03fc2d077.neff",
+      "bytes": 50281,
+      "sha256": "252ab1fc0219f48c5ca0e4f802eec5ced838877cc7072bb571faaf8bd1d2c987",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/71/b8/71b8a6049e603cc9696254e03fc2d077.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/76/34/76347329ff69490f2be9800c195b396c.neff",
+      "bytes": 485546,
+      "sha256": "e3ceebd48671c5d93b75de5dfe2023b22efd53fc4cc3da50bd5248b67efffe11",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/76/34/76347329ff69490f2be9800c195b396c.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/76/5b/765bf95421e9a08eb30c707a17780f30.neff",
+      "bytes": 707620,
+      "sha256": "71cf4cd40ca6e65887c65482825b587dbb610bdeba8559c25779656908796130",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/76/5b/765bf95421e9a08eb30c707a17780f30.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/77/e7/77e728c9e8b8e5a3292a06b347699403.neff",
+      "bytes": 8902,
+      "sha256": "a9c25ca0d2aa3f7905c69f53e25c420fd86e6140dc243865ef5c8c935dd388bf",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/77/e7/77e728c9e8b8e5a3292a06b347699403.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/78/35/78358cc0b60ab3d138294da516f42d4c.neff",
+      "bytes": 13114,
+      "sha256": "9af017386a2787f95126e14c84323f718e2f30e932608a14f16a0372e71115f8",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/78/35/78358cc0b60ab3d138294da516f42d4c.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/7d/9b/7d9b7eb911215083dc86049a97868216.neff",
+      "bytes": 27583,
+      "sha256": "9d3f36237ee5780cf44f987474865b936bbee6617ef84cc637da30f7c09936e0",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/7d/9b/7d9b7eb911215083dc86049a97868216.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/86/f9/86f97d8431a9952a3398adf86ffb4544.neff",
+      "bytes": 57528,
+      "sha256": "3fc1a5ebf1a021563a6566f889edea9913604da3c250abd9b64c44573e27ecb9",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/86/f9/86f97d8431a9952a3398adf86ffb4544.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/8a/a7/8aa7577e8eb4e025d241503cbb8b8e9d.neff",
+      "bytes": 91564,
+      "sha256": "59dd98a7474bbcbcb2cb3fb3b87d15c28845f0667996b654e4a47caba6365669",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/8a/a7/8aa7577e8eb4e025d241503cbb8b8e9d.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/8b/76/8b766054a27b0c76705419a016a90d4c.neff",
+      "bytes": 17483,
+      "sha256": "5bc041ad2bc340769d268ffe191dd75f13798d5fb314cce4de95488f0239c983",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/8b/76/8b766054a27b0c76705419a016a90d4c.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/8c/44/8c44b0b374919675ccb3184427403580.neff",
+      "bytes": 8976,
+      "sha256": "b0fa026f78557a567070580f7099fa2980dfad83090d6b6f5c28262e015b7d8c",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/8c/44/8c44b0b374919675ccb3184427403580.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/8c/7d/8c7de15642c48a2957a1711f62dd0a32.neff",
+      "bytes": 10089,
+      "sha256": "fd529d6dbdeb55058271cd2e7058d84c070032a89bb18e7fd046b702ee4aee6a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/8c/7d/8c7de15642c48a2957a1711f62dd0a32.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/8d/a7/8da7f052081e825b313bae857f466253.neff",
+      "bytes": 1714418,
+      "sha256": "85313692f1ebed696ff5c0da1117ab8ea5f155c59ef2aaa6ef1372f2ec5999d5",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/8d/a7/8da7f052081e825b313bae857f466253.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/8e/0e/8e0e6c85236f42c7334e11f94bcfc58c.neff",
+      "bytes": 15067,
+      "sha256": "f939b95aa0a4cff8450ebb154ee0646506afb5e52b5d2d9f0ea0bb975aa9bcda",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/8e/0e/8e0e6c85236f42c7334e11f94bcfc58c.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/8f/41/8f41ddd1a94582a1e003d010831c792b.neff",
+      "bytes": 11554,
+      "sha256": "012bae3d07cad197631bbee0c8a9d4a7c5fbd3dd50efb6aff170a5b84d58052a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/8f/41/8f41ddd1a94582a1e003d010831c792b.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/90/dc/90dc306e338509d4d2475a01cd7afb38.neff",
+      "bytes": 8969,
+      "sha256": "3c3aa332e86820b2181fe814788697b256d31e9ebfa48dba1993fcc221deed4f",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/90/dc/90dc306e338509d4d2475a01cd7afb38.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/94/bf/94bf8b55bd4b684f31dcf1303be228e2.neff",
+      "bytes": 21915,
+      "sha256": "124dc8bba00606f8687cdc08f353535787d8a1b650d924d146be78dfc3b8b7d6",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/94/bf/94bf8b55bd4b684f31dcf1303be228e2.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/97/3a/973ae468f4e8ced0efdab39eae96fdeb.neff",
+      "bytes": 36049,
+      "sha256": "e1bc7893a8049c61adffd6ee898932061546f6000d7f9ec1ee1f7f9a123cceca",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/97/3a/973ae468f4e8ced0efdab39eae96fdeb.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/98/54/98540abb7d48898e109b45395cadeae8.neff",
+      "bytes": 12215,
+      "sha256": "8f3e8013bf0ed9b44331c5fc9fc7e51f39c59c4737e03951d37f867e8aea34e4",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/98/54/98540abb7d48898e109b45395cadeae8.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/9c/9d/9c9d0352c3c4181e8d3e6fe6b21e9bbd.neff",
+      "bytes": 46454,
+      "sha256": "9489843ec3d1f4e95c3e3b7dafdb942df03c2fe1abdcbdfe34436507c20641a0",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/9c/9d/9c9d0352c3c4181e8d3e6fe6b21e9bbd.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/9f/21/9f213c1fd6cb397373411eb91d500fe8.neff",
+      "bytes": 56814,
+      "sha256": "bd7706a08f2fe1b4094f1eafc51794553a65f44f69cbbb52a8c92af247d229cb",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/9f/21/9f213c1fd6cb397373411eb91d500fe8.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/a0/e4/a0e462c7c848715c490287a6085b2d2b.neff",
+      "bytes": 551317,
+      "sha256": "d281aa8c396133046aeddea814853ef790100387328b3bc95adace71006e8bd8",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/a0/e4/a0e462c7c848715c490287a6085b2d2b.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/a1/99/a1999b10697ecc01eeb4639a0df41af1.neff",
+      "bytes": 476158,
+      "sha256": "b603f9a8670f6ab36d0bff4e27fed9936a22430686a92575bdae81525767ff5a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/a1/99/a1999b10697ecc01eeb4639a0df41af1.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/a1/e0/a1e03734cacc60b5b1fdf35b6d28a749.neff",
+      "bytes": 21033,
+      "sha256": "2818366474ecd2131080b832430c1ca401e61a0787e9c823e4db25ab62117e31",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/a1/e0/a1e03734cacc60b5b1fdf35b6d28a749.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/a7/0e/a70ed56e625fd2ac1b9024491408c62a.neff",
+      "bytes": 65434,
+      "sha256": "8f11d9cb9be940a559313c76dcabdaf6c9b1b5123563306bd567798924759f15",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/a7/0e/a70ed56e625fd2ac1b9024491408c62a.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/a9/3b/a93b77a19159c89ad17c04c4af0c76ab.neff",
+      "bytes": 24532,
+      "sha256": "9f0a5304e781b95157839c0dee2a0f2297c9d46ecb99313e6786bfb7882ef5bb",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/a9/3b/a93b77a19159c89ad17c04c4af0c76ab.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/aa/fd/aafddfe327f57e30c39a27e7b5c26949.neff",
+      "bytes": 47339,
+      "sha256": "8d4937d799fdcd9caa98afbabd73e8acf0f27555c3ea3625dee46cceab785411",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/aa/fd/aafddfe327f57e30c39a27e7b5c26949.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/ab/5f/ab5f1c79b26a2858b9c6cae0dc01f29e.neff",
+      "bytes": 12728,
+      "sha256": "3c617e27460f7ffbb24190a474a30af175c659cd2c7d9ffe09600144bb8aa6ba",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/ab/5f/ab5f1c79b26a2858b9c6cae0dc01f29e.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/ad/7a/ad7a1b4cb800275e6ee8d9db591d44cf.neff",
+      "bytes": 480939,
+      "sha256": "78c617f874a4c50dbb05dbe4a9e3c875e8f1c5d83a61fed7285d8b84905d0dbd",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/ad/7a/ad7a1b4cb800275e6ee8d9db591d44cf.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/b5/a5/b5a5d52beaebb9910a340a9dae4dcf01.neff",
+      "bytes": 45743,
+      "sha256": "2a71cfd4e712c21e523bda86dad7a30afa3b733ae68fe4c95731a5a708cee82d",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/b5/a5/b5a5d52beaebb9910a340a9dae4dcf01.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/b7/7a/b77ad3aad18c527c622a865f61db3e42.neff",
+      "bytes": 9058,
+      "sha256": "44ee864829cba795c05fd5392a3ebd9bb6367f125c059ec218d3f6e4731e2a4d",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/b7/7a/b77ad3aad18c527c622a865f61db3e42.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/ba/91/ba9161d8493c947577918a6db319444a.neff",
+      "bytes": 58737,
+      "sha256": "abfed91dec2de591b36146e92b3b83d420b8d51c8fe09366a8ece4b65958fbb6",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/ba/91/ba9161d8493c947577918a6db319444a.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/bb/b2/bbb2759b8f763ed747bc970e1fbea85d.neff",
+      "bytes": 200696,
+      "sha256": "df276f805b26d8da4ae25063e77d84b39ae754a51e01965fa41e81415179d7f0",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/bb/b2/bbb2759b8f763ed747bc970e1fbea85d.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/bf/74/bf745554be7cf782347dce90d970fbe0.neff",
+      "bytes": 1344972,
+      "sha256": "df9557ba53d776d8f034682f9bd85a416a9ed569a534fdeeb8166deb13c4b739",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/bf/74/bf745554be7cf782347dce90d970fbe0.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/c4/4e/c44e68b23f5e917fd9caaf3ebb123b17.neff",
+      "bytes": 266182,
+      "sha256": "66c6ebd6c6dfa72952fbb94443cadd4edb81f8351c5b2b447506ca79c3f196ed",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/c4/4e/c44e68b23f5e917fd9caaf3ebb123b17.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/c4/b2/c4b2492bde9b2fff6405a1c8798a5919.neff",
+      "bytes": 115235,
+      "sha256": "bbfbde6e1fbbe5356a9c2a7b381296e18142d69c839dd58fa676bf9f69fa2964",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/c4/b2/c4b2492bde9b2fff6405a1c8798a5919.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/c6/dd/c6dd73c5a60a9deb382b51a78182b7e0.neff",
+      "bytes": 300992,
+      "sha256": "0ac906c20c9fce84cc0d20bb555399637e5d00c60b20d42764bce9842f4bfd65",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/c6/dd/c6dd73c5a60a9deb382b51a78182b7e0.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/c7/50/c750c64b7c64a732674e754609d2fd99.neff",
+      "bytes": 9776,
+      "sha256": "7064699e14af7d5286ce878f91487a73542773f1f3577df279aa919963ed53bf",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/c7/50/c750c64b7c64a732674e754609d2fd99.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/c9/eb/c9eba964e555607df2ad1ea1163a5486.neff",
+      "bytes": 77404,
+      "sha256": "d4f1c4f9eb185d020b63711254bd2aed02b22974f785bf749de0f2aa09d2a477",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/c9/eb/c9eba964e555607df2ad1ea1163a5486.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/cb/a3/cba34ba6c56e9e10cda2aaceab43266d.neff",
+      "bytes": 54200,
+      "sha256": "b277edaaeadf28696e8cdce5c5cac1bb9e5153acab720b2b33c23d4835f10491",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/cb/a3/cba34ba6c56e9e10cda2aaceab43266d.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/cc/c9/ccc91699db67e6ecb08b2d60ea1b5447.neff",
+      "bytes": 3934527,
+      "sha256": "1ee70b19a8a6c40b455b08c526a1eeec8df3c77cf3a4ca321b1b89df3d6f819e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/cc/c9/ccc91699db67e6ecb08b2d60ea1b5447.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/d0/6b/d06b97af5d3e6b7889ba03260dd59edf.neff",
+      "bytes": 87809,
+      "sha256": "c3611dd23040f9cbe812c48efd503e4c2c2194828350f801bbe73b0f1c54f74a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/d0/6b/d06b97af5d3e6b7889ba03260dd59edf.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/d0/c4/d0c427daf1aadeb877bc4bb58d04ce19.neff",
+      "bytes": 146908,
+      "sha256": "43c4e20a2eb6e00dc5e54e5c9db543e6657e56db5004c8689eb92b42747e3960",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/d0/c4/d0c427daf1aadeb877bc4bb58d04ce19.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/d2/4d/d24d9878eed94a253f247e8bf19bdd20.neff",
+      "bytes": 1176251,
+      "sha256": "d3a20cb3ea7d131e9c6f0270a4e614acc026dfae8ca34982822736b21d55afb0",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/d2/4d/d24d9878eed94a253f247e8bf19bdd20.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/d3/a3/d3a302b7d8c59808e76a70ded17a69f3.neff",
+      "bytes": 175264,
+      "sha256": "b18ac45affd94521cf299fe0a2d360731a4d8be27f9b8eec0fbc37f6ae0e8e53",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/d3/a3/d3a302b7d8c59808e76a70ded17a69f3.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/d5/23/d5232180c4527ad1f091b4bb0fdfb0af.neff",
+      "bytes": 496588,
+      "sha256": "534cf1d5e3bcb6b585534dd3f773c1bdf0e7f7705a4c38a377dba33088863b22",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/d5/23/d5232180c4527ad1f091b4bb0fdfb0af.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/d5/c6/d5c6f294f41e3566a0708c6b774c3f01.neff",
+      "bytes": 93805,
+      "sha256": "7c20acb68034ff7909414692895ec16158c3764aaa4efbabd02ebad2749df86b",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/d5/c6/d5c6f294f41e3566a0708c6b774c3f01.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/d5/c7/d5c74ccc78bd4cb3b31c85949c40e2c3.neff",
+      "bytes": 41014,
+      "sha256": "eabe5f2f7b2947aae62783c28cc06f2e7c25c9a9680b70734f85bca66875609e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/d5/c7/d5c74ccc78bd4cb3b31c85949c40e2c3.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/d6/73/d673b0b42b6072e2620cad5f2e7eb399.neff",
+      "bytes": 11408,
+      "sha256": "e7d9e8da0b5feb2aafdfa550695bf2d19be09294855022b38d58888efda69a8d",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/d6/73/d673b0b42b6072e2620cad5f2e7eb399.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/d8/93/d89341df6e737629feb5977108761e6d.neff",
+      "bytes": 29988,
+      "sha256": "2dfdaf8eafdd25cc0f6f660eb62ce7ee380bbd20a0a1bc80152020ddcb11a38e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/d8/93/d89341df6e737629feb5977108761e6d.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/da/87/da87f64d8e8c0d2d7917a23088cf582b.neff",
+      "bytes": 33913,
+      "sha256": "180c27d781b5e92cda1c27eb080c44e37162f0bce8f560860c644fbe944924b6",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/da/87/da87f64d8e8c0d2d7917a23088cf582b.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/db/53/db533a2ddc259f20665c2526e3c6b63b.neff",
+      "bytes": 9028,
+      "sha256": "948fc0c7a2f74890ab42afe83e038465352659f29f37c6a95b1a273d3ea15107",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/db/53/db533a2ddc259f20665c2526e3c6b63b.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/e5/0e/e50ed223405025b7fb44fbfd40ecc38e.neff",
+      "bytes": 66705,
+      "sha256": "6393e58bc753989ae2bc04279a607e71e36e2e926486ee8b116c7a2b75e139b4",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/e5/0e/e50ed223405025b7fb44fbfd40ecc38e.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/e7/2e/e72e7cfcae3e63e6447d7745b36187fa.neff",
+      "bytes": 1477039,
+      "sha256": "1f8162bfc4765e41a82f15b4cbd3bd6b4dfc1f8bf872a1a4a077c6b33f676688",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/e7/2e/e72e7cfcae3e63e6447d7745b36187fa.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/e9/33/e9331eb2fa5751fc3f14b634e511946c.neff",
+      "bytes": 50218,
+      "sha256": "bc347549b619d78d036d7bc95ef42e5bf18c1af36198e49b78a64bfd062b2438",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/e9/33/e9331eb2fa5751fc3f14b634e511946c.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/eb/41/eb416d8b47a515ea4dad5a7fd884bffe.neff",
+      "bytes": 91704,
+      "sha256": "bdbf10b9d57cd90aed586ae6ee5db1f9ea72133e3439361f34941d16b9c772a2",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/eb/41/eb416d8b47a515ea4dad5a7fd884bffe.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/ec/ff/ecff2fd392d298745d9d66033f11317e.neff",
+      "bytes": 8944,
+      "sha256": "3b26117c5c89395e6df0fc1d0f226834bfe61ac613d1df8891653d4a74da62b5",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/ec/ff/ecff2fd392d298745d9d66033f11317e.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/ef/44/ef445f63eca396eb2a4c753e75ca0e58.neff",
+      "bytes": 26521,
+      "sha256": "e78e57470d4ac1514636ee0cb8b3631197f5df741429ac8fd6c464dfa8f3e3e4",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/ef/44/ef445f63eca396eb2a4c753e75ca0e58.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/f1/13/f113957d396c3eba90508bda89f4830c.neff",
+      "bytes": 36121,
+      "sha256": "20b07b72bcdabffc287b24e1da4a8de55ca1e057ae97b764e004bd4778d0b7a3",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/f1/13/f113957d396c3eba90508bda89f4830c.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/f1/b3/f1b3140ba2d5a445a92e20e5f8a58088.neff",
+      "bytes": 77408,
+      "sha256": "5d8b161c6ec071b2f6f96ce9bef5347aaddf66978e54ace775297802277d58c0",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/f1/b3/f1b3140ba2d5a445a92e20e5f8a58088.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/f2/e8/f2e8f208163824809490ec1696f10d08.neff",
+      "bytes": 166477,
+      "sha256": "e6c1d4d9645f78653be7df10186436bc2cfa680902c092e933bc95081ce2ffd1",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/f2/e8/f2e8f208163824809490ec1696f10d08.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/f5/80/f58065e0c469bb6198a4da2db05a2e1e.neff",
+      "bytes": 9341,
+      "sha256": "c67b88f5149c2bbd1dce55d87d27f942254ef711e935fcd1f2c537601cfa9a3d",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/f5/80/f58065e0c469bb6198a4da2db05a2e1e.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/f8/59/f8593bcebde1f3e2cea1e2aa226bb95b.neff",
+      "bytes": 9522,
+      "sha256": "25b0378c1ad24364258e9e69002791c4c9cc4bfba07ca61ff120e222a24c8dc1",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/f8/59/f8593bcebde1f3e2cea1e2aa226bb95b.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/fa/13/fa13a153a531f5a63e89f85686005bab.neff",
+      "bytes": 9923,
+      "sha256": "d2e0047a8f2d360faa2b8c0956be112ce725d4abcb19ccab7516555833d24b48",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/fa/13/fa13a153a531f5a63e89f85686005bab.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/fc/77/fc7703bbca55008da779149a79f26e52.neff",
+      "bytes": 14901,
+      "sha256": "e602b0602eea28010ccbd9bc9d98974e1831d22e46f5e461fc6d99c147cda6d3",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/fc/77/fc7703bbca55008da779149a79f26e52.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/fd/7f/fd7fe406d0c2258846fae243a635da1e.neff",
+      "bytes": 13294,
+      "sha256": "5d5a9d1efa4cba05bfcd3a5561d5250049697b576e1c34d9e80f51a1e31ba56f",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/fd/7f/fd7fe406d0c2258846fae243a635da1e.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/fe/3a/fe3a9ffbe3068b043759e99287c89a10.neff",
+      "bytes": 8972,
+      "sha256": "7fe3c37ef659dcc2299f560eacf9da4a1f7aae2d012be13ba89bbd17deebaf10",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/fe/3a/fe3a9ffbe3068b043759e99287c89a10.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/ff/e0/ffe00dfeebb1cdbfca85662bf67bbef3.neff",
+      "bytes": 1651344,
+      "sha256": "a9913b852a01d697678165cc50ea2b4dd1be637ab3434762fe03bf190755b457",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank00/neff-cache/ff/e0/ffe00dfeebb1cdbfca85662bf67bbef3.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/capture.json",
+      "bytes": 57248,
+      "sha256": "4f13ec1a86cc34f10e539bbb6c4151b5fbc905f28b21d9acfd05a723ed4627a8",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/capture.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/low/i-0f259ec394ce86059_pid_4173315/1792084409575075460/cpu_util.pb",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/low/i-0f259ec394ce86059_pid_4173315/1792084409575075460/cpu_util.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/low/i-0f259ec394ce86059_pid_4173315/1792084409575075460/host_mem.pb",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/low/i-0f259ec394ce86059_pid_4173315/1792084409575075460/host_mem.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/low/i-0f259ec394ce86059_pid_4173315/1792084409575075460/key_averages.txt",
+      "bytes": 2152,
+      "sha256": "8d668a1ff8b99748a6c7e25dd8c1b7438a8e8be3864dd23197735b039acc15d7",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/low/i-0f259ec394ce86059_pid_4173315/1792084409575075460/key_averages.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/low/i-0f259ec394ce86059_pid_4173315/1792084409575075460/ntrace.pb",
+      "bytes": 3848,
+      "sha256": "b31d1a26fc25c1d2eb15d61c0b85710c84b837a04b5d0c21584b02babb0a0ff9",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/low/i-0f259ec394ce86059_pid_4173315/1792084409575075460/ntrace.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/low/i-0f259ec394ce86059_pid_4173315/1792084409575075460/trace.json",
+      "bytes": 18132,
+      "sha256": "ae50c60499ad65d4e5e7ba9e107089cd6bc432003069e2621a2294793d453dac",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/low/i-0f259ec394ce86059_pid_4173315/1792084409575075460/trace.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/low/i-0f259ec394ce86059_pid_4173315/1792084409575075460/trace_info.pb",
+      "bytes": 2310,
+      "sha256": "1959d85e1144b8cf5c8dab06396da0cc3a641de7570ee067fa6ae788ab341951",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/low/i-0f259ec394ce86059_pid_4173315/1792084409575075460/trace_info.pb",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/00/72/0072cae4837a6f68d5f153e6d6d79343.neff",
+      "bytes": 8602866,
+      "sha256": "fdb372b2203b53dd24f31735600766065398f185127fdc90cf5a0eaaadb9a1a1",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/00/72/0072cae4837a6f68d5f153e6d6d79343.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/01/27/0127f958b4362707dde0c3d7f85e8ca2.neff",
+      "bytes": 12573,
+      "sha256": "b5d2e1ecb4bcefb8b7c1713889c4daa71162469c777e8f893cb3bf5674423280",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/01/27/0127f958b4362707dde0c3d7f85e8ca2.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/01/88/01880f80996f62f5225e9163efb7d420.neff",
+      "bytes": 15080,
+      "sha256": "c745c215bd41233fd951ee6f2b95bbe3afc9150700bb961d9d016df86a087ce4",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/01/88/01880f80996f62f5225e9163efb7d420.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/04/62/0462fd95526c4a00bdcb380e87262fca.neff",
+      "bytes": 63485,
+      "sha256": "0f16527251a71a0ba39e701cd29201e12aee25037e1becef3dff3e672f4416c6",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/04/62/0462fd95526c4a00bdcb380e87262fca.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/05/2d/052d4ff93d4c1f244949e57b3ff461cd.neff",
+      "bytes": 691372,
+      "sha256": "761bef2ca1f6991b5518eada2f91a73524cca8ef7452d63a9631b6c7341b48ed",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/05/2d/052d4ff93d4c1f244949e57b3ff461cd.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/05/4a/054af93acb18bc9a00ae61e7d982dbf2.neff",
+      "bytes": 15307,
+      "sha256": "9fc6bd047d85f8c1450f829f4c81fb02d0b38e39d5f6e04d991885c1b88fcf46",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/05/4a/054af93acb18bc9a00ae61e7d982dbf2.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/08/4a/084ad3211773839dfa23f7c998cd74e9.neff",
+      "bytes": 50537,
+      "sha256": "93a103beb5c6b9a44a0419a74f9185b0909d9cf2e15b6bdec8e89b14d61eb686",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/08/4a/084ad3211773839dfa23f7c998cd74e9.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/08/6f/086fa308f136e5a7e4bddde8f3b0fa43.neff",
+      "bytes": 46325,
+      "sha256": "59e7d4f9ca5ab2a94a7a900c57afc03b3c171d7c5d753556e7471d49bc0d24ee",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/08/6f/086fa308f136e5a7e4bddde8f3b0fa43.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/0f/c6/0fc6afdbebc41c3c4ad82aef14a810dd.neff",
+      "bytes": 586019,
+      "sha256": "5c1fb3cf4488c4e311d589e654948c8c856b94b99fde884b0085db483a6ffdf1",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/0f/c6/0fc6afdbebc41c3c4ad82aef14a810dd.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/11/f6/11f6589b3d1641a3f131e691f85d0ce2.neff",
+      "bytes": 840104,
+      "sha256": "bd7349e5c602380273b6e68f303db6419f50d36094e5a12d522baf4a92a4324c",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/11/f6/11f6589b3d1641a3f131e691f85d0ce2.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/14/eb/14ebe6c45bad096383dc298da71a4fe2.neff",
+      "bytes": 14972,
+      "sha256": "738c7bdd65234184616e53cdb958c7b3228c5e0e7395173395e23cb8109232af",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/14/eb/14ebe6c45bad096383dc298da71a4fe2.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/17/f7/17f7db2fcadc8bc81957d17aa4072428.neff",
+      "bytes": 29514,
+      "sha256": "712a10288909d0fd40629e1d6aa92216b9ba92743d42d6d42e51ac922f0387e0",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/17/f7/17f7db2fcadc8bc81957d17aa4072428.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/18/a3/18a36781170def28520c33337b30431b.neff",
+      "bytes": 47177,
+      "sha256": "6119ffbf20a50b69ab99c31307e79592bb8bf54bbfe5b1c15e9546dae7b85ffe",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/18/a3/18a36781170def28520c33337b30431b.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/19/5f/195ffbe3c85c9569f7998988b4f42d5b.neff",
+      "bytes": 169410,
+      "sha256": "18efd8334e1e75a7801294fd236aecf8da911072aa02bb5873b092d80024df17",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/19/5f/195ffbe3c85c9569f7998988b4f42d5b.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/1b/b4/1bb47377c0d5e846b026260048471605.neff",
+      "bytes": 9797,
+      "sha256": "1293fd3095bbd526256b6219b2efe9ddfc75f3231ff377ae94d7bf5e29bd08f7",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/1b/b4/1bb47377c0d5e846b026260048471605.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/1e/39/1e39ba8362a355ac9d5447b18caf514e.neff",
+      "bytes": 65936,
+      "sha256": "99cfc2b037e5ef2b8cf0b03eab65dbb837cb19d58ff869ff94c06cb3b2cd6ee3",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/1e/39/1e39ba8362a355ac9d5447b18caf514e.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/1e/6e/1e6ec8df1e2b5ffacf663be57fe62d2c.neff",
+      "bytes": 566699,
+      "sha256": "2945e22c5e860ca05368f3667a2dca69bfcb65300108836e1462fa07fd6d94a5",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/1e/6e/1e6ec8df1e2b5ffacf663be57fe62d2c.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/27/7b/277b1174556bb8e7fb1b09bded3c5507.neff",
+      "bytes": 167377,
+      "sha256": "bf60b0a414ef3109647d3071289bd4627ec10e3163859ffd8e2fb04c41ef7d8d",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/27/7b/277b1174556bb8e7fb1b09bded3c5507.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/27/a1/27a164eae55e9d77ce681a8d2a9d2e87.neff",
+      "bytes": 9022,
+      "sha256": "900224453ac3d5976676499d88f5c12d70c67e6c61f1cb0d90f9341b007ce205",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/27/a1/27a164eae55e9d77ce681a8d2a9d2e87.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/29/2e/292eba8d35e6eacf10cd005b5b19c63b.neff",
+      "bytes": 51044,
+      "sha256": "6f8b0c4903a358f3eb9b66b08f27eebad026089dd084b3faa236887c80f9d39f",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/29/2e/292eba8d35e6eacf10cd005b5b19c63b.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/29/6c/296c787f5a143cb0d28c03729f624350.neff",
+      "bytes": 30530,
+      "sha256": "8ddd0114cb9f85b91b040cbee914aa04e47f840a71a57fff33de015594194d00",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/29/6c/296c787f5a143cb0d28c03729f624350.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/2a/a1/2aa1582a8808ef0ba96a5bc2b8fcf669.neff",
+      "bytes": 53795,
+      "sha256": "2de156e0e57cb3c2c44b86a55b4cb350b7052325072fbb48c8898446bbd01374",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/2a/a1/2aa1582a8808ef0ba96a5bc2b8fcf669.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/2c/9a/2c9a7b4644ca731df7b54c0fa800be7b.neff",
+      "bytes": 13247,
+      "sha256": "521c21c58180c48f730c134fee9f68bbd216d8d20cb1c911a435d9679a04add8",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/2c/9a/2c9a7b4644ca731df7b54c0fa800be7b.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/31/16/3116f7064abdfc085517a8a61afcf73f.neff",
+      "bytes": 130350,
+      "sha256": "675a168ecd652f162dd2432b957a7b3ce21f8a4c8a09a92ae9cd2ef1cb0c4fc2",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/31/16/3116f7064abdfc085517a8a61afcf73f.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/33/9b/339becfba328c9e74c8c2ab40477d0be.neff",
+      "bytes": 292278,
+      "sha256": "a75a359ddd246990f69bd7b0fdddbed7c9e0064571f63cc1710314c519d4078b",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/33/9b/339becfba328c9e74c8c2ab40477d0be.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/36/8a/368a42ba7ace54abfb14a132b67506aa.neff",
+      "bytes": 8993,
+      "sha256": "734bbcb93d03c36f4b32746ab26ac424ff79b46384e8b6b384923911e1170ce8",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/36/8a/368a42ba7ace54abfb14a132b67506aa.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/36/a7/36a7d43fc1d352a7a82783ab1e797a70.neff",
+      "bytes": 158772,
+      "sha256": "17078b798165d27a0959d04ac4465a5160b5244844eee2ea220f04b255eea8e0",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/36/a7/36a7d43fc1d352a7a82783ab1e797a70.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/37/d8/37d8e0176d5b4389dade7b056d419854.neff",
+      "bytes": 50246,
+      "sha256": "4247bf61daca1dbd13045b4cfb42d129cbceba7edcae30b893e0334075718639",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/37/d8/37d8e0176d5b4389dade7b056d419854.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/3d/79/3d7927dcd866c701ddb5a0da1543b9ec.neff",
+      "bytes": 8808,
+      "sha256": "a04ec086a13e6a9f748e3f726c0d05a9f61a354136020ff151819b1b988d4902",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/3d/79/3d7927dcd866c701ddb5a0da1543b9ec.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/3d/83/3d835175d643d2a2c744cb4c5c34d651.neff",
+      "bytes": 56944,
+      "sha256": "916c085148ea0fbef350e15d7172049b4e9c5bffd69fb208661d08428eb068eb",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/3d/83/3d835175d643d2a2c744cb4c5c34d651.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/3d/8b/3d8bf9379cb39cd31f402db7e31dff01.neff",
+      "bytes": 9018,
+      "sha256": "930e4a0879d3488da01833c0d8e7b21ebada519b540be7b46f4b81d77b41c23a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/3d/8b/3d8bf9379cb39cd31f402db7e31dff01.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/3d/97/3d970b36ec319c9f5430ad7beb59c210.neff",
+      "bytes": 995292,
+      "sha256": "8d53e0c773f0048d8ae07ab614ffb07bb7ce6e799d1e73c567a7f6a3b9a8a9ee",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/3d/97/3d970b36ec319c9f5430ad7beb59c210.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/3f/bb/3fbb5cf734cb5f6794a686658effc13b.neff",
+      "bytes": 8895,
+      "sha256": "e2ac8daf1d124cd7438ca5a415efd63cc0d6b9d539a33aa76e65610179453658",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/3f/bb/3fbb5cf734cb5f6794a686658effc13b.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/43/2a/432a1d0bf6b4a3e1d14331b985ff7e59.neff",
+      "bytes": 526535,
+      "sha256": "ca2c893ef84baf57820e53f5fbe3294dc73b941e8e3ada9de5e8a18e627bc266",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/43/2a/432a1d0bf6b4a3e1d14331b985ff7e59.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/48/1d/481d7e2c466bfe7b431a93f6c391eb09.neff",
+      "bytes": 372081,
+      "sha256": "092ef24fe5e7837be3c27d98d36886eeb7744642fac2d3c843f7dc12f833329d",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/48/1d/481d7e2c466bfe7b431a93f6c391eb09.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/4a/50/4a50943914a9a644c6d167c73bb79332.neff",
+      "bytes": 54965,
+      "sha256": "940798630e60a6dade4fb37277bd5a0970b3d3ee7da6ff6a9d87a4c88ba4b0e6",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/4a/50/4a50943914a9a644c6d167c73bb79332.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/4b/d1/4bd150781bf0f2c6c0c570e3fac70422.neff",
+      "bytes": 11548,
+      "sha256": "a49e774591d7b5a63744251ddbe065a2ecf91bb91d4ac6487d816d29b3cf9cfb",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/4b/d1/4bd150781bf0f2c6c0c570e3fac70422.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/4d/e8/4de8cb22183600479cbb258745d6a4a7.neff",
+      "bytes": 54967,
+      "sha256": "ae30e6d288d504ba429f562c29f84fbd3ff73757dabf07df25fbd651070db1a3",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/4d/e8/4de8cb22183600479cbb258745d6a4a7.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/4e/bb/4ebb2359cb531554f7e036a477c141c9.neff",
+      "bytes": 32260,
+      "sha256": "e806d7aa775e84db6111c199e0dcba0a8b4de6c505559bbdf1293099bafc0e07",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/4e/bb/4ebb2359cb531554f7e036a477c141c9.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/54/90/5490a8d3615c9cf2f1c4b1c6ad4588b1.neff",
+      "bytes": 29768,
+      "sha256": "512e5d668e39158bbf7cb6449961cc30af9d80f7ca35ece1479d0186e8100b3d",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/54/90/5490a8d3615c9cf2f1c4b1c6ad4588b1.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/55/05/550567de7e7598e1267a8531969088e7.neff",
+      "bytes": 8969,
+      "sha256": "2cf5870d1bff9cbfb44deaa64663b150a6d6f95dbee73846553c35824c655020",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/55/05/550567de7e7598e1267a8531969088e7.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/55/3b/553b4e0e4b82583245b69a9ba6a26ff3.neff",
+      "bytes": 753259,
+      "sha256": "8bb57f7eee099b2fdbb07eff422742697dbd60f0a77052ae8c5514aecbe64d73",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/55/3b/553b4e0e4b82583245b69a9ba6a26ff3.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/55/a3/55a39380c7ed0e0395595bc2c5f16adf.neff",
+      "bytes": 8813,
+      "sha256": "cd874932b34eee116200c73df4ee30fc39478cbcf7f8db17157715cb99d52a0e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/55/a3/55a39380c7ed0e0395595bc2c5f16adf.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/57/6e/576e91b9ea84d3771d2740cb1a8f9c3c.neff",
+      "bytes": 504696,
+      "sha256": "979ea61882e635147f0da5bb0b41bf2c3f8bb8b6fd2dd8d9fb507949241297dc",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/57/6e/576e91b9ea84d3771d2740cb1a8f9c3c.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/57/de/57deba0f7b284cf8c7de8fbd91b8f430.neff",
+      "bytes": 323093,
+      "sha256": "bc362558dd49612935958b84e6b1fb428cb905fb82e548f0dd644ca977ee8632",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/57/de/57deba0f7b284cf8c7de8fbd91b8f430.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/58/01/58011cc06891a52a28b2306cd513684e.neff",
+      "bytes": 112019,
+      "sha256": "f4365328530e5a9e0166a4b7d1fe1c3aa87bced2b1618c6af1d7fa7c0208f00d",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/58/01/58011cc06891a52a28b2306cd513684e.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/58/2a/582a144b67026370a94bf866254c4996.neff",
+      "bytes": 73116,
+      "sha256": "e7abf20cc7368bd93ba4e792be3fe0551a5680303f79d0a55eed1996e4171f4d",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/58/2a/582a144b67026370a94bf866254c4996.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/59/e7/59e7a898b73f2b75400fe7953c113ef2.neff",
+      "bytes": 189656,
+      "sha256": "05aae50e35927f85a84f8b637c7c95a7a457fc83c3867c3347588c02cf5f4dd8",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/59/e7/59e7a898b73f2b75400fe7953c113ef2.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/5c/aa/5caa186c6ebef011bac34c1f6a151e8b.neff",
+      "bytes": 812721,
+      "sha256": "a26c2b280cf6e2b8ee45bb5ceee9bfcd0bcc5860e1a8c542daa7a8828da6aca1",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/5c/aa/5caa186c6ebef011bac34c1f6a151e8b.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/5d/13/5d1359d4147a2315cae6c76fd1153e6a.neff",
+      "bytes": 14709,
+      "sha256": "d566f62fc1832f6f1052f7383b94847ccffcaadfa4b42b453e575c1a6b064b51",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/5d/13/5d1359d4147a2315cae6c76fd1153e6a.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/5d/ab/5dabb31707cffdb7d95c57ff11a39238.neff",
+      "bytes": 111915,
+      "sha256": "d02a3ded2fd3f590a37f7c483ee103f0b7e7cc5d658a8e069241463edb2cd3d0",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/5d/ab/5dabb31707cffdb7d95c57ff11a39238.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/5e/0c/5e0c98729e0e5c330926b6f68f7f07f5.neff",
+      "bytes": 8980,
+      "sha256": "c382de2a1a143966ccf2500863edea0693eb2464012faf45ab36295ea458e7c1",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/5e/0c/5e0c98729e0e5c330926b6f68f7f07f5.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/67/27/67278c33d8eaab2addbfafb48655d43f.neff",
+      "bytes": 9587,
+      "sha256": "8328be01aff1d1f33ad0c2c2a6a1c0bb13a782c1a299ec332be60f6608659fab",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/67/27/67278c33d8eaab2addbfafb48655d43f.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/6d/62/6d6204e1e03e13eba0009febd24a4cc1.neff",
+      "bytes": 77476,
+      "sha256": "c12c4da808194af98f453ca6ecb9fd63ec245fc81224979ea24b1440d444bbe4",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/6d/62/6d6204e1e03e13eba0009febd24a4cc1.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/6e/de/6ede9f725d23464cd2537f957da9b902.neff",
+      "bytes": 480653,
+      "sha256": "621bb6d33f42af57590c7bd8ab2453bf44db3a1ed28973f0974deca145591aa0",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/6e/de/6ede9f725d23464cd2537f957da9b902.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/71/b8/71b8a6049e603cc9696254e03fc2d077.neff",
+      "bytes": 50240,
+      "sha256": "0885854fc680853d9b6ac9dab189d1e2558c7b0c49c01049ccd0699d4b308fb6",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/71/b8/71b8a6049e603cc9696254e03fc2d077.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/76/34/76347329ff69490f2be9800c195b396c.neff",
+      "bytes": 485357,
+      "sha256": "0369dabaa7f5ce5045427dade5dff64618a635cd43b9e73308264da3b51023f0",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/76/34/76347329ff69490f2be9800c195b396c.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/76/5b/765bf95421e9a08eb30c707a17780f30.neff",
+      "bytes": 707291,
+      "sha256": "1804c41a41693d8d33cfde519f9932bbd7f04d2535ac13485526fa106b8616df",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/76/5b/765bf95421e9a08eb30c707a17780f30.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/77/e7/77e728c9e8b8e5a3292a06b347699403.neff",
+      "bytes": 8902,
+      "sha256": "a9c25ca0d2aa3f7905c69f53e25c420fd86e6140dc243865ef5c8c935dd388bf",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/77/e7/77e728c9e8b8e5a3292a06b347699403.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/78/35/78358cc0b60ab3d138294da516f42d4c.neff",
+      "bytes": 13114,
+      "sha256": "ca769e3609157525b13cd26961288852bfa4109f6672f1b34ac9561956e2865d",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/78/35/78358cc0b60ab3d138294da516f42d4c.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/7d/9b/7d9b7eb911215083dc86049a97868216.neff",
+      "bytes": 27618,
+      "sha256": "599929a6405a641f5e77083f64c227c8759e96aa268cd21b45749121bc9bce3f",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/7d/9b/7d9b7eb911215083dc86049a97868216.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/86/f9/86f97d8431a9952a3398adf86ffb4544.neff",
+      "bytes": 57491,
+      "sha256": "34e59f0eda45a132e614290f58c116c4e4c34690579aa507c7e12c69e332de27",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/86/f9/86f97d8431a9952a3398adf86ffb4544.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/8a/a7/8aa7577e8eb4e025d241503cbb8b8e9d.neff",
+      "bytes": 91539,
+      "sha256": "b0fbb1211ebf1b3b37c893c8ccb33512e9d09a42a41114deda16e848942fa5ec",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/8a/a7/8aa7577e8eb4e025d241503cbb8b8e9d.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/8b/76/8b766054a27b0c76705419a016a90d4c.neff",
+      "bytes": 17482,
+      "sha256": "59a112fd56c1e7526572c160036dd9dacdabe213dca9232a77d3b6da99dfd64c",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/8b/76/8b766054a27b0c76705419a016a90d4c.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/8c/44/8c44b0b374919675ccb3184427403580.neff",
+      "bytes": 8976,
+      "sha256": "b0fa026f78557a567070580f7099fa2980dfad83090d6b6f5c28262e015b7d8c",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/8c/44/8c44b0b374919675ccb3184427403580.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/8c/7d/8c7de15642c48a2957a1711f62dd0a32.neff",
+      "bytes": 10086,
+      "sha256": "4b5467c93e039a048e81b5ea77bc74278aee0a74ec8189edabcd5ac83793208c",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/8c/7d/8c7de15642c48a2957a1711f62dd0a32.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/8d/a7/8da7f052081e825b313bae857f466253.neff",
+      "bytes": 1714354,
+      "sha256": "e9d93da3317289910aea6489dc6b149d9e3e1806d7bb874e2340fac88bcdd167",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/8d/a7/8da7f052081e825b313bae857f466253.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/8e/0e/8e0e6c85236f42c7334e11f94bcfc58c.neff",
+      "bytes": 15067,
+      "sha256": "fbfc22f0504a62b3d768bcd2783249a1c599f6b83c84c9f772b9c15b01b58e89",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/8e/0e/8e0e6c85236f42c7334e11f94bcfc58c.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/8f/41/8f41ddd1a94582a1e003d010831c792b.neff",
+      "bytes": 11554,
+      "sha256": "012bae3d07cad197631bbee0c8a9d4a7c5fbd3dd50efb6aff170a5b84d58052a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/8f/41/8f41ddd1a94582a1e003d010831c792b.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/90/dc/90dc306e338509d4d2475a01cd7afb38.neff",
+      "bytes": 8969,
+      "sha256": "3c3aa332e86820b2181fe814788697b256d31e9ebfa48dba1993fcc221deed4f",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/90/dc/90dc306e338509d4d2475a01cd7afb38.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/94/bf/94bf8b55bd4b684f31dcf1303be228e2.neff",
+      "bytes": 21883,
+      "sha256": "7244fb59fff6c5befd21b7ec88cc907baf212f1d3c3c815c46baf638405f931c",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/94/bf/94bf8b55bd4b684f31dcf1303be228e2.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/97/3a/973ae468f4e8ced0efdab39eae96fdeb.neff",
+      "bytes": 36056,
+      "sha256": "9501ba2996dd4508c81a112d19fb8ad36bdf8d448a77d2392fbd6ac7944ca007",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/97/3a/973ae468f4e8ced0efdab39eae96fdeb.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/98/54/98540abb7d48898e109b45395cadeae8.neff",
+      "bytes": 12217,
+      "sha256": "6802504d1f468924b9a0cce35a232b554431e5fa454ee904eb997c29fb000693",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/98/54/98540abb7d48898e109b45395cadeae8.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/9c/9d/9c9d0352c3c4181e8d3e6fe6b21e9bbd.neff",
+      "bytes": 46457,
+      "sha256": "d2be9c20525a0a21a044b6bd5086f393ece6d9fe07bd8e5a67c2322e12beed31",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/9c/9d/9c9d0352c3c4181e8d3e6fe6b21e9bbd.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/9f/21/9f213c1fd6cb397373411eb91d500fe8.neff",
+      "bytes": 56815,
+      "sha256": "f2e1aad8df6f4da76c068d2a1767c527c275a8f8d8b95ea4171ce355542c5707",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/9f/21/9f213c1fd6cb397373411eb91d500fe8.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/a0/e4/a0e462c7c848715c490287a6085b2d2b.neff",
+      "bytes": 551167,
+      "sha256": "a77f7e19f00d8358938a428d1d4bef3e92cdc1a08f0ad726e5314f146ab2a431",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/a0/e4/a0e462c7c848715c490287a6085b2d2b.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/a1/99/a1999b10697ecc01eeb4639a0df41af1.neff",
+      "bytes": 475619,
+      "sha256": "b72df5b4964bb14efa10a491dc3247acdb90e5853fb9c3be223c58f0718f556c",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/a1/99/a1999b10697ecc01eeb4639a0df41af1.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/a1/e0/a1e03734cacc60b5b1fdf35b6d28a749.neff",
+      "bytes": 21023,
+      "sha256": "4572b9b93b5cafd503efcc803399dcb775eaf93e6dc818468ee145bc2b35cde0",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/a1/e0/a1e03734cacc60b5b1fdf35b6d28a749.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/a7/0e/a70ed56e625fd2ac1b9024491408c62a.neff",
+      "bytes": 65438,
+      "sha256": "cbf356ae8e99cfcb013e1a8e9cd7f2a72efe029bdf74493fda509de8db585710",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/a7/0e/a70ed56e625fd2ac1b9024491408c62a.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/a9/3b/a93b77a19159c89ad17c04c4af0c76ab.neff",
+      "bytes": 24517,
+      "sha256": "3f7053a8a59480ce9cb8002982a2a89bd955d6abe6f03ba5bea1fc96d2cc5486",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/a9/3b/a93b77a19159c89ad17c04c4af0c76ab.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/aa/fd/aafddfe327f57e30c39a27e7b5c26949.neff",
+      "bytes": 47334,
+      "sha256": "aa0fcc9d734eebc589731aa2964431e9c3dc874be16bcea88f841c32a35bd24d",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/aa/fd/aafddfe327f57e30c39a27e7b5c26949.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/ab/5f/ab5f1c79b26a2858b9c6cae0dc01f29e.neff",
+      "bytes": 12728,
+      "sha256": "1f13c710a8801800e99a02827fc3667557d2ced9f8715157d1dd1d609050be24",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/ab/5f/ab5f1c79b26a2858b9c6cae0dc01f29e.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/ad/7a/ad7a1b4cb800275e6ee8d9db591d44cf.neff",
+      "bytes": 481076,
+      "sha256": "af5d51ca1b1f939955661a0f38567ec9e2ecaeeead816be6a48f868212cc0c13",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/ad/7a/ad7a1b4cb800275e6ee8d9db591d44cf.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/b5/a5/b5a5d52beaebb9910a340a9dae4dcf01.neff",
+      "bytes": 45744,
+      "sha256": "ce9da82380180f7726ceb007fffe4bf6e82537ad79f7ab613f9473da68b94d23",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/b5/a5/b5a5d52beaebb9910a340a9dae4dcf01.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/b7/7a/b77ad3aad18c527c622a865f61db3e42.neff",
+      "bytes": 9058,
+      "sha256": "44ee864829cba795c05fd5392a3ebd9bb6367f125c059ec218d3f6e4731e2a4d",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/b7/7a/b77ad3aad18c527c622a865f61db3e42.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/ba/91/ba9161d8493c947577918a6db319444a.neff",
+      "bytes": 58717,
+      "sha256": "eda70a663f013e95bc7b96190973945755c4f4a90957ea0142e3c5bf8b32c349",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/ba/91/ba9161d8493c947577918a6db319444a.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/bb/b2/bbb2759b8f763ed747bc970e1fbea85d.neff",
+      "bytes": 200734,
+      "sha256": "7a0d11c1790045574bdd5fbf8b3c1695ee2a8c2b951c7b19cbc2085b7edd1fd5",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/bb/b2/bbb2759b8f763ed747bc970e1fbea85d.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/bf/74/bf745554be7cf782347dce90d970fbe0.neff",
+      "bytes": 1344485,
+      "sha256": "fef23eb2f61c850d7786b99aefc46f794af82c701fad67a939cd77ec64d38a9b",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/bf/74/bf745554be7cf782347dce90d970fbe0.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/c4/4e/c44e68b23f5e917fd9caaf3ebb123b17.neff",
+      "bytes": 266046,
+      "sha256": "e6bc6a60bb0da76eb253ae26e470325162752259964dd85f3f1bcb373cc80edf",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/c4/4e/c44e68b23f5e917fd9caaf3ebb123b17.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/c4/b2/c4b2492bde9b2fff6405a1c8798a5919.neff",
+      "bytes": 115146,
+      "sha256": "7bc8f27606c6e17171e8e888cc995d4a4c21d7c5764c95ebd8e79d65f80a943c",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/c4/b2/c4b2492bde9b2fff6405a1c8798a5919.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/c6/dd/c6dd73c5a60a9deb382b51a78182b7e0.neff",
+      "bytes": 301281,
+      "sha256": "cf27d9b616fb811c121eafc0af5e11e1bd812ac9ed05020ddcdeb4030994cd5c",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/c6/dd/c6dd73c5a60a9deb382b51a78182b7e0.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/c7/50/c750c64b7c64a732674e754609d2fd99.neff",
+      "bytes": 9776,
+      "sha256": "587dccead9af2610090e1972371343791bceabf5786e1b263150effa7500e367",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/c7/50/c750c64b7c64a732674e754609d2fd99.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/c9/eb/c9eba964e555607df2ad1ea1163a5486.neff",
+      "bytes": 77425,
+      "sha256": "9d4347cf565f72a922a0ddf9de05e4ea75e5de6928c91b012c28755234707c1f",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/c9/eb/c9eba964e555607df2ad1ea1163a5486.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/cb/a3/cba34ba6c56e9e10cda2aaceab43266d.neff",
+      "bytes": 54218,
+      "sha256": "23d4759124e147a2d7876a3e9f4b9affe12b2f8a1a1f473cb610c692962e2956",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/cb/a3/cba34ba6c56e9e10cda2aaceab43266d.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/cc/c9/ccc91699db67e6ecb08b2d60ea1b5447.neff",
+      "bytes": 3938603,
+      "sha256": "2fb8bcf5f3b1c6ab793ded1a29a2ef34dd30c137f65ca8199ffd87e62853fa6f",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/cc/c9/ccc91699db67e6ecb08b2d60ea1b5447.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/d0/6b/d06b97af5d3e6b7889ba03260dd59edf.neff",
+      "bytes": 87824,
+      "sha256": "35e4074e98be85a4279137c281a335f1a31b2393d60eae8dad65126d7f4fdf73",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/d0/6b/d06b97af5d3e6b7889ba03260dd59edf.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/d0/c4/d0c427daf1aadeb877bc4bb58d04ce19.neff",
+      "bytes": 146927,
+      "sha256": "6728279c1556107e79e14e9dacd471f52f173d8c79e3f5927cbe393a8c323179",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/d0/c4/d0c427daf1aadeb877bc4bb58d04ce19.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/d2/4d/d24d9878eed94a253f247e8bf19bdd20.neff",
+      "bytes": 1176217,
+      "sha256": "dedf84e27be809d1f4e87af386fa1ac633b509d21069c43da379c098b649e607",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/d2/4d/d24d9878eed94a253f247e8bf19bdd20.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/d3/a3/d3a302b7d8c59808e76a70ded17a69f3.neff",
+      "bytes": 175231,
+      "sha256": "7e82b74060e4b3494c2d41e1b1150b1647bb007d48321e79e41311d49741f2c5",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/d3/a3/d3a302b7d8c59808e76a70ded17a69f3.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/d5/23/d5232180c4527ad1f091b4bb0fdfb0af.neff",
+      "bytes": 496352,
+      "sha256": "49eb751c5f9527fb4ed6861538a075f66957f7b81756b437c8c16b2532a30039",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/d5/23/d5232180c4527ad1f091b4bb0fdfb0af.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/d5/c6/d5c6f294f41e3566a0708c6b774c3f01.neff",
+      "bytes": 93800,
+      "sha256": "892602d8d81546612f39bd9dbe0d11dd7564a56132ddee6fc8812ed09607743f",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/d5/c6/d5c6f294f41e3566a0708c6b774c3f01.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/d5/c7/d5c74ccc78bd4cb3b31c85949c40e2c3.neff",
+      "bytes": 41007,
+      "sha256": "098ea32bc3815c72daed81afe4da917f1072c34b9cb82f7b3f3244f88ab98de5",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/d5/c7/d5c74ccc78bd4cb3b31c85949c40e2c3.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/d8/93/d89341df6e737629feb5977108761e6d.neff",
+      "bytes": 29989,
+      "sha256": "a17456e8f5102c2b2d7be9c882920a5a18c7e6eaceb9e8d8f6fca0c49ad747bf",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/d8/93/d89341df6e737629feb5977108761e6d.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/da/87/da87f64d8e8c0d2d7917a23088cf582b.neff",
+      "bytes": 33915,
+      "sha256": "04a85f6cd74367f5a5ff3a167916a06c21ec922127e39496f4832e58ac4592f3",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/da/87/da87f64d8e8c0d2d7917a23088cf582b.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/db/53/db533a2ddc259f20665c2526e3c6b63b.neff",
+      "bytes": 9028,
+      "sha256": "948fc0c7a2f74890ab42afe83e038465352659f29f37c6a95b1a273d3ea15107",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/db/53/db533a2ddc259f20665c2526e3c6b63b.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/e5/0e/e50ed223405025b7fb44fbfd40ecc38e.neff",
+      "bytes": 66743,
+      "sha256": "d96276f08e7fa09b116587d4705263e7b0ac47ca4d1d89b2fae45352c240960a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/e5/0e/e50ed223405025b7fb44fbfd40ecc38e.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/e7/2e/e72e7cfcae3e63e6447d7745b36187fa.neff",
+      "bytes": 1477191,
+      "sha256": "2084474371d983deeb9289aff108cb8e6f1f35c71d5d02f343b97d66c56a671d",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/e7/2e/e72e7cfcae3e63e6447d7745b36187fa.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/e9/33/e9331eb2fa5751fc3f14b634e511946c.neff",
+      "bytes": 50220,
+      "sha256": "3c8ca9e154c154c340f168029206217cb814128d2f98bc21532369fd036327f2",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/e9/33/e9331eb2fa5751fc3f14b634e511946c.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/eb/41/eb416d8b47a515ea4dad5a7fd884bffe.neff",
+      "bytes": 91709,
+      "sha256": "f4198bbc5f652a5cee617f9b304ba750eb7ce0ed3641db89d8e6381626f2a54c",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/eb/41/eb416d8b47a515ea4dad5a7fd884bffe.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/ec/ff/ecff2fd392d298745d9d66033f11317e.neff",
+      "bytes": 8940,
+      "sha256": "80a523c7fceade05899f7430b23fc95ced1971f07217cb9a7ad7c367540f56ad",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/ec/ff/ecff2fd392d298745d9d66033f11317e.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/ef/44/ef445f63eca396eb2a4c753e75ca0e58.neff",
+      "bytes": 26521,
+      "sha256": "f29ad3bdf9ac9426ba3255930ea27082d9e4a6af0ee63438ea8ed349b29c415b",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/ef/44/ef445f63eca396eb2a4c753e75ca0e58.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/f1/13/f113957d396c3eba90508bda89f4830c.neff",
+      "bytes": 36046,
+      "sha256": "ae68dc0a8e4cdf043f0dc68780168383224c6c570ff578608742737695b4efc1",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/f1/13/f113957d396c3eba90508bda89f4830c.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/f1/b3/f1b3140ba2d5a445a92e20e5f8a58088.neff",
+      "bytes": 77485,
+      "sha256": "6b48cd43bb7374035577c26354d6b8f2a6495b3f8c05bef1a39ce128310a2743",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/f1/b3/f1b3140ba2d5a445a92e20e5f8a58088.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/f2/e8/f2e8f208163824809490ec1696f10d08.neff",
+      "bytes": 166489,
+      "sha256": "4c70de6cce5dd657af728a7a95d82182f064cb3690f672cac2f97a21c103ea24",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/f2/e8/f2e8f208163824809490ec1696f10d08.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/f5/80/f58065e0c469bb6198a4da2db05a2e1e.neff",
+      "bytes": 9341,
+      "sha256": "c67b88f5149c2bbd1dce55d87d27f942254ef711e935fcd1f2c537601cfa9a3d",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/f5/80/f58065e0c469bb6198a4da2db05a2e1e.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/f8/59/f8593bcebde1f3e2cea1e2aa226bb95b.neff",
+      "bytes": 9525,
+      "sha256": "4183ec1f489b9f42366b2602cf98a9e4180b8806c23977ae61d74c0f752ed82a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/f8/59/f8593bcebde1f3e2cea1e2aa226bb95b.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/fa/13/fa13a153a531f5a63e89f85686005bab.neff",
+      "bytes": 9920,
+      "sha256": "feafe2991cc13096fd379c728fc601eb2d00432da9f2da69a5fa881114fd4ffb",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/fa/13/fa13a153a531f5a63e89f85686005bab.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/fd/7f/fd7fe406d0c2258846fae243a635da1e.neff",
+      "bytes": 13292,
+      "sha256": "d1fd916408410f7101a5cdc2a41729054898727acac596e526dd7b8358be1e0f",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/fd/7f/fd7fe406d0c2258846fae243a635da1e.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/fe/3a/fe3a9ffbe3068b043759e99287c89a10.neff",
+      "bytes": 8972,
+      "sha256": "7fe3c37ef659dcc2299f560eacf9da4a1f7aae2d012be13ba89bbd17deebaf10",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/profiles/rank63/neff-cache/fe/3a/fe3a9ffbe3068b043759e99287c89a10.neff",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/runtime-deps/tiktoken/__init__.py",
+      "bytes": 346,
+      "sha256": "3feb6a819185a05dc4112d0a826f16c92079eda97dd54b0982fb196ffce06f11",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/runtime-deps/tiktoken/__init__.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/runtime-deps/tiktoken/_educational.py",
+      "bytes": 8229,
+      "sha256": "4d414ea7c43dd568eb4ef18a842344cab86dbdaf365257a75df84fcbdcd2ed54",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/runtime-deps/tiktoken/_educational.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 3442848,
+      "sha256": "5f34748b2afcbb453d39a57ed12a53873f3ba4bfe4737f549456bcbdbcafb3fc",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/runtime-deps/tiktoken/core.py",
+      "bytes": 17601,
+      "sha256": "3c136f06b05992855dc329216dfa1fa5b6718cccd3d79f658262de8f871f45f0",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/runtime-deps/tiktoken/core.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/runtime-deps/tiktoken/load.py",
+      "bytes": 5887,
+      "sha256": "43c3cfb29dc48a74e70e0c85bb01cfd96a3de069a98de8778ccab7f72a2836cc",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/runtime-deps/tiktoken/load.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/runtime-deps/tiktoken/model.py",
+      "bytes": 4061,
+      "sha256": "779ee48b1b24b08bfa5444a77558ef9860518fc2eb485180c14095e7166dc519",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/runtime-deps/tiktoken/model.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/runtime-deps/tiktoken/py.typed",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/runtime-deps/tiktoken/py.typed",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/runtime-deps/tiktoken/registry.py",
+      "bytes": 3256,
+      "sha256": "edf92d65b27529c9bcb15c968047c8cbe6717d4bdc5eea4b50d5ca3df486c105",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/runtime-deps/tiktoken/registry.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "bytes": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "bytes": 6669,
+      "sha256": "d7f56e95481c32409b7159ed5e12b15176b82d36b680d17bd66c1350d6b59364",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "bytes": 1577,
+      "sha256": "aa52f6faae4417fa93a76040d1aa37613dc790cec8e63ebdacb478d3ef0ae4c5",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "bytes": 113,
+      "sha256": "a1480a2dc12a7f86f750de7133b0492aeecb253448c1098ffde146e52cc119a4",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "bytes": 1078,
+      "sha256": "418cb499b436128d653d79941333a5437b7be2ea9213dcc2f04d15d5d2c51d86",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "bytes": 22,
+      "sha256": "e781b931c7909ee0fb117be9ee3cc6c430daa40d623b0b21efb8e108df562a47",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/runtime-deps/tiktoken_ext/openai_public.py",
+      "bytes": 5613,
+      "sha256": "954392738e60d0fb6dca1dad80872efc47c8e2733babecbbf0a23970ed66c2cb",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/runtime-deps/tiktoken_ext/openai_public.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/status.json",
+      "bytes": 101,
+      "sha256": "8d871473a0ee76c20ddb415022cf245b022fba95eeaf2a4a77cc59ae1350944b",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/steps.log",
+      "bytes": 490,
+      "sha256": "855e56315cc6b44de40d5bc3845a00dfb8d8ab54295d28705d05c23d32c1bc53",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/train.log",
+      "bytes": 140475,
+      "sha256": "5d30755d6c87cb368dc0678e62ab97ea1e2bf517d63c711412f3bfd1cb99ae06",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/train.py",
+      "bytes": 514575,
+      "sha256": "9a31d3fec78b7c334fb5f6e3db082c3be1f71a1bc7f76c07ed9fef24be44c6ce",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/train.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/training-started.txt",
+      "bytes": 21,
+      "sha256": "cb414753d94e9dddc0fdf5a2a2ff086272a7294da48640b31aa1c9d1953e8ec1",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/report.md",
+      "bytes": 13120,
+      "sha256": "6d130691b3a55a2ea5048cc25a32b87f6c089391ef48bc3c916f225bf0db936f",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/report.md",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/campaign.sh",
+      "bytes": 547,
+      "sha256": "0dde0848fde38de075b3678dfce80481eeb4e141d9f88cdf13c929bda15aca75",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/support/campaign.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/catalog_profile.py",
+      "bytes": 4304,
+      "sha256": "3bf1ea75167c9fbcfaafcddb6bbfd4a8a3a8bbb45944f5abb9ecc53a40f91a30",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/support/catalog_profile.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/check_candidate.py",
+      "bytes": 12527,
+      "sha256": "bf17b97974ce9693b37628f7772ac2003273c93e18aa82ae75cfef93a1f5cadd",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/support/check_candidate.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/check_native.py",
+      "bytes": 4919,
+      "sha256": "96e73731be34ab8e8884e58b9f17d5912d0720b85f2040947b85c2059bc81912",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/support/check_native.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/check_probe.py",
+      "bytes": 2743,
+      "sha256": "853e0fb48a01c5d1d68af71016cbf1e639fb771fc7b3ebdab6fa404c87140939",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/support/check_probe.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/check_profile_capture.py",
+      "bytes": 4208,
+      "sha256": "1e2bc04120a1f25d549761162a37fc9febe764b1f2359b3613c905d35772fa99",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/support/check_profile_capture.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/clean_stopped_scratch.py",
+      "bytes": 4132,
+      "sha256": "d7e2f46cf02ae8d7df7b5828ca5909dea60d4adf1a0f5487d67b19079f024461",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/support/clean_stopped_scratch.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/evaluate_core.sh",
+      "bytes": 3458,
+      "sha256": "5890643680387ce6dc2602d0f7fcc4980cc31019d2801d4e42d7f3bc86be4d1a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/support/evaluate_core.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/inspect_library.sh",
+      "bytes": 1458,
+      "sha256": "4351ad9ffd949ff67110b5f14b9a6f5a4dadb1d2c4550408d6b0ea11a4338d3c",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/support/inspect_library.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/inspect_profiler.sh",
+      "bytes": 445,
+      "sha256": "24a279dbc97183c9d251a458dc324124ab3b4c6413f285e31696511514c7efcf",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/support/inspect_profiler.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/launch_campaign.py",
+      "bytes": 2072,
+      "sha256": "50b54f30b073f5bb670062fd76288c25b50df2d081ee7e9d2f5f7e85f6c6bcc4",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/support/launch_campaign.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/nrt_capture.py",
+      "bytes": 8030,
+      "sha256": "d54970f3a21259c00454bb21c944a119e7d6b39499d3cde56046695a1223a690",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/support/nrt_capture.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/profile_training.py",
+      "bytes": 10599,
+      "sha256": "0d9dba1f9d9b48fa16495fea0471896c845973c9ec6a9c5e5eb4bd5294a10680",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/support/profile_training.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/read_mlp_pattern.sh",
+      "bytes": 801,
+      "sha256": "3471bb035e36d0e56b87d95dfdc2b215114403f170f3330984be3c685a974f77",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/support/read_mlp_pattern.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/remote.py",
+      "bytes": 5346,
+      "sha256": "d7b94098a0d48742ae5c03bf84ce9fcf9aae13d64d80eed0fd1ef10ea30b3099",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/support/remote.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/render_candidate.py",
+      "bytes": 23846,
+      "sha256": "8d611c2c63485ad236f79239a02ba37f3c7d61c6db241ae6792c6d6c3db9d638",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/support/render_candidate.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/restore_cleanup_ir.py",
+      "bytes": 2817,
+      "sha256": "bd9594baa1af6eb713cda949e4184585c639a2babe2eb6c599042c003d114515",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/support/restore_cleanup_ir.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/run_control.sh",
+      "bytes": 8539,
+      "sha256": "78a36c5cfaf2e592c985a4cb59385f69625388f1a0ef7998ca0bc0fc5ec0a6bc",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/support/run_control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/trace_bringup_memory.py",
+      "bytes": 2800,
+      "sha256": "6742bfc197187d3537ba7eb33d48e05811c3a14b728de4d601ca3c9022a08a0a",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/support/trace_bringup_memory.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/verify_corpus.py",
+      "bytes": 2618,
+      "sha256": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/support/verify_corpus.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/support/wait_slot.py",
+      "bytes": 2615,
+      "sha256": "eb13fe1e09451260af37f08e0409c25361d6974179c2df2d7c468782569e7a9e",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/support/wait_slot.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/60-depth-grow/train.py",
+      "bytes": 514575,
+      "sha256": "9a31d3fec78b7c334fb5f6e3db082c3be1f71a1bc7f76c07ed9fef24be44c6ce",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs/60-depth-grow/train.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs.jsonl",
+      "bytes": 285359,
+      "sha256": "de5affd28ef6ffcc6269ee190369c2ddb41da83876b26332b4ba124057231c21",
+      "local_path": "autoresearch/runs/60-depth-grow/out/probe/probe-600-07/server-records/autoresearch/runs.jsonl",
+      "verified": true
+    }
+  ],
+  "server_copies_retained": true,
+  "ui_verification": "pending",
+  "reconciliation": "Divergent report/config/derived metrics and server ledger preserved in per-attempt server-records; local canonical records are updated from verified outputs."
+}

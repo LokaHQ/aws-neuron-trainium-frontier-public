@@ -1,0 +1,104 @@
+{
+ "run_id": "101-speed-100",
+ "created_at_utc": "2026-10-25T20:29:30Z",
+ "phase": "phase2",
+ "authorization": "the user, 2026-10-25 ~20:28Z: 'create run 101 and first start with optimizing the current code for even more speed' (run 100's source as the base); ~20:45Z: profile a 1280x22 shape; later: 'Let's do a deeper 1024 and run a 1800 s probe'. This order covers short profile probes and the 1800 s probe(s) of deeper width-1024 shapes, one device job at a time; no four-hour run, push or submission is ordered for run 101. 2026-10-26 ~00:35Z: the user ordered the stacked lane changes ('stack them, we need those improvements on the CORE') and then 'let's launch the 4h run' for the 2048x10 shape. Authorizes full-14400-01 at width 2048, depth 10; no push or submission beyond what he orders.",
+ "idea": "Run 100's source (layouts, answer weighting, learned backout, packer v2, host-path speedups) with R101_WIDTH (default 1536) and R101_DEPTH (default 19) backbone switches, used to find a shape that keeps run 100's speed with more parameters. Run 100's four-hour result (width 1024, 19 blocks, 434M dense: BPB 0.740458 / CORE 0.248342 vs run 99 0.717588 / 0.302834) was rejected.",
+ "hypothesis": "Width 1024 at 19 blocks is capacity-bound; more blocks at width 1024 keep most of the host-path speedup (run 100: 0.50 s/update) while adding parameters. Unmeasured; HBM headroom is the first unknown (1280x22 ran out of device memory on every rank in prof101-02).",
+ "parent_provenance": {
+  "selected_parent": "100-nativelay-backout-99",
+  "parent_source_sha256": "67b4275f44f7806e64f330bc4b4183b5e36dbb119a9bb0134fd20d2dc2ce401b",
+  "note": "Run 100 full-14400-01 (rejected): BPB 0.740458 / CORE 0.248342; reference for comparison stays run 99 local 0.717588 / 0.302834."
+ },
+ "source_sha256": "6df895c1800ba2c8e97ce22621232346f381019fbca814a81c7acaccb66576aa",
+ "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+ "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+ "seed": 42,
+ "world_size": 64,
+ "lnc": 2,
+ "sequence_length": 1024,
+ "device_batch_size": 16,
+ "grad_accumulation": 1,
+ "global_batch_tokens": 1048576,
+ "training_shards": "00000-06499 (all 6,500); evaluation-only shards 06500-06542 are never read (the harvest uses prepare._row_groups_for_split('train'))",
+ "changes": [
+  {
+   "switch": "R101_WIDTH / R101_DEPTH",
+   "change": "backbone shape; the four-hour run uses 2048 x 10 (889.2M dense, 16 heads)"
+  },
+  {
+   "switch": "R101_QUOTA_SCALE",
+   "change": "default 2.0: token-share quota of every re-laid lane doubled except qa_pages (loader test rank 5: lanes 2.8% -> 5.0% of tokens)"
+  },
+  {
+   "switch": "R101_MULTI_SPAN",
+   "change": "default 3: up to three non-overlapping spans of one document may each become a cloze, repeat or ctx example, each a verbatim slice with its own continuation"
+  },
+  {
+   "switch": "R101_HARVEST_SHARDS / R101_HARVEST_ROW_GROUPS",
+   "change": "defaults 6000 and 4 (run 100: 2600 and 2): the harvest scans shards 00500-06499, permitted training shards beyond the stream reach"
+  },
+  {
+   "switch": "R101_PIN_STAGING / R101_NUMA_BIND",
+   "change": "default off: 2048x10 trial prof101-04 showed no step-time change (0.80-0.82 s vs 0.80-0.81 s)"
+  }
+ ],
+ "checks": [
+  "support/check_layout100.py: ALL CHECKS PASSED (CPU)"
+ ],
+ "compliance": {
+  "trained_parameters": "as run 99 plus one fp32 scalar backout_raw (4 bytes, zero init, changed only by the backpropagated next-token loss); no new tables",
+  "stored_data": "unchanged: 1,006,678,932 non-parameter bytes in run 99 (headroom 67,062,892 below 1 GiB); the scalar is a parameter",
+  "training_text": "every training/harvest byte comes from shards 00000-06499 (stream: the first ~300 shards; harvest: row groups from the end of each rank's list of that same split). Blocks are contiguous verbatim slices of one document plus a blank-line separator and BOS; the language-tag layout re-orders lines of a native table under one fixed label 'Tongue:' (absent from the 22 CORE task files); answer weighting changes only loss weights. No answer, option, key, number or label is computed or generated.",
+  "inherited_labels": "Sequence:/Closing:/Prompt:/Response:/Phrase:/Twice:/Three times:/Four times:/Next:/Cue:/Rest: from runs 97-99 (AWS wording confirmation pending since run 97). Whole-word occurrences in the 22 CORE task files (check output): Next 291, Rest 22, Closing 14, Sequence 1, Prompt 1, Response 1; Cue and Phrase 0. Flagged for the user; unchanged here.",
+  "core_content": "No CORE text enters training. Audit over shards 0-349: blocks sharing a 13-word run with the 22 task files: yn 300/2.38M, ctx_ext 16/65.8k, ctxqa 65/342k, short 141/378k, others 0: corpus contamination, not selected for; reported, not used for selection.",
+  "constants": "weights 8/3, 12/6, quotas, harvest rate and BACKOUT_SCALE are experiment-selected hyperparameters; no fitted values from outside the run"
+ },
+ "probe_plan": {
+  "budget_seconds": 1800,
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "device_batch_size": 16,
+  "attempts": [
+   {
+    "attempt_id": "prof101-01",
+    "shape": "1536x19",
+    "purpose": "baseline profile: 786 ms/update, device busy 88%",
+    "outcome": "completed (short profile, no checkpoint)"
+   },
+   {
+    "attempt_id": "prof101-02",
+    "shape": "1280x22",
+    "purpose": "shape profile",
+    "outcome": "FAILED: device memory allocation failures (512 MiB, NRT_RESOURCE) on all ranks right after step 0; no step time; likely cause (Codex review, verified in train.py:5925): the QKV kernel asserts 3*C % 512 == 0 and 3*1280 = 3840 is not a multiple of 512 (widths must be multiples of 512: 1024, 1536, 2048)"
+   },
+   {
+    "attempt_id": "probe-1800-01",
+    "shape": "1024x26",
+    "outcome": "completed: 2,214 updates, BPB 0.831786, CORE 0.1846"
+   },
+   {
+    "attempt_id": "probe-1800-02",
+    "shape": "2048x10",
+    "outcome": "completed: 1,806 updates, BPB 0.836176, CORE 0.1921"
+   },
+   {
+    "attempt_id": "probe-1800-03",
+    "shape": "1536x19",
+    "outcome": "completed: 1,828 updates, BPB 0.826006, CORE 0.1946"
+   }
+  ]
+ },
+ "full_run": {
+  "attempt_id": "full-14400-01",
+  "launch": "support/run_control.sh 14400 01 2048 10 on the user’s order 2026-10-26 (about 00:35Z)",
+  "criterion": "vs run 99 local (0.717588 / 0.302834): composite 0.984*BPB - 1.448*CORE lower than run 99's by any margin counts as an improvement; report BPB and CORE separately with per-task paired comparison to run 99",
+  "risks": "first four-hour run of width 2048 / 16 heads; stacked loader work (harvest 4 row groups per batch, 2x share) untested under 64 ranks (loader test: 8 spikes > 0.5 s in 2,500 updates against 1); HBM tight at startup (265 recoverable allocation failures at 2048x10); official runner tmpfs capacity unknown (run 97 SIGBUS at ~880 GB; this run's host tables match run 99's)"
+ },
+ "attempts": [],
+ "latest_launch_utc": "2026-11-03T18:00:00Z",
+ "compliance_notes": "Oct 21 rule 2: all text from shards 00000-06499, only fixed labels and separators added, nothing computed or hard-coded; harvest, multi-span and share changes use the same extractors as run 100. Rule 3: nothing selects or targets CORE text; the 13-word overlap audit of run 100 (yn 300 of 2.38M blocks, ctx_ext 16 of 65.8k, ctxqa 65 of 342k, short 141 of 378k) is incidental corpus overlap and the doubling is not CORE-informed. Inherited labels (Next/Rest/Closing/Sequence/Prompt/Response) remain unconfirmed by AWS. Stored data: no count tables saved; host tables as run 99 (int8, fp8 checkpoint tables).",
+ "submission_authorization": "the user, October 26, 2026: submit the same 2048x10 four-hour model being launched on the server. Submitted as sub-0d22fd76; no additional local launch."
+}

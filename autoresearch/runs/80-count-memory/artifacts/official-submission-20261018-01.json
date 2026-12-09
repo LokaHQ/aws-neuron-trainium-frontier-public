@@ -1,0 +1,63 @@
+{
+  "run_id": "80-count-memory",
+  "attempt_id": "official-20261018-01",
+  "submission_id": "sub-eaed3336",
+  "status": "QUEUED",
+  "observed_at_utc": "2026-10-18T20:05:13.908+00:00",
+  "submitted_at_portal": "10/18/26, 10:04 PM",
+  "portal_display_timezone": "Europe/local time",
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "provenance": "Authenticated in-app browser upload confirmation, My Submissions and detail card",
+  "authorization": "the user explicitly requested submitting run80 in this chat on October18,2026.",
+  "workspace_head": "7c66b963cf3a86ff240b650f1ac916356531bbbe",
+  "source_commit_note": "Run80 was already prepared and uncommitted at submission. Exact source/upload/package hashes identify the submitted candidate.",
+  "canonical_source_sha256": "25b8b7c4dbfd516530a80c54ad9a5c5fd1c653abe99de7dd79815a3c0def54b1",
+  "source_sha256": "64a7c831c4f5f5cf95be95bdee1c90ad1febbf46213f9adb46059ca316134806",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "package_receipt": "autoresearch/runs/80-count-memory/artifacts/queue-package-20261018-01.json",
+  "archive": {
+    "path": "autoresearch/runs/80-count-memory/artifacts/submission-20261018-01.zip",
+    "bytes": 103748,
+    "sha256": "103ba9dff2226610210c5a74d6eab77d67faec0b7ff4e2dabc1798c1c68d8302"
+  },
+  "evidence": {},
+  "status_history": [
+    {
+      "status": "REVIEWING",
+      "scope": "My Submissions after upload acknowledgement"
+    },
+    {
+      "status": "QUEUED",
+      "observed_at_utc": "2026-10-18T20:05:13.908+00:00"
+    }
+  ],
+  "raw_confirmation": "Submitted sub-eaed3336 — pipeline triggered. View status in My Submissions.",
+  "raw_detail_text": "SUBMISSION DETAIL\nSUBMISSION ID\nsub-eaed3336\nFILE\ntrain.py\nSTATUS\nQUEUED\nVAL_BPB\n—\nSUBMITTED\n10/18/26, 10:04 PM",
+  "validation": {
+    "exact_canonical_upload_zip_hashes": "PASS",
+    "project": "make autoresearch-check (includes make lint/check, workspace validation and CPU baseline probe): PASS",
+    "cpu_checks_rerun": [
+      "Packaged BF16 training loss/all-gradient parity, frozen FP32 logits/linear activations, causality, batch independence, state invariance and worker contract",
+      "Source renderer equality; count hash/update/lookup-before-insert properties",
+      "Populated-count scoring and tiny checkpoint/parameter-size round trip",
+      "Four-rank gloo exchange versus exact single-process reference"
+    ],
+    "native_run80_device_timing": "unmeasured",
+    "full_run80_core_timing": "unmeasured"
+  },
+  "eligibility_caveat": "This candidate persists 206158430208 bytes of exact context-to-next-token count statistics as int32 parameters. The October17 user-supplied relay of an AWS DM classifies such counts as stored data under the1GiB allowance even if registered as parameters. This is secondhand organizer clarification, not independently verified. The conflict was explicitly reported before this user-authorized submission. Static checker success does not establish organizer eligibility.",
+  "ledger_metadata_correction": {
+    "removed_stale_fields": {
+      "hostmem_case_heads": "0,1,2,3,4,5,6,7",
+      "memory_key_policy": "Exact ASCII byte case only; whitespace/boundaries/non-ASCII/special IDs preserved",
+      "memory_key_count": 27005,
+      "memory_key_buffer_bytes": 131072
+    },
+    "reason": "Inherited ASCII-case settings contradicted exact source equality to run75 plus count edits; run80 source has no case-key map. Source bytes unchanged."
+  },
+  "val_bpb": null,
+  "core": null,
+  "limitations": "No new Trainium/device run, full-size checkpoint or official scores. No retry or additional submission. Original preparation receipts and upload bytes preserved."
+}

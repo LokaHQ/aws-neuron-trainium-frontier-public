@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "config": "maxcore02",
+  "checked_at_utc": "2026-10-29T09:23:57+00:00",
+  "canonical_sha256": "f0bf1ecf79929e4c43e18170a9d4afb06a0f2f943d1d9b88f75fbe5ee7406205",
+  "package_sha256": "812e468d66900ed718801d09dd0f2eab846ec0fd59e8c913bb8c5aeb48e4b320",
+  "checks": {
+    "parity": {
+      "passed": true,
+      "batches": 60,
+      "package_env": "contradicting values of every frozen switch, R119_MASK and six more R119_* switches"
+    },
+    "constants": {
+      "passed": true,
+      "values": {
+        "SELECT_MASK": "''",
+        "SELECT_BRACKET_ALL": "True",
+        "BRACKET_LABELS": "('Input:', 'Output:')",
+        "TASKMIX": "True",
+        "TASKMIX_KINDS": "frozenset({'mc', 'qa2', 'yesno', 'extqa', 'arith', 'shortqa'})",
+        "YESNO_LOWER": "True",
+        "MC_NO_NEGATED": "True",
+        "TASKMIX_DROPPED_BYTE": "128",
+        "RELAID_EXTRA": "16",
+        "RELAID_EXTRA_PROC": "True",
+        "CLEAN": "True",
+        "BRACKET_FULL": "True",
+        "BVALID": "True",
+        "YESNO_NATURAL": "True",
+        "YESNO_NOECHO": "True",
+        "MC_FORMS": "True",
+        "MC_ROTATE": "True",
+        "QA_LABELLED": "True",
+        "EXTQA_EXACT": "True",
+        "MIXED": "{'qa2short': 0.75, 'yesno': 0.25}",
+        "LANE_CAPS": "{'mixedqa': 0.035, 'arith': 0.002, 'qa2long': 0.0}",
+        "INTACT": "False",
+        "SESSIONS": "False",
+        "COPY_EXTRA": "False",
+        "IO_LABELS": "False",
+        "LEXSEL": "False"
+      }
+    },
+    "diff": {
+      "passed": true,
+      "changed_lines": 65,
+      "redirected_reads": 32
+    },
+    "loader_speed": {
+      "passed": true,
+      "seconds_per_16x1024_batch": 0.2949,
+      "note": "one rank's loader; training step ~0.77 s"
+    }
+  },
+  "device_evidence": "none: CPU checks only"
+}

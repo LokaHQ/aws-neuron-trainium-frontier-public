@@ -1,0 +1,93 @@
+{
+  "evaluation_attempt_id": "eval-repair-01",
+  "run_id": "13-narrow-qk",
+  "training_attempt_id": "probe-1800-01",
+  "created_at_utc": "2026-10-11T05:13:01.188268+00:00",
+  "state": "complete-both-scorers-checksum-ui-verified",
+  "tier_seconds": 600,
+  "tier_scope": "Evaluation implementation only; no training or optimizer updates. Both trusted scorers and correctness/compilation costs counted within600s inference assessment; export/UI additional reserved wall before cutoff. No600s training slot populated.",
+  "original_training_source_sha256": "bc3a79f0cf2029054ebec3828f8bf2965e8f4bbcced16772568bc135c74c9b10",
+  "original_inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "evaluation_source_sha256": "1cd482a66d20a1b952f9417906cd1e4b106fb52b63dfc5b50b7be8e46e8faff7",
+  "evaluation_inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "change": "Gate the training-only narrowQK NKI path on use_nki_merge. Fresh evaluation models leave this false and use the existing eager96-RMS/48-RoPE/zero-pad/causalSDPA/fixedXSA/BF16projection path. Training models set it true, so executed training path is unchanged. Disallow direct training from this snapshot.",
+  "failure": "Original BPB assertion at05:07:58UTC before a score; CORE not started. Preserve original status/log/source/checkpoint and65-file receipt.",
+  "evidence_required": [
+    "AST-exact unchanged training-model code except branch guard and direct-main refusal",
+    "CPU original/repaired logits and gradients bit-exact; explicit false-flag Neuron dispatch regression",
+    "Original full checkpoint strict-load/finite/official causal-batch-stateless checks",
+    "Trusted BPB2Mtokens and all22CORE/full91037, no evaluator changes",
+    "Original and repaired source/checkpoint hashes and raw paths, both transfer receipts"
+  ],
+  "parity_bounds": {
+    "CPU_logits_and_shared_gradients": "exact",
+    "branch_dispatch": "exact existing eager chain",
+    "causality_batch_state": "official trusted checks, unchanged",
+    "device_reference": "Generic eager BF16 attention math is the pre-existing CPU-evaluated architecture; no claim of bit-exact training FP8-path logits. Trusted CORE correctness checks remain mandatory."
+  },
+  "protocol": "Preserve historical CORE adapter compatibility identity, but record actual nested evaluation source paths/hashes and checkpoint lineage explicitly. Never claim this source trained the checkpoint.",
+  "checkpoint": "out/probe/probe-1800-01/final.pt",
+  "checkpoint_sha256": "59a5415d6b73c95bf3bd09bcb8ee5761faaa6870630bdc8933529956565071bd",
+  "source_files": {
+    "train.py": "1cd482a66d20a1b952f9417906cd1e4b106fb52b63dfc5b50b7be8e46e8faff7",
+    "inference.py": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+  },
+  "execution_support_sha256": {
+    "evaluate_core.sh": "8513ee784580bcebd1f588208a54d708f9472445271010ff8749d3f823c3f867",
+    "score.sh": "765adcc60e8683c7f247b9b017e56c46877e8da0ddecc9bc0263ff503e847ed0",
+    "run_evaluation.sh": "46eef0b4fb4671f11865648ac495000180d202e5bfa6adab29b75b14b1567897",
+    "check_repair.py": "df7079b577ef31189eabdd69903a391ee2e6c367a2098deeb84efd6490e7337c"
+  },
+  "launched_at_utc": "2026-10-11T05:22:00Z",
+  "launch_ssm_command_id": "69d8cb24-e3a7-4147-acb4-e5d8209cf780",
+  "tmux_session": "frontier-15-eval-repair-01",
+  "driver_log": "/home/ubuntu/frontier-15-eval-repair-01-driver.log",
+  "source_and_driver_frozen": true,
+  "finished_at_utc": "2026-10-11T05:28:25.232651+00:00",
+  "assessment_wall_seconds": 384.59,
+  "actual_provenance": {
+    "bundle_url": "https://karpathy-public.s3.us-west-2.amazonaws.com/eval_bundle.zip",
+    "bundle_sha256": "90a7c19e28ee7a52b4f6e1f87658deb9fde7f63deba2379045bdb1fe9ea5d200",
+    "repository_bundle_pin": {
+      "schema_version": 1,
+      "url": "https://karpathy-public.s3.us-west-2.amazonaws.com/eval_bundle.zip",
+      "sha256": "90a7c19e28ee7a52b4f6e1f87658deb9fde7f63deba2379045bdb1fe9ea5d200",
+      "archive_bytes": 26060410,
+      "task_count": 22,
+      "nanochat_commit": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "source_reference": "https://github.com/karpathy/nanochat/blob/92d63d4e8bb4df75c3b71618f31ddde2378b2bcd/scripts/base_eval.py#L39",
+      "organizer_clarification": "Official-channel clarification supplied in the conversation on 2026-10-10 identifies the standard nanochat CORE bundle.",
+      "checksum_origin": "Computed locally from the HTTPS-downloaded upstream archive; independently published competition SHA256 remains unavailable.",
+      "organizer_published_sha256": null,
+      "verified_at_utc": "2026-10-10T12:30:09.412000+00:00"
+    },
+    "world_size": 64,
+    "lnc": 2,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "total_wall_limit_seconds": 7500,
+    "evaluation_attempt_id": "eval-repair-01",
+    "training_attempt_id": "probe-1800-01",
+    "checkpoint_lineage": "59a5415d6b73c95bf3bd09bcb8ee5761faaa6870630bdc8933529956565071bd",
+    "evaluation_model_sources": {
+      "autoresearch/runs/13-narrow-qk/support/eval-repair-01/train.py": "1cd482a66d20a1b952f9417906cd1e4b106fb52b63dfc5b50b7be8e46e8faff7"
+    },
+    "sources": {
+      "core_eval/score.py": "ef1cd0f757af14e084f3e22bffaa37346ed507fda73bfcf0960d4dc89923841d",
+      "core_eval/evaluator.py": "7c86e2c9c399c9d3a930c6b809fff7ae2a9735b44d85624e4b11a4e07d71c105",
+      "autoresearch/runs/13-narrow-qk/support/eval-repair-01/inference.py": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T05:33:18.718705+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "Allthree budgets:1800s BPB0.8443/CORE0.1751;600/14400 unmeasured",
+      "Parent06 deltas+0.0031BPB/-0.0077CORE,6441updates/6753878016tokens/280ms/-6.8%aggregate throughput",
+      "Rendered original failed evaluation and separately pinned repair/lineage/evidence/report inspected",
+      "Training figure scrolled into view, loaded1458px; loss and sampledstep units inspected"
+    ]
+  },
+  "local_handoff": "complete: original65files plus evaluation80files checksum verified and localUI inspected"
+}

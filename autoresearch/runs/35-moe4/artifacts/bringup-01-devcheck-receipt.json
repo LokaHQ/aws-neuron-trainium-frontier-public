@@ -1,0 +1,305 @@
+{
+  "started_at_utc": "2026-10-12T23:47:44.692786+00:00",
+  "mode": "device",
+  "device": "neuron",
+  "torch": "2.11.0+cpu",
+  "visible_cores": "0",
+  "lnc": "2",
+  "train_sha256": "c9562164a50e4312131d2cd47f69260bc447cbe0accadb87d30d79a9bfd77d57",
+  "script_sha256": "6e4202618fe7182e1813982b3152e4577390e65fff2850da81f29b48537dcedd",
+  "tolerances": {
+    "emulation": {
+      "relative_l2": 0.01,
+      "scaled_max": 0.05
+    },
+    "unquantized": {
+      "relative_l2": 0.1,
+      "scaled_max": 0.15
+    }
+  },
+  "scope": "Unscored single-core check; no training, optimizer step, checkpoint or scorer",
+  "items": {
+    "route": {
+      "passed": true,
+      "capacity_rows": 5120,
+      "cases": {
+        "balanced": {
+          "seconds": 9.97,
+          "expert_loads": [
+            4236,
+            4056,
+            3925,
+            4167
+          ],
+          "drop_fraction": 0.0,
+          "drop_fraction_reference": 0.0,
+          "slot_errors": 0.0,
+          "one_hot_valid": true,
+          "maps_bit_exact": true,
+          "batches_bit_exact": true,
+          "router_logit_max_abs_diff": 0.004758358001708984,
+          "lse_max_abs_diff": 0.003137946128845215,
+          "gate_max_abs_diff": 0.0011587440967559814,
+          "routing_disagreements_vs_cpu_fp32": 15,
+          "passed": true
+        },
+        "skewed": {
+          "seconds": 0.01,
+          "expert_loads": [
+            7294,
+            4882,
+            2303,
+            1905
+          ],
+          "drop_fraction": 0.1326904296875,
+          "drop_fraction_reference": 0.1326904296875,
+          "slot_errors": 0.0,
+          "one_hot_valid": true,
+          "maps_bit_exact": true,
+          "batches_bit_exact": true,
+          "router_logit_max_abs_diff": 0.004756450653076172,
+          "lse_max_abs_diff": 0.0024514198303222656,
+          "gate_max_abs_diff": 0.0011807680130004883,
+          "routing_disagreements_vs_cpu_fp32": 12,
+          "passed": true
+        },
+        "tied": {
+          "seconds": 0.01,
+          "expert_loads": [
+            5521,
+            5360,
+            0,
+            5503
+          ],
+          "drop_fraction": 0.0625,
+          "drop_fraction_reference": 0.0625,
+          "slot_errors": 0.0,
+          "one_hot_valid": true,
+          "maps_bit_exact": true,
+          "batches_bit_exact": true,
+          "router_logit_max_abs_diff": 0.00462457537651062,
+          "lse_max_abs_diff": 0.0030928850173950195,
+          "gate_max_abs_diff": 0.0013389289379119873,
+          "routing_disagreements_vs_cpu_fp32": 15,
+          "device_columns_tied": true,
+          "passed": true
+        }
+      },
+      "router_logit_max_abs_diff": 0.004758358001708984,
+      "router_gemm_precision": "reduced (bf16-like)",
+      "wall_seconds": 10.34
+    },
+    "kernels": {
+      "rows": 5120,
+      "zero_rows": 1024,
+      "seconds": 7.49,
+      "errors_vs_emulation": {
+        "y": {
+          "relative_l2": 0.040079342792119756,
+          "scaled_max": 0.04375,
+          "finite": true
+        },
+        "dx": {
+          "relative_l2": 0.042842148327191576,
+          "scaled_max": 0.045,
+          "finite": true
+        },
+        "dw1": {
+          "relative_l2": 0.023766091534763945,
+          "scaled_max": 0.026748923251503392,
+          "finite": true
+        },
+        "dw2": {
+          "relative_l2": 0.018977027449137745,
+          "scaled_max": 0.026426328834912454,
+          "finite": true
+        }
+      },
+      "errors_vs_unquantized": {
+        "y": {
+          "relative_l2": 0.05693669235976546,
+          "scaled_max": 0.05343780018104713,
+          "finite": true
+        },
+        "dx": {
+          "relative_l2": 0.06458549499187832,
+          "scaled_max": 0.061707396362749085,
+          "finite": true
+        },
+        "dw1": {
+          "relative_l2": 0.05279248747134118,
+          "scaled_max": 0.05680490417440143,
+          "finite": true
+        },
+        "dw2": {
+          "relative_l2": 0.04340947262918017,
+          "scaled_max": 0.0394413158597931,
+          "finite": true
+        }
+      },
+      "zero_rows_exact": true,
+      "within_emulation_bound": false,
+      "within_fp8_bound": true,
+      "rows_bitwise_equal_to_dense_shape": true,
+      "dense_parity_max_abs_diff": 0.0,
+      "passed": false,
+      "wall_seconds": 24.98
+    },
+    "layer": {
+      "tokens": 16384,
+      "capacity_rows": 5120,
+      "expert_loads": [
+        5266,
+        4959,
+        5228,
+        931
+      ],
+      "dropped_tokens": 254,
+      "seconds_first_run": 5.88,
+      "drop_fraction": 0.0155029296875,
+      "slot_errors": 0.0,
+      "errors_vs_emulation": {
+        "moe_delta": {
+          "relative_l2": 0.03073005648255938,
+          "scaled_max": 0.041237113402061855,
+          "finite": true
+        },
+        "grad_h": {
+          "relative_l2": 0.41630751285211215,
+          "scaled_max": 0.5167151162790697,
+          "finite": true
+        },
+        "grad_router": {
+          "relative_l2": 0.029549825851182022,
+          "scaled_max": 0.0308578363556388,
+          "finite": true
+        },
+        "grad_w1_0": {
+          "relative_l2": 0.47208132168383893,
+          "scaled_max": 0.4647471110026042,
+          "finite": true
+        },
+        "grad_w2_0": {
+          "relative_l2": 0.46913642507636777,
+          "scaled_max": 0.5638173243382594,
+          "finite": true
+        },
+        "grad_w1_1": {
+          "relative_l2": 0.47078897923469526,
+          "scaled_max": 0.4310087180999388,
+          "finite": true
+        },
+        "grad_w2_1": {
+          "relative_l2": 0.46710473993169777,
+          "scaled_max": 0.5756717540599682,
+          "finite": true
+        },
+        "grad_w1_2": {
+          "relative_l2": 0.47152049463306683,
+          "scaled_max": 0.49104349613189696,
+          "finite": true
+        },
+        "grad_w2_2": {
+          "relative_l2": 0.46808827056387403,
+          "scaled_max": 0.6395137430094987,
+          "finite": true
+        },
+        "grad_w1_3": {
+          "relative_l2": 0.4758021771653266,
+          "scaled_max": 0.5503563023012552,
+          "finite": true
+        },
+        "grad_w2_3": {
+          "relative_l2": 0.4774980890619365,
+          "scaled_max": 0.6929934819539388,
+          "finite": true
+        }
+      },
+      "errors_vs_fp32_standin": {
+        "moe_delta": {
+          "relative_l2": 0.05737328578580662,
+          "scaled_max": 0.06279996184086455,
+          "finite": true
+        },
+        "grad_h": {
+          "relative_l2": 0.4188710208080558,
+          "scaled_max": 0.5094023000535063,
+          "finite": true
+        },
+        "grad_router": {
+          "relative_l2": 0.05892672059090177,
+          "scaled_max": 0.05435306361930098,
+          "finite": true
+        },
+        "grad_w1_0": {
+          "relative_l2": 0.474032493253663,
+          "scaled_max": 0.45628757109734663,
+          "finite": true
+        },
+        "grad_w2_0": {
+          "relative_l2": 0.47065274876559116,
+          "scaled_max": 0.5644344942282649,
+          "finite": true
+        },
+        "grad_w1_1": {
+          "relative_l2": 0.47273703966221636,
+          "scaled_max": 0.42728539809988675,
+          "finite": true
+        },
+        "grad_w2_1": {
+          "relative_l2": 0.46847044458764564,
+          "scaled_max": 0.575300924384637,
+          "finite": true
+        },
+        "grad_w1_2": {
+          "relative_l2": 0.4733108016979901,
+          "scaled_max": 0.4735237455248292,
+          "finite": true
+        },
+        "grad_w2_2": {
+          "relative_l2": 0.4694572054006273,
+          "scaled_max": 0.6321623259627751,
+          "finite": true
+        },
+        "grad_w1_3": {
+          "relative_l2": 0.4779412906482639,
+          "scaled_max": 0.560567273034947,
+          "finite": true
+        },
+        "grad_w2_3": {
+          "relative_l2": 0.4789678353865619,
+          "scaled_max": 0.6989053687862697,
+          "finite": true
+        }
+      },
+      "within_emulation_bound": false,
+      "within_fp8_bound": false,
+      "residual_grad_equals_loss_weights": true,
+      "dropped_tokens_keep_residual": true,
+      "deterministic_bitwise": true,
+      "routing_disagreements_vs_cpu_fp32": 8,
+      "passed": false,
+      "wall_seconds": 8.89
+    },
+    "prep": {
+      "passed": false,
+      "blocks": 16,
+      "expert_pairs": 64,
+      "cache_entries": 96,
+      "entries_checked": 96,
+      "mismatched": [],
+      "mismatch_count": 0,
+      "entries_bitwise_equal_cpu_prep": 16,
+      "expert_entries_bitwise_equal_device_eager_prep": 0,
+      "value_max_rel_diff": 0.0,
+      "scale_max_rel_diff": 0.0029748419765383005,
+      "rule": "each entry's nearest expert is its own, within one bf16 rounding; scales within 1e-5",
+      "first_refresh_seconds_incl_compile": 29.1,
+      "second_refresh_seconds": 0.016,
+      "wall_seconds": 32.11
+    }
+  },
+  "train_matches_plan": true,
+  "passed": false,
+  "finished_at_utc": "2026-10-12T23:49:01.021150+00:00"
+}

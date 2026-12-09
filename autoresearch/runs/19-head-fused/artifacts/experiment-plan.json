@@ -1,0 +1,157 @@
+{
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "grad_accumulation": 1,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": 55000,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "Planning extrapolation from measured01 batch16; not a full result"
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "run_id": "19-head-fused",
+  "created_at_utc": "2026-10-11T20:19:14.679931+00:00",
+  "phase": "complete",
+  "source_sha256": "9e2c88c6af58aad813e4c65fb9c690f55be8597343876e51e67395f85e793bb3",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "parent_source_sha256": "22d7637c0a53c6e03a743157dbd26e16e5ecd788fe256d0817303cb27a24264d",
+  "control": {
+    "run_id": "18-async-loader",
+    "attempt_id": "probe-600-01",
+    "budget_seconds": 600
+  },
+  "budget_seconds": 600,
+  "idea": "User-directed LM head work. Profiles show the head at ~45 ms/step: compiled head GEMM 10.9 ms (~65% of bf16 peak), CE forward 3.9 ms re-reading 1 GiB of logits, CE backward 10.4 ms, head backward 19.6 ms.",
+  "mechanism": "One NKI kernel computes logits = rms_norm(x) @ W^T on TensorE (x^T blocks of 2048 tokens and W^T blocks of 2048 vocab in SBUF). From PSUM, VectorE stores bf16 logits and ScalarE computes tanh then exp(cap*t - cap) with row-sum accumulation (grouped per 2048 columns). The target term is a compiled gather. Backward runs the production softcap_ce_bwd math with hardware-DGE bulk transfers at 2048-column chunks, then one compiled dgrad/wgrad/RMSNorm-backward graph. Scoring stays eager.",
+  "hypothesis": "Standalone kernel profiles predict about -9.8 ms/step (head forward 14.8 -> 7.2 ms, CE backward 10.4 -> 8.2 ms): at least 3% more updates with numerics unchanged at bf16 rounding.",
+  "primary_criterion": "At least 2% more optimizer updates than the parent probe-600-01 at 600s, BPB within 0.002 of the parent, CORE not below the parent minus 0.005.",
+  "secondary_criterion": "CORE not below 06-norm-restore probe-600-01 CORE minus 0.005 (single-seed 600s allowance, fixed before either result was read).",
+  "falsifier": "Simulator/device mismatch, compile/runtime failure, fewer than 2% more updates, or quality outside the allowances.",
+  "local_checks": "support/simulate_head.py (nki.simulate trn2, 4096x4096: logits within bf16 half-ulp, lse 6e-7); support/check_head_bwd.py (CPU autograd: dx 5.8e-3, dw 6.3e-4 rel, loss 1e-6); support/simulate_ce_bwd.py (nki.simulate 1024x8192: matches old kernel 3.8e-6 rel, reference 1.9e-3 rel = bf16 output rounding); re-run on the 17-based source: check_head_bwd.py and check_packed.py passed; support/compile_check.py (production compile path, CPU): head_ce_fwd and softcap_ce_bwd2 pass at N=16384, V=32768",
+  "profile": "Separate unscored 40-update capture: rank 0 device+runtime with NEFFs, all ranks loader timing",
+  "parent_selection": "Stacked on 18-async-loader by explicit user decision (2026-10-11 ~20:40 UTC): 18 measured +0.4% updates (below its predeclared 2%), BPB +0.0006 and CORE +0.0028 vs 17; the user chose to count the gain.",
+  "numerical_changes": [
+    "Head forward GEMM and lse by NKI (fp32 PSUM, tanh-form softcap) instead of the compiled graph + tanh CE kernel; CE backward bitwise identical"
+  ],
+  "prelaunch_revisions": [
+    {
+      "at_utc": "2026-10-11T20:52Z",
+      "attempt_abandoned": "profile-01 capture of the first source (no scored attempt started)",
+      "failure": "Hardware tracer rejected VectorE tensor_scalar op1=divide (nki.simulate accepted it).",
+      "fix": "Both kernels use r = (exp(2z/cap)+1)^-1 via tensor_scalar add+power(-1); fwd lse uses exp(-2cap*r); bwd uses 1-t^2 = 4r(1-r).",
+      "new_gate": "support/compile_check.py compiles kernels via TorchNeuronNKIKernelV3.dump_config (torch_neuronx path, trn2, LNC2) on CPU at training shapes; calibrated on production softcap_ce_bwd."
+    },
+    {
+      "at_utc": "2026-10-11T21:02Z",
+      "attempt_abandoned": "profile-02 capture (scored probe-600-02 stopped at compile)",
+      "failure": "neuronx-cc narwhal backend NCC_IBTN006: tensor_scalar op1=power is not a valid hardware op (BIR stage accepted it).",
+      "fix": "r = 1/(1+exp(2z/cap)) via tensor_scalar add then nisa.reciprocal (VectorE).",
+      "new_gate": "support/compile_check.py with CHECK_NEFF=1 runs the full neuronx-cc backend (BIR->NEFF) on CPU; reproduces both earlier failures; both kernels pass at training shapes."
+    },
+    {
+      "at_utc": "2026-10-11T21:35Z",
+      "attempt_abandoned": "probe-600-03 stopped before step 0 after profile-03",
+      "measurement": "profile-03 and standalone kernel profiles: VectorE-bound kernels (head_ce_fwd 16.8 ms, softcap_ce_bwd2 17.8 ms) slower than parent (14.8 and 10.4 ms).",
+      "fix": "Forward epilogue moved to ScalarE (tanh then exp+row-sum, grouped per 2048 columns) with VectorE only copying PSUM to bf16 logits: 7.19 ms standalone (TensorE-bound). Backward is the production softcap_ce_bwd with hardware-DGE bulk DMAs at 2048-column chunks: 8.17 ms, bitwise identical on device.",
+      "checks": "support/kernel_profile.sh (CPU NEFF compile + neuron-explorer capture on one LNC2 core), support/device_check.py (on-device numerics vs CPU reference)"
+    }
+  ],
+  "attempts": [
+    {
+      "attempt_id": "probe-600-01",
+      "stage": "probe",
+      "budget_seconds": 600,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "device_batch_size": 16,
+      "global_batch_tokens": 1048576,
+      "cooldown_start_seconds": 300,
+      "cooldown_end_seconds": 600,
+      "training_hang_limit_seconds": 4200,
+      "phase": "stopped",
+      "launch_method": "tmux on the server via SSM send-command",
+      "note": "profile-01 failed: hardware tracer rejected tensor_scalar divide"
+    },
+    {
+      "attempt_id": "probe-600-02",
+      "stage": "probe",
+      "budget_seconds": 600,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "device_batch_size": 16,
+      "global_batch_tokens": 1048576,
+      "cooldown_start_seconds": 300,
+      "cooldown_end_seconds": 600,
+      "training_hang_limit_seconds": 4200,
+      "phase": "stopped",
+      "launch_method": "tmux on the server via SSM send-command",
+      "note": "profile-02 failed: neuronx-cc backend rejected tensor_scalar power (NCC_IBTN006)"
+    },
+    {
+      "attempt_id": "probe-600-03",
+      "stage": "probe",
+      "budget_seconds": 600,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "device_batch_size": 16,
+      "global_batch_tokens": 1048576,
+      "cooldown_start_seconds": 300,
+      "cooldown_end_seconds": 600,
+      "training_hang_limit_seconds": 4200,
+      "phase": "stopped",
+      "launch_method": "tmux on the server via SSM send-command",
+      "note": "stopped before step 0: profile-03 showed head kernels slower than the parent"
+    },
+    {
+      "attempt_id": "probe-600-04",
+      "stage": "probe",
+      "budget_seconds": 600,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "device_batch_size": 16,
+      "global_batch_tokens": 1048576,
+      "cooldown_start_seconds": 300,
+      "cooldown_end_seconds": 600,
+      "training_hang_limit_seconds": 4200,
+      "phase": "complete",
+      "launch_method": "tmux on the server via SSM send-command",
+      "note": "scored attempt"
+    }
+  ]
+}

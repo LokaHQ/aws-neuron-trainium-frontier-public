@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-15T14:24:39.359Z",
+  "ExecutionElapsedTime": "PT0.076S",
+  "ExecutionEndDateTime": "2026-10-15T14:24:39.359Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "UTC 2026-10-15T14:24:39.393594+00:00\nactive 65 [{\"pid\": \"3649785\", \"argv\": [\"/home/ubuntu/workspace/native_venv/bin/python3\", \"/home/ubuntu/workspace/native_venv/bin/torchrun\", \"--standalone\", \"--nproc_per_node=64\", \"autoresearch/runs/60-depth-grow/out/probe/probe-600-03/executed-memory-wrapper.py\", \"autoresearch/runs/60-depth-grow/train.py\", \"--\", \"--device-type\"]}]\ncompile-low-steps.log 0\n\nmemory \n",
+  "StandardErrorContent": ""
+}

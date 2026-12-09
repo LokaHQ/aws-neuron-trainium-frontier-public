@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "source_sha256": "f89413d978fe07766ec2895cc4647ede28d1cd6bebe9e9344e2725f075605026",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checked_at_utc": "2026-10-28T16:05:44+00:00",
+  "seconds": 12.2,
+  "checks": {
+    "source": "train.py = run 103 + 2 port125 edits; inference.py = run 103's",
+    "defaults": "R125 unset: RELPACK_DOCS 0, _stream_rows wraps the reader only when set; selection equals run 103's",
+    "order": "1,024 documents: permutation, deterministic, no avoidable near-duplicate link; mean adjacent cosine 0.141 vs 0.042 in prepare's order; 0.61 ms per document",
+    "batches": "10 batches re-released with prepare's sizes and epochs; the same 517 documents, reordered",
+    "prepare.py check": "check passed (prepare.check_submission, lifted without torch)",
+    "ruff": "All checks passed!"
+  },
+  "not_checked": "The device path: the loader thread's ordering cost on 64 ranks and its effect on throughput, which the probe's update count measures."
+}

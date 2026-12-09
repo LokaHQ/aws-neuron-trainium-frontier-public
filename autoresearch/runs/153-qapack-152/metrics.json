@@ -1,0 +1,53 @@
+{
+  "generated_from": "runs.jsonl",
+  "run_id": "153-qapack-152",
+  "budget_results": {
+    "600": null,
+    "1800": null,
+    "14400": {
+      "attempt_id": "full-14400-f5-20261103-01-01",
+      "schedule_kind": "standalone",
+      "results": {
+        "val_bpb": {
+          "value": 0.6962517893345644,
+          "unit": "bits/byte",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "prepare.py public_val6542; neuron/b1/s1024/t2097152"
+        },
+        "core": {
+          "value": 0.3617537294587642,
+          "unit": "decimal",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "core_eval.score:ef1cd0f757af14e084f3e22bffaa37346ed507fda73bfcf0960d4dc89923841d"
+        }
+      },
+      "evidence": [
+        "runs/153-qapack-152/artifacts/full-14400-f5-20261103-01-01-transfer.json",
+        "runs/153-qapack-152/artifacts/full-14400-f5-20261103-01-01-status.json",
+        "runs/153-qapack-152/artifacts/full-14400-f5-20261103-01-01-eval-public.txt",
+        "runs/153-qapack-152/artifacts/full-14400-f5-20261103-01-01-core.json",
+        "runs/153-qapack-152/artifacts/full-14400-f5-20261103-01-01-core-provenance.json",
+        "runs/153-qapack-152/artifacts/submission-f5-20261103-01/manifest.json",
+        "runs/153-qapack-152/artifacts/submission-f5-20261103-01/checks/local-verification.json"
+      ]
+    }
+  },
+  "results": {
+    "val_bpb": {
+      "value": 0.6962517893345644,
+      "unit": "bits/byte",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "prepare.py public_val6542; neuron/b1/s1024/t2097152"
+    },
+    "core": {
+      "value": 0.3617537294587642,
+      "unit": "decimal",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "core_eval.score:ef1cd0f757af14e084f3e22bffaa37346ed507fda73bfcf0960d4dc89923841d"
+    }
+  }
+}

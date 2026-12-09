@@ -1,0 +1,1504 @@
+{
+  "fetched_at_utc": "2026-10-14T08:14:36.568457+00:00",
+  "fit": {
+    "val_bpb": 2.6834164050309544,
+    "core": -4.177962854412924,
+    "intercept": -0.44274026804049715,
+    "max_residual": 1.426636586643326e-14,
+    "entries": 10
+  },
+  "core_to_bpb_exchange_rate": 1.5569565895848094,
+  "gap_to_leader": {
+    "bpb": 0.07404473388321631,
+    "core": 0.08579603181510606,
+    "bpb_composite_contribution": 0.198692853608374,
+    "core_composite_contribution": 0.3584526339795426
+  },
+  "them_bones_storage_hypothesis": {
+    "bf16_memory_parameters": 34359738368,
+    "fp32_dense_parameters": 711327793,
+    "unexplained_bytes": 41207,
+    "status": "Arithmetic fit only; architecture and dtypes are not disclosed."
+  },
+  "them_bones_historical_change": {
+    "previous_submission": "sub-df35063e",
+    "current_submission": "sub-35e3ee4b",
+    "added_parameters": 34360131595,
+    "added_parameters_beyond_2_to_35": 393227,
+    "bpb_delta": -0.02984123674765371,
+    "core_delta": 0.021852528993609954,
+    "checkpoint_increment_beyond_bf16_bank_and_fp32_other": 1588,
+    "status": "Submission package comparison, not a controlled memory ablation."
+  },
+  "first_touch_step_over_nominal_lr": {
+    "1": 1.0,
+    "20": 0.8837541916379011,
+    "100": 1.775904420107982,
+    "1000": 2.8190012861595743,
+    "4403": 2.8284271243784493,
+    "37000": 2.828427124746188
+  },
+  "first_touch_assumptions": "Zero moments; one nonzero coordinate; epsilon negligible; global clock.",
+  "inventory": [
+    {
+      "id": "00-baseline",
+      "control": null,
+      "summary": "Complete-corpus 600s, 1800s and 14400s baselines passed trusted BPB and all 22 CORE tasks; local checkpoints verified",
+      "decision": "pending",
+      "parameters": 195036182,
+      "budgets": {
+        "600": {
+          "attempt_id": "probe-600-03",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8834110795697409,
+            "core": 0.14660523996508906,
+            "step_ms": 450.0,
+            "tokens_per_second": 4403913.336698637,
+            "loss": 2.8404,
+            "steps": 1253,
+            "total_tokens": 2627731456
+          },
+          "snapshot_composite_proxy": 1.315308268426616,
+          "evidence": [
+            "runs/00-baseline/artifacts/probe-600-03.json",
+            "runs/00-baseline/artifacts/probe-600-03-analysis.json",
+            "runs/00-baseline/artifacts/probe-600-03-transfer.json"
+          ]
+        },
+        "1800": {
+          "attempt_id": "probe-1800-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8422101789288063,
+            "core": 0.17788421202150262,
+            "step_ms": 450.0,
+            "tokens_per_second": 4533972.025415227,
+            "loss": 2.762,
+            "steps": 3884,
+            "total_tokens": 8145338368
+          },
+          "snapshot_composite_proxy": 1.0740667123687664,
+          "evidence": [
+            "runs/00-baseline/artifacts/probe-1800-01.json",
+            "runs/00-baseline/artifacts/probe-1800-01-analysis.json",
+            "runs/00-baseline/artifacts/probe-1800-01-transfer.json"
+          ]
+        },
+        "14400": {
+          "attempt_id": "full-14400-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.807846791676645,
+            "core": 0.20558754815565347,
+            "step_ms": 450.0,
+            "tokens_per_second": 4580918.229842575,
+            "loss": 2.7069,
+            "steps": 31447,
+            "total_tokens": 65949138944
+          },
+          "snapshot_composite_proxy": 0.8661119259720872,
+          "evidence": [
+            "runs/00-baseline/artifacts/full-14400-01.json",
+            "runs/00-baseline/artifacts/full-14400-01-analysis.json",
+            "runs/00-baseline/artifacts/full-14400-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/00-baseline/report.md"
+    },
+    {
+      "id": "01-batch16",
+      "control": "00-baseline",
+      "summary": "Half-batch 1800s probe improved both BPB and CORE with lower token throughput; provisionally accepted, full validation pending",
+      "decision": "pending",
+      "parameters": 195036182,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8412293637645808,
+            "core": 0.17978836367677473,
+            "step_ms": 260.0,
+            "tokens_per_second": 4028265.8346333853,
+            "loss": 2.7585,
+            "steps": 6900,
+            "total_tokens": 7235174400
+          },
+          "snapshot_composite_proxy": 1.0634793019818845,
+          "evidence": [
+            "runs/01-batch16/artifacts/probe-1800-01.json",
+            "runs/01-batch16/artifacts/probe-1800-01-analysis.json",
+            "runs/01-batch16/artifacts/probe-1800-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/01-batch16/report.md"
+    },
+    {
+      "id": "02-cooldown75",
+      "control": "01-batch16",
+      "summary": "Earlier cooldown worsened both BPB and CORE in the1800s probe; criterion failed, half-batch parent retained",
+      "decision": "pending",
+      "parameters": 195036182,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8419335969611134,
+            "core": 0.1763679647466817,
+            "step_ms": 260.0,
+            "tokens_per_second": 4027681.604635614,
+            "loss": 2.7611,
+            "steps": 6899,
+            "total_tokens": 7234125824
+          },
+          "snapshot_composite_proxy": 1.07965935257163,
+          "evidence": [
+            "runs/02-cooldown75/artifacts/probe-1800-01.json",
+            "runs/02-cooldown75/artifacts/probe-1800-01-analysis.json",
+            "runs/02-cooldown75/artifacts/probe-1800-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/02-cooldown75/report.md"
+    },
+    {
+      "id": "03-cooldown25",
+      "control": "01-batch16",
+      "summary": "Later cooldown worsened BPB and improved CORE; declared criterion failed, half-batch parent retained",
+      "decision": "pending",
+      "parameters": 195036182,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-02",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8440219848712632,
+            "core": 0.18441965228352097,
+            "step_ms": 260.0,
+            "tokens_per_second": 4055140.4145308672,
+            "loss": 2.7958,
+            "steps": 6946,
+            "total_tokens": 7283408896
+          },
+          "snapshot_composite_proxy": 1.0516237155055403,
+          "evidence": [
+            "runs/03-cooldown25/artifacts/probe-1800-02.json",
+            "runs/03-cooldown25/artifacts/probe-1800-02-analysis.json",
+            "runs/03-cooldown25/artifacts/probe-1800-02-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/03-cooldown25/report.md"
+    },
+    {
+      "id": "04-anvil2-decay",
+      "control": "01-batch16",
+      "summary": "Quadratic matrix decay failed declared probe criterion; half-batch parent retained",
+      "decision": "pending",
+      "parameters": 195036182,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8411765664125271,
+            "core": 0.1741868560705279,
+            "step_ms": 260.0,
+            "tokens_per_second": 4056082.8837261125,
+            "loss": 2.7853,
+            "steps": 6948,
+            "total_tokens": 7285506048
+          },
+          "snapshot_composite_proxy": 1.0867405154088523,
+          "evidence": [
+            "runs/04-anvil2-decay/artifacts/probe-1800-01.json",
+            "runs/04-anvil2-decay/artifacts/probe-1800-01-analysis.json",
+            "runs/04-anvil2-decay/artifacts/probe-1800-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/04-anvil2-decay/report.md"
+    },
+    {
+      "id": "05-late-ema",
+      "control": "01-batch16",
+      "summary": "Late EMA failed declared probe criterion; half-batch parent retained",
+      "decision": "pending",
+      "parameters": 195036182,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.841220796094414,
+            "core": 0.17770912968035388,
+            "step_ms": 260.0,
+            "tokens_per_second": 4054721.021905989,
+            "loss": 2.6539,
+            "steps": 6907,
+            "total_tokens": 7242514432
+          },
+          "snapshot_composite_proxy": 1.0721432737578849,
+          "evidence": [
+            "runs/05-late-ema/artifacts/probe-1800-01.json",
+            "runs/05-late-ema/artifacts/probe-1800-01-analysis.json",
+            "runs/05-late-ema/artifacts/probe-1800-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/05-late-ema/report.md"
+    },
+    {
+      "id": "06-norm-restore",
+      "control": "05-late-ema",
+      "summary": "Global norm restoration passed both probe comparisons; provisional parent, full validation pending",
+      "decision": "pending",
+      "parameters": 195036182,
+      "budgets": {
+        "600": {
+          "attempt_id": "probe-600-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.876985326944626,
+            "core": 0.1535089175025505,
+            "step_ms": 260.0,
+            "tokens_per_second": 4042637.8526243805,
+            "loss": 2.8463,
+            "steps": 2260,
+            "total_tokens": 2369781760
+          },
+          "snapshot_composite_proxy": 1.2692219901073534,
+          "evidence": [
+            "runs/06-norm-restore/artifacts/probe-600-01.json",
+            "runs/06-norm-restore/artifacts/probe-600-01-analysis.json",
+            "runs/06-norm-restore/artifacts/probe-600-01-transfer.json"
+          ]
+        },
+        "1800": {
+          "attempt_id": "probe-1800-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8412059308205347,
+            "core": 0.18274235237076927,
+            "step_ms": 260.0,
+            "tokens_per_second": 4055535.7059614523,
+            "loss": 2.6539,
+            "steps": 6908,
+            "total_tokens": 7243563008
+          },
+          "snapshot_composite_proxy": 1.0510747665995486,
+          "evidence": [
+            "runs/06-norm-restore/artifacts/probe-1800-01.json",
+            "runs/06-norm-restore/artifacts/probe-1800-01-analysis.json",
+            "runs/06-norm-restore/artifacts/probe-1800-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/06-norm-restore/report.md"
+    },
+    {
+      "id": "07-adam-cadence",
+      "control": "06-norm-restore",
+      "summary": "Paired auxiliary Adam failed the quality criterion; norm-restoration parent retained",
+      "decision": "pending",
+      "parameters": 195036182,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8403372276479794,
+            "core": 0.17549153462458397,
+            "step_ms": 240.0,
+            "tokens_per_second": 4177502.3452294245,
+            "loss": 2.6697,
+            "steps": 7116,
+            "total_tokens": 7461666816
+          },
+          "snapshot_composite_proxy": 1.079037321462891,
+          "evidence": [
+            "runs/07-adam-cadence/artifacts/probe-1800-01.json",
+            "runs/07-adam-cadence/artifacts/probe-1800-01-analysis.json",
+            "runs/07-adam-cadence/artifacts/probe-1800-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/07-adam-cadence/report.md"
+    },
+    {
+      "id": "08-sparse-mudd",
+      "control": "06-norm-restore",
+      "summary": "Sparse residual mixing failed the quality criterion; norm-restoration parent retained",
+      "decision": "pending",
+      "parameters": 195069148,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8447188220448312,
+            "core": 0.17604055609901487,
+            "step_ms": 280.0,
+            "tokens_per_second": 3521495.1501568803,
+            "loss": 2.782,
+            "steps": 5999,
+            "total_tokens": 6290407424
+          },
+          "snapshot_composite_proxy": 1.0885011724211475,
+          "evidence": [
+            "runs/08-sparse-mudd/artifacts/probe-1800-01.json",
+            "runs/08-sparse-mudd/artifacts/probe-1800-01-analysis.json",
+            "runs/08-sparse-mudd/artifacts/probe-1800-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/08-sparse-mudd/report.md"
+    },
+    {
+      "id": "09-xsa-strength",
+      "control": "06-norm-restore",
+      "summary": "Repairs consolidated under original experiment; latest scored candidate failed quality criterion; retain06",
+      "decision": "pending",
+      "parameters": 195036182,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-repair-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8426092712570898,
+            "core": 0.18094335271403314,
+            "step_ms": 260.0,
+            "tokens_per_second": 4033346.1154061626,
+            "loss": 2.786,
+            "steps": 6871,
+            "total_tokens": 7204765696
+          },
+          "snapshot_composite_proxy": 1.062356667089789,
+          "evidence": [
+            "runs/09-xsa-strength/artifacts/probe-1800-repair-01.json",
+            "runs/09-xsa-strength/artifacts/probe-1800-repair-01-analysis.json",
+            "runs/09-xsa-strength/artifacts/probe-1800-repair-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/09-xsa-strength/report.md"
+    },
+    {
+      "id": "10-value-gates",
+      "control": "06-norm-restore",
+      "summary": "Value gates failed the declared quality criterion; norm-restoration parent retained",
+      "decision": "pending",
+      "parameters": 195036374,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8417015375871078,
+            "core": 0.18091823393384898,
+            "step_ms": 260.0,
+            "tokens_per_second": 3958010.147915733,
+            "loss": 2.7129,
+            "steps": 6742,
+            "total_tokens": 7069499392
+          },
+          "snapshot_composite_proxy": 1.0600257849989174,
+          "evidence": [
+            "runs/10-value-gates/artifacts/probe-1800-01.json",
+            "runs/10-value-gates/artifacts/probe-1800-01-analysis.json",
+            "runs/10-value-gates/artifacts/probe-1800-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/10-value-gates/report.md"
+    },
+    {
+      "id": "11-architectural-gates",
+      "control": "06-norm-restore",
+      "summary": "Repaired12:2382updates; numeric/stability gates passed. BPB.873690/CORE.145873 both worse06; retain06.98-file checksum/UI handoff complete.",
+      "decision": "pending",
+      "parameters": 195101979,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-repair-07",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8736899959602067,
+            "core": 0.14587264362073118,
+            "step_ms": 750.0,
+            "tokens_per_second": 1396495.4908112953,
+            "loss": 2.8615,
+            "steps": 2382,
+            "total_tokens": 2497708032
+          },
+          "snapshot_composite_proxy": 1.2922833135081206,
+          "evidence": [
+            "runs/11-architectural-gates/artifacts/probe-1800-repair-07.json",
+            "runs/11-architectural-gates/artifacts/probe-1800-repair-07-analysis.json",
+            "runs/11-architectural-gates/artifacts/probe-1800-repair-07-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/11-architectural-gates/report.md"
+    },
+    {
+      "id": "12-fp8-wgrad",
+      "control": "06-norm-restore",
+      "summary": "FP8byte/sign transport repaired; full1800s andbothscorers complete; qualitycriterionfailed,retain06",
+      "decision": "pending",
+      "parameters": 195036182,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-repair-04",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8459980411058925,
+            "core": 0.16946375439469855,
+            "step_ms": 310.0,
+            "tokens_per_second": 3392831.9139399375,
+            "loss": 2.7645,
+            "steps": 5780,
+            "total_tokens": 6060769280
+          },
+          "snapshot_composite_proxy": 1.1194114830567012,
+          "evidence": [
+            "runs/12-fp8-wgrad/artifacts/probe-1800-repair-04.json",
+            "runs/12-fp8-wgrad/artifacts/probe-1800-repair-04-analysis.json",
+            "runs/12-fp8-wgrad/artifacts/probe-1800-repair-04-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/12-fp8-wgrad/report.md"
+    },
+    {
+      "id": "13-narrow-qk",
+      "control": "06-norm-restore",
+      "summary": "QK96/V128 with padded selected PM attention and independent Q/K\u2013V optimizer units",
+      "decision": "pending",
+      "parameters": 190317590,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8442806992191211,
+            "core": 0.17506033391134126,
+            "step_ms": 280.0,
+            "tokens_per_second": 3780959.7938259845,
+            "loss": 2.7551,
+            "steps": 6441,
+            "total_tokens": 6753878016
+          },
+          "snapshot_composite_proxy": 1.0914208383323905,
+          "evidence": [
+            "runs/13-narrow-qk/artifacts/probe-1800-01.json",
+            "runs/13-narrow-qk/artifacts/probe-1800-01-analysis.json",
+            "runs/13-narrow-qk/artifacts/probe-1800-01-transfer.json",
+            "runs/13-narrow-qk/artifacts/eval-repair-01-plan.json",
+            "runs/13-narrow-qk/artifacts/eval-repair-01-cpu-checks.json",
+            "runs/13-narrow-qk/artifacts/eval-repair-01-transfer.json",
+            "runs/13-narrow-qk/artifacts/probe-1800-01-evaluation-failure.json"
+          ]
+        }
+      },
+      "report": "runs/13-narrow-qk/report.md"
+    },
+    {
+      "id": "14-ngram-embeddings",
+      "control": "06-norm-restore",
+      "summary": "Dense8192x128 disjoint ngram features before unchanged fused input normalization",
+      "decision": "pending",
+      "parameters": 196346903,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.843518103346324,
+            "core": 0.17356729663956633,
+            "step_ms": 280.0,
+            "tokens_per_second": 3667783.4872254594,
+            "loss": 2.6456,
+            "steps": 6248,
+            "total_tokens": 6551502848
+          },
+          "snapshot_composite_proxy": 1.0956123303186476,
+          "evidence": [
+            "runs/14-ngram-embeddings/artifacts/probe-1800-01.json",
+            "runs/14-ngram-embeddings/artifacts/probe-1800-01-analysis.json",
+            "runs/14-ngram-embeddings/artifacts/probe-1800-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/14-ngram-embeddings/report.md"
+    },
+    {
+      "id": "15-prefix-prediction",
+      "control": "06-norm-restore",
+      "summary": "Repairs consolidated under original experiment; latest scored candidate failed quality criterion; retain06",
+      "decision": "pending",
+      "parameters": 195036182,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-repair-02",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8424319131618416,
+            "core": 0.18175319948215254,
+            "step_ms": 270.0,
+            "tokens_per_second": 3904109.8577030813,
+            "loss": 2.7834,
+            "steps": 6651,
+            "total_tokens": 6974078976
+          },
+          "snapshot_composite_proxy": 1.0584972317524657,
+          "evidence": [
+            "runs/15-prefix-prediction/artifacts/probe-1800-repair-02.json",
+            "runs/15-prefix-prediction/artifacts/probe-1800-repair-02-analysis.json",
+            "runs/15-prefix-prediction/artifacts/probe-1800-repair-02-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/15-prefix-prediction/report.md"
+    },
+    {
+      "id": "16-sampled-softmax",
+      "control": "06-norm-restore",
+      "summary": "Sampled softmax P8192 first half: +6.2% tok/s, 7338 updates; BPB 0.84017 better, CORE 0.17870 worse vs 06; criterion failed, retain 06",
+      "decision": "pending",
+      "parameters": 195036182,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8401701214657513,
+            "core": 0.1786992726982997,
+            "step_ms": 230.0,
+            "tokens_per_second": 4308162.151501569,
+            "loss": 2.7488,
+            "steps": 7338,
+            "total_tokens": 7694450688
+          },
+          "snapshot_composite_proxy": 1.0651870954734477,
+          "evidence": [
+            "runs/16-sampled-softmax/artifacts/probe-1800-01.json",
+            "runs/16-sampled-softmax/artifacts/probe-1800-01-analysis.json",
+            "runs/16-sampled-softmax/artifacts/probe-1800-01-transfer.json",
+            "runs/16-sampled-softmax/artifacts/probe-1800-01-comparison.json"
+          ]
+        }
+      },
+      "report": "runs/16-sampled-softmax/report.md"
+    },
+    {
+      "id": "17-comm-pack",
+      "control": "06-norm-restore",
+      "summary": "Packed bf16 comm: +16.4% updates; BPB 0.87545 (-0.0015), CORE 0.14924 (-0.0043, in allowance) vs 06@600; provisional parent",
+      "decision": "pending",
+      "parameters": 195036182,
+      "budgets": {
+        "600": {
+          "attempt_id": "probe-600-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8754541305071201,
+            "core": 0.14924051462920168,
+            "step_ms": 220.0,
+            "tokens_per_second": 4685126.808510638,
+            "loss": 2.9043,
+            "steps": 2630,
+            "total_tokens": 2757754880
+          },
+          "snapshot_composite_proxy": 1.282946381120146,
+          "evidence": [
+            "runs/17-comm-pack/artifacts/probe-600-01.json",
+            "runs/17-comm-pack/artifacts/probe-600-01-analysis.json",
+            "runs/17-comm-pack/artifacts/probe-600-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/17-comm-pack/report.md"
+    },
+    {
+      "id": "18-async-loader",
+      "control": "17-comm-pack",
+      "summary": "Async loader + device small AdamW: 2640 updates (+0.4%), BPB 0.87603, CORE 0.15199 vs 17; parent by user decision",
+      "decision": "pending",
+      "parameters": 195036182,
+      "budgets": {
+        "600": {
+          "attempt_id": "probe-600-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8760313132101532,
+            "core": 0.15199422722435307,
+            "step_ms": 220.0,
+            "tokens_per_second": 4723880.5949735,
+            "loss": 2.8916,
+            "steps": 2640,
+            "total_tokens": 2768240640
+          },
+          "snapshot_composite_proxy": 1.2729902937198934,
+          "evidence": [
+            "runs/18-async-loader/artifacts/probe-600-01.json",
+            "runs/18-async-loader/artifacts/probe-600-01-analysis.json",
+            "runs/18-async-loader/artifacts/probe-600-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/18-async-loader/report.md"
+    },
+    {
+      "id": "19-head-fused",
+      "control": "18-async-loader",
+      "summary": "Fused NKI head fwd + HW-DGE CE bwd: 2740 updates (+3.8%), BPB 0.87051 (-0.0055), CORE 0.15915 (+0.0072) vs 18; parent",
+      "decision": "pending",
+      "parameters": 195036182,
+      "budgets": {
+        "600": {
+          "attempt_id": "probe-600-04",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.870513660394771,
+            "core": 0.15915007700047784,
+            "step_ms": 210.0,
+            "tokens_per_second": 4901478.995043582,
+            "loss": 2.8765,
+            "steps": 2740,
+            "total_tokens": 2873098240
+          },
+          "snapshot_composite_proxy": 1.2282872590814233,
+          "evidence": [
+            "runs/19-head-fused/artifacts/probe-600-04.json",
+            "runs/19-head-fused/artifacts/probe-600-04-analysis.json",
+            "runs/19-head-fused/artifacts/probe-600-04-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/19-head-fused/report.md"
+    },
+    {
+      "id": "20-kernel-trim",
+      "control": "19-head-fused",
+      "summary": "Compact emb grads + hoisted FP8 preps: 2820 updates (+2.9%), BPB 0.86944 (-0.0011), CORE 0.16106 (+0.0019) vs 19; parent",
+      "decision": "pending",
+      "parameters": 195036182,
+      "budgets": {
+        "600": {
+          "attempt_id": "probe-600-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8694357449686548,
+            "core": 0.16105614977254637,
+            "step_ms": 210.0,
+            "tokens_per_second": 5045711.863247863,
+            "loss": 2.774,
+            "steps": 2820,
+            "total_tokens": 2956984320
+          },
+          "snapshot_composite_proxy": 1.2174312619042373,
+          "evidence": [
+            "runs/20-kernel-trim/artifacts/probe-600-01.json",
+            "runs/20-kernel-trim/artifacts/probe-600-01-analysis.json",
+            "runs/20-kernel-trim/artifacts/probe-600-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/20-kernel-trim/report.md"
+    },
+    {
+      "id": "21-host-pipeline",
+      "control": "20-kernel-trim",
+      "summary": "Host windowing: 2792 updates (-0.99% vs20), BPB 0.869822, CORE 0.160284; throughput criterion failed",
+      "decision": "reject",
+      "parameters": 195036182,
+      "budgets": {
+        "600": {
+          "attempt_id": "probe-600-02",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8698223153174638,
+            "core": 0.16028415447159342,
+            "step_ms": 210.0,
+            "tokens_per_second": 4995523.61025641,
+            "loss": 2.8698,
+            "steps": 2792,
+            "total_tokens": 2927624192
+          },
+          "snapshot_composite_proxy": 1.221693958811092,
+          "evidence": [
+            "runs/21-host-pipeline/artifacts/probe-600-02.json",
+            "runs/21-host-pipeline/artifacts/probe-600-02-analysis.json",
+            "runs/21-host-pipeline/artifacts/probe-600-02-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/21-host-pipeline/report.md"
+    },
+    {
+      "id": "22-bf16-live",
+      "control": "21-host-pipeline",
+      "summary": "bf16 live: 2776 updates (-0.57% vs21; -1.56% vs20), BPB 0.870275, CORE 0.163127; throughput criterion failed",
+      "decision": "reject",
+      "parameters": 195036182,
+      "budgets": {
+        "600": {
+          "attempt_id": "probe-600-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8702750105052525,
+            "core": 0.16312732895547993,
+            "step_ms": 210.0,
+            "tokens_per_second": 4965995.720389677,
+            "loss": 2.8893,
+            "steps": 2776,
+            "total_tokens": 2910846976
+          },
+          "snapshot_composite_proxy": 1.2110300511221905,
+          "evidence": [
+            "runs/22-bf16-live/artifacts/probe-600-01.json",
+            "runs/22-bf16-live/artifacts/probe-600-01-analysis.json",
+            "runs/22-bf16-live/artifacts/probe-600-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/22-bf16-live/report.md"
+    },
+    {
+      "id": "23-proj-fused",
+      "control": "20-kernel-trim",
+      "summary": "Fused merge+out-projection NKI fwd/bwd: 2851 updates (+1.1%), BPB 0.86930 (-0.0001), CORE 0.16251 (+0.0015) vs 20; parent",
+      "decision": "pending",
+      "parameters": 195036182,
+      "budgets": {
+        "600": {
+          "attempt_id": "probe-600-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8693017378198918,
+            "core": 0.16251330769623207,
+            "step_ms": 200.0,
+            "tokens_per_second": 5101277.429059829,
+            "loss": 2.8001,
+            "steps": 2851,
+            "total_tokens": 2989490176
+          },
+          "snapshot_composite_proxy": 1.2109837132446826,
+          "evidence": [
+            "runs/23-proj-fused/artifacts/probe-600-01.json",
+            "runs/23-proj-fused/artifacts/probe-600-01-analysis.json",
+            "runs/23-proj-fused/artifacts/probe-600-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/23-proj-fused/report.md"
+    },
+    {
+      "id": "24-head-bwd-fused",
+      "control": "23-proj-fused",
+      "summary": "Fused CE grad + head dgrad: 600s 2924 updates, BPB 0.86835, CORE 0.15577; 14400s BPB 0.80909, CORE 0.20406 (00-baseline 0.80785/0.20559)",
+      "decision": "pending",
+      "parameters": 195036182,
+      "budgets": {
+        "600": {
+          "attempt_id": "probe-600-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8683538020052808,
+            "core": 0.15576701103698498,
+            "step_ms": 200.0,
+            "tokens_per_second": 5232125.374358974,
+            "loss": 2.541,
+            "steps": 2924,
+            "total_tokens": 3066036224
+          },
+          "snapshot_composite_proxy": 1.2366257835760233,
+          "evidence": [
+            "runs/24-head-bwd-fused/artifacts/probe-600-01.json",
+            "runs/24-head-bwd-fused/artifacts/probe-600-01-analysis.json",
+            "runs/24-head-bwd-fused/artifacts/probe-600-01-transfer.json"
+          ]
+        },
+        "14400": {
+          "attempt_id": "full-14400-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8090869802402797,
+            "core": 0.20405948937375556,
+            "step_ms": 200.0,
+            "tokens_per_second": 5239016.633437608,
+            "loss": 2.6453,
+            "steps": 71877,
+            "total_tokens": 75368497152
+          },
+          "snapshot_composite_proxy": 0.8758240411392054,
+          "evidence": [
+            "runs/24-head-bwd-fused/artifacts/full-14400-01.json",
+            "runs/24-head-bwd-fused/artifacts/full-14400-01-analysis.json",
+            "runs/24-head-bwd-fused/artifacts/full-14400-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/24-head-bwd-fused/report.md"
+    },
+    {
+      "id": "25-depth16",
+      "control": "06-norm-restore",
+      "summary": "16 blocks: 4910 updates (-29%); BPB 0.83287 (-0.0083), CORE 0.17450 (-0.0082) vs 06; criterion failed on CORE; retain 06",
+      "decision": "pending",
+      "parameters": 268436516,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8328658531227617,
+            "core": 0.1745004737938093,
+            "step_ms": 360.0,
+            "tokens_per_second": 2881865.456379223,
+            "loss": 2.7906,
+            "steps": 4910,
+            "total_tokens": 5148508160
+          },
+          "snapshot_composite_proxy": 1.0631291278312318,
+          "evidence": [
+            "runs/25-depth16/artifacts/probe-1800-01.json",
+            "runs/25-depth16/artifacts/probe-1800-01-analysis.json",
+            "runs/25-depth16/artifacts/probe-1800-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/25-depth16/report.md"
+    },
+    {
+      "id": "26-depth16-fast",
+      "control": "25-depth16",
+      "summary": "16 blocks, fast kernels, fp32 Muon grads: 5727 updates, BPB 0.82476 (-0.0081 vs 25, -0.0165 vs 06), CORE 0.19978; criterion passed; user decision",
+      "decision": "pending",
+      "parameters": 268436516,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-02",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8247634001232053,
+            "core": 0.1997826136213371,
+            "step_ms": 310.0,
+            "tokens_per_second": 3347440.232091051,
+            "loss": 2.6632,
+            "steps": 5727,
+            "total_tokens": 6005194752
+          },
+          "snapshot_composite_proxy": 0.9357590314517447,
+          "evidence": [
+            "runs/26-depth16-fast/artifacts/probe-1800-02.json",
+            "runs/26-depth16-fast/artifacts/probe-1800-02-analysis.json",
+            "runs/26-depth16-fast/artifacts/probe-1800-02-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/26-depth16-fast/report.md"
+    },
+    {
+      "id": "27-depth24-fast",
+      "control": "26-depth16-fast",
+      "summary": "24 blocks, fast kernels: 4016 updates, BPB 0.82471 (tie with 26), CORE 0.18261 (-0.0172 vs 26, BoolQ -0.0094); criterion failed on CORE",
+      "decision": "pending",
+      "parameters": 352322612,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8247059161823423,
+            "core": 0.18260991835570106,
+            "step_ms": 440.0,
+            "tokens_per_second": 2349236.6284980173,
+            "loss": 2.6414,
+            "steps": 4016,
+            "total_tokens": 4211081216
+          },
+          "snapshot_composite_proxy": 1.0073516610317879,
+          "evidence": [
+            "runs/27-depth24-fast/artifacts/probe-1800-01.json",
+            "runs/27-depth24-fast/artifacts/probe-1800-01-analysis.json",
+            "runs/27-depth24-fast/artifacts/probe-1800-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/27-depth24-fast/report.md"
+    },
+    {
+      "id": "28-depth16-batch32",
+      "control": "26-depth16-fast",
+      "summary": "2M-token batch (16x2) on 26 + fused head bwd: 3016 updates, 3.54M tok/s (+5%), BPB 0.82729 (+0.0025), CORE 0.19146 (-0.0083) vs 26; failed at 1800s",
+      "decision": "reject",
+      "parameters": 268436516,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8272877140205609,
+            "core": 0.19145892659570152,
+            "step_ms": 590.0,
+            "tokens_per_second": 3537548.8358543417,
+            "loss": 2.6576,
+            "steps": 3016,
+            "total_tokens": 6325010432
+          },
+          "snapshot_composite_proxy": 0.9773088719802209,
+          "evidence": [
+            "runs/28-depth16-batch32/artifacts/probe-1800-01.json",
+            "runs/28-depth16-batch32/artifacts/probe-1800-01-analysis.json",
+            "runs/28-depth16-batch32/artifacts/probe-1800-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/28-depth16-batch32/report.md"
+    },
+    {
+      "id": "29-depth16-lr075",
+      "control": "26-depth16-fast",
+      "summary": "MATRIX_LR x0.75 on 26: early blow-up from update ~5 (8.23 vs 6.76 at update 20), NaN after update 303; LR untested",
+      "decision": "pending",
+      "parameters": 268436516,
+      "budgets": {},
+      "report": "runs/29-depth16-lr075/report.md"
+    },
+    {
+      "id": "30-depth16-headbwd",
+      "control": "26-depth16-fast",
+      "summary": "Fused head bwd on 26: 5831 updates (+1.8%), BPB 0.82517 (+0.0004), CORE 0.19091 (-0.0089) vs 26; CORE bound failed",
+      "decision": "reject",
+      "parameters": 268436516,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8251710601216555,
+            "core": 0.1909089135785907,
+            "step_ms": 300.0,
+            "tokens_per_second": 3422411.0789915966,
+            "loss": 2.6859,
+            "steps": 5831,
+            "total_tokens": 6114246656
+          },
+          "snapshot_composite_proxy": 0.9739269421390583,
+          "evidence": [
+            "runs/30-depth16-headbwd/artifacts/probe-1800-01.json",
+            "runs/30-depth16-headbwd/artifacts/probe-1800-01-analysis.json",
+            "runs/30-depth16-headbwd/artifacts/probe-1800-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/30-depth16-headbwd/report.md"
+    },
+    {
+      "id": "31-depth16-ve3",
+      "control": "26-depth16-fast",
+      "summary": "3 value tables at 16 blocks: 1800s BPB 0.82236, CORE 0.20854; 14400s BPB 0.77846, CORE 0.25017 (00-baseline 0.80785/0.20559)",
+      "decision": "keep",
+      "parameters": 335545380,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8223583745566337,
+            "core": 0.20854340663521198,
+            "step_ms": 320.0,
+            "tokens_per_second": 3215272.812009859,
+            "loss": 2.6915,
+            "steps": 5479,
+            "total_tokens": 5745147904
+          },
+          "snapshot_composite_proxy": 0.8927030786047184,
+          "evidence": [
+            "runs/31-depth16-ve3/artifacts/probe-1800-01.json",
+            "runs/31-depth16-ve3/artifacts/probe-1800-01-analysis.json",
+            "runs/31-depth16-ve3/artifacts/probe-1800-01-transfer.json"
+          ]
+        },
+        "14400": {
+          "attempt_id": "full-14400-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.7784629050342592,
+            "core": 0.2501727092157374,
+            "step_ms": 320.0,
+            "tokens_per_second": 3201592.961655034,
+            "loss": 2.5779,
+            "steps": 43927,
+            "total_tokens": 46060797952
+          },
+          "snapshot_composite_proxy": 0.6009875757452913,
+          "evidence": [
+            "runs/31-depth16-ve3/artifacts/full-14400-01.json",
+            "runs/31-depth16-ve3/artifacts/full-14400-01-analysis.json",
+            "runs/31-depth16-ve3/artifacts/full-14400-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/31-depth16-ve3/report.md"
+    },
+    {
+      "id": "32-ve3-cplm",
+      "control": "31-depth16-ve3",
+      "summary": "Copy head (CPLM) on 31: 5389 updates (-1.6%), BPB 0.81749 (-0.0049), CORE 0.18114 (-0.0274) vs 31; CORE bound failed",
+      "decision": "reject",
+      "parameters": 335808677,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8174884961882233,
+            "core": 0.18114227236892116,
+            "step_ms": 330.0,
+            "tokens_per_second": 3162586.5128004034,
+            "loss": 2.5897,
+            "steps": 5389,
+            "total_tokens": 5650776064
+          },
+          "snapshot_composite_proxy": 0.9941160882337648,
+          "evidence": [
+            "runs/32-ve3-cplm/artifacts/probe-1800-01.json",
+            "runs/32-ve3-cplm/artifacts/probe-1800-01-analysis.json",
+            "runs/32-ve3-cplm/artifacts/probe-1800-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/32-ve3-cplm/report.md"
+    },
+    {
+      "id": "33-bigram-ve",
+      "control": "31-depth16-ve3",
+      "summary": "2 hashed bigram tables on 31: 1800s BPB 0.82106, CORE 0.20538; 14400s BPB 0.77629, CORE 0.25135 (31: 0.77846/0.25017)",
+      "decision": "pending",
+      "parameters": 402654252,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8210576264782301,
+            "core": 0.20537805503713288,
+            "step_ms": 340.0,
+            "tokens_per_second": 3029663.347524087,
+            "loss": 2.6859,
+            "steps": 5163,
+            "total_tokens": 5413797888
+          },
+          "snapshot_composite_proxy": 0.9024373512702487,
+          "evidence": [
+            "runs/33-bigram-ve/artifacts/probe-1800-01.json",
+            "runs/33-bigram-ve/artifacts/probe-1800-01-analysis.json",
+            "runs/33-bigram-ve/artifacts/probe-1800-01-transfer.json"
+          ]
+        },
+        "14400": {
+          "attempt_id": "full-14400-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.7762919892242973,
+            "core": 0.2513469502047116,
+            "step_ms": 340.0,
+            "tokens_per_second": 3037991.0985053875,
+            "loss": 4.8836,
+            "steps": 41682,
+            "total_tokens": 43706744832
+          },
+          "snapshot_composite_proxy": 0.5902561694128351,
+          "evidence": [
+            "runs/33-bigram-ve/artifacts/full-14400-01.json",
+            "runs/33-bigram-ve/artifacts/full-14400-01-analysis.json",
+            "runs/33-bigram-ve/artifacts/full-14400-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/33-bigram-ve/report.md"
+    },
+    {
+      "id": "34-depth24-ve3",
+      "control": "33-bigram-ve",
+      "summary": "33 at 24 blocks: 3717 updates (0.48 s), BPB 0.82252 (+0.0015), CORE 0.19551 (-0.0099) vs 33; criterion failed (recorded 2026-10-13)",
+      "decision": "pending",
+      "parameters": 486540348,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.822519988642601,
+            "core": 0.19550538936604325,
+            "step_ms": 480.0,
+            "tokens_per_second": 2180812.478709099,
+            "loss": 2.6764,
+            "steps": 3717,
+            "total_tokens": 3897556992
+          },
+          "snapshot_composite_proxy": 0.9476091083400683,
+          "evidence": [
+            "runs/34-depth24-ve3/artifacts/probe-1800-01.json",
+            "runs/34-depth24-ve3/artifacts/probe-1800-01-analysis.json",
+            "runs/34-depth24-ve3/artifacts/probe-1800-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/34-depth24-ve3/report.md"
+    },
+    {
+      "id": "35-moe4",
+      "control": "42-width1536-fast",
+      "summary": "MoE on 42 (9 of 19 blocks; 1.18B params; batch 8x2): probe-1800-03 BPB 0.8237, CORE 0.1847, failed vs 42; charged 1854 s (over budget), not recorded as 1800 s",
+      "decision": "pending",
+      "parameters": 1182850610,
+      "budgets": {},
+      "report": "runs/35-moe4/report.md"
+    },
+    {
+      "id": "36-anvil-margin",
+      "control": "33-bigram-ve",
+      "summary": "Anvil margin 1.2 on 33: clean start; 5179 updates, BPB 0.82162 (+0.0006), CORE 0.18838 (-0.0170) vs 33; CORE bound failed",
+      "decision": "pending",
+      "parameters": 402654252,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8216223604297388,
+            "core": 0.18838360350685904,
+            "step_ms": 340.0,
+            "tokens_per_second": 3039401.806162465,
+            "loss": 2.6767,
+            "steps": 5179,
+            "total_tokens": 5430575104
+          },
+          "snapshot_composite_proxy": 0.9749549548448103,
+          "evidence": [
+            "runs/36-anvil-margin/artifacts/probe-1800-01.json",
+            "runs/36-anvil-margin/artifacts/probe-1800-01-analysis.json",
+            "runs/36-anvil-margin/artifacts/probe-1800-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/36-anvil-margin/report.md"
+    },
+    {
+      "id": "37-margin-headbwd",
+      "control": "36-anvil-margin",
+      "summary": "36 (margin 1.2) + fused head backward; conditional on 36, which failed its CORE bound, so not launched",
+      "decision": "pending",
+      "parameters": 402654252,
+      "budgets": {},
+      "report": "runs/37-margin-headbwd/report.md"
+    },
+    {
+      "id": "38-bigram-late",
+      "control": "33-bigram-ve",
+      "summary": "Bigram tables also on layers 13-15: 5156 updates, BPB 0.82466 (+0.0036), CORE 0.20615 (+0.0008) vs 33; BPB criterion failed",
+      "decision": "pending",
+      "parameters": 402654252,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8246575125072974,
+            "core": 0.2061519775291383,
+            "step_ms": 340.0,
+            "tokens_per_second": 3025890.742857143,
+            "loss": 2.6272,
+            "steps": 5156,
+            "total_tokens": 5406457856
+          },
+          "snapshot_composite_proxy": 0.9088639250730964,
+          "evidence": [
+            "runs/38-bigram-late/artifacts/probe-1800-01.json",
+            "runs/38-bigram-late/artifacts/probe-1800-01-analysis.json",
+            "runs/38-bigram-late/artifacts/probe-1800-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/38-bigram-late/report.md"
+    },
+    {
+      "id": "39-trigram-ve",
+      "control": "33-bigram-ve",
+      "summary": "Two trigram tables on 33: 4891 updates (-5.3%), BPB 0.82409 (+0.0030), CORE 0.19966 (-0.0057) vs 33; criterion failed",
+      "decision": "pending",
+      "parameters": 469763116,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8240933643793898,
+            "core": 0.19966277555421338,
+            "step_ms": 360.0,
+            "tokens_per_second": 2870059.00845891,
+            "loss": 2.7062,
+            "steps": 4891,
+            "total_tokens": 5128585216
+          },
+          "snapshot_composite_proxy": 0.934461725537821,
+          "evidence": [
+            "runs/39-trigram-ve/artifacts/probe-1800-01.json",
+            "runs/39-trigram-ve/artifacts/probe-1800-01-analysis.json",
+            "runs/39-trigram-ve/artifacts/probe-1800-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/39-trigram-ve/report.md"
+    },
+    {
+      "id": "40-hostmem",
+      "control": "33-bigram-ve",
+      "summary": "2.15B host-RAM n-gram memory on 33: 4582 updates (-11%), BPB 0.81675 (-0.0043), CORE 0.20503 (-0.0003) vs 33; criterion passed",
+      "decision": "pending",
+      "parameters": 2550137900,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.816747722244569,
+            "core": 0.2050282046766987,
+            "step_ms": 380.0,
+            "tokens_per_second": 2726893.381818182,
+            "loss": 2.6639,
+            "steps": 4582,
+            "total_tokens": 4804575232
+          },
+          "snapshot_composite_proxy": 0.8923337453560273,
+          "evidence": [
+            "runs/40-hostmem/artifacts/probe-1800-01.json",
+            "runs/40-hostmem/artifacts/probe-1800-01-analysis.json",
+            "runs/40-hostmem/artifacts/probe-1800-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/40-hostmem/report.md"
+    },
+    {
+      "id": "41-width1536",
+      "control": "33-bigram-ve",
+      "summary": "19 x 1536 (801M params) at 8x2 accumulation: 2237 updates (-57%), BPB 0.82157 (+0.0005), CORE 0.19264 (-0.0127, CommonsenseQA -0.20) vs 33; criterion failed",
+      "decision": "pending",
+      "parameters": 800589362,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8215724189677408,
+            "core": 0.19263563578538453,
+            "step_ms": 790.0,
+            "tokens_per_second": 1305310.4472950362,
+            "loss": 2.6362,
+            "steps": 2237,
+            "total_tokens": 2345664512
+          },
+          "snapshot_composite_proxy": 0.9570561081909493,
+          "evidence": [
+            "runs/41-width1536/artifacts/probe-1800-01.json",
+            "runs/41-width1536/artifacts/probe-1800-01-analysis.json",
+            "runs/41-width1536/artifacts/probe-1800-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/41-width1536/report.md"
+    },
+    {
+      "id": "42-width1536-fast",
+      "control": "41-width1536",
+      "summary": "41 at 0.71 s/update: 2483 updates, BPB 0.81462 (-0.0069), CORE 0.20365 (+0.0110) vs 41; BPB -0.0064, CORE -0.0017 vs 33; passed",
+      "decision": "pending",
+      "parameters": 800589362,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-02",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8146238187785995,
+            "core": 0.2036536855159647,
+            "step_ms": 710.0,
+            "tokens_per_second": 1454692.2673832718,
+            "loss": 2.7122,
+            "steps": 2483,
+            "total_tokens": 2603614208
+          },
+          "snapshot_composite_proxy": 0.8923771179489678,
+          "evidence": [
+            "runs/42-width1536-fast/artifacts/probe-1800-02.json",
+            "runs/42-width1536-fast/artifacts/probe-1800-02-analysis.json",
+            "runs/42-width1536-fast/artifacts/probe-1800-02-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/42-width1536-fast/report.md"
+    },
+    {
+      "id": "43-width1536-hostmem",
+      "control": "42-width1536-fast",
+      "summary": "42 + 2.15B host-RAM n-gram memory: 2195 updates, BPB 0.82306 (+0.0084), CORE 0.18486 (-0.0188) vs 42; criterion failed",
+      "decision": "pending",
+      "parameters": 2948073010,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.823058873127709,
+            "core": 0.1848578053880363,
+            "step_ms": 790.0,
+            "tokens_per_second": 1303725.1277392982,
+            "loss": 2.7671,
+            "steps": 2195,
+            "total_tokens": 2301624320
+          },
+          "snapshot_composite_proxy": 0.9935403701571789,
+          "evidence": [
+            "runs/43-width1536-hostmem/artifacts/probe-1800-01.json",
+            "runs/43-width1536-hostmem/artifacts/probe-1800-01-analysis.json",
+            "runs/43-width1536-hostmem/artifacts/probe-1800-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/43-width1536-hostmem/report.md"
+    },
+    {
+      "id": "44-engram-gated",
+      "control": "40-hostmem",
+      "summary": "1800s gated memory: BPB0.817331/CORE0.199550; both worse than40; checksum/UI handoff verified",
+      "decision": "reject",
+      "parameters": 2551186476,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8173306899556635,
+            "core": 0.19955039564974897,
+            "step_ms": 380.0,
+            "tokens_per_second": 2556499.7818181817,
+            "loss": 2.6514,
+            "steps": 4296,
+            "total_tokens": 4504682496
+          },
+          "snapshot_composite_proxy": 0.9167841731137453,
+          "evidence": [
+            "runs/44-engram-gated/artifacts/probe-1800-01.json",
+            "runs/44-engram-gated/artifacts/probe-1800-01-analysis.json",
+            "runs/44-engram-gated/artifacts/probe-1800-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/44-engram-gated/report.md"
+    },
+    {
+      "id": "45-pkm-memory",
+      "control": "33-bigram-ve",
+      "summary": "9B PKM rejected: BPB1.376672 / CORE-0.006088;71updates at~25.69s; handoff pending, speed rerun cancelled",
+      "decision": "pending",
+      "parameters": 8995210284,
+      "budgets": {},
+      "report": "runs/45-pkm-memory/report.md"
+    },
+    {
+      "id": "46-hostmem-rows67m",
+      "control": "43-width1536-hostmem",
+      "summary": "67.1M-row host memory (35.16B params): 1800s BPB0.819078/CORE0.192110; BPB +0.0045, CORE -0.0115 vs 42; BPB -0.0040 vs 43; rejected; 71.9GB ckpt on server",
+      "decision": "reject",
+      "parameters": 35160327730,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8190776159342931,
+            "core": 0.19210987331961915,
+            "step_ms": 790.0,
+            "tokens_per_second": 1296247.4826196178,
+            "loss": 2.7402,
+            "steps": 2121,
+            "total_tokens": 2224029696
+          },
+          "snapshot_composite_proxy": 0.952558128855887,
+          "evidence": [
+            "runs/46-hostmem-rows67m/artifacts/probe-1800-01.json",
+            "runs/46-hostmem-rows67m/artifacts/probe-1800-01-analysis.json",
+            "runs/46-hostmem-rows67m/artifacts/probe-1800-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/46-hostmem-rows67m/report.md"
+    },
+    {
+      "id": "47-hostmem-gated",
+      "control": "46-hostmem-rows67m",
+      "summary": "Gated memory residual (block 2): BPB0.814397 passes, CORE0.182221 fails; composite proxy worse than 46 and 42; ckpt on server",
+      "decision": "reject",
+      "parameters": 35161900594,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-03",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8143965192213533,
+            "core": 0.18222144797166273,
+            "step_ms": 770.0,
+            "tokens_per_second": 1322820.8390791165,
+            "loss": 2.6584,
+            "steps": 2164,
+            "total_tokens": 2269118464
+          },
+          "snapshot_composite_proxy": 0.9813102709352447,
+          "evidence": [
+            "runs/47-hostmem-gated/artifacts/probe-1800-03.json",
+            "runs/47-hostmem-gated/artifacts/probe-1800-03-analysis.json",
+            "runs/47-hostmem-gated/artifacts/probe-1800-03-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/47-hostmem-gated/report.md"
+    },
+    {
+      "id": "48-narrow-hostmem67m",
+      "control": "40-hostmem",
+      "summary": "Narrow 67.1M-row host memory: BPB0.815232/CORE0.198566 fails both bounds vs 40; loss -0.011 steady at 0.38s; ckpt on server",
+      "decision": "reject",
+      "parameters": 34762392620,
+      "budgets": {
+        "1800": {
+          "attempt_id": "probe-1800-01",
+          "schedule_kind": "standalone",
+          "metrics": {
+            "val_bpb": 0.8152318304486431,
+            "core": 0.19856647681089948,
+            "step_ms": 380.0,
+            "tokens_per_second": 2696548.501929599,
+            "loss": 2.7047,
+            "steps": 4403,
+            "total_tokens": 4616880128
+          },
+          "snapshot_composite_proxy": 0.9152628354412221,
+          "evidence": [
+            "runs/48-narrow-hostmem67m/artifacts/probe-1800-01.json",
+            "runs/48-narrow-hostmem67m/artifacts/probe-1800-01-analysis.json",
+            "runs/48-narrow-hostmem67m/artifacts/probe-1800-01-transfer.json"
+          ]
+        }
+      },
+      "report": "runs/48-narrow-hostmem67m/report.md"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-10-11T01:58:05.387669+00:00",
+  "parents": [
+    "06-norm-restore",
+    "06-norm-restore-value-draft",
+    "10-xsa-strength-pm",
+    "10-xsa-strength-pm-value-draft"
+  ],
+  "checks": [
+    "FP32 output/input/skip/W1/W2/bias/scale gradients versus independent FP64 within2e-6",
+    "Exact FP32/BF16 identity; shared initialization/RNG/logits/common gradients preserved",
+    "Four existing U-skips only; all parameters assigned once; separate generator Adam decay groups",
+    "Actual two-rank Gloo/referenceAdam weights and moments over four events",
+    "Real block.forward_glue CPU arithmetic stand-ins preserve gated skip/input/generator gradients",
+    "Learned generator finite/nonzero gradients; exact learned checkpoint roundtrip",
+    "Causal/batch-invariant/stateless official adapter checks"
+  ],
+  "limitations": "CPU only. Gloo AVG uses SUM/world adapter. Neuron compiled gate/glue integration, device gradients/rank hashes, peak memory, speed/quality remain unmeasured. No12registration or launch; wait11verifiedhandoff/selection."
+}

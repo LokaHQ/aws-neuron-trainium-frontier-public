@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "source_matches_renderer": true,
+  "shared_initial_weights_bitwise": true,
+  "zero_memory_initial_logits_bitwise": true,
+  "causal": true,
+  "batch_independent": true,
+  "state_preserving": true,
+  "checkpoint_roundtrip_bitwise": true,
+  "optimizer_coverage": true,
+  "memory_gradients_finite": true,
+  "cartesian_retrieval_exact": true,
+  "tiled_routing_matches_full": true,
+  "column_optimizer_matches_torch": true,
+  "column_exchange": [
+    {
+      "passed": true,
+      "rank": 0,
+      "world": 4,
+      "output_max_abs": 0.0,
+      "score_grad_max_abs": 9.5367431640625e-07,
+      "value_grad_max_abs": 0.0
+    },
+    {
+      "passed": true,
+      "rank": 1,
+      "world": 4,
+      "output_max_abs": 0.0,
+      "score_grad_max_abs": 4.76837158203125e-07,
+      "value_grad_max_abs": 0.0
+    },
+    {
+      "passed": true,
+      "rank": 2,
+      "world": 4,
+      "output_max_abs": 0.0,
+      "score_grad_max_abs": 4.76837158203125e-07,
+      "value_grad_max_abs": 0.0
+    },
+    {
+      "passed": true,
+      "rank": 3,
+      "world": 4,
+      "output_max_abs": 0.0,
+      "score_grad_max_abs": 4.76837158203125e-07,
+      "value_grad_max_abs": 0.0
+    }
+  ],
+  "scope": "Disposable CPU models and4 local Gloo ranks, not device proof"
+}

@@ -1,0 +1,69 @@
+{
+ "run": "137-optstack-119",
+ "declared_at_utc": "2026-10-30T09:45:00Z",
+ "authority": "the collaborator, 2026-10-30 (session chat): blind packages of maxcore-04 with run 129's matrix LR x0.75 and with 129's plus 128's weight decay x0.5 ('Built everything, and I will submit all in a row'). Four-hour device attempts below need the collaborator’s explicit order; none is ordered yet.",
+ "mechanism": "Both constants scored positive official BPB as one-constant blind variants of sub-58984305 (maxcore02): MATRIX_LR x0.75 (129, sub-66bc71bb: BPB -0.0017) and WEIGHT_DECAY x0.5 (128, sub-ef8024d5: BPB -0.0023). The LR was tuned with 30-minute probes and the optimum falls with training length; the decay timescale (~765 updates, ~4% of a four-hour run) is short against the literature's ~15%. This run carries them onto maxcore-04, singly (LR) and together.",
+ "parent": {
+  "run": "119-autodata-103",
+  "train_py_sha256_prefix": "7cd4167d",
+  "configuration": "maxcore-04 (package_119.MAXCORE04_ENV), the configuration of 119 full-14400-maxcore04-01 and its blind package submission-20261029-05",
+  "inference_py": "run 103's, unchanged"
+ },
+ "source": {
+  "train_py_sha256": "bb1c82424672435bcec9ad6678184dd4951882bbde44ecdac073534de6e911cd",
+  "generator": "support/port137.py (2 anchored edits)"
+ },
+ "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+ "local_checks": "support/check_137.py passed (artifacts/local-checks.json)",
+ "topology": "64 ranks, LNC2, device batch 16, 1,048,576-token updates, seed 42, prepare's reader, all 6,500 permitted shards verified",
+ "blind_packages": [
+  {
+   "label": "20261030-01",
+   "arm": "mlr075",
+   "zip": "artifacts/submission-20261030-01.zip",
+   "train_py_sha256": "286ca949008787731f160b79b96d59bd9dca2cca557e507e202bd5a9c8e2663a"
+  },
+  {
+   "label": "20261030-02",
+   "arm": "mlr075wd050",
+   "zip": "artifacts/submission-20261030-02.zip",
+   "train_py_sha256": "6ce5ea01eb5a0b20064d0e4e8a1ca473367147e564856027d1a62b91e4567d99"
+  }
+ ],
+ "attempts": [
+  {
+   "label": "mlr075wd050",
+   "attempt": "full-14400-mlr075wd050-01",
+   "command": "support/run_full.sh mlr075wd050 0.75 0.5",
+   "condition": "ordered: the collaborator, 2026-10-30 ~09:50Z (session chat): \"Yes, launch the 137 four-hour with both after the probe; I will submit the three blind submissions.\" Launched after 119 probe-1800-olt-04-07 and its scorers, on an idle device. HELD 2026-10-30T09:50Z before it started (no device use, no outputs): the ubuntu-d9 session relayed the collaborator’s override in that session (~09:52Z): \"No bro this is more important let's optimize this probe and stuff to have fast speed, because this is something I'm trusting we will have more impact !\". Relaunch only on the collaborator’s re-order."
+  },
+  {
+   "label": "mlr075",
+   "attempt": "full-14400-mlr075-01",
+   "command": "support/run_full.sh mlr075 0.75 1",
+   "condition": "the collaborator’s explicit order"
+  }
+ ],
+ "budget": "14400 s each, then both pinned scorers",
+ "control": {
+  "attempt": "119-autodata-103 full-14400-maxcore04-01",
+  "updates": 18518,
+  "val_bpb": 0.7185064224348041,
+  "core": 0.3438390823401476
+ },
+ "noise": "four-hour CORE binomial SE ~0.0063 (a change is real beyond ~+/-0.012); BPB between equivalent runs within ~0.0003",
+ "numerical_bounds": "unchanged from run 119/103; any non-finite loss stops the run",
+ "decision_criterion": {
+  "blind": "against the maxcore-04 package's official BPB once scored: lower by >= 0.0008 positive; higher by >= 0.0008 negative; between inconclusive",
+  "four_hour": "pass: val BPB at least 0.0008 below the control's AND CORE not more than 0.012 below it; otherwise not kept"
+ },
+ "compliance": {
+  "large_tensors": "unchanged from run 119/103: hashed memory tables start at zero and change only through gradients of the model's own loss",
+  "remaining_checkpoint_bytes": "unchanged from run 103 (stored-data receipt of 103 full-14400-01)",
+  "fitted_values": "none",
+  "hyperparameters": "multipliers chosen from official BPB of our own blind submissions (experiment-selected hyperparameters)",
+  "training_text": "prepare's reader over shards 00000-06499 with maxcore-04's re-laid layouts of the same text (run 119 artifacts/audit-first-shards-maxcore04.json passed)"
+ },
+ "cost": "about 5 device-hours per attempt (14,400 s training, public BPB, CORE)",
+ "notes": "0.04375*0.75 evaluates to 0.032812499999999994 in the device run's switch and 0.0328125 in the frozen package; both round to the same fp32 value. 0.0299*0.5 equals 0.01495 exactly."
+}

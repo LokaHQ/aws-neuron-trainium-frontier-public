@@ -1,0 +1,35 @@
+{
+  "run_id": "117-moe-doccap-113",
+  "files": [
+    {
+      "path": "autoresearch/runs/117-moe-doccap-113/report.md",
+      "bytes": 5476,
+      "sha256": "1588157f6a0ff96a5816318a2a6191dad9fb6e25d656b80bc95fe181a5ee7b06"
+    },
+    {
+      "path": "autoresearch/runs/117-moe-doccap-113/artifacts/final-pt-sha256-probe-1800-01.txt",
+      "bytes": 118,
+      "sha256": "42e57f9dad04d65ff1b77b3e14dc5703a4fa85a7ccbdb8558e8dfc24167ecfa9"
+    }
+  ],
+  "local_only_profiling_files": [],
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "archive": {
+    "bytes": 3337,
+    "sha256": "505583e538342c34cc6b488a95836032fb78b4811d5dac72e75b29a3ee44038c"
+  },
+  "parts": [
+    {
+      "name": "repository-evidence-20261105-complete.tar.gz.part-000",
+      "bytes": 3337,
+      "sha256": "505583e538342c34cc6b488a95836032fb78b4811d5dac72e75b29a3ee44038c"
+    }
+  ],
+  "restore": "Concatenate parts in listed order, verify the concatenated SHA256, extract gzip tar, then verify each file against _repository-manifest.json.",
+  "raw_snapshot": {
+    "path": "autoresearch/runs/117-moe-doccap-113/out/import-20261105-complete/server-snapshot-20261105-complete.tar.gz",
+    "bytes": 3676,
+    "sha256": "4cbff073f50de455f344614aa3b9724e69e043b003f821330bfb9ff7c7eda7dc",
+    "storage": "Local ignored output; complete source snapshot including large historical profiles."
+  }
+}

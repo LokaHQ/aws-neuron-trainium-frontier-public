@@ -1,0 +1,28 @@
+{
+  "standalone_profiles_ms": {
+    "proj_pm_fwd": {
+      "total": 0.33,
+      "pe": 0.3
+    },
+    "proj_pm_bwd": {
+      "total": 0.56,
+      "pe": 0.5
+    }
+  },
+  "device_forward": {
+    "bitwise_vs_merge_plus_compiled_proj": true,
+    "ms_fused": 0.317,
+    "ms_parent": 0.609
+  },
+  "device_backward_max_rel_vs_production": {
+    "fwd": 0.00287,
+    "dy_pm": 0.00452,
+    "dw": 0.0024
+  },
+  "rejected_this_round": {
+    "23-mlp-addnorm": "add-norm folded into the FP8 MLP kernels: bitwise identical, but forward 1.749 vs 1.802 ms and backward 2.05 vs 1.876 ms per layer (<1 ms/update) - not run",
+    "fp8_wgrad": "NKI FP8 weight-gradient GEMM: dW1 0.75 ms, dW2 1.21 ms vs XLA bf16 ~0.9 ms each; on-chip quantization (ScalarE) and bf16 input DMA bound - not pursued",
+    "torch_scaled_mm": "not lowered by the neuron backend (failed to legalize)"
+  },
+  "passed": true
+}

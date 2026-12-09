@@ -1,0 +1,30 @@
+{
+  "scope": "one LNC2 core, unscored",
+  "script": "support/device_check_scoring.py",
+  "result_batch1": {
+    "ms_kernel_forward": 20.1,
+    "ms_eager_forward": 156.25,
+    "logp_max_abs": 4.86e-05,
+    "nll_kernel": 9.923974990844727,
+    "nll_eager": 9.923979759216309
+  },
+  "result_batch4": {
+    "ms_kernel_forward": 42.54,
+    "ms_eager_forward": 694.71,
+    "logp_max_abs": 4.96e-05,
+    "nll_kernel": 10.183485984802246,
+    "nll_eager": 10.183488845825195
+  },
+  "profile_before": {
+    "script": "support/profile_scoring.py",
+    "full_forward_cplm_ms": 156.17,
+    "full_forward_no_cplm_ms": 11.12,
+    "scatter_add_ms": 134.97
+  },
+  "end_to_end": {
+    "public_bpb_seconds_eager": 750,
+    "public_bpb_seconds_kernel": 177.45,
+    "core_wall_seconds_kernel": 435.0021732500172
+  },
+  "passed": true
+}

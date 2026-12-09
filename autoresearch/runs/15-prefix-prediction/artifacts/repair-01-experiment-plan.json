@@ -1,0 +1,356 @@
+{
+  "source_sha256": "296b57b39da3c45bd8b707fec1f2cdbe9559119a34ae683ce187ceda39cb34df",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "grad_accumulation": 1,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "step_ceiling_sufficient": true
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "run_id": "15-prefix-prediction",
+  "created_at_utc": "2026-10-11T06:50:31.171680+00:00",
+  "phase": "complete",
+  "control": {
+    "run_id": "06-norm-restore",
+    "attempt_id": "probe-1800-repair-01",
+    "budget_seconds": 1800
+  },
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "hypothesis": "Proper-byte-prefix auxiliary CE may improve fixed-budget representations; isolated integration repair reuses unchanged original CE forward loss/LSE to preserve exact zero-weight behavior.",
+  "evidence_basis": [
+    "User idea15; pinnedPR337 imported kernel/modular helper and verified competition tokenizer map",
+    "Earlier dependent ngram ideas12/13/14 deferred after16 failed bothdirections and completehandoff",
+    "CPU actual instruction/wrapper/Gloo/checkpoint, smallshape preciseTrn2LNC2 NKI simulation and fullshape CPU orchestration only; native gate pending",
+    "17 frozen native gate rejected exact zero-weight loss; new identity18 reuses unchanged original primary reduction, bounds/objective/backward unchanged."
+  ],
+  "prediction": "BPB strictly below 0.8412059308205347 AND CORE at least 0.18274235237076927 at1800s; native device parity/finite stability passing.",
+  "primary_criterion": {
+    "val_bpb": "strictly lower than matched1800s control",
+    "core": "no decrease relative to matched1800s control",
+    "tolerance": 0.0,
+    "interpretation": "Observed seed42 probe evidence only. Repeat or mark inconclusive if noise/comparability obscures direction; no minimum percentage gain and no raw-metric averaging.",
+    "val_bpb_strict_upper_bound": 0.8412059308205347,
+    "core_inclusive_lower_bound": 0.18274235237076927,
+    "device_fixture_required": "passed"
+  },
+  "falsifier": "Map/source/hash/selected dispatch or native parity fails; nonfinite instability; either declared quality direction fails; corpus/budget/checkpoint/evaluation evidence missing. Never loosen observed tolerances or add upstream MTP/sigmoid cap/FP8 gradient recipe.",
+  "intended_differences": {
+    "status": "Separate repair renderer, original forward plus auxiliary kernel and combined backward passed CPU instruction/wrapper/Gloo/checkpoint, fullshape CPU harness and smallshape preciseTrn2LNC2 NKI CPU simulation; no native execution",
+    "tier_seconds": 1800,
+    "objective": "For N parent valid training targets: mean_i[CE(c(z_i),y_i) + w(t)*1[prefix(y_i)>=0]*CE(c(z_i),prefix(y_i))]. c(z)=10*tanh(z/10), same parent logits. Divide by N, not eligible-prefix count or 1+w; do not alter primary-target weight. No auxiliary inference term or new prediction head.",
+    "derivative": "[(1+w*valid)*softmax(c)-onehot(y)-w*valid*onehot(prefix)]*(1-tanh(z/10)^2)/N. Accumulate coincident correction columns before rounding/overwrite. Fixed FP64 reference tests cover missing prefixes and duplicate columns, even though proper-prefix mapping itself has no self-targets.",
+    "weight_policy": "Use existing synchronized charged-training progress / selected1800 or14400 budget. .25 for first third, linear to0 at two thirds,0 thereafter; initial startup steps use .25. Runtime FP32 [1] weight, same compiled graph throughout; no step-count or full-horizon extrapolation.",
+    "selected_path": "Call unchanged original softcap_ce_fwd to materialize primary loss/LSE, then separate softcap_prefix_aux_fwd gathers the auxiliary target and adds masked weighted CE. Original primary loss bits pass through exactly at zero coefficient. No duplicate vocabulary reduction. Dense FP32 combined backward corrections then BF16 round are unchanged from17. Runtime coefficient clone, actual compiled_head/customwrapper/eager objective hooks; original CE kernels/optimizer/load_for_eval AST unchanged. Inference remains parent.",
+    "checkpoint_inference": "Static map and coefficient are training-only plain attributes, absent from state_dict; strict fresh load_for_eval uses parent logits. Zero-coefficient common CPU gradients and shared initialweights/RNG/logits exact/within2e-6; learned checkpoint and official causal/batch/stateless checks passed. No tokenizer/evaluator/data edits.",
+    "unchanged": "Model/optimizer/cadence/precision/attention/XSA/MLP/embedding paths/inference/32K tokenization/data/64LNC2/seed42/batch16/global1048576/accum1/EMA/globalnorm/cooldown/15sreserve, except isolated additional training objective.",
+    "excluded": "MTP, upstream sigmoid cap/FP8 loss gradients, external GPT2 tokens, reduced training steps, auxiliary inference distribution and upstream record speed/quality claims."
+  },
+  "matched_conditions": "06-norm-restore: all6500/64LNC2/freshseed42/batch16/global1048576/accum1; unchanged model/output head/tanhcap10/selected attention/XSA/MLP/embeddings/optimizer/LRs/inference/EMAglobalnorm/15sreserve/50%cooldown/20warmup. Only declared training objective differs.",
+  "parity_tolerances": {
+    "loss_relative_l2": 2e-05,
+    "loss_scaled_max": 5e-05,
+    "lse_relative_l2": 2e-05,
+    "lse_scaled_max": 5e-05,
+    "gradient_relative_l2": 0.006,
+    "gradient_scaled_max": 0.012,
+    "weight_zero_parent_loss": "exact",
+    "weight_zero_parent_gradient": [
+      0.006,
+      0.012
+    ],
+    "head_logits_input_weight_gradients_and_wrapper_composition": "exact",
+    "finite_shape_guards": "required"
+  },
+  "cost": {
+    "training_budget_seconds": 1800,
+    "training_startup_cap_seconds": 1800,
+    "training_hang_limit_seconds": 5400,
+    "bpb_timeout_seconds": 1200,
+    "core_scoring_cap_seconds": 3600,
+    "core_compile_cap_seconds": 3600,
+    "total_expected_minutes": "60\u2013120 including fullshape native compilation/FP64hostreferences/startup,1800s training,bothscorers/checksumexport/UI; reserve180min,launch before12:00UTC for15:00UTC cutoff. Current06:xxUTC leaves over7h. Noautomaticfullqueue.",
+    "prefix_prediction": {
+      "parameters_added": 0,
+      "map_int32_bytes": 131072,
+      "estimate_scope": "Static128KiB map/rank, auxiliary targets/masks/gathers and dense FP32 correction tiles. Repair adds one NKI call plus64KiB primary-loss read/64KiB LSE read/64KiB output atN16384. Estimates only; no measured peakmemory/whole-step speed claim.",
+      "falsifier": "Selected dispatch/map/hash/parity/nonfinite instability blocks training; either strictBPB<.8412059308205347 orCORE>=.18274235237076927 fails rejects candidate. No tolerance loosening, allcompile/hostreferences/syncstartupcap/excess accounted.",
+      "horizon": "Same weight fractions and architecture at1800/14400; no short KEEP/linear full-quality prediction. Fresh14400 and confirmedjointscore requiredpromotion; no automaticfullqueue."
+    }
+  },
+  "horizon_mapping": {
+    "1800": {
+      "warmup_steps": 20,
+      "cooldown_start_seconds": 900,
+      "cooldown_end_seconds": 1800,
+      "floor": 0.02,
+      "levels": 32,
+      "momentum_warmup_steps": 240,
+      "momentum_tail_updates": 50,
+      "ema_start_seconds": 1620.0,
+      "ema_half_life_seconds": 36.0,
+      "prefix_weight_peak": 0.25,
+      "prefix_plateau_end_seconds": 600.0,
+      "prefix_decay_end_seconds": 1200.0,
+      "checkpoint_reserve_seconds": 15
+    },
+    "14400": {
+      "warmup_steps": 20,
+      "cooldown_start_seconds": 7200,
+      "cooldown_end_seconds": 14400,
+      "floor": 0.02,
+      "levels": 32,
+      "momentum_warmup_steps": 240,
+      "momentum_tail_updates": 50,
+      "ema_start_seconds": 12960.0,
+      "ema_half_life_seconds": 288.0,
+      "prefix_weight_peak": 0.25,
+      "prefix_plateau_end_seconds": 4800.0,
+      "prefix_decay_end_seconds": 9600.0,
+      "checkpoint_reserve_seconds": 15
+    },
+    "policy": "Prefixweight .25firstthird,linear0secondthird,0lastthird basedexisting synchronized chargedtime/budget; same fractions at1800/14400. Parent50%cooldown/20stepwarmup/EMAstart1620/12960s/half-life36/288s preserved. Mapbuild/nativegate/allcompile/reference/sync included unchanged startupcap/excess; no hiddenupdates or linear quality extrapolation."
+  },
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-repair-01",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "device_batch_size": 16,
+      "global_batch_tokens": 1048576,
+      "cooldown_start_seconds": 900,
+      "cooldown_end_seconds": 1800,
+      "training_hang_limit_seconds": 5400,
+      "phase": "running",
+      "launched_at_utc": "2026-10-11T06:55:01.462285+00:00",
+      "launch_ssm_command_id": "7793af89-aad5-495e-bdcc-2ac9f665e4d2",
+      "server_stage_commit": "210f14d"
+    }
+  ],
+  "decision_policy": "Probe remains inconclusive/probe/pending. Strict lower BPB and no CORE decline for provisional parent selection. Full fresh14400s and confirmed joint scoring required for KEEP; no automatic full queue.",
+  "campaign_deadline_utc": "2026-10-11T15:00:00Z",
+  "averaging": {
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "start_fraction": 0.9,
+    "half_life_fraction": 0.02,
+    "period_updates": 10,
+    "blend": 0.65,
+    "norm_restoration": true,
+    "ema_buffer_bytes_per_rank_est": 4194304,
+    "checkpoint_finalization_reserve_seconds": 15,
+    "extra_reserve_vs_parent_seconds": 0,
+    "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+    "extra_reserve_vs_retained01_seconds": 10
+  },
+  "norm_restoration": {
+    "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "terminal_all_reduce_payload_bytes": 16,
+    "zero_current_norm": "leave unchanged",
+    "norm_ratio_dtype": "float32",
+    "whole_matrix_not_per_shard": true,
+    "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+    "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+  },
+  "local_handoff": "complete: all68files checksum verified and local UI inspected",
+  "prefix_prediction": {
+    "sources": [
+      {
+        "url": "https://github.com/jvarho/modded/blob/40faeeefff33fa667aa3d6674dd51aaec144c598/train_gpt.py",
+        "head": "40faeeefff33fa667aa3d6674dd51aaec144c598",
+        "cached_source": "/tmp/frontier-prefix-audit/train-337.py",
+        "bytes": 106101,
+        "sha256": "57361a5709d71fba92350eef0f484e25522110f9abaf938dccce4e007dc16113"
+      },
+      {
+        "url": "https://github.com/jvarho/modded/blob/40faeeefff33fa667aa3d6674dd51aaec144c598/triton_kernels.py",
+        "head": "40faeeefff33fa667aa3d6674dd51aaec144c598",
+        "cached_source": "/tmp/frontier-prefix-audit/triton_kernels.py",
+        "bytes": 37928,
+        "sha256": "bf7ce08845c912fc952e63c4679976890f58361d22087e425a2cab8a4bbbf772"
+      },
+      {
+        "url": "https://github.com/devenpzak/modded-nanogpt/blob/5fa89a1462e72e8b0c4d3a30f61b682c8eba0051/track_1_short/model/prefix_prediction.py",
+        "head": "5fa89a1462e72e8b0c4d3a30f61b682c8eba0051",
+        "cached_source": "/tmp/frontier-prefix-audit/prefix_prediction.py",
+        "bytes": 2407,
+        "sha256": "22aba6065addaea0014d81dbea861b28c8aa9a67aaec2e4765230cc4338b13fa"
+      }
+    ],
+    "upstream_audit": {
+      "PR337": "Maps the next-token target to its longest nonempty proper byte prefix in GPT2 vocabulary; adds a weighted CE term using the same logits/normalizer. Invalid prefixes contribute zero. Prefix weight is .25 in first third, decays .25 to zero in second, then zero. Original objective also includes MTP, sigmoid cap and FP8 gradient scaling; exclude those from this isolated change.",
+      "kernel_dependency": "train_gpt.py imports FusedSoftcappedCrossEntropy from pinned triton_kernels.py; prefix terms affect both loss and the total probability-gradient weight, with corrections for duplicate target columns. Source inspection only; CUDA code is not a Neuron implementation.",
+      "modular": "Pinned helper partitions static GPT2 vocabulary construction by second byte and combines rank buckets with MAX. Adapt only proper-byte-prefix semantics to verified competition vocabulary. Do not download GPT2 tokenizer or use its IDs."
+    },
+    "static_map": {
+      "helper": "support/prefix_map.py",
+      "checks": "artifacts/mapping-checks.json",
+      "reproduce": "uv run --locked python autoresearch/ideas/drafts/prefix-prediction-stable/check_mapping.py",
+      "vocabulary_policy": "Read only existing verified organizer tokenizer mergeable byte ranks. Exclude special tokens; absent/empty/one-byte/no nonempty proper prefix -> -1. No decode-to-Unicode roundtrip, corpus counts or evaluation inputs.",
+      "vocab_size": 32768,
+      "eligible_prefix_targets": 32503,
+      "ineligible_prefix_targets": 265,
+      "prefix_map_int32_le_sha256": "8b352e88468086bb9a71a03803e8cdf50b94e566ded8ae2a448b749ae425ee33",
+      "tokenizer_sha256": "ae73c5f7a960edc56022dfd46a653df2b9b38d84456e5e9f48eb5e02a60c21c2",
+      "token_bytes_sha256": "009ef93d20dd4684497c19c4b7fed29278b53f20022d2dc39264e27b9eefa2a8",
+      "timing": "0.0144s is one local CPU observation, not server timing or a budget exemption. Rebuild from the already-loaded fixed tokenizer inside launch-to-fifth-boundary startup, record map hash/build time; preserve existing cap/excess charging. No extra optimizer work/RNG advance."
+    },
+    "isolated_adaptation": {
+      "status": "Separate repair renderer, original forward plus auxiliary kernel and combined backward passed CPU instruction/wrapper/Gloo/checkpoint, fullshape CPU harness and smallshape preciseTrn2LNC2 NKI CPU simulation; no native execution",
+      "tier_seconds": 1800,
+      "objective": "For N parent valid training targets: mean_i[CE(c(z_i),y_i) + w(t)*1[prefix(y_i)>=0]*CE(c(z_i),prefix(y_i))]. c(z)=10*tanh(z/10), same parent logits. Divide by N, not eligible-prefix count or 1+w; do not alter primary-target weight. No auxiliary inference term or new prediction head.",
+      "derivative": "[(1+w*valid)*softmax(c)-onehot(y)-w*valid*onehot(prefix)]*(1-tanh(z/10)^2)/N. Accumulate coincident correction columns before rounding/overwrite. Fixed FP64 reference tests cover missing prefixes and duplicate columns, even though proper-prefix mapping itself has no self-targets.",
+      "weight_policy": "Use existing synchronized charged-training progress / selected1800 or14400 budget. .25 for first third, linear to0 at two thirds,0 thereafter; initial startup steps use .25. Runtime FP32 [1] weight, same compiled graph throughout; no step-count or full-horizon extrapolation.",
+      "selected_path": "Call unchanged original softcap_ce_fwd to materialize primary loss/LSE, then separate softcap_prefix_aux_fwd gathers the auxiliary target and adds masked weighted CE. Original primary loss bits pass through exactly at zero coefficient. No duplicate vocabulary reduction. Dense FP32 combined backward corrections then BF16 round are unchanged from17. Runtime coefficient clone, actual compiled_head/customwrapper/eager objective hooks; original CE kernels/optimizer/load_for_eval AST unchanged. Inference remains parent.",
+      "checkpoint_inference": "Static map and coefficient are training-only plain attributes, absent from state_dict; strict fresh load_for_eval uses parent logits. Zero-coefficient common CPU gradients and shared initialweights/RNG/logits exact/within2e-6; learned checkpoint and official causal/batch/stateless checks passed. No tokenizer/evaluator/data edits.",
+      "unchanged": "Model/optimizer/cadence/precision/attention/XSA/MLP/embedding paths/inference/32K tokenization/data/64LNC2/seed42/batch16/global1048576/accum1/EMA/globalnorm/cooldown/15sreserve, except isolated additional training objective.",
+      "excluded": "MTP, upstream sigmoid cap/FP8 loss gradients, external GPT2 tokens, reduced training steps, auxiliary inference distribution and upstream record speed/quality claims."
+    },
+    "cost_and_falsifier": {
+      "parameters_added": 0,
+      "map_int32_bytes": 131072,
+      "estimate_scope": "Static128KiB map/rank, auxiliary targets/masks/gathers and dense FP32 correction tiles. Repair adds one NKI call plus64KiB primary-loss read/64KiB LSE read/64KiB output atN16384. Estimates only; no measured peakmemory/whole-step speed claim.",
+      "falsifier": "Wrong actual selected dispatch, map/hash mismatch, incorrect masking/duplicate gradients, nonfinite or native-parity failure blocks training; failed declared quality/stability criterion rejects candidate. Numeric parent quality thresholds/cost/horizon and exact sources only after canonical parent selection.",
+      "horizon": "Same weight fractions and architecture at1800/14400; no short KEEP/linear full-quality prediction. Fresh14400 and confirmedjointscore requiredpromotion; no automaticfullqueue."
+    },
+    "cpu_checks": {
+      "reproduce": "uv run --locked python autoresearch/ideas/drafts/prefix-prediction-stable/check_draft.py",
+      "receipt": "draft-checks.json",
+      "instruction_reference": "Actual unchanged original forward plus separate auxiliary and combined backward instructions interpreted with NumPy address/ownership vsFP64,24cases/parent; arbitrary perturbed original loss exact passthrough at zero coefficient. Actual autograd wrapper uses interpreted launches and saved-weight mutation. Not NKI simulation.",
+      "distributed": "Actual two-rank Gloo SUM/world synchronization and parent AnvilAdamW scalar group vs full-batch torch AdamW gradients/weights/moments for .25/.125/0; both06/16 variants.",
+      "simulation": "simulate_check.py; simulator-attempts/01/receipt.json and simulator-result.json. Asserted NKI_PRECISE_FP=1/NEURON_PLATFORM_TARGET_OVERRIDE=trn2/grid2. N256/V512 andN384/V768 random/saturated/masked/duplicates weight0/.25. Original forward\u2192auxiliary\u2192combined backward, exact zero-coefficient original loss. Maxloss2.9439914719375793e-6,gradientL2<=2.9358370738918893e-6. CPU simulation only;4source/result sizes/SHA verified, server originals retained.",
+      "api_audit": "runtime-api-audit.json"
+    },
+    "device_gate": {
+      "state": "Prepared and fullshape CPU harness passed; no native execution or canonical registration/launch",
+      "source": "device_check.py",
+      "cpu_harness": "check_device_harness.py",
+      "shape": [
+        16384,
+        32768,
+        1024
+      ],
+      "native_path": "Selected existing compiled_head: BF16 input, FP32 head cast toBF16 with existing RMS; actual prefix autograd wrapper calls unchanged original CEforward then separate auxiliary NKI kernel, combined backward grid2. Full-width dense native head workload; CPU sparse stand-in is orchestration only.",
+      "cases": "Original mapped random BF16 logits; duplicate primary/prefix columns with saturated logits; all missing auxiliary/zero logits. Each coefficient0/.25. Independent chunked FP64 shared-normalizer loss/LSE/gradient on actual BF16 input. Weightzero original CE forward exact and backward within fixed BF16 bounds. Actual fullshape compiled head/wrapper, coefficient mutation verifies saved weight; repeated direct-kernel+head backward exact.",
+      "fixed_bounds_before_device": {
+        "loss_relative_l2": 2e-05,
+        "loss_scaled_max": 5e-05,
+        "lse_relative_l2": 2e-05,
+        "lse_scaled_max": 5e-05,
+        "gradient_relative_l2": 0.006,
+        "gradient_scaled_max": 0.012,
+        "weight_zero_parent_loss": "exact",
+        "weight_zero_parent_gradient": [
+          0.006,
+          0.012
+        ],
+        "head_logits_input_weight_gradients_and_wrapper_composition": "exact",
+        "finite_shape_guards": "required"
+      },
+      "receipt": "prefix-device-parity.json; original exclusive, repeats fail separately, export even failure",
+      "accounting": "After compiled islands, before loader/first optimizer, rankzero executes/all64MAX failure andsync. IndependentCPUgenerator/no global RNG advance/zerooptimizerupdates. All compilation/CPUreferences/sync count in existing1800s startupcap and excess. Retained06 parent, only prefix fixture executes.",
+      "limitations": "No native/devicegradient/64rankagreement/peakmemory/speed/quality evidence. CPU sparse head stand-in does not prove dense native GEMM; direct mathematical staticmap checks remain separate.",
+      "cpu_harness_receipt": "device-harness-checks.json"
+    }
+  },
+  "execution_support_sha256": {
+    "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+    "prefix_map.py": "cac0e3103d3e61cae1e4e196acb735b9873d8ad0379297a6c2822b1b81f9b67e",
+    "render_candidate.py": "1c55c4e4e4016f652554027fb0c909471a26532c62fb07ce192e0a42a2690b5a",
+    "check_draft.py": "0fdc898e8c8fecf85ee6037f17bef3844fad62b077e43d4f9099d308dd58cefd",
+    "check_candidate.py": "a316911120ec98bec1dae374e4750706954cd7c49c48ecf82920c8ed6ced3d4b",
+    "run_control.sh": "6327da80c57714e3fcbf717a7933374131232077607d2916250240385ee0d755",
+    "evaluate_core.sh": "cd55784801f75a5223643db956a63eadfe10dfeb93aafb8722d4cf1f3167b681",
+    "objective.py.in": "77726eabe89250681583cfcc2b814958d40c6b4eaae4e0bcd035fe9bffb1f2df",
+    "device_check.py": "57108bab15da6b2b70dfaa3d3f951004131316d4c7c0e8d95a0ba8290d1c5880",
+    "check_mapping.py": "5875cc8cf57f009eaf5d1ec0d4ec6cae2335fdf201b18afa89bc3678c0aafeb3",
+    "check_device_harness.py": "3a930154b87b67535190db3c8476479fc7c3be4e6e13d07b20d0091c766cc90c"
+  },
+  "repair_of": {
+    "run_id": "15-prefix-prediction",
+    "attempt_id": "probe-1800-repair-01",
+    "failure": "Exact zero-weight original loss rejected before optimizer; frozen59-file checksum/UI handoff ecece4c"
+  },
+  "local_checks": "local-checks.json",
+  "device_harness_checks": "device-harness-checks.json",
+  "prelaunch_ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T06:53:40.945133+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "Planned18/threeNULLslots/matched1800sparent06/exactnumericcriteria",
+      "Rendered originalCEforwardreuse+auxkernel/unchangedexactbounds/objective/horizon/cost/accounting",
+      "CPU/simulation/fullshapeharness distinguished from pendingnative/devicegradient/rankhash/memory/speed/quality"
+    ]
+  },
+  "provisional_result": {
+    "criterion_passed": false,
+    "selected_provisional_parent": "06-norm-restore",
+    "evidence": "probe-1800-repair-01-comparison.json",
+    "scope": "Probe inconclusive/pending; full validation required"
+  },
+  "schedule_integration_issue": {
+    "status": "noncompliant-with-predeclared-schedule",
+    "actual_weight": 0.25,
+    "intended_weight": ".25firstthird,linear0secondthird,0lastthird",
+    "cause": "synced_progress fraction passed into elapsed_seconds helper; division by budget keeps helper in firstthird",
+    "frozen_source_sha256": "296b57b39da3c45bd8b707fec1f2cdbe9559119a34ae683ce187ceda39cb34df",
+    "proof": "../../../ideas/drafts/prefix-prediction-clock/schedule-checks.json",
+    "interpretation": "Both scores fail; cannot infer declared decaying-objective quality from this constant-weight attempt",
+    "repair": "new19-prefix-prediction-clock against06 after18completehandoff; no frozen18edit/relaunch"
+  },
+  "ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T07:52:40.119216+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "All three budget slots;1800s BPB/CORE and matched06 deltas",
+      "Rendered report/source/evidence links and retained06 criterion",
+      "Loaded training figure; curve and sampled-step units inspected"
+    ]
+  }
+}

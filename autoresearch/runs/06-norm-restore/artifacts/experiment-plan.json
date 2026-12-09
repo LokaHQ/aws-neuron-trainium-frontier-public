@@ -1,0 +1,209 @@
+{
+  "source_sha256": "0615588fe0b43a7baaad9f4c6dff0152111951b22137d5e1b6a035e4dc8d84d2",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "grad_accumulation": 1,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": 55000,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "Planning extrapolation from measured01 batch16; not a full result"
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "run_id": "06-norm-restore",
+  "created_at_utc": "2026-10-10T23:03:38.268944+00:00",
+  "phase": "complete",
+  "control": {
+    "run_id": "05-late-ema",
+    "attempt_id": "probe-1800-01",
+    "budget_seconds": 1800
+  },
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "hypothesis": "Restore global pre-EMA Frobenius norms after blending to preserve final-iterate scale while retaining averaged direction.",
+  "evidence_basis": [
+    "User idea3 and pinnedPR360pre-shipFrobeniusnormrestoration",
+    "Actual2-rankCPU globalnorm reduction,unequalshardenergy,FP32/BF16/zero/prime and averaged-restored checkpoint/adapter checks passed"
+  ],
+  "prediction": "BPB strictly below0.841220796094414 and CORE at least0.17770912968035388 at1800s;finite loss/compliant checkpoint and scorers.",
+  "primary_criterion": {
+    "val_bpb": "strictly lower than matched1800s control",
+    "core": "no decrease relative to matched1800s control",
+    "tolerance": 0.0,
+    "interpretation": "Observed seed42 probe evidence only. Repeat or mark inconclusive if noise/comparability obscures direction; no minimum percentage gain and no raw-metric averaging."
+  },
+  "falsifier": "Either quality criterion fails, finite/stability or scorer gates fail, required data/outputs are missing, or charged budget/size cap is exceeded. A quality tradeoff is inconclusive under unresolved joint normalization, never silently accepted.",
+  "intended_differences": "Only terminal global Frobenius norm restoration of05EMA-selected embedding/output-head groups and first-real-step exact-copy shape priming. One16-byteSUMallreduce of squared norms,FP32scale/cast beforeexistinggathers. Same15sreserve,EMAwindow/half-life/cadence/blend and all learning settings.",
+  "matched_conditions": "05-late-ema full64-rankLNC2/native runtime,seed42freshinit,all6500shards,batch16/rank/global1048576/accum1,alloptimizer/model/inference/data/EMAschedule unchanged. Norm transformation inside chargedclock;first-step priming within existing5-boundarystartupallowance.",
+  "parity_tolerances": "Learning/final-weight transformation,no finaltrajectoryparity claim. CPU globalnorm relative2e-6FP32/0.5%BF16 aftercast,zero-currentnorm stayszero,primeexactcopy. ExactCPUcheckpointlogitsroundtrip and unchangedunselectedweights/causalstatelessadapter. Device gradient/rankhash/memory not independently measured.",
+  "cost": {
+    "training_budget_seconds": 1800,
+    "training_startup_cap_seconds": 1800,
+    "training_hang_limit_seconds": 5400,
+    "bpb_timeout_seconds": 1200,
+    "core_scoring_cap_seconds": 3600,
+    "core_compile_cap_seconds": 3600,
+    "total_expected_minutes": "45\u201370 includingstartup,1800s,bothscorers/export;deadlineguardandindependentreservecheck"
+  },
+  "horizon_mapping": {
+    "1800": {
+      "warmup_steps": 20,
+      "cooldown_start_seconds": 900,
+      "cooldown_end_seconds": 1800,
+      "floor": 0.02,
+      "levels": 32,
+      "momentum_warmup_steps": 240,
+      "momentum_tail_updates": 50,
+      "ema_start_seconds": 1620.0,
+      "ema_half_life_seconds": 36.0
+    },
+    "14400": {
+      "warmup_steps": 20,
+      "cooldown_start_seconds": 7200,
+      "cooldown_end_seconds": 14400,
+      "floor": 0.02,
+      "levels": 32,
+      "momentum_warmup_steps": 240,
+      "momentum_tail_updates": 50,
+      "ema_start_seconds": 12960.0,
+      "ema_half_life_seconds": 288.0
+    },
+    "policy": "Keep fractional cooldown and step-based warmup/tails unchanged. Do not scale peak LRs. No four-hour run queued automatically; review this probe first."
+  },
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "device_batch_size": 16,
+      "global_batch_tokens": 1048576,
+      "cooldown_start_seconds": 900,
+      "cooldown_end_seconds": 1800,
+      "training_hang_limit_seconds": 5400,
+      "phase": "complete",
+      "launched_at_utc": "2026-10-10T23:06:22.659440+00:00",
+      "launch_ssm_command_id": "411a97ad-afc9-450b-a722-c61a984a05ad"
+    },
+    {
+      "attempt_id": "probe-600-01",
+      "stage": "probe",
+      "budget_seconds": 600,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "device_batch_size": 16,
+      "global_batch_tokens": 1048576,
+      "cooldown_start_seconds": 300,
+      "cooldown_end_seconds": 600,
+      "training_hang_limit_seconds": 4200,
+      "phase": "complete",
+      "launched_at_utc": "2026-10-11T19:28:22+00:00",
+      "launch_method": "tmux on the server via SSM send-command",
+      "note": "Re-run of the unchanged 06 source at 600s as the control for the new campaign; separate unscored 40-update profile-01 capture ran first."
+    }
+  ],
+  "local_handoff": "complete: all51files checksum verified and local UI inspected",
+  "decision_policy": "Probe remains inconclusive/probe/pending. Strict lower BPB and no CORE decline for provisional parent selection. Full fresh14400s and confirmed joint scoring required for KEEP; no automatic full queue.",
+  "execution_support_sha256": {
+    "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+    "render_candidate.py": "443fe6f2f88ea65f5c45f52f7d03ce20ad749f52d0159e9fb659be6540d8f56e",
+    "check_draft.py": "05e440f13538dd92ea921474f6f58fb5cd3df7e7fa981a2d96274adc5ba59cf0",
+    "check_candidate.py": "bf47f87addbadf8a1436557c7dfaa933cf247161c3c530a1fd6fa0f3719a5102",
+    "run_control.sh": "f7f3811d4b5fd6e4e0873bfcb0f1cb9a738e631a09868e6da6ec4cd0a59332b1",
+    "evaluate_core.sh": "fd7d13e66dfbcbcc85d74f3e4eb6caaaf956acf2bee2dd070d6cf1d9ea8d8589",
+    "norm_restore.py": "e557b81e7a2e334fae823c95ce065b4cfab751544820c35f8b0eee32a4c3c142"
+  },
+  "campaign_deadline_utc": "2026-10-11T15:00:00Z",
+  "averaging": {
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "start_fraction": 0.9,
+    "half_life_fraction": 0.02,
+    "period_updates": 10,
+    "blend": 0.65,
+    "norm_restoration": true,
+    "ema_buffer_bytes_per_rank_est": 4194304,
+    "checkpoint_finalization_reserve_seconds": 15,
+    "extra_reserve_vs_parent_seconds": 0,
+    "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+    "extra_reserve_vs_retained01_seconds": 10
+  },
+  "norm_restoration": {
+    "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "terminal_all_reduce_payload_bytes": 16,
+    "zero_current_norm": "leave unchanged",
+    "norm_ratio_dtype": "float32",
+    "whole_matrix_not_per_shard": true,
+    "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+    "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+  },
+  "selection_guard": {
+    "retained_parent": "01-batch16",
+    "policy": "Must pass matched05criterion. If05was not accepted,must also strictly improveBPB and not lowerCORE versusretained01before changingworkingparent. Otherwise exploratory06relative result,do not stack as acceptedparent.",
+    "retained_parent_val_bpb": 0.8412293637645808,
+    "retained_parent_core": 0.17978836367677473
+  },
+  "local_checks": "artifacts/local-checks.json",
+  "reserve_metadata_note": "Matched05 reserve is15s,so no reserve difference. The staged plan inherited a10s delta referring to01; corrected here without changing executed source or reserve.",
+  "provisional_result": {
+    "criterion": "passed",
+    "both_selection_guards_passed": true,
+    "selected_parent": "06-norm-restore",
+    "comparison": "artifacts/probe-1800-01-comparison.json",
+    "decision": "pending",
+    "full_validation_required": true
+  },
+  "ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-10T23:49:13.677979+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "30-minute BPB/CORE and matched parent deltas",
+      "All three budget slots",
+      "Rendered report and loaded training figure (1458x1023)",
+      "Source and evidence links"
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "run_id": "111-heads24-109",
+  "source_sha256": "492da1910705dc05facaadc4eec41052f873f939efd80a2dc983f1ae6fb7248c",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "HOSTMEM_NATIVE_BUILD_ROOT=/tmp/frontier-code-cache NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "files": {
+    "train.py": {
+      "bytes": 711934,
+      "sha256": "492da1910705dc05facaadc4eec41052f873f939efd80a2dc983f1ae6fb7248c"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "label": "20261027-01",
+  "status": "prepared_not_submitted",
+  "prepared_at_utc": "2026-10-27T11:23:15+00:00",
+  "source_changes": "None: the upload is the canonical train.py and inference.py byte for byte.",
+  "checks": {
+    "local_checks": {
+      "receipt": "autoresearch/runs/111-heads24-109/artifacts/local-checks.json",
+      "status": "passed",
+      "checked_at_utc": "2026-10-27T03:50:09+00:00",
+      "names": [
+        "source",
+        "check_111.py defaults (CPU)",
+        "check_111.py rows (CPU)",
+        "check_111.py hostmem (CPU)",
+        "prepare.py check",
+        "ruff"
+      ]
+    },
+    "prepare_check": "check passed (prepare.check_submission, lifted without torch by 00-baseline/support/submission_check_static_2026_10_25.py)",
+    "upload_settings": "each present exactly once",
+    "plan_hashes": "train.py, inference.py and prepare.py match"
+  },
+  "evidence": {
+    "attempt": "autoresearch/runs/111-heads24-109/out/short/heads24-s01",
+    "blind": true,
+    "status": {
+      "phase": "complete",
+      "exit_code": 0,
+      "finished_at_utc": "2026-10-27T10:02:09Z"
+    },
+    "val_bpb": 0.8400695062622537,
+    "core": 0.18590931351005882,
+    "core_wall_seconds": 963.0328451509704,
+    "core_limit_seconds": 3600,
+    "stored_data": {
+      "receipt": "autoresearch/runs/111-heads24-109/artifacts/stored-data-heads24-s01.json",
+      "checkpoint_bytes": 106281624553,
+      "non_parameter_bytes": 48829,
+      "allowance_bytes": 1073741824,
+      "fits": true
+    }
+  },
+  "limitations": [
+    "Packaged without torch: prepare's submission check ran through its own functions lifted by syntax tree; `make check`, which imports torch, was not run in this window.",
+    "Blind: no four-hour attempt of this source exists. The evidence is autoresearch/runs/111-heads24-109/out/short/heads24-s01, a scored probe of this exact source (scorer compatibility, scoring time and the stored data of its checkpoint); its scores are not four-hour scores.",
+    "Run 111 (24 hashed memory heads on run 109's one-byte tables, ~105B stored parameters at one byte each): 2,000-update probe heads24-s01 BPB 0.840070 / CORE 0.1859 at +0.134 s per update against 8 heads; its held-out control onebyte-s01 has not run. Decision rule predeclared in the plan's official_attempts (official BPB <= 0.712791 pays; >= 0.715791 negative). Not submitted: upload is the collaborator’s decision."
+  ],
+  "submission": "Not submitted. The user decides, through the portal.",
+  "archive": {
+    "path": "autoresearch/runs/111-heads24-109/artifacts/submission-20261027-01.zip",
+    "bytes": 149675,
+    "sha256": "3e23f3da66da42ca7d62bf4f6ae5bee5b31cffb6e90e812bfc566c29642a799c"
+  }
+}

@@ -1,0 +1,186 @@
+{
+ "run_id": "82-mega-fused",
+ "created_at_utc": "2026-10-21T12:25:00Z",
+ "phase": "predeclared",
+ "authorization": "the user, 2026-10-21: create 82 on run 75 and write fused NKI forward/backward kernels to cut step time; iterate with short 5-10 minute device runs. No 14400 s run, submission or push is implied.",
+ "idea": "Run 75's training math with fewer, larger NKI kernels per transformer block: residual glue (mix/add RMSNorm, residual adds) and adjacent GEMMs fused so intermediates stay in SBUF and per-launch fixed cost disappears, forward and backward.",
+ "hypothesis": "At bitwise-equal or bf16-ulp-equal training numerics, fused block kernels lower the median update time below run 75's on the same host, so a fixed budget trains more tokens and reaches lower BPB without a CORE loss.",
+ "parent_provenance": {
+  "selected_parent": "75-hostmem-4gram",
+  "parent_source": "Submitted package runs/75-hostmem-4gram/artifacts/submission-20261017-01.zip train.py (official sub-b34e061a-rq1, rank 2 on 2026-10-21)",
+  "parent_source_sha256": "b68fea87f8a4d0a7ac4ac0950da4be0cfb64810f9c851a565f44355c3bab0648",
+  "parent_inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+ },
+ "source_sha256_initial": "b68fea87f8a4d0a7ac4ac0950da4be0cfb64810f9c851a565f44355c3bab0648",
+ "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+ "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+ "seed": 42,
+ "world_size": 64,
+ "lnc": 2,
+ "sequence_length": 1024,
+ "device_batch_size": 16,
+ "grad_accumulation": 1,
+ "global_batch_tokens": 1048576,
+ "training_shards": {
+  "first": 0,
+  "last": 6499,
+  "count": 6500,
+  "reduced_prefix_allowed": false
+ },
+ "evaluation_only_shards": {
+  "first": 6500,
+  "last": 6542
+ },
+ "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+ "short_probes": {
+  "script": "support/probe82.sh",
+  "kind": "Unscored, checkpoint-free (profile_wrapper disables save_checkpoint); 262-300 updates; same seed, data order, schedule constants and launch as run 75",
+  "control_attempt": "base-profile-01 (unchanged run 75 source on this host)",
+  "measures": [
+   "median update time over updates 20..end",
+   "loss at matched updates vs the control",
+   "rank-0 runtime profile when PROFILE=1"
+  ],
+  "scorers_owed": false
+ },
+ "numerical_bounds": {
+  "kernel_level": "Each fused kernel is checked on one device core against the kernels it replaces at training shapes: bitwise equal, or max |diff| within one bf16 ulp of the reference where accumulation order changes; documented per kernel in local checks.",
+  "training_level": "Logged loss at updates 1..N within 0.01 of the control while numerics are bitwise; any larger divergence rejects the kernel."
+ },
+ "primary_criterion": {
+  "keep_kernel": "Median update time at least 3 ms below the control in a matched short probe, with the numerical bounds met.",
+  "full_run": "A scored 1800 s or 14400 s run of the fused source needs the user’s explicit order; it would then be compared with run 75's official BPB 0.728846 / CORE 0.302580."
+ },
+ "compliance": {
+  "trained_parameters": "Unchanged from run 75: backbone 800,589,362 gradient-trained parameters; host-memory rows zero-initialized and gradient-trained (8 x 67,108,864 x 64).",
+  "stored_data_bytes": "Unchanged from run 75 (~27 KB non-parameter bytes); kernels change arithmetic scheduling only.",
+  "fitted_values": "None. No constants fitted outside the timed run.",
+  "training_text": "Run 75's document selection on shards 00000-06499 unchanged."
+ },
+ "costs": {
+  "host_ram": "~344 GB /dev/shm host-memory state per probe, removed at exit",
+  "device": "One 64-rank probe at a time, ~8-12 minutes including compilation; no overlap with any other device job"
+ },
+ "source_sha256": "3ab513dbb367c062d437e2a370b90094f0389fb6630b89548bc108fe0e9c25b2",
+ "attempts": [
+  {
+   "attempt_id": "base-profile-01",
+   "stage": "short",
+   "budget_seconds": null,
+   "updates": 262,
+   "phase": "completed"
+  },
+  {
+   "attempt_id": "post1-profile-01",
+   "stage": "short",
+   "budget_seconds": null,
+   "updates": 262,
+   "phase": "completed"
+  },
+  {
+   "attempt_id": "post2-profile-01",
+   "stage": "short",
+   "budget_seconds": null,
+   "updates": 262,
+   "phase": "completed"
+  },
+  {
+   "attempt_id": "post2-skew-01",
+   "stage": "short",
+   "budget_seconds": null,
+   "updates": 262,
+   "phase": "completed"
+  },
+  {
+   "attempt_id": "post2-stall-01",
+   "stage": "short",
+   "updates": 262,
+   "phase": "completed"
+  },
+  {
+   "attempt_id": "post3-skew-01",
+   "stage": "short",
+   "updates": 262,
+   "phase": "completed",
+   "note": "launched 13:52Z after run 83 was stopped by the user’s order"
+  },
+  {
+   "attempt_id": "post4-skew-01",
+   "stage": "short",
+   "phase": "stopped",
+   "note": "stopped during compilation by us; superseded by post5 (confounded flags)"
+  },
+  {
+   "attempt_id": "post5-skew-01",
+   "stage": "short",
+   "updates": 262,
+   "phase": "completed"
+  },
+  {
+   "attempt_id": "post6-skew-01",
+   "stage": "short",
+   "updates": 262,
+   "phase": "completed"
+  },
+  {
+   "attempt_id": "post5-stall-01",
+   "stage": "short",
+   "updates": 262,
+   "phase": "completed"
+  },
+  {
+   "attempt_id": "post5-long-01",
+   "stage": "short",
+   "updates": 900,
+   "phase": "completed",
+   "note": "ended by the expected short-probe EMA refusal (rc=1; probe82.sh's end check looks for an unlogged update); the collaborator-session device checks held /dev/neuron0 during part of it"
+  },
+  {
+   "attempt_id": "full-14400-01",
+   "stage": "full",
+   "budget_seconds": 14400,
+   "phase": "failed",
+   "failure": "launch-guards 15:28:34Z: /dev/neuron0 held by the collaborator-session checks; no training"
+  },
+  {
+   "attempt_id": "full-14400-02",
+   "stage": "full",
+   "budget_seconds": 14400,
+   "phase": "failed",
+   "failure": "launch-guards 15:29:19Z: /dev/neuron0 held by a the collaborator-session check; no training"
+  },
+  {
+   "attempt_id": "full-14400-03",
+   "stage": "full",
+   "budget_seconds": 14400,
+   "phase": "completed",
+   "training_started_utc": "2026-10-21T15:31:43Z",
+   "note": "launched by a guarded waiter after the collaborator’s agent and queue waiter were suspended (SIGSTOP) by the user’s explicit order",
+   "result": {
+    "val_bpb": 0.7249896590007818,
+    "core": 0.2892005228921367,
+    "updates": 19732
+   }
+  }
+ ],
+ "latest_launch_utc": "2026-11-04T03:00:00Z",
+ "instance_end": "Capacity block cr-REDACTED ends 2026-11-04T11:30Z; termination starts 11:00Z; export before then",
+ "execution_support_sha256": {
+  "run_control.sh": "8be461fd9897c01902e3c576f238f9885f1753623b2a8fcccc868170cf5ecb5a",
+  "evaluate_core.sh": "2310dfcbc1d5e05c93b30c96b326d6d9b295b56b72af94dc397ef9709bd1ed9f",
+  "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420"
+ },
+ "full_run": {
+  "attempt_id": "full-14400-01",
+  "budget_seconds": 14400,
+  "stage": "full",
+  "authorization": "the user, 2026-10-21 ~15:15Z: run the four-hour job of post5 if post5-long-01 is okay",
+  "source": "train.py 3ab513db (post5: MEGA_POST, DIRECT_WGRAD, BACKGROUND_THREAD_NICE 10 on the host-memory update thread, CONTROL_ASYNC); identical bytes to the post5 probes",
+  "launch": "support/run_control.sh 14400 01 (64 ranks, LNC2, device batch 16, 1,048,576 tokens, --max-train-seconds 14400), then prepare.py eval-public (2,097,152 tokens, seq 1024) and the pinned 22-task CORE",
+  "gate": "post5-long-01 (900 updates): losses identical to base at logged updates, no failure, clean median within 5 ms of the post5 probes",
+  "numerics": "MEGA_POST/DIRECT_WGRAD bitwise equal to run 75; CONTROL_ASYNC makes the schedule read the previous update's agreed progress and stop one update later (two updates of margin), so the trajectory is not bitwise equal to run 75's",
+  "criterion": "Speed: more updates in 14,400 s than run 75's family (run 59: 19,073 updates at ~0.74 s). Quality: local public BPB and CORE reported against run 75's official BPB 0.728846 / CORE 0.302580 (local and official BPB are separate measurements). Expected effect from +2-2.6% updates: about -0.0005 to -0.001 BPB, below single-run noise. Submission is the user’s decision.",
+  "checkpoint": "~72 GB bf16 host tables + backbone written inside the 90 s finalization reserve (run 75's)",
+  "compliance": "Unchanged from run 75 (see compliance)"
+ }
+}

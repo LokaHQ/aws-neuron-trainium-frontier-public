@@ -1,0 +1,28 @@
+{
+  "run_id": "99-ctxqa-98",
+  "submission_id": "sub-ef827431",
+  "status": "SCORED",
+  "observed_at_utc": "2026-10-25T07:37:59.470Z",
+  "portal_url": "https://d3n62br6wsx257.cloudfront.net/",
+  "source_sha256": "921e40719bdc5945248a29053df2de0c618f3f36e0d172eeca84a390a6caa5f6",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "val_bpb": 0.718168185798617,
+  "core": 0.2924029087249677,
+  "local_attempt": "full-14400-01",
+  "local_val_bpb": 0.7175877778002506,
+  "local_core": 0.3028341130312975,
+  "official_minus_local": {
+    "val_bpb": 0.000580407998366339,
+    "core": -0.010431204306329767,
+    "core_percentage_points": -1.0431204306329767
+  },
+  "provenance": "Exact portal success message in saved text; local scorer files reverified against SSM export SHA256/size; source hashes match uploaded submission and local preflight.",
+  "limitations": "Organizer retrained the submitted source; this compares independent training executions, not two scorers on one checkpoint. Local BPB is on dev shard06542; official BPB uses organizer held-out data. Official per-task CORE, checkpoint and timing are not exposed by the portal message.",
+  "evidence": {
+    "official-result-20261025-01.txt": {
+      "path": "runs/99-ctxqa-98/artifacts/official-result-20261025-01.txt",
+      "bytes": 192,
+      "sha256": "896fe06ec799327cb03603c3c78c2a05495fd4c1d1104f134f2dc9f36456c8ce"
+    }
+  }
+}

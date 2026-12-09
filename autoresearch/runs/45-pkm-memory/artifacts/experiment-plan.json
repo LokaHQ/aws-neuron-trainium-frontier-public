@@ -1,0 +1,281 @@
+{
+ "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+ "training_shards": {
+  "first": 0,
+  "last": 6499,
+  "count": 6500,
+  "reduced_prefix_allowed": false
+ },
+ "evaluation_only_shards": {
+  "first": 6500,
+  "last": 6542
+ },
+ "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+ "seed": 42,
+ "world_size": 64,
+ "lnc": 2,
+ "sequence_length": 1024,
+ "step_ceiling": 1000000,
+ "schedule_policy": {
+  "warmup_steps": 20,
+  "warmup_policy": "Keep step based; do not scale peak learning rates.",
+  "cooldown_fraction": 0.5,
+  "cooldown_floor": 0.02,
+  "cooldown_levels": 32,
+  "momentum_levels": 8,
+  "momentum_warmup_steps": 240,
+  "momentum_tail_updates": 50,
+  "full_estimated_updates": null,
+  "step_ceiling_sufficient": true,
+  "full_estimate_basis": "No full run authorized; unchanged1800-second wall-clock cooldown horizon despite90-second finalization reserve."
+ },
+ "public_bpb": {
+  "tokens": 2097152,
+  "batch_size": 1,
+  "seq_len": 1024,
+  "timeout_seconds": 1200
+ },
+ "core": {
+  "tasks": 22,
+  "max_per_task": -1,
+  "timeout_seconds": 3600,
+  "setup_timeout_seconds": 3600,
+  "bundle_pin": "autoresearch/core-bundle.json"
+ },
+ "global_batch_tokens": 1048576,
+ "averaging": {
+  "groups": [
+   "transformer.wte.weight",
+   "lm_head.weight"
+  ],
+  "start_fraction": 0.9,
+  "half_life_fraction": 0.02,
+  "period_updates": 10,
+  "blend": 0.65,
+  "norm_restoration": true,
+  "ema_buffer_bytes_per_rank_est": 4194304,
+  "checkpoint_finalization_reserve_seconds": 90,
+  "extra_reserve_vs_parent_seconds": 75,
+  "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+  "extra_reserve_vs_retained01_seconds": 10
+ },
+ "norm_restoration": {
+  "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+  "groups": [
+   "transformer.wte.weight",
+   "lm_head.weight"
+  ],
+  "terminal_all_reduce_payload_bytes": 16,
+  "zero_current_norm": "leave unchanged",
+  "norm_ratio_dtype": "float32",
+  "whole_matrix_not_per_shard": true,
+  "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+  "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+ },
+ "horizon_mapping": {
+  "probe_seconds": 1800,
+  "full_seconds": null
+ },
+ "latest_launch_utc": "2026-10-16T06:00:00Z",
+ "instance_end": "Capacity block ends 2026-10-16T11:30Z; export required artifacts before 11:00Z",
+ "device_sharing": "Launch only with no train/eval/CORE process or frontier-* tmux session active, after a CLAIM line in /tmp/frontier-collaborator-coordination.txt",
+ "device_batch_size": 16,
+ "grad_accumulation": 1,
+ "run_id": "45-pkm-memory",
+ "created_at_utc": "2026-10-13T18:36:00.153652+00:00",
+ "phase": "prepared",
+ "source_sha256": "cfa357e3244efccda2d05a6b11d6bafa953b50779cbb54d474e1144fc1000ba9",
+ "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+ "precheck_capture": null,
+ "unique_parameters": 8995210284,
+ "local_checks": "artifacts/local-checks.json",
+ "control": {
+  "run_id": "33-bigram-ve",
+  "attempt_id": "probe-1800-01",
+  "budget_seconds": 1800,
+  "source_sha256": "68b55adb9e7f8bda1113bf8559457a27c2fe9d1f619faa5e16cbabe4c5bf8f98",
+  "val_bpb": 0.8210576264782301,
+  "core": 0.20537805503713288
+ },
+ "idea": {
+  "title": "Large column-sharded product-key memory",
+  "source": "Meta Memory Layers at Scale; shared learned bank, two product-key heads, SwiLU projection"
+ },
+ "hypothesis": "Learned hidden-state addressing of an8.59B value bank improves BPB without material CORE loss against the selected33 parent within1800 charged seconds.",
+ "purpose": "Method2 of five authorized public-method probes; user explicitly authorized larger sizes after45 failed both scores. Fresh1800s only, both scorers and verified handoff.",
+ "primary_criterion": {
+  "val_bpb_strict_upper_bound": 0.8210576264782301,
+  "core_inclusive_lower_bound": 0.20337805503713288,
+  "early_loss_update20_max": 7.5,
+  "requires_both_scorers": true,
+  "interpretation": "Single-seed provisional probe; no automatic full run"
+ },
+ "falsifier": "Numerical/compile/collective failure, update20 loss>7.5, BPB not improved, CORE below parent minus0.002, timeout, budget overrun or missing scorer/handoff.",
+ "parent_provenance": {
+  "selected_parent": "33-bigram-ve",
+  "parent_attempt_id": "probe-1800-01",
+  "parent_source_sha256": "68b55adb9e7f8bda1113bf8559457a27c2fe9d1f619faa5e16cbabe4c5bf8f98",
+  "parent_inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "source_lineage": "Exact33 source plus embedded memory/optimizer fragments and declared renderer replacements; no failed45 stacking"
+ },
+ "intended_differences": [
+  "Add hidden-state product-key residual before block8",
+  "2048x4096 learned slots,1024-wide values;2heads,32-dimensional key halves,top8/head",
+  "64 column shards for training, independent consolidated scoring replicas",
+  "90s charged finalization reserve; unchanged1800s wall-clock schedule horizon",
+  "Bound compiled selector graphs to512-token tiles; every token searches the same complete key banks"
+ ],
+ "numerical_changes": "Per-token RMS query normalization, fp32 routing scores and weight/gradient accumulation; bf16 value-forward and saved table representation; fp32 AdamW master/moments. Core kernels unchanged. CPU selection/exhaustive-search oracle usesfloat64 beforefloat32softmax to remove batch-shape reference-rounding; native routing and fixed0.02/0.03 device bounds unchanged.",
+ "costs": {
+  "memory_value_parameters": 8589934592,
+  "extra_query_key_projection_parameters": 2621440,
+  "global_unique_parameters": 8995210284,
+  "local_value_parameters": 134217728,
+  "local_value_master_moments_bytes": 1610612736,
+  "saved_value_bytes": 17179869184,
+  "checkpoint_bytes_estimate": 18810000000,
+  "scoring_device_parameter_bytes_estimate": 18801000000,
+  "device_memory_peak": "Unmeasured; production native gates and full64-rank smoke required; scoring replica headroom is tight",
+  "device_time_estimate_minutes": 120,
+  "finalization_reserve_seconds": 90
+ },
+ "model_scale": {
+  "depth": 16,
+  "width": 1024,
+  "parameters": 8995210284,
+  "backbone_parameters": 402654252,
+  "memory_layer": 8,
+  "memory_keys_a": 2048,
+  "memory_keys_b": 4096,
+  "memory_heads": 2,
+  "memory_half": 32,
+  "memory_top_k": 8,
+  "memory_value_width": 1024,
+  "memory_training_shards": 64
+ },
+ "device_gates_before_probe": {
+  "stages": [
+   "Full16384-token production routing through512-token tiles, same complete key banks; projection and full local value-row parity",
+   "One full consolidated9B scoring replica,1/2/4x1024 forwards; no checkpoint",
+   "64-rank native column exchange forward/backward parity",
+   "Full production-shape64-rank compile-only optimizer step; no checkpoint; measure synthetic full value consolidation without checkpoint"
+  ],
+  "update20_loss_max": 7.5
+ },
+ "numerical_bounds": {
+  "device_output_relative_l2_lte": 0.02,
+  "device_gradient_relative_l2_lte": 0.03,
+  "routing_set_overlap_gte": 0.98,
+  "causality_atol": 1e-06,
+  "batch_independence_atol": 1e-06,
+  "checkpoint_roundtrip_atol": 0.0
+ },
+ "attempts": [
+  {
+   "attempt_id": "probe-1800-01",
+   "stage": "probe",
+   "phase": "prepared",
+   "budget_seconds": 1800
+  }
+ ],
+ "authorization": "the user October13: five methods, all1800s; explicit priority hold; subsequent explicit larger-size authorization.",
+ "parent_selection": {
+  "selected_probe_parent": "33-bigram-ve",
+  "selectable_as_parent": "Only after declared criteria, numerical checks and checksum/UI handoff pass; no automatic full run"
+ },
+ "execution_support_sha256": {
+  "bringup.sh": "9fc32408f87a0441a49c385e5d26cbabc47f48adf85833b1464aef4e78e3a256",
+  "check_candidate.py": "5950a3800e116d0b7707af271f869ae7835fd30f74c960b2bee834e99c7750f9",
+  "check_idle.py": "ad8196ca4911e0f30361a0c50fc530ac78e919f266a0cf882b663c045a790711",
+  "device_check_capacity.py": "a80bc4955dd5a4d4a620bff73fea2df4920f6ae92f7d7816507268f015faaa34",
+  "device_check_exchange.py": "7312ff44749f7bd455e8360874ea8ca9aa0e5b623224f0d5253f1d7c89b6e0ae",
+  "device_check_memory.py": "ea95ae61546248ac0258b47aad44fee9b42bd27524e1264763368830243fa003",
+  "device_check_scatter.py": "ac8b142b3b181bd62f08197bdfae36efec7a0574bd4e5f2ee1d03c6332ed3b6a",
+  "evaluate_core.sh": "3631e2e5d44d0ab7830aee0b4d73ec8def0cabd4c7f55605e6675b6cb36a9d86",
+  "memory_layer.py": "af872dec8511e5d46ecc6d76864bd2e06c9381b044ffe30b05eedf7a8bb620ae",
+  "memory_optimizer.py": "d40fd71a32547be2db85b4a1919ba5aa6d8ae0d8496e9e9d51a71ba017a897a1",
+  "memory_scatter_nki.py": "306f1bfe9bd2e2c1d46d7f7f0cf8b822bf9e532630d8f0e9065f03f8ac068ca7",
+  "plot_training.py": "2aacd5f1cb82e01646bae4688a41687f6d753e3df1560cb006ed611e2290f6d4",
+  "render_candidate.py": "6448bb02689fb952fd138e0818c9ab9ffefe022bf05b11148af4811087b84805",
+  "run_control.sh": "f2ecee19817cc85d992c0e939eedbd271bfc1edea535e50a05cd2c668b70367e",
+  "smoke.sh": "b00f2053cb5ab93558c520e0c9565846bb20965db5f65d3ea4e544aaf10c659c",
+  "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420"
+ },
+ "preparation_history": [
+  {
+   "attempt_id": "devcheck-01",
+   "exit_code": 1,
+   "stage": "CPU subprocess import",
+   "reason": "Test subprocess reset PYTHONPATH and lost existing runtime-deps/tiktoken; no native model execution",
+   "preserved_server_snapshot": "artifacts/devcheck-01-preparation.tar.gz",
+   "snapshot_sha256": "7cee3381fb8d413984e3bcd4a79b20aa710bb3ded58f6a42c9d5f17581157c35",
+   "repair": "Preserve inherited PYTHONPATH; freshdevcheck-02/logs; unchanged numerical bounds, source and model size"
+  },
+  {
+   "attempt_id": "devcheck-02",
+   "exit_code": 1,
+   "stage": "Workspace validation after CPU checks passed",
+   "reason": "Verified45 local budget records had not yet been copied to server; graph required their evidence files",
+   "preserved_server_snapshot": "artifacts/devcheck-02-preparation.tar.gz",
+   "snapshot_sha256": "f576b5718c84d48e2d6b9d1f5142040a7e80259d97fcf804dc2965ae3708d64d",
+   "repair": "Copied checksum-verified45 records/figure and validatedservergraph. devcheck03 launcher; native parity/capacity/exchange/smoke02 identities still unused."
+  },
+  {
+   "attempt_id": "devcheck-03",
+   "status": "interrupted",
+   "stage": "Untiled routing compile",
+   "reason": "Over9min native compile with~41GB compilerRSS, no numerical result; bounded token tiling chosen for practical compilation",
+   "source_sha256": "af06fa58de2b70a7bb46091950ff01119de9ce1eec96c49db0bda674704cd956",
+   "preserved_server_snapshot": "artifacts/devcheck-03-preparation.tar.gz",
+   "snapshot_sha256": "2881ed3b0332e74806714be020a210b8c3ee9c2e2f695e99f8123029fe0733a2",
+   "repair": "512-token compiled selector tiles over all16384 tokens and full2048/4096 key banks; unchanged model parameters and numerical bounds"
+  },
+  {
+   "attempt_id": "tile-cpu-01",
+   "status": "failed-reference-check-then-repaired",
+   "source_snapshot": "artifacts/tile-cpu-01-source.tar.gz",
+   "evidence": "artifacts/tile-cpu-01-failure.json",
+   "repair": "Increase CPU oracle precision, retain1e-6 tolerance, exactroutes and allnativebounds; freshCPUchecks passed"
+  },
+  {
+   "attempt_id": "devcheck-04",
+   "status": "interrupted",
+   "stage": "Full-row lookup compile after tiled routing completed",
+   "source_sha256": "a9bb74eaa28c415ed35cc5fcb305e6248c83d3efc45bbacbd3de8a51066d2999",
+   "source_snapshot": "artifacts/devcheck-04-preparation.tar.gz",
+   "snapshot_sha256": "1ca8a8d849ed41435a8a42ce7138c2585d34803a6e27186831e1147ecea36dc0",
+   "routing_errors": {
+    "route_scores": 1.6115545075963976e-06,
+    "hidden_grad": 0.0016578962476343675,
+    "query_grad": 1.6717203260619347e-06,
+    "key_a_grad": 1.6915860509754517e-06,
+    "key_b_grad": 1.6830767429918872e-06
+   },
+   "reason": "Whole-bank conversion inside fused gather graph compiled over9min; no complete numerical result or checkpoint",
+   "repair": "Convert live table tobf16 outside compiled gather, save forwardrepresentation for backward, returnfp32 master gradient; allnumericalbounds unchanged"
+  },
+  {
+   "attempt_id": "devcheck-05",
+   "status": "interrupted",
+   "source_sha256": "ca1111350838d894044d6fe493806b949f200835c3a2724dbdf086a3b3a46e99",
+   "source_snapshot": "artifacts/devcheck-05-preparation.tar.gz",
+   "snapshot_sha256": "d86019cc03676424a1ebaabdae983ebc4f4f89dae8fa7a1f4221d5b56a9c1f8f",
+   "stage": "Dense embedding backward compilation",
+   "reason": "Forward completed; backward compiled over15min with~57GB compilerRSS, no training checkpoint",
+   "repair": "Duplicate-safe FP32 NKI scatter, bounded full-work pooling and optimizer graphs; unchanged numerical bounds"
+  }
+ ],
+ "routing_compile_token_tile": 512,
+ "native_gradient_implementation": {
+  "source": "Public AWS NKI DMA RMW, duplicate grouping before unique-index scatter",
+  "scatter_receipt": "artifacts/scatter-05.json",
+  "pool_token_tile": 8192,
+  "adamw_element_tile": 524288,
+  "scatter_request_tile": 128,
+  "scatter_grid": 2,
+  "runtime_lnc": 2,
+  "parameter_gradient_dtype": "float32",
+  "duplicate_rows": "Grouped within128 requests, serial read-modify-write across tiles; zero dummy destinations keep each DMA unique",
+  "scope": "All tokens/requests/rows retained; native full integration gates pending"
+ }
+}

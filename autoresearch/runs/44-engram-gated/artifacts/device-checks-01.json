@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "shape": [
+    16,
+    1024,
+    1024,
+    512
+  ],
+  "bounds": {
+    "device_output_relative_l2_lte": 0.02,
+    "device_gradient_relative_l2_lte": 0.03,
+    "finite_zero_memory": true,
+    "causality_atol": 1e-06,
+    "batch_independence_atol": 1e-06,
+    "checkpoint_roundtrip_atol": 0.0
+  },
+  "relative_l2_errors": {
+    "output": 0.003198145070078066,
+    "hidden_grad": 0.004296924251890329,
+    "memory_grad": 0.0037523993591474327,
+    "key_grad": 0.004246626135942573,
+    "value_grad": 0.0030910344096677154
+  },
+  "zero_memory_finite": true,
+  "first_call_seconds": 13.314336145005655,
+  "scope": "New branch only; inherited base kernels unchanged"
+}

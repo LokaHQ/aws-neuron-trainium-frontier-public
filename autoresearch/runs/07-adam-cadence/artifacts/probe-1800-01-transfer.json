@@ -1,0 +1,376 @@
+{
+  "run_id": "07-adam-cadence",
+  "attempt_id": "probe-1800-01",
+  "stage": "probe",
+  "instance_id": "i-REDACTED",
+  "server_checkout": "/home/ubuntu/aws-neuron-trainium-frontier",
+  "server_commit": "8248c5542cd9752b37f4bab9c1a1738cf4845e6f",
+  "exported_at_utc": "2026-10-11T00:32:16.734677+00:00",
+  "archive": {
+    "name": "probe-1800-01.tar.gz",
+    "bytes": 727612866,
+    "sha256": "3549b51a592f61dd145cbc867ae2a325e0645ad87a0d3d2b5c182e8ff3e157d4"
+  },
+  "verified_at_utc": "2026-10-11T00:34:48.564447+00:00",
+  "transport": "Eight loopback HTTP streams through authenticated AWS SSM port-forwarding sessions.",
+  "local_run_path": "autoresearch/runs/07-adam-cadence",
+  "files": [
+    {
+      "path": "autoresearch/core-bundle.json",
+      "bytes": 828,
+      "sha256": "7db9bb10f0ff53f7da65ecb577b5633a732f2ecea8320460c75973ac4baf849c",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/server-records/autoresearch/core-bundle.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/artifacts/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/server-records/autoresearch/runs/07-adam-cadence/artifacts/.gitkeep",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/artifacts/cadence-source-audit.json",
+      "bytes": 8510,
+      "sha256": "3c4fa48ba01c12e83e1e7d8fc554f2daf652889be15e05cc92aa322bdbe2cfc3",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/server-records/autoresearch/runs/07-adam-cadence/artifacts/cadence-source-audit.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/artifacts/experiment-plan.json",
+      "bytes": 9928,
+      "sha256": "4eb9cb8b60924083fb3cc6e554fec3f743ddfe2a8a70a9632a0ec80fea6e360a",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/server-records/autoresearch/runs/07-adam-cadence/artifacts/experiment-plan.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/artifacts/local-checks.json",
+      "bytes": 994,
+      "sha256": "3337791e704f8decebe52dd42ff25d0e7d09409f1b0e6082c968e309deb64e30",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/server-records/autoresearch/runs/07-adam-cadence/artifacts/local-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/server-records/autoresearch/runs/07-adam-cadence/inference.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/metrics.json",
+      "bytes": 206,
+      "sha256": "fce0b30a25d89e65bc63bf409299fb6adfed5d14fbc504f8068f49aa1d515e36",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/server-records/autoresearch/runs/07-adam-cadence/metrics.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/core-driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/core-driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/core-provenance.json",
+      "bytes": 1517,
+      "sha256": "a0213ff406712348aff92320c0c4d4dff4a0206f69f86dd394aecbc3beb71944",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/core-provenance.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/core-status.json",
+      "bytes": 101,
+      "sha256": "f394c62910f625ab7f558e5d897eb49e4d60d6dfdbc1c6a28ff7c32336265dcf",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/core-status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/core.json",
+      "bytes": 2056,
+      "sha256": "3b4200eaa4599cd46eec1798da9cfae77be5a7bf948c9569228c189e3e05c53b",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/core.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/core.log",
+      "bytes": 80971,
+      "sha256": "89d1892a7eea151b4aff925cda8d3fa6d0559e9c0c36f3c87281d0457d2cd4f9",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/core.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "cf21b1de127ca90fd1d94e7ee7ef4023f08fe9d111ee23f92b5d30c4e465f8eb",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/eval-public.log",
+      "bytes": 2252,
+      "sha256": "a6c34a50cf745fb015034d659c3dbb4bf0833ed607a77a0e8daff72f0a046a51",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/eval-public.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/executed-control.sh",
+      "bytes": 4517,
+      "sha256": "150cc3c580c596e33624ee344f9b8c993544ce23f2182788e4386dc6ff044043",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/final.pt",
+      "bytes": 780156480,
+      "sha256": "0118775aa79245551b90e63f0918aeb4016ae470716bc9c346399bf12bff10b8",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/final.pt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/preflight.log",
+      "bytes": 4550,
+      "sha256": "3af6ce683b0cf498f3beeb6fe61470a9a4836ce3ae4a9cf16ca04916156f2de8",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/runtime-deps/tiktoken/__init__.py",
+      "bytes": 346,
+      "sha256": "3feb6a819185a05dc4112d0a826f16c92079eda97dd54b0982fb196ffce06f11",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/runtime-deps/tiktoken/__init__.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/runtime-deps/tiktoken/_educational.py",
+      "bytes": 8229,
+      "sha256": "4d414ea7c43dd568eb4ef18a842344cab86dbdaf365257a75df84fcbdcd2ed54",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/runtime-deps/tiktoken/_educational.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 3442848,
+      "sha256": "5f34748b2afcbb453d39a57ed12a53873f3ba4bfe4737f549456bcbdbcafb3fc",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/runtime-deps/tiktoken/core.py",
+      "bytes": 17601,
+      "sha256": "3c136f06b05992855dc329216dfa1fa5b6718cccd3d79f658262de8f871f45f0",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/runtime-deps/tiktoken/core.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/runtime-deps/tiktoken/load.py",
+      "bytes": 5887,
+      "sha256": "43c3cfb29dc48a74e70e0c85bb01cfd96a3de069a98de8778ccab7f72a2836cc",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/runtime-deps/tiktoken/load.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/runtime-deps/tiktoken/model.py",
+      "bytes": 4061,
+      "sha256": "779ee48b1b24b08bfa5444a77558ef9860518fc2eb485180c14095e7166dc519",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/runtime-deps/tiktoken/model.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/runtime-deps/tiktoken/py.typed",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/runtime-deps/tiktoken/py.typed",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/runtime-deps/tiktoken/registry.py",
+      "bytes": 3256,
+      "sha256": "edf92d65b27529c9bcb15c968047c8cbe6717d4bdc5eea4b50d5ca3df486c105",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/runtime-deps/tiktoken/registry.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "bytes": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "bytes": 6669,
+      "sha256": "d7f56e95481c32409b7159ed5e12b15176b82d36b680d17bd66c1350d6b59364",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "bytes": 1577,
+      "sha256": "aa52f6faae4417fa93a76040d1aa37613dc790cec8e63ebdacb478d3ef0ae4c5",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "bytes": 113,
+      "sha256": "a1480a2dc12a7f86f750de7133b0492aeecb253448c1098ffde146e52cc119a4",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "bytes": 1078,
+      "sha256": "418cb499b436128d653d79941333a5437b7be2ea9213dcc2f04d15d5d2c51d86",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "bytes": 22,
+      "sha256": "e781b931c7909ee0fb117be9ee3cc6c430daa40d623b0b21efb8e108df562a47",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/runtime-deps/tiktoken_ext/openai_public.py",
+      "bytes": 5613,
+      "sha256": "954392738e60d0fb6dca1dad80872efc47c8e2733babecbbf0a23970ed66c2cb",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/runtime-deps/tiktoken_ext/openai_public.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/status.json",
+      "bytes": 101,
+      "sha256": "2feebf59a5b0764e4e6aed403ace5028701403f2fc687650a6cc610e7cb61a0a",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/steps.log",
+      "bytes": 34470,
+      "sha256": "403d7c1ff93c455eafaf6e33ab5c1b00f8101b0343d5974f5f5245aa096e24a1",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/train.log",
+      "bytes": 168941,
+      "sha256": "3514c85b8b30d5141ed0d51940ff8b4700b49b182ebff2bb6a2c7fbdd9a45576",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "669f6b7f8da09ad5379a8edcb0d4afb4ead3ed892d1d30f0b4f7bb4daf035af4",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/training-finished.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "f6ef5d1006c0dc4e6bd13c39ce5e5216036ee05b138312a0220b630a332cd6c1",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/report.md",
+      "bytes": 3112,
+      "sha256": "c9c5c5f58339e0c7f7cd3f472f51fe1d8e20e7199d1e05c924006ca323bb84a3",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/server-records/autoresearch/runs/07-adam-cadence/report.md",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/support/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/server-records/autoresearch/runs/07-adam-cadence/support/.gitkeep",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/support/check_candidate.py",
+      "bytes": 3252,
+      "sha256": "8c282b4f9bc355f9c9950fa947fbe82166758d3b9136fded0b8bedf64e9ed030",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/server-records/autoresearch/runs/07-adam-cadence/support/check_candidate.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/support/check_draft.py",
+      "bytes": 7397,
+      "sha256": "dd33156f9f466ba350e6cd29c928b596cf4a958967862580b1868d715176e636",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/server-records/autoresearch/runs/07-adam-cadence/support/check_draft.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/support/evaluate_core.sh",
+      "bytes": 3464,
+      "sha256": "d5578855a73a0e04235f72e910052e6e52cda0744a4977a95c7ea36ec94ec2b9",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/server-records/autoresearch/runs/07-adam-cadence/support/evaluate_core.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/support/render_candidate.py",
+      "bytes": 4028,
+      "sha256": "602bd30d2b3e00fea25ea3e0e3c4ca6314f917be8d25c92aa0e08c496c2baf4c",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/server-records/autoresearch/runs/07-adam-cadence/support/render_candidate.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/support/run_control.sh",
+      "bytes": 4517,
+      "sha256": "150cc3c580c596e33624ee344f9b8c993544ce23f2182788e4386dc6ff044043",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/server-records/autoresearch/runs/07-adam-cadence/support/run_control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/support/verify_corpus.py",
+      "bytes": 2618,
+      "sha256": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/server-records/autoresearch/runs/07-adam-cadence/support/verify_corpus.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/07-adam-cadence/train.py",
+      "bytes": 363465,
+      "sha256": "e8145b6e4a32a5bcd8707884f423072aff85c02b33de09ea9b1cdeee6ee99c2f",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/server-records/autoresearch/runs/07-adam-cadence/train.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs.jsonl",
+      "bytes": 31867,
+      "sha256": "97700d4f81fc7f025eb490434614c9ca4705d738f01906f312afb2327f37fd10",
+      "local_path": "autoresearch/runs/07-adam-cadence/out/probe/probe-1800-01/server-records/autoresearch/runs.jsonl",
+      "verified": true
+    }
+  ],
+  "server_copies_retained": true,
+  "ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T00:36:02.415802+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "30-minute BPB/CORE and matched06 deltas",
+      "All three budget slots",
+      "Rendered report and loaded1458x1023training figure",
+      "Source and evidence links; sampled skip-step timing caveat"
+    ]
+  },
+  "reconciliation": "Divergent report/config/derived metrics and server ledger preserved in per-attempt server-records; local canonical records are updated from verified outputs.",
+  "local_handoff": "complete: all49files checksum verified and local UI inspected"
+}

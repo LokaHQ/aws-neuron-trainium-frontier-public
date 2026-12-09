@@ -1,0 +1,19 @@
+from pathlib import Path
+exec(Path('autoresearch/runs/13-narrow-qk/support/eval-repair-01/check_repair.py').read_text().split('# Real model CPU path')[0])
+torch.set_num_threads(4)
+cp=run/'out/probe/probe-1800-01/final.pt'
+payload=torch.load(cp,map_location='cpu',weights_only=True)
+print(payload.keys(),flush=True)
+for name,weight in payload['model_state'].items():
+ assert torch.isfinite(weight).all(),name
+model1=old.load_for_eval(str(cp),torch.device('cpu'));model2=new.load_for_eval(str(cp),torch.device('cpu'))
+ids=torch.randint(0,model1.config.vocab_size,(2,16))
+with torch.no_grad():
+ z1=model1(ids);z2=model2(ids);assert torch.equal(z1,z2)
+ assert torch.equal(z2,model2(ids))
+ torch.testing.assert_close(z2[0],model2(ids[:1])[0],rtol=1e-5,atol=1e-5)
+ modified=ids.clone();modified[:,8:]=(modified[:,8:]+1)%model1.config.vocab_size
+ torch.testing.assert_close(z2[:,:8],model2(modified)[:,:8],rtol=1e-5,atol=1e-5)
+print('Full trained checkpoint strict/finite/CPU logits exact; short causal/batch/stateless passed',flush=True)
+p=run/'artifacts/eval-repair-01-cpu-checks.json';d=json.loads(p.read_text());d['full_checkpoint']={'bytes':cp.stat().st_size,'sha256':hashlib.file_digest(cp.open('rb'),'sha256').hexdigest(),'strict_load':True,'all_weights_finite':True,'original_repaired_logits_exact':True,'short_context_causal_batch_stateless':True,'official_full_native_checks':'pending trusted CORE scorer'};p.write_text(json.dumps(d,indent=2)+'\n')
+p=run/'artifacts/eval-repair-01-plan.json';d=json.loads(p.read_text());d['checkpoint_sha256']=hashlib.file_digest(cp.open('rb'),'sha256').hexdigest();p.write_text(json.dumps(d,indent=2)+'\n')

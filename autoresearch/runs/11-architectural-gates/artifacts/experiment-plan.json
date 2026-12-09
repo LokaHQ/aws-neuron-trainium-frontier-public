@@ -1,0 +1,440 @@
+{
+  "source_sha256": "9456508671f3f30999e8bba4d2ee1b23f9934c963384b3fa5f8244b9f9581886",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "grad_accumulation": 1,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "step_ceiling_sufficient": true
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "run_id": "11-architectural-gates",
+  "created_at_utc": "2026-10-11T09:38:56.449008+00:00",
+  "phase": "complete",
+  "control": {
+    "run_id": "06-norm-restore",
+    "attempt_id": "probe-1800-01",
+    "budget_seconds": 1800
+  },
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "hypothesis": "Restore weighted-skip autograd and center learned scale around an explicit identity, then test finite full-budget quality against retained parent.",
+  "evidence_basis": [
+    "User idea8; pinnedPR315 and pinned modular generator definitions, restricted U-skip adaptation",
+    "CPU FP64 derivatives, initial identity/shared RNG/logits/common gradients, realBlock.forward_glue arithmetic stand-ins, two-rankGloo/referenceAdam, checkpoint and causal/stateless tests"
+  ],
+  "prediction": "Strict BPB<0.8412059308205347 and CORE>=0.18274235237076927; missing gate derivatives, nonfinite diagnostics or native/Adam parity failures falsify before quality selection.",
+  "primary_criterion": {
+    "val_bpb": "strictly lower than matched1800s control",
+    "core": "no decrease relative to matched1800s control",
+    "tolerance": 0.0,
+    "interpretation": "Observed seed42 probe evidence only. Repeat or mark inconclusive if noise/comparability obscures direction; no minimum percentage gain and no raw-metric averaging.",
+    "val_bpb_strict_upper_bound": 0.8412059308205347,
+    "core_inclusive_lower_bound": 0.18274235237076927,
+    "device_fixture_required": "passed",
+    "real_Adam_reference_updates": 5,
+    "finite_diagnostic_updates": 128
+  },
+  "falsifier": "Native fixed-bound parity failure; missing/nonfinite gate gradients/parameters/coefficients or first5 actual Adam-reference failure; unstable loss; either quality direction fails.",
+  "intended_differences": [
+    "Identity-centered gate coefficient1 + scale*(W2 GELU(W1 raw_residual)+bias), zeroW2/zeroBias/scale.1. Preserve64hidden/fourUskip sites/FP32math/cast/optimizerLR.0008-betas.9,.99/decay and old groups. No clamp, new normalization or changed learning rate.",
+    "Frozen12 GRAD_ACC_FUSED=True stores the weighted-skip gradient in _GRAD_PENDING and returns None to its gate autograd edge. Actual custom-autograd CPU control-flow reproducer has gate.grad=None and retained pointer entry; scoped _GatedMixNorm returns dt directly and leaves x0/main-path pending fusion intact. This establishes an integration defect, not the NaN cause.",
+    "Direct weighted-skip derivative return restores generator/encoder autograd edges. Learned BF16 accumulation rounding can differ from parent pending fusion; no exact learned-gradient equivalence claim.",
+    {
+      "updates": 128,
+      "Adam_reference_updates": 5,
+      "parameter_bounds": [
+        5e-06,
+        2e-05
+      ],
+      "moment_bounds": [
+        1e-05,
+        3e-05
+      ],
+      "scope": "All64 finite gradients/parameters/gates on every first128 real boundaries; rank0 first5 actual native smallAdam parameters/moments vs FP64 CPU reference over actual synchronized gradients. No synthetic campaign updates.",
+      "failure_evidence": "Per-rank small gate parameter/gradient/coefficients snapshot on failure; JSONL gradient norms/gate min-max-mean retained.",
+      "cost": "Host copies of65797parameters/gradients plus65536gate coefficients and twoMAXstatuses per first128updates; fiveCPUAdam references. Allcompile/reference/sync through fifthrealboundary inside unchanged1800startupcap/excess; later128 diagnostics charged. No uninstrumented throughput claim."
+    },
+    "Generator FP32 linear operations use four high/low dot products: operands=detached BF16-exact high plus differentiable FP32 remainder; all four cross products in FP32. Algebra/derivative remain full linear; reduce projection error amplified in learned scalar scale. No clamp, changed LR, changed epsilon, dropped test, loosened tolerance or hidden update. Backend may still incur residual rounding; fixed native gate decides.",
+    "Convert raw residual to FP32 BEFORE entering compiled generator in actual model and native fixture. First-linear native output empirically matches BF16-rounded W1 despite exact FP32 weight roundtrip; separate FP32 input boundary targets mixed-input lowering. Same gate math, FP32 high/low products, all cases, gradients, epsilon, optimizer, LR and fixed tolerances. Eager input cast is differentiable and returns BF16 input gradient. No native fix claim before observed gate.",
+    "Only new architectural Adam groups select precision-refined compiled core. Same decay/lerp/moments/bias corrections/epsilon/LR; one Newton rsqrt correction then exact-zero branch and one Newton reciprocal correction. Existing optimizer groups retain original core. Target first real W2 update1.188e-9 absolute error /2.997e-5 scaledmax; fixed parameter5e-6/2e-5 and moment1e-5/3e-5 checks unchanged. Refined math is accuracy repair hypothesis, native proof pending. Failure snapshots now include prestate and actual native moments."
+  ],
+  "matched_conditions": "06-norm-restore full64LNC2/fresh42/full6500/batch16/global1048576/accum1; old groups/settings preserved. New centered generator/direct skip derivative and early diagnostics declared.",
+  "parity_tolerances": {
+    "initial_weights_rng_logits": "Exact CPU equality",
+    "initial_common_gradients": "rtol2e-6/atol2e-6",
+    "FP32_BF16_identity": "Exact CPU equality",
+    "analytic_derivatives": "FP32 versus independentFP64 rtol2e-6/atol2e-6",
+    "distributed_Adam": "Actual2rankGloo/refAdam weights/moments rtol2e-6/atol2e-6",
+    "glue_contract": "ActualBlock.forward_glue using CPU arithmetic stand-ins; output/skip/input/generator derivatives rtol2e-6/atol2e-6, not NKI validation",
+    "checkpoint_adapter": "Exact learned CPU roundtrip; causal/batch/stateless official checks",
+    "native_fixed_bounds": {
+      "output": [
+        0.006,
+        0.012
+      ],
+      "generator_gradients": [
+        0.02,
+        0.04
+      ],
+      "skip_gradients": [
+        0.006,
+        0.012
+      ],
+      "glue_output": [
+        0.015,
+        0.03
+      ],
+      "glue_gradients": [
+        0.025,
+        0.05
+      ]
+    },
+    "real_Adam_parameters": [
+      5e-06,
+      2e-05
+    ],
+    "real_Adam_moments": [
+      1e-05,
+      3e-05
+    ]
+  },
+  "cost": {
+    "training_budget_seconds": 1800,
+    "training_startup_cap_seconds": 1800,
+    "training_hang_limit_seconds": 5400,
+    "bpb_timeout_seconds": 1200,
+    "core_scoring_cap_seconds": 3600,
+    "core_compile_cap_seconds": 3600,
+    "total_expected_minutes": "60\u2013120 including native fixture/startup/1800training/scoring/checksumexport/UI. Reserve180minutes: launch before12:00UTC for15:00cutoff. No automatic14400queue.",
+    "architectural_gate_cost": {
+      "parameters_for_width1024": 65797,
+      "router_hidden_fp32_bytes_per_rank": 4194304,
+      "gate_lanes_fp32_bytes_per_rank": 262144,
+      "generator_forward_macs_per_rank_update": 4311744512,
+      "limitations": "Estimates only; gate backward retains generator input, multiplies existing full-width skips and adds replicated Adam/collective work. Peak memory, compilation, device gradients/rank hashes and whole-step cost unmeasured.",
+      "projection_launches": "8 dot products instead of2 per generator; split/cast/add ops; first layer input low may be compile-eliminated but do not assume",
+      "projection_extra_operand_storage_estimate": "At least high/low copies of16MiB FP32 input and4MiB hidden plus gradients; compiler scheduling/aliasing/peak unmeasured"
+    },
+    "diagnostics": "Host copies of65797parameters/gradients plus65536gate coefficients and twoMAXstatuses per first128updates; fiveCPUAdam references. Allcompile/reference/sync through fifthrealboundary inside unchanged1800startupcap/excess; later128 diagnostics charged. No uninstrumented throughput claim.",
+    "throughput_scope": "First128 actual updates instrumented; no uninstrumented speed claim.",
+    "failure_diagnostics": "Only on failed generator gradient: extra same-generator compilation returning intermediate activations, FP64 references, CPU operand roundtrip and ~50MiB tensor snapshot. No optimizer updates; failed native check still aborts. Startupcap/excess unchanged."
+  },
+  "horizon_mapping": {
+    "1800": {
+      "warmup_steps": 20,
+      "cooldown_start_seconds": 900,
+      "cooldown_end_seconds": 1800,
+      "floor": 0.02,
+      "levels": 32,
+      "momentum_warmup_steps": 240,
+      "momentum_tail_updates": 50,
+      "ema_start_seconds": 1620.0,
+      "ema_half_life_seconds": 36.0,
+      "architectural_gate_input_zero_based": 4,
+      "architectural_gate_skip_sites_zero_based": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "architectural_gate_hidden_width": 64,
+      "architectural_gate_peak_lr": 0.0008,
+      "architectural_gate_initial_coefficient": 1,
+      "checkpoint_reserve_seconds": 15,
+      "architectural_gate_initial_bias": 0
+    },
+    "14400": {
+      "warmup_steps": 20,
+      "cooldown_start_seconds": 7200,
+      "cooldown_end_seconds": 14400,
+      "floor": 0.02,
+      "levels": 32,
+      "momentum_warmup_steps": 240,
+      "momentum_tail_updates": 50,
+      "ema_start_seconds": 12960.0,
+      "ema_half_life_seconds": 288.0,
+      "architectural_gate_input_zero_based": 4,
+      "architectural_gate_skip_sites_zero_based": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "architectural_gate_hidden_width": 64,
+      "architectural_gate_peak_lr": 0.0008,
+      "architectural_gate_initial_coefficient": 1,
+      "checkpoint_reserve_seconds": 15,
+      "architectural_gate_initial_bias": 0
+    },
+    "policy": "Keep fractional cooldown and step-based warmup/tails unchanged. Do not scale peak LRs. No four-hour run queued automatically; review this probe first. Architectural generator width/sites/initialization/peakLR/betas/epsilon/decay fixed; inherit fractionalEMA/cooldown and fixed20stepwarmup. Added gate work/compilation charged; first5real boundaries exercise shapes, no extra updates. No automaticfullqueue. Identity-centered coefficient/direct gradient/width/sites/LR/betas/decay fixed both horizons. First5 actual Adam references and first128 finite diagnostics fixed update counts; overhead accounted under existing startupcap/excess, later overhead charged."
+  },
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-repair-07",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "phase": "complete",
+      "device_batch_size": 16,
+      "global_batch_tokens": 1048576,
+      "training_hang_limit_seconds": 5400
+    }
+  ],
+  "local_handoff": "98 files size/SHA256 verified; owned HTTP/eight tunnels stopped; budget slots, parent deltas, report and loaded1458x1023 training figure inspected",
+  "decision_policy": "Probe remains inconclusive/probe/pending. Strict lower BPB and no CORE decline for provisional parent selection. Full fresh14400s and confirmed joint scoring required for KEEP; no automatic full queue.",
+  "campaign_deadline_utc": "2026-10-11T15:00:00Z",
+  "averaging": {
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "start_fraction": 0.9,
+    "half_life_fraction": 0.02,
+    "period_updates": 10,
+    "blend": 0.65,
+    "norm_restoration": true,
+    "ema_buffer_bytes_per_rank_est": 4194304,
+    "checkpoint_finalization_reserve_seconds": 15,
+    "extra_reserve_vs_parent_seconds": 0,
+    "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+    "extra_reserve_vs_retained01_seconds": 10
+  },
+  "norm_restoration": {
+    "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "terminal_all_reduce_payload_bytes": 16,
+    "zero_current_norm": "leave unchanged",
+    "norm_ratio_dtype": "float32",
+    "whole_matrix_not_per_shard": true,
+    "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+    "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+  },
+  "architectural_gates": {
+    "sources": [
+      {
+        "url": "https://github.com/KellerJordan/modded-nanogpt/pull/315/files",
+        "head_commit": "b017f008fe945d8bc0dd50a09cc265d4fb69ff7b",
+        "pinned_file_url": "https://raw.githubusercontent.com/KellerJordan/modded-nanogpt/b017f008fe945d8bc0dd50a09cc265d4fb69ff7b/train_gpt.py",
+        "sha256": "35f09de8dd6d6bf2c41cb4833ccc438fd656f47835adcad6fdcfa3400d044827",
+        "bytes": 101094,
+        "audit": "Head file calls init_mudd_gate but GPT(nn.Module) defines neither init_mudd_gate nor forward_mudd_gate. AST confirmed. Do not execute/copy it as a complete self-contained reference. Optimizer overrides and attention gate placement are directly inspectable; modular pinned reference supplies generator definitions."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/devenpzak/modded-nanogpt/5fa89a1462e72e8b0c4d3a30f61b682c8eba0051/track_1_short/model/gpt.py",
+        "commit": "5fa89a1462e72e8b0c4d3a30f61b682c8eba0051",
+        "sha256": "fd603cc2e859513f1ba3f415d263f725b2ce004d03ecb919220b6ab5e39cfc87",
+        "bytes": 65738,
+        "definitions": "init_mudd_gate lines470-502, forward_mudd_gate504-506, unpack pre/post516-529; use/causal placement670-707.",
+        "audit": "Two distinct64-wide GELU generators read x0 and residual entering block4. ZeroW2, KaimingW1, output=(linear+bias)*learnable scale initially0.1. Separate per-head XSA/attention lanes and scalar x0/bigram/skip lanes. The post generator supplies a scalar gate for a later skip. No sigmoid/normalization on those emitted skip coefficients."
+      }
+    ],
+    "proposed_restricted_subset": {
+      "mechanism": "Generate only token-dependent coefficients for existing U-skip additions; exclude residual mixing, attention output gates, XSA changes, embedding injections, bigrams and dynamically composable attention.",
+      "candidate_adaptation": "In current9-block topology, one64-wide GELU generator reads residual entering zero-based block4 and emits four scalar lanes for existing skip sites5/6/7/8. Each lane multiplies the corresponding encoder output before unchanged skip/glue operation. No new cached residual taps beyond existing U-skip storage.",
+      "identity_initialization": "Identity-centered gate coefficient1 + scale*(W2 GELU(W1 raw_residual)+bias), zeroW2/zeroBias/scale.1. Preserve64hidden/fourUskip sites/FP32math/cast/optimizerLR.0008-betas.9,.99/decay and old groups. No clamp, new normalization or changed learning rate.",
+      "numeric_policy": "Direct weighted-skip derivative return restores generator/encoder autograd edges. Learned BF16 accumulation rounding can differ from parent pending fusion; no exact learned-gradient equivalence claim.",
+      "optimizer_proposal": "DedicatedAdam LR0.0008/betas(0.9,0.99)/eps1e-10; W1/W2 decay0.005, bias/learnable scale decay0. Preserve selected parent cadence and all old groups; PR315 multiplier/default mapping stated in source audit. Architecture adaptation not upstream bundle parity.",
+      "scope_limit": "This is an isolated U-skip gate adaptation, not complete upstream MUDD parity. Failed08 routing is excluded; no new NKI kernel currently proposed."
+    },
+    "cost_estimates": {
+      "parameters_for_width1024": 65797,
+      "router_hidden_fp32_bytes_per_rank": 4194304,
+      "gate_lanes_fp32_bytes_per_rank": 262144,
+      "generator_forward_macs_per_rank_update": 4311744512,
+      "limitations": "Estimates only; gate backward retains generator input, multiplies existing full-width skips and adds replicated Adam/collective work. Peak memory, compilation, device gradients/rank hashes and whole-step cost unmeasured.",
+      "projection_launches": "8 dot products instead of2 per generator; split/cast/add ops; first layer input low may be compile-eliminated but do not assume",
+      "projection_extra_operand_storage_estimate": "At least high/low copies of16MiB FP32 input and4MiB hidden plus gradients; compiler scheduling/aliasing/peak unmeasured"
+    },
+    "horizon_policy": "Generator width/sites/initialization/peakLR fixed across1800/14400. Explicitly inherit selected parent warmup/cooldown/EMA/finalization mapping; no automatic full queue.",
+    "limitations": "Native four-case and first5 real Adam gates passed; first128 allrank finite checks passed. Both quality directions failed. Full-run gradient/rank hash agreement and peak memory unmeasured; original12 NaN cause unproven.",
+    "generator_input_zero_based": 4,
+    "skip_sites_zero_based": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "hidden_width": 64,
+    "new_parameters": 65797,
+    "initial_bias": 0,
+    "initial_scale": 0.1,
+    "initial_coefficient": 1,
+    "peak_lr": 0.0008,
+    "betas": [
+      0.9,
+      0.99
+    ],
+    "epsilon": 1e-10,
+    "weight_decay_weights": 0.005,
+    "weight_decay_bias_scale": 0,
+    "compute_dtype": "FP32 generator/multiply then originalskipdtype",
+    "coefficient": "1 + scale*(W2GELU(W1residual)+zeroBias)",
+    "direct_skip_gradient": true
+  },
+  "fullshape_gate": {
+    "shape": [
+      16,
+      1024,
+      1024,
+      64,
+      4
+    ],
+    "cases": [
+      "initial",
+      "learned",
+      "zero",
+      "large_residual"
+    ],
+    "reference": "Independent FP64 exact GELU, generator/multiply derivatives; independent analytic rounded residual/RMS/backward including BF16(x+skip) scale-gradient convention.",
+    "glue_scope": "Actual Block.forward_glue and selected native MixNorm/AddNorm with deterministic attention/MLP arithmetic stand-ins; all actual trainer paths run afterward.",
+    "fixed_bounds": {
+      "output": [
+        0.006,
+        0.012
+      ],
+      "generator_gradients": [
+        0.02,
+        0.04
+      ],
+      "skip_gradients": [
+        0.006,
+        0.012
+      ],
+      "glue_output": [
+        0.015,
+        0.03
+      ],
+      "glue_gradients": [
+        0.025,
+        0.05
+      ]
+    },
+    "protocol": "Rankzero beforeloader/firstoptimizer, all64MAXfailure; exclusive architectural-device-parity.json/repeatfailedseparate; no hidden updates/globalCPU RNG advance."
+  },
+  "real_training_diagnostics": {
+    "updates": 128,
+    "Adam_reference_updates": 5,
+    "parameter_bounds": [
+      5e-06,
+      2e-05
+    ],
+    "moment_bounds": [
+      1e-05,
+      3e-05
+    ],
+    "scope": "All64 finite gradients/parameters/gates on every first128 real boundaries; rank0 first5 actual native smallAdam parameters/moments vs FP64 CPU reference over actual synchronized gradients. No synthetic campaign updates.",
+    "failure_evidence": "Per-rank small gate parameter/gradient/coefficients snapshot on failure; JSONL gradient norms/gate min-max-mean retained.",
+    "cost": "Host copies of65797parameters/gradients plus65536gate coefficients and twoMAXstatuses per first128updates; fiveCPUAdam references. Allcompile/reference/sync through fifthrealboundary inside unchanged1800startupcap/excess; later128 diagnostics charged. No uninstrumented throughput claim."
+  },
+  "execution_support_sha256": {
+    "check_status_protocol.py": "a3eff29fc76b89eded5806ead167a333429cb3b9d24f1b8196f5bd31316860f7",
+    "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+    "render_candidate.py": "169401a057cd5e66bb70f5767b818b39d73e3daad194367b0d9cf1d0c06c6118",
+    "check_draft.py": "f7571123e236238cd875f3ae8012b260688709df39216eee6ce984f0e1c7d7e5",
+    "check_candidate.py": "4ca25c70bdc01da8c48afe1d6f0f5ca450b9fc48d4d60da2c0c5713b978f06c5",
+    "run_control.sh": "b631d3a9195936b4943303eb1dca609b5a1c357dd8fec5898e89b11f48c12328",
+    "evaluate_core.sh": "a4f9c2921d84e162bcb99fb42b4f6d43d734df2f216b90be1a2bf16f4249865c",
+    "training_diagnostics.py": "c0e3a03ba9ac1814827b040d85f9775b26b183e43c2cbe900913a627ca8343b5",
+    "device_check.py": "91072afe62211d7d71eb8765d8dbcab6b2adfee47de989ddcf6328e2a5497686",
+    "check_device_harness.py": "23741d1f986c860edb0a8443af7f8716fad6bcf9d83fd79a91a6361c3bda9d9f",
+    "check_pending_skip.py": "288bc2078be4b5f2ca6e5214957173845c9e92ea91b582cbd244038978f34c57",
+    "check_initial_scale.py": "4d788a9702a6c50a0d6b25447b5e277b42e4f2350fc8c18d48aed604c9982990",
+    "check_training_diagnostics.py": "b03fcb08976613cdd8329dcbf54a3f3a04d9b14dc9fde89b28f6eda0ae2e3b14"
+  },
+  "local_checks": "artifacts/local-checks.json",
+  "device_harness_checks": "artifacts/device-harness-checks.json",
+  "local_verification": {
+    "status": "passed",
+    "command": "uv run --locked python autoresearch/runs/11-architectural-gates/support/check_candidate.py",
+    "native_device_execution": "PASS64.2995s allfourcases; first5realAdam fixed parameter/moment checks PASS; first128allrankfinite checks PASS;143completedupdates"
+  },
+  "evaluator_compatibility": "Prelaunch one-element scale preserves scalar broadcast math and single parameter count while allowing unchanged trusted CORE tensor byte hashing. Learned nine-block state hashing explicitly checked; native fixture exercises shape[1]. Original staged source was never launched.",
+  "identity_policy": "Reuse original experiment source/support/artifacts paths; unique output attempt IDs, Git history and existing out/source-records preserve failures; no attempts/ subtree.",
+  "reference_correction": {
+    "rms_epsilon": 1.1920928955078125e-07,
+    "assertion": "Exact selected native RMS_EPS == torch.finfo(float32).eps; reference/CPU stand-ins corrected, training RMS unchanged.",
+    "bounds": "Unchanged from failed repair1; no loosening",
+    "previous_source_sha256": "aba91a8fee7e4b674e2c0b2b32ae31afdc8750020c32cabe4e640d3d4e7c9067"
+  },
+  "ui_verification": "verified",
+  "diagnostic_revision": "On unchanged numerical failure, recompile same generator returning preactivation/hidden/projection/coefficient; exact operand roundtrip, each stage vs independentFP64 and conditional CPU references. Save tensors exclusively in out. Extra diagnostic compile/hostcopy belongs startupcap/excess; acceptance tests/candidate arithmetic unchanged.",
+  "native_precision_diagnosis": {
+    "CPU_FP32_scale_gradient": -42.69384765625,
+    "FP64_scale_gradient": -42.689621394014466,
+    "relative_error": 9.899975913407744e-05,
+    "installed_compiler": "2.26.6360.0+6f180f47",
+    "backend_auto_cast": "none explicitly in installed CompilerConfig",
+    "established": "CPU FP32 replay does not reproduce native large-residual discrepancy; native failing parameter/scalar/projection/upstream diagnostics required",
+    "limitations": "Not evidence of a particular compiler root cause. Keep all numeric bounds unchanged."
+  },
+  "projection_precision": {
+    "arithmetic": "(xh@wh.T+xh@wl.T)+(xl@wh.T+xl@wl.T); xh=BF16(x).FP32.detach, xl=x-xh, similarly w",
+    "gradient": "High detaches/remainder derivatives retain identity derivative for both operands; all four products retain full bilinear derivative",
+    "native_reason": "Incoming coefficient gradient agrees1.65e-7; native projection error changes scale derivative by22.83 under9.66M absolute-term cancellation",
+    "risk": "More matmul launches/MACs and intermediate storage; precision and runtime gains unmeasured until native execution",
+    "fixed_bounds": "All cases and fixed bounds unchanged",
+    "initial_derivative_policy": "Initial coefficients/shared-parent gradients/input/W1/bias remain exact. New auxiliary W2 reduction rounding differs intentionally; compare independent FP64 at already-declared CPU analytic2e-6/2e-6; no native/Adam bounds changed."
+  },
+  "execution": {
+    "path": "artifacts/execution.json",
+    "launch_ssm_command_id": "9578eb0c-83de-4f04-8688-66c0207cdae1"
+  },
+  "compiled_input_boundary": {
+    "dtype": "float32",
+    "model_and_fixture": "x.float() outside compiled gate call",
+    "evidence": "repair5 saved native tensors match BF16-rounded W1 first linear at7.58e-8L2; GELU/second linear conditional correct",
+    "cost": "One eager BF16->FP32 residual cast,64MiB full B16T1024C1024 temporary; backward cast to original residual dtype; launches/peak unmeasured"
+  },
+  "gate_adam_precision": {
+    "policy": "Same AdamW equations with one Newton rsqrt refinement and one reciprocal refinement, exactzero root/no epsilon clamp",
+    "scope": "architectural_gate_precision marker only; every existing group original core",
+    "cost": "One compiled graph per new group; extra FP32 elementwise/safezero operations over65797parameters perupdate, failure-only state capture; unmeasured throughput/peak",
+    "falsifier": "Same first5actualnativeAdam-vsFP64 parameter/moment bounds; all128finitechecks; native pass not quality",
+    "range_note": "Left-associated(safe*rsqrt)*rsqrt avoids squaring inverse-root overflow for tiny moments; zero exact; no clamp or changed epsilon"
+  },
+  "criterion_selection": {
+    "passed": false,
+    "parent_retained": "06-norm-restore",
+    "val_bpb": 0.8736899959602067,
+    "core": 0.14587264362073118,
+    "reason": "Both declared quality directions failed; fixed numerical/stability checks passed. No failed-parent stacking."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "source_sha256": "2fe2ae2a293f290dfb25481b6fbb5f5406ac7c59e0e0c4eb1b530d0afb074b18",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checked_at_utc": "2026-10-29T14:23:46+00:00",
+  "seconds": 1.2,
+  "checks": {
+    "source": "train.py = run 119 f0bf1ecf + 1 port128 edit; inference.py = run 119's",
+    "switch": "WEIGHT_DECAY unset 0.0299, x0.5 0.01495, x1.5 0.04485",
+    "runner": "run_full.sh exports the 21 maxcore02 switches exactly",
+    "prepare.py check": "check passed (prepare.check_submission, lifted without torch)",
+    "ruff": "All checks passed!"
+  },
+  "not_checked": "The device path; the decay change is one Python constant read by the Anvil update."
+}

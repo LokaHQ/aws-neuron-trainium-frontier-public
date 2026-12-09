@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-15T16:05:26.125Z",
+  "ExecutionElapsedTime": "PT0.034S",
+  "ExecutionEndDateTime": "2026-10-15T16:05:26.125Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "void nrt_inspect_precache_disable();\n\n/**\n * @brief Get the instance-specific output directory path used by NRT profiling.\n *\n * This function returns the full path to the instance-specific subdirectory where NRT\n * writes profiling output files. The directory format is: {output_dir}/i-{instance_id}_pid_{process_id}/{timestamp}\n * This is useful for frameworks that need to write their own profiling files alongside NRT output.\n *\n * @param[in] output_dir Base output directory (e.g., \"./output\")\n * @param[out] instance_dir_buf Buffer to store the instance directory path\n * @param[in] buf_size Size of the buffer\n * @return NRT_SUCCESS on success, NRT_FAILURE if buffer too small or instance info unavailable\n */\nNRT_STATUS nrt_inspect_get_instance_output_dir(const char *output_dir, char *instance_dir_buf, size_t buf_size);\n\n#ifdef __cplusplus\n}\n#endif\n",
+  "StandardErrorContent": ""
+}

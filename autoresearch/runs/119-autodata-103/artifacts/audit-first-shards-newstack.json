@@ -1,0 +1,110 @@
+{
+  "switches": {
+    "R119_BRACKET_ALL": "1",
+    "R119_BRACKET_LABELS": "Input:|Output:",
+    "R119_TASKMIX": "1",
+    "R119_TASKMIX_KINDS": "yesno,mc,qa2,spanrec,copy",
+    "R119_YESNO_LOWER": "1",
+    "R119_MC_NO_NEGATED": "1",
+    "R119_TASKMIX_DROPPED_BYTE": "128",
+    "R119_RELAID_EXTRA": "16",
+    "R119_IO_LABELS": "1",
+    "R119_COPY_EXTRA": "1",
+    "R119_SESSIONS": "1",
+    "R119_MC_FORMS": "1",
+    "R119_LANE_CAPS": "qa2:0.012,spanrec:0.012,copy:0.003,mc:0.003",
+    "R119_INTACT": "1",
+    "R119_RELAID_EXTRA_PROC": "1"
+  },
+  "train_shards": [
+    0,
+    6499,
+    6500
+  ],
+  "train_shards_ok": true,
+  "document_level": {
+    "shards": 365,
+    "docs": 373760,
+    "kept_docs": 289836,
+    "bracket_spans": 7586,
+    "items_per_lane": {
+      "spanrec": 72284,
+      "qa2": 610598,
+      "yesno": 36503,
+      "copy": 20314,
+      "mc": 323
+    },
+    "chars_per_lane_vs_kept_text": {
+      "spanrec": 0.0528,
+      "qa2": 0.142,
+      "yesno": 0.0066,
+      "copy": 0.0018,
+      "mc": 0.0001
+    },
+    "yes_no_answers": {
+      "yes": 22603,
+      "no": 13900
+    },
+    "mc_letters": {
+      "B": 121,
+      "C": 66,
+      "D": 53,
+      "A": 81,
+      "E": 2
+    },
+    "span_lengths": {
+      "1-4": 24314,
+      "5-12": 23907,
+      "13-32": 24063
+    },
+    "core_13gram_overlap_items": {
+      "spanrec": 21,
+      "qa2": 20
+    },
+    "core_13grams": 6492523,
+    "items_per_shard_min_max": [
+      1801,
+      2518
+    ],
+    "examples": {
+      "spanrec": "Input: Chapter 10: A Spicy Adventure - African Cuisine and the Heat of Chili Peppers Imagine biting into a delicious, steaming plate of food that sets your mouth ablaze! No, we're not talking about hot soup gone wrong \u2013 it's the magic of chili ____ This may sound intimidating at first, but don't worry! We will take you on a tasty tour across Africa while learning all about these fantastic firecrackers of flavor. So buckle up and let's dive right in! Once upon a time\nOutput: peppers in African cuisine!",
+      "qa2": "Question: According to the data, what is the percentage of children living in poverty in the United States?\nAnswer: 22%",
+      "yesno": "you can practice your theory test here: Theory Test Course. Several websites offer courses, and you can also find apps that will help you prepare for the test.\nQuestion: Can I practice online?\nAnswer: yes",
+      "copy": "Input: Alternating, three times: European Central Bank / continuously monitors\nOutput: European Central Bank continuously monitors European Central Bank continuously monitors European Central Bank continuously monitors",
+      "mc": "Question: Which of the following best describes the anticipation pattern in DM1?\nA. Symptoms improve over generations\nB. Symptoms worsen and appear earlier over generations\nC. Symptoms remain the same over generations || Symptoms worsen and appear earlier over generations"
+    }
+  },
+  "stream_level": {
+    "batches": 120,
+    "batch_shapes": {
+      "(16, 1024)": 120
+    },
+    "token_share": {
+      "bracket": 0.0081,
+      "copy": 0.0037,
+      "mc": 0.0003,
+      "ordinary": 0.9188,
+      "qa2": 0.0113,
+      "recall": 0.0173,
+      "repetition": 0.0013,
+      "spanrec": 0.0111,
+      "yesno": 0.0281
+    },
+    "relaid_share": 0.0812,
+    "counters": {
+      "miner_wait_s": 4.4507224559783936,
+      "capped_docs:copy": 170,
+      "capped_docs:qa2": 6078,
+      "capped_docs:spanrec": 81,
+      "split_docs:spanrec": 11,
+      "dropped_docs:recall": 1
+    }
+  },
+  "checks": {
+    "train_shards_only": true,
+    "rows_1024": true,
+    "lanes_within_caps": true,
+    "relaid_share_below_12pct": true
+  },
+  "status": "passed"
+}

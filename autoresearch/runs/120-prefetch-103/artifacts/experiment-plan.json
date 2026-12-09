@@ -1,0 +1,54 @@
+{
+  "run": "120-prefetch-103",
+  "declared_at_utc": "2026-10-28T09:58:00Z",
+  "authority": "the collaborator, 2026-10-28 (session chat): 'add everything to the list' after the proposal to port run 116's gather prefetch onto run 103",
+  "mechanism": "Run 103's source with run 116's gather prefetch: a 'hostmem-prefetch' thread between the stream loader and the training thread computes each batch's memory keys and reads its rows from the float32 shadow tables into a private buffer, in batch order, as soon as update j-1-L is applied (the same table state the training-thread gather reads). The training thread's publish keeps only the host-to-device copy. On run 103's source the 1800 s probes log, per update on the training thread, gather ~410 ms (addressing, read and copy) and wait ~156 ms for the update thread (119 probe-1800-uniform-random-01, updates 2098-2198).",
+  "parent": {
+    "run": "103-layouts-noom-97",
+    "train_py_sha256_prefix": "f10fa954",
+    "inference_py": "run 103's, unchanged"
+  },
+  "source": {
+    "train_py_sha256": "9b20bca414e5c820d0b0fefe20b60aa431f682191d67892b5102b9b6b9836136",
+    "generator": "support/port120.py (five of port116.py's eight edits unchanged; three restated for run 103's float32 gather)"
+  },
+  "local_checks": "support/check_120.py: passed 2026-10-28T09:53:40Z (artifacts/local-checks.json); bitwise-equal rows and tables against the training-thread gather at small scale",
+  "topology": "64 ranks, LNC2, device batch 16, 1,048,576-token updates, seed 42, prepare's reader, all 6,500 permitted shards verified",
+  "budget": "1800 s probe, then both pinned scorers (support/run_probe.sh prefetch); a 14400 s run only on the collaborator’s explicit order",
+  "control": {
+    "attempt": "114-anneal-103 probe-1800-ctl-01",
+    "updates": 2226,
+    "val_bpb": 0.8060545375968764,
+    "core": 0.20200894873286035
+  },
+  "numerical_bounds": "unchanged from run 103; any non-finite loss stops the probe",
+  "decision_criterion": {
+    "speed": "PASS when mean seconds per update over updates 100 to the end is at least 3% below the control's (equivalently at least 2,293 updates in 1800 s)",
+    "learning": "PASS when train loss at matched updates stays within 0.01 of the control's at update 2000 and val BPB at the end is not worse than the control's by more than 0.002 (the extra updates should lower it)",
+    "next": "both PASS: propose a four-hour run of this source to the collaborator; speed PASS alone: profile the remaining training-thread time; speed FAIL: close, the gather is not on the critical path"
+  },
+  "compliance": {
+    "large_tensors": "unchanged from run 103: the hashed memory tables start at zero and change only through gradients of the model's own loss",
+    "remaining_checkpoint_bytes": "unchanged from run 103 (the prefetch buffers are host scratch, not saved)",
+    "fitted_values": "none",
+    "hyperparameters": "HOSTMEM_PREFETCH_DEPTH = 2, from run 116",
+    "training_text": "prepare's reader over shards 00000-06499, as run 103"
+  },
+  "cost": "about 55 minutes of device time (1800 s training, public BPB, CORE)",
+  "result": {
+    "attempt": "probe-1800-prefetch-02",
+    "finished_at_utc": "2026-10-28T13:54:48Z",
+    "updates": 2222,
+    "loss_at_2000": 2.5769,
+    "val_bpb": 0.8061125341333903,
+    "core": 0.19463435919020358,
+    "control": {
+      "updates": 2226,
+      "loss_at_2000": 2.577
+    },
+    "speed": "FAIL (2,222 updates; 2,293 required)",
+    "learning": "PASS (loss -0.0001 at update 2000; val BPB +0.00006)",
+    "verdict": "negative: closed per the plan; the training thread's host-to-device copy absorbs the former gather + wait (~565 ms vs ~413 + 151 ms), so the gather is not on the critical path",
+    "attempt_01": "stopped in preflight before touching the device (R97_ listing grep under pipefail); fixed"
+  }
+}

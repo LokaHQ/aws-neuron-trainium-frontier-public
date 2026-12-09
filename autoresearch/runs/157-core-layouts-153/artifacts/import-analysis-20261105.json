@@ -1,0 +1,117 @@
+{
+  "run_id": "157-core-layouts-153",
+  "scope": "Recovered server observations only; no new training/scoring. Existing selected measurements are preserved.",
+  "canonical_source_sha256": "73aa487ba27d9ab2c3a237ae73b4f0224b5bbf552995bac9a5311b6f186f39bc",
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-core-layouts-01",
+      "output_kind": "probe",
+      "stage": "probe",
+      "status": {
+        "phase": "no-checkpoint",
+        "exit_code": 1,
+        "train_sha256": "73aa487ba27d9ab2c3a237ae73b4f0224b5bbf552995bac9a5311b6f186f39bc",
+        "budget_seconds": 1800,
+        "local_handoff": "pending after actual completion",
+        "finished_at": "2026-11-04T23:20:05.401483+00:00"
+      },
+      "source_sha256": "73aa487ba27d9ab2c3a237ae73b4f0224b5bbf552995bac9a5311b6f186f39bc",
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": false,
+        "core_all22_tasks": false,
+        "core_process_exit0": false,
+        "controller_exit0": false,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/157-core-layouts-153/out/probe/probe-1800-core-layouts-01"
+    },
+    {
+      "attempt_id": "probe-1800-core-layouts-02",
+      "output_kind": "probe",
+      "stage": "probe",
+      "status": {
+        "phase": "no-checkpoint",
+        "exit_code": 1,
+        "train_sha256": "b79675c50593188e7259d8839501c0459ac66dfc6c1bed1a8948b49f7e0c9848",
+        "budget_seconds": 1800,
+        "local_handoff": "pending after actual completion",
+        "finished_at": "2026-11-04T23:30:16.820870+00:00"
+      },
+      "source_sha256": "b79675c50593188e7259d8839501c0459ac66dfc6c1bed1a8948b49f7e0c9848",
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": false,
+        "core_all22_tasks": false,
+        "core_process_exit0": false,
+        "controller_exit0": false,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/157-core-layouts-153/out/probe/probe-1800-core-layouts-02"
+    },
+    {
+      "attempt_id": "probe-1800-core-layouts-03",
+      "output_kind": "probe",
+      "stage": "probe",
+      "status": {
+        "phase": "no-checkpoint",
+        "exit_code": 1,
+        "train_sha256": "601213b9861ccd6914a26c06ffce2df9fb27fb8720af5ddc8112a16418287b92",
+        "budget_seconds": 1800,
+        "local_handoff": "pending after actual completion",
+        "finished_at": "2026-11-04T23:45:35.132973+00:00"
+      },
+      "source_sha256": "601213b9861ccd6914a26c06ffce2df9fb27fb8720af5ddc8112a16418287b92",
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": false,
+        "core_all22_tasks": false,
+        "core_process_exit0": false,
+        "controller_exit0": false,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/157-core-layouts-153/out/probe/probe-1800-core-layouts-03"
+    },
+    {
+      "attempt_id": "probe-1800-core-layouts-04",
+      "output_kind": "probe",
+      "stage": "probe",
+      "status": {
+        "phase": "result-validation",
+        "exit_code": 1,
+        "train_sha256": "e8202ff1621605163a5d47883b16fe15923d8566683692e69cb5ac99ce06d060",
+        "budget_seconds": 1800,
+        "local_handoff": "pending after actual completion",
+        "finished_at": "2026-11-05T00:46:12.958962+00:00"
+      },
+      "source_sha256": "e8202ff1621605163a5d47883b16fe15923d8566683692e69cb5ac99ce06d060",
+      "results": {
+        "val_bpb": 0.9268660829720007,
+        "core": 0.12555130448332613
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": true,
+        "core_all22_tasks": true,
+        "core_process_exit0": true,
+        "controller_exit0": false,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/157-core-layouts-153/out/probe/probe-1800-core-layouts-04"
+    }
+  ],
+  "checkpoint_policy": "Excluded under prior user order.",
+  "selection": "No automatic budget selection or source/parent promotion. Failed controller validation remains visible even when scorers produced values."
+}

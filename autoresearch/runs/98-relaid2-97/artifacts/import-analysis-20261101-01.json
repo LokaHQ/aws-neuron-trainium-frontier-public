@@ -1,0 +1,59 @@
+{
+  "run_id": "98-relaid2-97",
+  "imported_at_utc": "2026-11-01T01:54:33.732126+00:00",
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "attempts": [
+    {
+      "attempt_id": "full-14400-01",
+      "stage": "full",
+      "status": {
+        "phase": "training",
+        "exit_code": 1,
+        "finished_at_utc": "2026-10-24T16:58:27.804155+00:00"
+      },
+      "source_sha256": "b76bc6d3d629b4be11a769bc2e88b3907d5586b94d1ef97d2227b34025a7fdbf",
+      "step_boundaries": 0,
+      "training_started_at_utc": "2026-10-24T16:56:04Z",
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": false,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {},
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/98-relaid2-97/out/full/full-14400-01/preflight.log",
+          "local_path": "autoresearch/runs/98-relaid2-97/out/full/full-14400-01/preflight.log",
+          "bytes": 3645,
+          "sha256": "f3fc26ecf17c0d4f8b06b47d8a39fd8ac852a763f1e79f1cdd190f5c14e9ee89"
+        },
+        {
+          "path": "autoresearch/runs/98-relaid2-97/out/full/full-14400-01/train.log",
+          "local_path": "autoresearch/runs/98-relaid2-97/out/full/full-14400-01/train.log",
+          "bytes": 90883,
+          "sha256": "6d5f8bf66baa814f14fbe1e96c5cbd784c73ec0cbe11b32d7e147e788ed1f0ac"
+        },
+        {
+          "path": "autoresearch/runs/98-relaid2-97/out/full/full-14400-01/status.json",
+          "local_path": "autoresearch/runs/98-relaid2-97/out/full/full-14400-01/status.json",
+          "bytes": 101,
+          "sha256": "ae70ae8016bc3b30bbd1172e77b6d967eefa3228464e1af50b52df8272210297"
+        },
+        {
+          "path": "autoresearch/runs/98-relaid2-97/out/full/full-14400-01/executed-control.sh",
+          "local_path": "autoresearch/runs/98-relaid2-97/out/full/full-14400-01/executed-control.sh",
+          "bytes": 7611,
+          "sha256": "c51b721894dee71c66cce5c6e9d76b4994fc4df8579169478d757abc43e8ecb5"
+        }
+      ]
+    }
+  ],
+  "canonical_source_sha256": "4117d99d56e025f1ff8eee75c88daede6fe42b75e81f0f0636249b7b1a19225d",
+  "selection_rule": "Latest finished complete paired pinned-scorer attempt per budget; incomplete and seed43 attempts are retained without selection.",
+  "execution": "No training or evaluation was launched during this handoff."
+}

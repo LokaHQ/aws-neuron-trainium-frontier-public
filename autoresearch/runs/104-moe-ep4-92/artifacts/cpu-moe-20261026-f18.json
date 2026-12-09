@@ -1,0 +1,249 @@
+{
+  "timestamp_utc": "2026-10-26T23:00:14.070118+00:00",
+  "torch": "2.14.0+cpu",
+  "source_sha256": "669ee78ed4f6d4a081becd9f0eb28044285d05cbb81841e968ef553fce380532",
+  "script_sha256": "14e53ac3a179c51605d505e9f043b6f2935d2d7c54adcc6bc38fb793b98bd30e",
+  "tolerances": {
+    "atol": 2e-06,
+    "rtol": 2e-05
+  },
+  "scope": "tiny synthetic CPU/Gloo only; all Neuron/device performance remains unmeasured",
+  "distributed": {
+    "4": {
+      "all_to_all/uneven": {
+        "passed": true,
+        "overflow_tokens": 10,
+        "routes": [
+          10,
+          8,
+          4,
+          2
+        ]
+      },
+      "all_to_all/ties": {
+        "passed": true,
+        "overflow_tokens": 20,
+        "routes": [
+          24,
+          0,
+          0,
+          0
+        ]
+      },
+      "all_gather/uneven": {
+        "passed": true,
+        "overflow_tokens": 10,
+        "routes": [
+          10,
+          8,
+          4,
+          2
+        ]
+      },
+      "all_gather/ties": {
+        "passed": true,
+        "overflow_tokens": 20,
+        "routes": [
+          24,
+          0,
+          0,
+          0
+        ]
+      },
+      "fused/uneven": {
+        "passed": true,
+        "overflow_tokens": 10,
+        "routes": [
+          10,
+          8,
+          4,
+          2
+        ]
+      },
+      "fused/ties": {
+        "passed": true,
+        "overflow_tokens": 20,
+        "routes": [
+          24,
+          0,
+          0,
+          0
+        ]
+      },
+      "optimizer_reductions": {
+        "shared": {
+          "passed": true,
+          "replicas": 4,
+          "divisor": 4
+        },
+        "expert": {
+          "passed": true,
+          "replicas": 1,
+          "divisor": 4
+        }
+      },
+      "stacked_routing_update": {
+        "passed": true,
+        "updates": 5
+      },
+      "residual_fold": {
+        "passed": true
+      },
+      "checkpoint": {
+        "passed": true,
+        "global_loads_and_delayed_bias": true,
+        "all_four_experts": true,
+        "fp32_reload": {
+          "passed": true,
+          "causal": true,
+          "batch_independent": true,
+          "deterministic": true,
+          "state_preserving": true,
+          "dtype": "torch.float32"
+        }
+      }
+    },
+    "8": {
+      "all_to_all/uneven": {
+        "passed": true,
+        "overflow_tokens": 20,
+        "routes": [
+          12,
+          18,
+          12,
+          6
+        ]
+      },
+      "all_to_all/ties": {
+        "passed": true,
+        "overflow_tokens": 40,
+        "routes": [
+          48,
+          0,
+          0,
+          0
+        ]
+      },
+      "all_gather/uneven": {
+        "passed": true,
+        "overflow_tokens": 20,
+        "routes": [
+          12,
+          18,
+          12,
+          6
+        ]
+      },
+      "all_gather/ties": {
+        "passed": true,
+        "overflow_tokens": 40,
+        "routes": [
+          48,
+          0,
+          0,
+          0
+        ]
+      },
+      "fused/uneven": {
+        "passed": true,
+        "overflow_tokens": 20,
+        "routes": [
+          12,
+          18,
+          12,
+          6
+        ]
+      },
+      "fused/ties": {
+        "passed": true,
+        "overflow_tokens": 40,
+        "routes": [
+          48,
+          0,
+          0,
+          0
+        ]
+      },
+      "optimizer_reductions": {
+        "shared": {
+          "passed": true,
+          "replicas": 8,
+          "divisor": 8
+        },
+        "expert": {
+          "passed": true,
+          "replicas": 2,
+          "divisor": 8
+        }
+      },
+      "stacked_routing_update": {
+        "passed": true,
+        "updates": 5
+      },
+      "residual_fold": {
+        "passed": true
+      },
+      "checkpoint": {
+        "passed": true,
+        "global_loads_and_delayed_bias": true,
+        "all_four_experts": true,
+        "fp32_reload": {
+          "passed": true,
+          "causal": true,
+          "batch_independent": true,
+          "deterministic": true,
+          "state_preserving": true,
+          "dtype": "torch.float32"
+        }
+      }
+    }
+  },
+  "memory_analysis": {
+    "scope": "analytical tensor sizes only; allocator, compiled temporaries and peak HBM unmeasured",
+    "shape": {
+      "tokens_per_rank": 16384,
+      "width": 1536,
+      "layers": 15,
+      "expert_hidden": 2048,
+      "local_expert_capacity": 18432,
+      "source_expert_capacity": 4608
+    },
+    "parameters": {
+      "local_expert_training": 588345085,
+      "all_expert_scoring": 871460605,
+      "one_local_expert_stack": 94371840,
+      "shared": 493973245,
+      "host_memory_external": 34359738368
+    },
+    "resident_or_saved_mib": {
+      "fp32_live_local_parameters": 2244.358386993408,
+      "bf16_local_expert_weight_preps": 180.0,
+      "bf16_local_expert_saved_inputs_all_layers": 810.0,
+      "bf16_dense_saved_inputs_same_backbone": 720.0,
+      "hidden_recompute_avoids_saved_relu_all_layers": 1080.0,
+      "one_all_to_all_activation_buffer": 54.0,
+      "one_all_gather_activation_buffer": 192.0,
+      "hypothetical_fp32_full_unfused_logits": 2048.0
+    },
+    "optimizer": "Shared optimizer sharded across64; expert optimizer across16. Packed gradient padding, owner master/velocity, table state, FP8 preps and compiled scratch must be measured on device; parameter counts alone are not a peak estimate.",
+    "existing_92_levers": [
+      "MLP_RECOMPUTE_HIDDEN saves x, bf16 W1/W2 and scales, rebuilding hidden ReLU in backward",
+      "packed/direct weight gradients and shared weight-gather scratch",
+      "compiled loss tail avoids materializing the full fp32 logits"
+    ],
+    "88_candidate_levers_require_port_and_parity": [
+      "ATTN_RECOMPUTE_T",
+      "NORM_RECOMPUTE",
+      "HEAD_CHUNKS=4",
+      "PREWARM_COLLECTIVES"
+    ],
+    "tradeoffs": "Hidden3072 reduces expert parameters, preps and hidden work by1/3, but does not reduce width1536 dispatch/input storage. Recomputing attention/norm or checkpointing blocks trades extra compute and communication replay for saved activations; throughput impact is unmeasured.",
+    "device_numerical_bounds_unchanged_from35": {
+      "same_kernel_dispatch_relative_l2": 0.01,
+      "same_kernel_dispatch_scaled_max": 0.05,
+      "unquantized_relative_l2": 0.1,
+      "unquantized_scaled_max": 0.15
+    }
+  },
+  "passed": true
+}

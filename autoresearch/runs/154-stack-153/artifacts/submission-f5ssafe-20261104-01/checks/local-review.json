@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "train_sha256": "aa41568067c7c7185c28245999d62025a1a94d84fff4c1076159f116f485045f",
+  "torch_version": "2.14.0+cpu",
+  "package": "exact source/size/Python3.11 syntax; no uploaded source changes",
+  "rolling_helpers": "schedule arithmetic and frozen-head overlay exact; live heads preserved",
+  "serialization": "actual streaming self-test with each controlled disk plan passed",
+  "schedule_plans": [
+    {
+      "probe_gb_s": 0.1,
+      "planned_gb_s": 0.1,
+      "reserve_seconds": 634.0,
+      "first_freeze_seconds": 8567.039244800002,
+      "last_freeze_seconds": 13398.877452800001,
+      "ema_start": 0.8759722222222223
+    },
+    {
+      "probe_gb_s": 0.25,
+      "planned_gb_s": 0.25,
+      "reserve_seconds": 565.6,
+      "first_freeze_seconds": 11727.81569792,
+      "last_freeze_seconds": 13660.550981119999,
+      "ema_start": 0.8807222222222222
+    },
+    {
+      "probe_gb_s": 0.5,
+      "planned_gb_s": 0.5,
+      "reserve_seconds": 542.8,
+      "first_freeze_seconds": 12781.407848960002,
+      "last_freeze_seconds": 13747.775490560001,
+      "ema_start": 0.8823055555555557
+    },
+    {
+      "probe_gb_s": 1.5,
+      "planned_gb_s": 0.5,
+      "reserve_seconds": 542.8,
+      "first_freeze_seconds": 12781.407848960002,
+      "last_freeze_seconds": 13747.775490560001,
+      "ema_start": 0.8823055555555557
+    }
+  ],
+  "inference": "FP32 full vocabulary, causal, batch-independent, state-preserving",
+  "limitations": [
+    "No exact-package64-rank native/rolling-freeze/gentle-stop proof",
+    "No exact-package checkpoint or BPB/CORE",
+    "Gentle-stop assumes idle write speed from startup probe; it cannot guarantee completion on an arbitrarily slow disk",
+    "Rolling fallback may skip updates or zero a frozen-head batch on errors; this is logged but quality can regress"
+  ]
+}

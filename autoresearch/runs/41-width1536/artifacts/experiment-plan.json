@@ -1,0 +1,178 @@
+{
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "step_ceiling": 1000000,
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "global_batch_tokens": 1048576,
+  "averaging": {
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "start_fraction": 0.9,
+    "half_life_fraction": 0.02,
+    "period_updates": 10,
+    "blend": 0.65,
+    "norm_restoration": true,
+    "ema_buffer_bytes_per_rank_est": 4194304,
+    "checkpoint_finalization_reserve_seconds": 15,
+    "extra_reserve_vs_parent_seconds": 0,
+    "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+    "extra_reserve_vs_retained01_seconds": 10
+  },
+  "norm_restoration": {
+    "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "terminal_all_reduce_payload_bytes": 16,
+    "zero_current_norm": "leave unchanged",
+    "norm_ratio_dtype": "float32",
+    "whole_matrix_not_per_shard": true,
+    "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+    "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+  },
+  "latest_launch_utc": "2026-10-16T06:00:00Z",
+  "instance_end": "Capacity block ends 2026-10-16T11:30Z; export required artifacts before 11:00Z",
+  "device_sharing": "Launch only with no train/eval/CORE process or frontier-* tmux session active, after a CLAIM line in /tmp/frontier-collaborator-coordination.txt",
+  "device_batch_size": 8,
+  "grad_accumulation": 2,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": null,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "Same schedule as 33; the fractional time schedule needs no update estimate."
+  },
+  "horizon_mapping": {
+    "probe_seconds": 1800,
+    "full_seconds": 14400,
+    "depth": "unchanged across horizons"
+  },
+  "run_id": "41-width1536",
+  "created_at_utc": "2026-10-13T08:55:16.277224+00:00",
+  "phase": "complete",
+  "source_sha256": "92954a7c8a3f299e6f1a7ba0e64e5507a082a95d679de198bc3fb237a59de25f",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "execution_support_sha256": {
+    "run_control.sh": "1a80533ac937b3f5afb0bf097f104bf893c598c38f7456db8702a845663373f5",
+    "evaluate_core.sh": "48d7e2a11b32369f14d626c5659712da1ca9acc22a7e155897c1950a341cfa5b",
+    "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+    "check_candidate.py": "14e890318a5c843ec433f5de716d47e6dd2b6d228d1787044d027ac338d21695",
+    "device_check_width.py": "bfafe6f14b9c077c0d99d6874809b5868f72e12725ba5667cc834160021a50df",
+    "smoke.sh": "b1d12fdf960732d4ee4e135a540df3b45a5cf6f8e09c4a880fd07a801f011e35"
+  },
+  "control": {
+    "run_id": "33-bigram-ve",
+    "attempt_id": "probe-1800-01",
+    "budget_seconds": 1800,
+    "source_sha256": "68b55adb9e7f8bda1113bf8559457a27c2fe9d1f619faa5e16cbabe4c5bf8f98",
+    "recorded": {
+      "val_bpb": 0.8210576264782301,
+      "core": 0.20537805503713288,
+      "optimizer_updates": 5163
+    }
+  },
+  "idea": {
+    "title": "Wider and deeper model: 19 blocks at width 1536",
+    "source": "Compute-optimal sizing for the 4-hour budget: 33 has ~168M non-table parameters on 43.7B tokens (~260 tokens per parameter); every leaderboard entry above us has 0.71-0.78B parameters. Idea 1 of the user’s 2026-10-13 four-idea plan."
+  },
+  "hypothesis": "At 19 blocks x 1536 (12 heads of 128, MLP 4608; 448M non-table and 801M total parameters) the per-token gain of the larger model outweighs its ~2.2-2.5x step time even at 1800 s. Expected direction is uncertain: the 1800 s budget favours smaller models (27-depth24 tied 26 on BPB at 1800 s), so a failure at 1800 s does not settle the 4-hour question.",
+  "purpose": "Evidence for the 4-hour configuration; not selectable as a parent without an explicit user decision.",
+  "precheck_capture": null,
+  "primary_criterion": {
+    "val_bpb_strict_upper_bound": 0.8210576264782301,
+    "core_inclusive_lower_bound": 0.20037805503713288,
+    "requires_both_scorers": true,
+    "basis": "Architecture change at 1800 s against 33 probe-1800-01: BPB strictly below 33 and CORE not below 33 minus 0.005 (the allowance of 17-24, 27, 29, 31 and 33). Declared before launch.",
+    "interpretation": "Single seed-42 probe evidence; probe success stays provisional and KEEP needs fresh 14400 s validation."
+  },
+  "falsifier": "Device OOM/compile failure, early divergence (logged loss above 7.5 at update 20; healthy depth-16 runs are near 6.7), BPB not strictly below 33, CORE below 33 minus 0.005, or any corpus/evaluator/checkpoint/handoff failure.",
+  "parent_provenance": {
+    "selected_parent": "33-bigram-ve",
+    "parent_attempt_id": "probe-1800-01",
+    "parent_source_sha256": "68b55adb9e7f8bda1113bf8559457a27c2fe9d1f619faa5e16cbabe4c5bf8f98",
+    "parent_inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+    "parent_handoff": "33 is the probe parent selected by the user on 2026-10-12",
+    "source_lineage": "23-proj-fused -> 26 -> 31 (VALUE_EMBEDS 3) -> 33 (bigram tables) -> this run",
+    "selectable_as_parent": "Only by explicit user decision."
+  },
+  "intended_differences": [
+    "DEPTH 16 -> 19 and N_EMBD 1024 -> 1536 (12 heads of 128, MLP hidden 4608); every table becomes [32768, 1536]. The plan proposed 20 blocks; 19 is the deepest width-1536 model whose 114 orthogonalized matrices fit one 7,077,888-element Muon chunk per rank (64 chunks). At 20 blocks two-matrix chunks were needed, and their 3.62 GB fp32 reduce-scatter buffer ran out of device memory (smoke-03).",
+    "27-depth24-fast's Muon chunk-multiple search (MUON_CHUNK_MAX_MULTIPLE 4) is kept; at 19 blocks it selects one matrix per chunk",
+    "Device batch 8 with 2 accumulation steps (same 1,048,576-token optimizer batch): device batch 16 ran out of device memory (smoke-02)",
+    "AdamW table/head learning rates follow the existing (n_embd/768)^-0.5 rule (x0.816 vs 33); matrix LR, schedule, global batch and everything else unchanged"
+  ],
+  "numerical_changes": "Kernel generalisations required at width 1536 (all reduce to 33's arithmetic at width 1024 except the FP8 input scale): TensorE transpose groups of at most 8 blocks with a tail group (the 8-block loops dropped 4 of 36 blocks in mlp8_fwd/bwd, lin8_bwd and lin8ve_bwd); every [128, KB, 128] PSUM transpose tile split into <= 2 KiB banks; proj_pm_bwd's weight gradient accumulates one 512-column block per pass (6 PSUM banks instead of 18; identical accumulation order); FP8 static input scale x7 -> x6 with its coupled descales, because 7 * sqrt(1536) = 274 exceeds the e4m3 maximum of 240.",
+  "model_scale": {
+    "depth": 19,
+    "n_embd": 1536,
+    "n_head": 12,
+    "parameters": 800589362,
+    "non_table_parameters": 448267826,
+    "control_parameters": 402654252,
+    "zero_tables": "7 x (32768, 1536)",
+    "packed_comm": {
+      "chunks": 64,
+      "chunk_elements": 7077888
+    }
+  },
+  "costs": {
+    "checkpoint_bytes_cpu_check": 3202381072,
+    "device_time_estimate_minutes": 75,
+    "expected_step_seconds": "0.7-0.85 (2.2-2.5x 33's FLOPs per token); ~2,100-2,500 updates at 1800 s"
+  },
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "phase": "complete",
+      "budget_seconds": 1800,
+      "device_batch_size": 8,
+      "grad_accumulation": 2,
+      "global_batch_tokens": 1048576,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "launched_at_utc": "2026-10-13T09:11:00Z",
+      "launch_method": "tmux on the server via SSM send-command",
+      "note": "Launched by the the user session on the user’s order (four-idea plan, idea 1) after devcheck-05 and smoke-04."
+    }
+  ],
+  "unique_parameters": 800589362,
+  "local_checks": "artifacts/local-checks.json",
+  "device_checks": "artifacts/device-checks.json",
+  "device_batch_note": "smoke-02 (compile-only, device batch 16) ran out of HBM on every rank: about 24.3 of 25.8 GB allocated when the 1 GiB [16,384 x 32,768] bf16 fused-head logits were requested. Device batch 8 with two accumulation steps keeps the 1,048,576-token optimizer batch (autograd sums the two micro-step gradients of loss / 2)."
+}

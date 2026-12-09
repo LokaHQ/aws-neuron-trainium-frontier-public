@@ -1,0 +1,23 @@
+{
+ "submission_id": "sub-3cabeb85",
+ "run": "153-qapack-152",
+ "candidate": "f5",
+ "package": "artifacts/submission-f5-20261103-01/f5.zip",
+ "zip_sha256": "8a25d085e4fe8f5f74263b8f8129124f70e9c8200d274c6d0f804b4424955f30",
+ "train_py_sha256": "aa36a34e165fa80bb0e0fcadb0036068a4f8f161d20a38f6a774113bbfa0003b",
+ "inference_py_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+ "source_sha256": "03b67eea0ec38fde095d49a4466a1f4453ab8a6e0c22ca042fe62fe32c66b344",
+ "env": "support/f5-4h.env (ee1c7966544738fbadb0deed65c8f1d6ced4deb4849e90790ab61c36a6ebf8aa)",
+ "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+ "budget_seconds": 14400,
+ "submitted_by": "the collaborator (portal), reported in chat 2026-11-03 ~17:15Z",
+ "uploaded_bytes_verified": "not by us: the zip was served from the server at 17:14Z, but the server log shows no download through the tunnel, so the uploaded file's sha256 is the user's to confirm",
+ "device_evidence": "out/full/full-14400-f5-20261103-01-01 (same train.py/inference.py bytes; val_bpb 0.696252, CORE 0.361754, 17,398 updates, charged 14,164.1 s; reserved peak 21.973 GiB, allocated peak 19.338 GiB; no device allocation failure other than 127 x 512 MiB refills; loop exit via the dead gradient buffer, no allocation; non-parameter bytes 1,072,955,648 + 262,144 of 1,073,741,824; CORE 1,005 s of 3,600 s)",
+ "gate": "CPU: package stream == source+env over 1,200 batches (846cb22d...), fold check clean (re-run 2026-11-03 17:12Z); device part of support/submission_gate.sh re-checked on the four-hour run 17:11Z: all PASS",
+ "compliance_note": "includes R153_QAMC (QA-built MC lane, cross-document distractors): BORDERLINE, user's green light after talking with AWS, flagged for the organizers' review",
+ "expected_composite": "local 0.0623 under the 2026-11-03T16:43Z board fit (0.97425493*BPB - 1.36721737*CORE - 0.12145863); ~0.057 with run 119's local-to-official offset",
+ "recorded_at_utc": "2026-11-03T17:16:18Z",
+ "official_result": "USER_TRAINING_CRASHED (exit=1, status=no_checkpoint); AWS (reported by the collaborator ~21:25Z 2026-11-03): 'The run was stopped at the 14,400 s charged budget before it wrote a checkpoint.' Official start 2026-11-03 16:49Z (portal 5:49 PM local, UTC+1). The 210.7 GB final.pt did not finish writing on the official disk (~0.57 GB/s est.); fixed in f5r (section 22 adaptive end-of-run reserve), see report.md.",
+ "id_correction": "first recorded as sub-71ed1807 (2026-11-03 ~17:16Z); corrected by the user to sub-3cabeb85 at 2026-11-03T17:17:24Z",
+ "status": "FAILED_BUDGET_OVERRUN"
+}

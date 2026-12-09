@@ -1,0 +1,241 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-10-11T04:30:14.770033+00:00",
+  "render_parents": [
+    "06-norm-restore",
+    "14-fp8-wgrad-internal"
+  ],
+  "full_shape_cpu_standin_report": {
+    "cases": [
+      {
+        "name": "random",
+        "errors": {
+          "q": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "k": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "v": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "rstd": {
+            "relative_l2": 2.9171459933081106e-08,
+            "scaled_max": 3.924961445361451e-08
+          },
+          "compact_gradient": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dx": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dw": {
+            "relative_l2": 2.8988012189621868e-05,
+            "scaled_max": 0.0030303030303030303
+          },
+          "wrapper_dx": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "wrapper_dqkw": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "wrapper_dvw": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "selected_attention": {
+            "attention": {
+              "relative_l2": 0.0016333350696870281,
+              "scaled_max": 0.0019905151957686487
+            },
+            "dq": {
+              "relative_l2": 0.0016585131704908594,
+              "scaled_max": 0.002572328561485027
+            },
+            "dk": {
+              "relative_l2": 0.0016611134979735646,
+              "scaled_max": 0.002472869626528573
+            },
+            "dv": {
+              "relative_l2": 0.001661234286723918,
+              "scaled_max": 0.0021588832767205205
+            }
+          }
+        },
+        "wall_seconds": 12.355242336008814
+      },
+      {
+        "name": "random_ve",
+        "errors": {
+          "q": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "k": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "v": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "rstd": {
+            "relative_l2": 2.9171459933081106e-08,
+            "scaled_max": 3.924961445361451e-08
+          },
+          "compact_gradient": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dx": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dw": {
+            "relative_l2": 2.27242721353142e-05,
+            "scaled_max": 0.0031645569620253164
+          },
+          "dve": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dlam": {
+            "relative_l2": 8.945403655772785e-06,
+            "scaled_max": 1.0293493056875025e-05
+          },
+          "wrapper_dx": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "wrapper_dqkw": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "wrapper_dvw": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "wrapper_dve": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "wrapper_dlam": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dispatch_out": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dispatch_dx": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dispatch_qkw": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dispatch_vw": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dispatch_projw": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dispatch_ve": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dispatch_lam": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          }
+        },
+        "wall_seconds": 18.24838106900279
+      },
+      {
+        "name": "zero_ve",
+        "errors": {
+          "q": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "k": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "v": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "rstd": {
+            "relative_l2": 1.711427094715782e-08,
+            "scaled_max": 1.7114270947149224e-08
+          },
+          "compact_gradient": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dx": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dw": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dve": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "dlam": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "wrapper_dx": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "wrapper_dqkw": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "wrapper_dvw": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "wrapper_dve": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "wrapper_dlam": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          }
+        },
+        "wall_seconds": 9.037859296993702
+      }
+    ],
+    "tail_only_dgrad": {
+      "relative_l2": 0.0,
+      "scaled_max": 0.0
+    }
+  },
+  "checks": [
+    "B16/H8/T1024/QK96/V128 CPU stand-ins, real custom wrapper and weight-cat autograd",
+    "Random/VE/zero numerical references, padded zero lanes, compact/dgrad/wgrad/VE branches and tail-only gradients",
+    "Full-shape PM attention CPU equation output/gradient controls; separate actual attention dispatch with inert Neuron I/O",
+    "Selected chain through standalone XSA merge and BF16 projection; nonzero output projection exposes gradients",
+    "Global CPU RNG preserved; corruption rejection; original receipt immutable and MAX failure status propagated",
+    "Embedding after compiled islands and before loader/first optimizer boundary for both possible parents"
+  ],
+  "limitations": "CPU orchestration/numerical stand-ins only. Not full-shape NKI/native framework/device compilation, device gradients,64-rank gradient/hash agreement, peak memory,speed or quality."
+}

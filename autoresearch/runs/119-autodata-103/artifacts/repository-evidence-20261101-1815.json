@@ -1,0 +1,40 @@
+{
+  "run_id": "119-autodata-103",
+  "files": [
+    {
+      "path": "autoresearch/runs/119-autodata-103/artifacts/final-pt-sha256-probe-1800-fp8x2ng-01.txt",
+      "bytes": 126,
+      "sha256": "c6f135635216e77206a9b41ca3d937516a6f87be75dbc7fafe5e09c9e814eac8"
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/artifacts/final-pt-sha256-probe-1800-relaid-maxcore04-01.txt",
+      "bytes": 135,
+      "sha256": "72d2b98eae63cd87c22fdccb4077ab3a10fbfe11e8499a5a51a56c23a475957c"
+    },
+    {
+      "path": "autoresearch/runs/119-autodata-103/artifacts/final-pt-sha256-probe-1800-hm8x2ng-01.txt",
+      "bytes": 126,
+      "sha256": "f9c3aa14b2c81c6e73c86e95dd75763dd03b688d315358ecfe8a82c885d39425"
+    }
+  ],
+  "local_only_profiling_files": [],
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "archive": {
+    "bytes": 855,
+    "sha256": "f142621266dc6fa91e82cdecc24a3ad7f1bf11ab4b5228fa14282ea35727595a"
+  },
+  "parts": [
+    {
+      "name": "repository-evidence-20261101-1815.tar.gz.part-000",
+      "bytes": 855,
+      "sha256": "f142621266dc6fa91e82cdecc24a3ad7f1bf11ab4b5228fa14282ea35727595a"
+    }
+  ],
+  "restore": "Concatenate parts in listed order, verify the concatenated SHA256, extract gzip tar, then verify each file against _repository-manifest.json.",
+  "raw_snapshot": {
+    "path": "autoresearch/runs/119-autodata-103/out/import-20261101-1815/server-snapshot-20261101-1815.tar.gz",
+    "bytes": 1039,
+    "sha256": "52d07d0b72ec41e06665dc66e47de68a517d982bef18615607f48dce38acedbe",
+    "storage": "Local ignored output; complete source snapshot including large historical profiles."
+  }
+}

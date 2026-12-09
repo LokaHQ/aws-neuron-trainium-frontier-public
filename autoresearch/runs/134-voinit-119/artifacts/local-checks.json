@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "source_sha256": "71641f9b248afa562ad54ed144129beea1a3d5e4792c83877e1d0e48e07fedf9",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checked_at_utc": "2026-10-29T14:22:16+00:00",
+  "seconds": 31.0,
+  "checks": {
+    "source": "train.py = run 119 f0bf1ecf + 3 port134 edits; inference.py = run 119's",
+    "init (small model)": "small model (6x768, 48 tensors incl. buffers): unset bitwise the parent incl. global RNG state; mimetic changes only the 6 V slices and 6 attn.c_proj to the declared draws (generator 42134), 42 other tensors and the RNG state bitwise the parent's; normal changes only attn.c_proj (std 0.1/sqrt(n))",
+    "full width": "1536 x 19: V diag mean 0.22356 (sqrt 0.05 = 0.22361), off-diag std 0.01000; O diag mean -0.22337, off-diag std 0.01001 (all 19 blocks within 2e-3 / 1e-4); normal 0.1: O std 0.002552 vs 0.002552",
+    "fp8": "QKV per-tensor scale 240/amax: parent 1834.0, mimetic 917.0 (finite); e4m3 relative error Q/K/V parent 0.0264, 0.0264, 0.0264, mimetic 0.0264, 0.0264, 0.0255; attn.c_proj feeds bf16 GEMMs (no FP8 scale); the MLP c_proj stays zero as in the parent",
+    "forward": "mimetic small model: CPU eager loss 10.4004 (ln V = 10.3972), finite nonzero attn.c_proj grads",
+    "runner": "run_probe.sh exports the 21 maxcore02 switches exactly and the plan's R134 switches; plan attempts valid",
+    "prepare.py check": "check passed (prepare.check_submission, lifted without torch)",
+    "ruff": "All checks passed!"
+  },
+  "not_checked": "The device path (NKI FP8 QKV / fused projection kernels with the new weights) and training dynamics; the FP8 cast is simulated with torch's e4m3 dtype on CPU."
+}

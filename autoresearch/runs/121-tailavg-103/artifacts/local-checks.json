@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "source_sha256": "b1183ffeb0e254e8494e8d31a98b3966ed7ab4ed449100bbce2b027adbc5b472",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checked_at_utc": "2026-10-28T15:49:32+00:00",
+  "seconds": 4.3,
+  "checks": {
+    "source": "train.py = run 103 + 7 port121 edits; inference.py = run 103's",
+    "defaults": "defaults: floor 0.02, EMA_MATRICES off, lr_multiplier equal to run 103's on 1,001 progress points",
+    "ema (CPU)": "6 samples; flat blend matches the recurrence (max err 0.0e+00); table blend bitwise run 103's",
+    "floor": "R121_FLOOR=0.08: floor 0.08, multiplier 1.0 at progress 0.2 and 0.0800 at the end",
+    "prepare.py check": "check passed (prepare.check_submission, lifted without torch)",
+    "ruff": "All checks passed!"
+  },
+  "not_checked": "The device path: the Anvil owner masters' in-place blend on 64 ranks and the gather of publish_masters, which the probe's checkpoint and scores exercise."
+}

@@ -1,0 +1,35 @@
+{
+  "run_id": "130-floor0-119",
+  "files": [
+    {
+      "path": "autoresearch/runs/130-floor0-119/report.md",
+      "bytes": 2294,
+      "sha256": "45bd49e8d2acb09a995fa1981d91350c727d90f0dd8b84d457fcd65f601b15a6"
+    },
+    {
+      "path": "autoresearch/runs/130-floor0-119/artifacts/official-submission-20261029-04.json",
+      "bytes": 2738,
+      "sha256": "208c80b5230703ddb2a6db0d7b9e93b069069d5401867533c19b03deadde8293"
+    }
+  ],
+  "local_only_profiling_files": [],
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "archive": {
+    "bytes": 2860,
+    "sha256": "5b65afd0db889dcedcd1d667dac5c543736a1d6b3f8fee7eb88389212bc29688"
+  },
+  "parts": [
+    {
+      "name": "repository-evidence-20261105-complete.tar.gz.part-000",
+      "bytes": 2860,
+      "sha256": "5b65afd0db889dcedcd1d667dac5c543736a1d6b3f8fee7eb88389212bc29688"
+    }
+  ],
+  "restore": "Concatenate parts in listed order, verify the concatenated SHA256, extract gzip tar, then verify each file against _repository-manifest.json.",
+  "raw_snapshot": {
+    "path": "autoresearch/runs/130-floor0-119/out/import-20261105-complete/server-snapshot-20261105-complete.tar.gz",
+    "bytes": 3205,
+    "sha256": "6b2e20aa25a4fe0426e0a0bdca625b29e817b6fdfcbb8d8265311ffa6e1f9510",
+    "storage": "Local ignored output; complete source snapshot including large historical profiles."
+  }
+}

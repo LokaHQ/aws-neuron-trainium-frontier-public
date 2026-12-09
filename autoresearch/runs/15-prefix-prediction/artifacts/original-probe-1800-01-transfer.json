@@ -1,0 +1,446 @@
+{
+  "run_id": "15-prefix-prediction",
+  "attempt_id": "probe-1800-01",
+  "stage": "probe",
+  "instance_id": "i-REDACTED",
+  "server_checkout": "/home/ubuntu/aws-neuron-trainium-frontier",
+  "server_commit": "8248c5542cd9752b37f4bab9c1a1738cf4845e6f",
+  "exported_at_utc": "2026-10-11T06:38:34.439098+00:00",
+  "archive": {
+    "name": "probe-1800-01.tar.gz",
+    "bytes": 1539111,
+    "sha256": "256a8b8ba4be62416bda8fcf72dc8e3829e1fc985ea6aee6b4bc42b32172fe88"
+  },
+  "verified_at_utc": "2026-10-11T06:39:01.735184+00:00",
+  "transport": "Eight loopback HTTP streams through authenticated AWS SSM port-forwarding sessions.",
+  "local_run_path": "autoresearch/runs/15-prefix-prediction",
+  "files": [
+    {
+      "path": "autoresearch/core-bundle.json",
+      "bytes": 828,
+      "sha256": "7db9bb10f0ff53f7da65ecb577b5633a732f2ecea8320460c75973ac4baf849c",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/core-bundle.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/artifacts/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/artifacts/.gitkeep",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/artifacts/device-harness-checks.json",
+      "bytes": 5948,
+      "sha256": "37d3da0a144cdeb2511d7716d575352aa32ce3316f4effbbe6315176b51bd1ba",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/artifacts/device-harness-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/artifacts/draft-checks.json",
+      "bytes": 1304,
+      "sha256": "4350537319fd668531ce66d4a7d3a0618371ced3c795d01335e8be442be8c7ed",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/artifacts/draft-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/artifacts/draft-device-harness-checks.json",
+      "bytes": 5946,
+      "sha256": "0cd73a43664619f894f15a32751fa3745fc0d0acd783c60f15eea29e82d1aeaa",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/artifacts/draft-device-harness-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/artifacts/experiment-plan.json",
+      "bytes": 22714,
+      "sha256": "2ca43193ebd904237f02204107b77cccf1a8860f0aa1cfe36ae59f216eeb583d",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/artifacts/experiment-plan.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/artifacts/local-checks.json",
+      "bytes": 1681,
+      "sha256": "985dfdc7a59f464e7e3b52fb5c8af67a4d40945af3b9ea2112c8ddddd15f64f7",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/artifacts/local-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/artifacts/mapping-checks.json",
+      "bytes": 1100,
+      "sha256": "36dfab0418cd3f081de0c64d5401d32ee63fa607532b18fd34e63738393f31e4",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/artifacts/mapping-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/artifacts/prefix-simulator-01/helpers.py.txt",
+      "bytes": 3647,
+      "sha256": "304c4b1640812121bf826b3a5290ecea8a447cc680d492e2883bd05a3d104880",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/artifacts/prefix-simulator-01/helpers.py.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/artifacts/prefix-simulator-01/kernels.py.txt",
+      "bytes": 15727,
+      "sha256": "12733e0df82a9cb2833f25e32946121646bd3132ee79fdbda701f85111cdbde5",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/artifacts/prefix-simulator-01/kernels.py.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/artifacts/prefix-simulator-01/receipt.json",
+      "bytes": 868,
+      "sha256": "b46d0949ea126a176045755a15cf36f7ff19e4e8619cb416ac9cda269b259334",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/artifacts/prefix-simulator-01/receipt.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/artifacts/prefix-simulator-01/simulate_check.py.txt",
+      "bytes": 3780,
+      "sha256": "ac84bdded2136a544271063fee0a6ca3400883e2a4b31fc384d03c471fb9462f",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/artifacts/prefix-simulator-01/simulate_check.py.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/artifacts/prefix-simulator-01/simulator-result.json",
+      "bytes": 1352,
+      "sha256": "44f733147ffe3fed44a3c0db93ac79b0305447b8bfb67e61d2e144d466e94340",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/artifacts/prefix-simulator-01/simulator-result.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/artifacts/prefix-source-audit.json",
+      "bytes": 10846,
+      "sha256": "ab69188524325c612042af42c7688a1f24b89c64908a16b3e53ce261c35d886b",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/artifacts/prefix-source-audit.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/artifacts/runtime-api-audit.json",
+      "bytes": 1646,
+      "sha256": "c18e785d8a24b2a8798ffc16676af365ee075edb9f612c15233df3b909d59ffd",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/artifacts/runtime-api-audit.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/artifacts/upstream-sources/prefix_prediction.py.txt",
+      "bytes": 2407,
+      "sha256": "22aba6065addaea0014d81dbea861b28c8aa9a67aaec2e4765230cc4338b13fa",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/artifacts/upstream-sources/prefix_prediction.py.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/artifacts/upstream-sources/train-337.py.txt",
+      "bytes": 106101,
+      "sha256": "57361a5709d71fba92350eef0f484e25522110f9abaf938dccce4e007dc16113",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/artifacts/upstream-sources/train-337.py.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/artifacts/upstream-sources/triton_kernels.py.txt",
+      "bytes": 37928,
+      "sha256": "bf7ce08845c912fc952e63c4679976890f58361d22087e425a2cab8a4bbbf772",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/artifacts/upstream-sources/triton_kernels.py.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/inference.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/metrics.json",
+      "bytes": 211,
+      "sha256": "eebaa9e8e5e16148f9f02f3f9b4aafe2f93e6698b55af64ba956a3b3e8fa76d8",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/metrics.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/out/probe/probe-1800-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/out/probe/probe-1800-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "d069b356cf1aabb5c942526c0898ddc2a1c8f9b3aff767551c8b8a0253a2f72d",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/out/probe/probe-1800-01/driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/out/probe/probe-1800-01/executed-control.sh",
+      "bytes": 4532,
+      "sha256": "e474497d59b7b2c93ca92cabc9192598b8d39909631f7d09ede80f92041b3b89",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/out/probe/probe-1800-01/prefix-device-parity.json",
+      "bytes": 1462,
+      "sha256": "f3ada849622cbeee982d0af3cf49043552b9e8408bb6098df79bafae9b5413a4",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/prefix-device-parity.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/out/probe/probe-1800-01/preflight.log",
+      "bytes": 5010,
+      "sha256": "a286f6e201404276175e39c13060a6d4e1d1918a279053694ed5bf6a00ac1c2a",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/out/probe/probe-1800-01/runtime-deps/tiktoken/__init__.py",
+      "bytes": 346,
+      "sha256": "3feb6a819185a05dc4112d0a826f16c92079eda97dd54b0982fb196ffce06f11",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/runtime-deps/tiktoken/__init__.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/out/probe/probe-1800-01/runtime-deps/tiktoken/_educational.py",
+      "bytes": 8229,
+      "sha256": "4d414ea7c43dd568eb4ef18a842344cab86dbdaf365257a75df84fcbdcd2ed54",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/runtime-deps/tiktoken/_educational.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/out/probe/probe-1800-01/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 3442848,
+      "sha256": "5f34748b2afcbb453d39a57ed12a53873f3ba4bfe4737f549456bcbdbcafb3fc",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/out/probe/probe-1800-01/runtime-deps/tiktoken/core.py",
+      "bytes": 17601,
+      "sha256": "3c136f06b05992855dc329216dfa1fa5b6718cccd3d79f658262de8f871f45f0",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/runtime-deps/tiktoken/core.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/out/probe/probe-1800-01/runtime-deps/tiktoken/load.py",
+      "bytes": 5887,
+      "sha256": "43c3cfb29dc48a74e70e0c85bb01cfd96a3de069a98de8778ccab7f72a2836cc",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/runtime-deps/tiktoken/load.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/out/probe/probe-1800-01/runtime-deps/tiktoken/model.py",
+      "bytes": 4061,
+      "sha256": "779ee48b1b24b08bfa5444a77558ef9860518fc2eb485180c14095e7166dc519",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/runtime-deps/tiktoken/model.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/out/probe/probe-1800-01/runtime-deps/tiktoken/py.typed",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/runtime-deps/tiktoken/py.typed",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/out/probe/probe-1800-01/runtime-deps/tiktoken/registry.py",
+      "bytes": 3256,
+      "sha256": "edf92d65b27529c9bcb15c968047c8cbe6717d4bdc5eea4b50d5ca3df486c105",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/runtime-deps/tiktoken/registry.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "bytes": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "bytes": 6669,
+      "sha256": "d7f56e95481c32409b7159ed5e12b15176b82d36b680d17bd66c1350d6b59364",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "bytes": 1577,
+      "sha256": "aa52f6faae4417fa93a76040d1aa37613dc790cec8e63ebdacb478d3ef0ae4c5",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "bytes": 113,
+      "sha256": "a1480a2dc12a7f86f750de7133b0492aeecb253448c1098ffde146e52cc119a4",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "bytes": 1078,
+      "sha256": "418cb499b436128d653d79941333a5437b7be2ea9213dcc2f04d15d5d2c51d86",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "bytes": 22,
+      "sha256": "e781b931c7909ee0fb117be9ee3cc6c430daa40d623b0b21efb8e108df562a47",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/out/probe/probe-1800-01/runtime-deps/tiktoken_ext/openai_public.py",
+      "bytes": 5613,
+      "sha256": "954392738e60d0fb6dca1dad80872efc47c8e2733babecbbf0a23970ed66c2cb",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/runtime-deps/tiktoken_ext/openai_public.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/out/probe/probe-1800-01/status.json",
+      "bytes": 101,
+      "sha256": "2c6fca2f43bc5356127ca88040c0657a1063524186a051ae100ae204c083325a",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/out/probe/probe-1800-01/train.log",
+      "bytes": 152029,
+      "sha256": "451e5ee31000a34b721b5fcaa0778b2f128869d6d8796403e31bd30f0b198daa",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/out/probe/probe-1800-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "f8c6c0954cfb3962fea4064ed75beeab277474c37abde853eb49e73600af0581",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/report.md",
+      "bytes": 4310,
+      "sha256": "25a96c82730c33e96bc48547aa26d34b72b671595ac6df65a08cba8fc85720ef",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/report.md",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/support/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/support/.gitkeep",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/support/check_candidate.py",
+      "bytes": 1613,
+      "sha256": "a316911120ec98bec1dae374e4750706954cd7c49c48ecf82920c8ed6ced3d4b",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/support/check_candidate.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/support/check_device_harness.py",
+      "bytes": 10580,
+      "sha256": "ecf026ae9556f35894e2e851d933b0aba0111e4ebabe49822cbffc730c237f31",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/support/check_device_harness.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/support/check_draft.py",
+      "bytes": 18787,
+      "sha256": "917359342f1b0090794c36735b276bdf719168d7c3c372c106d2ad1777f48b45",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/support/check_draft.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/support/check_mapping.py",
+      "bytes": 5641,
+      "sha256": "5875cc8cf57f009eaf5d1ec0d4ec6cae2335fdf201b18afa89bc3678c0aafeb3",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/support/check_mapping.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/support/device_check.py",
+      "bytes": 13006,
+      "sha256": "eafe38fcddde8fa5bf1d95ebac35d72a9e84a0a613dcbc51b2784f344615e935",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/support/device_check.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/support/evaluate_core.sh",
+      "bytes": 3479,
+      "sha256": "177f0565c505d6ad6b84d7fe4b077293cd10095e5ff723cb76bf94740de45306",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/support/evaluate_core.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/support/objective.py.in",
+      "bytes": 2520,
+      "sha256": "b6906c554419cefa59d55d6db57cda20c0692dc0e6729379bb175bbc073c8f3a",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/support/objective.py.in",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/support/prefix_map.py",
+      "bytes": 1883,
+      "sha256": "cac0e3103d3e61cae1e4e196acb735b9873d8ad0379297a6c2822b1b81f9b67e",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/support/prefix_map.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/support/render_candidate.py",
+      "bytes": 9308,
+      "sha256": "311bb320347ab8849176bc61e98080d45c685e8bf29b129caaaf57cbdf98d08e",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/support/render_candidate.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/support/run_control.sh",
+      "bytes": 4532,
+      "sha256": "e474497d59b7b2c93ca92cabc9192598b8d39909631f7d09ede80f92041b3b89",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/support/run_control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/support/verify_corpus.py",
+      "bytes": 2618,
+      "sha256": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/support/verify_corpus.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/17-prefix-prediction/train.py",
+      "bytes": 397302,
+      "sha256": "1fdf600ba12d1e68b3c4b2e0f3dd18c0f8da9170999b444650c0eb9204c58d19",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs/17-prefix-prediction/train.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs.jsonl",
+      "bytes": 66110,
+      "sha256": "27e4d4f63a6fc08957410ed2119057e94f8fede9fa16811e4f399d9846d67306",
+      "local_path": "autoresearch/runs/15-prefix-prediction/out/probe/probe-1800-01/server-records/autoresearch/runs.jsonl",
+      "verified": true
+    }
+  ],
+  "server_copies_retained": true,
+  "ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T06:41:41.303874+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "Failedstartup/zerooptimizerupdates/nocheckpoint/scores;allthreebudgetslotsunmeasured",
+      "30min matchedparent06 BPB0.8412/CORE0.1827; no fabricated timing",
+      "Rendered exact0/0failure, frozen source/provenance/receipt links and proposed separate18 repair",
+      "No training figure applicable: nooptimizerupdates"
+    ]
+  },
+  "reconciliation": "Divergent report/config/derived metrics and server ledger preserved in per-attempt server-records; local canonical records are updated from verified outputs.",
+  "historical_run_id": "17-prefix-prediction"
+}

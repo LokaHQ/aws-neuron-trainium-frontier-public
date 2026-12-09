@@ -1,0 +1,42 @@
+[
+  [
+    "HOSTMEM_CPU_THREADS = 1\n",
+    "HOSTMEM_CPU_THREADS = 1\n# Fixed-size Engram-inspired residual memory at early layer 2; table/update pipeline stays 40's.\nENGRAM_LAYERS = (2,)\nENGRAM_PROJECTION_LR = 0.001\n"
+  ],
+  [
+    "    hostmem_spec: tuple = ()\n",
+    "    hostmem_spec: tuple = ()\n    engram_layers: tuple = ()\n"
+  ],
+  [
+    "\nclass GPT(nn.Module):",
+    "\ndef _engram_branch(h, mem, key_weight, value_weight):\n    \"\"\"Return a causal, context-gated memory value without modifying the residual.\"\"\"\n    dtype = h.dtype\n    key = F.linear(mem.to(dtype), key_weight.to(dtype))\n    value = F.linear(mem.to(dtype), value_weight.to(dtype))\n    query_norm = F.rms_norm(h.float(), (h.shape[-1],), eps=1e-6)\n    key_norm = F.rms_norm(key.float(), (key.shape[-1],), eps=1e-6)\n    gate = torch.sigmoid((query_norm * key_norm).sum(-1, keepdim=True) * h.shape[-1] ** -0.5)\n    return (gate * value.float()).to(dtype)\n\n\nclass EngramGate(nn.Module):\n    \"\"\"Project fixed n-gram memory and gate it with the current causal hidden state.\"\"\"\n\n    compiled_forward = None\n\n    def __init__(self, memory_width: int, hidden_width: int):\n        super().__init__()\n        if memory_width > hidden_width:\n            raise ValueError(\"memory width must not exceed the hidden width\")\n        # No RNG draw: preserve every shared initial weight and the control RNG stream.\n        weight = torch.zeros(hidden_width, memory_width)\n        weight[:memory_width].copy_(torch.eye(memory_width))\n        self.key_weight = nn.Parameter(weight.clone())\n        self.value_weight = nn.Parameter(weight.clone())\n\n    def forward(self, h: torch.Tensor, mem: torch.Tensor) -> torch.Tensor:\n        fn = self.compiled_forward or _engram_branch\n        return fn(h, mem, self.key_weight, self.value_weight)\n\n\nclass GPT(nn.Module):"
+  ],
+  [
+    "        self.block_scales = nn.Parameter(torch.empty(config.n_layer, 2))\n",
+    "        self.engram = nn.ModuleDict({str(i): EngramGate(\n            config.hostmem_heads * config.hostmem_dim, config.n_embd)\n            for i in config.engram_layers if config.hostmem_heads})\n        if any(i < 0 or i >= config.n_layer for i in config.engram_layers):\n            raise ValueError(\"Engram layer is outside the configured model\")\n        self.block_scales = nn.Parameter(torch.empty(config.n_layer, 2))\n"
+  ],
+  [
+    "        param_groups = [\n",
+    "        param_groups = [\n            *([dict(kind=\"adamw\", params=list(self.engram.parameters()),\n                    lr=ENGRAM_PROJECTION_LR * dmodel_lr_scale, betas=(0.9, 0.95),\n                    eps=1e-10, weight_decay=0.0)] if self.engram else []),\n"
+  ],
+  [
+    "            if mem.shape[-1] < self.config.n_embd:   # K*d < n_embd: zeros pad the remaining value dims\n                mem = F.pad(mem, (0, self.config.n_embd - mem.shape[-1]))\n            ng = mem if ng is None else ng + mem\n",
+    "            if not self.engram:\n                if mem.shape[-1] < self.config.n_embd:\n                    mem = F.pad(mem, (0, self.config.n_embd - mem.shape[-1]))\n                ng = mem if ng is None else ng + mem\n"
+  ],
+  [
+    "            vi = block.attn.ve_index\n            ve = ves[vi] if ves is not None and vi is not None else None\n",
+    "            if str(layer_idx) in self.engram:\n                # Only earlier causal hidden states and suffix n-gram rows enter the gate.\n                x = x + self.engram[str(layer_idx)](x, mem)\n            vi = block.attn.ve_index\n            ve = ves[vi] if ves is not None and vi is not None else None\n"
+  ],
+  [
+    "    for block in model.blocks:\n        # The whole attention island is not installed:",
+    "    for gate in model.engram.values():\n        gate.compiled_forward = torch.compile(_engram_branch, backend=\"neuron\", dynamic=False)\n    for block in model.blocks:\n        # The whole attention island is not installed:"
+  ],
+  [
+    "    for block in model.blocks:\n        block.attn.compiled_preamble = None\n",
+    "    for gate in model.engram.values():\n        gate.compiled_forward = None\n    for block in model.blocks:\n        block.attn.compiled_preamble = None\n"
+  ],
+  [
+    "        hostmem_spec=tuple(tuple(int(c) for c in head) for head in HOSTMEM_HEADS),\n",
+    "        hostmem_spec=tuple(tuple(int(c) for c in head) for head in HOSTMEM_HEADS),\n        engram_layers=ENGRAM_LAYERS if HOSTMEM_HEADS else (),\n"
+  ]
+]

@@ -1,0 +1,83 @@
+{
+  "run": "125-relpack-103",
+  "declared_at_utc": "2026-10-28T16:20:00Z",
+  "authority": "the collaborator, 2026-10-28 (session chat): 'prepare all items for probes, let's test everything, sequentially' (SLM literature report, item 2: related-document packing)",
+  "mechanism": "Each rank holds 1,024 documents of prepare's batches, orders them as a greedy nearest-neighbour chain by the cosine of in-buffer TF-IDF vectors over hashed lower-case words (CRC-32 into 4,096 buckets, function words dropped; near duplicates above cosine 0.9 are chained only when nothing else is left), and re-releases the same documents in batches of the original sizes; run 103's contiguous stream packer then places related documents next to each other, so a row's context often holds a related document. On 1,024 real documents the mean adjacent cosine rises from 0.042 to 0.141. Literature: In-Context Pretraining (arXiv:2310.10638) +8% ICL, +15% reading comprehension at 7B / 8K (external retriever; ours is in-run lexical); Zhao et al. 2024 (arXiv:2402.13991) BM25-grouped packing at 1.3B / 150B tokens ICL 63.5 -> 70.9, perplexity 9.17 -> 8.55.",
+  "parent": {
+    "run": "103-layouts-noom-97",
+    "train_py_sha256_prefix": "f10fa954",
+    "inference_py": "run 103's, unchanged"
+  },
+  "source": {
+    "train_py_sha256": "f89413d978fe07766ec2895cc4647ede28d1cd6bebe9e9344e2725f075605026",
+    "generator": "support/port125.py (2 anchored edits)"
+  },
+  "local_checks": "support/check_125.py passed 2026-10-28T16:05Z (artifacts/local-checks.json)",
+  "topology": "64 ranks, LNC2, device batch 16, 1,048,576-token updates, seed 42, prepare's reader, all 6,500 permitted shards verified",
+  "probes": [
+    {
+      "attempt": "probe-1800-relpack1024-01",
+      "env": "R125_RELPACK=1024"
+    }
+  ],
+  "budget": "1800 s, then both pinned scorers; a 14400 s run only on the collaborator’s explicit order",
+  "control": {
+    "attempt": "114-anneal-103 probe-1800-ctl-01",
+    "updates": 2226,
+    "val_bpb": 0.8060545375968764,
+    "core": 0.20200894873286035
+  },
+  "noise": "single-probe CORE noise about +/-0.007",
+  "risk": "public BPB windows are contiguous rows of the validation shards in their natural order; a model trained to expect related neighbours may lose a little BPB there, while CORE's few-shot prompts (related examples in one context) are the target",
+  "numerical_bounds": "unchanged from run 103; any non-finite loss stops the probe",
+  "decision_criterion": {
+    "pass": "probe composite change at most -0.006 with at least 2,190 updates (loader cost)",
+    "next": "a pass: stack onto the re-laid package (119's no-mask configuration) and propose a four-hour run; a CORE gain with a BPB loss larger than 0.002: try a smaller buffer (weaker grouping)",
+    "fail": "close"
+  },
+  "compliance": {
+    "large_tensors": "unchanged from run 103",
+    "remaining_checkpoint_bytes": "unchanged from run 103",
+    "fitted_values": "none: similarity is computed in the run from the buffered documents themselves (idf from the buffer)",
+    "hyperparameters": "buffer 1,024 documents, 4,096 hash buckets, duplicate ceiling 0.9, chosen by hand",
+    "training_text": "prepare's reader over shards 00000-06499: reordering only"
+  },
+  "cost": "about 55 minutes of device time",
+  "result": {
+    "probe-1800-relpack1024-01": {
+      "started_at_utc": "2026-10-28T20:44:06Z",
+      "finished_at_utc": "2026-10-28T21:38:19Z",
+      "phase": "complete",
+      "updates": 2099,
+      "loss_at": {
+        "10": 7.9611,
+        "100": 3.9434,
+        "300": 3.314,
+        "500": 3.0961,
+        "1000": 2.8706,
+        "2000": 2.5589
+      },
+      "control_loss_at": {
+        "10": 8.0214,
+        "100": 4.0093,
+        "300": 3.1866,
+        "500": 3.0404,
+        "1000": 2.8606,
+        "2000": 2.577
+      },
+      "val_bpb": 0.8105746060474501,
+      "core": 0.18183509863628514,
+      "delta": {
+        "val_bpb": 0.0045,
+        "core": -0.0202,
+        "composite": 0.0337
+      },
+      "criteria": {
+        "composite": "FAIL (+0.0337)",
+        "updates": "FAIL (2,099 < 2,190)"
+      },
+      "verdict": "negative: related-document ordering lowers the training loss late (2.5589 vs 2.5770 at update 2000, the neighbouring related document makes the stream easier to predict) but held-out BPB is +0.0045 and CORE -0.0202 (about three noise bands), and the loader's reordering costs 127 updates (slow updates of 1.0-1.4 s, mostly in the first ~230). The easier training stream does not transfer to held-out text or to CORE",
+      "final_pt_sha256_prefix": "e47b3001d2344744"
+    }
+  }
+}

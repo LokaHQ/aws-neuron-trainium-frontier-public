@@ -1,0 +1,55 @@
+{
+  "observed_at": "2026-10-21T13:12:08+00:00",
+  "api_last_updated": "2026-10-21T10:56:28.634278+00:00",
+  "source_url": "https://v9bq52h2rk.execute-api.us-east-2.amazonaws.com/v1/leaderboard",
+  "run": "75-hostmem-4gram",
+  "entry": {
+    "teamId": "team-95fb46cb",
+    "teamName": "The Optimal Batch @ Loka",
+    "valBpb": 0.728845629920956,
+    "submissionId": "sub-b34e061a-rq1",
+    "submittedAt": "2026-10-17T09:59:57.483260+00:00",
+    "rank": 2,
+    "core": 0.30257993188009924,
+    "composite": 0.22327684760000138,
+    "checkpointBytes": 71921861024,
+    "paramCount": 35160327730
+  },
+  "mapping_evidence": [
+    "official-submission-20261017-01.json",
+    "official-retry-20261017-01.json",
+    "official-result-20261018-01.json"
+  ],
+  "snapshot": "leaderboard-20261021-02.json",
+  "composite_fit": {
+    "val_bpb": 2.3109493520066042,
+    "core": -2.4822165401310943,
+    "intercept": -0.709979576954159,
+    "max_residual": 2.9476421303797906e-14,
+    "entries": 10
+  },
+  "observations": {
+    "run80_listed": false,
+    "entry_count": 10,
+    "entries_new_since_20261021_01": [
+      "sub-fa7b54e1-rq1"
+    ],
+    "entries_gone_since_20261021_01": [
+      "sub-752268bf"
+    ],
+    "rank_3": {
+      "teamName": "Team Quanta",
+      "submissionId": "sub-0db90b32",
+      "valBpb": 0.7240103489978414,
+      "core": 0.2954023861834473,
+      "composite": 0.22991898092972865
+    },
+    "composite_margin_to_rank_3": 0.006642133329727268,
+    "composite_gap_to_rank_1": 0.17390849735946254
+  },
+  "limitations": [
+    "Public leaderboard only; no new authenticated portal-status inspection.",
+    "No new local training, scores, checkpoint or research-parent promotion.",
+    "Historical normalized composites use different fields and are not directly comparable."
+  ]
+}

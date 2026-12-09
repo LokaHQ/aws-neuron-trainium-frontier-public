@@ -1,0 +1,65 @@
+{
+  "run_id": "114-anneal-103",
+  "created_at_utc": "2026-10-27T11:56:55+00:00",
+  "phase": "phase2",
+  "latest_launch_utc": "2026-11-03T18:00:00Z",
+  "authorization": "the collaborator, 2026-10-27 in the Claude Code session: \"I want to take advantage of blind submissions as well\" (after fetching main); the collaborator leads device use this week and asked to design follow-ups from our results and from the submission platform's. Prepared on the CPU while the device is held by the collaborating session; the upload is the collaborator’s decision.",
+  "idea": "Data annealing: the last quarter of the budget (inside the learning-rate cooldown) trains only on explanatory text, by run 74's rule (run 63's junk gate and explanatory-minus-commercial cue score >= 3), on run 103's otherwise unchanged source. Board evidence: Bagers' last two entries gained +0.034 CORE at the same 104.0B parameters and 210.8 GB with BPB 0.0016 and 0.0017 worse, the signature of an anneal on selected text. Our own evidence against: run 63 (the milder cut over the whole run) lost 0.014 official CORE against run 62.",
+  "hypothesis": "Annealing on explanatory text raises official CORE by more than its BPB cost, so the official composite is below run 103's 0.140309 (it becomes our board entry). Expected BPB cost: +0.002 to +0.008 (a quarter of the tokens from a shifted slice); break-even CORE gain = 0.678 x the BPB cost.",
+  "parent_provenance": {
+    "selected_parent": "103-layouts-noom-97 (four-hour result BPB 0.715926 / CORE 0.302289; official sub-2a469d4b 0.715791 / 0.299739, our board entry)",
+    "parent_source_sha256": "f10fa954244ac6312db740433ff8cc28aa68c50a4f67e087b1263316ff64333a",
+    "ported_from": {
+      "74-edu-anneal": "the anneal switch and selection condition (prepared 2026-10-17, never run)",
+      "63-edu-filter": "the junk gate and cue score, verbatim (official sub-f7d027c2: BPB 0.734008 / CORE 0.275953)"
+    },
+    "differences_from_74": "anneal from progress 0.75 instead of 0.5 (a shorter, lower-rate phase, to limit the BPB cost); the cue score is tested before the junk gate (same result, less work); run 97's bracket layout scans a fixed 100/256 of the raw documents during the anneal so its share stays run 103's"
+  },
+  "source_sha256": "855d46891fe1e003fc54ef0ce892590b16466468c5dacde090a4c78c3ec71ed1",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "grad_accumulation": 1,
+  "sequence_length": 1024,
+  "training_shards": "all 6,500 permitted shards 00000-06499 in run 103's order; the anneal only skips documents of the stream (a four-hour run reads ~5% of the corpus, so nothing is repeated)",
+  "cost": {
+    "dev_shm": "run 103's (~346 GB)",
+    "checkpoint": "run 103's structure (71.9 GB; stored data 42,765 non-parameter bytes)",
+    "loader": "the cue score costs ~0.3-0.4 ms per document on the loader thread during the anneal (~20-25 ms per update per rank, about 5 raw documents per kept one); run 103's rule ~0.02 ms",
+    "device": "none here: blind official attempt"
+  },
+  "checks": "artifacts/local-checks.json (support/check_114.py: source = 103 + port114.py's 5 edits; the lifted selection on training shard 0 equals 103's before progress 0.75 and with R97_ANNEAL=0, a subset after (0.1953 of documents, 0.3713 of words); bracket-layout share 0.00063 against 103's 0.00068; thresholds; progress hook; prepare's check; ruff)",
+  "probe_plan": {
+    "attempts": [],
+    "note": "No device probe: the device is held by the collaborating session (2026-10-27 10:09Z)."
+  },
+  "full_run": {
+    "attempt_id": "none planned in this directory",
+    "launch": "support files for a local four-hour run are not prepared; the official blind attempt below is this run's four-hour test"
+  },
+  "official_attempts": [
+    {
+      "attempt_id": "official-blind-01",
+      "added_utc": "2026-10-27T11:56:55+00:00",
+      "before_its_result": true,
+      "kind": "blind code-only official submission; no local attempt of this source exists",
+      "source": "train.py at its defaults (anneal on), inference.py identical to run 103's",
+      "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py (run 103's)",
+      "package": "artifacts/submission-20261027-01.zip via 00-baseline/support/package_submission_2026_10_25.py --evidence-run 103-layouts-noom-97 (103's four-hour attempt stands in for the checkpoint and scorer evidence: model, checkpoint and inference code are byte-identical)",
+      "reference": "run 103's official sub-2a469d4b: BPB 0.715791, CORE 0.299739, composite 0.140309",
+      "decision_criteria": "positive if this entry replaces 103 as our board entry (official composite below 0.140309); its CORE is then shown: report CORE and BPB against 103's. Otherwise negative; the portal's BPB then bounds its CORE from above (composite >= 0.140309).",
+      "risks": "our only content-selection run with an official score (63) lost CORE; the cue score is crude; the anneal shifts a quarter of the tokens; the loader's extra ~20-25 ms of Python per update and rank could slow the last quarter slightly; the switch lands a few prefetched batches after progress 0.75"
+    }
+  ],
+  "compliance": {
+    "trained_parameters": "As in run 103; no change to the model, its parameters or the checkpoint.",
+    "stored_data": "As in run 103: 42,765 non-parameter bytes in its four-hour checkpoint.",
+    "training_text": "only documents of the permitted shards, skipped or kept by a fixed rule on the text itself (word counts, character classes, stop words, line endings, duplicated lines, and 46 fixed English cue phrases chosen in run 63 before any CORE result); no model, no CORE content, prompts, answers or task wording; prepare.py, tokenizer, shards and splits unchanged",
+    "rule_choice": "the threshold 3 and the cue lists are run 63's/74's (2026-10-16/17); the start 0.75 is chosen here before any result of this source; no constant is chosen from CORE"
+  },
+  "attempts": []
+}

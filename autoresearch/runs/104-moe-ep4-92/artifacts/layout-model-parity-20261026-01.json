@@ -1,0 +1,169 @@
+{
+  "timestamp_utc": "2026-10-26T14:22:27.183381+00:00",
+  "passed": true,
+  "scope": "CPU source/model/loss parity only; no corpus or device execution",
+  "old_archive": "autoresearch/runs/104-moe-ep4-92/artifacts/source-before-layout-20261026-01.zip",
+  "old_archive_sha256": "fb52fb75ce5fb583225864c48540f08baafcb2a8f8795103b940a43f22e9fcfd",
+  "old_source_sha256": "17272f0f20497fdd6e41128da11ee550d13556bc9a4e9a1160cdd4047ca492b9",
+  "new_source_sha256": "45767c123c25a628b25654e0f9b551f91b472060b507fae891c88609f44e7c7f",
+  "donor101_source_sha256": "6df895c1800ba2c8e97ce22621232346f381019fbca814a81c7acaccb66576aa",
+  "ast": {
+    "all_existing_definitions_except_stream_rows_identical": true,
+    "existing_definition_count": 127,
+    "changed_definitions": [
+      "_stream_rows"
+    ],
+    "removed_definitions": [],
+    "new_helper_functions_identical_to101": [
+      "_block",
+      "_cloze_span",
+      "_ctx_parse",
+      "_harvest_docs",
+      "_piece_weights",
+      "_relay_hash",
+      "_repeat_span",
+      "_weighted_rows",
+      "_word_cut",
+      "_ws_start",
+      "answer_pieces",
+      "bracket_examples",
+      "bracket_pairs",
+      "bracket_spans",
+      "cloze_example",
+      "cloze_examples",
+      "ctx_blocks",
+      "ctx_ext_blocks",
+      "ctx_later_blocks",
+      "langid_blocks",
+      "mc_blocks",
+      "native_blocks",
+      "qa_examples",
+      "recall_document",
+      "repeat_example",
+      "repeat_examples",
+      "repeat_item",
+      "short_document",
+      "worked_blocks",
+      "yn_blocks"
+    ],
+    "module_edits": [
+      {
+        "scope": "imports",
+        "before": [
+          "from collections import deque"
+        ],
+        "after": [
+          "import itertools",
+          "from collections import Counter, deque"
+        ]
+      },
+      {
+        "scope": "CPU layout helpers/constants and _stream_rows",
+        "top_level_nodes": 115,
+        "new_functions": [
+          "_block",
+          "_cloze_span",
+          "_ctx_parse",
+          "_harvest_docs",
+          "_piece_weights",
+          "_relay_hash",
+          "_repeat_span",
+          "_weighted_rows",
+          "_word_cut",
+          "_ws_start",
+          "answer_pieces",
+          "bracket_examples",
+          "bracket_pairs",
+          "bracket_spans",
+          "cloze_example",
+          "cloze_examples",
+          "ctx_blocks",
+          "ctx_ext_blocks",
+          "ctx_later_blocks",
+          "langid_blocks",
+          "mc_blocks",
+          "native_blocks",
+          "qa_examples",
+          "recall_document",
+          "repeat_example",
+          "repeat_examples",
+          "repeat_item",
+          "short_document",
+          "worked_blocks",
+          "yn_blocks"
+        ]
+      }
+    ],
+    "inserted_globals_do_not_shadow_model_globals": true,
+    "GPT_MLP_CE_heads_kernels_optimizers_main_make_stream_dataloader_unchanged": true
+  },
+  "loss_boundary": {
+    "no_loss_w_identifier_or_keyword": true,
+    "stream_rows_yields_four_fields": true,
+    "legacy_weights_discarded_on_CPU": true,
+    "objective": "unweighted mean CE over all targets including BOS and setup/label/answer tokens;101 masks/weighting excluded"
+  },
+  "runtime_fixture": {
+    "torch": "2.14.0+cpu",
+    "config": {
+      "sequence_len": 8,
+      "vocab_size": 64,
+      "n_layer": 4,
+      "n_head": 1,
+      "n_embd": 32,
+      "use_bigram_hash": false,
+      "bigram_vocab_size": 3072,
+      "bigram_dim": 128,
+      "xsa_last_n": 1,
+      "use_smear": true,
+      "use_value_residual": false,
+      "use_ortho_init": false,
+      "value_embeds": 1,
+      "ngram_tables": 0,
+      "hostmem_heads": 2,
+      "hostmem_rows": 1009,
+      "hostmem_dim": 8,
+      "hostmem_prime": 997,
+      "hostmem_spec": [
+        [
+          3,
+          5
+        ],
+        [
+          7,
+          11,
+          13
+        ]
+      ],
+      "engram_gate": true,
+      "skip_weights": true,
+      "norm_scales": false,
+      "moe_experts": 4,
+      "moe_hidden_dim": 48,
+      "moe_capacity": 16,
+      "moe_balance_rate": 0.001,
+      "moe_dispatch": "all_to_all"
+    },
+    "parameter_count": 88396,
+    "parameter_names": 60,
+    "state_entries": 64,
+    "state_initialization_bitwise_equal": true,
+    "logits_bitwise_equal": true,
+    "loss_bitwise_equal": true,
+    "loss_equals_unweighted_CE_including_target0": true,
+    "loss": 4.161664009094238,
+    "all_parameter_gradients_bitwise_equal": true,
+    "gradient_parameters": 58,
+    "none_gradient_parameters": [
+      "hostmem.0.weight",
+      "hostmem.1.weight"
+    ],
+    "routes_and_gates_bitwise_equal_all_blocks": true,
+    "host_memory_gains_and_context_gates_nonzero": true
+  },
+  "limitations": [
+    "Tiny eager CPU fixture; native compilation, peak HBM, throughput and scored quality are unmeasured.",
+    "Layout semantics/provenance/quota coverage are covered separately by the writer layout check; this artifact freezes the model/loss boundary."
+  ],
+  "fixture_note": "The first discarded fixture enabled ngram_tables=1 with vocab64, which violates the existing32749 hash range; final fixture uses ngram_tables=0. No candidate-source failure or change resulted."
+}

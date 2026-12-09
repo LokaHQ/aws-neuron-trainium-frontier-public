@@ -1,0 +1,14 @@
+{
+  "Comment": "",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-26T16:09:03.107Z",
+  "ExecutionElapsedTime": "PT0.035S",
+  "ExecutionEndDateTime": "2026-10-26T16:09:03.107Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "{\"checked_at_utc\": \"2026-10-26T16:09:03.137804+00:00\", \"status\": null, \"native\": null, \"log_tail\": \"nccl_net_ofi_plugin_t**):416 CCOM WARN NET/OFI aws-ofi-nccl initialization failed\\n2026-Oct-26 16:04:29.0108 1418946:1418946 [54] ncclResult_t nccl_net_ofi_init(ncclDebugLogger_t):78 CCOM WARN NET/OFI Initializing plugin failed\\n2026-Oct-26 16:04:29.0111 1418946:1418946 [54] net_plugin.cc:104 CCOM WARN OFI plugin initNet() failed is EFA enabled?\\n2026-Oct-26 16:04:29.0115 1418944:1418944 [52] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):273 CCOM WARN NET/OFI Failed to initialize rdma protocol\\n2026-Oct-26 16:04:29.0118 1418944:1418944 [52] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):416 CCOM WARN NET/OFI aws-ofi-nccl initialization failed\\n2026-Oct-26 16:04:29.0120 1418944:1418944 [52] ncclResult_t nccl_net_ofi_init(ncclDebugLogger_t):78 CCOM WARN NET/OFI Initializing plugin failed\\n2026-Oct-26 16:04:29.0122 1418944:1418944 [52] net_plugin.cc:104 CCOM WARN OFI plugin initNet() failed is EFA enabled?\\n/home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.\\n  return func(*args, **kwargs)\\n\"}",
+  "StandardErrorContent": ""
+}

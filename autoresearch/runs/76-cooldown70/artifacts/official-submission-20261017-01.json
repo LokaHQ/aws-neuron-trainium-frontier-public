@@ -1,0 +1,33 @@
+{
+  "run_id": "76-cooldown70",
+  "attempt_id": "official-20261017-01",
+  "submission_id": "sub-f63a0327",
+  "status": "QUEUED",
+  "observed_at_utc": "2026-10-17T10:05:42.035133+00:00",
+  "submitted_at_portal": "10/17/26, 12:04 PM",
+  "portal_display_timezone": "Europe/local time",
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "provenance": "Authenticated portal upload success followed by My Submissions and submission detail card",
+  "source_commit": "8ecbcd96",
+  "source_sha256": "f6895a070a5579918eccbea1c5f37fdc4333ce44beb148f25f32caefc8c67510",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "package_receipt": "autoresearch/runs/76-cooldown70/artifacts/queue-package-20261017-01.json",
+  "archive": {
+    "path": "autoresearch/runs/76-cooldown70/artifacts/submission-20261017-01.zip",
+    "bytes": 99579,
+    "sha256": "2dc5f5d0db78fcc7f778f6c5586e8c73c4b0d85dcc3f3f16289825137d64a6c4"
+  },
+  "evidence": {},
+  "val_bpb": null,
+  "core": null,
+  "organizer_notice": null,
+  "limitations": "Official scores and current-run device timing pending. No local training or checkpoint.",
+  "status_history": [
+    {
+      "status": "REVIEWING",
+      "observed_at_utc": "2026-10-17T10:04:59.154260+00:00"
+    }
+  ]
+}

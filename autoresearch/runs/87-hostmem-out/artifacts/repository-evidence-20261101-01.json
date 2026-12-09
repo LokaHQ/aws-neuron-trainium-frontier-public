@@ -1,0 +1,941 @@
+{
+  "run_id": "87-hostmem-out",
+  "files": [
+    {
+      "path": "autoresearch/runs/87-hostmem-out/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/train.py",
+      "bytes": 531313,
+      "sha256": "52454414b8099c4b034e9cc8dd407092bb16bf6d4d1177ae0d6bc1a44633a7ed"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/artifacts/experiment-plan.json",
+      "bytes": 4092,
+      "sha256": "5788ea4ea2ee8ba2ca22e8d928d1db97f19780e1f54c9fd83f2c8787371ecab7"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/artifacts/local-checks.json",
+      "bytes": 366,
+      "sha256": "c3cb896a1533bb64187ca943232cbac6ec3bfb38fa8e2dd8ce2347b6dee22fc7"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/artifacts/staged-files.json",
+      "bytes": 1249,
+      "sha256": "02a7d9b2f0459ad98571ea59fb30435fb98044ae0fa99e27f04a9d810c35b02f"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/support/postprocess_profile.sh",
+      "bytes": 3985,
+      "sha256": "89a8a34eb6cb0a929d0ae28a3136516ba6cd7689022f524dcce70d9275d88437"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/support/probe87.sh",
+      "bytes": 5109,
+      "sha256": "b52a3eafb4100c6a2530a97e66a680e8e5b60451f9b94490f48a141ff6b98444"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/support/remote.py",
+      "bytes": 5546,
+      "sha256": "1713d2e943511dd56acd9faf3faf3a4ee290d3ab82c5f4b58ecb5a61f0b29fed"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/support/evaluate_core.sh",
+      "bytes": 3461,
+      "sha256": "9cf3c9f4ae6d5e93617b8297cf9a6e927b3b7df4b5d04f199171750978e69f9b"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/support/check_87c.py",
+      "bytes": 2681,
+      "sha256": "8852b35b13d96d24760e9c237bf97ca9d82f971366fd43056510ad62726ab7db"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/support/profile_wrapper.py",
+      "bytes": 8804,
+      "sha256": "5340ab6037baa621cdafaff1e776590b22063017b54e708d71af863daa51d008"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/support/run_control.sh",
+      "bytes": 7469,
+      "sha256": "d8280b1fc3ee4bf046696bdc177d007917dd4039ab3e8dbc858703e135cd1fba"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/support/analyze_profile.py",
+      "bytes": 23754,
+      "sha256": "21a7c273c7eda0e0ce54e4a623ad273955e140e60da0273743e82071c0bdfef7"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/support/verify_corpus.py",
+      "bytes": 2618,
+      "sha256": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/full/full-14400-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/full/full-14400-01/preflight.log",
+      "bytes": 3265,
+      "sha256": "2009c0d67bc122d61a473423e2cf81e2632e0e40366a4fd13b5289a75e50e766"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/full/full-14400-01/core-provenance.json",
+      "bytes": 1516,
+      "sha256": "fccb46d6d8312d3aa3634d0953a70160a07207588f45d17dab5331a0b6261a38"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/full/full-14400-01/core-driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/full/full-14400-01/train.log",
+      "bytes": 952365,
+      "sha256": "48fe8aefb7dbaecc78baba7bc04f4c1547b62257ddbaed8fd91b6730bd6cae66"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/full/full-14400-01/core.json",
+      "bytes": 2048,
+      "sha256": "5ae32e1e428a7d7690691688e6dcd29435e3709b8959635d5019b833f341bfae"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/full/full-14400-01/status.json",
+      "bytes": 101,
+      "sha256": "3091741b8b8ae21fcac597b149611477381058e40f664dea8ff5bc0e9aa1d511"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/full/full-14400-01/core.log",
+      "bytes": 79932,
+      "sha256": "bdfb14ccb5f1679e80e6a3d15b41d41d4fce92391a72cb82358b75896c2ce5e4"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/full/full-14400-01/executed-control.sh",
+      "bytes": 7469,
+      "sha256": "d8280b1fc3ee4bf046696bdc177d007917dd4039ab3e8dbc858703e135cd1fba"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/full/full-14400-01/core-status.json",
+      "bytes": 101,
+      "sha256": "73c881d0c5641b2ba192ed801218b72469b70078b9d5ed5ecdd4fd89abe0722f"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/full/full-14400-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "3f00044fc8c530e814255f717d05022c7ece1830cdb10887148b8aefc26df8a6"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/full/full-14400-01/eval-public.log",
+      "bytes": 2310,
+      "sha256": "2f8dce7759b08373ea205278407bbd0fdc980621502311c8205580377341fe6c"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/full/full-14400-01/steps.log",
+      "bytes": 103244,
+      "sha256": "537a6fe6ad1055ede961abdbadc53c2dd003d145792caa0663a535eed3795707"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/full/full-14400-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "6e3e8ae501d003f5ac976f86c8e2bbe2f90f8d4fee7707b0e2068cb0d05d8fb3"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/full/full-14400-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "6d53997e4544d74d2b7136bca7b4d6cf43993c55a400cdc66e27ccf2bf94a588"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/probe87.sh",
+      "bytes": 5109,
+      "sha256": "b52a3eafb4100c6a2530a97e66a680e8e5b60451f9b94490f48a141ff6b98444"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/train.py",
+      "bytes": 531313,
+      "sha256": "52454414b8099c4b034e9cc8dd407092bb16bf6d4d1177ae0d6bc1a44633a7ed"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/preflight.log",
+      "bytes": 1323,
+      "sha256": "6ad64bf0700c90d48d0caa48cda050fa5e8ec488217ccac088c46c81d6b8c413"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/status.txt",
+      "bytes": 35,
+      "sha256": "4fbf02fa1b402cd2012e0ecacf5d62edd7d0d65afb7a1d4cdedd1abc93da7f6e"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/train.log",
+      "bytes": 711998,
+      "sha256": "9777ee4d9005ec0c69d897ae4d889da9ced14b900b9daae5ab334d7495fef4bf"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/analyze_profile.py",
+      "bytes": 23754,
+      "sha256": "21a7c273c7eda0e0ce54e4a623ad273955e140e60da0273743e82071c0bdfef7"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile_wrapper.py",
+      "bytes": 8804,
+      "sha256": "5340ab6037baa621cdafaff1e776590b22063017b54e708d71af863daa51d008"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "8abec1b880c0d076b125426327d424cae61dc87b9bf6a3b163a7b032937fa9bb"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/steps.log",
+      "bytes": 3490,
+      "sha256": "54ddf2b2e898bd644ca54f640e015a4fa47824c3e1ae45e651fdba09e435325b"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "1a3399c179fcd46042a4758dcfdca50d8e8a85d0485715610b8b520560194431"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "dec3f5427918543b095179a1b32f474c56c30623fe79b1e375ee8d8f25537a38"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/postprocess_profile.sh",
+      "bytes": 3985,
+      "sha256": "89a8a34eb6cb0a929d0ae28a3136516ba6cd7689022f524dcce70d9275d88437"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/probe87.sh",
+      "bytes": 5109,
+      "sha256": "b52a3eafb4100c6a2530a97e66a680e8e5b60451f9b94490f48a141ff6b98444"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/train.py",
+      "bytes": 529529,
+      "sha256": "f8dd5258825086a6736401587b6ac4167047777e0052d405219c153ed0ae936a"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/preflight.log",
+      "bytes": 1318,
+      "sha256": "2b623f418a175ab866ec8bcfc16b8c36bc152f8f98ec339f8f8b0243bd45d6fc"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/status.txt",
+      "bytes": 35,
+      "sha256": "f415af0ba3ca0938dd4a5f5201a0e066f709f68bfa808c0896bf4186de450afe"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/train.log",
+      "bytes": 656707,
+      "sha256": "24e6fbe34d6e115a374be106751377eff8d9a1460e7cf7d5338c9be9b33ae64d"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/analyze_profile.py",
+      "bytes": 23754,
+      "sha256": "21a7c273c7eda0e0ce54e4a623ad273955e140e60da0273743e82071c0bdfef7"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile_wrapper.py",
+      "bytes": 8804,
+      "sha256": "5340ab6037baa621cdafaff1e776590b22063017b54e708d71af863daa51d008"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "73086ecf00d1df3f05822aadaaa0b72b8dfd485baaa478a8fec6b919c86f81db"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/steps.log",
+      "bytes": 3490,
+      "sha256": "54ddf2b2e898bd644ca54f640e015a4fa47824c3e1ae45e651fdba09e435325b"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "f5bc9df156c6ae90d6ad64363bf9857139e0668952a0e09dc3b1ff3569d42dc2"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "fb69a6579a63975afd770bd2a6bb1e7ec9c8d74c86f08a106b2ffa3ee35f8b6e"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/postprocess_profile.sh",
+      "bytes": 3985,
+      "sha256": "89a8a34eb6cb0a929d0ae28a3136516ba6cd7689022f524dcce70d9275d88437"
+    }
+  ],
+  "local_only_profiling_files": [
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank21.json",
+      "bytes": 36579,
+      "sha256": "3d4535a446be949117924d658f62f7a342d0c2c895bd750e185456a8c6c5b70f"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank36.json",
+      "bytes": 36577,
+      "sha256": "c8ed91be86738de92e26ffb3be1ac6685c6ce3ffedcaf28b13201112a92cf7f2"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank00.json",
+      "bytes": 36595,
+      "sha256": "13139611f0d3bf24dce900650b2efcccb9ff2d387e133464c45c9593dcb8c412"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank03.json",
+      "bytes": 36579,
+      "sha256": "6cc2d54beae0885da185b87868c67e12d6a1a85b131b3183453c3d5e6b7ec0f5"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank50.json",
+      "bytes": 36564,
+      "sha256": "54658d07590726476c59bf2501f6e4c28967c6bb65362ab4bb38e1a7f0fcd533"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank08.json",
+      "bytes": 36599,
+      "sha256": "65711a6988b3704a71e1d2897e4e20f403ffeee22800f176867fed1738e7bde4"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank10.json",
+      "bytes": 36592,
+      "sha256": "006c70fe77c75736200ef528e5d6c0da8de6cf0144f5853b4999c546013e4ca0"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank32.json",
+      "bytes": 36575,
+      "sha256": "436f409b51e8d9d5f68924968ea75bd8fc55b3e84362ec9f049881f2c3f4a28c"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank41.json",
+      "bytes": 36625,
+      "sha256": "fccefef2698782d070c61f9881beddb00aae51d436805e2180e9f94871794010"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank48.json",
+      "bytes": 36591,
+      "sha256": "ffacbec216a47e0670a9f4674d0cd8f0da8fe0d5cd75600059572a10a0d5c596"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank05.json",
+      "bytes": 36595,
+      "sha256": "fb1289b87276a1b0bc69ab798848c9d32ea5412f656479b687a7962ed402c932"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank62.json",
+      "bytes": 36605,
+      "sha256": "2dd49378ced340068ceab98499a0de609773c3e73bde330cc72c2b01c0db43ca"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank04.json",
+      "bytes": 36563,
+      "sha256": "a5405ef6e986ff1b0ae88b7ac69dc9f37685aa768bbc0cb80d8dbad8473febc8"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank11.json",
+      "bytes": 36594,
+      "sha256": "f7221eec37a0b3e22dde74438bd2951df0340015c493e7d5ce94bbc338391428"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank29.json",
+      "bytes": 36588,
+      "sha256": "0439b8d597f436fcf7198d93c7cfee030955f848617a137436db10ce19cf52ce"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank52.json",
+      "bytes": 36577,
+      "sha256": "79c292b353bcd80c99e4e55ebaf5c5824d3f00aff877d3eeb503514c516c7624"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank20.json",
+      "bytes": 36601,
+      "sha256": "1255a78638947a480dc2b7dc6703a484f0fa5fd145e0bab7c2d7e4d294d417a5"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank56.json",
+      "bytes": 36587,
+      "sha256": "81f8edb6b2cafeb4d09df1194c2c93813b0358b4842c03f61633b017dc5096e9"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank49.json",
+      "bytes": 36594,
+      "sha256": "b9c0f5be75236393b0cfd4d0c541ac24d3001bb4bab4f88d057fc58c20f47698"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank38.json",
+      "bytes": 36598,
+      "sha256": "00bd3991ecaeb15ea049c10301d83cfb77261fe02eae86e354a045a025e0aa7d"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank55.json",
+      "bytes": 36596,
+      "sha256": "a96e11c9cbf6aec8660f833905e7f3e5f59195b5e64571bb8972bbedcad90fa6"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank31.json",
+      "bytes": 36589,
+      "sha256": "d9317d831305863b1f389dc298e6b6e16e28bb486e042f4a48824402e78ede26"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank01.json",
+      "bytes": 36585,
+      "sha256": "4ca16a953d2d14e48c04e5b73514b2d8104bcbb6aca4bbda844409ecc799833c"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank47.json",
+      "bytes": 36584,
+      "sha256": "62362c3ded981e37c1773d81ea5fa3052fa299c438cf76e9c32e16ec4d6cd759"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank33.json",
+      "bytes": 36605,
+      "sha256": "491786e880b68fe701d5a681e8e2e9508c83f4d1c229011c65a37cc00a8c7216"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank25.json",
+      "bytes": 36568,
+      "sha256": "ca2998c777b383f013c5ddf71ed76080254e18da31cc34b03aaff3ce0ec49cb5"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank23.json",
+      "bytes": 36594,
+      "sha256": "3bf8aabb5efb547cffc49cd8ac8b05628a656db8c41b5327cfb090dcecb68516"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank59.json",
+      "bytes": 36589,
+      "sha256": "6269243a82ccd278292cbd4a681549c258d9500c45c2aaf363cc79ceef77edac"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank40.json",
+      "bytes": 36614,
+      "sha256": "715b3c14204db90607a9d1286ff85fbda0bb4c6b91e7c93e05559e043c5802b4"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank02.json",
+      "bytes": 36603,
+      "sha256": "caa7e6c3b578867992806487ae3b07678502cdfcd50b91211e83c10f4f4d0c20"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank39.json",
+      "bytes": 36593,
+      "sha256": "4b949780dc30948e3d4cacbe3b87e3c368759cc4651874913f958440a591ce61"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank51.json",
+      "bytes": 36613,
+      "sha256": "da9aa3d8b3cbc5302dd110dc95835608031c154060410d9edce658696b1b17ed"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank07.json",
+      "bytes": 36599,
+      "sha256": "6b4afc274be6fec5296247ee64f2b39465d829d3d31411013cfdd5c96b70bc60"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank34.json",
+      "bytes": 36575,
+      "sha256": "a4c8358e892683b454775608c907df79febbfc33c4b3dccfcf855ef21d866238"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank19.json",
+      "bytes": 36620,
+      "sha256": "9c7e303b871f3671b290824757965e406f952fee7207c612bd9178a38d2e5247"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank28.json",
+      "bytes": 36567,
+      "sha256": "df4c6438912d89e5b5926537cdc87d5f6f29af6cb058df3d78dc97b736e43dfb"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank43.json",
+      "bytes": 36595,
+      "sha256": "6808c53abdb62fac501df07f8ac8f20e97af724df6c58826276685076c94cf26"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank27.json",
+      "bytes": 36612,
+      "sha256": "0117faae2c1699f44a60e073197b88265f02f3f96d6b2fb5291a6a9ab2d08f5e"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank30.json",
+      "bytes": 36591,
+      "sha256": "9e97995bff22768bd4e3f02fad9e6a4c97dba802185381ffad12457e68df6cca"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank53.json",
+      "bytes": 36596,
+      "sha256": "5782a7c0dc12d50634eb8ca4b2c7a634fb355228709c737d9d119e63c9ddb0b4"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank42.json",
+      "bytes": 36586,
+      "sha256": "8c1249ec23693f1b58ea6f5a28fd4ed96a86231d09f70055378eec50c05f1162"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank60.json",
+      "bytes": 36572,
+      "sha256": "8e2d3fe1a007f3107bef150b6990cad108745f1d85c6b4c19fb029eccd83cb99"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank44.json",
+      "bytes": 36597,
+      "sha256": "fc4d9462f78d9178a826e8d56929accfddf9fc54343ed684fbd909d4d89344c1"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank57.json",
+      "bytes": 36593,
+      "sha256": "f6185f5f05adf3ac9af59594d6208f7dd60e226df4ac14ffb6d45437dc830d8c"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank54.json",
+      "bytes": 36596,
+      "sha256": "12a2265ffd6558d7249d3452c1c051d9628fec7929bf6689c31bb77d49b6c8e4"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank15.json",
+      "bytes": 36594,
+      "sha256": "d58b15e742e142f31e8c07e840875ed759eaea26ede44eecb4cf0c2c0a720498"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank46.json",
+      "bytes": 36587,
+      "sha256": "7932976441cf7026144db104fd8df221855c33a3540433d0f1b1bf48ed10a4dc"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank13.json",
+      "bytes": 36614,
+      "sha256": "9b726d91cfe9ddc3f71f9c40c71be9b5f3711cc50eff4e84dea38defab6ee89e"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank58.json",
+      "bytes": 36575,
+      "sha256": "716956d31a37de3d7aa4e27b5c47c81cb56f45393ee7458715f6d8435ee6b32a"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank16.json",
+      "bytes": 36587,
+      "sha256": "e5f2ce45a0cec43076f15c056e2bf72cade6d916019e1800d638a8e46c5f9f97"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank18.json",
+      "bytes": 36593,
+      "sha256": "92732d50de78a62b379d36ec3870eada185aad8166e8fa4c0f00f3df4057579c"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank24.json",
+      "bytes": 36570,
+      "sha256": "943ecf4abde74e0ac854864f8b8e7fa84d3ad03cca692e4d4f89eba47f42fe61"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank06.json",
+      "bytes": 36592,
+      "sha256": "5c6866bb8fb37bea8c3ac8a7dc8623714c8de8b018860de78bb85e2f6961239d"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank35.json",
+      "bytes": 36577,
+      "sha256": "e01db46479d44443db4b998d0e628509df557de3ceff6b4299d5de45750a3559"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank14.json",
+      "bytes": 36585,
+      "sha256": "2d2072c2c8f2505b752124f20fbbc80a4b548ba132960c043ff739ec2cbc4d4b"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank37.json",
+      "bytes": 36600,
+      "sha256": "1459609b92b5e28fb6dfd6a3f1b10be2ca3555c459297ae9623b4386a5c9ce0d"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank63.json",
+      "bytes": 36576,
+      "sha256": "b8ffc98a3b8804898e6d507d3899714f5f7440a26f4cde5f947cf2bcde055cae"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank45.json",
+      "bytes": 36603,
+      "sha256": "509c7e7aeb389f625f799c5302e9e6ec28c15d28abe379ef917a4917ddf5c61a"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank12.json",
+      "bytes": 36582,
+      "sha256": "77d2d39b432a2b94b0118d7d0dd24f89a6e562a94199e7372adc43257a3162bb"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank61.json",
+      "bytes": 36598,
+      "sha256": "280eea6f560e1792d15841eda9cfb218a53b646bba6ab4f02e2b4854a2a87403"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank09.json",
+      "bytes": 36602,
+      "sha256": "e4ca28cf5aba675add87733ad30212955e1480996a610f669d946f8f4ad6ac0a"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank26.json",
+      "bytes": 36583,
+      "sha256": "46e9df15346e6a382fc34e000a4ae0ad3aa2062f2aeb8a7b8b5fcf094ac09a78"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank17.json",
+      "bytes": 36590,
+      "sha256": "e9a2b6f16b4c70762c491345aab3d75d29dfe1a3d3f8ed85fe2508cb16800141"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/allc-long-01/profile/boundaries/rank22.json",
+      "bytes": 36611,
+      "sha256": "145e2650f75a7ed1da39052967169034e73d587f8ebbf8c97308a4adfbcce69f"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank21.json",
+      "bytes": 36608,
+      "sha256": "4f254e20304a6fcb99bd359ce8a688156936417b3b9a83046ea7387455eb4b41"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank36.json",
+      "bytes": 36615,
+      "sha256": "d27c525dc039e543a9c0f3e084f4cde1ba97748efe3cbc364a7fe63166a3a264"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank00.json",
+      "bytes": 36595,
+      "sha256": "a12979d60b91d51303661302ce3a4105ca4e584d06c755c665198c0329ccd272"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank03.json",
+      "bytes": 36568,
+      "sha256": "e099287a862e188c92d9090e3e4ecea1a8730f5d73ce45eb371fc3aa3263a602"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank50.json",
+      "bytes": 36602,
+      "sha256": "e2a299792d3012d4241574ca2132c90c49cca133f6d16e66f0f774bdae313603"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank08.json",
+      "bytes": 36582,
+      "sha256": "335c6ea106510dd870cfe2590340fef2423c622fede5a38f74f19dca9bf68d88"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank10.json",
+      "bytes": 36594,
+      "sha256": "f95e7ba5bd22b071cf7b76a8679254cf983c1f501280667b03b3685e230999b8"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank32.json",
+      "bytes": 36610,
+      "sha256": "d03386d4eb69f6d029ebd31a436f541d976ba7672a755c953f78111e391e1f01"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank41.json",
+      "bytes": 36580,
+      "sha256": "3349de9068dff1b18ddd7f4fea4ebe8f4e622e94c92bc971b9e65a13d2f41327"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank48.json",
+      "bytes": 36592,
+      "sha256": "88d98a4c00cb609f57751a603ead22915f63cb9bedb33ea3ea6d3a53de36fa1a"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank05.json",
+      "bytes": 36597,
+      "sha256": "2213b21e28cc46d302818e9d23ab530a20ccedd12c3900b81a90345f60c20f13"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank62.json",
+      "bytes": 36612,
+      "sha256": "3d2d05379890fcbcdf1015011cea42ddfdaca330be97021fdd8fb221f79cc770"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank04.json",
+      "bytes": 36593,
+      "sha256": "00db90a4e49ca456612034c15a1124ecb7ff71552479dbdfe160923d03912dd0"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank11.json",
+      "bytes": 36581,
+      "sha256": "a12493b85e1adc036af9c99ed47c806982d1ed64af9bd7f84fde41875ba8b40a"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank29.json",
+      "bytes": 36566,
+      "sha256": "fbbfeb53ed6354ba962d9cc5f5d1de45d70a91c4a58f122fb99ac53e374a37cd"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank52.json",
+      "bytes": 36603,
+      "sha256": "a038c8b43a89c5a8a35bc8da3ec704a880956e182a4e80cb0a41b46fc18c43d8"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank20.json",
+      "bytes": 36600,
+      "sha256": "b763574e897c2c2b1d9c829e785401ff5c31208d27506b015e28f6fb3617257b"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank56.json",
+      "bytes": 36607,
+      "sha256": "2f0a60f4f7f54dcbc9611a1441d06bf546632e0926b93957843813c65c1a8141"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank49.json",
+      "bytes": 36586,
+      "sha256": "10dbb346bd6a6ff7a83c39e6b46770ec2794d1530bdf04e3f02dccfe57ae5621"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank38.json",
+      "bytes": 36603,
+      "sha256": "a98403233f3a6e042a1eaed9d2d731b92a2758eb95e90199dc74ecd4b0ca0772"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank55.json",
+      "bytes": 36598,
+      "sha256": "e367689f126c1cf8c8c5a33b01a9f089f9e7c23e883bd5d427e18e8b411f30f1"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank31.json",
+      "bytes": 36588,
+      "sha256": "2ce76425a374afd0e8d2d77e189be000e19b1b91a24c96cd7774b36b0951c186"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank01.json",
+      "bytes": 36570,
+      "sha256": "0acf99433687e803a69408aad2ad673340b7d049c3ce42c6ef40e924bc898afb"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank47.json",
+      "bytes": 36574,
+      "sha256": "534418a9f05f446f76ca9aa6bcb2226ccd6316696c45256de6543aedf29c10a3"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank33.json",
+      "bytes": 36600,
+      "sha256": "07fc98d6519b2ad1315161b9389c8a2dc0ef0aefcc68cdf83d456f6c6e9c98cf"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank25.json",
+      "bytes": 36619,
+      "sha256": "8672d3bc90a039d9e9ba2fce86f40281d42f372fa86bc5b2614efeb3761a71d5"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank23.json",
+      "bytes": 36577,
+      "sha256": "b3b0efa2bc2566769881d11dc81295bf4a6c30a402ec1acf169d79efd80a93f1"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank59.json",
+      "bytes": 36602,
+      "sha256": "2062a25a726eec759bf61c224a947a022ace9f9857f1be163b286846c995e370"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank40.json",
+      "bytes": 36582,
+      "sha256": "8850e925dd0a7ab3a95dc6facf61855a3eed1dd93738c984cae705e789d268fc"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank02.json",
+      "bytes": 36592,
+      "sha256": "452916c3f4e832bd440e6de911bfca4dd0fcb0c2155ee51ee3797a9611b6a1d5"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank39.json",
+      "bytes": 36591,
+      "sha256": "cc0f7e1b17ad419e9b19631f0c634f577f03c746e228bf4daa5840d5b8a88dc1"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank51.json",
+      "bytes": 36591,
+      "sha256": "83a72ec4a29b3c6e683602dd8615bc10ffa8a4e87a90ebca11aa94386f94c525"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank07.json",
+      "bytes": 36607,
+      "sha256": "e2e56e4bdadd7d4bb14fbe0c9b6dbd9c78524e66ac79f595bc69006a6d821e35"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank34.json",
+      "bytes": 36593,
+      "sha256": "18869ef5dcf8581cc0dd7bfa3263cd453a3234beb247c81e43800d0dbe1cef55"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank19.json",
+      "bytes": 36557,
+      "sha256": "c3917ca9d0663b8d8f5e05c4b9ba5423296f8ad80910242d3fff914d69467fb9"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank28.json",
+      "bytes": 36604,
+      "sha256": "4c590ec62bacc8004a0425a9f039ad3cc50c02e5e9eb23a937267144e368a399"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank43.json",
+      "bytes": 36586,
+      "sha256": "4d86793396d21ad4ad1032f5d7364222786fdd4f8f00009386cc73661995262f"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank27.json",
+      "bytes": 36580,
+      "sha256": "c52617ed8241b90ce871d6d213915bf40eb3173f9cba4d4c26d148a1640a8017"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank30.json",
+      "bytes": 36594,
+      "sha256": "669b1fb790a98bebeeba4b0818f5d3643a652b424e1e9b156bb71f9b74e3187a"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank53.json",
+      "bytes": 36592,
+      "sha256": "a7d8d96f85f7c7f5194cd6a904898b876280d4aee0d1f34a19fc7be8d2332d0a"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank42.json",
+      "bytes": 36593,
+      "sha256": "9033ff141c75745d2b7f6bbe9a9764e7eedc4e4fc08ff6988138ddb1a46106c3"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank60.json",
+      "bytes": 36612,
+      "sha256": "2e240314adeb10c31d7bc708fdea2383628d3109936e79d5df6fb11e6ddd8052"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank44.json",
+      "bytes": 36582,
+      "sha256": "13b00feac42d9be8609449ffb31d445c79ed2d721092ab228b37cfcce711c357"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank57.json",
+      "bytes": 36566,
+      "sha256": "feb248d802b0762240d2cf3448002a74fecf0d9ad6e494a6ae8c383a634aa30e"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank54.json",
+      "bytes": 36603,
+      "sha256": "081e7a26d179cada91e42ea7e49fdc5e23d7492b881fe0d755ba08dcf311ee18"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank15.json",
+      "bytes": 36580,
+      "sha256": "58093d19b67e5aa6ef37a1155a87e1b938fe208a6253c0c0268d4c1b098582d5"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank46.json",
+      "bytes": 36593,
+      "sha256": "143d4f0a18eb188296db4ee6a482792f83a5373b1445f17d4628364269e36117"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank13.json",
+      "bytes": 36575,
+      "sha256": "6386408948e8da67f537b9d25cbc8f4ce38dff8df15d7744138b2fd285808f16"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank58.json",
+      "bytes": 36593,
+      "sha256": "ce0ba77fab4b89552bf44b42483f0cc420a415820cad95e9bd75df64acfada91"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank16.json",
+      "bytes": 36565,
+      "sha256": "e683ecf6298340dbd3a9d205755caeab83f14413d47b7661019b4264391cb68a"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank18.json",
+      "bytes": 36616,
+      "sha256": "b5190b94b13c9759dfa20289b18eda1779f681faf6629ca979349c9ca29a82cb"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank24.json",
+      "bytes": 36612,
+      "sha256": "397fea7dcb84fef16d1818f3d6b56e8d6cae4f1f64f4d17fdc9c4ed25751074a"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank06.json",
+      "bytes": 36582,
+      "sha256": "ad4560738bb1278474185d778649b58bae541956b3b8231230723d18020d1dd0"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank35.json",
+      "bytes": 36586,
+      "sha256": "ab8343e2ecbb6687f68057ce83b65b8a2e6c5370f6be65fc0edc39bfda6c6ad3"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank14.json",
+      "bytes": 36584,
+      "sha256": "9f78186bf2938ce46ffc81c26d40cd1aa41c26059928748f1e342caee05efb5c"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank37.json",
+      "bytes": 36603,
+      "sha256": "9f46d223f41493f1a057cabf86d3c99b267039ac272fa8be92ffef3814b9315c"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank63.json",
+      "bytes": 36599,
+      "sha256": "b13f363daab6688d0501939c56d3f7ff7f47128b88d5ee00e7934c435cd658b1"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank45.json",
+      "bytes": 36566,
+      "sha256": "e545d5a65398b124cefbc4612e84c81c075442b4ab6c292b32bcf5a9bd0ab89f"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank12.json",
+      "bytes": 36597,
+      "sha256": "92c5b08989c841e1bdb3233aa184cc0113aee7469845933a3e3486487ad3a93c"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank61.json",
+      "bytes": 36603,
+      "sha256": "8a67cdcc8deae8caf2bd442d1099b2e4c1b5ab1b6524e1727defabe5607f8bd7"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank09.json",
+      "bytes": 36568,
+      "sha256": "91dbea418c48f6164bb76bc68d74d7d76718dca08423841ee3a751f0924881cd"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank26.json",
+      "bytes": 36578,
+      "sha256": "de061c07a6a5c2ce7efb52936a765ad19168948e6df2f981b584faa844ee76b4"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank17.json",
+      "bytes": 36596,
+      "sha256": "7908a23ee06a0a0ddf2479b88af59e63cbc4c8a42baca2ed81878a8fbdc3acb3"
+    },
+    {
+      "path": "autoresearch/runs/87-hostmem-out/out/short/out-long-01/profile/boundaries/rank22.json",
+      "bytes": 36579,
+      "sha256": "2909fd374f1c6311cfae90ab772462fbedc606c2c306685133d2d0e6822e8729"
+    }
+  ],
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "archive": {
+    "bytes": 756646,
+    "sha256": "a0e2101786f5abf6a887d49d0ad1631ea2156d0fc23c864c9ee62d1834725af3"
+  },
+  "parts": [
+    {
+      "name": "repository-evidence-20261101-01.tar.gz.part-000",
+      "bytes": 756646,
+      "sha256": "a0e2101786f5abf6a887d49d0ad1631ea2156d0fc23c864c9ee62d1834725af3"
+    }
+  ],
+  "restore": "Concatenate parts in listed order, verify the concatenated SHA256, extract gzip tar, then verify each file against _repository-manifest.json.",
+  "raw_snapshot": {
+    "path": "autoresearch/runs/87-hostmem-out/out/import-20261101-01/server-snapshot-20261101-01.tar.gz",
+    "bytes": 2874368,
+    "sha256": "3b713c8ff47637ed1d52a1385df8d1eac43d869dda9a4f7f81bcfded96f5193a",
+    "storage": "Local ignored output; complete source snapshot including large historical profiles."
+  }
+}

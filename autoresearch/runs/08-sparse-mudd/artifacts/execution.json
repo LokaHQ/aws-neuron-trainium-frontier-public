@@ -1,0 +1,38 @@
+{
+  "run_id": "08-sparse-mudd",
+  "attempt_id": "probe-1800-01",
+  "stage": "probe",
+  "budget_seconds": 1800,
+  "launched_at_utc": "2026-10-11T00:38:24.518284+00:00",
+  "launch_ssm_command_id": "1c9e0c0b-514e-4b52-9d21-1ef40558c226",
+  "tmux_session": "frontier-08-sparse-mudd",
+  "driver_log": "/home/ubuntu/frontier-08-sparse-mudd-probe-1800-01-driver.log",
+  "latest_check_ssm_command_id": "521aa9fa-f724-41a1-bab1-163b32d9a431",
+  "observed_at_utc": "2026-10-11T01:20:58.593155+00:00",
+  "latest_observation": {
+    "phase": "training-and-evaluations-complete",
+    "completed_optimizer_steps_observed": 5999,
+    "training_shard_count": 6500,
+    "public_bpb": 0.8447188220448312,
+    "core": 0.17604055609901487,
+    "core_tasks": 22,
+    "status": {
+      "phase": "complete",
+      "exit_code": 0,
+      "finished_at_utc": "2026-10-11T01:16:56.431921+00:00"
+    }
+  },
+  "training_start_notification_delivered": true,
+  "local_handoff": "complete: all50files checksum verified and local UI inspected",
+  "estimated_training_finish_utc": "2026-10-11T01:11:00Z",
+  "ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T01:21:28.049366+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "All three budget slots;1800s BPB/CORE and matched06 deltas",
+      "Rendered report/source/evidence links",
+      "Loaded1458x1023training figure, curves and sampled latency spikes"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "scope": "Fused-MoE source 669ee78e CPU checks (tag f18); native/HBM pending",
+  "source_sha256": "669ee78ed4f6d4a081becd9f0eb28044285d05cbb81841e968ef553fce380532",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "cpu_receipt": "artifacts/cpu-moe-20261026-f18.json",
+  "native_harness_dry_receipt": "artifacts/native-harness-cpu-20261026-f18.json",
+  "optimizer_receipt": "artifacts/cpu-optimizer-20261026-f18.json",
+  "reserved_window_rejects_launch": true,
+  "ruff": "passed",
+  "native_execution": "native04 passed on superseded 5090 eager layer; compile04 failed HBM; native05 pending fused",
+  "head_chunk_native_parity": "helper AST unchanged; fresh native05 pending",
+  "topology_environment_guards": "same installed launcher guards; native05 pending",
+  "controller_receipt": "artifacts/controller-screen-cpu-20261026-f18.json",
+  "layout_receipt": "artifacts/cpu-layout-20261026-f18.json",
+  "router_memory_receipt": "artifacts/cpu-router-memory-20261026-f18.json",
+  "screen_wrapper_receipt": "artifacts/screen300-cpu-contract-20261026-f18.json",
+  "model_loss_parity_receipt_previous_source": "artifacts/layout-model-parity-20261026-01.json",
+  "real_loader_receipt_previous_source": "artifacts/real-loader-CPU-20261026-01.json",
+  "cpu_exact_source_carry_proof": "artifacts/cpu-router-memory-20261026-02.json"
+}

@@ -1,0 +1,18 @@
+{
+  "failure": "NKI compiler tempfile creation failed with errno28 No space left on device under/tmp",
+  "classification": "host filesystem capacity; no kernel source/API change",
+  "diagnostic_ssm_command": "6f143ec9-ff29-42cf-8b07-d45102761041",
+  "root_free_bytes_before": 123691008,
+  "root_inodes_free": 25289348,
+  "data_volume_free_bytes": 1273083277312,
+  "tmp_usage": "119GiB; existing contents retained",
+  "native_driver_evidence": "nki/compiler/driver.py uses tempfile.mkdtemp(prefix=nki_)",
+  "fix": "Fresh attempt02 gets private TMPDIR and output backing directory on existing/mnt/frontier-data; canonical output symlink preserves handoff path. Existing compile caches and failed outputs remain untouched.",
+  "owned_export_relocation": {
+    "ssm_command": "62764556-aedb-468d-bc8a-572710605829",
+    "old_path": "/home/ubuntu/frontier-transfer-002-cooldown75-probe-1800-01",
+    "backing_path": "/mnt/frontier-data/frontier-preserved-exports/002-cooldown75-probe-1800-01",
+    "verification": "Archive and all8chunk sizes/SHA256 verified before relocating derived export; old path retained as symlink; original run files unchanged",
+    "root_free_bytes_after": 1578471424
+  }
+}

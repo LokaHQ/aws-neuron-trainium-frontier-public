@@ -1,0 +1,86 @@
+{
+  "status": "both_synthetic_depths_PASS_all64; realtrainingpending",
+  "attempt": "probe-600-07",
+  "source_sha256": "9a31d3fec78b7c334fb5f6e3db082c3be1f71a1bc7f76c07ed9fef24be44c6ce",
+  "comparison_attempt": "probe-600-06",
+  "comparison_source_sha256": "25dbbe661724912101dddd40aa73dc1c71088478b58f1ffd2ebdecaf2e2b3622",
+  "topology": "full64LNC2",
+  "measurement": "torch.neuron.memory_allocated at forward/end, rank0, compile-only19blocks",
+  "previous_allocated_bytes": 18985888256,
+  "current_allocated_bytes": 14102473216,
+  "bytes_reduction": 4883415040,
+  "current_reserved_bytes": 15292432384,
+  "limitations": [
+    "Backward/optimizer/full22/training not yet proven",
+    "Allocator values exclude memory managed outside PyTorch; no throughput claim"
+  ],
+  "evidence": [
+    "out/probe/probe-600-06/compile-low-memory/rank00.jsonl",
+    "remote out/probe/probe-600-07/compile-low-memory/rank00.jsonl"
+  ],
+  "fraction_reduction": 0.2572128822288166,
+  "low_memory_summary": {
+    "ranks": 64,
+    "all_optimizer_completed": true,
+    "max_peak_allocated": 15125884672,
+    "median_peak_allocated": 15125884672.0,
+    "max_peak_reserved": 20342374400,
+    "rank0": {
+      "rank": 0,
+      "last_phase": "optimizer-step/after",
+      "peak_allocated": 15125884672,
+      "peak_reserved": 20191379456,
+      "forward_end": {
+        "rank": 0,
+        "phase": "forward/end",
+        "monotonic": 451331.480049732,
+        "allocated": 14102473216,
+        "reserved": 15292432384,
+        "peak_allocated": 14102473216
+      }
+    }
+  },
+  "comparison_max_peak_allocated": 19958968064,
+  "max_peak_reduction_bytes": 4833083392,
+  "synthetic_checks": {
+    "low": {
+      "log": {
+        "depth": "low",
+        "synthetic_complete": true,
+        "device_allocation_failures": 0,
+        "nrt_resource_failures": 0
+      },
+      "allocator": {
+        "depth": "low",
+        "ranks": 64,
+        "all_optimizer_after": true,
+        "max_peak": 15125884672,
+        "max_reserved": 20342374400,
+        "last_phases": {
+          "optimizer-step/after": 64
+        }
+      }
+    },
+    "high": {
+      "log": {
+        "depth": "high",
+        "synthetic_complete": true,
+        "device_allocation_failures": 0,
+        "nrt_resource_failures": 0
+      },
+      "allocator": {
+        "depth": "high",
+        "ranks": 64,
+        "all_optimizer_after": true,
+        "max_peak": 16129635584,
+        "max_reserved": 21147680768,
+        "last_phases": {
+          "optimizer-step/after": 64
+        }
+      }
+    }
+  },
+  "comparison_high_max_peak_allocated": 21717890304,
+  "high_max_peak_reduction_bytes": 5588254720,
+  "observed_at_utc": "2026-10-15T17:04:55.938771+00:00"
+}

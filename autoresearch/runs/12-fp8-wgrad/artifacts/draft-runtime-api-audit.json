@@ -1,0 +1,32 @@
+{
+  "nki_version": "0.5.0+28631259367.ga768afa6",
+  "source": "/home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/nki/language/__init__.py",
+  "NkiTensor": {
+    "present": true,
+    "repr": "<class 'nki.language.tensor.NkiTensor'>",
+    "view": {
+      "signature": "(self, dtype: 'DType') -> 'NkiTensor'",
+      "doc": "Reinterpret the tensor's data as a different dtype.\n\nNo data is copied. Equivalent to ``numpy.ndarray.view(dtype)`` or\nC++ ``reinterpret_cast``. The last dimension's size is scaled by the\nratio of dtype sizes: reinterpreting a float32 tensor as uint8\nmultiplies the last-dim count by 4; reinterpreting uint8 as float32\ndivides it by 4.\n\n.. code-block:: python\n\n    t = nl.ndarray((128, 64), dtype=nl.float32, buffer=nl.sbuf)\n    t.view(nl.uint8)     # shape becomes (128, 256), 4x expansion\n    t.view(nl.int32)     # shape stays (128, 64), same-size reinterpret\n\n    u = nl.ndarray((128, 256), dtype=nl.uint8, buffer=nl.sbuf)\n    u.view(nl.float32)   # shape becomes (128, 64), 4x contraction\n\n**Constraints.**\n\n- The last dimension must be contiguous in memory\n- For contraction (larger dtype): last-dim size must be divisible by the ratio\n- Not supported after dynamic / vector select\n\n:param dtype: target NKI dtype to reinterpret as\n:return: new ``NkiTensor`` view with the adjusted dtype and shape"
+    },
+    "ap": {
+      "signature": "(self, pattern: 'list[list[int]]', offset: 'int | None' = None, scalar_offset: 'NkiTensor | None' = None, vector_offset: 'NkiTensor | None' = None, indirect_dim: 'int' = 0, dtype: 'DType | None' = None) -> 'NkiTensor'",
+      "doc": "Low-level access pattern override (escape hatch).\n\nReplaces shape and strides with an explicit\n``[[stride, count], ...]`` pattern addressing the underlying\nstorage directly. Analogous to ``torch.as_strided``.\n\n.. code-block:: python\n\n    sb = nl.ndarray((128, 32), dtype=nl.float32, buffer=nl.sbuf)\n    # Explicit 2D pattern: partition stride=32, free stride=1\n    sb.ap(pattern=[[32, 128], [1, 32]])\n\n    # With indirect access and dtype reinterpret:\n    sb.ap(pattern=[[64, 128], [1, 16]], dtype=nl.bfloat16,\n          scalar_offset=idx, indirect_dim=1)\n\n:param pattern: list of ``[stride, count]`` pairs defining the access pattern\n:param offset: element offset added to the view's base storage offset.\n    When ``None`` (default), inherits the current view's storage offset\n    unchanged. Pass an explicit integer to compose with the base offset\n    (e.g. offset=0 keeps the base, offset=N shifts by N additional elements).\n:param scalar_offset: dynamic scalar index tensor for indirect access\n:param vector_offset: per-partition index tensor for indirect access\n:param indirect_dim: dimension in ``self.shape`` whose stride scales\n    the indirect scalar/vector offset (default 0)\n:param dtype: reinterpret storage as this dtype (default: tensor's dtype)\n:return: new ``NkiTensor`` with the explicit access pattern"
+    }
+  },
+  "uint8": {
+    "present": true,
+    "repr": "uint8"
+  },
+  "float8_e4m3": {
+    "present": true,
+    "repr": "float8_e4m3"
+  },
+  "ndarray": {
+    "present": true,
+    "repr": "<function ndarray at 0x7265ecbc94e0>"
+  },
+  "verified_at_utc": "2026-10-11T08:11:42.366630+00:00",
+  "ssm_command_id": "c18713cd-424d-4125-9ac4-a87a5627c864",
+  "scope": "Read-only installed public API signatures/docs; no NKI CPU simulation, compilation or accelerator execution",
+  "official_reference": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/_modules/nki/language.html"
+}

@@ -1,0 +1,46 @@
+{
+ "attempt": "probe-1800-02",
+ "stage": "probe",
+ "source_sha256": "0632b0ff00aa1d3a5bd2c562780d05987000f93f3c3f1d39db89b7e50974090a",
+ "started_utc": "2026-10-14T00:20:12Z",
+ "outcome": "crashed after update 1 (loss 10.3615, same as 48): device OOM on rank 46 at 00:26:27Z, a 1 GiB allocation failed with allocated_bytes 22.29 GB, nrt_free 4.94 GB, largest cached free block 100 MB; the runtime then aborted that rank (SIGABRT, db.c assertion) and the other 63 ranks were torn down (exit 1). No checkpoint.",
+ "cause": "two gated branches (blocks 2 and 9) add saved activations to a run already near the 24 GB HBM limit per logical core; attempt 01 with the same graph survived, so this is allocator fragmentation under memory pressure, not a numerical failure.",
+ "fix": "attempt 03: one gated branch after block 2 (as in 45), value projection still zero-initialized; parameters 35,161,900,594.",
+ "handoff": {
+  "files": [
+   {
+    "path": "data-inventory.json",
+    "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+   },
+   {
+    "path": "data-verification.log",
+    "sha256": "235dd7fe5206b4192446b83fa37cd6f0daf19465dc340da1964fa6757fdec22e"
+   },
+   {
+    "path": "executed-control.sh",
+    "sha256": "9c76a648614b68df7b79e1e6e4f7e0a446c2ce372be06c6ac7d3b45875926c21"
+   },
+   {
+    "path": "preflight.log",
+    "sha256": "6f841c5ede8f87c247c9f2d9ae7b092e7b4b12864f8850e7ee2e21468f0082ee"
+   },
+   {
+    "path": "status.json",
+    "sha256": "d3dda6205321bea0dcc882b852faf662f3ab3b6f34021ca06987313a83bba713"
+   },
+   {
+    "path": "steps.log",
+    "sha256": "82c1315e6c757f33c4a77ca58b2a184f5a88614470c05ec77f3d28918db6b8ae"
+   },
+   {
+    "path": "train.log",
+    "sha256": "7ff08ecb36a052639804f8126c55475b0c4d090ff12fd2c372e98a4aeae05d3a"
+   },
+   {
+    "path": "training-started.txt",
+    "sha256": "8aadc35bb82bbff86419354cdf5d44f9b58a2fdc7326b0188bbeee3c539e7fc0"
+   }
+  ],
+  "method": "tar.gz over SSM, archive hash equal on both sides; no checkpoint produced"
+ }
+}

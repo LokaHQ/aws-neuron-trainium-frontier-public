@@ -1,0 +1,97 @@
+{
+ "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+ "training_shards": {
+  "first": 0,
+  "last": 6499,
+  "count": 6500,
+  "reduced_prefix_allowed": false
+ },
+ "evaluation_only_shards": {
+  "first": 6500,
+  "last": 6542
+ },
+ "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+ "seed": 42,
+ "world_size": 64,
+ "lnc": 2,
+ "sequence_length": 1024,
+ "public_bpb": {
+  "tokens": 2097152,
+  "batch_size": 1,
+  "seq_len": 1024,
+  "timeout_seconds": 1200
+ },
+ "core": {
+  "tasks": 22,
+  "max_per_task": -1,
+  "timeout_seconds": 3600,
+  "setup_timeout_seconds": 3600,
+  "bundle_pin": "autoresearch/core-bundle.json"
+ },
+ "global_batch_tokens": 1048576,
+ "device_batch_size": 16,
+ "grad_accumulation": 1,
+ "latest_launch_utc": "2026-10-16T06:00:00Z",
+ "instance_end": "Capacity block ends 2026-10-16T11:30Z; export required artifacts before 11:00Z",
+ "device_sharing": "Launch only with no train/eval/CORE process or frontier-* tmux session active, after a CLAIM line in /tmp/frontier-collaborator-coordination.txt",
+ "run_id": "57-inference-precision",
+ "created_at_utc": "2026-10-15T07:51:23.144446+00:00",
+ "phase": "predeclared",
+ "source_sha256": "502d6b75f0a467ba341e4a23802e7446dbc8cd96661edfe79aabdd31032aac5b",
+ "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+ "execution_support_sha256": {
+  "run_eval.sh": "ba225eed95013e9845cbc37f7f8fc653efc63f7e250dadb003c4eff09867a1af",
+  "evaluate_core.sh": "84dc69dc27ab84ddf0b64476b4d741fd1717b61edc45a1166ffd4fe26747ce18",
+  "check_candidate.py": "d361c6a2732b5dd4f27fb60b0ee86ae07e2c2ba211038ef0f70e5dc1b53f00a3"
+ },
+ "kind": "evaluation-only: no training and no new checkpoint; scores the existing 46-hostmem-rows67m full-14400-01 final.pt with this source under EVAL_PRECISION variants",
+ "control": {
+  "run_id": "46-hostmem-rows67m",
+  "attempt_id": "full-14400-01",
+  "budget_seconds": 14400,
+  "source_sha256": "379e5ac66f5c4b5b385e7a5a39f23358ea03c77ab6e11699d781c6967e2b2b81",
+  "checkpoint": "/mnt/frontier-data/frontier-attempts/46-hostmem-rows67m/full/full-14400-01/final.pt",
+  "checkpoint_sha256": "121a11ad1b0fc024e78fa57dc908db0744428c429bafac69273757c8e6112ecf",
+  "recorded": {
+   "val_bpb": 0.731434377664984,
+   "core": 0.2875551232767472
+  }
+ },
+ "idea": {
+  "title": "Scoring-time precision of the best checkpoint",
+  "source": "the user’s question 2026-10-15 after the 55 result and the leaderboard analysis: test inference-side changes only on 46, the best checkpoint.",
+  "variants": {
+   "bf16": "unchanged path (control: must reproduce 46 BPB 0.731434 / CORE 0.287555)",
+   "head32": "fp32 final-norm output and fp32 lm_head GEMM with the fp32 weights",
+   "fp32": "all activations and matmuls fp32; stored fp32 weights no longer rounded to bf16"
+  }
+ },
+ "hypothesis": "46 was trained with bf16 forward matmuls on fp32 master weights (Linear casts the weight to the input dtype) and scores through the same bf16 forward with bf16 logits (RMS logit about 15, bf16 spacing 0.06 at 8-16). Removing the scoring-time rounding noise should move BPB by well under 0.001 and CORE by at most a few thousandths. Expected effect: small; the experiment is cheap (no training).",
+ "primary_criterion": {
+  "val_bpb_strict_upper_bound": 0.731434377664984,
+  "core_inclusive_lower_bound": 0.2875551232767472,
+  "requires_both_scorers": true,
+  "basis": "A variant is interesting only if BPB is below 46's 0.731434 and CORE is at least 46's 0.287555, both by more than zero; effects below the CORE noise (0.007) and BPB noise (0.0015) are reported as such. The control must reproduce 46's scores exactly or the harness is not comparable.",
+  "eligibility": "inference stays causal, stateless and batch-independent with the official worker contract; no choice of a constant by looking at CORE results (no softcap or temperature tuning)"
+ },
+ "falsifier": "Control does not reproduce 46, a variant fails to run or exceeds the CORE limit, or no variant beats 46 on both metrics.",
+ "parent_provenance": {
+  "selected_parent": "46-hostmem-rows67m",
+  "parent_attempt_id": "full-14400-01",
+  "parent_source_sha256": "379e5ac66f5c4b5b385e7a5a39f23358ea03c77ab6e11699d781c6967e2b2b81",
+  "parent_inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "source_lineage": "46 source plus 2 replacements in support/check_candidate.py CHANGES (EVAL_PRECISION, compute_dtype_for, fp32 logits in the scoring branch)"
+ },
+ "intended_differences": [
+  "EVAL_PRECISION (env TRAIN_EVAL_PRECISION, default bf16) read by compute_dtype_for and the scoring-only lm_head branch. compute_dtype_for is also called by the training main, so the variable must stay unset (bf16) whenever training; it is set only for the evaluation attempts."
+ ],
+ "numerical_changes": "None to training while the variable is unset. Scoring-only precision under head32 and fp32.",
+ "costs": {
+  "device": "about 15 minutes per variant (BPB about 3 min, CORE 7-12 min; fp32 may be slower)",
+  "host_ram": "the 72 GB tables are memory-mapped from the checkpoint as in 46 scoring",
+  "disk": "no new checkpoint; attempt folders hold logs only"
+ },
+ "attempts": [],
+ "unique_parameters": 35160327730,
+ "local_checks": "artifacts/local-checks.json"
+}

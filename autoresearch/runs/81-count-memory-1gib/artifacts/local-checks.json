@@ -1,0 +1,215 @@
+{
+  "source": {
+    "parent_train_sha256": "14a4c578e826565b7ba8ce1279a843939bd443210f5f925d98336362616fb978",
+    "train_sha256": "a5973f01cd9a2a96fa43b85b7284046fedcf4a1f2b25282ff08f478d42f9de38",
+    "edits": 16,
+    "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+    "inference_identical_to_80": true
+  },
+  "config": {
+    "config_identical_to_80_except_count_fields": true,
+    "optimizer_groups_identical_to_80": true,
+    "hostmem_heads": 11,
+    "count_orders": [
+      6,
+      8,
+      12
+    ],
+    "count_mins": [
+      3,
+      4,
+      2
+    ],
+    "scratch_slots_per_order": [
+      17179869143,
+      17179869143,
+      17179869143
+    ],
+    "compact_slots_per_order": [
+      85000000,
+      21000000,
+      129000000
+    ],
+    "stored_table_bytes": 940000000,
+    "stored_table_fraction_of_allowance": 0.8754,
+    "hashed_table_parameters": 34359738368,
+    "count_head_parameters": 50331648,
+    "reserve_seconds": 600.0
+  },
+  "count": {
+    "hash_equals_definition": true,
+    "lookup_never_sees_own_batch": true,
+    "gate_hides_entries_below_min_count": true,
+    "count_saturates_at_7": true
+  },
+  "compact": {
+    "roomy_order3_extra_hit_fraction": 0.0,
+    "roomy_order5_extra_hit_fraction": 6.9e-05,
+    "roomy_compact_hits_contain_scratch_hits_with_equal_keys": true,
+    "roomy": {
+      "scanned": [
+        428,
+        836
+      ],
+      "kept": [
+        428,
+        836
+      ],
+      "dropped": [
+        0,
+        0
+      ]
+    },
+    "tight": {
+      "scanned": [
+        428,
+        836
+      ],
+      "kept": [
+        96,
+        56
+      ],
+      "dropped": [
+        332,
+        780
+      ]
+    },
+    "false_hit_rate_on_absent_contexts": 8.8e-05,
+    "false_hit_rate_bound_at_this_fill": 0.000325,
+    "compaction_equals_dictionary_reference": true
+  },
+  "compact_ranks": {
+    "passed": true,
+    "ranks": 4,
+    "equal_to_single_process_bitwise": true,
+    "stats": {
+      "scanned": [
+        851,
+        1608
+      ],
+      "kept": [
+        240,
+        128
+      ],
+      "dropped": [
+        611,
+        1480
+      ]
+    },
+    "scratch_files_removed": true
+  },
+  "score": {
+    "passed": true,
+    "count_tables_are_buffers_not_parameters": true,
+    "round_trip_max_abs_logit_diff": 0.0,
+    "misses_read_zeros": true,
+    "stateless_and_batch_independent": true,
+    "full_size_checkpoint_bytes": 980348017,
+    "full_size_param_bytes": 40338296,
+    "full_size_non_param_bytes": 940009721,
+    "count_table_bytes": 940000000,
+    "non_table_overhead_bytes": 9721,
+    "allowance_bytes": 1073741824,
+    "headroom_bytes": 133732103,
+    "within_cap": true
+  },
+  "save": {
+    "passed": true,
+    "interrupted_save_leaves_no_final_pt": true,
+    "finished_save_loads_and_leaves_no_partial": true,
+    "reserve_seconds": 600.0
+  },
+  "exchange": {
+    "passed": true,
+    "world": 4,
+    "steps": 6,
+    "heads": 4,
+    "count_heads": 2,
+    "masters_and_bf16_moments_equal_single_process_reference_bitwise": true,
+    "gathers_equal_reference_with_misses_zeroed_bitwise": true,
+    "deterministic_across_two_runs_bitwise": true,
+    "compact_count_head_export_equals_strided_shadow": true,
+    "touched_rows_per_head": [
+      377,
+      1047,
+      346,
+      342
+    ],
+    "shm_directory_removed": true
+  },
+  "main": {
+    "passed": true,
+    "ranks": 2,
+    "steps": 10,
+    "hostmem_updates": 10,
+    "compaction": {
+      "orders": [
+        6,
+        8,
+        12
+      ],
+      "slots": [
+        8192,
+        8192,
+        4096
+      ],
+      "min_counts": [
+        2,
+        2,
+        2
+      ],
+      "scanned": [
+        419,
+        327,
+        201
+      ],
+      "kept": [
+        419,
+        327,
+        201
+      ],
+      "dropped": [
+        0,
+        0,
+        0
+      ],
+      "seconds": 0.0
+    },
+    "filled_slots": [
+      419,
+      327,
+      201
+    ],
+    "non_param_bytes": 95817,
+    "within_cap": true,
+    "shm_directory_removed": true
+  },
+  "contract": {
+    "prepare_check": "check passed",
+    "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py"
+  },
+  "cost": {
+    "scratch_gib_scanned": 3.0,
+    "seconds_one_process": 8.3,
+    "stats": {
+      "scanned": [
+        25163178,
+        25165574,
+        25167613
+      ],
+      "kept": [
+        6000000,
+        4000000,
+        3000000
+      ],
+      "dropped": [
+        19163178,
+        21165574,
+        22167613
+      ]
+    },
+    "scope": "one desktop process; the server's 64 ranks scan 206 GB of scratch, about 3.2 GB each; compaction time there is unmeasured"
+  },
+  "checked_at_utc": "2026-10-20T12:36:45.216845+00:00",
+  "scope": "CPU only; no Neuron device, NKI kernel, compiled island or full-size scratch table executes"
+}

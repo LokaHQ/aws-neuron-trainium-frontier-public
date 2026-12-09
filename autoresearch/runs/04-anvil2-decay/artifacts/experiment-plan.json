@@ -1,0 +1,149 @@
+{
+  "source_sha256": "bd97802d0aba909361f6f44fb7f8cf05246bf981ce4379296824819a1bfb08cd",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "grad_accumulation": 1,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": 55000,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "Planning extrapolation from measured01 batch16; not a full result"
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "run_id": "04-anvil2-decay",
+  "created_at_utc": "2026-10-10T21:30:20.763189+00:00",
+  "phase": "complete",
+  "control": {
+    "run_id": "01-batch16",
+    "attempt_id": "probe-1800-01",
+    "budget_seconds": 1800
+  },
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "hypothesis": "Peak-matched quadratic LR-coupled cautious decay reduces late shrinkage and improves quality compared with linear decay, holding all learning settings and groups fixed.",
+  "evidence_basis": [
+    "User idea1 ANVIL2 optimizer audit; upstream pinned PR360 head4f5270e5753b432a10d012bef3b2c4ca2d933707 multiplies scheduled base LR into wd tensor, then effective update LR again.",
+    "Existing parent already matches six ANVIL maps, twin-rail constants, norm margin, equalizer beta and slow-rail sign gate.",
+    "Keep peak coefficient0.0299; use coefficient0.0299*(scheduled_lr/0.04375), preserving shape multipliers. This adapts schedule coupling, not literal upstream coefficient2.25."
+  ],
+  "prediction": "BPB strictly below0.8412293637645808 and CORE at least0.17978836367677473 at1800s; stable finite losses and compliant scorers/checkpoint.",
+  "primary_criterion": {
+    "val_bpb": "strictly lower than matched1800s control",
+    "core": "no decrease relative to matched1800s control",
+    "tolerance": 0.0,
+    "interpretation": "Observed seed42 probe evidence only. Repeat or mark inconclusive if noise/comparability obscures direction; no minimum percentage gain and no raw-metric averaging."
+  },
+  "falsifier": "Either quality criterion fails, finite/stability or scorer gates fail, required data/outputs are missing, or charged budget/size cap is exceeded. A quality tradeoff is inconclusive under unresolved joint normalization, never silently accepted.",
+  "intended_differences": "Only matrix cautious decay receives one extra scheduled-LR/peak-LR factor; update direction, rail/equalizer state, all Adam groups, batch16/rank, optimizer cadence, architecture, data semantics and50% cooldown remain fixed.",
+  "matched_conditions": "01-batch16 full64-rank LNC2 native runtime, seed42 fresh initialization, all6500 readable shards, fixed tokenizer/evaluators, existing caches retained. Compilation of new optimizer body is recorded separately.",
+  "parity_tolerances": "Learning change, not trajectory parity. CPU peak-LR update must match parent within2e-6 atol/rtol; lower-LR update difference must match analytic decay delta within2e-6. Velocity/equalizer state must be identical. CPU checkpoint/logit contract2e-4; no device-gradient or memory claim.",
+  "cost": {
+    "training_budget_seconds": 1800,
+    "training_startup_cap_seconds": 1800,
+    "training_hang_limit_seconds": 5400,
+    "bpb_timeout_seconds": 1200,
+    "core_scoring_cap_seconds": 3600,
+    "core_compile_cap_seconds": 3600,
+    "total_expected_minutes": "40\u201360 including warm scoring and local transfer; no guaranteed compilation reuse"
+  },
+  "horizon_mapping": {
+    "1800": {
+      "warmup_steps": 20,
+      "cooldown_start_seconds": 900,
+      "cooldown_end_seconds": 1800,
+      "floor": 0.02,
+      "levels": 32,
+      "momentum_warmup_steps": 240,
+      "momentum_tail_updates": 50
+    },
+    "14400": {
+      "warmup_steps": 20,
+      "cooldown_start_seconds": 7200,
+      "cooldown_end_seconds": 14400,
+      "floor": 0.02,
+      "levels": 32,
+      "momentum_warmup_steps": 240,
+      "momentum_tail_updates": 50
+    },
+    "policy": "Keep fractional cooldown and step-based warmup/tails unchanged. Do not scale peak LRs. No four-hour run queued automatically; review this probe first."
+  },
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "device_batch_size": 16,
+      "global_batch_tokens": 1048576,
+      "cooldown_start_seconds": 900,
+      "cooldown_end_seconds": 1800,
+      "training_hang_limit_seconds": 5400,
+      "phase": "complete",
+      "launch_ssm_command_id": "c0accced-6af8-4fcf-9bf4-84b3c6d32983",
+      "launched_at_utc": "2026-10-10T21:33:31.761164Z"
+    }
+  ],
+  "local_handoff": "complete: all47files checksum verified and local UI inspected",
+  "decision_policy": "Probe remains inconclusive/probe/pending. Strict lower BPB and no CORE decline for provisional parent selection. Full fresh14400s and confirmed joint scoring required for KEEP; no automatic full queue.",
+  "execution_support_sha256": {
+    "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+    "check_candidate.py": "1faa789d46e8c9fce2a33e4892341be33f1b78b6c53699273648d2ec269d3443",
+    "run_control.sh": "30c38783f80aceb382b715136968d2b089094f0badd8913e0834d0052bd95925",
+    "evaluate_core.sh": "abc716ea8a6c6cb1dfe0fd11a82d810719c87cc6aa1e1928aa54c754b90a5f13"
+  },
+  "campaign_deadline_utc": "2026-10-11T15:00:00Z",
+  "provisional_result": {
+    "criterion": "failed",
+    "selected_parent": "01-batch16",
+    "comparison": "artifacts/probe-1800-01-comparison.json",
+    "decision": "pending",
+    "full_validation_required": true
+  },
+  "ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-10T22:18:25.248212+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "30-minute BPB/CORE and parent deltas",
+      "all budget slots",
+      "rendered report and loaded training figure",
+      "source and evidence links"
+    ]
+  }
+}

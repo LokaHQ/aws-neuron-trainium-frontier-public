@@ -1,0 +1,340 @@
+{
+  "run_id": "56-matrix-lr125",
+  "attempt_id": "probe-1800-01",
+  "stage": "probe",
+  "instance_id": "i-REDACTED",
+  "server_checkout": "/home/ubuntu/aws-neuron-trainium-frontier",
+  "server_commit": "4b49fe67377a082c23ddb6715ffa177849872a73",
+  "exported_at_utc": "2026-10-15T07:43:09.846589+00:00",
+  "archive": {
+    "name": "probe-1800-01.tar.gz",
+    "bytes": 1501664069,
+    "sha256": "b955f6eb8a47be9711227b2418a71c9330af6bd1a9f408a84941854eb552d0cd"
+  },
+  "verified_at_utc": "2026-10-15T07:43:40.709140+00:00",
+  "transport": "Eight same-host loopback HTTP streams (127.0.0.1:18806-18813) served by the existing ssm_transfer_server.py on the instance itself; no SSM port-forwarding sessions were needed because this session runs on the server and the receiving checkout is the server checkout.",
+  "local_run_path": "autoresearch/runs/56-matrix-lr125",
+  "files": [
+    {
+      "path": "autoresearch/core-bundle.json",
+      "bytes": 828,
+      "sha256": "7db9bb10f0ff53f7da65ecb577b5633a732f2ecea8320460c75973ac4baf849c",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/server-records/autoresearch/core-bundle.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/artifacts/experiment-plan.json",
+      "bytes": 7222,
+      "sha256": "951c6f2f9feeb38cc6cc2b3240512789ccb2ae933a013369255fa72bdfe24a4c",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/server-records/autoresearch/runs/56-matrix-lr125/artifacts/experiment-plan.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/artifacts/local-checks.json",
+      "bytes": 942,
+      "sha256": "687f7fe7e2077a466ddef8cce3bd514c3b817aacba662b7a20e5428b4d36d207",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/server-records/autoresearch/runs/56-matrix-lr125/artifacts/local-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/server-records/autoresearch/runs/56-matrix-lr125/inference.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/metrics.json",
+      "bytes": 206,
+      "sha256": "8ae758011114b443089de89bfc37737abab2ea9d571d12be30471d8d88b9d796",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/server-records/autoresearch/runs/56-matrix-lr125/metrics.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/core-driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/core-driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/core-provenance.json",
+      "bytes": 1517,
+      "sha256": "6ce1fe976c4ab9262b1b47a3cad831bd5ff464c73cd1e1dbee336a762feb9aae",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/core-provenance.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/core-status.json",
+      "bytes": 101,
+      "sha256": "9628fb174cc3f96e799c56d8335a0dd60fe7b808c73d7827d7f21cf42e001952",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/core-status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/core.json",
+      "bytes": 2020,
+      "sha256": "e0da0e8a12ac7de766aa586d4dc779adbcf47ce576637c384c969a678e2a132b",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/core.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/core.log",
+      "bytes": 80421,
+      "sha256": "bc03ebcb4dd253b4b226f9960b0279b1de89f331e7456c79fa0706f5ba5175fd",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/core.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "853074f97553c9955a0bf257152d0ab3b2b9b2b5e72f21277afcd2922e8a7dae",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/eval-public.log",
+      "bytes": 2258,
+      "sha256": "d760e8715019a7e3f66206dadd29081af46e0f83fe91fc43990ed589ebba6c69",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/eval-public.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/executed-control.sh",
+      "bytes": 4978,
+      "sha256": "1dd1fd3b9d449e66edc07672aa8b7ac06ebf443002a7cbe18c63420d59b0e18e",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/final.pt",
+      "bytes": 1610637772,
+      "sha256": "66cdc8b53bf61eb30986dde4b10d5b2d1c8ea1f341d3509131648c6126917ddb",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/final.pt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/preflight.log",
+      "bytes": 4895,
+      "sha256": "35fe054881fdcd68fdcafa54e8d65355a02a2a33f4a74388c17eb9abc6b13f42",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/runtime-deps/tiktoken/__init__.py",
+      "bytes": 346,
+      "sha256": "3feb6a819185a05dc4112d0a826f16c92079eda97dd54b0982fb196ffce06f11",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/runtime-deps/tiktoken/__init__.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/runtime-deps/tiktoken/_educational.py",
+      "bytes": 8229,
+      "sha256": "4d414ea7c43dd568eb4ef18a842344cab86dbdaf365257a75df84fcbdcd2ed54",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/runtime-deps/tiktoken/_educational.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 3442848,
+      "sha256": "5f34748b2afcbb453d39a57ed12a53873f3ba4bfe4737f549456bcbdbcafb3fc",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/runtime-deps/tiktoken/core.py",
+      "bytes": 17601,
+      "sha256": "3c136f06b05992855dc329216dfa1fa5b6718cccd3d79f658262de8f871f45f0",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/runtime-deps/tiktoken/core.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/runtime-deps/tiktoken/load.py",
+      "bytes": 5887,
+      "sha256": "43c3cfb29dc48a74e70e0c85bb01cfd96a3de069a98de8778ccab7f72a2836cc",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/runtime-deps/tiktoken/load.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/runtime-deps/tiktoken/model.py",
+      "bytes": 4061,
+      "sha256": "779ee48b1b24b08bfa5444a77558ef9860518fc2eb485180c14095e7166dc519",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/runtime-deps/tiktoken/model.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/runtime-deps/tiktoken/py.typed",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/runtime-deps/tiktoken/py.typed",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/runtime-deps/tiktoken/registry.py",
+      "bytes": 3256,
+      "sha256": "edf92d65b27529c9bcb15c968047c8cbe6717d4bdc5eea4b50d5ca3df486c105",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/runtime-deps/tiktoken/registry.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "bytes": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "bytes": 6669,
+      "sha256": "d7f56e95481c32409b7159ed5e12b15176b82d36b680d17bd66c1350d6b59364",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "bytes": 1577,
+      "sha256": "aa52f6faae4417fa93a76040d1aa37613dc790cec8e63ebdacb478d3ef0ae4c5",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "bytes": 113,
+      "sha256": "a1480a2dc12a7f86f750de7133b0492aeecb253448c1098ffde146e52cc119a4",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "bytes": 1078,
+      "sha256": "418cb499b436128d653d79941333a5437b7be2ea9213dcc2f04d15d5d2c51d86",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "bytes": 22,
+      "sha256": "e781b931c7909ee0fb117be9ee3cc6c430daa40d623b0b21efb8e108df562a47",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/runtime-deps/tiktoken_ext/openai_public.py",
+      "bytes": 5613,
+      "sha256": "954392738e60d0fb6dca1dad80872efc47c8e2733babecbbf0a23970ed66c2cb",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/runtime-deps/tiktoken_ext/openai_public.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/status.json",
+      "bytes": 101,
+      "sha256": "b19b1ca153ae2c6ca3eeed204f238772821e23a300df5a69009698f2b7147c65",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/steps.log",
+      "bytes": 24830,
+      "sha256": "4087be5dff697978f8a36d4efed879ab92d05c8501780a65ac68af7db0903c5a",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/train.log",
+      "bytes": 145683,
+      "sha256": "e591cc04ca76d557f028851a69246a7d12749a7a701204bf28e516685b9cad0f",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "34fea456d946a74df16db6f76a80482ffd714ceb54865fe0212bece4935b52cd",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/training-finished.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "a44028673f8a625b18da6728ab2334b479ebc06251ecb368d778590f1de82b9e",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/report.md",
+      "bytes": 1826,
+      "sha256": "d20aaf96d506e830c5345989538b3530bf7d09f7d1813099c1cdb556f214d92f",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/server-records/autoresearch/runs/56-matrix-lr125/report.md",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/support/check_candidate.py",
+      "bytes": 11313,
+      "sha256": "8188fcdf06cbb381abd85b8b4faacb58cec73bea076bfa55d0793220be89b69b",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/server-records/autoresearch/runs/56-matrix-lr125/support/check_candidate.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/support/evaluate_core.sh",
+      "bytes": 3464,
+      "sha256": "05cfd55914be3895dac30cb2d0aa43e77bb153ed10bc6d6992bbb47ea8fcc4ba",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/server-records/autoresearch/runs/56-matrix-lr125/support/evaluate_core.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/support/plot_training.py",
+      "bytes": 5114,
+      "sha256": "7ac271d1602fd405dd400e85f0c433fb5526ed72d1cb4712a0cac3aba636fec4",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/server-records/autoresearch/runs/56-matrix-lr125/support/plot_training.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/support/run_control.sh",
+      "bytes": 4978,
+      "sha256": "1dd1fd3b9d449e66edc07672aa8b7ac06ebf443002a7cbe18c63420d59b0e18e",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/server-records/autoresearch/runs/56-matrix-lr125/support/run_control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/support/verify_corpus.py",
+      "bytes": 2618,
+      "sha256": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/server-records/autoresearch/runs/56-matrix-lr125/support/verify_corpus.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/56-matrix-lr125/train.py",
+      "bytes": 414695,
+      "sha256": "65d09ec55d26a25df3ee87685f44b3ebee56699ab95083651f572e140ca3e530",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/server-records/autoresearch/runs/56-matrix-lr125/train.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs.jsonl",
+      "bytes": 268006,
+      "sha256": "0276a192161619107d64f46164b31091cb5c0252e0c4e5228e4ccad66f568567",
+      "local_path": "autoresearch/runs/56-matrix-lr125/out/probe/probe-1800-01/server-records/autoresearch/runs.jsonl",
+      "verified": true
+    }
+  ],
+  "server_copies_retained": true,
+  "ui_verification": "pending",
+  "reconciliation": "Divergent report/config/derived metrics and server ledger preserved in per-attempt server-records; local canonical records are updated from verified outputs.",
+  "receiving_checkout": "/home/ubuntu/aws-neuron-trainium-frontier (server checkout; out/ symlinks to /mnt/frontier-data/frontier-attempts)",
+  "off_server_copy": "pending: no laptop checkout reachable from this session; export retained at /mnt/frontier-data/frontier-exports/56-matrix-lr125-probe-1800-01-handoff-01 for a later SSM receive",
+  "export_directory": "/mnt/frontier-data/frontier-exports/56-matrix-lr125-probe-1800-01-handoff-01"
+}

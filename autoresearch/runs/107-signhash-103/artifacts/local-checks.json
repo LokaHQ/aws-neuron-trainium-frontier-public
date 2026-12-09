@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "source_sha256": "583778ab36552187d6182957939f5b9df738742bd686eb394caf7c41a886183b",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checked_at_utc": "2026-10-26T20:52:37+00:00",
+  "checks": {
+    "source": "PASS: run 103's source plus exactly the 9 hunks of support/train-103-to-107.diff; inference.py identical",
+    "check_107.py defaults (CPU)": "PASS: signed hashing on (config hostmem_signed True), config otherwise run 103's; 8 hashed heads, orders [2, 2, 4, 4, 3, 3, 3, 3], no count or OM heads, layouts on, no canonical ids, global row optimizer, reserve 75 s; HOSTMEM_SIGN_PRIME 17,592,186,044,399 is the largest prime below 2**44; largest sign-hash sum < 2**49",
+    "check_107.py signs (CPU)": "PASS: +/-1, +1 at the reserved positions, causal, per row, deterministic; head means within 0.01 ([-0.0021, -0.0012, -0.0016, -0.0009, -0.0005, -0.0011, -0.0015, -0.0015]); under prime 1021 distinct contexts sharing a row agree on [0.5, 0.5, 0.501, 0.5, 0.5, 0.5, 0.5, 0.501] of their signs, equal contexts on [1.0]; one rank's batch [16, 1024] x 8 heads: signs plus both multiplies 25.0 ms median (one thread)",
+    "check_107.py hostmem (CPU)": "PASS: over 6 updates the signed gather is the unsigned gather times the signs (0.49 of the entries flipped); with the unsigned run's gradients times the signs the exported tables are bitwise the unsigned run's, so push signs the gradient as the gather signed the rows; scoring hostmem_lookup == training gather, signed and unsigned; run 103's source gives the unsigned run's tables and gathers",
+    "check_107.py off (CPU)": "PASS: R97_SIGNED=0 gives run 103's config plus hostmem_signed False (the signed branches are skipped)",
+    "prepare.py check": "check passed (prepare.check_submission, lifted without torch)",
+    "ruff": "All checks passed!"
+  },
+  "not_checked": "No device check: the signs add host work to every gather and push on all 64 ranks; the probe sign-01 measures the update time and the loss against run 103's ctl-01."
+}

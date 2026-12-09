@@ -1,0 +1,40 @@
+{
+  "run_id": "96-outmem-93",
+  "files": [
+    {
+      "path": "autoresearch/runs/96-outmem-93/artifacts/final-pt-sha256-bpb96-02.txt",
+      "bytes": 114,
+      "sha256": "6463bc37a028caaf82c06d6b01fb74a23ddd5bb97de60f37195dc11dd4cdb8c7"
+    },
+    {
+      "path": "autoresearch/runs/96-outmem-93/artifacts/experiment-plan.json",
+      "bytes": 7526,
+      "sha256": "b93c92f8bbebe6d4337a3e23d36881ea11e71b7c2c9920553efc3c83c4173010"
+    },
+    {
+      "path": "autoresearch/runs/96-outmem-93/artifacts/final-pt-sha256-bpb96-01.txt",
+      "bytes": 114,
+      "sha256": "d93104c08b0b6d151285ce67b88044bb36af0adb6fcad1505c6a8ae947bc369d"
+    }
+  ],
+  "local_only_profiling_files": [],
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "archive": {
+    "bytes": 4570,
+    "sha256": "cd1cf31d36e6cff41ef5b93a4ee97c167339e26bb12e373f90513c3dc4c854df"
+  },
+  "parts": [
+    {
+      "name": "repository-evidence-20261105-complete.tar.gz.part-000",
+      "bytes": 4570,
+      "sha256": "cd1cf31d36e6cff41ef5b93a4ee97c167339e26bb12e373f90513c3dc4c854df"
+    }
+  ],
+  "restore": "Concatenate parts in listed order, verify the concatenated SHA256, extract gzip tar, then verify each file against _repository-manifest.json.",
+  "raw_snapshot": {
+    "path": "autoresearch/runs/96-outmem-93/out/import-20261105-complete/server-snapshot-20261105-complete.tar.gz",
+    "bytes": 4974,
+    "sha256": "cc386e7579fc24f4ac4a9888a4116ff34e78fbfe32e62b4f8570b2896cf10634",
+    "storage": "Local ignored output; complete source snapshot including large historical profiles."
+  }
+}

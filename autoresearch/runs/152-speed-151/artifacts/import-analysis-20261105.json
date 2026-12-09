@@ -1,0 +1,141 @@
+{
+  "run_id": "152-speed-151",
+  "scope": "Recovered server observations only; no new training/scoring. Existing selected measurements are preserved.",
+  "canonical_source_sha256": "e07a4050c4d101908a1101412f41dead8dba7b7f9269550927e764712ec91295",
+  "attempts": [
+    {
+      "attempt_id": "pkgcheck-1800-152a-probe-20261102-01-01",
+      "output_kind": "pkgcheck",
+      "stage": "probe",
+      "status": {
+        "phase": "complete-core-deferred",
+        "exit_code": 0,
+        "attempt": "pkgcheck-1800-152a-probe-20261102-01-01",
+        "mode": "pkgcheck",
+        "budget_seconds": 1800,
+        "train_py_sha256": "662632db49f42bcb2a81665c38b9a03395bad245ce5a4673d6dd572c8c94e681",
+        "env_sha256": "none",
+        "training": {
+          "start_epoch": 1793629682.72006,
+          "end_epoch": 1793631904.94155,
+          "wall_seconds": 2222.2
+        },
+        "public_bpb": {
+          "start_epoch": 1793631915.3925118,
+          "end_epoch": 1793632261.8423092,
+          "wall_seconds": 346.4
+        },
+        "core": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "finished_at_utc": "2026-11-02T15:11:02.705104+00:00"
+      },
+      "source_sha256": "662632db49f42bcb2a81665c38b9a03395bad245ce5a4673d6dd572c8c94e681",
+      "results": {
+        "val_bpb": 0.7981301749720695,
+        "core": 0.2309377843770524
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": true,
+        "core_all22_tasks": true,
+        "core_process_exit0": true,
+        "controller_exit0": true,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/152-speed-151/out/pkgcheck/pkgcheck-1800-152a-probe-20261102-01-01"
+    },
+    {
+      "attempt_id": "pkgcheck-1800-152c-probe-20261102-01-01",
+      "output_kind": "pkgcheck",
+      "stage": "probe",
+      "status": {
+        "phase": "complete-core-deferred",
+        "exit_code": 0,
+        "attempt": "pkgcheck-1800-152c-probe-20261102-01-01",
+        "mode": "pkgcheck",
+        "budget_seconds": 1800,
+        "train_py_sha256": "e3a4b9d662edcf10ade596360d52c44983a8a4a8c0cbc43051f0b7cfc7e74a4b",
+        "env_sha256": "none",
+        "training": {
+          "start_epoch": 1793634096.8300588,
+          "end_epoch": 1793636301.7069924,
+          "wall_seconds": 2204.9
+        },
+        "public_bpb": {
+          "start_epoch": 1793636313.218018,
+          "end_epoch": 1793636686.1866658,
+          "wall_seconds": 373.0
+        },
+        "core": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "finished_at_utc": "2026-11-02T16:24:47.043977+00:00"
+      },
+      "source_sha256": "e3a4b9d662edcf10ade596360d52c44983a8a4a8c0cbc43051f0b7cfc7e74a4b",
+      "results": {
+        "val_bpb": 0.7957335706197646,
+        "core": 0.23361942581830303
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": true,
+        "core_all22_tasks": true,
+        "core_process_exit0": true,
+        "controller_exit0": true,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/152-speed-151/out/pkgcheck/pkgcheck-1800-152c-probe-20261102-01-01"
+    },
+    {
+      "attempt_id": "pkgcheck-1800-152d-probe-20261102-01-01",
+      "output_kind": "pkgcheck",
+      "stage": "probe",
+      "status": {
+        "phase": "complete-core-deferred",
+        "exit_code": 0,
+        "attempt": "pkgcheck-1800-152d-probe-20261102-01-01",
+        "mode": "pkgcheck",
+        "budget_seconds": 1800,
+        "train_py_sha256": "af3b8d4c2ea9f03a358791457ee0021b9246253faf421b4597688b47462726d2",
+        "env_sha256": "none",
+        "training": {
+          "start_epoch": 1793638249.08857,
+          "end_epoch": 1793640458.8203106,
+          "wall_seconds": 2209.7
+        },
+        "public_bpb": {
+          "start_epoch": 1793640469.9937482,
+          "end_epoch": 1793640829.541869,
+          "wall_seconds": 359.5
+        },
+        "core": {
+          "start_epoch": null,
+          "end_epoch": null,
+          "wall_seconds": null
+        },
+        "finished_at_utc": "2026-11-02T17:33:50.408287+00:00"
+      },
+      "source_sha256": "af3b8d4c2ea9f03a358791457ee0021b9246253faf421b4597688b47462726d2",
+      "results": {
+        "val_bpb": 0.7956829701062152,
+        "core": null
+      },
+      "validation": {
+        "pinned_core_sources_and_bundle_match": false,
+        "core_all22_tasks": false,
+        "core_process_exit0": false,
+        "controller_exit0": true,
+        "checkpoint_local": false,
+        "parent_promotion": false
+      },
+      "raw_evidence": "autoresearch/runs/152-speed-151/out/pkgcheck/pkgcheck-1800-152d-probe-20261102-01-01"
+    }
+  ],
+  "checkpoint_policy": "Excluded under prior user order.",
+  "selection": "No automatic budget selection or source/parent promotion. Failed controller validation remains visible even when scorers produced values."
+}

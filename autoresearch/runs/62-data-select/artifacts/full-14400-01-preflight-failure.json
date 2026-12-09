@@ -1,0 +1,28 @@
+{
+  "run_id": "62-data-select",
+  "attempt_id": "full-14400-01",
+  "status": {
+    "phase": "preflight",
+    "exit_code": 1,
+    "finished_at_utc": "2026-10-16T01:48:32.244761+00:00"
+  },
+  "training_started": false,
+  "checkpoint_produced": false,
+  "val_bpb": null,
+  "core": null,
+  "source_sha256": "a69fcc0056f05a6b590b6655ccf282d7648fc2cccbd498dca091806e19808dd1",
+  "failure": "Run source does not match recorded hash: 60-depth-grow",
+  "preflight_log_sha256": "fd6194bc2f18c162f25714307ff7adda464dfae452de7dac837b4e5c4afca2f5",
+  "preflight_log_excerpt": [
+    "/mnt/frontier-data /dev/nvme0n1 ext4   rw,relatime",
+    "TMPDIR=/mnt/frontier-data/frontier-tmp/62-data-select/full-14400-01",
+    "OUTPUT_BACKING=/mnt/frontier-data/frontier-attempts/62-data-select/full/full-14400-01",
+    "Filesystem      Size  Used Avail Use% Mounted on",
+    "/dev/root       193G  140G   54G  73% /",
+    "/dev/nvme0n1    1.7T  1.6T  148G  92% /mnt/frontier-data",
+    "/dev/nvme0n1    1.7T  1.6T  148G  92% /mnt/frontier-data",
+    "tmpfs          1000G     0 1000G   0% /dev/shm",
+    "HOSTMEM_SHM_ROOT=/dev/shm/frontier-62-data-select-full-14400-01",
+    "autoresearch: Run source does not match recorded hash: 60-depth-grow"
+  ]
+}

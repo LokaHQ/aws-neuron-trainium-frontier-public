@@ -1,0 +1,58 @@
+{
+  "run_id": "141-wd075-119",
+  "source_sha256": "342d05e65355977667b90459685d77dc22fbce2596b5fb44c1bf76bd084814c2",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "files": {
+    "train.py": {
+      "bytes": 748273,
+      "sha256": "342d05e65355977667b90459685d77dc22fbce2596b5fb44c1bf76bd084814c2"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "label": "20261031-04",
+  "status": "submitted",
+  "prepared_at_utc": "2026-10-31T11:08:27+00:00",
+  "base_package": {
+    "path": "autoresearch/runs/119-autodata-103/artifacts/submission-20261029-05.zip",
+    "train_py_sha256": "3e43ad0925f0e46aec0ce2c3cc71f957c47781c7c848a2f87a935984cc7f0a6f",
+    "submission_id": "sub-38a38700"
+  },
+  "canonical_source_sha256": "bcc7dd7c808064198ae245c337bbbda5bf3102d665ad3bac444fd6d860d6bf79",
+  "source_changes": "sub-38a38700's train.py (the maxcore-04 package) with WEIGHT_DECAY 0.0299 -> 0.022425 (x0.75)",
+  "checks": {
+    "package_checks": {
+      "receipt": "autoresearch/runs/141-wd075-119/artifacts/local-checks-submission-20261031-04.json",
+      "status": "passed",
+      "names": [
+        "base",
+        "diff",
+        "canonical",
+        "value",
+        "inference",
+        "upload_settings",
+        "prepare"
+      ]
+    }
+  },
+  "evidence": {
+    "blind": true,
+    "configuration_evidence": "sub-38a38700 (official BPB 0.720008, CORE 0.341636)",
+    "variant_evidence": "none on the device"
+  },
+  "limitations": [
+    "Blind: no device attempt of this source exists; it is sub-38a38700's upload (official BPB 0.720008, CORE 0.341636) with one constant changed.",
+    "Evidence for the step: a milder step than run 128's x0.5 (sub-ef8024d5 on maxcore02: BPB -0.0023), which diverged when stacked with MATRIX_LR x0.75 on maxcore-04 (run 137, sub-dfabca33: NaN).",
+    "Model, checkpoint and inference are run 103's; run 103's four-hour checkpoint stands in for scorer compatibility, scoring time and stored data, as for sub-38a38700."
+  ],
+  "submission": "Submitted by the collaborator as sub-69569500 (2026-10-31).",
+  "archive": {
+    "path": "autoresearch/runs/141-wd075-119/artifacts/submission-20261031-04.zip",
+    "bytes": 159347,
+    "sha256": "0252ff8c61d8e9c0d239fe634ee1f186b452fae0c6a1da7041a977c0b8a1637c"
+  }
+}

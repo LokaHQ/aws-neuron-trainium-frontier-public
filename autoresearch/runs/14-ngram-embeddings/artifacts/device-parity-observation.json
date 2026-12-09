@@ -1,0 +1,344 @@
+{
+  "status": "observed-passed",
+  "observed_at_utc": "2026-10-11T05:40:45.261447+00:00",
+  "ssm_command_id": "ecb97e98-60e8-4cc4-9bf2-33c7d72ff94d",
+  "original_server_json": "autoresearch/runs/14-ngram-embeddings/out/probe/probe-1800-01/ngram-device-parity.json",
+  "transfer_status": "Observation only; original JSON must be checksum-exported after stop",
+  "fixture": {
+    "status": "passed",
+    "started_at_utc": "2026-10-11T05:38:52.477693+00:00",
+    "shape_btc_table": [
+      16,
+      1024,
+      1024,
+      8192,
+      128
+    ],
+    "kernel_grid": 2,
+    "fixture_rank": 0,
+    "optimizer_updates": 0,
+    "timing_scope": "Before loader/first optimizer boundary; all compilation/hostreference/sync under unchanged startup cap/excess",
+    "limitations": "Rankzero device evidence only; not64-rank gradient/hash agreement, peakmemory, speed or quality",
+    "cases": [
+      {
+        "name": "random",
+        "errors": {
+          "lookup": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "projection": {
+            "relative_l2": 0.003049095534303936,
+            "scaled_max": 0.004405286343612335
+          },
+          "feature_gradient": {
+            "relative_l2": 1.4199842523989097e-05,
+            "scaled_max": 0.001445086705202312
+          },
+          "projection_weight_gradient": {
+            "relative_l2": 0.0016569315255753252,
+            "scaled_max": 0.0028763848382073478
+          },
+          "scale_gradient": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "table_gradient_quantized": {
+            "relative_l2": 2.9784260965540897e-08,
+            "scaled_max": 7.01974851882919e-08
+          },
+          "table_gradient_unquantized": {
+            "relative_l2": 0.02565777364959755,
+            "scaled_max": 0.025236216617193667
+          },
+          "native_feature_out": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "native_feature_table": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "native_feature_projection": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "native_feature_scale": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "module_dispatch_out": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "module_dispatch_table": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "module_dispatch_projection": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "module_dispatch_scale": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "norm_smear_out": {
+            "relative_l2": 0.00234833026523335,
+            "scaled_max": 0.004223172583379675
+          },
+          "norm_smear_de": {
+            "relative_l2": 0.0016558356676738255,
+            "scaled_max": 0.0019776284770605507
+          },
+          "norm_smear_dgate": {
+            "relative_l2": 0.0016186977158446354,
+            "scaled_max": 0.0013604461433742731
+          },
+          "composed_out": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "composed_base_gradient": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "composed_gate_gradient": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "composed_table_gradient": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "composed_projection_gradient": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "composed_scale_gradient": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "composed_table_quantized": {
+            "relative_l2": 3.772184506694686e-08,
+            "scaled_max": 4.876865725954431e-08
+          }
+        },
+        "wall_seconds": 28.20009891000518
+      },
+      {
+        "name": "repeated-collisions",
+        "errors": {
+          "lookup": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "projection": {
+            "relative_l2": 0.003057746015442942,
+            "scaled_max": 0.0064516129032258064
+          },
+          "feature_gradient": {
+            "relative_l2": 1.4359593783740262e-05,
+            "scaled_max": 0.0015625
+          },
+          "projection_weight_gradient": {
+            "relative_l2": 0.00166171321454151,
+            "scaled_max": 0.0019527077674865723
+          },
+          "scale_gradient": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "table_gradient_quantized": {
+            "relative_l2": 3.7809964016768606e-08,
+            "scaled_max": 6.664121447592529e-08
+          },
+          "table_gradient_unquantized": {
+            "relative_l2": 0.0040926977148012895,
+            "scaled_max": 0.0038129435811616002
+          },
+          "native_feature_out": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "native_feature_table": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "native_feature_projection": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "native_feature_scale": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "module_dispatch_out": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "module_dispatch_table": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "module_dispatch_projection": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "module_dispatch_scale": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "norm_smear_out": {
+            "relative_l2": 0.0023446052956000328,
+            "scaled_max": 0.004224137646929953
+          },
+          "norm_smear_de": {
+            "relative_l2": 0.001656008743156196,
+            "scaled_max": 0.0020447375145901526
+          },
+          "norm_smear_dgate": {
+            "relative_l2": 0.0016994774021301727,
+            "scaled_max": 0.0018204281654585891
+          },
+          "composed_out": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "composed_base_gradient": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "composed_gate_gradient": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "composed_table_gradient": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "composed_projection_gradient": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "composed_scale_gradient": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "composed_table_quantized": {
+            "relative_l2": 5.5187361951587474e-08,
+            "scaled_max": 7.109891575388144e-08
+          }
+        },
+        "wall_seconds": 7.080295792999095
+      },
+      {
+        "name": "zero-table",
+        "errors": {
+          "lookup": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "projection": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "feature_gradient": {
+            "relative_l2": 1.655584972291113e-05,
+            "scaled_max": 0.003125
+          },
+          "projection_weight_gradient": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "scale_gradient": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "table_gradient_quantized": {
+            "relative_l2": 3.778118989013201e-08,
+            "scaled_max": 7.75850080529134e-08
+          },
+          "table_gradient_unquantized": {
+            "relative_l2": 0.02640727725548856,
+            "scaled_max": 0.027100091827364555
+          },
+          "native_feature_out": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "native_feature_table": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "native_feature_projection": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "native_feature_scale": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "module_dispatch_out": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "module_dispatch_table": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "module_dispatch_projection": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "module_dispatch_scale": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "norm_smear_out": {
+            "relative_l2": 0.0023445311547554584,
+            "scaled_max": 0.004600446938889959
+          },
+          "norm_smear_de": {
+            "relative_l2": 0.0016556204733079417,
+            "scaled_max": 0.0019559513641383866
+          },
+          "norm_smear_dgate": {
+            "relative_l2": 0.0016138374463902639,
+            "scaled_max": 0.0018348235562586474
+          },
+          "composed_out": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "composed_base_gradient": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "composed_gate_gradient": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "composed_table_gradient": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "composed_projection_gradient": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "composed_scale_gradient": {
+            "relative_l2": 0.0,
+            "scaled_max": 0.0
+          },
+          "composed_table_quantized": {
+            "relative_l2": 6.161418484177915e-08,
+            "scaled_max": 6.800571238328843e-08
+          }
+        },
+        "wall_seconds": 7.098747559000913
+      }
+    ],
+    "wall_seconds": 42.47535097599757
+  }
+}

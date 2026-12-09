@@ -1,0 +1,39 @@
+{
+  "run_id": "150-fast-148",
+  "submission_id": "sub-d4bd8a8c",
+  "status": "REVIEWING",
+  "submitted_display": "11/2/26, 3:14 AM Europe/local time",
+  "submitted_at_utc_precision_minute": "2026-11-02T02:14Z",
+  "observed_at_utc": "2026-11-02T02:15:34.931095+00:00",
+  "portal_url": "https://d3n62br6wsx257.cloudfront.net/",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py --device-type neuron --expected-world-size 64 --device-batch-size 16 --global-batch-tokens 1048576 --max-train-seconds 14400 --num-steps 1000000 --no-eval-public",
+  "source_sha256": "6a182aee43d58a02e2fd70f06d38f3711feab78532a4691674745caafd75a548",
+  "env_sha256": "a5ebac39aa37d688eb9852c985bd63bf9d240510ab5e8aac4560bade2e7922d6",
+  "upload_files": {
+    "train.py": {
+      "bytes": 945051,
+      "sha256": "aed3a332754a8ca05b37022d9c01793858b9b6427a8edd8c1b0c95089c10ad10"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "authorization": "the user explicitly requested import and leaderboard submission of server run150 on November2,2026.",
+  "score_status": "No run150 full checkpoint or BPB/CORE yet.",
+  "native_evidence": "200-update checkpoint-free source screen, full64/LNC2; exact compact package not natively launched.",
+  "verification": "checks/local-verification.json and checks/project-checks.log",
+  "history": [
+    {
+      "status": "pipeline_triggered",
+      "observed_at_utc": "2026-11-02T02:15:34.931131+00:00"
+    },
+    {
+      "status": "REVIEWING",
+      "observed_at_utc": "2026-11-02T02:15:34.931133+00:00"
+    }
+  ],
+  "last_verified_at_utc": "2026-11-02T02:17:53.613242+00:00",
+  "submission_confirmed": true,
+  "official_execution_started": false
+}

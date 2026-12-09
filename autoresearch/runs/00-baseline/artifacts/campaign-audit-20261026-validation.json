@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "checks": {
+    "make lint": "passed",
+    "make check": "passed",
+    "make autoresearch-check": "passed after derived graph refresh",
+    "initial_autoresearch_check": "stopped on stale graph after new audit files; fixed with ordinary graph generation",
+    "local_report_links": 19,
+    "evidence_files_rehashed": 7,
+    "leaderboard_fit_max_abs_residual": 8.131516293641283e-17,
+    "live_refreshed_public_entries_equal_saved_audit_entries": true,
+    "existing_layout_sha256_preserved": true,
+    "final_report_local_links": "passed",
+    "git_diff_check": "passed"
+  },
+  "not_performed": [
+    "Proposed expert/memory/batch mechanisms have not been implemented",
+    "No new native/device training, inference, numerical parity or benchmark",
+    "No full checkpoint export/handoff",
+    "No submission, push, installation or queue change"
+  ],
+  "rendered_review": "Refreshed graph shows official rank7/10 and composite0.1490; baseline drawer lists all ten audit files. Browser screenshot inspected. HTTP served Markdown matches file bytes exactly."
+}

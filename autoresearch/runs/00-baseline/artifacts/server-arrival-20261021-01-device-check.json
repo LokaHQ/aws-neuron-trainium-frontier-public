@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-10-21T11:46:59.802840+00:00",
+  "world_size": 64,
+  "logical_neuroncore_config": 2,
+  "elapsed_seconds": 201.644419336,
+  "checks": [
+    "Compiled BF16 matmul/reduction",
+    "Exact autograd on both inputs",
+    "64-rank FP32 all-reduce",
+    "64-rank all-gather and rank agreement",
+    "Distributed barrier"
+  ],
+  "limitations": "Synthetic hardware readiness only; no model training, data, checkpoint or scores."
+}

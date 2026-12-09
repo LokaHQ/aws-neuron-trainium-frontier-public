@@ -1,0 +1,52 @@
+{
+  "run_id": "99-ctxqa-98",
+  "submission_id": "sub-ef827431",
+  "status": "EXECUTING",
+  "observed_at_utc": "2026-10-24T23:42:33.767Z",
+  "portal_submitted_display": "10/25/26, 1:30 AM Europe/local time",
+  "portal_url": "https://d3n62br6wsx257.cloudfront.net/",
+  "message": "Submitted sub-ef827431 — pipeline triggered. My Submissions confirms REVIEWING.",
+  "authorization": "the user explicitly ordered: Submit the run 99 on the leaderboard!",
+  "source_sha256": "921e40719bdc5945248a29053df2de0c618f3f36e0d172eeca84a390a6caa5f6",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "files": {
+    "train.py": {
+      "sha256": "921e40719bdc5945248a29053df2de0c618f3f36e0d172eeca84a390a6caa5f6",
+      "bytes": 754468
+    },
+    "inference.py": {
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "bytes": 3253
+    }
+  },
+  "package": {
+    "path": "autoresearch/runs/99-ctxqa-98/artifacts/submission-20261025-01.zip",
+    "bytes": 159364,
+    "sha256": "e6e630fd1faa0803a65f939d1def2cdb817a5b7128a990b68a9a11fa41b6853b"
+  },
+  "preparation": "runs/99-ctxqa-98/artifacts/official-20261025-01.json",
+  "source_changes": "None: identical to full-14400-01 preflight source.",
+  "status_history": [
+    "UPLOAD_PENDING",
+    "REVIEWING",
+    "EXECUTING"
+  ],
+  "val_bpb": null,
+  "core": null,
+  "limitations": "Local full-14400-01 still running at submission. No run 99 final checkpoint, pinned scores, full-size inference timing or local/UI checkpoint handoff available yet. Fixed-label wording unconfirmed; run 97 prior waiver retained. This task did not launch or change local training.",
+  "verification": {
+    "check_98_cpu": "PASS; torch fallback, native host extension unavailable locally",
+    "check_ctxqa99_cpu": "PASS",
+    "submission_cpu_contract": "PASS; disposable six-block nonzero memory/tag fixture",
+    "make_lint": "PASS",
+    "make_check": "PASS",
+    "make_autoresearch_check": "BLOCKED: pre-existing run folders / ledger IDs mismatch",
+    "server_preflight_source_hashes": "PASS; SSM export size/SHA verified"
+  },
+  "monitoring": {
+    "evidence": "runs/99-ctxqa-98/artifacts/official-monitor-20261025-01.json",
+    "duration_seconds": 600,
+    "outcome": "No failure observed; EXECUTING at end of requested ten-minute watch."
+  }
+}

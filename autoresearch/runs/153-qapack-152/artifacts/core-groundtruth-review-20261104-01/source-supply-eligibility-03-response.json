@@ -1,0 +1,14 @@
+{
+  "Comment": "Bounded read-only native parser rejection and lastword census",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-11-04T22:32:58.233Z",
+  "ExecutionElapsedTime": "PT3.915S",
+  "ExecutionEndDateTime": "2026-11-04T22:33:01.233Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "{\"evaluation_design_only\": true, \"source_sha256\": \"aa36a34e165fa80bb0e0fcadb0036068a4f8f161d20a38f6a774113bbfa0003b\", \"shards\": [{\"shard\": 0, \"sample_rows\": 512, \"file_bytes\": 92291918}, {\"shard\": 929, \"sample_rows\": 512, \"file_bytes\": 91652406}, {\"shard\": 1857, \"sample_rows\": 512, \"file_bytes\": 91264952}, {\"shard\": 2786, \"sample_rows\": 512, \"file_bytes\": 91368323}, {\"shard\": 3714, \"sample_rows\": 512, \"file_bytes\": 91732194}, {\"shard\": 4643, \"sample_rows\": 512, \"file_bytes\": 92106238}, {\"shard\": 5571, \"sample_rows\": 512, \"file_bytes\": 91568243}, {\"shard\": 6499, \"sample_rows\": 512, \"file_bytes\": 92124970}], \"sample_prefix_char_cap\": 20000, \"sample_text_sha256\": \"b1b6ad84c9fef661091ec48e4467607f3bf5d0d80687a49adeb0718483fa4fb6\", \"counts\": {\"documents\": 4096, \"examined_characters\": 11453262, \"existing_convqa_parser_documents_if_enabled\": 12, \"expanded_convqa_parser_documents_if_enabled\": 16, \"expanded_convqa_answer_turns\": 48, \"existing_lastword_parser_documents_if_enabled\": 1279, \"legacy_mc_pattern_matches\": 4, \"native_labeled_qa_pairs\": 3767, \"native_qa_questions_at_most_9_chars\": 0, \"native_qa_questions_at_most_25_chars\": 37, \"native_qa_answers_over_5_words\": 2276, \"explicit_native_validity_pairs\": 0, \"native_labeled_repeat_qa_pairs\": 1, \"documents_with_repeated_native_lastword_candidate\": 3350, \"documents_with_3_labeled_qa_pairs\": 524, \"multiqa_with_150_char_prefix\": 519, \"multiqa_with_literal_answer_in_prefix\": 295, \"excluded_dump_documents\": 72}, \"conversation_reject_return_lines\": {\"legacy\": {\"14404\": 1768, \"14407\": 1732, \"14437\": 489, \"14414\": 23}, \"expanded\": {\"14404\": 1768, \"14407\": 1732, \"14437\": 485, \"14414\": 23}}, \"elapsed_seconds\": 3.6103990410338156, \"limits\": [\"First512 rows of8 predeclared shards, not a random or global sample.\", \"Pattern counts are not deduplicated semantic/key/packing eligibility counts.\", \"Census values must not be fitted constants or saved training assets.\", \"No global-bank-size or absence claim is justified by this bounded census.\"]}",
+  "StandardErrorContent": ""
+}

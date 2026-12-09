@@ -1,0 +1,90 @@
+{
+ "attempt": "probe-1800-03",
+ "handoff": "partial",
+ "verified_files": [
+  {
+   "path": "core-driver.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "core-provenance.json",
+   "bytes": 1518,
+   "sha256": "59d8726e4cba278f6310ec6031a441b2a96f79b9f6a35c3b30e4f03846bd2413"
+  },
+  {
+   "path": "core-status.json",
+   "bytes": 101,
+   "sha256": "e55dacd2b6008729fbc262a8d7b55e27d306b4f6a82e533a0988e6bcc2f0b6b9"
+  },
+  {
+   "path": "core.json",
+   "bytes": 2049,
+   "sha256": "f294ed8e953a728dfa6b706a48104e70bfede087640e6e4fe47fa2c252d4e630"
+  },
+  {
+   "path": "core.log",
+   "bytes": 80973,
+   "sha256": "57903b8d67c219e94b85a2a7c76a530094791fec6dee2e2237d1c49f3b56ff97"
+  },
+  {
+   "path": "data-inventory.json",
+   "bytes": 930268,
+   "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+  },
+  {
+   "path": "data-verification.log",
+   "bytes": 666,
+   "sha256": "b5dcbd4e439de66036993b1de9740fea4b6a8386b5bfbbc7285c5ea4362536fd"
+  },
+  {
+   "path": "eval-public.log",
+   "bytes": 2317,
+   "sha256": "8a9916088af0bea71f6c1758b4ef584d5bebf341589b0411f062b9ed410aa70f"
+  },
+  {
+   "path": "executed-control.sh",
+   "bytes": 6359,
+   "sha256": "9c76a648614b68df7b79e1e6e4f7e0a446c2ce372be06c6ac7d3b45875926c21"
+  },
+  {
+   "path": "preflight.log",
+   "bytes": 4802,
+   "sha256": "53b1c4f3ed03192ed3ea069b4cab4205505d781300da8a9346c9a9f9ccc5ad78"
+  },
+  {
+   "path": "status.json",
+   "bytes": 101,
+   "sha256": "516a3d92d1d5fa69722954f9adbf6dc5997a7fdfa76c4ba504108bbdf623d0d0"
+  },
+  {
+   "path": "steps.log",
+   "bytes": 9710,
+   "sha256": "552e34bd0c9d084b051a19df962585646bd666123254fcd45d0736db8be62cc1"
+  },
+  {
+   "path": "train.log",
+   "bytes": 664020,
+   "sha256": "e3c78be354c849fe2c6b6970143464f5a11354a96c509fda4a14818d14b92d02"
+  },
+  {
+   "path": "training-finished.txt",
+   "bytes": 21,
+   "sha256": "cb5a623edb7230961d4693e77477e90762377c0b8c2de9f9dc22ad02c3ece4ee"
+  },
+  {
+   "path": "training-started.txt",
+   "bytes": 21,
+   "sha256": "f986d4af7a07ceb5ca1b135d572f14f53333273aa49b073aedbf4ef9d8b9d731"
+  }
+ ],
+ "verified_method": "tar.gz of the small outputs over SSM, archive hash 8e8bf792...3363 equal on both sides",
+ "not_transferred": [
+  {
+   "path": "final.pt",
+   "bytes": 71928152919,
+   "sha256_server_file": "f490b7da0a6cede99324e7aa3dadea8f4b5dda32e24eaaef6617cfc11b0d7eef",
+   "reason": "71.9 GB over a tunnel at about 5 MB/s; awaits the user decision"
+  }
+ ]
+}

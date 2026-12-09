@@ -1,0 +1,58 @@
+{
+  "run_id": "137-optstack-119",
+  "source_sha256": "6ce5ea01eb5a0b20064d0e4e8a1ca473367147e564856027d1a62b91e4567d99",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "files": {
+    "train.py": {
+      "bytes": 748341,
+      "sha256": "6ce5ea01eb5a0b20064d0e4e8a1ca473367147e564856027d1a62b91e4567d99"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "label": "20261030-02",
+  "status": "prepared_not_submitted",
+  "prepared_at_utc": "2026-10-30T09:42:09+00:00",
+  "base_package": {
+    "path": "autoresearch/runs/119-autodata-103/artifacts/submission-20261029-05.zip",
+    "train_py_sha256": "3e43ad0925f0e46aec0ce2c3cc71f957c47781c7c848a2f87a935984cc7f0a6f",
+    "submission_id": "none (maxcore-04 package, not yet submitted)"
+  },
+  "canonical_source_sha256": "bb1c82424672435bcec9ad6678184dd4951882bbde44ecdac073534de6e911cd",
+  "source_changes": "the maxcore-04 package's train.py with MATRIX_LR 0.04375 -> 0.0328125 (x0.75, run 129's change) and WEIGHT_DECAY 0.0299 -> 0.01495 (x0.5, run 128's change)",
+  "checks": {
+    "package_checks": {
+      "receipt": "autoresearch/runs/137-optstack-119/artifacts/local-checks-submission-20261030-02.json",
+      "status": "passed",
+      "names": [
+        "base",
+        "diff",
+        "canonical",
+        "value",
+        "inference",
+        "upload_settings",
+        "prepare"
+      ]
+    }
+  },
+  "evidence": {
+    "blind": true,
+    "configuration_evidence": "119 full-14400-maxcore04-01 (local BPB 0.718506, CORE 0.343839)",
+    "variant_evidence": "none on the device"
+  },
+  "limitations": [
+    "Blind: no device attempt of this exact source exists; it is the maxcore-04 package (whose configuration scored local BPB 0.718506 and CORE 0.343839 at four hours, full-14400-maxcore04-01) with the listed constants changed.",
+    "Each constant's evidence is a one-constant blind variant of sub-58984305 (maxcore02), not of maxcore-04; the two changes have never run together, so their BPB gains may not add.",
+    "Model, checkpoint and inference are run 103's; run 103's four-hour checkpoint stands in for scorer compatibility, scoring time and stored data, as for sub-58984305."
+  ],
+  "submission": "Not submitted. The user decides, through the portal.",
+  "archive": {
+    "path": "autoresearch/runs/137-optstack-119/artifacts/submission-20261030-02.zip",
+    "bytes": 159365,
+    "sha256": "14eedd047ddd7e5520b022d5ffa4d5da5d6d337957a869f59e9127b8a0267091"
+  }
+}

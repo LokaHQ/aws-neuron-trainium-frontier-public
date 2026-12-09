@@ -1,0 +1,12 @@
+{
+ "script": "support/check_layout100.py",
+ "passed": null,
+ "failed": 0,
+ "result": "ALL CHECKS PASSED",
+ "output": "artifacts/check-layout101-output.txt",
+ "scope": "CPU only: synthetic fixtures, eager small-config model, fake character tokenizer; no corpus, scorer or device",
+ "status": "passed",
+ "source_sha256": "6df895c1800ba2c8e97ce22621232346f381019fbca814a81c7acaccb66576aa",
+ "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+ "note": "run 100 source with R101 shape, stacked lane (quota scale 2, multi-span 3, harvest 6000 shards x 4 row groups) defaults, pinned/NUMA switches off; support/check_layout100.py ALL CHECKS PASSED; equivalence test: run 101 lane functions equal run 100 at R101_MULTI_SPAN=1 on 4,000 synthetic documents (0 mismatches) and multi-span blocks are disjoint verbatim slices"
+}

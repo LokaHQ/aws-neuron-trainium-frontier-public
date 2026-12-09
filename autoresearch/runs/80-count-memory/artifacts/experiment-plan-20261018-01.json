@@ -1,0 +1,88 @@
+{
+  "run_id": "80-count-memory",
+  "created_at_utc": "2026-10-18T21:30:00+00:00",
+  "phase": "predeclared",
+  "authorization": "the user asked on 2026-10-18 to build run 80 as a submission aimed at first place on the organizer leaderboard, using what the local proxy showed. CPU work only; no server access. The upload needs the user’s explicit order.",
+  "control": {
+    "run_id": "75-hostmem-4gram",
+    "source_sha256": "0a87bcc3393eac659da33c0036f63c081cc7848bfa0b4377d84cd5845185590a",
+    "official_submission": {
+      "sub-b34e061a-rq1": {
+        "val_bpb": 0.728845629920956,
+        "core": 0.30257993188009924,
+        "composite_at_2026-10-18T15:32Z": 0.3820442324169649,
+        "rank": 3
+      }
+    }
+  },
+  "source_sha256": "25b8b7c4dbfd516530a80c54ad9a5c5fd1c653abe99de7dd79815a3c0def54b1",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "packaged_source_sha256": "64a7c831c4f5f5cf95be95bdee1c90ad1febbf46213f9adb46059ca316134806",
+  "mechanism": "Run 75 plus an exact n-gram count memory. Three int32 tables (context orders 6, 12 and 24; 17,179,869,143 slots each, packed tag 13 | token 15 | count 3) are filled online by every rank from its own training batches, lock-free in shared memory. Each batch's contexts are looked up before the batch is inserted, so a lookup only sees earlier data. The looked-up (candidate token, count) selects a learned row of three extra host-memory heads (key = token * 8 + count, 64 values, the same host Adam pipeline); a miss reads zeros. Scoring reads the finished tables, which are int32 parameters of the checkpoint. Everything else is run 75's source.",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "sequence_length": 1024,
+  "budget_seconds": 14400,
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "schedule": {
+    "warmup_steps": 20,
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "ema_start_fraction": 0.9,
+    "ema_half_life_fraction": 0.05,
+    "checkpoint_reserve_seconds": 375,
+    "note": "finalization reserve 15 s + 360 s (run 75: 90 s) for writing the count tables"
+  },
+  "evidence": {
+    "proxy": "Local 59M-parameter proxy, 150M training tokens, table from 64 other shards, public dev shard for measurement (untracked tmp/ directory): val BPB 1.2530 without memory; 1.2166 with five orders through the value embeddings (gain 0.0364); 1.2180 through the residual stream (0.0350); 1.2192 with orders 6,12,24 through both paths (0.0338, no step-time cost). A fixed post-hoc mixture of the same features gains 0.0452 on the held-out half of the dev shard.",
+    "not_measured": [
+      "CORE",
+      "step time and host CPU load on the trn2.48xlarge",
+      "gain on the 800M-parameter model at about 20B tokens"
+    ]
+  },
+  "decision_criterion": "Both official BPB and CORE complete within organizer limits, with a lower official composite than sub-b34e061a-rq1 (run 75) in the same leaderboard snapshot. A BPB gap under 0.0015 or a CORE gap under 0.0064 is within single-run noise and is not a win by itself.",
+  "costs": {
+    "allocation": "One organizer full-server four-hour execution",
+    "parameters": 86750266930,
+    "checkpoint_bytes_estimate": 278180954528,
+    "shared_memory_gb_estimate": "344 (host tables, as run 46) + 206 (count tables, allocated as filled)",
+    "count_table_bytes": 206158430208,
+    "finalization": "about 280 GB written; at the measured 0.67 s/GB about 190 s, reserve 360 s",
+    "host_cpu": "observe about 5-7 ms per order per batch on one desktop core with 8 GB tables (loader thread); host update entries +37% (11 heads against 8); unmeasured on the server"
+  },
+  "risks": [
+    "No Trainium run of this exact source; every check is CPU-only. A fault would surface only as a crashed or slow organizer run, as run 77 did.",
+    "The proxy is a 59M model with a table from 64 shards; the real gain on the 800M model is unknown and may be much smaller. The top two entries (BPB 0.589, 0.576) suggest a large effect is possible.",
+    "Random 4 KB accesses over 206 GB of shared memory from 64 processes plus the 344 GB host tables: the loader thread may fall behind and slow training; unmeasured.",
+    "A 278 GB checkpoint written in 360 s and read back for scoring (BPB 20 min, CORE 60 min) with cold page cache is untested; entries with 255-310 GB checkpoints were scored, which suggests the organizer host allows it.",
+    "Training sees tables that grow from empty to about 20B tokens while scoring sees the finished tables, and the textbook repeats of run 62 put short-delay duplicates into the stream; both may make the network over- or under-trust hits.",
+    "The count tables are exact statistics of the training stream stored as parameters. The rules allow unlimited learned memory tables and charge them as model size, but they also say stored data is not welcome; the organizers could read this as stored data."
+  ],
+  "evidence_exclusions": "No CORE bundle, questions, answers, task identifiers or held-out documents were used. The local proxy used only training shards and the public dev shard for measurement.",
+  "memory": {
+    "orders": [
+      6,
+      12,
+      24
+    ],
+    "slots_per_order": 17179869143,
+    "chunk_bits": 31,
+    "tags": 8191,
+    "seed": 80,
+    "learned_rows_per_head": 262144,
+    "injection": "value embeddings of layers 0-2 (unchanged host-memory path)"
+  }
+}

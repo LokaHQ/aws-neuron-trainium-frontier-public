@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "source_sha256": "3c17a6dac283b119a59b3e8bf95e8fb7bc423a7b1dc978f301ebdc9097de212c",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checked_at_utc": "2026-10-27T01:17:52+00:00",
+  "checks": {
+    "source": "PASS: run 103's source plus exactly port109.py's 28 anchored edits (each matched once); inference.py identical",
+    "check_109.py defaults (CPU)": "PASS: config is run 103's plus hostmem_table_dtype 'fp8'; TABLE_INT8 and TABLE_SAVE_FP8 on, MOM8_V_RES 254/64, MOM8_STEP_CAP 5, noise seed 97; 8 hashed heads as 103's, no count or OM heads, global row optimizer; reserve 120 s (103: 75 s)",
+    "check_109.py native (CPU)": "PASS: extension built in 27.3 s; gather_dequant, group_keys (keys < 2^29 and < 2^40) and aggregate_bf16 equal the torch passes exactly (a NaN entry counted 128 times and read as 0); update_mom8_fast_ext vs the torch update with the same noise: codes within 1 (wq 100.000% exact, m8 100.000% exact, v8 100.000% exact), row scales within 1e-4 relative, rows outside the update untouched; update_mom8_fast == update_mom8_fast_ext fed noise_u01 (bitwise); informational: 16.9 ms for 94,000 rows on one thread",
+    "check_109.py hostmem (CPU)": "PASS: small scale (rows 16384, prime 16381, 8 heads), 6 updates: (a) with TABLE_INT8 and TABLE_SAVE_FP8 off the gathers, final gather and exported tables are bitwise run 103's for the same gradients; (b) the int8 tables fed those gradients follow the reference (cosine of the gathered rows 0.9999-1.0000, final gather 0.9995, relative L2 0.0309); their fp8 export (dtype float8_e4m3fn) read through the scoring GPT's fp8 tables equals the final training gather within fp8 rounding (relative L2 0.0246); a scoring forward is finite",
+    "prepare.py check": "check passed (prepare.check_submission, lifted without torch)",
+    "ruff": "All checks passed!"
+  },
+  "not_checked": "No device check. The device graph is run 103's (the gathered rows still cross as bf16), but the extension's build on all 64 ranks under one file lock, the host timing at 64 ranks, the loss at matched updates and the fp8 finalization time are measured on the device: the probe onebyte-01 against run 103's deterministic trajectory, then the four-hour run's finalization."
+}

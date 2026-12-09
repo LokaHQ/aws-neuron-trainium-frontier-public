@@ -1,0 +1,573 @@
+{
+  "run_id": "11-architectural-gates",
+  "attempt_id": "probe-1800-repair-04",
+  "stage": "probe",
+  "instance_id": "i-REDACTED",
+  "server_checkout": "/home/ubuntu/aws-neuron-trainium-frontier",
+  "server_commit": "8248c5542cd9752b37f4bab9c1a1738cf4845e6f",
+  "exported_at_utc": "2026-10-11T10:12:13.125376+00:00",
+  "archive": {
+    "name": "probe-1800-repair-04.tar.gz",
+    "bytes": 1631374,
+    "sha256": "422ec7ae983a7b66649f6c0efbe03885ac4703de68168333d6ee2bcfe2fe5e39"
+  },
+  "verified_at_utc": "2026-10-11T10:12:36.641416+00:00",
+  "transport": "Eight loopback HTTP streams through authenticated AWS SSM port-forwarding sessions.",
+  "local_run_path": "autoresearch/runs/11-architectural-gates",
+  "files": [
+    {
+      "path": "autoresearch/core-bundle.json",
+      "bytes": 828,
+      "sha256": "7db9bb10f0ff53f7da65ecb577b5633a732f2ecea8320460c75973ac4baf849c",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/core-bundle.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/.gitkeep",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/architectural-gate-source-audit.json",
+      "bytes": 6248,
+      "sha256": "b06129deb2279ebf2c02b6d7cba48d93ac6143f7f194af2563b72494ade539f8",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/architectural-gate-source-audit.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/development-checks/receipt.json",
+      "bytes": 1663,
+      "sha256": "f8a182cd9a8054b2fb06fe667da969ed726c227a37943f6d9c449141b9c8a6f7",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/development-checks/receipt.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/development-checks/repair3-runtime-source-inspection.json",
+      "bytes": 11125,
+      "sha256": "6400ff7974fef3ecbeef686eea7a2652cf0d9e1a7430bda98005ce965c2e66d0",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/development-checks/repair3-runtime-source-inspection.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/device-harness-checks.json",
+      "bytes": 24344,
+      "sha256": "f0bda617f568d7a15c4d3b567a2ab2d90a0cfb830b03eeaa1a118a0cbd439bfa",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/device-harness-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/draft-checks.json",
+      "bytes": 1098,
+      "sha256": "97c6ab647112765aa12bf44fff27856f26d53126d480cfffae7d6b76f1e45564",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/draft-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/draft-device-harness-checks.json",
+      "bytes": 24610,
+      "sha256": "d16e0a107e32a645a4556f76b714822ccb0fb0bf2422d271ac247c8b1aa58986",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/draft-device-harness-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/draft-initial-scale-checks.json",
+      "bytes": 853,
+      "sha256": "d1e94d378fe40e7a2113d43b38fde904f890e9b0e2a8a7293d0fa8e4597d3434",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/draft-initial-scale-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/draft-local-checks.json",
+      "bytes": 1168,
+      "sha256": "af8e97d9e875245497e2b7d647a541199b55d5712036df1ef10781e3a943e70c",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/draft-local-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/draft-pending-skip-checks.json",
+      "bytes": 951,
+      "sha256": "12e1c7a0a294a5e17771dc10ddfc907956f71899cd0bfcda8e0658134f51d33f",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/draft-pending-skip-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/draft-status-protocol-checks.json",
+      "bytes": 502,
+      "sha256": "36626fba2e7339cde4a908fd2a206be5b03d0ceb0cce8b9e9aff536c9a5e9afd",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/draft-status-protocol-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/draft-training-diagnostics-checks.json",
+      "bytes": 12686,
+      "sha256": "5e09b8d4a3cec32099b6df9122ffd5c0948060b4edc2149f49ba1817ebfd9ad2",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/draft-training-diagnostics-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/epsilon-reference-audit.json",
+      "bytes": 1183,
+      "sha256": "e25e41b06025cb6cdde02a05362b312ba50262bcdf0f887bde3474b4e4ce6b37",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/epsilon-reference-audit.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/execution.json",
+      "bytes": 1539,
+      "sha256": "c6c4104d3b4069d1633ec858c670c2c83668a04b20988b59fb9ac6842f4a3980",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/execution.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/experiment-plan.json",
+      "bytes": 24329,
+      "sha256": "c52a8e63022c60b78727ee5d798b1cd7abfec93e6b74eb73a74775564d4b9c80",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/experiment-plan.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/initial-scale-checks.json",
+      "bytes": 842,
+      "sha256": "7aa9a412bc646beae47ddb95ea39655571d6db7b2851271635729cc8491a977c",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/initial-scale-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/local-checks.json",
+      "bytes": 1345,
+      "sha256": "2dc6f003af131bb3ae10b048ff2b857f480e76eb50543c73aa4afe060d0fd9ac",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/local-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/pending-skip-checks.json",
+      "bytes": 821,
+      "sha256": "b936db28cada547fea86127db68902730c762a890f5dd41ef610c7d9301e624f",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/pending-skip-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/probe-1800-01-analysis.json",
+      "bytes": 3259,
+      "sha256": "5add9e517069b663b063da3cc734f26da4efd6a28457b728a6e2afb89332a63a",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/probe-1800-01-analysis.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/probe-1800-01-training.png",
+      "bytes": 101441,
+      "sha256": "ccbe735bf4fa94f2e6b75cb1ae3b51874f54b1e72c59d18aedafb4910d21667f",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/probe-1800-01-training.png",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/probe-1800-01-transfer.json",
+      "bytes": 17282,
+      "sha256": "6e319fd9b6133a3e7d8f9ad927062a71e7ac615ecc7b60e117399ea835df8c83",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/probe-1800-01-transfer.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/probe-1800-01.json",
+      "bytes": 2671,
+      "sha256": "30f1b174e2c60934584c52c2e6af1948a4d0cd0c7e64763b4cc79aa120cd124a",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/probe-1800-01.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/probe-1800-repair-02-transfer.json",
+      "bytes": 31472,
+      "sha256": "11135459bca54f54209682567c101fd616a36159b9fb486d4e2a62b25ec7a4aa",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/probe-1800-repair-02-transfer.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/probe-1800-repair-03-transfer.json",
+      "bytes": 32382,
+      "sha256": "1f3cbdcde4ade53d71ca0084252131b796aa8cc359c5cabeb39b7ff751f2a2d3",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/probe-1800-repair-03-transfer.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/repair-01-analysis-unavailable.json",
+      "bytes": 218,
+      "sha256": "aa2c499ed06ef9789dad09420edae595656703660a9704b90e66d33921c578ce",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/repair-01-analysis-unavailable.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/repair-01-execution.json",
+      "bytes": 2168,
+      "sha256": "afd25506de29baaa390088c946391c15f101e0837c545cf3e1293d938aabfe69",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/repair-01-execution.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/repair-01-probe-1800-01-transfer.json",
+      "bytes": 27143,
+      "sha256": "534d5d0333cf075ac801a926ee17720cc461aaa999e7d13bc943f4a7902e9d59",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/repair-01-probe-1800-01-transfer.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/repair-01-probe-1800-01.json",
+      "bytes": 3369,
+      "sha256": "2c05c66085e63951b79ea82a9ff4a2040b77ad30f0359516dbc36196fee553e6",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/repair-01-probe-1800-01.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/repair-01-server-stage-prelaunch-01.json",
+      "bytes": 17883,
+      "sha256": "5cfef3c05ae8ff2c431197667a92f873204e194196ecfc7e0095a9f969e066d2",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/repair-01-server-stage-prelaunch-01.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/repair-01-server-stage.json",
+      "bytes": 9149,
+      "sha256": "5b38be2bd33bd0c91a82541c119fd8a5d82e7099caa612cda5ebe9b7b410bde7",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/repair-01-server-stage.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/repair-draft-plan.json",
+      "bytes": 7549,
+      "sha256": "a655bcee81248e4909ca769d6fe65d44c6eb3b71b1ceffcf724b8f71f0291f2b",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/repair-draft-plan.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/server-stage.json",
+      "bytes": 4990,
+      "sha256": "62af652b6be8cd61bb683166f439f115febf71aa9613f59892d1cce9aaca6ea4",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/server-stage.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/status-protocol-checks.json",
+      "bytes": 372,
+      "sha256": "f18b2b7aa69f0a61ee4f6f1f92f608a6dc821c41d9c6267d52271573b20c8e0d",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/status-protocol-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/artifacts/training-diagnostics-checks.json",
+      "bytes": 12556,
+      "sha256": "ce7145217d8f43f4202d800b3755aafb5530eec7896a534c3ccd399615f6c978",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/artifacts/training-diagnostics-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/inference.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/metrics.json",
+      "bytes": 213,
+      "sha256": "91ac76408c8dacf48a744722f19f088a163f8d6ae8c24bc16d61d539c6351373",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/metrics.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/out/probe/probe-1800-repair-04/architectural-device-parity.json",
+      "bytes": 13025,
+      "sha256": "59886f39f640eaed1132b87290520bbad57995dbe96ca535481fe317953cf4e1",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/architectural-device-parity.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/out/probe/probe-1800-repair-04/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/out/probe/probe-1800-repair-04/data-verification.log",
+      "bytes": 666,
+      "sha256": "ff70ddba643b54a81f817b4cdc85eb106739599f72bad79844d4d08273dd80ff",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/out/probe/probe-1800-repair-04/driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/out/probe/probe-1800-repair-04/executed-control.sh",
+      "bytes": 4545,
+      "sha256": "e608cbbda2338a13e11179e68d8b8f8d48cc691f91bc834aa17fbe0a0366b0c2",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/out/probe/probe-1800-repair-04/preflight.log",
+      "bytes": 4978,
+      "sha256": "065d995138d918b0fd953356cddf303c593ef0ee93c6941b4188d97bea810030",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/out/probe/probe-1800-repair-04/runtime-deps/tiktoken/__init__.py",
+      "bytes": 346,
+      "sha256": "3feb6a819185a05dc4112d0a826f16c92079eda97dd54b0982fb196ffce06f11",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/runtime-deps/tiktoken/__init__.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/out/probe/probe-1800-repair-04/runtime-deps/tiktoken/_educational.py",
+      "bytes": 8229,
+      "sha256": "4d414ea7c43dd568eb4ef18a842344cab86dbdaf365257a75df84fcbdcd2ed54",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/runtime-deps/tiktoken/_educational.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/out/probe/probe-1800-repair-04/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 3442848,
+      "sha256": "5f34748b2afcbb453d39a57ed12a53873f3ba4bfe4737f549456bcbdbcafb3fc",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/out/probe/probe-1800-repair-04/runtime-deps/tiktoken/core.py",
+      "bytes": 17601,
+      "sha256": "3c136f06b05992855dc329216dfa1fa5b6718cccd3d79f658262de8f871f45f0",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/runtime-deps/tiktoken/core.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/out/probe/probe-1800-repair-04/runtime-deps/tiktoken/load.py",
+      "bytes": 5887,
+      "sha256": "43c3cfb29dc48a74e70e0c85bb01cfd96a3de069a98de8778ccab7f72a2836cc",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/runtime-deps/tiktoken/load.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/out/probe/probe-1800-repair-04/runtime-deps/tiktoken/model.py",
+      "bytes": 4061,
+      "sha256": "779ee48b1b24b08bfa5444a77558ef9860518fc2eb485180c14095e7166dc519",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/runtime-deps/tiktoken/model.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/out/probe/probe-1800-repair-04/runtime-deps/tiktoken/py.typed",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/runtime-deps/tiktoken/py.typed",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/out/probe/probe-1800-repair-04/runtime-deps/tiktoken/registry.py",
+      "bytes": 3256,
+      "sha256": "edf92d65b27529c9bcb15c968047c8cbe6717d4bdc5eea4b50d5ca3df486c105",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/runtime-deps/tiktoken/registry.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/out/probe/probe-1800-repair-04/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "bytes": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/out/probe/probe-1800-repair-04/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "bytes": 6669,
+      "sha256": "d7f56e95481c32409b7159ed5e12b15176b82d36b680d17bd66c1350d6b59364",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/out/probe/probe-1800-repair-04/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "bytes": 1577,
+      "sha256": "aa52f6faae4417fa93a76040d1aa37613dc790cec8e63ebdacb478d3ef0ae4c5",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/out/probe/probe-1800-repair-04/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "bytes": 113,
+      "sha256": "a1480a2dc12a7f86f750de7133b0492aeecb253448c1098ffde146e52cc119a4",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/out/probe/probe-1800-repair-04/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "bytes": 1078,
+      "sha256": "418cb499b436128d653d79941333a5437b7be2ea9213dcc2f04d15d5d2c51d86",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/out/probe/probe-1800-repair-04/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "bytes": 22,
+      "sha256": "e781b931c7909ee0fb117be9ee3cc6c430daa40d623b0b21efb8e108df562a47",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/out/probe/probe-1800-repair-04/runtime-deps/tiktoken_ext/openai_public.py",
+      "bytes": 5613,
+      "sha256": "954392738e60d0fb6dca1dad80872efc47c8e2733babecbbf0a23970ed66c2cb",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/runtime-deps/tiktoken_ext/openai_public.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/out/probe/probe-1800-repair-04/status.json",
+      "bytes": 101,
+      "sha256": "58fddefdaa5f67418fb99a50e83501f81457a67edae0b1567717d398f1f20209",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/out/probe/probe-1800-repair-04/train.log",
+      "bytes": 162141,
+      "sha256": "ffa846f53faee7997ac779dac052337f34b9474c5272883bcb2d466c1a08c839",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/out/probe/probe-1800-repair-04/training-started.txt",
+      "bytes": 21,
+      "sha256": "94d99b9733a5e1902fd277702e4dc354f6eb24d1bafa4e9e40a19b29e4d78dfd",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/report.md",
+      "bytes": 7321,
+      "sha256": "c257daf4887e0377e582bf72a03e4ebb5217052bb75a2821b22feb9a47022554",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/report.md",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/support/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/support/.gitkeep",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/support/check_candidate.py",
+      "bytes": 1626,
+      "sha256": "4ca25c70bdc01da8c48afe1d6f0f5ca450b9fc48d4d60da2c0c5713b978f06c5",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/support/check_candidate.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/support/check_device_harness.py",
+      "bytes": 4992,
+      "sha256": "0eebf9d87ae26ab63f12a1e55641858ef96388fbadd41520b3249a570abdf0dc",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/support/check_device_harness.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/support/check_draft.py",
+      "bytes": 14380,
+      "sha256": "f7571123e236238cd875f3ae8012b260688709df39216eee6ce984f0e1c7d7e5",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/support/check_draft.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/support/check_initial_scale.py",
+      "bytes": 3262,
+      "sha256": "4d788a9702a6c50a0d6b25447b5e277b42e4f2350fc8c18d48aed604c9982990",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/support/check_initial_scale.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/support/check_pending_skip.py",
+      "bytes": 2970,
+      "sha256": "288bc2078be4b5f2ca6e5214957173845c9e92ea91b582cbd244038978f34c57",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/support/check_pending_skip.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/support/check_status_protocol.py",
+      "bytes": 3123,
+      "sha256": "a3eff29fc76b89eded5806ead167a333429cb3b9d24f1b8196f5bd31316860f7",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/support/check_status_protocol.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/support/check_training_diagnostics.py",
+      "bytes": 3955,
+      "sha256": "fefbf2bd27738cda644233a0f87be6db79702caa1dcb0108d1cda0c9e881f580",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/support/check_training_diagnostics.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/support/device_check.py",
+      "bytes": 11676,
+      "sha256": "5ce57b965c36ef0e2918c35f69172772ae6217c6b434dd48e8a7832547439ff1",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/support/device_check.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/support/evaluate_core.sh",
+      "bytes": 3492,
+      "sha256": "a4f9c2921d84e162bcb99fb42b4f6d43d734df2f216b90be1a2bf16f4249865c",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/support/evaluate_core.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/support/render_candidate.py",
+      "bytes": 9974,
+      "sha256": "5ac4b6e6b2757a79a07cc69bb4156ba282b462c51806786f1f786ec2e510a83d",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/support/render_candidate.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/support/run_control.sh",
+      "bytes": 4545,
+      "sha256": "e608cbbda2338a13e11179e68d8b8f8d48cc691f91bc834aa17fbe0a0366b0c2",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/support/run_control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/support/training_diagnostics.py",
+      "bytes": 7920,
+      "sha256": "7dc2e798ca985e32e7a4be37f9e1464b40f4849de5ffea7ed36b3c858ea184f9",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/support/training_diagnostics.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/support/verify_corpus.py",
+      "bytes": 2618,
+      "sha256": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/support/verify_corpus.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/12-architectural-gates/train.py",
+      "bytes": 388902,
+      "sha256": "1d967e169f94ad5b92bb544f6febdf89e4ea40c4c71898afe7dea1ee8ce7ef23",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs/12-architectural-gates/train.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs.jsonl",
+      "bytes": 89662,
+      "sha256": "1a91e040a33ead7a3529f4beef39d58b255e7bc73bb03570936d89ad523d9d82",
+      "local_path": "autoresearch/runs/11-architectural-gates/out/probe/probe-1800-repair-04/server-records/autoresearch/runs.jsonl",
+      "verified": true
+    }
+  ],
+  "server_copies_retained": true,
+  "ui_verification": {
+    "status": "verified",
+    "url": "http://localhost:8765/",
+    "details": "Experiment12 failed/currentthreebudgetslotsnull/parent06/sourcehash/report/nativefailure inspected;20/21nodes absent. No training curve applicable (0updates)."
+  },
+  "reconciliation": "Divergent report/config/derived metrics and server ledger preserved in per-attempt server-records; local canonical records are updated from verified outputs.",
+  "historical_run_id": "12-architectural-gates"
+}

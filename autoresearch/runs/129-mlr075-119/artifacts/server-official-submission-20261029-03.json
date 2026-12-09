@@ -1,0 +1,44 @@
+{
+  "run_id": "129-mlr075-119",
+  "attempt_id": "official-blind-01",
+  "source_sha256": "ade232ee36d4a6051c21a8e6c96d5451df5829b9d04a127797964a5f61dc88ad",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "submission_id": "sub-66bc71bb",
+  "status": "SCORED",
+  "status_note": "Official result reported by the collaborator from the portal.",
+  "reported_at_utc": "2026-10-29T14:11:52+00:00",
+  "authorization": "the collaborator, 2026-10-29: \"Yes build all the blind submissions so I can submit provide you the ids\"; then \"Package 128 - sub-ef8024d5; Package 129 - sub-66bc71bb; Package 130 - sub-1e2af76d\".",
+  "provenance": "Submission ID as reported by the collaborator. The portal was not viewed from this server and the uploaded file's hash was not reported; the prepared archive below is the package built for the upload (checksum re-verified at recording).",
+  "archive": {
+    "path": "autoresearch/runs/129-mlr075-119/artifacts/submission-20261029-03.zip",
+    "bytes": 157875,
+    "sha256": "1930db416fe0f393a3a2f47e63dba8e20c0080c3939c6f2834308c3d308e0c95"
+  },
+  "package_receipt": "autoresearch/runs/129-mlr075-119/artifacts/local-checks-submission-20261029-03.json",
+  "queue_receipt": "autoresearch/runs/129-mlr075-119/artifacts/queue-package-20261029-03.json",
+  "blind": true,
+  "configuration": "sub-58984305's upload (maxcore02 configuration) with one constant changed: Muon matrix learning rate x0.75 (MATRIX_LR 0.0328125)",
+  "reference": {
+    "submission_id": "sub-58984305",
+    "note": "same source except the one constant; its portal BPB is the comparison"
+  },
+  "decision_criteria": "against sub-58984305's portal BPB: lower by >= 0.0008 positive (stack or four-hour device run); higher by >= 0.0008 negative; between inconclusive",
+  "official_result": {
+    "val_bpb": 0.7186229783310001,
+    "core": 0.3104825146615633,
+    "composite_oct29_fit": 0.13602731199588242,
+    "reported_by": "the collaborator, 2026-10-30: \"129 - val_bpb=0.7186229783310001 core=0.3104825146615633\"",
+    "recorded_at_utc": "2026-10-30T09:34:24+00:00",
+    "comparison": {
+      "reference": "sub-58984305 (BPB 0.720360, CORE 0.307556, composite 0.141904)",
+      "delta_val_bpb": -0.0017368462367722826,
+      "delta_core": 0.0029266108514934275,
+      "delta_composite_oct29_fit": -0.005877018265700529,
+      "bpb_verdict": "positive",
+      "note": "Predeclared BPB rule (+/-0.0008). Single-seed CORE differences below ~0.012 are within noise; composite uses the 2026-10-29 board fit 0.97425493*BPB - 1.42994319*CORE - 0.12012231."
+    }
+  }
+}

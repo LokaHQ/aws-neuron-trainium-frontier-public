@@ -1,0 +1,98 @@
+{
+  "generated_from": "runs.jsonl",
+  "run_id": "101-speed-100",
+  "budget_results": {
+    "600": null,
+    "1800": {
+      "attempt_id": "probe-1800-03",
+      "schedule_kind": "standalone",
+      "results": {
+        "val_bpb": {
+          "value": 0.8260056390694439,
+          "unit": "bits/byte",
+          "stage": "probe",
+          "evaluator": "prepare.py eval-public",
+          "budget_seconds": 1800
+        },
+        "core": {
+          "value": 0.19463045886619562,
+          "unit": "score",
+          "stage": "probe",
+          "evaluator": "pinned CORE22; 90a7c19e28ee7a52",
+          "budget_seconds": 1800
+        }
+      },
+      "evidence": [
+        "runs/101-speed-100/artifacts/import-analysis-20261101-01.json"
+      ]
+    },
+    "14400": {
+      "attempt_id": "full-14400-01",
+      "schedule_kind": "standalone",
+      "results": {
+        "val_bpb": {
+          "value": 0.7359634531534254,
+          "unit": "bits/byte",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "prepare.py@41ad52d6; neuron/b1/s1024/t2097152"
+        },
+        "core": {
+          "value": 0.2859054449599095,
+          "unit": "decimal",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "core_eval.score@ef1cd0f7; pinned 22 tasks; 64 ranks/s1024"
+        },
+        "steps": {
+          "value": 17377,
+          "unit": "updates",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "Consecutive prepare.record_step_boundary log 0..17376"
+        },
+        "total_tokens": {
+          "value": 18221105152,
+          "unit": "tokens",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "Completed updates * 1,048,576 tokens"
+        }
+      },
+      "evidence": [
+        "runs/101-speed-100/artifacts/full-14400-01.json",
+        "runs/101-speed-100/artifacts/full-14400-01-evidence-20261026.json"
+      ]
+    }
+  },
+  "results": {
+    "val_bpb": {
+      "value": 0.7359634531534254,
+      "unit": "bits/byte",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "prepare.py@41ad52d6; neuron/b1/s1024/t2097152"
+    },
+    "core": {
+      "value": 0.2859054449599095,
+      "unit": "decimal",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "core_eval.score@ef1cd0f7; pinned 22 tasks; 64 ranks/s1024"
+    },
+    "steps": {
+      "value": 17377,
+      "unit": "updates",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "Consecutive prepare.record_step_boundary log 0..17376"
+    },
+    "total_tokens": {
+      "value": 18221105152,
+      "unit": "tokens",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "Completed updates * 1,048,576 tokens"
+    }
+  }
+}

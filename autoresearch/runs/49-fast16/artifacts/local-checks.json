@@ -1,0 +1,34 @@
+{
+  "checked_at_utc": "2026-10-14T08:07:11.992126+00:00",
+  "scope": "CPU only; no Neuron device, NKI kernel or compiled island executed",
+  "source": {
+    "change": "42-width1536-fast's source with DEPTH 16, N_EMBD 1024 and MLP_RECOMPUTE_HIDDEN False",
+    "replacements": 3,
+    "inference_identical_to_42_and_33": true,
+    "source_train_sha256": "280ede52ae8dd43cf69259a7a5f1354f2dc88e10f7078c24848a3355f6a00080",
+    "control_train_sha256": "68b55adb9e7f8bda1113bf8559457a27c2fe9d1f619faa5e16cbabe4c5bf8f98",
+    "train_sha256": "507bd411f549929ddd8b46f790615c2c75d52bce53c23d6534205914d221f04c",
+    "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+  },
+  "model": {
+    "config_identical_to_33": true,
+    "init_bitwise_equal_to_33": true,
+    "cpu_logits_and_loss_equal_to_33": true,
+    "loss": 10.398296356201172,
+    "muon_owner_chunks": 54,
+    "zero_tables": 7,
+    "parameters": 402654252,
+    "device_path_differences_from_33": [
+      "alternating batch buffer sets, copied at the step's synchronize",
+      "persistent Muon gradient buffer; in-place table reduce-scatter",
+      "mlp8_bwd_lean (bitwise equal to mlp8_bwd on device in 42's checks)",
+      "row-blocked MLP weight gradients, 8192 rows, fp32 partial sums (max rel 4.9e-7 in 42)",
+      "compact n-gram table gradients (bitwise after scatter-back in 42)"
+    ]
+  },
+  "checkpoint": {
+    "passed": true,
+    "max_abs_logit_diff": 0.0,
+    "checkpoint_bytes": 1610637644
+  }
+}

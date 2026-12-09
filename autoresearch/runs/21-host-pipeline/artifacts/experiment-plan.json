@@ -1,0 +1,106 @@
+{
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "grad_accumulation": 1,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": 55000,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "Planning extrapolation from measured01 batch16; not a full result"
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "budget_seconds": 600,
+  "run_id": "21-host-pipeline",
+  "created_at_utc": "2026-10-11T22:02:34.628247+00:00",
+  "phase": "complete",
+  "source_sha256": "b524df60bb338af34e182ac5117a75aaf74e84febae6a57584122d7f1510acd5",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "parent_source_sha256": "4b9c0ce4f2e7cbbbe10a20ee5f643e32dc2fc17c1dbd91f6948d2dbf3d910997",
+  "parent_selection": "Rendered on 20-kernel-trim; re-rendered on 19-head-fused if 20 fails.",
+  "control": {
+    "run_id": "20-kernel-trim",
+    "attempt_id": "probe-600-01",
+    "budget_seconds": 600
+  },
+  "idea": "19 profile: ~4.6 ms of device idle at every update boundary (loss item, control all-reduce, host-to-device copies, queue refill). On this runtime every host-device copy drains the queue, so the host can never run ahead.",
+  "mechanism": "After the five synchronous startup updates, the host synchronises once per window of up to 8 updates: one packed int32 transfer of the window's batches and compact maps into a device ring, one upload of per-update schedule rows (lr, momentum, Anvil rails, lr multiplier) read as device views, and one MAX all-reduce of NaN flag, charged progress and slowest update time. Boundaries are recorded at the sync for every completed update. Window size and schedules come only from agreed values; within a window, progress advances by the agreed median steady update time. The window never crosses the deadline minus the checkpoint reserve.",
+  "hypothesis": "Removing per-update host round trips cuts ~4 ms per update: at least 1.5% more updates with unchanged numerics except schedule progress estimated within windows.",
+  "numerical_changes": [
+    "LR cooldown level and Anvil momentum use agreed progress estimated within an 8-update window (lagging the per-update wall-clock reading by at most one window)"
+  ],
+  "protocol": "record_step_boundary is called once per completed update, after a device synchronize; the first five updates are synchronous as before.",
+  "primary_criterion": "At least 1.5% more optimizer updates than 20-kernel-trim probe-600-01 at 600s, BPB within 0.002 of 20, CORE not below 20 minus 0.005.",
+  "falsifier": "Hang, failure, rank divergence, fewer than 1.5% more updates, or quality outside the allowances.",
+  "local_checks": "support/check_window.py (CPU: WindowLoader yields exactly 20's batches, compact maps and epochs across mixed window sizes)",
+  "profile": "Separate unscored 40-update capture: runtime traces on ranks 0,13,31,47,63, one profiler step per synchronised window (PROFILE_BURST_GAP_MS=5), all-rank loader timing",
+  "prelaunch_revisions": [
+    {
+      "at_utc": "2026-10-11T22:25Z",
+      "attempt_abandoned": "probe-600-01 stopped before step 0 after profile-01",
+      "failure": "Within-window progress advanced by the agreed MAX recent update time, which still contained the ~127 s compiling first update: lr multiplier fell to 0.479 at update 20.",
+      "fix": "Progress advances by the agreed median of steady update times (first update excluded), a fourth control field; the MAX time is kept only for the deadline margin."
+    }
+  ],
+  "attempts": [
+    {
+      "attempt_id": "probe-600-01",
+      "stage": "probe",
+      "budget_seconds": 600,
+      "phase": "interrupted",
+      "exit_code": 143,
+      "checkpoint_produced": false,
+      "status_evidence": "artifacts/probe-600-01-status.json"
+    },
+    {
+      "attempt_id": "probe-600-02",
+      "stage": "probe",
+      "budget_seconds": 600,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "device_batch_size": 16,
+      "global_batch_tokens": 1048576,
+      "cooldown_start_seconds": 300,
+      "cooldown_end_seconds": 600,
+      "training_hang_limit_seconds": 4200,
+      "phase": "complete",
+      "launched_at_utc": "2026-10-11T22:25:04Z",
+      "launch_method": "Existing tmux control script on the server; reconstructed from transferred execution records."
+    }
+  ]
+}

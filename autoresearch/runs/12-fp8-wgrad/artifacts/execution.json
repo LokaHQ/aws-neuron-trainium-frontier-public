@@ -1,0 +1,69 @@
+{
+  "run_id": "12-fp8-wgrad",
+  "attempt_id": "probe-1800-repair-04",
+  "status": "complete",
+  "source_sha256": "e193e07085b7a651848064122063eb4a9990b4eb725d28559b3aa53dc4bd8754",
+  "completed_optimizer_updates_observed": 5780,
+  "training_start_notification_delivered": true,
+  "deadline_reassessment": {
+    "authorized_by": "Explicit user reply18:00local time/16:00UTC and continue remainingexperiments",
+    "hard_cutoff_utc": "2026-10-11T16:00:00Z",
+    "latest_launch_utc": "2026-10-11T13:30:00Z",
+    "total_reserved_minutes": 150,
+    "allocation_minutes": {
+      "startup_and_fixture": 25,
+      "training": 30,
+      "public_bpb": 10,
+      "core": 60,
+      "export": 15,
+      "ui_checks": 5,
+      "spare": 5
+    },
+    "basis": "Previous nativefixtures<=394s,scorerstypically<7mincombined,checkpointtransfersminutes. Conservative planning estimates, not guarantees. Full1800s/64rank/corpus/evaluators/numericalbounds unchanged."
+  },
+  "local_handoff": "checksum/UIverified",
+  "launched_at_utc": "2026-10-11T12:26:37.968826Z",
+  "launch_ssm_command_id": "1c837aa3-515b-4ab8-a786-9ed1fca2cbd9",
+  "tmux_session": "frontier-12-fp8-wgrad-repair-04",
+  "latest_observation": {
+    "observed_at_utc": "2026-10-11T12:58:44.728136+00:00",
+    "tmux_active": true,
+    "data-inventory.json": {
+      "training_shard_count": 6500,
+      "inventory_metadata_sha256": "298e07c2711780975bd6fab1d2f707b14c91a2a20216bc5184cb09a20b81a2ed"
+    },
+    "fp8-wgrad-device-parity.json": {
+      "status": "passed",
+      "started_at_utc": "2026-10-11T12:27:16.175541+00:00",
+      "finite_byte_roundtrip": {
+        "encodings": 240,
+        "exact": true,
+        "signed_zero_subnormals_extremes": true
+      },
+      "wall_seconds": 125.26951829300378
+    },
+    "training-started.txt": "2026-10-11T12:26:43Z",
+    "completed_boundaries": 5341,
+    "last_boundary": "5340",
+    "tail": [
+      "step 05260 | loss 2.8110 | lrm 0.112 | dt 0.31s | tok/s 3,425,234 | remaining_steps 994739 | remaining_time 176s | epoch 1",
+      "step 05270 | loss 2.6947 | lrm 0.112 | dt 0.31s | tok/s 3,401,091 | remaining_steps 994729 | remaining_time 173s | epoch 1",
+      "step 05280 | loss 2.7546 | lrm 0.112 | dt 0.31s | tok/s 3,363,726 | remaining_steps 994719 | remaining_time 169s | epoch 1",
+      "step 05290 | loss 2.9184 | lrm 0.112 | dt 0.30s | tok/s 3,444,719 | remaining_steps 994709 | remaining_time 166s | epoch 1",
+      "step 05300 | loss 2.7980 | lrm 0.112 | dt 0.31s | tok/s 3,373,239 | remaining_steps 994699 | remaining_time 163s | epoch 1",
+      "step 05310 | loss 2.8617 | lrm 0.112 | dt 0.31s | tok/s 3,387,635 | remaining_steps 994689 | remaining_time 160s | epoch 1",
+      "step 05320 | loss 2.7723 | lrm 0.112 | dt 0.31s | tok/s 3,375,572 | remaining_steps 994679 | remaining_time 157s | epoch 1",
+      "step 05330 | loss 2.7437 | lrm 0.112 | dt 0.31s | tok/s 3,364,397 | remaining_steps 994669 | remaining_time 154s | epoch 1",
+      "step 05340 | loss 2.6772 | lrm 0.112 | dt 0.31s | tok/s 3,425,717 | remaining_steps 994659 | remaining_time 151s | epoch 1"
+    ],
+    "last_sample": "step 05340 | loss 2.6772 | lrm 0.112 | dt 0.31s | tok/s 3,425,717 | remaining_steps 994659 | remaining_time 151s | epoch 1",
+    "ssm_command_id": "1919dc6b-a729-4109-90ed-326d789c95d3"
+  },
+  "estimated_training_finish_utc": "2026-10-11T13:01:00Z",
+  "results": {
+    "val_bpb": 0.8459980411058925,
+    "core": 0.16946375439469855
+  },
+  "criterion_passed": false,
+  "finished_at_utc": "2026-10-11T13:06:51.120804+00:00"
+}

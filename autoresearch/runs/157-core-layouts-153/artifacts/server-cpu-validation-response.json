@@ -1,0 +1,14 @@
+{
+  "Comment": "CPU fixtures and NKI CPU simulator only for prepared157; NO training or device launch",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-11-04T23:09:57.865Z",
+  "ExecutionElapsedTime": "PT8.482S",
+  "ExecutionEndDateTime": "2026-11-04T23:10:05.865Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "{\n  \"status\": \"PASS\",\n  \"execution\": \"disposable CPU fixtures, no training/device work\",\n  \"train_sha256\": \"73aa487ba27d9ab2c3a237ae73b4f0224b5bbf552995bac9a5311b6f186f39bc\",\n  \"inference_sha256\": \"8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3\",\n  \"parent_sha256\": \"85c8f2ef36a81111050bb3e5d273524eb4fb144437bc408519398fca118193fd\",\n  \"preserved_AST\": [\n    \"GPT\",\n    \"GPTConfig\",\n    \"HostMemory\",\n    \"PackedAnvilAdamW\",\n    \"Stream154\",\n    \"softcap_ce_bwd3_ip_k150\"\n  ],\n  \"signed_kernel\": \"AST-identical to run155\",\n  \"parser_packing\": \"native MC text/letter views, conflicts/ownership/caps, contiguous QA, official answer boundaries, numeric whitespace/content entry\",\n  \"max_full_model_gradient_error\": 2.7755575615628914e-17,\n  \"distributed_gradient_normalization\": \"PASS, unequal local LM counts\",\n  \"finalization_plan\": {\n    \"reserve\": 532.0,\n    \"stop\": 0.7044444444444444,\n    \"bounds\": [\n      0.2,\n      0.25,\n      0.5,\n      0.6590931342222222\n    ],\n    \"first_freeze_seconds\": 220.0,\n    \"last_planned_freeze_seconds\": 1186.3676415999998,\n    \"slot_seconds\": 64.42450944,\n    \"note\": \"Auxiliary learning continues while later rolling heads and the backbone remain trainable; actual freezes are logged by the parent.\"\n  },\n  \"zero_sample_ema\": \"refuses actual branch\",\n  \"inference\": \"FP32,32768logits,causal,batch-independent,state-preserving\",\n  \"unmeasured\": [\n    \"native device compilation/parity\",\n    \"global native supply\",\n    \"HBM/speed\",\n    \"both full scorer results\"\n  ]\n}\n{\n  \"status\": \"PASS\",\n  \"execution\": \"nki.simulate, LNC2 grid, CPU only\",\n  \"train_sha256\": \"73aa487ba27d9ab2c3a237ae73b4f0224b5bbf552995bac9a5311b6f186f39bc\",\n  \"cases\": [\n    {\n      \"dtype\": \"torch.float32\",\n      \"shape\": [\n        512,\n        2048\n      ],\n      \"all_ones_bitwise\": true,\n      \"signed_bitwise\": true,\n      \"max_error\": 0.0\n    },\n    {\n      \"dtype\": \"torch.bfloat16\",\n      \"shape\": [\n        512,\n        2048\n      ],\n      \"all_ones_bitwise\": true,\n      \"signed_bitwise\": true,\n      \"max_error\": 0.0\n    }\n  ],\n  \"limitations\": \"Simulator does not validate native compilation, HBM, runtime scheduling or speed.\"\n}\n",
+  "StandardErrorContent": ""
+}

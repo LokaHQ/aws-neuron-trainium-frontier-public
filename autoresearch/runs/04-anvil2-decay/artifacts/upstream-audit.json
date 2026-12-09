@@ -1,0 +1,47 @@
+{
+  "idea": 1,
+  "scope": "First isolated decay-coupling experiment; not full upstream recipe parity",
+  "sources": [
+    {
+      "pr": 349,
+      "commit": "9d5ea51af282e479e632a33d0857940688d70ddd",
+      "url": "https://github.com/KellerJordan/modded-nanogpt/pull/349",
+      "train_source_sha256": "e5d2f67c24bf5dd53bcfa88b95f7fe3e9c4066903a3fb56267d51517417800d5"
+    },
+    {
+      "pr": 360,
+      "commit": "4f5270e5753b432a10d012bef3b2c4ca2d933707",
+      "url": "https://github.com/KellerJordan/modded-nanogpt/pull/360",
+      "train_source_sha256": "c6da246b1d87a525c0130f212d40e9a32e7eba01738e97686011d0854dd6945a"
+    }
+  ],
+  "already_present": [
+    "six spectral maps with identical coefficients",
+    "fast0.85/slow0.98 rails, blend0.4385, engage514",
+    "Frobenius1.05 margin and1e-6 epsilon",
+    "lane energy beta0.9 and norm restoration",
+    "slow-rail sign-aligned matrix decay",
+    "240-update momentum warmup and50-update tail adapted to charged time"
+  ],
+  "differences": {
+    "tested": "matrix decay scheduled LR exponent1 to2, peak strength matched",
+    "retained_for_separate_tests": [
+      "literal upstream decay coefficient2.25/peakLR0.023 differ from our measured parent",
+      "Adam cautious decay and LR-squared auxiliary decay",
+      "per-matrix MLP output LR multipliers",
+      "auxiliary group betas, decay and cadence",
+      "upstream step schedule differs from our charged-time horizon"
+    ]
+  },
+  "not_transplanted": [
+    "architecture-specific banks/gates and tied/split embeddings",
+    "CUDA/Triton graph machinery",
+    "upstream averaging, precision and sampled objectives"
+  ],
+  "formula": {
+    "parent": "w -= eff_lr * (update + 0.0299*w*aligned)",
+    "candidate": "w -= eff_lr * (update + 0.0299*(lr/0.04375)*w*aligned)",
+    "effective_upstream": "wd_tensor=wd_mul*weight_decay*base_lr; decay contribution=weight*aligned*wd_tensor*effective_lr"
+  },
+  "limitations": "CPU audit and source comparison only; isolated optimizer change requires1800s learning probe. Upstream bundled timing gains are not attributed to this change."
+}

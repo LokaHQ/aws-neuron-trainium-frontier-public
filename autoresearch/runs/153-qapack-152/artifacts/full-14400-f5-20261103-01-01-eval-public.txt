@@ -1,0 +1,49 @@
+[W1103 14:49:12.880460728 OperatorEntry.cpp:208] Warning: Warning only once for all operators,  other operators may also be overridden.
+  Overriding a previously registered kernel for the same operator and the same dispatch key
+  operator: aten::gather.out(Tensor self, int dim, Tensor index, *, bool sparse_grad=False, Tensor(a!) out) -> Tensor(a!)
+    registered at /pytorch/build/aten/src/ATen/RegisterSchema.cpp:6
+  dispatch key: PrivateUse1
+  previous kernel: registered at /pytorch/build/aten/src/ATen/RegisterCPU_3.cpp:7637
+       new kernel: registered at NeuronDispatcher.cpp:0 (function operator())
+Neuron backend does not support int64. Automatically casting to int32. Consider using int32 directly for better performance until native int64 support is added.
+{
+  "checkpoint_size": {
+    "allowance_bytes": 1073741824,
+    "checkpoint_bytes": 210716915343,
+    "headroom_bytes": 732229,
+    "non_param_bytes": 1073009595,
+    "param_bytes": 209643905748,
+    "param_count": 207029799093,
+    "within_cap": true
+  },
+  "eval_over_timeout": false,
+  "eval_seconds": 318.53181316898554,
+  "eval_timeout": 1200,
+  "num_bytes": 9850713,
+  "num_tokens": 2097152,
+  "total_nats": 4754003.0,
+  "val_bpb": 0.6962517893345644
+}
+	Command being timed: "timeout --signal=TERM --kill-after=60s 25m python3 prepare.py eval-public --device neuron --train-py autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/source/train.py --checkpoint autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/final.pt --batch-size 1 --seq-len 1024 --eval-tokens 2097152 --timeout-seconds 1200"
+	User time (seconds): 3241.67
+	System time (seconds): 519.91
+	Percent of CPU this job got: 1038%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:02.05
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 205558056
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 12260
+	Minor (reclaiming a frame) page faults: 7792200
+	Voluntary context switches: 3838750
+	Involuntary context switches: 1756667
+	Swaps: 0
+	File system inputs: 132695456
+	File system outputs: 3056
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

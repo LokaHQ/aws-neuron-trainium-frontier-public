@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-15T15:39:13.332Z",
+  "ExecutionElapsedTime": "PT0.084S",
+  "ExecutionEndDateTime": "2026-10-15T15:39:13.332Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "ACTIVE []\nTMUX claude-the collaborator: 1 windows (created Sun Oct 11 14:56:21 2026) (attached)\n\nLOG /home/ubuntu/frontier-60-depth-grow-probe-600-04-driver.log \nSTATE /home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/60-depth-grow/artifacts/campaign-state.json {\n  \"observed_at_utc\": \"2026-10-15T14:40:59.101700+00:00\",\n  \"source_sha256\": \"f7a2ef963038ee5d89572992c4703b5889d872d06aa539e9093cfedc0c478301\",\n  \"run59_status\": {\n    \"phase\": \"complete\",\n    \"exit_code\": 0,\n    \"finished_at_utc\": \"2026-10-15T13:33:58.136923+00:00\"\n  },\n  \"claim_at_utc\": \"2026-10-15T13:34:01.455931+00:00\",\n  \"claim_window_seconds\": 120,\n  \"attempt\": \"probe-600-04\",\n  \"phase\": \"repair04-preflight\",\n  \"data_shards_verified\": 6500,\n  \"native_result\": \"pending revisedLRsource\",\n  \"profile_review\": \"pending\",\n  \"full_run_started\": false,\n  \"native_evidence\": \"probe-600-03-native-check.json\",\n  \"previous_attempt_status\": \"probe03 failedtrainingloss20 gate14:35:54UTC;20boundaries,19diagnosticrows, no checkpoint; incompleteprofiles\",\n  \"full_run_approval\": \"required, not received\",\n  \"tmux\": \"frontier-60-depth-grow-probe-600-04\",\n  \"memory_repair_result\": \"19- and22-block integrated forward/backward/optimizer checks passed; fresh profiling probe initializing\",\n  \"timed_probe_start_notification\": {\n    \"attempt\": \"probe-600-03\",\n    \"status\": \"start_and_failure_notified\",\n    \"observed_completed_updates\": 20,\n    \"observed_at_utc\": \"2026-10-15T14:36:21.692906+00:00\"\n  },\n  \"training_process_started_at_utc\": \"2026-10-15T14:28:43Z\",\n  \"completed_training_updates\": 0,\n  \"previous_attempt\": \"probe-600-03\"\n}\n\nSTATE /tmp/frontier-collaborator-coordination.txt ergence: loss 8.42 vs 46's 6.64 at update 20; matrix LR x1.25 triggers the early instability). Device idle; /dev/shm cleaned ===\n",
+  "StandardErrorContent": ""
+}

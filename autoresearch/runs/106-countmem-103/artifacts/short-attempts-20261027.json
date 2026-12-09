@@ -1,0 +1,113 @@
+{
+  "run_id": "106-countmem-103",
+  "recorded_at_utc": "2026-10-27T04:21:13+00:00",
+  "comparison": "logged training loss at matched updates against run 103's ctl-01 (decision control) and canon-01 (103 with canonical keys, i.e. this source without the count memory); update time = 1,048,576 tokens / logged tok/s",
+  "attempts": {
+    "ctl-01": {
+      "attempt_id": "ctl-01",
+      "storage": "/mnt/frontier-data/frontier-attempts/103-layouts-noom-97/short/ctl-01",
+      "source_sha256": "f10fa954244ac6312db740433ff8cc28aa68c50a4f67e087b1263316ff64333a",
+      "switches": [],
+      "settings": "NUM_STEPS=2000 MAX_TRAIN_SECONDS=14400",
+      "status": "rc=0 finished=2026-10-27T01:01:11Z",
+      "expected_exit": "expected short-probe finalize refusal after update 1999",
+      "update_boundaries": 2000,
+      "corpus": "Complete permitted corpus verified: 6500 training shards",
+      "median_dt_seconds_updates_ge_50": 0.76,
+      "median_update_seconds_from_tok_s": 0.76261,
+      "last_logged": [
+        1990,
+        2.7595
+      ],
+      "non_finite_losses": 0,
+      "hostmem_last_report": "hostmem: update 1898 | aggregate 91.8 ms | apply 345.3 ms | busy max 500.0 ms | gather 408.7 ms | wait 157.8 ms | rows/owner 92247"
+    },
+    "canon-01": {
+      "attempt_id": "canon-01",
+      "storage": "/mnt/frontier-data/frontier-attempts/103-layouts-noom-97/short/canon-01",
+      "source_sha256": "f10fa954244ac6312db740433ff8cc28aa68c50a4f67e087b1263316ff64333a",
+      "switches": [
+        "R97_CANON=1"
+      ],
+      "settings": "NUM_STEPS=2000 MAX_TRAIN_SECONDS=14400",
+      "status": "rc=0 finished=2026-10-27T01:33:49Z",
+      "expected_exit": "expected short-probe finalize refusal after update 1999",
+      "update_boundaries": 2000,
+      "corpus": "Complete permitted corpus verified: 6500 training shards",
+      "median_dt_seconds_updates_ge_50": 0.76,
+      "median_update_seconds_from_tok_s": 0.76179,
+      "last_logged": [
+        1990,
+        2.7551
+      ],
+      "non_finite_losses": 0,
+      "hostmem_last_report": "hostmem: update 1898 | aggregate 93.5 ms | apply 342.7 ms | busy max 510.0 ms | gather 413.2 ms | wait 150.3 ms | rows/owner 90881"
+    },
+    "count-01": {
+      "attempt_id": "count-01",
+      "storage": "/mnt/frontier-data/frontier-attempts/106-countmem-103/short/count-01",
+      "source_sha256": "4134bfc18e8c25d4162bf712108b529e1784fcc04ae4411c83ef1f648e769310",
+      "switches": [],
+      "settings": "NUM_STEPS=2000 MAX_TRAIN_SECONDS=14400",
+      "status": "rc=0 finished=2026-10-27T04:20:16Z",
+      "expected_exit": "expected short-probe finalize refusal after update 1999",
+      "update_boundaries": 2000,
+      "corpus": "Complete permitted corpus verified: 6500 training shards",
+      "median_dt_seconds_updates_ge_50": 0.77,
+      "median_update_seconds_from_tok_s": 0.77349,
+      "last_logged": [
+        1990,
+        2.7503
+      ],
+      "non_finite_losses": 0,
+      "hostmem_last_report": "hostmem: update 1898 | aggregate 136.4 ms | apply 363.8 ms | busy max 583.0 ms | gather 404.5 ms | wait 171.4 ms | rows/owner 91044 | count hits 0.029/0.001/0.006"
+    }
+  },
+  "windows_count-01": {
+    "0-500": {
+      "count_minus_ctl": -0.00215,
+      "paired_se_vs_ctl": 0.00025,
+      "count_minus_canon": -0.00016,
+      "paired_se_vs_canon": 0.00031
+    },
+    "500-1000": {
+      "count_minus_ctl": 0.00019,
+      "paired_se_vs_ctl": 0.00059,
+      "count_minus_canon": 0.00307,
+      "paired_se_vs_canon": 0.001
+    },
+    "1000-1500": {
+      "count_minus_ctl": -0.002,
+      "paired_se_vs_ctl": 0.00048,
+      "count_minus_canon": -0.00553,
+      "paired_se_vs_canon": 0.00068
+    },
+    "1500-2000": {
+      "count_minus_ctl": -0.00582,
+      "paired_se_vs_ctl": 0.00044,
+      "count_minus_canon": -0.0033,
+      "paired_se_vs_canon": 0.00036
+    }
+  },
+  "decision_count-01": {
+    "criteria": "106 plan probe_plan count-01: 2,000 finite updates; median update at most 0.80 s; non-zero count hits at all three orders; the count compaction logged before the expected EMA refusal; mean loss over updates 1,500-1,999 not above ctl-01's",
+    "median_update": 0.77349,
+    "ctl_median_update": 0.76261,
+    "d_update": 0.01087,
+    "d_loss_1500_1999": -0.00582,
+    "last_count_hits": [
+      0.029,
+      0.001,
+      0.006
+    ],
+    "compaction_line": "count compaction: {'orders': [6, 8, 12], 'slots': [85000000, 21000000, 129000000], 'min_counts': [3, 4, 2], 'scanned': [11103025, 233496, 74440248], 'kept': [11103009, 233496, 73177587], 'dropped': [16, 0, 1262661], 'pruned': [0, 2197280, 1397992], 'seconds': 15.9}",
+    "checks": {
+      "complete_2000_finite": true,
+      "median_update_le_0.80": true,
+      "count_hits_nonzero_3_orders": true,
+      "compaction_before_refusal": true,
+      "loss_1500_1999_not_above_ctl": true
+    },
+    "outcome": "positive: full-14400-01 launched 2026-10-27T04:20:54Z (the collaborator: 'launch the four-hour run yourself')"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "run_id": "85-orders-5gram",
+  "files": [
+    {
+      "path": "autoresearch/runs/85-orders-5gram/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    },
+    {
+      "path": "autoresearch/runs/85-orders-5gram/report.md",
+      "bytes": 2812,
+      "sha256": "d57994dc1d0a222e534b17e9284d096e15bf16f79e13150b19e41a78fa06b531"
+    },
+    {
+      "path": "autoresearch/runs/85-orders-5gram/train.py",
+      "bytes": 500265,
+      "sha256": "fe80bd176894e91b9b36e373bfdf8458ce06e9294f9756d1ad56a5fc633378c5"
+    },
+    {
+      "path": "autoresearch/runs/85-orders-5gram/metrics.json",
+      "bytes": 206,
+      "sha256": "9f623786da78fb3702c03e15f0e3a92a6bb63fa7fb448aaee3d6a567c11d2f93"
+    },
+    {
+      "path": "autoresearch/runs/85-orders-5gram/artifacts/experiment-plan.json",
+      "bytes": 4966,
+      "sha256": "4c9affb34382a9852e586a734a83127c7db9b954806893a3d3577e40d55f7594"
+    },
+    {
+      "path": "autoresearch/runs/85-orders-5gram/artifacts/local-checks.json",
+      "bytes": 1302,
+      "sha256": "7ea74339ef3ae3bbe5b1ba2f6879d817bf374fdecadb5ae35d0ad641c602983d"
+    },
+    {
+      "path": "autoresearch/runs/85-orders-5gram/artifacts/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "autoresearch/runs/85-orders-5gram/support/check_candidate.py",
+      "bytes": 8776,
+      "sha256": "a52bbf733add691ef0ceb8984c6eedfc7a73e66671cb943fd0ab20628421845f"
+    },
+    {
+      "path": "autoresearch/runs/85-orders-5gram/support/evaluate_core.sh",
+      "bytes": 3464,
+      "sha256": "ea7bf1bbad6140c937669af0b0a213f59b45506f59f8b7f3295f715d991e8265"
+    },
+    {
+      "path": "autoresearch/runs/85-orders-5gram/support/wait_and_launch.sh",
+      "bytes": 2664,
+      "sha256": "8a6b539ba045da25da0056654916dbbcbf8c6f8916c151d7313971f704915be2"
+    },
+    {
+      "path": "autoresearch/runs/85-orders-5gram/support/validate_workspace.py",
+      "bytes": 4334,
+      "sha256": "862e1a65cb66774fa3f3230ccb609c65471a2332b8a07f13b05c84e3dd9d1bcc"
+    },
+    {
+      "path": "autoresearch/runs/85-orders-5gram/support/run_control.sh",
+      "bytes": 7634,
+      "sha256": "9e24eeeab18a399887d6ee78934ed41356d1c1daeed23a83da92cf2c1c2c0754"
+    },
+    {
+      "path": "autoresearch/runs/85-orders-5gram/support/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "autoresearch/runs/85-orders-5gram/support/verify_corpus.py",
+      "bytes": 2618,
+      "sha256": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420"
+    }
+  ],
+  "local_only_profiling_files": [],
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "archive": {
+    "bytes": 112485,
+    "sha256": "c3ab40096b63400084ee86a251a4b6788429395b146c86019c0b892b1a902dee"
+  },
+  "parts": [
+    {
+      "name": "repository-evidence-20261101-01.tar.gz.part-000",
+      "bytes": 112485,
+      "sha256": "c3ab40096b63400084ee86a251a4b6788429395b146c86019c0b892b1a902dee"
+    }
+  ],
+  "restore": "Concatenate parts in listed order, verify the concatenated SHA256, extract gzip tar, then verify each file against _repository-manifest.json.",
+  "raw_snapshot": {
+    "path": "autoresearch/runs/85-orders-5gram/out/import-20261101-01/server-snapshot-20261101-01.tar.gz",
+    "bytes": 141115,
+    "sha256": "316c51db9b746dfb1c57f07b03c9f40e9306372d3aa9d684e388eaca2eed74e1",
+    "storage": "Local ignored output; complete source snapshot including large historical profiles."
+  }
+}

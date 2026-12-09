@@ -1,0 +1,57 @@
+{
+  "run": "123-attngate-103",
+  "declared_at_utc": "2026-10-28T16:10:00Z",
+  "authority": "the collaborator, 2026-10-28 (session chat): 'prepare all items for probes, let's test everything, sequentially' (SLM literature report, item 4: head-wise attention output gate)",
+  "mechanism": "Every attention block multiplies head h's SDPA output by 2 sigmoid(x[..., :12] . W[h]) (x the block's normed attention input, W [n_head, 12] zero-initialized so the model starts as run 103's, trained in the aux-scalar AdamW group at lr 0.0625, no weight decay), before exclusive self-attention and the output projection, on the PM training path and the sdpa scoring path. Literature: Qiu et al. 2025 (arXiv:2505.06708) gated attention, 1.7B / 400B tokens PPL 7.499 -> 7.404, MMLU +0.94, attention to the first token 46.7% -> 4.8%, <2% wall time on GPU; modded-nanogpt's attention gate reads 12 input channels.",
+  "parent": {
+    "run": "103-layouts-noom-97",
+    "train_py_sha256_prefix": "f10fa954",
+    "inference_py": "run 103's, unchanged"
+  },
+  "source": {
+    "train_py_sha256": "43eb61670101e7a9c6321b92d22477c6828de85244492d32ceb0d472c2870d5b",
+    "generator": "support/port123.py (11 anchored edits)"
+  },
+  "local_checks": "support/check_123.py passed 2026-10-28T15:58Z (artifacts/local-checks.json)",
+  "topology": "64 ranks, LNC2, device batch 16, 1,048,576-token updates, seed 42, prepare's reader, all 6,500 permitted shards verified",
+  "probes": [
+    {
+      "attempt": "probe-1800-gate12-01",
+      "env": "R123_ATTN_GATE=1"
+    }
+  ],
+  "budget": "1800 s, then both pinned scorers; a 14400 s run only on the collaborator’s explicit order",
+  "control": {
+    "attempt": "114-anneal-103 probe-1800-ctl-01",
+    "updates": 2226,
+    "val_bpb": 0.8060545375968764,
+    "core": 0.20200894873286035
+  },
+  "noise": "single-probe CORE noise about +/-0.007",
+  "numerical_bounds": "unchanged from run 103; any non-finite loss stops the probe",
+  "decision_criterion": {
+    "pass": "probe composite change (0.9799 dBPB - 1.4479 dCORE) at most -0.005 with at least 2,180 updates (gate cost at most 2%), and health s0/s1 minima positive at updates 300 and 500",
+    "next": "a pass: propose a four-hour run; a BPB gain eaten by step time: fuse the gate into the projection kernel",
+    "fail": "close"
+  },
+  "compliance": {
+    "large_tensors": "unchanged from run 103; the gate weights (19 x 12 x 12 = 2,736 parameters) start at zero and change only through gradients of the model's own loss",
+    "remaining_checkpoint_bytes": "unchanged from run 103 plus 11 KB of eligible trained parameters",
+    "fitted_values": "none",
+    "hyperparameters": "12 input channels (modded-nanogpt), zero init with 2 sigmoid (identity at start, as run 103's Engram gates), aux-scalar rate",
+    "training_text": "prepare's reader over shards 00000-06499, as run 103"
+  },
+  "cost": "about 55 minutes of device time",
+  "result": {
+    "probe-1800-gate12-01": {
+      "started_at_utc": "2026-10-28T19:38:34Z",
+      "finished_at_utc": "2026-10-28T19:45:44Z",
+      "phase": "training",
+      "exit_code": 1,
+      "updates": 2,
+      "failure": "device memory: rank 49 could not allocate 1 GiB at update 2 (OOM recovery failed after shelves cleanup and cache drain; 22.2 GB allocated at peak of 25.8 GB HBM, 5.4 GB free but the largest cached free block 0.25 GB), then a runtime assertion (db_physical_core_get_mla_and_tpb) aborted the rank and torchrun stopped the others",
+      "verdict": "no result: the gate's extra activation per block (the gated output y*g, about 50 MB per block per rank at device batch 16, saved next to the attention output) pushes run 103's memory past what the allocator recovers. Not retried tonight (the runner queue is fixed through 0140, then 119's overnight slot). A retry needs a memory-neutral form, e.g. a gate on fewer blocks or the gate folded into a kernel that saves only y and g",
+      "checkpoint": "none (no final.pt was written)"
+    }
+  }
+}

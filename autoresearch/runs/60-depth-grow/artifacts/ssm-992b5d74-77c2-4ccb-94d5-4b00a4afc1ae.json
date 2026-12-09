@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-15T16:21:59.535Z",
+  "ExecutionElapsedTime": "PT0.092S",
+  "ExecutionEndDateTime": "2026-10-15T16:21:59.535Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "56928640320\t/mnt/frontier-data/frontier-tmp/60-depth-grow/probe-600-06\n\nFreeBytes 86456074240\nING: my 59 handoff retry filled /mnt/frontier-data to 100% around 15:05-15:12Z (frontier-tmp/60-depth-grow is 179G). I deleted my transfer copies at 15:12Z; 224G free now. Your 60 probe-600-04 exit at 15:01Z shows device-memory OOM (TDRV tensor_allocate) before that, but please check any of your writes after ~15:00Z. I will not retry the 59 handoff until disk is sufficient ===\n",
+  "StandardErrorContent": ""
+}

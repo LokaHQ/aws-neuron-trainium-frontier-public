@@ -1,0 +1,46 @@
+{
+ "run_id": "99-ctxqa-98",
+ "created_at_utc": "2026-10-25T00:00:00Z",
+ "phase": "phase2",
+ "authorization": "the user, 2026-10-25: 20-minute window with Codex to add mechanisms for CORE (memory feed, useful tokens, in-context layout), 'after that we are executing 4h run', based on the best run 98 configuration; the 4 h launch itself waits for his go in this conversation (ask-before-4h-launch).",
+ "idea": "Run 98 unchanged (weighted re-laid text, tagged OM, int8 host tables with one-byte moments, fp8 checkpoint tables, native host update, speed switches) plus R98_CTXQA: half of the native-Q&A quota (0.375% of tokens) becomes passage-preserving blocks: a document's own 200-1000 characters before its first Q:/A: pair and up to 6 consecutive native pairs as one verbatim slice (<= 2000 characters), answers weight 8, passage/questions/labels weight 0, answers supervised only when the block starts in the same row; taper as run 98.",
+ "hypothesis": "Codex consultation 2026-10-25 (consultation-core-lane-codex-20261025.md in run 98), item 1: run 98's qa examples drop the passage preceding a question, but squad/coqa/boolq prompts are passage -> question -> answer; run 97 lost 0.048 on squad. Verbatim passage + answers should lift squad/coqa/boolq at ~no BPB cost. Planning estimate (Codex): CORE +0.004-0.012, BPB -0.001..+0.002; not measured.",
+ "parent_provenance": {
+  "selected_parent": "98-relaid2-97 working-tree source (prepared, never run to completion; probe bpb98-01 BPB 0.898378 / CORE 0.139814 at 800 updates vs control bpb97-04 0.900340 / 0.134649)",
+  "parent_source_sha256": "4117d99d56e025f1ff8eee75c88daede6fe42b75e81f0f0636249b7b1a19225d"
+ },
+ "source_sha256": "921e40719bdc5945248a29053df2de0c618f3f36e0d172eeca84a390a6caa5f6",
+ "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+ "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+ "seed": 42,
+ "world_size": 64,
+ "lnc": 2,
+ "sequence_length": 1024,
+ "device_batch_size": 16,
+ "grad_accumulation": 1,
+ "global_batch_tokens": 1048576,
+ "training_shards": "00000-06499 (all 6,500)",
+ "evaluation_only_shards": "06500-06542",
+ "latest_launch_utc": "2026-11-03T18:00:00Z",
+ "instance_end": "2026-11-04T11:00:00Z (termination begins)",
+ "probe_plan": {
+  "inherited": "bpb98-01 and its control from run 98's plan; no run 99 probe before the 4 h run (the user’s 20-minute window order). Data yield measured on local shards 00000-00004: 4,824 blocks (8,519 answers, 5.86M characters = 0.47% of corpus characters), so the 0.375% quota is fillable.",
+  "status": "none run"
+ },
+ "compliance": {
+  "trained_parameters": "as run 96: backbone, 8 hashed heads (34.36B), OM rows (1,006,632,960 x 64 bf16 = 64.4B parameters) and 4 OM gains; zero/constant/random init, changed only by backpropagated next-token loss; OM row claims decided by tags and a training-only count scratch, never reset or count-initialized",
+  "stored_data": "OM tags 1,006,632,960 uint8 bytes + ~27 KB (+131 KB if CANON were on) < 1,073,741,824",
+  "training_text": "run 62/75 selection on shards 00000-06499; re-laid examples contain only permitted text (masked, truncated, reordered, repeated, whitespace-separated) and our fixed labels Sequence:/Closing:/Prompt:/Response:/Phrase:/Twice:/Three times:/Four times:/Next:; native Q&A pairs are the documents' own question and answer lines; no generated or computed text, no CORE content or CORE label words. Loss weights only scale the model's own next-token loss (masking is permitted). Label wording to be confirmed with AWS before any submission. Run 99 adds ctx_blocks: each block is one contiguous slice of a single permitted document (verified by support/check_ctxqa99.py) plus a blank-line separator; no label of ours is added; passage/questions/labels are masked (weight 0), existing answers weigh 8.",
+  "constants": "codebook and hash multipliers from fixed seeds; no fitted values from outside the run"
+ },
+ "full_run": {
+  "attempt_id": "full-14400-01",
+  "budget_seconds": 14400,
+  "launch": "support/run_control.sh 14400 01, only on the user’s explicit go",
+  "recipe": "run 98 weighted re-laid text (WEIGHTED), output memory (4 tagged heads), int8 host tables with one-byte Adam moments (TABLE_INT8 + TABLE_MOM8, P3: bpb98-04 0.854466 at 1600 updates), fp8 checkpoint tables (TABLE_SAVE_FP8, lossless in diag-quant-02), native C++ host update; speed: early snapshot, int8 H2D, GIL 0.5 ms, CE_ROW_SCALE, pre-wait addressing (prof98-06 792.1 ms/update vs 811.7). Rejected: P4/P5 tiers, P6 OM values, ASYNC_PUSH, WGRAD8, NKI dequant.",
+  "reserve_seconds": "15 + 330 (probes: 188-200 s from the last update to the written checkpoint)",
+  "criterion": "vs run 92 (0.715222 / 0.299847), run 97 (0.716414 / 0.300605); targets CORE >= 0.32, BPB <= 0.69; per-task: squad, coqa, boolq vs run 97 (0.433/0.325/-0.004)",
+  "risks": "fp8 checkpoint tables and native host update new at full length; CE_ROW_SCALE and the native kernel are not bitwise to the probed P3 source (small numeric differences); 1 GiB allocation retries recur through a four-hour run (no off-thread device access in this source); ctxqa blocks are new at full length and untested on device (CPU checks only; the change is loader-side, no kernel or model change); about 40% of answer tokens lose their weight when a block straddles a row boundary; no 800-update probe for the combination"
+ },
+ "attempts": []
+}

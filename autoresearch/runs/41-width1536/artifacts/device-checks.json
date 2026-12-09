@@ -1,0 +1,171 @@
+{
+  "scope": "Single LNC2 core (NEURON_RT_VISIBLE_CORES=0) on the trn2.48xlarge; one training forward+backward per model with NKI glue, FP8 QKV/MLP and compiled islands, against each model's own CPU fp32 eager forward+backward on the same tokens (batch 4 x 1024, seed-42 init with output projections and n-gram tables given small random weights). No optimizer step, training, checkpoint or scorer.",
+  "attempts": {
+    "devcheck-01": {
+      "train_sha256": "ca59e939dce0476c2987f6b0157c31f700d9f9ce162cc6be4aa399c890b57429",
+      "batch": 2,
+      "outcome": "harness and kernel failures: (1) batch 2 gives each LNC2 program 1,024 rows, below head_ce_fwd's 2,048-row block, so control 33's fused-head loss came back 0.0 (harness bug; training uses 8,192 rows per program); (2) 41's unmodified kernels failed to compile proj_pm_bwd (NCC_ILMM003, PSUM over-subscription), as the static audit predicted",
+      "receipt": null
+    },
+    "devcheck-02": {
+      "train_sha256": "4ff2063d106ee94c3e917116057cb6b9264fdc4699cc95407415ea9f91c1af81",
+      "batch": 4,
+      "receipt": "out/devcheck/devcheck-02/receipt.json",
+      "receipt_sha256": "fcb386b4d74a13acce514deb77667d6cb62ca763447a14e17ff3984998e39d5e",
+      "outcome": "FAIL on the scalar family only (bound 2 x control + 0.01)",
+      "control33": {
+        "loss_cpu_fp32": 10.396890640258789,
+        "loss_device": 10.396881103515625,
+        "loss_abs_diff": 9.5367431640625e-06,
+        "grad_rel_l2_worst_by_family": {
+          "scalars": 0.1242904392857054,
+          "wte": 0.07931219464073805,
+          "attn.c_qkv": 0.11625716458046813,
+          "attn.c_proj": 0.10607942492975989,
+          "mlp.c_fc": 0.10693270605929206,
+          "mlp.c_proj": 0.08883492064987732,
+          "lm_head": 0.04958119758801822,
+          "value_embeds": 0.116437937067297,
+          "ngram_embeds": 0.11224842119243736
+        },
+        "params_missing_device_grad": [],
+        "cpu_seconds": 3.685270071029663,
+        "device_first_call_seconds": 47.35577464103699
+      },
+      "candidate41": {
+        "loss_cpu_fp32": 10.397994995117188,
+        "loss_device": 10.398027420043945,
+        "loss_abs_diff": 3.24249267578125e-05,
+        "grad_rel_l2_worst_by_family": {
+          "scalars": 0.33088951852138365,
+          "wte": 0.09785679671148047,
+          "attn.c_qkv": 0.13008262947370355,
+          "attn.c_proj": 0.12291484801180355,
+          "mlp.c_fc": 0.1180530928716455,
+          "mlp.c_proj": 0.09769524545810558,
+          "lm_head": 0.05981253968671396,
+          "value_embeds": 0.12880373451061128,
+          "ngram_embeds": 0.12684682616140672
+        },
+        "params_missing_device_grad": [],
+        "cpu_seconds": 7.860169410705566,
+        "device_first_call_seconds": 68.68877959251404
+      },
+      "graphs41": {
+        "fp8_prep_all": {
+          "outputs": 120,
+          "max_rel": 0.0035191716196994348,
+          "bitwise_equal": false
+        },
+        "pack_chunks": {
+          "outputs": 1,
+          "max_rel": 0.0,
+          "bitwise_equal": true,
+          "chunks": 34,
+          "chunk": 14155776,
+          "tail_pad": 9437184,
+          "tensors": 80
+        }
+      },
+      "bounds": {
+        "scalars": 0.2585808785714108,
+        "wte": 0.1686243892814761,
+        "attn.c_qkv": 0.24251432916093627,
+        "attn.c_proj": 0.22215884985951978,
+        "mlp.c_fc": 0.22386541211858413,
+        "mlp.c_proj": 0.18766984129975464,
+        "lm_head": 0.10916239517603643,
+        "value_embeds": 0.24287587413459402,
+        "ngram_embeds": 0.23449684238487473
+      }
+    },
+    "devcheck-03": {
+      "outcome": "no receipt: the added CPU bf16-floor reference failed on a dtype mix (fp32 parameters with bf16 compute in the eager path) after the device part; harness bug, rerun as devcheck-04"
+    },
+    "devcheck-04": {
+      "train_sha256": "4ff2063d106ee94c3e917116057cb6b9264fdc4699cc95407415ea9f91c1af81",
+      "batch": 4,
+      "receipt": "out/devcheck/devcheck-04/receipt.json",
+      "receipt_sha256": "17813ada05cf8227d375fbd5f16631b42c0e1ae2ca8f9cf23bb0feb87a516321",
+      "outcome": "FAIL on the scalar family only; identical device numbers to devcheck-02",
+      "scalar_params": {
+        "control33": {
+          "device_rel_l2": {
+            "block_scales": 0.1242904392857054,
+            "transformer.h.0.attn.ve_lambdas": 0.033549156670095635,
+            "transformer.h.1.attn.ve_lambdas": 0.03788607233375401,
+            "transformer.h.2.attn.ve_lambdas": 0.1021736274161307,
+            "transformer.h.13.attn.ve_lambdas": 0.018412472099600726,
+            "transformer.h.14.attn.ve_lambdas": 0.03741259695310678,
+            "transformer.h.15.attn.ve_lambdas": 0.09507523220076398,
+            "smear.gate": 0.07664443498738874
+          },
+          "cpu_bf16_rel_l2": {
+            "block_scales": 0.04940597577115537,
+            "transformer.h.0.attn.ve_lambdas": 0.01626465735108957,
+            "transformer.h.1.attn.ve_lambdas": 0.03679205704945888,
+            "transformer.h.2.attn.ve_lambdas": 0.019289640559680226,
+            "transformer.h.13.attn.ve_lambdas": 0.022693568368721863,
+            "transformer.h.14.attn.ve_lambdas": 0.013330488452971032,
+            "transformer.h.15.attn.ve_lambdas": 0.01458974020395067,
+            "smear.gate": 0.013245353188733535
+          }
+        },
+        "candidate41": {
+          "device_rel_l2": {
+            "block_scales": 0.0719243112313253,
+            "transformer.h.0.attn.ve_lambdas": 0.33088951852138365,
+            "transformer.h.1.attn.ve_lambdas": 0.32078752317872544,
+            "transformer.h.2.attn.ve_lambdas": 0.15659091258330876,
+            "transformer.h.17.attn.ve_lambdas": 0.1604541043487223,
+            "transformer.h.18.attn.ve_lambdas": 0.04924059935388905,
+            "transformer.h.19.attn.ve_lambdas": 0.06719318961918574,
+            "smear.gate": 0.0941803885115095
+          },
+          "cpu_bf16_rel_l2": {
+            "block_scales": 0.03373689952047095,
+            "transformer.h.0.attn.ve_lambdas": 0.035944279589997415,
+            "transformer.h.1.attn.ve_lambdas": 0.017617007427293947,
+            "transformer.h.2.attn.ve_lambdas": 0.017918585514228997,
+            "transformer.h.17.attn.ve_lambdas": 0.02400896363343304,
+            "transformer.h.18.attn.ve_lambdas": 0.017503075617701064,
+            "transformer.h.19.attn.ve_lambdas": 0.021659693074280395,
+            "smear.gate": 0.015180768131952108
+          }
+        }
+      }
+    }
+  },
+  "summary": {
+    "loss_abs_diff": {
+      "control33": 9.5367431640625e-06,
+      "candidate41": 3.24249267578125e-05
+    },
+    "dense_families": "Every matrix, table, embedding and head gradient family at 41 is within 1.0-1.2x of control 33's calibrated device error (0.06-0.13 relative L2), inside its bound.",
+    "compiled_graphs": "_fp8_prep_all max rel 0.0035; _pack_chunks bitwise equal at 34 chunks with the padded last chunk.",
+    "scalar_failure": "Only ve_lambdas exceed the bound: layers 0 and 1 at 0.33 and 0.32, layer 2 at 0.16 and layer 17 at 0.16 (control 0.02-0.10; CPU bf16 floor 0.02-0.04). block_scales (0.07) and smear.gate (0.09) are within control's range."
+  },
+  "cancellation_analysis": {
+    "method": "Added after devcheck-04 failed; the failed bound is kept and not loosened. dlam0 = <dW_v, W_v> and dlam1 = <dy_v, ve> are 2.4M-term (41) / 1.0M-term (33) inner products. CPU fp32 cosines between dW_v and W_v on the same inputs come from support/lambda_cancellation.py.",
+    "cos_dWv_Wv": {
+      "control33": {
+        "0": -0.00086,
+        "1": -0.00051,
+        "2": -0.00056,
+        "13": 0.00193,
+        "14": 0.00065,
+        "15": -0.00092
+      },
+      "candidate41": {
+        "0": 0.00051,
+        "1": 0.0001,
+        "2": 0.00041,
+        "17": 0.00029,
+        "18": -0.00052,
+        "19": 0.00031
+      }
+    },
+    "reading": "With ~0.12 relative FP8/bf16 error in dW_v, the expected inner-product error relative to ||dW_v|| ||W_v|| is about 0.12/sqrt(n): 8.5e-5 at 41 and 1.1e-4 at 33. Observed, in those units (relative error x |cos|): 41 layer 0 about 1.7e-4, layer 1 3.2e-5, layer 2 6.4e-5, layer 17 4.6e-5; 33 layers 0-2 3e-5 to 6e-5. Both are within the random spread of the estimate. 41's larger relative errors follow from smaller cosines (layer 1: 1e-4), not from a larger absolute error. Interpretation: a measurement artifact of near-total cancellation, not a kernel defect; this is a judgement, recorded with the failed check.",
+    "decision": "Proceed to the 64-rank compile smoke and the 1800 s probe; the probe's falsifiers (update-20 loss, BPB/CORE bounds) still guard training."
+  }
+}

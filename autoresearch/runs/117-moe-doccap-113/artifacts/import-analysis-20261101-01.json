@@ -1,0 +1,109 @@
+{
+  "run_id": "117-moe-doccap-113",
+  "imported_at_utc": "2026-11-01T02:03:51.724035+00:00",
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-27T22:39:29.924870+00:00"
+      },
+      "source_sha256": "162177637ac615aaf8c9692d28f409f43b52fcc0219bd4933fdb910c2b3cd31d",
+      "step_boundaries": 2103,
+      "training_started_at_utc": "2026-10-27T21:40:22Z",
+      "training_finished_at_utc": "2026-10-27T22:16:09Z",
+      "results": {
+        "val_bpb": 0.8276929574966565,
+        "core": 0.19068916713135237
+      },
+      "validation": {
+        "both_pinned_scorers_verified": true,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {
+        "hostmem": "8 x 67108864x64 host tables (34359.7M parameters), 2103 updates",
+        "late_ema": "samples=7 start_fraction=0.9 half_life_fraction=0.05 period=10 blend=0.65",
+        "checkpoint_path": "autoresearch/runs/117-moe-doccap-113/out/probe/probe-1800-01/final.pt",
+        "training_seconds": "1665.4",
+        "budget_seconds": "14400",
+        "target_steps": "1000000",
+        "max_train_seconds": "1800",
+        "startup_allowance_est": "393.4",
+        "charged_seconds_est": "1749.6",
+        "over_budget": "False",
+        "total_seconds": "2035.4",
+        "num_steps": "2103",
+        "world_size": "64",
+        "lnc": "2",
+        "seq_len": "1024",
+        "xsa_last_n": "3",
+        "bigram_vocab_dim": "3072x128",
+        "ngram_tables": "2 hashed bigram tables on layers 0-2",
+        "compiled": "False"
+      },
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/117-moe-doccap-113/out/probe/probe-1800-01/preflight.log",
+          "local_path": "autoresearch/runs/117-moe-doccap-113/out/probe/probe-1800-01/preflight.log",
+          "bytes": 3986,
+          "sha256": "7156b962d49cd50386505fb5c2e9df5f294c0735819581993d89b80891454cc4"
+        },
+        {
+          "path": "autoresearch/runs/117-moe-doccap-113/out/probe/probe-1800-01/core-provenance.json",
+          "local_path": "autoresearch/runs/117-moe-doccap-113/out/probe/probe-1800-01/core-provenance.json",
+          "bytes": 1520,
+          "sha256": "37dae593f8bbbeeca2e6c55a7314238c4a0ba6b823c21e94b69944b33b60e55a"
+        },
+        {
+          "path": "autoresearch/runs/117-moe-doccap-113/out/probe/probe-1800-01/train.log",
+          "local_path": "autoresearch/runs/117-moe-doccap-113/out/probe/probe-1800-01/train.log",
+          "bytes": 118256,
+          "sha256": "51b721a3090f2667be327c1503e9b79d8dd4cd60f0697887313b849cae5ef90f"
+        },
+        {
+          "path": "autoresearch/runs/117-moe-doccap-113/out/probe/probe-1800-01/core.json",
+          "local_path": "autoresearch/runs/117-moe-doccap-113/out/probe/probe-1800-01/core.json",
+          "bytes": 2017,
+          "sha256": "4e1a68da71bdae8b5db3a23b548995d9b3474f8832767e917a2b5a70c13b91ed"
+        },
+        {
+          "path": "autoresearch/runs/117-moe-doccap-113/out/probe/probe-1800-01/status.json",
+          "local_path": "autoresearch/runs/117-moe-doccap-113/out/probe/probe-1800-01/status.json",
+          "bytes": 101,
+          "sha256": "f06d25c059406007afbcd2306ffe5c59ff3a9bf335861642d97606eabe17de53"
+        },
+        {
+          "path": "autoresearch/runs/117-moe-doccap-113/out/probe/probe-1800-01/executed-control.sh",
+          "local_path": "autoresearch/runs/117-moe-doccap-113/out/probe/probe-1800-01/executed-control.sh",
+          "bytes": 7474,
+          "sha256": "07afcd14e856f1887987d48e747faeb61fcfbe5f0061ecefa8d5cc8ba93d3e72"
+        },
+        {
+          "path": "autoresearch/runs/117-moe-doccap-113/out/probe/probe-1800-01/core-status.json",
+          "local_path": "autoresearch/runs/117-moe-doccap-113/out/probe/probe-1800-01/core-status.json",
+          "bytes": 101,
+          "sha256": "2eaf202ec35cbea112111383ec21903177396346c793dcea73024ab4a16e2b4b"
+        },
+        {
+          "path": "autoresearch/runs/117-moe-doccap-113/out/probe/probe-1800-01/eval-public.log",
+          "local_path": "autoresearch/runs/117-moe-doccap-113/out/probe/probe-1800-01/eval-public.log",
+          "bytes": 2270,
+          "sha256": "5172355111c903dd03935879a8f390777ad31f3d871df82f8dd41bb4da6656fc"
+        },
+        {
+          "path": "autoresearch/runs/117-moe-doccap-113/out/probe/probe-1800-01/steps.log",
+          "local_path": "autoresearch/runs/117-moe-doccap-113/out/probe/probe-1800-01/steps.log",
+          "bytes": 9405,
+          "sha256": "2185b8f5f92aef443ca740b0eb812e140d74feac4b2ec8da2868404f2e34a7ca"
+        }
+      ]
+    }
+  ],
+  "canonical_source_sha256": "162177637ac615aaf8c9692d28f409f43b52fcc0219bd4933fdb910c2b3cd31d",
+  "selection_rule": "Latest finished complete paired pinned-scorer attempt per budget; incomplete and seed43 attempts are retained without selection.",
+  "execution": "No training or evaluation was launched during this handoff."
+}

@@ -1,0 +1,183 @@
+{
+  "attempt_id": "probe-600-01",
+  "status": "core_completed",
+  "bundle_pin": "autoresearch/core-bundle.json",
+  "tasks": [
+    {
+      "label": "hellaswag_zeroshot",
+      "examples": 10042,
+      "dataset_uri": "language_understanding/hellaswag.jsonl",
+      "sha256": "52a31d32b14dff7713a705be664cbeff77eb66edcf7f8b0a5e9408633929b448"
+    },
+    {
+      "label": "jeopardy",
+      "examples": 2117,
+      "dataset_uri": "world_knowledge/jeopardy_all.jsonl",
+      "sha256": "187e7f270a440c63d6cf11a57459fdc7e0bce889338225e42cc88e24ee13d52e"
+    },
+    {
+      "label": "bigbench_qa_wikidata",
+      "examples": 20321,
+      "dataset_uri": "world_knowledge/bigbench_qa_wikidata.jsonl",
+      "sha256": "bb0d22727cb25beffb022c8e8c0c3e1159c8b3c7bd7284603c0d6491f8616265"
+    },
+    {
+      "label": "arc_easy",
+      "examples": 2376,
+      "dataset_uri": "world_knowledge/arc_easy.jsonl",
+      "sha256": "d2d12e59543acf9a5ef6079634a72b30215e36c2fd4236fff3bc855d287b87f5"
+    },
+    {
+      "label": "arc_challenge",
+      "examples": 1172,
+      "dataset_uri": "world_knowledge/arc_challenge.jsonl",
+      "sha256": "1ae3aeedf1951d881cbd5c2e3a31e78a1993d251479afbe4cb413b6707244636"
+    },
+    {
+      "label": "copa",
+      "examples": 100,
+      "dataset_uri": "commonsense_reasoning/copa.jsonl",
+      "sha256": "595dca44dec54c849490bd403a3e24a29e3b944065783222ebb0eb1a55298846"
+    },
+    {
+      "label": "commonsense_qa",
+      "examples": 1221,
+      "dataset_uri": "commonsense_reasoning/commonsense_qa.jsonl",
+      "sha256": "2771f63f8127c0725b1f6b0ef2cd2ef6469168ae5875fc8d276b25b4f32c8c1a"
+    },
+    {
+      "label": "piqa",
+      "examples": 1838,
+      "dataset_uri": "commonsense_reasoning/piqa.jsonl",
+      "sha256": "d2870e73aec5154df3faf259b7700876e11608eebdf69e9d6667435673dbe4e0"
+    },
+    {
+      "label": "openbook_qa",
+      "examples": 500,
+      "dataset_uri": "commonsense_reasoning/openbook_qa.jsonl",
+      "sha256": "adb2e5c7f8db810ddad4d6b2bf53dcc86dcc545499f7aafcaf42a8e179476c09"
+    },
+    {
+      "label": "lambada_openai",
+      "examples": 5153,
+      "dataset_uri": "language_understanding/lambada_openai.jsonl",
+      "sha256": "411bfbe5b9054346b6a19299c0242670adbefb9162efd958593cbc0290b8c9dc"
+    },
+    {
+      "label": "hellaswag",
+      "examples": 10042,
+      "dataset_uri": "language_understanding/hellaswag.jsonl",
+      "sha256": "52a31d32b14dff7713a705be664cbeff77eb66edcf7f8b0a5e9408633929b448"
+    },
+    {
+      "label": "winograd",
+      "examples": 273,
+      "dataset_uri": "language_understanding/winograd_wsc.jsonl",
+      "sha256": "746336c27cd2e39a554cb1b8b4869d0f1ae2577ac5bfe799842d26bca5a5bf5e"
+    },
+    {
+      "label": "winogrande",
+      "examples": 1267,
+      "dataset_uri": "language_understanding/winogrande.jsonl",
+      "sha256": "ea1592526f3bfdd0948ed3acb1b4dfa3f83d23698917118688ee1df7f8d4b8d7"
+    },
+    {
+      "label": "bigbench_dyck_languages",
+      "examples": 1000,
+      "dataset_uri": "symbolic_problem_solving/bigbench_dyck_languages.jsonl",
+      "sha256": "106ba9ac7507c7ab385c5e59c49cd57aa83025abf080d9b2a2661c0d6c6dbcc5"
+    },
+    {
+      "label": "agi_eval_lsat_ar",
+      "examples": 230,
+      "dataset_uri": "symbolic_problem_solving/agi_eval_lsat_ar.jsonl",
+      "sha256": "9ffd73480b51746c11627e56239f8b87035eb255cb92c3a58fd64e2e4b65fb56"
+    },
+    {
+      "label": "bigbench_cs_algorithms",
+      "examples": 1320,
+      "dataset_uri": "symbolic_problem_solving/bigbench_cs_algorithms.jsonl",
+      "sha256": "8485683a8c7e7e6c9fc6ca3cc81140fd85edb27f34406a6736d1539cf7ebcb3a"
+    },
+    {
+      "label": "bigbench_operators",
+      "examples": 210,
+      "dataset_uri": "symbolic_problem_solving/bigbench_operators.jsonl",
+      "sha256": "41e2964ad619c49edd97c22b2c50f922a0241255d906a754bf81a20f4f66b85f"
+    },
+    {
+      "label": "bigbench_repeat_copy_logic",
+      "examples": 32,
+      "dataset_uri": "symbolic_problem_solving/bigbench_repeat_copy_logic.jsonl",
+      "sha256": "8febd2c0080a15680cd17f92bfa30d87abcfac021e646e55d0b8ad69f0cfa767"
+    },
+    {
+      "label": "squad",
+      "examples": 10570,
+      "dataset_uri": "reading_comprehension/squad.jsonl",
+      "sha256": "41fe6c43e725c0dc9161465066932c46edc390bf4019c361c500bbc4b766a350"
+    },
+    {
+      "label": "coqa",
+      "examples": 7983,
+      "dataset_uri": "reading_comprehension/coqa.jsonl",
+      "sha256": "0c2b8029776a138f755d065b9506eb8e91bbd38c44dce321a75f9987bb7875aa"
+    },
+    {
+      "label": "boolq",
+      "examples": 3270,
+      "dataset_uri": "reading_comprehension/boolq.jsonl",
+      "sha256": "454ff101e614370bb1807fe7ebbda6fdb57e794b9662cc1ccae211bf1ff626c8"
+    },
+    {
+      "label": "bigbench_language_identification",
+      "examples": 10000,
+      "dataset_uri": "language_understanding/bigbench_language_identification.jsonl",
+      "sha256": "80c98d8e7ab8213513d1643886229c05c40a6837353b07c19ac7bd860668954e"
+    }
+  ],
+  "task_count": 22,
+  "total_task_examples": 91037,
+  "warm_compile_batch_sizes": [
+    1,
+    2,
+    4
+  ],
+  "layout_checked_with": "unmodified core_eval.score.load_tasks / compile_batch_sizes",
+  "organizer_digest_independently_verified": false,
+  "clarification": "Organizer-channel statement supplied by user identifies standard nanochat bundle; SHA256 computed and pinned from upstream HTTPS archive.",
+  "previous_readiness": {
+    "attempt_id": "probe-600-01",
+    "checked_at_utc": "2026-10-10T12:15:29.250800+00:00",
+    "status": "blocked_missing_official_bundle",
+    "required_for_every_checkpoint": true,
+    "local_and_server_environment": {
+      "NEURON_COMPETITION_R2_CORE_BUNDLE_URL": false,
+      "NEURON_COMPETITION_R2_CORE_BUNDLE_SHA256": false
+    },
+    "server_cached_core_bundle_found": false,
+    "upstream_commit": "8005d3f3498f167602f672cc30f69197a5aef185",
+    "upstream_bundle_url_and_sha_published_in_starter": false,
+    "official_sources": [
+      {
+        "path": "out/probe/probe-600-01/core-readiness/official-README.md",
+        "sha256": "bcd42473c49f1936d6f73b2fafe43ce088dba52e7b16074f59d7ce23d202d16b",
+        "upstream": "https://github.com/aws-neuron/trainium-frontier/blob/8005d3f3498f167602f672cc30f69197a5aef185/round2/README.md"
+      },
+      {
+        "path": "out/probe/probe-600-01/core-readiness/official-bundle.py",
+        "sha256": "5e1a59c9d1afe34a44a6f3a38d023181984342020d3b2ecfecef3876fdc961a1",
+        "upstream": "https://github.com/aws-neuron/trainium-frontier/blob/8005d3f3498f167602f672cc30f69197a5aef185/round2/core_eval/bundle.py"
+      }
+    ],
+    "trusted_scorer": "core_eval.score",
+    "prepared_command": "bash autoresearch/runs/baseline/support/evaluate_core.sh autoresearch/runs/baseline/out/probe/probe-600-01",
+    "checkpoint_retained": true,
+    "training_rerun_required": false,
+    "core_metric": null,
+    "open_dependency": "Organizer CORE bundle URL and SHA256 requested from user; no replacement bundle used.",
+    "upstream_drift_note": "Current upstream README reserves shards 06500\u201306542 and adds a checkpoint-size rule. This attempt trained only on 00000\u201300007 and is unaffected by the split change. Review and import fixed-package updates before subsequent controls/submission; fixed local files were preserved."
+  },
+  "dependency_resolved": true,
+  "core_metric": 0.1246398092226559
+}

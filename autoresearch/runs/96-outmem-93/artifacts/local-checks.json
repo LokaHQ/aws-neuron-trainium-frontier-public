@@ -1,0 +1,15 @@
+{
+ "status": "passed",
+ "source_sha256": "3a8e21439c696228fe6227d3bfe85d12d4a65dee184d473f56f2d1230a076491",
+ "checked_at_utc": "2026-10-24T02:55:00Z",
+ "checks": {
+  "check_96.py (CPU)": "PASS: defaults (OM 6/12 at 4 + 4 slots), no OM == run 95 at count_orders=() exactly, zero OM rows == no OM, (g m) C^T logit shift, first-write sign 1.0000, fused-head reference math == autograd, HostMemory claim/abstain/train/export -> hostmem_lookup parity",
+  "check_bestfit96.py (CPU)": "PASS (packer correct; off by default after bpb96-01)",
+  "check_docmask96.py (CPU)": "PASS: off == parent exactly, one document == plain causal, isolation, eager masked sdpa == float64 reference, loader ids, kernel reference math",
+  "sim_attn96.py (server CPU, NKI simulator)": "PASS at the training shape (artifacts/docmask-sim-20261024.json)",
+  "check_head96.py (device)": "PASS head96-01",
+  "check_attn96.py (device)": "PASS attn96-01",
+  "prepare.py check": "check passed",
+  "ruff": "All checks passed"
+ }
+}

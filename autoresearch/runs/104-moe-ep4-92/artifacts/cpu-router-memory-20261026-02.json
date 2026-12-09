@@ -1,0 +1,139 @@
+{
+  "passed": true,
+  "observed_at_utc": "2026-10-26T15:59:37.317550+00:00",
+  "torch": "2.14.0+cpu",
+  "parent_source_sha256": "45767c123c25a628b25654e0f9b551f91b472060b507fae891c88609f44e7c7f",
+  "source_sha256": "0fbb0d256bb0ecd25d0c447b2608bc8db8a418866966bb879e988d9689ed22a3",
+  "checker_sha256": "30a5f2a926eb708e1f316a42ea922e9581d6cfce25bed824d085beaf643ff603",
+  "scope": "CPU arithmetic and saved-tensor storage only; native HBM peak and throughput unmeasured",
+  "source_AST_provenance": {
+    "only_added_class": "_MoeRouterLinear",
+    "only_changed_method": "MLP.route",
+    "all_other_code_constants_model_loss_kernels_optimizer_text_pipeline_unchanged": true
+  },
+  "linear_cases": [
+    {
+      "rows": 3,
+      "width": 8,
+      "input_dtype": "torch.float32",
+      "all_bitwise_equal": true,
+      "max_absolute_errors": {
+        "output": 0.0,
+        "dx": 0.0,
+        "dw": 0.0
+      },
+      "weight_gradient_dtype": "torch.float32",
+      "saved_input_bytes": {
+        "old": 96,
+        "new": 96
+      },
+      "saved_input_bytes_reduction": 0,
+      "new_reuses_original_input_storage": true
+    },
+    {
+      "rows": 3,
+      "width": 8,
+      "input_dtype": "torch.bfloat16",
+      "all_bitwise_equal": true,
+      "max_absolute_errors": {
+        "output": 0.0,
+        "dx": 0.0,
+        "dw": 0.0
+      },
+      "weight_gradient_dtype": "torch.float32",
+      "saved_input_bytes": {
+        "old": 96,
+        "new": 48
+      },
+      "saved_input_bytes_reduction": 48,
+      "new_reuses_original_input_storage": true
+    },
+    {
+      "rows": 33,
+      "width": 16,
+      "input_dtype": "torch.float32",
+      "all_bitwise_equal": true,
+      "max_absolute_errors": {
+        "output": 0.0,
+        "dx": 0.0,
+        "dw": 0.0
+      },
+      "weight_gradient_dtype": "torch.float32",
+      "saved_input_bytes": {
+        "old": 2112,
+        "new": 2112
+      },
+      "saved_input_bytes_reduction": 0,
+      "new_reuses_original_input_storage": true
+    },
+    {
+      "rows": 33,
+      "width": 16,
+      "input_dtype": "torch.bfloat16",
+      "all_bitwise_equal": true,
+      "max_absolute_errors": {
+        "output": 0.0,
+        "dx": 0.0,
+        "dw": 0.0
+      },
+      "weight_gradient_dtype": "torch.float32",
+      "saved_input_bytes": {
+        "old": 2112,
+        "new": 1056
+      },
+      "saved_input_bytes_reduction": 1056,
+      "new_reuses_original_input_storage": true
+    },
+    {
+      "rows": 16384,
+      "width": 1536,
+      "input_dtype": "torch.float32",
+      "all_bitwise_equal": true,
+      "max_absolute_errors": {
+        "output": 0.0,
+        "dx": 0.0,
+        "dw": 0.0
+      },
+      "weight_gradient_dtype": "torch.float32",
+      "saved_input_bytes": {
+        "old": 100663296,
+        "new": 100663296
+      },
+      "saved_input_bytes_reduction": 0,
+      "new_reuses_original_input_storage": true
+    },
+    {
+      "rows": 16384,
+      "width": 1536,
+      "input_dtype": "torch.bfloat16",
+      "all_bitwise_equal": true,
+      "max_absolute_errors": {
+        "output": 0.0,
+        "dx": 0.0,
+        "dw": 0.0
+      },
+      "weight_gradient_dtype": "torch.float32",
+      "saved_input_bytes": {
+        "old": 100663296,
+        "new": 50331648
+      },
+      "saved_input_bytes_reduction": 50331648,
+      "new_reuses_original_input_storage": true
+    }
+  ],
+  "actual_route_cases": [
+    {
+      "input_dtype": "torch.float32",
+      "training_route_gate_input_weight_gradients_bitwise": true,
+      "eager_eval_no_grad_paths_unchanged": true
+    },
+    {
+      "input_dtype": "torch.bfloat16",
+      "training_route_gate_input_weight_gradients_bitwise": true,
+      "eager_eval_no_grad_paths_unchanged": true
+    }
+  ],
+  "full_shape_saved_input_reduction_bytes_per_layer": 50331648,
+  "nineteen_layer_saved_input_reduction_bytes": 956301312,
+  "limitation": "Saved-storage delta is not a guaranteed device peak reduction; allocator reuse and compiled temporaries remain unmeasured."
+}

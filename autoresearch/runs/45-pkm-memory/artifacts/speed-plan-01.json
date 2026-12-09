@@ -1,0 +1,69 @@
+{
+  "declared_at_utc": "2026-10-13T20:46:25.077161+00:00",
+  "authorization": "the user: prepare faster same9B implementation while current probe finishes, then another fresh1800-second probe",
+  "reference_attempt": "probe-1800-01",
+  "reference_source_sha256": "cfa357e3244efccda2d05a6b11d6bafa953b50779cbb54d474e1144fc1000ba9",
+  "reference_parent": "33-bigram-ve",
+  "unique_parameters": 8995210284,
+  "budget_seconds": 1800,
+  "world_size": 64,
+  "lnc": 2,
+  "seed": 42,
+  "training_shards": 6500,
+  "global_batch_tokens": 1048576,
+  "numerical_bounds": {
+    "device_output_relative_l2_lte": 0.02,
+    "device_gradient_relative_l2_lte": 0.03,
+    "routing_set_overlap_gte": 0.98,
+    "causality_atol": 1e-06,
+    "batch_independence_atol": 1e-06,
+    "checkpoint_roundtrip_atol": 0.0
+  },
+  "changes": [
+    "Bounded dynamic full-bank FP32 AdamW replaces256 sliced graph updates; every parameter/moment stillupdated and DP averaging/timesteponce",
+    "Duplicate-safe scatter uses one-zero FP32 TensorE grouping and8-way static innerunroll; unique-index DMA requirement preserved"
+  ],
+  "cpu_only_preparation_while_active": true,
+  "device_order": [
+    "Finish current1800s probe and bothscorers",
+    "Checksum local/UI handoff of current checkpoint and sealed source/support",
+    "Unchanged-source full64-rank phase-timing diagnostic",
+    "Fixed-bound native component checks and matched timings",
+    "Select only safe improvingchanges, re-render canonical source and snapshot prior support",
+    "Full64-rank unfenced matched optimizer timing and parity/smoke",
+    "Fresh1800s probe-1800-02, bothscorers and verifiedhandoff"
+  ],
+  "acceptance": {
+    "numerical_bounds_unchanged": true,
+    "parameters_unchanged": true,
+    "full_workload_unchanged": true,
+    "matched_step_median_ratio_lt": 0.8,
+    "learning_criterion": "Compare freshprobe02 withprobe01 for implementation equivalence and with original33 declaration; failedarchitectureisnotpromoted"
+  },
+  "source_hypotheses_not_measured": {
+    "scatter_iterations_per_rank": 131072,
+    "memory_requests_per_rank": 16777216,
+    "optimizer_chunk_calls": 256,
+    "possible_costs": [
+      "Repeated-source HBM broadcast and SW DGE RMW overhead",
+      "Chunked view mutations may copy complete parameter/moment storage; confirm with timing/trace",
+      "Request allgather/all-to-all and full-bank conversion"
+    ]
+  },
+  "candidate_sha256": {
+    "memory_scatter_fast_nki.py": "eafc03f74727b8b951c0bf30d2202ce3deba369bc49915d7d5f6d164f208f70d",
+    "memory_adamw_fast_nki.py": "ad75f336c1d2fff0be0a2912879124ce7c1fb2556f675f4506112a93ad4c87de"
+  },
+  "preparation_support_sha256": {
+    "memory_scatter_fast_nki.py": "eafc03f74727b8b951c0bf30d2202ce3deba369bc49915d7d5f6d164f208f70d",
+    "memory_adamw_fast_nki.py": "ad75f336c1d2fff0be0a2912879124ce7c1fb2556f675f4506112a93ad4c87de",
+    "profile_memory_step.py": "82baef5a4bf8c4a019e8b91099d181b72cc7aa43e6b5ac27d103274900193050",
+    "benchmark_memory_speed.py": "599b191fb955d71c8ccf2b8a37e4613b3114a581ba5d8da7e91336a9f192f5ae",
+    "check_fast_candidates.py": "519da02715edddd7ee8cbf478bae24d371e1825744d63ba0c3b1dde5729b7d51",
+    "check_speed_preparation.py": "9f4721585274c6aaf6b9c2a9f77ae3a1e5291e2e3b98ece0363dd9d1ad3a5c12",
+    "speed_check_idle.py": "d0668abd58c0870d39d44e16015e2e5f97543561264409720d64eb48e54a2e9b"
+  },
+  "execution_status": "cancelled_by_user_before_device_work",
+  "superseding_instruction": "Stop46; no evaluation/profiling/speed rerun; seek fast >1B capacity near40/42",
+  "probe_1800_02_authorized": false
+}

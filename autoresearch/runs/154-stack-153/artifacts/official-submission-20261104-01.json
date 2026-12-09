@@ -1,0 +1,33 @@
+{
+ "submission_id": "sub-a8a44e81",
+ "run": "154-stack-153",
+ "candidate": "f5s (f5 recipe + R154_STREAM_SAVE streamed table save + section 27 400 s end margin)",
+ "package": "artifacts/submission-f5s-20261104-01/f5s.zip",
+ "zip_sha256": "be678f0483c5e210485f7dfdc9ef1e8a776a7bcb3a53a2380dff3ba0a23593e4",
+ "train_py_sha256": "c4b3b11c804d9e448449fa8c473efc7e688b5adfde1209c7ff2991e320c01fbb",
+ "inference_py_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+ "source_sha256": "daaa409c98ff4946be8bcffb17ad92e014017511f4ca5c5d2f343c7d6d808e54",
+ "env": "support/envs/stack-f5s-4h.env (c001094dedab017cefad6b47b7f82d43e31ae9404acee854817843e220ab6fa5)",
+ "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+ "budget_seconds": 14400,
+ "submitted_by": "the collaborator (portal, direct upload on his order 'I will upload it directly')",
+ "submitted_at_utc": "2026-11-04T13:08:36.207323Z (board API submittedAt)",
+ "uploaded_bytes_verified": "not by us: the user uploaded the zip directly; the board does not expose the uploaded file's hash",
+ "gate": "CPU: size 949,353 B; package stream == source+env over 1,200 batches (846cb22d, f5r's stream exactly); mutated-container fold check clean (artifacts/checks/gate-f5s-cpu-20261104.txt). No device run of this exact package: streamed save + section 27 ran on the device in full-14400-c315m and full-14400-f5e, the recipe in f5's runs.",
+ "local_reference": "f5 four-hour (153 out/full/full-14400-f5-20261103-01-01): val_bpb 0.696252, CORE 0.361754, composite 0.062272; f5e four-hour (same save path, ~16,870 updates): 0.697569 / 0.359081, composite 0.067210",
+ "official_result": {
+  "source": "public leaderboard API, lastUpdated 2026-11-04T20:46:25.406283Z, snapshot artifacts/leaderboard-20261104-01.json (sha256 9c88e9af4f600a18970deef06e2c92b1395bca0e3a879c0bfa201b8c99c23135), fetched 2026-11-04T21:48Z",
+  "val_bpb": 0.6993686118079804,
+  "core": 0.34968831038140746,
+  "composite": 0.08180475834479665,
+  "rank": "5/10",
+  "checkpoint_bytes": 210716917635,
+  "param_count": 207029799093
+ },
+ "composite_fit": "unchanged: 0.97425493*BPB - 1.36721737*CORE - 0.12145863 (least squares over the 10 entries, max residual 2.8e-15)",
+ "vs_local_f5": "BPB +0.003117, CORE -0.012066 (run 119's sub-411229e3 went the other way: official - local BPB -0.003443, CORE +0.001420)",
+ "replaces_on_board": "sub-411229e3 (0.708085 / 0.353620, composite 0.084920)",
+ "gap_to_rank_4": "Them Bones sub-52a8822e composite 0.056430: 0.025375 ahead",
+ "recorded_at_utc": "2026-11-04T21:53Z",
+ "status": "SCORED"
+}

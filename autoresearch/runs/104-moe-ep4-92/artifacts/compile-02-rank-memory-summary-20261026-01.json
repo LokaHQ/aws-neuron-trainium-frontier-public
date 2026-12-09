@@ -1,0 +1,26 @@
+{
+  "rank_receipt_count": 64,
+  "statuses": {
+    "running": 63,
+    "failed": 1
+  },
+  "all_boundaries_zero": true,
+  "ranks_with_exception_memory": [
+    {
+      "rank": 45,
+      "status": "failed",
+      "boundaries": 0,
+      "phases": [
+        "runtime/ready-before-model",
+        "exception/current-without-fence"
+      ],
+      "allocated_current_max": 22483728640,
+      "allocated_peak_max": 24685837056,
+      "reserved_current_max": 24540872704,
+      "reserved_peak_max": 25373442048
+    }
+  ],
+  "max_allocated_peak_bytes": 24685837056,
+  "max_reserved_peak_bytes": 25373442048,
+  "limitation": "Running receipts are stopped-process snapshots interrupted before wrapper finalization; only exception receipts record post-model memory. Do not call the pre-model snapshots failure peaks."
+}

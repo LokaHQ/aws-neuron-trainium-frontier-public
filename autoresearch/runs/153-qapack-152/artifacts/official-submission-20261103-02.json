@@ -1,0 +1,21 @@
+{
+  "submission_id": "sub-9fb65480",
+  "run": "153-qapack-152",
+  "candidate": "f7b",
+  "package": "artifacts/submission-f7b-20261103-01/f7b.zip",
+  "zip_sha256": "82975e393117e1f6201c6d12f3e6c9d973049d445d8b9e067a7f1e94dd2270d2",
+  "train_py_sha256": "a58439a2d1268fb702ce66bf01451d377c07770bf77d84e67b1c39eabc390af3",
+  "inference_py_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "source_sha256": "69655f15c4f1dd62b8b44c1bd62fa7d40c628b652e4fc8b31027c278dc4ecf00",
+  "env": "support/f7b-4h.env (c2f37b7d49ad10afe7c709471b9eab7d81cee7925296313de6c44b4f076eecd2)",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "submitted_by": "the collaborator (portal), reported in chat 2026-11-03 ~17:22Z",
+  "uploaded_bytes_verified": "not by us: the zip was served from the server at 17:18Z, but the server log shows no download through the tunnel; the uploaded file's sha256 is the user's to confirm",
+  "device_evidence": "out/pkgcheck/pkgcheck-1800-f7b-probe-20261103-01-01 (probe-reserve copy, train.py equal outside the frozen table: complete rc 0, val_bpb 0.798370, CORE 0.249611, loop exit via the dead gradient buffer, no allocation failure other than 128 x 512 MiB refills, reserved peak 21.973 GiB); four-hour out/full/full-14400-f7b-20261103-01-02 (package bytes exactly) running at submission time, result pending",
+  "gate": "CPU: package stream == source+env over 1,200 batches (bef586a1...), fold check clean (re-run 2026-11-03 17:17Z); device part of support/submission_gate.sh on the 1800 s check: all PASS",
+  "compliance_note": "includes R153_QAMC (QA-built MC lane, cross-document distractors, dose 0.2 / cap 2.5%): BORDERLINE, user's green light after talking with AWS, flagged for the organizers' review",
+  "known_deviation": "R153_ROW_LR_FLOOR also applies during the LR warmup (updates 0-6), not only in the cooldown; see report",
+  "recorded_at_utc": "2026-11-03T17:23:32Z",
+  "official_result": null
+}

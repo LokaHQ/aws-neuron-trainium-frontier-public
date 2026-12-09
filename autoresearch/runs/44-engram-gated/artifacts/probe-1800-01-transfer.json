@@ -1,0 +1,428 @@
+{
+  "run_id": "44-engram-gated",
+  "attempt_id": "probe-1800-01",
+  "stage": "probe",
+  "instance_id": "i-REDACTED",
+  "server_checkout": "/home/ubuntu/aws-neuron-trainium-frontier",
+  "server_commit": "4b49fe67377a082c23ddb6715ffa177849872a73",
+  "exported_at_utc": "2026-10-13T18:32:27.202665+00:00",
+  "archive": {
+    "name": "probe-1800-01.tar.gz",
+    "bytes": 4951201347,
+    "sha256": "2fcc74f9f20f8fa8c5f48b05ccdfc7be392d1f08ec17a16e687d84cc74090f2d"
+  },
+  "verified_at_utc": "2026-10-13T18:49:24.891712+00:00",
+  "transport": "Eight loopback HTTP streams through authenticated AWS SSM port-forwarding sessions.",
+  "local_run_path": "autoresearch/runs/44-engram-gated",
+  "files": [
+    {
+      "path": "autoresearch/core-bundle.json",
+      "bytes": 828,
+      "sha256": "7db9bb10f0ff53f7da65ecb577b5633a732f2ecea8320460c75973ac4baf849c",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/server-records/autoresearch/core-bundle.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/artifacts/bringup-01-driver.log",
+      "bytes": 267,
+      "sha256": "80d4a089a77588756a6bdcad5d6e5f950245f3b988287c21d912c1e5aaba8d50",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/server-records/autoresearch/runs/44-engram-gated/artifacts/bringup-01-driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/artifacts/devcheck-01-environment.log",
+      "bytes": 2902,
+      "sha256": "0e9ae7c69e87aeee2f127d09752ddbcddde2c2a7659c867db849a8a17a653617",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/server-records/autoresearch/runs/44-engram-gated/artifacts/devcheck-01-environment.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/artifacts/device-checks-01.json",
+      "bytes": 684,
+      "sha256": "d002a82e50c92f250057b74421bb571ccbe4ed1040eec634081d588709939435",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/server-records/autoresearch/runs/44-engram-gated/artifacts/device-checks-01.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/artifacts/device-checks-01.log",
+      "bytes": 1293,
+      "sha256": "00b9735acdb4587a8abe45fc6115071d6cd32ea92a7d49050a64a1deb08e05fb",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/server-records/autoresearch/runs/44-engram-gated/artifacts/device-checks-01.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/artifacts/experiment-plan.json",
+      "bytes": 8115,
+      "sha256": "a6458cc2bdc5fe302ab80ad05fd454d4c15ede6eadadfcd213d55819f011d4f4",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/server-records/autoresearch/runs/44-engram-gated/artifacts/experiment-plan.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/artifacts/local-checks.json",
+      "bytes": 746,
+      "sha256": "6e20832ad11825f2588c2cf7b960d2be4eb3d494c25f0ef2a4fe83ef586eed22",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/server-records/autoresearch/runs/44-engram-gated/artifacts/local-checks.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/artifacts/server-cpu-checks-01.log",
+      "bytes": 1355,
+      "sha256": "74c5887428f77f555d3178e597617cb359e02874aa1b7664f44d014a24d3c8bf",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/server-records/autoresearch/runs/44-engram-gated/artifacts/server-cpu-checks-01.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/artifacts/smoke-01-preflight.log",
+      "bytes": 2426,
+      "sha256": "bde05a335bb2e26e59b188b0c6bae1b91540541f33dcd41c813c44e91718b14a",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/server-records/autoresearch/runs/44-engram-gated/artifacts/smoke-01-preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/artifacts/smoke-01-summary.json",
+      "bytes": 4179,
+      "sha256": "191236e06a5aebfbe8122f20e54a7e8d34193a5a2fd048ebf3396ccc396c4f4a",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/server-records/autoresearch/runs/44-engram-gated/artifacts/smoke-01-summary.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/artifacts/smoke-01-train.log",
+      "bytes": 80580,
+      "sha256": "3401071ac8e98f2ce1cc99f4df920cea5001ef42cc1a0aa1a41f716eb03821b1",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/server-records/autoresearch/runs/44-engram-gated/artifacts/smoke-01-train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/server-records/autoresearch/runs/44-engram-gated/inference.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/metrics.json",
+      "bytes": 206,
+      "sha256": "b8a0ea8bc2c8e792c9a3ed9f0507f5bf9514602be48afc54c435070fd8d958ff",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/server-records/autoresearch/runs/44-engram-gated/metrics.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/core-driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/core-driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/core-provenance.json",
+      "bytes": 1517,
+      "sha256": "5aa9582c65de7ba2346a2e13223ea598a7c0d2bde357dfb0f0fb70fc206c9183",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/core-provenance.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/core-status.json",
+      "bytes": 101,
+      "sha256": "f3bc561791f6cc632b5d39576a246d6db2a2742f10a08b67b778eb12b08b1680",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/core-status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/core.json",
+      "bytes": 2045,
+      "sha256": "c005ba9b380c8cb405f84caa006926b07a73a8eb9e7c7b4cc973a01857c81dfd",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/core.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/core.log",
+      "bytes": 80448,
+      "sha256": "8c878195eb5ec9fcb0b7d650045a822aa49cdcb9b43499d77e33cbb29d27d590",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/core.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "804f7255029a3fa236fecca386c14524fb3a9b7ab88138ae6820f0446b21f6e7",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/eval-public.log",
+      "bytes": 2307,
+      "sha256": "383329db8c4916aa0e7ae1e9054053b4417cb1c36fab913b376866b9bae93f42",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/eval-public.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/executed-control.sh",
+      "bytes": 5732,
+      "sha256": "273ce6e1ed99d6f99d74eb3e0d6b2071c59b51c3d04f8bede70cd3ff7fd74f95",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/final.pt",
+      "bytes": 5909802398,
+      "sha256": "eadac629ab5899a36d69d0cabb41f5f0175442060d0f7269bf0e7e6e592031f1",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/final.pt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/preflight.log",
+      "bytes": 4425,
+      "sha256": "d01a9228719f7ff766af3fb9a2ca012e3990724c3de427c11a0c8ab988a64a4e",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/runtime-deps/tiktoken/__init__.py",
+      "bytes": 346,
+      "sha256": "3feb6a819185a05dc4112d0a826f16c92079eda97dd54b0982fb196ffce06f11",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/runtime-deps/tiktoken/__init__.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/runtime-deps/tiktoken/_educational.py",
+      "bytes": 8229,
+      "sha256": "4d414ea7c43dd568eb4ef18a842344cab86dbdaf365257a75df84fcbdcd2ed54",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/runtime-deps/tiktoken/_educational.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 3442848,
+      "sha256": "5f34748b2afcbb453d39a57ed12a53873f3ba4bfe4737f549456bcbdbcafb3fc",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/runtime-deps/tiktoken/_tiktoken.cpython-312-x86_64-linux-gnu.so",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/runtime-deps/tiktoken/core.py",
+      "bytes": 17601,
+      "sha256": "3c136f06b05992855dc329216dfa1fa5b6718cccd3d79f658262de8f871f45f0",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/runtime-deps/tiktoken/core.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/runtime-deps/tiktoken/load.py",
+      "bytes": 5887,
+      "sha256": "43c3cfb29dc48a74e70e0c85bb01cfd96a3de069a98de8778ccab7f72a2836cc",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/runtime-deps/tiktoken/load.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/runtime-deps/tiktoken/model.py",
+      "bytes": 4061,
+      "sha256": "779ee48b1b24b08bfa5444a77558ef9860518fc2eb485180c14095e7166dc519",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/runtime-deps/tiktoken/model.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/runtime-deps/tiktoken/py.typed",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/runtime-deps/tiktoken/py.typed",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/runtime-deps/tiktoken/registry.py",
+      "bytes": 3256,
+      "sha256": "edf92d65b27529c9bcb15c968047c8cbe6717d4bdc5eea4b50d5ca3df486c105",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/runtime-deps/tiktoken/registry.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "bytes": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/INSTALLER",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "bytes": 6669,
+      "sha256": "d7f56e95481c32409b7159ed5e12b15176b82d36b680d17bd66c1350d6b59364",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/METADATA",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "bytes": 1577,
+      "sha256": "aa52f6faae4417fa93a76040d1aa37613dc790cec8e63ebdacb478d3ef0ae4c5",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/RECORD",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "bytes": 113,
+      "sha256": "a1480a2dc12a7f86f750de7133b0492aeecb253448c1098ffde146e52cc119a4",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/WHEEL",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "bytes": 1078,
+      "sha256": "418cb499b436128d653d79941333a5437b7be2ea9213dcc2f04d15d5d2c51d86",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/licenses/LICENSE",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "bytes": 22,
+      "sha256": "e781b931c7909ee0fb117be9ee3cc6c430daa40d623b0b21efb8e108df562a47",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/runtime-deps/tiktoken-0.13.0.dist-info/top_level.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/runtime-deps/tiktoken_ext/openai_public.py",
+      "bytes": 5613,
+      "sha256": "954392738e60d0fb6dca1dad80872efc47c8e2733babecbbf0a23970ed66c2cb",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/runtime-deps/tiktoken_ext/openai_public.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/status.json",
+      "bytes": 101,
+      "sha256": "65fc86c371d6b31cbc0f863ef53c75263a263665705ec7219d4274bba7158dfa",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/steps.log",
+      "bytes": 20370,
+      "sha256": "ea58f65ade695fa60d01f2418c62984a7587dc5d420e83beeff09ee898211620",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/train.log",
+      "bytes": 140910,
+      "sha256": "be51c0318c1c6f9f01831167fb90137efede1e40e788c4a6d27dcf975931f4fb",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "6cdc23bf48939c294ea32aa028cce244deab74c568001dc8ae7ba1cac830d8ee",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/training-finished.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "4f14700c841ab9ca9217154fbc3cec0cbe70d15059a87a93effc8763fa32be3d",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/report.md",
+      "bytes": 2427,
+      "sha256": "e81097ade95bace6dd1a6ead29aa10479dd0f88b75279959487a5ab619466c72",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/server-records/autoresearch/runs/44-engram-gated/report.md",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/support/bringup.sh",
+      "bytes": 1753,
+      "sha256": "1fed029147b299ad88f2c5e5ee65620dafd8580af2f8d5458e0258311c64caec",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/server-records/autoresearch/runs/44-engram-gated/support/bringup.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/support/changes.json",
+      "bytes": 4477,
+      "sha256": "dec7b2e4f77f7baaa9c59aa89840fc74940d47af77ba30f39e16369efe1660b3",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/server-records/autoresearch/runs/44-engram-gated/support/changes.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/support/check_candidate.py",
+      "bytes": 6161,
+      "sha256": "1243fbd22d55e22bc1e818b62144cc5c2cc2eb59410eeb88a1e796dfa4c55d0f",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/server-records/autoresearch/runs/44-engram-gated/support/check_candidate.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/support/check_idle.py",
+      "bytes": 846,
+      "sha256": "787c1f982ecc800693ac764f8f1c408f8232ad4e2aa6aa8d0acd64f475b12b27",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/server-records/autoresearch/runs/44-engram-gated/support/check_idle.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/support/device_check_gate.py",
+      "bytes": 3296,
+      "sha256": "da76131f8795d47b6c266bce864d7ea4d58c235855efc66a4bf38cd2eb9f8755",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/server-records/autoresearch/runs/44-engram-gated/support/device_check_gate.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/support/evaluate_core.sh",
+      "bytes": 3464,
+      "sha256": "08344fba3593c54e18fd843ee14b1993595a625429e16acc281aba69b3fa41b7",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/server-records/autoresearch/runs/44-engram-gated/support/evaluate_core.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/support/plot_training.py",
+      "bytes": 5193,
+      "sha256": "dca456d05f3caea7eadd5b2fbeb5af02ab0a8ab79452755238660d58aa3e8830",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/server-records/autoresearch/runs/44-engram-gated/support/plot_training.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/support/run_control.sh",
+      "bytes": 5732,
+      "sha256": "273ce6e1ed99d6f99d74eb3e0d6b2071c59b51c3d04f8bede70cd3ff7fd74f95",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/server-records/autoresearch/runs/44-engram-gated/support/run_control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/support/smoke.sh",
+      "bytes": 2391,
+      "sha256": "dd168dde91487679f1a4d2dfc9a3539c768ee746e3a07aef39375c6409ca66b8",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/server-records/autoresearch/runs/44-engram-gated/support/smoke.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/support/verify_corpus.py",
+      "bytes": 2618,
+      "sha256": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/server-records/autoresearch/runs/44-engram-gated/support/verify_corpus.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/44-engram-gated/train.py",
+      "bytes": 442645,
+      "sha256": "5afef1f5daf5aba39e1f939a86ce22ff7e93680c1b2922343bbb937a1366290c",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/server-records/autoresearch/runs/44-engram-gated/train.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs.jsonl",
+      "bytes": 222698,
+      "sha256": "79751867fa60f8d9d6fe2d36c9e40e1373a4b7857195261e9f54683f504b84cc",
+      "local_path": "autoresearch/runs/44-engram-gated/out/probe/probe-1800-01/server-records/autoresearch/runs.jsonl",
+      "verified": true
+    }
+  ],
+  "server_copies_retained": true,
+  "ui_verification": "Verified local rendered1800s graph, score drawer, report/evidence links and loadedSVG figure on2026-10-13",
+  "reconciliation": "Divergent report/config/derived metrics and server ledger preserved in per-attempt server-records; local canonical records are updated from verified outputs."
+}

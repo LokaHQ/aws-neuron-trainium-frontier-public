@@ -1,0 +1,35 @@
+{
+  "run_id": "109-onebyte-103",
+  "files": [
+    {
+      "path": "autoresearch/runs/109-onebyte-103/report.md",
+      "bytes": 8536,
+      "sha256": "b5c726e196d82efac475a674e252743fe670f1489035f2b37de45a53b5293818"
+    },
+    {
+      "path": "autoresearch/runs/109-onebyte-103/artifacts/short-attempts-20261027.json",
+      "bytes": 6268,
+      "sha256": "66e0715b8f87bac52c0c1da7b3f59971c9ec5c6fbe9f726b2ab8a6a5d89f6186"
+    }
+  ],
+  "local_only_profiling_files": [],
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "archive": {
+    "bytes": 6308,
+    "sha256": "012343656476191fca1289d43e3ab54273d161979f117a50ee14c8f71fca580c"
+  },
+  "parts": [
+    {
+      "name": "repository-evidence-20261105-complete.tar.gz.part-000",
+      "bytes": 6308,
+      "sha256": "012343656476191fca1289d43e3ab54273d161979f117a50ee14c8f71fca580c"
+    }
+  ],
+  "restore": "Concatenate parts in listed order, verify the concatenated SHA256, extract gzip tar, then verify each file against _repository-manifest.json.",
+  "raw_snapshot": {
+    "path": "autoresearch/runs/109-onebyte-103/out/import-20261105-complete/server-snapshot-20261105-complete.tar.gz",
+    "bytes": 7123,
+    "sha256": "4576340a0aeaedb505bc928f5c11ecdd3c45648d2b20301402be2dfd8c4925e4",
+    "storage": "Local ignored output; complete source snapshot including large historical profiles."
+  }
+}

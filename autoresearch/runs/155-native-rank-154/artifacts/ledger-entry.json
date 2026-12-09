@@ -1,0 +1,50 @@
+{
+  "type": "run",
+  "id": "155-native-rank-154",
+  "role": "experiment",
+  "status": "planned",
+  "measurement_campaign": "phase2",
+  "target_hardware": "trn2.48xlarge",
+  "source": "runs/155-native-rank-154/train.py",
+  "inference": "runs/155-native-rank-154/inference.py",
+  "report": "runs/155-native-rank-154/report.md",
+  "baseline": "AGENTS.md#current-baseline",
+  "seed": 42,
+  "source_sha256": "185c712a8ec819f2fc60bff34e79be0d67c22fce8c0a31381810dd9b26e819e6",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "title": "Native continuation ranking with an LM anchor",
+  "summary": "Prepared on server: alternate native answer/ranking updates, peak mean80/10/10 objective. CPU only; no training or queue.",
+  "decision": "pending",
+  "parent_ids": [
+    "154-stack-153"
+  ],
+  "control": "153-qapack-152",
+  "categories": [
+    "training"
+  ],
+  "parallelism": "64-rank data parallelism, LNC2; shared host rows; full trn2.48xlarge",
+  "settings": {
+    "target_lnc": 2,
+    "target_ranks": 64,
+    "device_batch_size": 16,
+    "sequence_length": 1024,
+    "global_batch_tokens": 1048576,
+    "depth": 22,
+    "width": 1536,
+    "native_ranking": true,
+    "pair_cadence": 2,
+    "max_question_presentations": 2,
+    "stream_save": true,
+    "end_margin_seconds": 400,
+    "authority": "creation and CPU checks only; no launch/queue",
+    "f5s_source_sha256": "c4b3b11c804d9e448449fa8c473efc7e688b5adfde1209c7ff2991e320c01fbb"
+  },
+  "created_at": "2026-11-04T15:31:45.287191+00:00",
+  "analysis_stage": "none",
+  "evidence": [],
+  "budget_results": {
+    "600": null,
+    "1800": null,
+    "14400": null
+  }
+}

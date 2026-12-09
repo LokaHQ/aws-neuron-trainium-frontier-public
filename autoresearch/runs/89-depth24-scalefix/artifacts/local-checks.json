@@ -1,0 +1,16 @@
+{
+ "status": "passed",
+ "source_sha256": "3ed922bc4790a298888d95d2cf24c01704667fbaabd38fe3e2d1e90b8329b822",
+ "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+ "checks": {
+  "check_89.py": "PASS: logits equal run 88 at init; s0 ignored (88's logits move, 89's do not); s0 gradient zero, s1 and per-head gains non-zero (6-block config, CPU)",
+  "check_88_device.py (kernels unchanged in 89)": "dc88-01 attention and norm recompute bitwise; dc88-03 chunked head passed against fp64 truth",
+  "prepare_check": "passed",
+  "ruff": "passed",
+  "device_probe": "d24fix-long-01 (see plan short_probe.result)",
+  "attempt_02": "ruff passed; check_89.py PASS; prepare.py check passed; constants loaded MATRIX_LR 0.021875, SCALAR_LR 0.125, WEIGHT_DECAY 0.01495, HEALTH_TRACE_EVERY 100; nan_trace_report unit test with s1/gain readout",
+  "attempt_03": "ruff passed; check_89.py PASS; prepare.py check passed; MATRIX_LR 0.021875, SCALAR_LR 0.25, WEIGHT_DECAY 0.01495, HEALTH_TRACE_EVERY 100; constants device-checked by diagB-01 (40 updates)",
+  "attempt_04": "ruff passed; check_89.py PASS; prepare.py check passed; MATRIX_LR 0.04375, SCALAR_LR 0.25, WEIGHT_DECAY 0.0299, GRAD_GUARD on, diagnostics unset; guard/commit CPU tests (restore broken matrices only, all-gather copy rebuilt); device: guard03-03 restored the failing update",
+  "attempt_05": "ruff passed; check_89.py PASS; prepare.py check passed; commit bound CPU test: normal matrix kept, oversized and non-finite matrices restored (limit 0.303 at lr 0.04375)"
+ }
+}

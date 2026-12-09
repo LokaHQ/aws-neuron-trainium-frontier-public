@@ -1,0 +1,83 @@
+{
+  "candidate": "07-adam-cadence/probe-1800-01",
+  "control": "06-norm-restore/probe-1800-01",
+  "quality": {
+    "val_bpb": {
+      "parent": 0.8412059308205347,
+      "candidate": 0.8403372276479794,
+      "delta": -0.0008687031725553851
+    },
+    "core": {
+      "parent": 0.18274235237076927,
+      "candidate": 0.17549153462458397,
+      "delta": -0.007250817746185301
+    }
+  },
+  "criterion_passed": false,
+  "selected_provisional_parent": "06-norm-restore",
+  "decision": "pending",
+  "full_validation_required": true,
+  "charged_tokens_per_second_parent": 4055535.7059614523,
+  "charged_tokens_per_second_candidate": 4177502.3452294245,
+  "throughput_relative_change": 0.030074113042251494,
+  "matrix_updates": 7116,
+  "adam_update_events": 3558,
+  "terminal_pending_batches": 0,
+  "reserve_parent_seconds": 15,
+  "reserve_candidate_seconds": 15,
+  "curve_windows": {
+    "06-norm-restore": [
+      {
+        "update_fraction": [
+          0.25,
+          0.5
+        ],
+        "median_sampled_ema": 2.9617
+      },
+      {
+        "update_fraction": [
+          0.5,
+          0.75
+        ],
+        "median_sampled_ema": 2.8492
+      },
+      {
+        "update_fraction": [
+          0.75,
+          1.0
+        ],
+        "median_sampled_ema": 2.7618
+      }
+    ],
+    "07-adam-cadence": [
+      {
+        "update_fraction": [
+          0.25,
+          0.5
+        ],
+        "median_sampled_ema": 2.95015
+      },
+      {
+        "update_fraction": [
+          0.5,
+          0.75
+        ],
+        "median_sampled_ema": 2.84115
+      },
+      {
+        "update_fraction": [
+          0.75,
+          1.0
+        ],
+        "median_sampled_ema": 2.75915
+      }
+    ]
+  },
+  "limitations": [
+    "Single seed42 observation; no repeated quality uncertainty interval or linear full-horizon extrapolation",
+    "Logged dt samples every10 steps and therefore even Adam-skip steps only; median dt is not overall cadence latency",
+    "Aggregate charged throughput reflects changed learning work, not equivalent optimizer semantics; both branches were not independently timed",
+    "No independent device gradient-finiteness/rank parameter hashes or peak memory",
+    "No full-budget validation or confirmed normalized joint score"
+  ]
+}

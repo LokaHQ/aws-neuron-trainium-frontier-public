@@ -1,0 +1,72 @@
+{
+  "generated_from": "runs.jsonl",
+  "run_id": "32-ve3-cplm",
+  "budget_results": {
+    "600": null,
+    "1800": {
+      "attempt_id": "probe-1800-01",
+      "schedule_kind": "standalone",
+      "results": {
+        "val_bpb": {
+          "value": 0.8174884961882233,
+          "unit": "bits/byte",
+          "stage": "probe",
+          "budget_seconds": 1800,
+          "evaluator": "prepare.py@41ad52d6f747; public_val6542; neuron/b1/s1024/t2097152; same value in probe-1800-01 and eval-1800-01"
+        },
+        "core": {
+          "value": 0.18114227236892116,
+          "unit": "decimal",
+          "stage": "probe",
+          "budget_seconds": 1800,
+          "evaluator": "core_eval.score:ef1cd0f757af14e084f3e22bffaa37346ed507fda73bfcf0960d4dc89923841d; eval-1800-01 on the probe-1800-01 checkpoint"
+        },
+        "step_ms": {
+          "value": 330.0,
+          "unit": "ms",
+          "stage": "probe",
+          "budget_seconds": 1800,
+          "evaluator": "baseline train.log median sampled synchronized dt; 0.01s rounding; control readback excluded"
+        },
+        "tokens_per_second": {
+          "value": 3162586.5128004034,
+          "unit": "tok/s",
+          "stage": "probe",
+          "budget_seconds": 1800,
+          "evaluator": "baseline trainer charged-clock estimate: (updates-5)*1048576/training_seconds; rounded seconds"
+        },
+        "loss": {
+          "value": 2.5897,
+          "unit": "nats/token",
+          "stage": "probe",
+          "budget_seconds": 1800,
+          "evaluator": "baseline rank0 bias-corrected EMA of the copy-mixture loss; last logged sample at step5380"
+        },
+        "steps": {
+          "value": 5389,
+          "unit": "updates",
+          "stage": "probe",
+          "budget_seconds": 1800,
+          "evaluator": "prepare.record_step_boundary; consecutive zero-based steps.log"
+        },
+        "total_tokens": {
+          "value": 5650776064,
+          "unit": "tokens",
+          "stage": "probe",
+          "budget_seconds": 1800,
+          "evaluator": "completed optimizer updates * global token batch; includes first five startup updates"
+        }
+      },
+      "evidence": [
+        "runs/32-ve3-cplm/artifacts/probe-1800-01.json",
+        "runs/32-ve3-cplm/artifacts/probe-1800-01-analysis.json",
+        "runs/32-ve3-cplm/artifacts/probe-1800-01-transfer.json"
+      ]
+    },
+    "14400": null
+  },
+  "results": {
+    "val_bpb": null,
+    "core": null
+  }
+}

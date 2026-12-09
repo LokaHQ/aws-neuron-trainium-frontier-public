@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "function": "_MixNorm",
+      "gate_gradient": null,
+      "weighted_skip_pending": true
+    },
+    {
+      "function": "_GatedMixNorm",
+      "gate_gradient": 48.0,
+      "weighted_skip_pending": false
+    }
+  ],
+  "established": "Frozen12 selected fused accumulator suppresses the weighted-skip autograd edge and retains its pointer entry. New direct return restores this edge.",
+  "limitation": "Actual custom-autograd control flow with CPU kernel I/O; not native gradient validation or proof of the NaN cause. Direct skip accumulation changes learned BF16 rounding versus pending fusion.",
+  "source_sha256": "aba91a8fee7e4b674e2c0b2b32ae31afdc8750020c32cabe4e640d3d4e7c9067",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "verification_command": "uv run --offline python autoresearch/runs/20-architectural-gates-centered/support/check_candidate.py"
+}

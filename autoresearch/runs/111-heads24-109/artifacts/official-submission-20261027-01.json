@@ -1,0 +1,33 @@
+{
+  "run_id": "111-heads24-109",
+  "attempt_id": "official-blind-01",
+  "source_sha256": "492da1910705dc05facaadc4eec41052f873f939efd80a2dc983f1ae6fb7248c",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "HOSTMEM_NATIVE_BUILD_ROOT=/tmp/frontier-code-cache NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "submission_id": "sub-a8667b40",
+  "status": "SUBMITTED",
+  "status_note": "Awaiting the official result. The portal shows val_bpb for every submission; CORE and composite appear on the board only if this entry becomes the team's best (our entry is 103's sub-2a469d4b, composite 0.140309).",
+  "reported_at_utc": "2026-10-27T11:30:14+00:00",
+  "authorization": "the collaborator asked for blind candidates (2026-10-27, after fetching main), received the recommendation of 111's prepared package, submitted it through the portal and reported the ID in the session: \"Submitted 111, with id sub-a8667b40\".",
+  "provenance": "Submission ID as reported by the collaborator. The portal was not viewed from this server and the uploaded file's hash was not reported; the prepared archive below is the package built for the upload.",
+  "archive": {
+    "path": "autoresearch/runs/111-heads24-109/artifacts/submission-20261027-01.zip",
+    "bytes": 149675,
+    "sha256": "3e23f3da66da42ca7d62bf4f6ae5bee5b31cffb6e90e812bfc566c29642a799c"
+  },
+  "package_receipt": "autoresearch/runs/111-heads24-109/artifacts/queue-package-20261027-01.json",
+  "blind": true,
+  "local_evidence": {
+    "attempt": "autoresearch/runs/111-heads24-109/out/short/heads24-s01",
+    "kind": "2,000-update live-weight probe of the same source, both pinned scorers (not a four-hour result)",
+    "val_bpb": 0.8400695062622537,
+    "core": 0.18590931351005882,
+    "median_update_seconds": 0.895,
+    "control_median_update_seconds": 0.761
+  },
+  "decision_criteria": "predeclared in artifacts/experiment-plan.json official_attempts: official val BPB <= 0.712791 (103's official 0.715791 - 0.003): the 24 heads pay at four hours; >= 0.715791: negative; in between: inconclusive",
+  "leaderboard_mapping": "Not added to graph/leaderboard.json: 111 has no ledger row on this branch yet.",
+  "official_result": null
+}

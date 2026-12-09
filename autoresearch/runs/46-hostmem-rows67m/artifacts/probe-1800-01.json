@@ -1,0 +1,55 @@
+{
+ "attempt": "probe-1800-01",
+ "stage": "probe",
+ "budget_seconds": 1800,
+ "run_id": "46-hostmem-rows67m",
+ "val_bpb": 0.8190776159342931,
+ "public_bpb_eval_seconds": 168.12499369797297,
+ "core": 0.19210987331961915,
+ "core_eval_seconds": 529.4561858889647,
+ "core_compile_seconds": 57.68473178095883,
+ "optimizer_updates": 2121,
+ "tokens_million": 2224.0,
+ "training_seconds": 1711.7,
+ "charged_seconds_est": 1781.9,
+ "over_budget": false,
+ "checkpoint_bytes": 71921860960,
+ "checkpoint_sha256": "715325835ca938d5ad64e0e57060a4bf77ee545828b32eaaa26c3115015e6266",
+ "parameters": {
+  "backbone": 800589362,
+  "host_tables": 34359738368,
+  "total": 35160327730
+ },
+ "startup_step0_seconds": 236.56,
+ "median_update_seconds_100_290": 0.81,
+ "update20_loss": 6.6393,
+ "source_sha256": "379e5ac66f5c4b5b385e7a5a39f23358ea03c77ab6e11699d781c6967e2b2b81",
+ "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+ "plan_sha256": "0468420dad53ee22b8fd09b6c12b951217bf2a6b60ac17361256c428105665c5",
+ "host_pipeline_ms_mean_updates_98_2098": {
+  "aggregate": 97,
+  "apply": 245,
+  "busy_max": 385,
+  "gather": 540,
+  "wait": 37
+ },
+ "criterion": {
+  "val_bpb_strict_upper_bound": 0.8146238187785995,
+  "core_inclusive_lower_bound": 0.19865368551596468,
+  "early_loss_update20_max": 7.5,
+  "bpb_pass": false,
+  "core_pass": false,
+  "update20_pass": true,
+  "passed": false
+ },
+ "vs_42": {
+  "bpb": 0.004454,
+  "core": -0.011544,
+  "updates": -362
+ },
+ "vs_44": {
+  "bpb": -0.003981,
+  "core": 0.007252,
+  "updates": -74
+ }
+}

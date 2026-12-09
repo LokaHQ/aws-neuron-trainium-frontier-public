@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "run_id": "104-moe-ep4-92",
+  "attempt_id": "compile-02",
+  "verified_at_utc": "2026-10-26T16:25:14.250544+00:00",
+  "effective_instance_id": "i-REDACTED",
+  "files_verified": 2924,
+  "attempt_output_files": 2144,
+  "tmp_files": 2052,
+  "tmp_bytes": 9024400712,
+  "oom_csv_files": 1092,
+  "oom_csv_bytes": 616241248,
+  "source_and_metadata_snapshot_files": 780,
+  "all_file_sizes_and_sha256_verified_twice": true,
+  "archive": {
+    "name": "compile-02.tar.gz",
+    "bytes": 444918449,
+    "sha256": "5bf19e3a45e8784fb27d9d504dc4b74e2092c35f4b14229f43ea21fa12bac0d0"
+  },
+  "source_sha256": "0fbb0d256bb0ecd25d0c447b2608bc8db8a418866966bb879e988d9689ed22a3",
+  "only_selected_compile02_outputs": true,
+  "driver_log_present": true,
+  "checkpoint_present": false,
+  "completed_boundaries": 0,
+  "status": {
+    "phase": "synthetic-step",
+    "exit_code": 1,
+    "finished_at_utc": "2026-10-26T16:16:14.834941+00:00",
+    "controller_seconds": 264.4144769659615
+  },
+  "canonical_source_controller_reports_ledger_preserved_under_server_records": true,
+  "owned_tunnel_cleanup_successful": 8,
+  "owned_http_pid_birth_command_verified_and_closed": true,
+  "missing_required_files": [],
+  "transport_logs": "autoresearch/runs/104-moe-ep4-92/out/probe/compile-02/handoff-transport-01",
+  "instance_correction_receipt": "artifacts/compile-02-instance-correction-20261026-01.json",
+  "rank_memory_summary": "artifacts/compile-02-rank-memory-summary-20261026-01.json",
+  "local_transfer_staging": "/tmp/frontier-compile02-receive-20261026-01",
+  "server_export_retained": "/mnt/frontier-data/frontier-exports/104-moe-ep4-92/compile-02-handoff-20261026-01"
+}

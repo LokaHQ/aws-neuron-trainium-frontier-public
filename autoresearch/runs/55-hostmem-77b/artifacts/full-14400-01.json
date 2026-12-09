@@ -1,0 +1,109 @@
+{
+ "attempt": "full-14400-01",
+ "stage": "full",
+ "budget_seconds": 14400,
+ "run_id": "55-hostmem-77b",
+ "val_bpb": 0.732151572208692,
+ "core": 0.2816775372767279,
+ "core_eval_seconds": 727.9960008409689,
+ "public_bpb_eval_seconds": 196.2901004209998,
+ "optimizer_updates": 18767,
+ "tokens_million": 19678.6,
+ "training_seconds": 14186.5,
+ "startup_allowance_est": 454.8,
+ "charged_seconds_est": 14373.5,
+ "over_budget": false,
+ "median_update_seconds": 0.75,
+ "checkpoint_bytes": 155899216224,
+ "checkpoint_sha256": "e64a26c60665b0593b5457f6358570abb44b0fd63950e4d50624d973edd51cad",
+ "parameters": {
+  "backbone": 800589362,
+  "host_tables": 76348416000,
+  "total": 77149005362
+ },
+ "source_sha256": "fd2a72651812715402660f54d1cff25dcea43857b08c83350de2ada7253b4633",
+ "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+ "launched_at_utc": "2026-10-14T23:57:07Z",
+ "finished_at_utc": "2026-10-15T04:23:24Z",
+ "launch_method": "server-side chain (tmux frontier-55-auto, /home/ubuntu/auto55.sh): waited for 51, posted a CLAIM, ran the full CPU checks (PASS), then bash autoresearch/runs/55-hostmem-77b/support/run_control.sh 14400 (explicit user order 2026-10-14)",
+ "criterion": {
+  "val_bpb_strict_upper_bound": 0.731434377664984,
+  "core_inclusive_lower_bound": 0.2805551232767472,
+  "bpb_pass": false,
+  "core_pass": true,
+  "update20_pass": true,
+  "passed": false
+ },
+ "vs_46_full": {
+  "bpb": 0.000717,
+  "core": -0.005878,
+  "updates": 128,
+  "core_robust_18_tasks": [
+   0.3375,
+   0.3396
+  ]
+ },
+ "vs_48_full": {
+  "bpb": -0.013019,
+  "core": 0.026397,
+  "updates": -18126
+ },
+ "composite_live_fit": {
+  "55": 0.3451,
+  "46": 0.3186,
+  "note": "2.68341641 BPB - 4.17796285 CORE - 0.44274027 (leaderboard fit fetched 2026-10-14 20:18Z); lower is better; local scores"
+ },
+ "core_task_movers_vs_46": {
+  "largest_gains": [
+   [
+    "bigbench_dyck_languages",
+    0.055
+   ],
+   [
+    "copa",
+    0.04
+   ],
+   [
+    "arc_easy",
+    0.0219
+   ],
+   [
+    "arc_challenge",
+    0.0193
+   ]
+  ],
+  "largest_losses": [
+   [
+    "boolq",
+    -0.103
+   ],
+   [
+    "bigbench_cs_algorithms",
+    -0.0508
+   ],
+   [
+    "commonsense_qa",
+    -0.0328
+   ],
+   [
+    "winograd",
+    -0.0293
+   ]
+  ]
+ },
+ "official_reference_46": {
+  "submission_id": "sub-84847d08",
+  "official_bpb": 0.7332761174519767,
+  "official_core": 0.2827771982217744,
+  "rank_on_2026-10-15T05:49Z": 2,
+  "official_minus_local": {
+   "bpb": 0.001842,
+   "core": -0.004778
+  }
+ },
+ "official_estimate_from_46_offsets": {
+  "bpb": 0.734,
+  "core": 0.2769,
+  "basis": "offsets of run 46 (official - local); an estimate, not a measurement; 31's offsets were -0.0012 and -0.0015"
+ }
+}

@@ -1,0 +1,15 @@
+# F5S-safe submission review
+
+The user explicitly ordered retrieval, review and leaderboard submission of server `f5s-safe`. Selected artifact: `154-stack-153/artifacts/submission-f5ssafe-20261104-01`. Upload train SHA256 `aa41568067c7c7185c28245999d62025a1a94d84fff4c1076159f116f485045f`; unchanged inference `8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3`. Source bytes966,734 combined, below1MiB; ZIP members match both exact files. No uploaded code was changed during this review.
+
+Relative to F5S `c4b3b11c`, four frozen settings change: late answer-case normalization0.75; rolling table freezes; save safety multiplier2.5 instead of1.3; gentle-stop enabled. The F5 training recipe and75% late curriculum stay. Tables remain16x201326592x64, not the2x-table experiment. Inference, training/inference dtypes, seed42,6500 permitted shards,64 ranks/LNC2 and400s end margin remain. The official launch is a fresh14400s run, not checkpoint continuation.
+
+Local CPU checks pass: Python3.11 syntax, package size/pins, rolling schedule arithmetic, frozen-head byte overlay with live heads preserved, actual stream self-test under four controlled throughput plans, EMA/build-before-stop planning, disposable checkpoint loading and FP32/full-vocabulary/causal/batch-independent/state-preserving inference. Server builder compares697 config values and12-update printed losses/host-state hash between source+env and packaged source. These are CPU checks, not exact native numerical parity.
+
+Every selected package/source/check file matches its server SHA256 and size on a second read. The original server manifest, ZIP, checksum file and CPU builder checks are retained beside this review. Harmless inherited compact-store naming and a placeholder-free f-string get exact-path lint exemptions to preserve the upload bytes.
+
+No exact-package complete checkpoint or both-scorer result was found. Related local F5E (`39fe8b8b`, full14400s, completed both pinned scorers) is BPB0.6975687208/CORE0.3590805855; it changes late curriculum timing/dose as well and is not F5S-safe evidence. Measured F5 is BPB0.6962517893/CORE0.3617537295. Therefore unchanged BPB and higher CORE are the submission hypothesis, not a verified gain.
+
+Risks: rolling freezes introduce host-update/writer coordination not exercised by this exact package on64 native ranks. On bookkeeping errors the implementation logs fallback behavior that can skip updates or zero frozen-head values for a batch. Gentle-stop uses0.8x startup-probe bandwidth as an idle-write estimate; an optimistic probe can still overrun a slower actual disk. The larger reserve and400s margin reduce risk but do not guarantee completion. Live-weight EMA fallback remains the inherited F5S behavior. No fixed numerical bounds or trusted scorer/data files were changed.
+
+Proceed with the explicitly ordered submission while recording these limits. No new shared-server training, probe, cleanup or queue was launched by this review. Other sessions' later156 work is outside this selected import and was left untouched.

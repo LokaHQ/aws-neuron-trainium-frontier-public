@@ -1,0 +1,40 @@
+{
+  "run_id": "80-count-memory",
+  "attempt_id": "official-20261019-01",
+  "canonical_source_sha256": "14a4c578e826565b7ba8ce1279a843939bd443210f5f925d98336362616fb978",
+  "source_sha256": "8c61b3ef3a2a40bacfc45a130627e9847eb3bdeabccd61cdf49d3aee3b6dbc2c",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "submission_id": "sub-6cdced0d",
+  "retry_of": "sub-eaed3336",
+  "status": "QUEUED",
+  "observed_at_utc": "2026-10-19T07:34:53.291491+00:00",
+  "submitted_at_portal": "10/19/26, 9:33 AM",
+  "portal_display_timezone": "Europe/local time",
+  "authorization": "the user requested review of the run80 fix and resubmission if given a green light on October19,2026.",
+  "provenance": "Authenticated built-in browser upload acknowledgement and submission detail card; Chrome file attachment was blocked, no permissions changed.",
+  "raw_confirmation": "Submitted sub-6cdced0d — pipeline triggered. View status in My Submissions.",
+  "raw_detail_text": "SUBMISSION DETAIL\nSUBMISSION ID\nsub-6cdced0d\nFILE\ntrain.py\nSTATUS\nQUEUED\nVAL_BPB\n—\nSUBMITTED\n10/19/26, 9:33 AM",
+  "status_history": [
+    "UPLOAD_PENDING",
+    "REVIEWING",
+    "QUEUED"
+  ],
+  "archive": {
+    "path": "autoresearch/runs/80-count-memory/artifacts/submission-20261019-01.zip",
+    "bytes": 104112,
+    "sha256": "3e3e1d206cd6ceb428e1a747c00af6be40c8f8f61385a2f4c2a53eb002ac9df5"
+  },
+  "evidence": {},
+  "validation_evidence": "runs/80-count-memory/artifacts/review-20261019-01.json",
+  "validation": {
+    "project": "make autoresearch-check PASS including lint and check",
+    "scope": "CPU fixtures and exact packaged upload checks; no native execution or 278 GB checkpoint test"
+  },
+  "eligibility_caveat": "Existing October17 user-relayed AWS-DM conflict about 206 GB count tables versus 1 GiB stored-data allowance remains unchanged. Static checks and queue acceptance do not establish eligibility.",
+  "val_bpb": null,
+  "core": null,
+  "preserved_layout_sha256": "06b6a6c228f706546b8c5c51dcdfdd9eaaab627594ea65429e3e5810c64b41e2"
+}

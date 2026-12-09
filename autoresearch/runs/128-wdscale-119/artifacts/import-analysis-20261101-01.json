@@ -1,0 +1,67 @@
+{
+  "run_id": "128-wdscale-119",
+  "imported_at_utc": "2026-11-01T01:49:11.474738+00:00",
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "attempts": [
+    {
+      "attempt_id": "full-14400-wd050-01",
+      "stage": "full",
+      "status": {
+        "phase": "training",
+        "exit_code": 1,
+        "finished_at_utc": "2026-10-29T14:29:55.217170+00:00"
+      },
+      "source_sha256": "2fe2ae2a293f290dfb25481b6fbb5f5406ac7c59e0e0c4eb1b530d0afb074b18",
+      "step_boundaries": 1107,
+      "training_started_at_utc": "2026-10-29T14:06:53Z",
+      "training_finished_at_utc": null,
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "validation": {
+        "both_pinned_scorers_verified": false,
+        "step_boundaries_contiguous": true,
+        "checkpoint_excluded_by_user": true
+      },
+      "trainer_summary": {
+        "hostmem": "update 1098 | aggregate 106.7 ms | apply 607.4 ms | busy max 805.8 ms | gather 178.7 ms | wait 413.0 ms | rows/owner 89829"
+      },
+      "raw_evidence": [
+        {
+          "path": "autoresearch/runs/128-wdscale-119/out/full/full-14400-wd050-01/preflight.log",
+          "local_path": "autoresearch/runs/128-wdscale-119/out/full/full-14400-wd050-01/preflight.log",
+          "bytes": 3068,
+          "sha256": "a0495c225e5d6a2a12465caeba8fa0558d901b02e7e546cc1d3183c5e5437eb9"
+        },
+        {
+          "path": "autoresearch/runs/128-wdscale-119/out/full/full-14400-wd050-01/train.log",
+          "local_path": "autoresearch/runs/128-wdscale-119/out/full/full-14400-wd050-01/train.log",
+          "bytes": 671305,
+          "sha256": "5673e3536e904aa52f1e0d295796bf616c7b0b1e6531842ada234db4c8467750"
+        },
+        {
+          "path": "autoresearch/runs/128-wdscale-119/out/full/full-14400-wd050-01/status.json",
+          "local_path": "autoresearch/runs/128-wdscale-119/out/full/full-14400-wd050-01/status.json",
+          "bytes": 101,
+          "sha256": "f967d0d880ed33c26fdf2836cfa8c36a7369d2d83dea5adbfb1e69bb4d5f919c"
+        },
+        {
+          "path": "autoresearch/runs/128-wdscale-119/out/full/full-14400-wd050-01/executed-control.sh",
+          "local_path": "autoresearch/runs/128-wdscale-119/out/full/full-14400-wd050-01/executed-control.sh",
+          "bytes": 6942,
+          "sha256": "e4e3ef72655472ee7904bfd322495a38146363f0fd404c16006fb020c6796791"
+        },
+        {
+          "path": "autoresearch/runs/128-wdscale-119/out/full/full-14400-wd050-01/steps.log",
+          "local_path": "autoresearch/runs/128-wdscale-119/out/full/full-14400-wd050-01/steps.log",
+          "bytes": 4425,
+          "sha256": "1cf3fd98e61b1bcc642bd5aef4796084175702124e994a2d58b73e0f66a91070"
+        }
+      ]
+    }
+  ],
+  "canonical_source_sha256": "2fe2ae2a293f290dfb25481b6fbb5f5406ac7c59e0e0c4eb1b530d0afb074b18",
+  "selection_rule": "Latest finished complete paired pinned-scorer attempt per budget; incomplete and seed43 attempts are retained without selection.",
+  "execution": "No training or evaluation was launched during this handoff."
+}

@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "label": "20261031-08",
+  "checked_at_utc": "2026-10-31T11:13:34+00:00",
+  "base_package_sha256": "3e43ad0925f0e46aec0ce2c3cc71f957c47781c7c848a2f87a935984cc7f0a6f",
+  "v16_sha256": "7cd4167dd94cdb215b51918e58c6506267a9e1a8c3029dc0921c2d0e94fd4153",
+  "port_on_v16_sha256": "e02cc2591583680bb6ac197d574549af751bc95de4a38de3556bbb96b886b717",
+  "package_sha256": "a77728c411125cdaa9c1f168c43889cca96f1bf8706b5662906560c187234276",
+  "checks": {
+    "base": true,
+    "reads": true,
+    "diff": true,
+    "values": true,
+    "stream": true,
+    "inference": true,
+    "upload_settings": true,
+    "prepare": true
+  },
+  "values": {
+    "ZLOSS": "0.0001"
+  },
+  "stream": {
+    "batches": 40,
+    "equal": true,
+    "bos_tokens_base": 877,
+    "bos_tokens_package": 877
+  },
+  "frozen_lines": [
+    "ZLOSS = 1e-4   # (133 submission) frozen: predeclared probe value"
+  ],
+  "device_evidence": "none: CPU checks only"
+}

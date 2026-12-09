@@ -1,0 +1,14 @@
+{
+  "Comment": "Authorized run 60 preparation and execution",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-15T17:17:36.582Z",
+  "ExecutionElapsedTime": "PT2.344S",
+  "ExecutionEndDateTime": "2026-10-15T17:17:38.582Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "empty_cache () Clear Neuron device memory cache.\ndef empty_cache():\n    \"\"\"Clear Neuron device memory cache.\"\"\"\n    import torch_neuronx\n\n    torch_neuronx.empty_cache()\n\nexportlog {\"files\": 490, \"archive\": {\"name\": \"probe-600-07.tar.gz\", \"bytes\": 63484312, \"sha256\": \"81763cf9781051f64dde73c99c07a93f317e95104b8c0e1b07c33c4ea6ed190d\"}}\n\nmanifest_exists True\n",
+  "StandardErrorContent": "[W1015 17:17:38.309469767 OperatorEntry.cpp:208] Warning: Warning only once for all operators,  other operators may also be overridden.\n  Overriding a previously registered kernel for the same operator and the same dispatch key\n  operator: aten::gather.out(Tensor self, int dim, Tensor index, *, bool sparse_grad=False, Tensor(a!) out) -> Tensor(a!)\n    registered at /pytorch/build/aten/src/ATen/RegisterSchema.cpp:6\n  dispatch key: PrivateUse1\n  previous kernel: registered at /pytorch/build/aten/src/ATen/RegisterCPU_3.cpp:7637\n       new kernel: registered at NeuronDispatcher.cpp:0 (function operator())\n"
+}

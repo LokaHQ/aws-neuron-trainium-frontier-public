@@ -1,0 +1,195 @@
+{
+  "run": "61-depth-grow-fast",
+  "definition": "Diagnostics are raw per-update losses; timing medians use low steps >=100 and high >=growth+40. Exit status retained independently of completion markers.",
+  "probes": [
+    {
+      "attempt_id": "probe-300-01",
+      "source_sha256": "460cbf532fa62e6fe0b27c5a7035c8fa45e465ee374c7377bdbb15c35b980a24",
+      "status": {
+        "phase": "training",
+        "exit_code": 1,
+        "finished_at_utc": "2026-10-15T19:07:21.117131+00:00"
+      },
+      "optimizer_boundaries": 20,
+      "consecutive_boundaries": true,
+      "diagnostic_rows": 19,
+      "loss20": null,
+      "loss100": null,
+      "last_loss": 8.484432220458984,
+      "low_median_seconds": null,
+      "high_median_seconds": null,
+      "growth_step": null,
+      "checkpoint_produced": false,
+      "completion_marker": null,
+      "raw_log_sha256": "4808ef68e33bd723d642c4f12496712c3cfe46b9492d95f7520f17ce430a6397"
+    },
+    {
+      "attempt_id": "probe-300-02",
+      "source_sha256": "0e721555907e807f0d92b9a48b8cd26c562c6908af5c5a34dd7a20ac2c748591",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-15T19:19:15.194611+00:00"
+      },
+      "optimizer_boundaries": 294,
+      "consecutive_boundaries": true,
+      "diagnostic_rows": 294,
+      "loss20": 5.960386276245117,
+      "loss100": 3.9605016708374023,
+      "last_loss": 3.3708336353302,
+      "low_median_seconds": 0.9216793565137777,
+      "high_median_seconds": 1.0381881760258693,
+      "growth_step": 215,
+      "checkpoint_produced": false,
+      "completion_marker": "PROBE_COMPLETE updates=294 growth_step=215 charged_seconds=295.141; no checkpoint produced",
+      "raw_log_sha256": "72e4fa9cf628963221ad890dfe887eb0107083d4a03d6d281dce2161cefc84e0"
+    },
+    {
+      "attempt_id": "probe-300-03",
+      "source_sha256": "c1d389fd18d705ede09a9242cc0d37d5199544d2cd8d2c1e07bcad1e119dc8e4",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-15T19:32:05.743455+00:00"
+      },
+      "optimizer_boundaries": 279,
+      "consecutive_boundaries": true,
+      "diagnostic_rows": 279,
+      "loss20": 5.960386276245117,
+      "loss100": 3.948448657989502,
+      "last_loss": 3.4178388118743896,
+      "low_median_seconds": 0.9682549519930035,
+      "high_median_seconds": 1.0927693350240588,
+      "growth_step": 204,
+      "checkpoint_produced": false,
+      "completion_marker": "PROBE_COMPLETE updates=279 growth_step=204 charged_seconds=294.580; no checkpoint produced",
+      "raw_log_sha256": "792077e7e5976649f937cf5becebced6fa89f6a565545cfee43b5006a9c5f57f"
+    },
+    {
+      "attempt_id": "probe-300-04",
+      "source_sha256": "faae19a4ec7991bcfedf4c25f2bc186e5c468ab61afbc3f774cab7f73c097b32",
+      "status": {
+        "phase": "training",
+        "exit_code": 143,
+        "finished_at_utc": "2026-10-15T19:42:40.602514+00:00"
+      },
+      "optimizer_boundaries": 87,
+      "consecutive_boundaries": true,
+      "diagnostic_rows": 87,
+      "loss20": 6.297002792358398,
+      "loss100": null,
+      "last_loss": 4.948451519012451,
+      "low_median_seconds": null,
+      "high_median_seconds": null,
+      "growth_step": null,
+      "checkpoint_produced": false,
+      "completion_marker": null,
+      "raw_log_sha256": "173d6090b6a02b3e24449cb06627f5b6218ed9962cf4b192c99556ea2d03b895"
+    },
+    {
+      "attempt_id": "probe-300-05",
+      "source_sha256": "ab4260cb5e6aa6583e44f7805d27f707bef4572a30704d2a6fe69bc1677cc249",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-15T19:56:15.614246+00:00"
+      },
+      "optimizer_boundaries": 280,
+      "consecutive_boundaries": true,
+      "diagnostic_rows": 280,
+      "loss20": 5.960386276245117,
+      "loss100": 3.948448657989502,
+      "last_loss": 3.420525550842285,
+      "low_median_seconds": 0.9657101150369272,
+      "high_median_seconds": 1.0884767619427294,
+      "growth_step": 204,
+      "checkpoint_produced": false,
+      "completion_marker": "PROBE_COMPLETE updates=280 growth_step=204 charged_seconds=295.246; no checkpoint produced",
+      "raw_log_sha256": "4292e21afca46a0cbffd076ad7bf87b9131bce69d8959cb98bace663725d7cb1"
+    },
+    {
+      "attempt_id": "probe-300-06",
+      "source_sha256": "a3cbda1f3bc602e7b5b7e197afb71e106b7eabbcf884076131aacf48d7cb1e00",
+      "status": {
+        "phase": "training",
+        "exit_code": 143,
+        "finished_at_utc": "2026-10-15T20:16:33.524106+00:00"
+      },
+      "optimizer_boundaries": 210,
+      "consecutive_boundaries": true,
+      "diagnostic_rows": 210,
+      "loss20": 5.960377216339111,
+      "loss100": 3.9811367988586426,
+      "last_loss": 3.374199390411377,
+      "low_median_seconds": 0.9401126769953407,
+      "high_median_seconds": null,
+      "growth_step": null,
+      "checkpoint_produced": false,
+      "completion_marker": null,
+      "raw_log_sha256": "f980c844d65f8ff289321c5d32915700bcde937b1c9431f00bddebeb76cfddd6"
+    },
+    {
+      "attempt_id": "probe-300-07",
+      "source_sha256": "dc6c5e74bc5e61c389acca4031761b46ba6898ec0c529625ae6bca5bffac995d",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-15T20:29:58.506599+00:00"
+      },
+      "optimizer_boundaries": 280,
+      "consecutive_boundaries": true,
+      "diagnostic_rows": 280,
+      "loss20": 5.960377216339111,
+      "loss100": 3.9811367988586426,
+      "last_loss": 3.414728879928589,
+      "low_median_seconds": 0.9346351500134915,
+      "high_median_seconds": 1.0507919020019472,
+      "growth_step": 211,
+      "checkpoint_produced": false,
+      "completion_marker": "PROBE_COMPLETE updates=280 growth_step=211 charged_seconds=294.555; no checkpoint produced",
+      "raw_log_sha256": "33ba529de76aa6aae9a7618a83626ebc1f8f6bd4227d1019610a9853ac9cd60f"
+    },
+    {
+      "attempt_id": "probe-300-08",
+      "source_sha256": "0f16fdcecb180d690ebb73cd17e6495116ef1e0c7b46c1002c4bc047abe7b1a2",
+      "status": {
+        "phase": "training",
+        "exit_code": 1,
+        "finished_at_utc": "2026-10-15T20:50:51.946291+00:00"
+      },
+      "optimizer_boundaries": 100,
+      "consecutive_boundaries": true,
+      "diagnostic_rows": 99,
+      "loss20": 5.960504055023193,
+      "loss100": null,
+      "last_loss": 13.239062309265137,
+      "low_median_seconds": null,
+      "high_median_seconds": null,
+      "growth_step": null,
+      "checkpoint_produced": false,
+      "completion_marker": null,
+      "raw_log_sha256": "0e3cbff8ce84a3273076a41cf2833b2d93b3f1c7e83b6eb4977c494603739a6c"
+    },
+    {
+      "attempt_id": "probe-300-09",
+      "source_sha256": "b4585d69fb3b6946d6b7e1bdd0b0dc5be807769b8041e3bcd0a1b407cda9be57",
+      "status": {
+        "phase": "complete",
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-15T21:04:08.519986+00:00"
+      },
+      "optimizer_boundaries": 284,
+      "consecutive_boundaries": true,
+      "diagnostic_rows": 284,
+      "loss20": 5.960377216339111,
+      "loss100": 3.9811367988586426,
+      "last_loss": 3.3751864433288574,
+      "low_median_seconds": 0.9219039339805022,
+      "high_median_seconds": 1.0351410810253583,
+      "growth_step": 214,
+      "checkpoint_produced": false,
+      "completion_marker": "PROBE_COMPLETE updates=284 growth_step=214 charged_seconds=294.658; no checkpoint produced",
+      "raw_log_sha256": "3c76834da6abe3df21c1d90917c889af57054b1ed04082341aee3cef76635342"
+    }
+  ]
+}

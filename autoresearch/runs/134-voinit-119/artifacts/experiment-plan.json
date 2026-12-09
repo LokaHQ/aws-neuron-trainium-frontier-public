@@ -1,0 +1,73 @@
+{
+  "run": "134-voinit-119",
+  "declared_at_utc": "2026-10-29T15:30:00Z",
+  "authority": "the collaborator, 2026-10-29: 'OK, plan everything, even the ideas that might seem very strange ... Every idea is worth to try if we have time, and, of course, results should also guide us.' (reports/Experiment plan to Nov 4.md, item A2; number claimed in the coordination file 2026-10-29T14:12:55Z)",
+  "mechanism": "The parent zero-initializes every attention out-projection c_proj (and MLP c_proj), so attention adds nothing to the residual stream at step 0 and the V/O pair must first break that symmetry. modded-nanogpt record 64 (2026-01-30, PR #214 'Mimetic V-O Initialization', records/track_1_short/2026-01-30_MimeticValueOutput; 1575 -> 1555 steps, -1.16 s, about -1.2% time to target) initializes per head W_V = sqrt(beta) I + N(0, 0.01^2) and W_O = -sqrt(beta) I + N(0, 0.01^2) with beta 0.05 (beta >= 0.10 destabilized; mimetic Q-K gave nothing), after Trockman & Kolter 2023, 'Mimetic Initialization of Self-Attention Layers', arXiv:2305.09828: trained heads develop W_O W_V ~ -beta I, so starting near it skips early steps. The record keeps the MLP c_proj at zero; so does this run. Probe question: does an early-training head start survive to a better 1,800 s val BPB at our width (1536, 12 heads x 128) and with our value embeddings, XSA layers and Muon/Anvil matrices.",
+  "parent": {
+    "run": "119-autodata-103",
+    "source_path": "/mnt/frontier-data/autodata-analysis/taskmix/train_v14.py",
+    "train_py_sha256_prefix": "f0bf1ecf",
+    "configuration": "maxcore02 (package_119.MAXCORE02_ENV), the configuration of 119 probe-1800-relaid-maxcore02-01",
+    "inference_py": "run 119's (run 103's), unchanged"
+  },
+  "source": {
+    "train_py_sha256": "71641f9b248afa562ad54ed144129beea1a3d5e4792c83877e1d0e48e07fedf9",
+    "generator": "support/port134.py (3 anchored edits)"
+  },
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "local_checks": "support/check_134.py passed (artifacts/local-checks.json)",
+  "change": {
+    "switch": "R134_OUT_INIT (unset: the parent bit for bit) with R134_OUT_INIT_SCALE",
+    "mimetic": "after the parent's init draws, each block's V slice of c_qkv (rows 2n..3n, orthogonal in the parent) := sqrt(beta) I + 0.01 N and attn.c_proj (zero in the parent) := -sqrt(beta) I + 0.01 N; beta = R134_OUT_INIT_SCALE. Heads tile the channels, so the record's per-head identity blocks are the full identity.",
+    "normal": "attn.c_proj := N(0, (R134_OUT_INIT_SCALE / sqrt(1536))^2); not declared for a probe here",
+    "rng": "the new numbers come from a dedicated CPU torch.Generator seeded 42134 (seed 42, run 134), drawn per block V then O; the global seed-42 stream is not touched, so every other parameter's initialization is bitwise the parent's (checked on CPU)",
+    "noise_width_note": "the record's absolute noise std 0.01 is kept at our width 1536 (record: 768), so the noise's output contribution relative to the identity part is ~1.4x the record's (sqrt(1536)*0.01/sqrt(0.05) = 1.75 vs 1.24)"
+  },
+  "topology": "64 ranks, LNC2, device batch 16, 1,048,576-token updates, seed 42, prepare's reader, all 6,500 permitted shards verified",
+  "attempts": [
+    {
+      "label": "voinit",
+      "attempt": "probe-1800-voinit-01",
+      "switches": {
+        "R134_OUT_INIT": "mimetic",
+        "R134_OUT_INIT_SCALE": "0.05"
+      },
+      "env": "R134_OUT_INIT=mimetic R134_OUT_INIT_SCALE=0.05 + maxcore02 switches",
+      "command": "bash autoresearch/runs/134-voinit-119/support/run_probe.sh voinit mimetic 0.05"
+    }
+  ],
+  "budget": "1800 s, then both pinned scorers (public BPB, full 22-task CORE at sequence length 1024)",
+  "control": {
+    "attempt": "119-autodata-103 probe-1800-relaid-maxcore02-01",
+    "updates": 2091,
+    "val_bpb": 0.81192,
+    "core": 0.2246,
+    "train_loss_at_updates": {
+      "10": 7.9773,
+      "100": 3.8909,
+      "300": 3.1464,
+      "500": 2.9964,
+      "1000": 2.7017
+    }
+  },
+  "noise": "probe CORE SD ~0.0034 pooled; probe BPB between equivalent runs within ~0.0003",
+  "numerical_bounds": "unchanged from run 119/103; any non-finite loss stops the run (bad-loss abort unchanged)",
+  "decision_criterion": {
+    "pass": "val BPB <= 0.811120 (control - 0.0008) at a similar update count AND CORE >= 0.2146 (control - 0.010); probe CORE can only veto",
+    "fail": "otherwise; a loss divergence or a slower step rate (beyond ~1% fewer updates) is reported as such",
+    "follow_up": "a pass is provisional and needs a fresh 14400 s run on an explicit order"
+  },
+  "compliance": {
+    "large_tensors": "unchanged from run 119/103: hashed memory tables start at zero and change only through gradients of the model's own loss; the V/O matrices are ordinary gradient-trained parameters whose initialization (identity plus seeded noise) carries no training-data information",
+    "remaining_checkpoint_bytes": "unchanged from run 103 (stored-data receipt of 103 full-14400-01); no new tensors",
+    "fitted_values": "none",
+    "hyperparameters": "beta 0.05 and noise 0.01 from the published record; seed 42134 fixed before any run",
+    "training_text": "prepare's reader over shards 00000-06499 with maxcore02's re-laid layouts of the same text, as 119 probe-1800-relaid-maxcore02-01"
+  },
+  "risks": [
+    "FP8 QKV uses one per-tensor amax scale over [Q;K;V]: the mimetic V diagonal (~0.26) raises amax about 2x over the orthogonal entries, moving Q/K one binade lower in e4m3 (simulated error in local-checks.json)",
+    "the bad-loss abort is unchanged; the record saw instability only at beta >= 0.10",
+    "the attention residual branch is nonzero from step 0; Muon/Anvil and the late EMA are unchanged"
+  ],
+  "cost": "about 1 device-hour (1,800 s training plus compile, public BPB, CORE)"
+}

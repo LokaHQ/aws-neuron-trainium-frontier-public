@@ -1,0 +1,68 @@
+{
+  "run": "122-curriculum-103",
+  "declared_at_utc": "2026-10-28T16:05:00Z",
+  "authority": "the collaborator, 2026-10-28 (session chat): 'prepare all items for probes, let's test everything, sequentially' (SLM literature report, item 5: easy-first curriculum warmup by selection)",
+  "mechanism": "Before rank-agreed progress 0.4, a document that passes run 103's length rule is kept only when its approximate Flesch reading ease (computed on the loader thread from its own text) is at least 45, about the easier 46% of the length-rule survivors (45% of their words) on 6,500 sampled documents; from progress 0.4 on, run 103's stream rule again. Literature: 'Beyond Random Sampling' (arXiv:2506.11300) found curricula by Flesch / MTLD / compression ratio reach the baseline in 18-45% fewer steps and keep gains mainly as a warmup followed by random sampling (+3.2 average points with Flesch at 1B/20B tokens); ordering by perplexity degraded late.",
+  "parent": {
+    "run": "103-layouts-noom-97",
+    "train_py_sha256_prefix": "f10fa954",
+    "inference_py": "run 103's, unchanged"
+  },
+  "source": {
+    "train_py_sha256": "42d764ee5759087f08795f7f6eaa16eca639b8091654f74bc9c7b9117e76cbfe",
+    "generator": "support/port122.py (3 anchored edits)"
+  },
+  "local_checks": "support/check_122.py passed 2026-10-28T15:52Z (artifacts/local-checks.json)",
+  "topology": "64 ranks, LNC2, device batch 16, 1,048,576-token updates, seed 42, prepare's reader, all 6,500 permitted shards verified",
+  "probes": [
+    {
+      "attempt": "probe-1800-flesch45-until040-01",
+      "env": "R122_UNTIL=0.4 R122_FLESCH_MIN=45"
+    }
+  ],
+  "budget": "1800 s, then both pinned scorers (support/run_probe.sh LABEL); a 14400 s run only on the collaborator’s explicit order",
+  "control": {
+    "attempt": "114-anneal-103 probe-1800-ctl-01",
+    "updates": 2226,
+    "val_bpb": 0.8060545375968764,
+    "core": 0.20200894873286035
+  },
+  "noise": "single-probe CORE noise about +/-0.007 (120 prefetch-02 vs 114 ctl-01 at matched loss)",
+  "numerical_bounds": "unchanged from run 103; any non-finite loss stops the probe",
+  "decision_criterion": {
+    "pass": "probe composite change (0.9799 dBPB - 1.4479 dCORE) at most -0.006, with val BPB not worse than the control's by more than 0.001 (the cooldown runs on run 103's stream) and at least 2,190 updates (loader cost)",
+    "next": "a pass: a second probe at UNTIL 0.25 or a stricter threshold to find the shape, then propose a four-hour run; a CORE gain with a BPB loss: try UNTIL 0.25",
+    "fail": "close"
+  },
+  "compliance": {
+    "large_tensors": "unchanged from run 103",
+    "remaining_checkpoint_bytes": "unchanged from run 103",
+    "fitted_values": "none: the Flesch score is a fixed formula on each document's own text, computed in the run",
+    "hyperparameters": "UNTIL 0.4 and FLESCH_MIN 45 chosen by hand from the paper's warmup length and the sampled Flesch distribution (median 42.8)",
+    "training_text": "prepare's reader over shards 00000-06499: filtering and reordering only"
+  },
+  "cost": "about 55 minutes of device time",
+  "result": {
+    "probe-1800-flesch45-until040-01": {
+      "started_at_utc": "2026-10-28T22:36:11Z",
+      "finished_at_utc": "2026-10-28T22:51:44Z",
+      "phase": "training",
+      "exit_code": 1,
+      "updates": 644,
+      "loss_at": {
+        "100": 3.908,
+        "300": 3.2139,
+        "500": 3.0763,
+        "640": 2.961
+      },
+      "control_loss_at": {
+        "100": 4.0093,
+        "300": 3.1866,
+        "500": 3.0404
+      },
+      "failure": "the fixed numerical check stopped the run: 'RuntimeError: bad loss detected: nan' on all 64 ranks right after update 644 (the bad flag is a MAX over ranks); the logged loss was healthy up to update 640 (2.9610), with no spike before it",
+      "verdict": "no result: a non-finite loss in the curriculum phase (only Flesch >= 45 survivors, progress < 0.40). The cause is not identified (no checkpoint; the same seed and stream would likely reproduce it). The numerical check is not loosened. Not retried tonight",
+      "checkpoint": "none (no final.pt was written)"
+    }
+  }
+}

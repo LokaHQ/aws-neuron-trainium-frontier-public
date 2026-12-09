@@ -1,0 +1,1 @@
+# Pkgtest copy of submission-f5r--01: + R119_HOSTMEM_RESERVE='100', R119_NGRAM_BUILD_AT='0.83' (probe values), R153_SAVE_FIXED='0', R153_SAVE_SAFETY='0.5' (the probe path runs; the 1800 s reserve stays below the late-EMA limit). Device check only. Never submit.

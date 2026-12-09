@@ -1,0 +1,72 @@
+{
+  "run_id": "148-best-147",
+  "submission_id": "sub-a9bf53d0",
+  "status": "FAILED",
+  "observed_at_utc": "2026-11-02T01:44:40.207499+00:00",
+  "source": "Authenticated portal My Submissions row and Details card",
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "error": "USER_TRAINING_CRASHED: train.py crashed (exit=1, status=no_checkpoint): 2026-Nov-01 21:37:33.879552 1680260:1685010 ERROR NRT:nrt_tensor_allocate Failed to allocate nrt tensor UNNAMED",
+  "exit_code": 1,
+  "checkpoint_status": "no_checkpoint",
+  "official_val_bpb": null,
+  "official_core": null,
+  "local_run_unchanged": {
+    "attempt": "full-14400-best-a-full-01",
+    "status": {
+      "phase": "complete",
+      "exit_code": 0,
+      "attempt": "full-14400-best-a-full-01",
+      "mode": "full",
+      "budget_seconds": 14400,
+      "train_py_sha256": "3f6ec9bdf3549c298ef8a73b74f29657fc1c1628a7350b981f53c65e82138b71",
+      "env_sha256": "c12ec0da0afc942cc5bea7729fe60ca4d3d3d64ebde197054d46d03876be6abd",
+      "training": {
+        "start_epoch": 1793551115.669725,
+        "end_epoch": 1793565719.5804334,
+        "wall_seconds": 14603.9
+      },
+      "public_bpb": {
+        "start_epoch": 1793565729.5128407,
+        "end_epoch": 1793566104.3857198,
+        "wall_seconds": 374.9
+      },
+      "core": {
+        "start_epoch": 1793566104.940415,
+        "end_epoch": 1793567447.828972,
+        "wall_seconds": 1342.9
+      },
+      "finished_at_utc": "2026-11-01T21:10:48.420229+00:00"
+    },
+    "core": 0.34592330563766904,
+    "val_bpb": 0.7021429046956796
+  },
+  "diagnosis": {
+    "fatal_cause_confirmed": false,
+    "official_log_available": "Portal exposes the one-line summary only; no full traceback, training progress or memory dump is exposed.",
+    "successful_local_identical_error_count": 346,
+    "first_local_error_line": 2243,
+    "local_tracebacks": 0,
+    "local_allocated_peak_gib": 19.645,
+    "local_reserved_peak_gib": 21.988,
+    "leading_suspect": "Device HBM pressure/fragmentation around transient 512 MiB packed-Muon split reduce-scatter buffers. Existing run150 diagnostics identify local recovered allocation events in this path; this does not establish the official fatal cause.",
+    "other_unresolved": "Official runtime/environment, cold compilation and finalization/deadline behavior cannot be distinguished without the official full log.",
+    "submitted_training_dtype": "BF16 (source-level main calls compute_dtype_for(neuron)); FP32 is inference-only.",
+    "final_package_native_validation": false,
+    "final_package_cpu_validation": true,
+    "documentation_compaction_executable_ast_equal": true
+  },
+  "server_comparison": {
+    "ssm_commands": [
+      "761efe81-14b0-498f-afb2-64a0699e3a1a",
+      "ec91b570-f237-4a4e-bdcc-cabd1655533a"
+    ],
+    "runtime_versions": {
+      "torch": "2.11.0+cpu",
+      "torch-neuronx": "2.11.3.0.0+unknown.dev",
+      "neuronx-cc": "2.26.6360.0+6f180f47",
+      "nki": "0.5.0+28631259367.ga768afa6"
+    },
+    "existing_analysis": "server-allocation-analysis-20261102.txt"
+  },
+  "actions": "Read-only investigation; no training source edit, native device job or resubmission."
+}

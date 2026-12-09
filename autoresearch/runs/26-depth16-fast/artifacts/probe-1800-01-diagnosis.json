@@ -1,0 +1,209 @@
+{
+  "attempt": "probe-1800-01",
+  "symptom": "From update 5 the loss diverged from 25-depth16 (same model, init, data and schedule): update 10 EMA 9.9969 vs 8.2446; +0.107 nats over updates 800-1000. Same kernels track 06 at 9 blocks.",
+  "control_25_depth16": {
+    "4": 9.8841,
+    "10": 8.2446,
+    "20": 6.7555
+  },
+  "captures_21_updates_no_checkpoint": {
+    "repro_packed": {
+      "dir": "bisect/01-none",
+      "change": "none (probe-1800-01 source)",
+      "losses": {
+        "4": {
+          "ema_loss": 9.8846,
+          "dt_s": 0.3
+        },
+        "10": {
+          "ema_loss": 9.9969,
+          "dt_s": 0.31
+        },
+        "20": {
+          "ema_loss": 8.6377,
+          "dt_s": 0.3
+        }
+      },
+      "log": "/mnt/frontier-data/frontier-attempts/26-depth16-fast/bisect/01-none/train.log"
+    },
+    "packed_comm_off": {
+      "dir": "bisect/02-PACKED_COMM",
+      "change": "PACKED_COMM=False",
+      "losses": {
+        "4": {
+          "ema_loss": 9.8841,
+          "dt_s": 0.34
+        },
+        "10": {
+          "ema_loss": 8.2443,
+          "dt_s": 0.34
+        },
+        "20": {
+          "ema_loss": 6.7566,
+          "dt_s": 0.34
+        }
+      },
+      "log": "/mnt/frontier-data/frontier-attempts/26-depth16-fast/bisect/02-PACKED_COMM/train.log"
+    },
+    "contiguous_grads": {
+      "dir": "fix/01-none",
+      "change": "Muon gradients made contiguous before packing (they already were)",
+      "losses": {
+        "4": {
+          "ema_loss": 9.8846,
+          "dt_s": 0.3
+        },
+        "10": {
+          "ema_loss": 9.9969,
+          "dt_s": 0.31
+        },
+        "20": {
+          "ema_loss": 8.6377,
+          "dt_s": 0.31
+        }
+      },
+      "log": "/mnt/frontier-data/frontier-attempts/26-depth16-fast/fix/01-none/train.log"
+    },
+    "sync_before_publish": {
+      "dir": "syncfix/01-none",
+      "change": "device synchronize before each loader fetch",
+      "losses": {
+        "4": {
+          "ema_loss": 9.8846,
+          "dt_s": 0.31
+        },
+        "10": {
+          "ema_loss": 9.9969,
+          "dt_s": 0.31
+        },
+        "20": {
+          "ema_loss": 8.6377,
+          "dt_s": 0.31
+        }
+      },
+      "log": "/mnt/frontier-data/frontier-attempts/26-depth16-fast/syncfix/01-none/train.log"
+    },
+    "fp32_muon_grad_rs": {
+      "dir": "fp32fix/01-none",
+      "change": "Muon gradients reduce-scattered in fp32 (the repair)",
+      "losses": {
+        "4": {
+          "ema_loss": 9.8841,
+          "dt_s": 0.31
+        },
+        "10": {
+          "ema_loss": 8.2441,
+          "dt_s": 0.33
+        },
+        "20": {
+          "ema_loss": 6.7561,
+          "dt_s": 0.31
+        }
+      },
+      "log": "/mnt/frontier-data/frontier-attempts/26-depth16-fast/fp32fix/01-none/train.log"
+    }
+  },
+  "single_core_device_checks": {
+    "compiled_vs_eager_fp8_prep_all_and_pack_chunks": {
+      "fp8_prep_all_depth9": {
+        "outputs": 54,
+        "max_rel": 0.002837417593534231,
+        "mismatched": [],
+        "mismatch_count": 0
+      },
+      "pack_chunks_depth9": {
+        "outputs": 1,
+        "max_rel": 0.0,
+        "mismatched": [],
+        "mismatch_count": 0,
+        "chunks": 30,
+        "tail_pad": 0,
+        "tail": 106954752,
+        "tensors": 36,
+        "bitwise_equal": true,
+        "mismatched_segments": []
+      },
+      "fp8_prep_all_depth16": {
+        "outputs": 96,
+        "max_rel": 0.003008184288816885,
+        "mismatched": [],
+        "mismatch_count": 0
+      },
+      "pack_chunks_depth16": {
+        "outputs": 1,
+        "max_rel": 0.0,
+        "mismatched": [],
+        "mismatch_count": 0,
+        "chunks": 54,
+        "tail_pad": 2097152,
+        "tail": 31457280,
+        "tensors": 64,
+        "bitwise_equal": true,
+        "mismatched_segments": []
+      }
+    },
+    "compiled_fp8_prep_on_packed_live_views": {
+      "depth9": {
+        "depth": 9,
+        "live_bytes": 377487360,
+        "matrices": 36,
+        "bad_count": 0,
+        "max_compiled_rel": 0.0,
+        "min_bad_byte_offset": null,
+        "max_good_byte_offset": 373293056,
+        "bad": []
+      },
+      "depth16": {
+        "depth": 16,
+        "live_bytes": 679477248,
+        "matrices": 64,
+        "bad_count": 0,
+        "max_compiled_rel": 0.0,
+        "min_bad_byte_offset": null,
+        "max_good_byte_offset": 666894336,
+        "bad": []
+      }
+    },
+    "live_refresh_and_setup_copies": {
+      "chunks30": {
+        "chunks": 30,
+        "live_bytes": 377487360,
+        "refresh_bad_chunks": [],
+        "setup_bad_chunks": []
+      },
+      "chunks54": {
+        "chunks": 54,
+        "live_bytes": 679477248,
+        "refresh_bad_chunks": [],
+        "setup_bad_chunks": []
+      }
+    },
+    "conclusion": "All exact or within bf16 tolerance at 9 and 16 blocks; not the cause."
+  },
+  "cpu_emulation": "support/packed_step_emulation.py: packed owner updates reproduce the unpacked optimizer at 9 and 16 blocks for all output and MLP-down matrices; Q/K/V and MLP-up updates differ by ~7.7% at both depths from the bf16 gradient rounding alone.",
+  "in_run_checks": {
+    "reduce_scatter_vs_all_reduce_update0_and_update5": "all 64 ranks match (Muon and tables)",
+    "live_weights_vs_gathered_masters_update5": "all 54 chunks match on all ranks",
+    "logs": [
+      "/mnt/frontier-data/frontier-attempts/26-depth16-fast/rscheck/01-none/train.log",
+      "/mnt/frontier-data/frontier-attempts/26-depth16-fast/rscheck2/01-none/train.log"
+    ]
+  },
+  "localization": {
+    "trace": "/mnt/frontier-data/frontier-attempts/26-depth16-fast/trace2",
+    "finding": "Optimizer step 4 gave layer 11's attention output projection (Anvil group (1024,1024) index 23; owner rank 51, chunk 51 unit 2) an update of norm 6727.9 (unpacked: 0.0373); the weight norm jumped from 0.119 to 6727.9 and training then recovered only slowly.",
+    "replay": "support/replay_owner_update.py on the dumped rank-51 inputs: device update norms 0.0464 / 0.0485 / 6727.86 for units 0-2 vs eager CPU 0.0541 / 0.0474 / 0.196. The unit-2 gradient is near rank 1 (largest singular value 0.952 after the 1.05 Frobenius normalization) and its Newton-Schulz Frobenius norm grows to 17.9 on CPU (about 5 for the other units): the polynomial maps amplify the bf16 rounding noise of the packed gradient into full-rank directions and the device bf16 iteration diverged.",
+    "dump": "/mnt/frontier-data/frontier-attempts/26-depth16-fast/dump/01-none/owner51-step4.pt"
+  },
+  "root_cause": "17-comm-pack reduce-scatters Muon gradients in COMM_DTYPE (bf16) while the unpacked optimizer reduces them in fp32. Near-low-rank early gradients plus bf16 rounding noise make the Anvil Newton-Schulz maps unstable on device; at 16 blocks one owner update diverged at optimizer step 4.",
+  "repair": "MUON_GRAD_DTYPE = torch.float32 for the packed Muon reduce-scatter input and owner gradient shard (tables already used fp32); weights still all-gather in COMM_DTYPE. Capture with the repair matches the control (update 10: 8.2441 vs 8.2446) at the packed step time (~0.31 s).",
+  "scripts": [
+    "support/device_check_depth16.py",
+    "support/device_check_views.py",
+    "support/device_check_copy.py",
+    "support/packed_step_emulation.py",
+    "support/flag_bisect.py",
+    "support/replay_owner_update.py"
+  ],
+  "relevance_to_9_blocks": "The bf16 Muon gradient reduce-scatter is unchanged in 17-24 at 9 blocks; no divergence was observed there, but the same amplification exists and was not measured at 14400 s."
+}

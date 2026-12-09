@@ -1,0 +1,40 @@
+{
+  "run_id": "97-omscale-93",
+  "files": [
+    {
+      "path": "autoresearch/runs/97-omscale-93/artifacts/final-pt-sha256-bpb97-04.txt",
+      "bytes": 114,
+      "sha256": "0689188079074b838d34a598dae58980bd9d6ca514d57b7d06ca70f050070b5d"
+    },
+    {
+      "path": "autoresearch/runs/97-omscale-93/artifacts/experiment-plan.json",
+      "bytes": 5717,
+      "sha256": "39dbcf6c25f4ccffb138afabdb396316e37be8c9089c4ecf2110615737971a03"
+    },
+    {
+      "path": "autoresearch/runs/97-omscale-93/artifacts/final-pt-sha256-bpb97-03.txt",
+      "bytes": 114,
+      "sha256": "d75a5c981847649f7814588d91d3ee4c8596a359c35b4cd917af386cbb417283"
+    }
+  ],
+  "local_only_profiling_files": [],
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "archive": {
+    "bytes": 3792,
+    "sha256": "1fa2a13585c1cb0129416b99b3d8ab0f17e5bc720d33f8cab7fbe1dec7a36bc3"
+  },
+  "parts": [
+    {
+      "name": "repository-evidence-20261105-complete.tar.gz.part-000",
+      "bytes": 3792,
+      "sha256": "1fa2a13585c1cb0129416b99b3d8ab0f17e5bc720d33f8cab7fbe1dec7a36bc3"
+    }
+  ],
+  "restore": "Concatenate parts in listed order, verify the concatenated SHA256, extract gzip tar, then verify each file against _repository-manifest.json.",
+  "raw_snapshot": {
+    "path": "autoresearch/runs/97-omscale-93/out/import-20261105-complete/server-snapshot-20261105-complete.tar.gz",
+    "bytes": 4161,
+    "sha256": "649bf171517bcf2fe3a50425bb193206c87d0476294e7e950ea50db60127d036",
+    "storage": "Local ignored output; complete source snapshot including large historical profiles."
+  }
+}

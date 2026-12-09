@@ -1,0 +1,129 @@
+{
+  "evaluation_only": true,
+  "cases": [
+    {
+      "task": "lambada_openai",
+      "shuffled_idx": 0,
+      "evaluation_only": true,
+      "question_excerpt": "\"Sad is when you lose your daughter before marriage.\" Her mother drove her words home by meeting her daughter's eyes as she said, \"I do hope you enjoy your new family more than you",
+      "gold": " Zhang",
+      "teacher_forced_prediction": " you",
+      "first_wrong": 0
+    },
+    {
+      "task": "lambada_openai",
+      "shuffled_idx": 2,
+      "evaluation_only": true,
+      "question_excerpt": "Once again, he slid his dark sunglasses down his nose and drilled into her with his fierce golden eyes.\n\nHelena's body stiffened. \"Darn it,\" she spoke under her breath. Where had t",
+      "gold": " cab",
+      "teacher_forced_prediction": " new",
+      "first_wrong": 0
+    },
+    {
+      "task": "agi_eval_lsat_ar",
+      "shuffled_idx": 2,
+      "evaluation_only": true,
+      "question_excerpt": "If M is the only chemist selected for the panel, which one of the following must be true?",
+      "gold": "C",
+      "prediction": "D",
+      "losses": [
+        1.90455,
+        1.32901,
+        1.30557,
+        1.16487
+      ]
+    },
+    {
+      "task": "agi_eval_lsat_ar",
+      "shuffled_idx": 4,
+      "evaluation_only": true,
+      "question_excerpt": "If Lan does not lead a Wednesday session, then which one of the following lab assistants must lead a Thursday session?",
+      "gold": "B",
+      "prediction": "D",
+      "losses": [
+        1.84546,
+        1.63763,
+        1.5029,
+        0.86199
+      ]
+    },
+    {
+      "task": "bigbench_cs_algorithms",
+      "shuffled_idx": 3,
+      "evaluation_only": true,
+      "question_excerpt": "Determine whether the given sequence of parentheses is properly matched.\n\nSequence: [ ] ( ) [ [ [ ] ] ]\nValid/Invalid?",
+      "gold": " Valid",
+      "teacher_forced_prediction": " Inid",
+      "first_wrong": 0
+    },
+    {
+      "task": "bigbench_cs_algorithms",
+      "shuffled_idx": 9,
+      "evaluation_only": true,
+      "question_excerpt": "Determine whether the given sequence of parentheses is properly matched.\n\nSequence: [ ] { ( ) } [ ( ) ( { } [ { } { } ] ) ]\nValid/Invalid?",
+      "gold": " Valid",
+      "teacher_forced_prediction": " Inid",
+      "first_wrong": 0
+    },
+    {
+      "task": "squad",
+      "shuffled_idx": 5,
+      "evaluation_only": true,
+      "question_excerpt": "Where is this housing style being developed recently?",
+      "gold": " the Ouseburn valley",
+      "teacher_forced_prediction": " O Ouseburn valley",
+      "first_wrong": 0
+    },
+    {
+      "task": "squad",
+      "shuffled_idx": 11,
+      "evaluation_only": true,
+      "question_excerpt": "Why does the Rhine water fall into depths at the Rheinbrech?",
+      "gold": " greater density of cold water",
+      "teacher_forced_prediction": " because density of cold water",
+      "first_wrong": 0
+    },
+    {
+      "task": "coqa",
+      "shuffled_idx": 0,
+      "evaluation_only": true,
+      "question_excerpt": "what is their investment connection with Yugoslavia?",
+      "gold": " telecommunications company OTE",
+      "teacher_forced_prediction": " yes\n OTE",
+      "first_wrong": 0
+    },
+    {
+      "task": "coqa",
+      "shuffled_idx": 1,
+      "evaluation_only": true,
+      "question_excerpt": "Where do they rank in the top 3?",
+      "gold": " Romania and Serbia",
+      "teacher_forced_prediction": " ia\n Serbia",
+      "first_wrong": 0
+    },
+    {
+      "task": "boolq",
+      "shuffled_idx": 4,
+      "evaluation_only": true,
+      "question_excerpt": "is turkey a part of the european union?",
+      "gold": "no",
+      "prediction": "yes",
+      "losses": [
+        2.18403,
+        0.12701
+      ]
+    },
+    {
+      "task": "boolq",
+      "shuffled_idx": 6,
+      "evaluation_only": true,
+      "question_excerpt": "is there a bridge between morocco and spain?",
+      "gold": "no",
+      "prediction": "yes",
+      "losses": [
+        2.13138,
+        0.13956
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+SSM command: c6ec2f0b-fa93-4e67-bcd6-92972debac7d
+[W1011 03:32:56.187158894 OperatorEntry.cpp:208] Warning: Warning only once for all operators,  other operators may also be overridden.
+  Overriding a previously registered kernel for the same operator and the same dispatch key
+  operator: aten::gather.out(Tensor self, int dim, Tensor index, *, bool sparse_grad=False, Tensor(a!) out) -> Tensor(a!)
+    registered at /pytorch/build/aten/src/ATen/RegisterSchema.cpp:6
+  dispatch key: PrivateUse1
+  previous kernel: registered at /pytorch/build/aten/src/ATen/RegisterCPU_3.cpp:7637
+       new kernel: registered at NeuronDispatcher.cpp:0 (function operator())
+
+compiler /home/ubuntu/workspace/native_venv/bin/neuronx-cc
+torch-neuronx 2.11.3.0.0+unknown.dev
+nki 0.5.0+28631259367.ga768afa6
+neuronx-cc 2.26.6360.0+6f180f47
+activation (dst, op, data, bias=None, scale=1.0, reduce_op=None, reduce_res=None, reduce_cmd=<reduce_cmd.idle: 0>, name=None)
+dma_copy (dst, src, priority=None, oob_mode=<oob_mode.error: 0>, dge_mode=<dge_mode.unknown: 0>, engine=<engine.unknown: 0>, name=None)
+nc_matmul (dst, stationary, moving, is_stationary_onezero=False, is_moving_onezero=False, is_transpose=False, accumulate=None, tile_position=(), tile_size=(), perf_mode=<matmul_perf_mode.none: 'none'>, name=None)
+private_hbm MemoryRegion.private_hbm
+def map_external_dtype_to_torch(nki_or_numpy_dtype: _t.Any) -> torch.dtype:
+    """Map external dtype objects to torch.dtype.
+
+    Supports:
+    - NeuronXCC starfish dtype objects (e.g., ndt.bfloat16)
+    - NumPy dtypes (np.float32, np.int32, np.dtype("float32"), etc.)
+    - Falls back to torch.float32 when unknown
+
+    Args:
+        nki_or_numpy_dtype: External dtype object
+
+    Returns:
+        torch.dtype corresponding to the input dtype
+    """
+    # Already a torch dtype
+    if isinstance(nki_or_numpy_dtype, torch.dtype):
+        return nki_or_numpy_dtype
+
+    # NeuronXCC starfish dtype: explicitly handle bf16 and float8 which lack a NumPy dtype
+    if _ndt is not None:
+        target = get_platform_target()
+        if nki_or_numpy_dtype is getattr(_ndt, "bfloat16", object()):
+            return torch.bfloat16
+        if nki_or_numpy_dtype is getattr(_ndt, "float8_e5m2", object()):
+            return torch.float8_e5m2
+        if nki_or_numpy_dtype is getattr(_ndt, "float8_e4m3", object()):
+            if is_float8_e4m3_supported():
+                return torch.float8_e4m3fn
+            raise RuntimeError(f"Unexpected dtype {nki_or_numpy_dtype} for platform {target}")
+        if nki_or_numpy_dtype is getattr(_ndt, "float8_e4m3fn", object()):
+            if not is_float8_e4m3fn_supported():
+                raise RuntimeError(f"Unsupported dtype {nki_or_numpy_dtype} for platform {target}")
+            return torch.float8_e4m3fn
+
+    # NumPy direct matches
+    if np is not None:
+        # Handle np.dtype instances
+        if isinstance(nki_or_numpy_dtype, getattr(np, "dtype", ())):  # type: ignore[arg-type]
+            # Normalize to the canonical scalar type (e.g., np.float32)
+            kind = getattr(nki_or_numpy_dtype, "type", None)
+            if kind in _NUMPY_TO_TORCH_MAP:
+                return _NUMPY_TO_TORCH_MAP[kind]
+            # Try by name string as a fallback
+            name = getattr(nki_or_numpy_dtype, "name", "")
+            if name:
+                try:
+                    return {
+                        "float32": torch.float32,
+                        "float16": torch.float16,
+                        "float64": torch.float64,
+                        "int32": torch.int32,
+                        "int64": torch.int64,
+                        "int16": torch.int16,
+                        "int8": torch.int8,
+                        "uint8": torch.uint8,
+                        "bool": torch.bool,
+                        "bool_": torch.bool,
+                    }[name]
+                except KeyError:
+                    pass
+
+        # Handle canonical NumPy scalar types directly (e.g., np.float32)
+        if nki_or_numpy_dtype in _NUMPY_TO_TORCH_MAP:
+            return _NUMPY_TO_TORCH_MAP[nki_or_numpy_dtype]
+
+    if nki_or_numpy_dtype in _STR_TO_TORCH_MAP:
+        return _STR_TO_TORCH_MAP[nki_or_numpy_dtype]
+
+    raise RuntimeError(f"Unrecognized dtype {nki_or_numpy_dtype}")
+
+
+SSM status: Success

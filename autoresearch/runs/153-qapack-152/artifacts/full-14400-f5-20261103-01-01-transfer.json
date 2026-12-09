@@ -1,0 +1,337 @@
+{
+  "run_id": "153-qapack-152",
+  "attempt_id": "full-14400-f5-20261103-01-01",
+  "stage": "full",
+  "instance_id": "i-REDACTED",
+  "server_checkout": "/home/ubuntu/aws-neuron-trainium-frontier",
+  "server_commit": "309ec8f7dc0ed6d109e4ab568ca633456742046d",
+  "exported_at_utc": "2026-11-03T16:44:56.305306+00:00",
+  "archive": {
+    "name": "full-14400-f5-20261103-01-01.tar.gz",
+    "bytes": 799320,
+    "sha256": "4e9693a666339810d574cefbcbe6e7ace99db9c888d627a21da60602c1c527b5"
+  },
+  "verified_at_utc": "2026-11-03T16:45:15.698009+00:00",
+  "transport": "Eight loopback HTTP streams through authenticated AWS SSM port-forwarding sessions.",
+  "local_run_path": "autoresearch/runs/153-qapack-152",
+  "files": [
+    {
+      "path": "autoresearch/core-bundle.json",
+      "bytes": 828,
+      "sha256": "7db9bb10f0ff53f7da65ecb577b5633a732f2ecea8320460c75973ac4baf849c",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/server-records/autoresearch/core-bundle.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/artifacts/submission-f5-20261103-01/SHA256SUMS",
+      "bytes": 154,
+      "sha256": "86f10f603b0a735ce4a4a17ba7d33eb068d822420e39c5f4df13e7c29724c9dd",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/server-records/autoresearch/runs/153-qapack-152/artifacts/submission-f5-20261103-01/SHA256SUMS",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/artifacts/submission-f5-20261103-01/checks/build-b.log",
+      "bytes": 519,
+      "sha256": "cb77a7b5114d5a8d34e128de1b3b79f39a8d58565fb41868b9fd8a14c7eef2b5",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/server-records/autoresearch/runs/153-qapack-152/artifacts/submission-f5-20261103-01/checks/build-b.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/artifacts/submission-f5-20261103-01/checks/build-c.log",
+      "bytes": 215,
+      "sha256": "7dd94e2653e483d907eb829613a7a07b79accab0b31fc1b56930737b9170d8b0",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/server-records/autoresearch/runs/153-qapack-152/artifacts/submission-f5-20261103-01/checks/build-c.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/artifacts/submission-f5-20261103-01/checks/cpu-main-package.txt",
+      "bytes": 185,
+      "sha256": "1caff6b20f8d986da3c051fc2ddb08d822667ef44247993ce627dbec65138fc4",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/server-records/autoresearch/runs/153-qapack-152/artifacts/submission-f5-20261103-01/checks/cpu-main-package.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/artifacts/submission-f5-20261103-01/checks/cpu-main-source+env.txt",
+      "bytes": 185,
+      "sha256": "1caff6b20f8d986da3c051fc2ddb08d822667ef44247993ce627dbec65138fc4",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/server-records/autoresearch/runs/153-qapack-152/artifacts/submission-f5-20261103-01/checks/cpu-main-source+env.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/artifacts/submission-f5-20261103-01/f5.zip",
+      "bytes": 179774,
+      "sha256": "8a25d085e4fe8f5f74263b8f8129124f70e9c8200d274c6d0f804b4424955f30",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/server-records/autoresearch/runs/153-qapack-152/artifacts/submission-f5-20261103-01/f5.zip",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/artifacts/submission-f5-20261103-01/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/server-records/autoresearch/runs/153-qapack-152/artifacts/submission-f5-20261103-01/inference.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/artifacts/submission-f5-20261103-01/manifest.json",
+      "bytes": 6461,
+      "sha256": "8833add5df182b7b34fb5ce9fb75374ecc4f7c78c46d837988ffcf62122d989b",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/server-records/autoresearch/runs/153-qapack-152/artifacts/submission-f5-20261103-01/manifest.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/artifacts/submission-f5-20261103-01/train.py",
+      "bytes": 897217,
+      "sha256": "aa36a34e165fa80bb0e0fcadb0036068a4f8f161d20a38f6a774113bbfa0003b",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/server-records/autoresearch/runs/153-qapack-152/artifacts/submission-f5-20261103-01/train.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/core-driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/core-driver.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/core-finished.txt",
+      "bytes": 21,
+      "sha256": "9d04d86be5a4156dcacef380a7c08145d88ac48e813cef5ba6be10d072ba8b6d",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/core-finished.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/core-provenance.json",
+      "bytes": 1723,
+      "sha256": "4e51ca9ea3047d049ea103d789e6bfc40c7f923ec072a94378fac95fa0972152",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/core-provenance.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/core-started.txt",
+      "bytes": 21,
+      "sha256": "d6ce6b5011871760400e8f251c3dd283c38f1ae9c61feeebe0db25a9d5649bc2",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/core-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/core-status.json",
+      "bytes": 101,
+      "sha256": "3a2d95bbaca4596b5d538b8e61f9a5661f1ff0a6ce5d81ce40de83b37066dd31",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/core-status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/core.json",
+      "bytes": 2027,
+      "sha256": "7a68da58b62957f06c6652bb59bf7a63ef6f5beb5a12311c76a528ab62c07b0b",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/core.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/core.log",
+      "bytes": 81022,
+      "sha256": "72522c4b6ea65db8654a4ec78d0d021e7c9a5270cd43cb94f45e97bd56a01fd2",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/core.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/data-inventory.json",
+      "bytes": 930268,
+      "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/data-inventory.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/data-verification.log",
+      "bytes": 666,
+      "sha256": "b60f8bc2bd87f04a73f120dec0f078e44a314dca77a8deacf98b5ef941a4ccb8",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/data-verification.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/device-state-at-exit.log",
+      "bytes": 21,
+      "sha256": "be50a99df065c74b81d0f0992f805482a586eb8a328c6085ab5e569c6d05e7d9",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/device-state-at-exit.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/disk-after-training.txt",
+      "bytes": 289,
+      "sha256": "4ad480be990ecda67ccf138f9bc7a014338f34bb3f160e68647905ec2a838a28",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/disk-after-training.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/eval-public.log",
+      "bytes": 2340,
+      "sha256": "1be6212bf70bbddb9156ad0d7db8724689e710e0a8c8a186607ed198e9713fcf",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/eval-public.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/executed-control.sh",
+      "bytes": 16011,
+      "sha256": "7513448caa535cbf0715cd3fb058f7947bd3373ca9cdec0e8a6dc168b0c53693",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/executed-control.sh",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/launch-command.txt",
+      "bytes": 776,
+      "sha256": "c5bceec3c65c88a4deb37d4326bf65c20ef69e5fcf39db1571b94dbe9812d345",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/launch-command.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/launch-environment.txt",
+      "bytes": 1040,
+      "sha256": "f8fb70c4d23511343153e517c5fab4f8ada3bbd52818f9c56a54aebf9d105620",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/launch-environment.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/launch-guards.log",
+      "bytes": 714,
+      "sha256": "b38182121af681c1d8daedfb68a7ee2ba4692fdf5e88e282327218b0c430ee93",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/launch-guards.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/preflight.log",
+      "bytes": 8328,
+      "sha256": "7d47f9f3a7fab754e72ca82f686954525a52726907dc9f92f355efde581d0e0b",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/preflight.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/release-after-bpb.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/release-after-bpb.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/release-after-core.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/release-after-core.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/release-after-training.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/release-after-training.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/source/inference.py",
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/source/inference.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/source/train.py",
+      "bytes": 897217,
+      "sha256": "aa36a34e165fa80bb0e0fcadb0036068a4f8f161d20a38f6a774113bbfa0003b",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/source/train.py",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/source-manifest.sha256",
+      "bytes": 6296,
+      "sha256": "3eec89aff644dce0e1c57a83ddfcb7b2666b5dbe7d40a7a9a9e64907788d29e7",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/source-manifest.sha256",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/status.json",
+      "bytes": 672,
+      "sha256": "7a1b3e91d62a44ab7537d639d1d0baa2a3f92cad1d21669b5b27d4d7c3938982",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/status.json",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/steps.log",
+      "bytes": 93278,
+      "sha256": "56eaf3bc308790b07006821b1ef9ec78c0f3050d9572171381c72c0b947fd3d9",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/steps.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/tmpdir-final.txt",
+      "bytes": 882,
+      "sha256": "f14d9f744fa9eaa8c8d9ae716eb0d7e677043d6fbd66a33c039cfaf56f160929",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/tmpdir-final.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/tmpdir-usage.txt",
+      "bytes": 2598,
+      "sha256": "7c3cccc48da2db83ff9cf6ec10c1f62652548eab3226231af9f0e66120625aed",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/tmpdir-usage.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/traces-182699eb.log",
+      "bytes": 77812,
+      "sha256": "8af471c93caae376b8b9c1acfc7b91c3989ec6fe38b8a8d3b9b0dbcd729154a5",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/traces-182699eb.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/traces-7953abf0.log",
+      "bytes": 78238,
+      "sha256": "fcc7640434866a72b611a79c3f6456d7eb910a8a0be194e3820f2b23a1aacbeb",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/traces-7953abf0.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/train.log",
+      "bytes": 731144,
+      "sha256": "7ed822b6b04768176ba97923a8f3efb7185db131e79842168d63610dbc0b2350",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/train.log",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/training-finished.txt",
+      "bytes": 21,
+      "sha256": "ed663b8f64469d0f18ae31468b2c03b40208ebcbf2ce58ed09fe0e45cd02051b",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/training-finished.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/training-started.txt",
+      "bytes": 21,
+      "sha256": "9b6bb13832f8ab1d16e2f8f0304cf835339b1797e3cd8b65fbd710c2c457ed6d",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/training-started.txt",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/report.md",
+      "bytes": 57756,
+      "sha256": "e93956e0afa329f88114fdd70af03e185cc77b776cecd66c3452200f131eb1f4",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/server-records/autoresearch/runs/153-qapack-152/report.md",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs/153-qapack-152/support/f5-4h.env",
+      "bytes": 3042,
+      "sha256": "ee1c7966544738fbadb0deed65c8f1d6ced4deb4849e90790ab61c36a6ebf8aa",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/server-records/autoresearch/runs/153-qapack-152/support/f5-4h.env",
+      "verified": true
+    },
+    {
+      "path": "autoresearch/runs.jsonl",
+      "bytes": 381123,
+      "sha256": "77d643a58467a07574fd10c8a1b451e121bad92db2923f59097b8d244c9e44be",
+      "local_path": "autoresearch/runs/153-qapack-152/out/full/full-14400-f5-20261103-01-01/server-records/autoresearch/runs.jsonl",
+      "verified": true
+    }
+  ],
+  "server_copies_retained": true,
+  "ui_verification": "pending",
+  "reconciliation": "Divergent report/config/derived metrics and server ledger preserved in per-attempt server-records; local canonical records are updated from verified outputs."
+}

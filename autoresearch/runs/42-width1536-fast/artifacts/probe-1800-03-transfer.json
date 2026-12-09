@@ -1,0 +1,88 @@
+{
+ "attempt": "probe-1800-03",
+ "handoff": "partial",
+ "verified_files": [
+  {
+   "path": "core-driver.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "core-provenance.json",
+   "bytes": 1519,
+   "sha256": "5bb27aff4527938151dace381d3018790b3243c1a198126d2a4955f51d9c5815"
+  },
+  {
+   "path": "core-status.json",
+   "bytes": 101,
+   "sha256": "2d9e2439b518c47c0617feb9cff5351d6bb7ea51e3dc7fe9294162754656f5b7"
+  },
+  {
+   "path": "core.json",
+   "bytes": 2050,
+   "sha256": "37fa150c37f2d9a5f1f977a497aedd588dac6f2690b18745c8d49a01480a5033"
+  },
+  {
+   "path": "core.log",
+   "bytes": 80974,
+   "sha256": "8f61447226a8c364741d1602678220f3fe2ed03a726e6ff0cb2492b9c75d7312"
+  },
+  {
+   "path": "data-inventory.json",
+   "bytes": 930268,
+   "sha256": "017734efae988d5d80b9672d46bf987ba0d29c192a167d1192f5c1e049193616"
+  },
+  {
+   "path": "data-verification.log",
+   "bytes": 666,
+   "sha256": "f08d648bc580b96d67079823b9e678a7638dec30e1216a28d119b9814aecf038"
+  },
+  {
+   "path": "eval-public.log",
+   "bytes": 2262,
+   "sha256": "349ad83671f094187b04399817d4ca84a799cd0d148fc2003025f51feefc5005"
+  },
+  {
+   "path": "executed-control.sh",
+   "bytes": 5659,
+   "sha256": "d8eccd83872e0cd2d1c913571f6e79b9e30aac8fd436ebf12863b17834a32edc"
+  },
+  {
+   "path": "preflight.log",
+   "bytes": 5088,
+   "sha256": "838e09eb2731ae502d1d4a8f06b85694ab30b4541745fdb793d58774b006ec02"
+  },
+  {
+   "path": "status.json",
+   "bytes": 101,
+   "sha256": "ffa179ea3d9c45a910c402a3f18174c54f1770b0817dfde87b0445c617b72364"
+  },
+  {
+   "path": "steps.log",
+   "bytes": 10980,
+   "sha256": "c3854839e0a485e6639696da6848840baf505181c8d9306dae26e32f14d516ec"
+  },
+  {
+   "path": "train.log",
+   "bytes": 641156,
+   "sha256": "d5dcb69e48e970ac33ce7f61cfb70b2bdf50b3b4c005da9fc0f65bbd0eb5ff2f"
+  },
+  {
+   "path": "training-finished.txt",
+   "bytes": 21,
+   "sha256": "f0167d188fa4f003510d29460cd203f3b01a05e5e3b9579bd1002f29488c40cb"
+  },
+  {
+   "path": "training-started.txt",
+   "bytes": 21,
+   "sha256": "4afb082e1c45d5b1d37a269312fb6d5deeb00cb70c06578162f726b964bb02b0"
+  }
+ ],
+ "verified_method": "tar.gz of the small outputs over SSM, archive hash equal on both sides",
+ "not_transferred": [
+  {
+   "path": "final.pt",
+   "reason": "checkpoint of a repeat measurement, kept on the server; the probe-1800-02 checkpoint has its verified handoff"
+  }
+ ]
+}

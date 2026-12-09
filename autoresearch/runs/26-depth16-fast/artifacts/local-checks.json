@@ -1,0 +1,121 @@
+{
+  "checked_at_utc": "2026-10-12T09:59:50.585855+00:00",
+  "scope": "CPU only; no Neuron device, NKI kernel or compiled island executed",
+  "source": {
+    "changed_lines": [
+      "-DEPTH = 9",
+      "+DEPTH = 16",
+      "+# Muon gradients also reduce-scatter in fp32: the Anvil maps orthogonalize near-low-rank early",
+      "+# gradients and amplify bf16 rounding of the rank sum into full-rank noise; at 16 blocks one owner",
+      "+# update diverged on device (26-depth16-fast probe-1800-01). Weights still all-gather in COMM_DTYPE.",
+      "+MUON_GRAD_DTYPE = torch.float32",
+      "-    \"\"\"Anvil update of this rank's owned chunk from a COMM_DTYPE gradient; returns the chunk in COMM_DTYPE.\"\"\"",
+      "+    \"\"\"Anvil update of this rank's owned chunk from a MUON_GRAD_DTYPE gradient; returns the chunk in COMM_DTYPE.\"\"\"",
+      "-    \"\"\"Flatten owner-ordered gradients into one COMM_DTYPE reduce-scatter input.\"\"\"",
+      "-    parts = [g.reshape(-1).to(COMM_DTYPE) for g in grads]",
+      "+    \"\"\"Flatten owner-ordered gradients into one MUON_GRAD_DTYPE reduce-scatter input.\"\"\"",
+      "+    parts = [g.reshape(-1).to(MUON_GRAD_DTYPE) for g in grads]",
+      "-        parts.append(torch.zeros(pad, dtype=COMM_DTYPE, device=grads[0].device))",
+      "-    parts.append(torch.zeros(tail, dtype=COMM_DTYPE, device=grads[0].device))",
+      "+        parts.append(torch.zeros(pad, dtype=MUON_GRAD_DTYPE, device=grads[0].device))",
+      "+    parts.append(torch.zeros(tail, dtype=MUON_GRAD_DTYPE, device=grads[0].device))",
+      "-    of its chunk only. Gradients are reduce-scattered and updated weights",
+      "-    all-gathered in COMM_DTYPE; every rank's live weights are the COMM_DTYPE-rounded",
+      "+    of its chunk only. Gradients are reduce-scattered in MUON_GRAD_DTYPE and updated",
+      "+    weights all-gathered in COMM_DTYPE; every rank's live weights are the COMM_DTYPE-rounded",
+      "-                 \"grad\": torch.zeros(chunk, dtype=COMM_DTYPE, device=p0.device),",
+      "+                 \"grad\": torch.zeros(chunk, dtype=MUON_GRAD_DTYPE, device=p0.device),"
+    ],
+    "inference_identical_to_parent_and_control": true,
+    "parent_train_sha256": "8982db426ad340f9b3e07562befb057d00edaba8a44642586a6ae02ee7766f14",
+    "control_train_sha256": "e4abf2c7624b444f38e1e17b585cd04160b8ac952e4c550ed56086cc62a7a86e",
+    "train_sha256": "d77676d12583ce30b09646b390cfcb3c74befc09ec56893eae21ef661aeaee56",
+    "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+  },
+  "config": {
+    "passed": true,
+    "candidate": {
+      "sequence_len": 1024,
+      "vocab_size": 32768,
+      "n_layer": 16,
+      "n_head": 8,
+      "n_embd": 1024,
+      "use_bigram_hash": false,
+      "bigram_vocab_size": 3072,
+      "bigram_dim": 128,
+      "xsa_last_n": 3,
+      "use_smear": true,
+      "use_value_residual": false,
+      "use_ortho_init": true,
+      "value_embeds": 1
+    },
+    "only_difference_from_parent": "n_layer 9 -> 16",
+    "identical_to_control": true
+  },
+  "model": {
+    "passed": true,
+    "parameters": 268436516,
+    "parent_parameters": 195036182,
+    "state_dict_matches_control": true,
+    "init_bitwise_equal_to_control": true,
+    "block_matrices": {
+      "1024x1024": 64,
+      "1024x3072": 16,
+      "3072x1024": 16
+    },
+    "parent_block_matrices": {
+      "1024x1024": 36,
+      "1024x3072": 9,
+      "3072x1024": 9
+    },
+    "xsa_layers": [
+      13,
+      14,
+      15
+    ],
+    "value_embed_layers": {
+      "0": 0,
+      "15": 0
+    },
+    "init_loss": 10.398828506469727,
+    "control_init_loss_same_batch": 10.398828506469727,
+    "params_without_grad": []
+  },
+  "packed_comm": {
+    "passed": true,
+    "candidate": {
+      "chunks": 54,
+      "chunk_elements": 3145728,
+      "packed_tensors": 64,
+      "tail_pad_elements": 2097152,
+      "ranks": 64,
+      "grad_shard_dtype": "torch.float32",
+      "grad_dtype": "torch.float32",
+      "weight_dtype": "torch.bfloat16"
+    },
+    "parent": {
+      "chunks": 30,
+      "chunk_elements": 3145728,
+      "packed_tensors": 36,
+      "tail_pad_elements": 0,
+      "ranks": 64,
+      "grad_shard_dtype": "torch.bfloat16"
+    },
+    "note": "Owner chunks must not exceed 64 ranks; only the last chunk may be padded (enforced by the trainer)."
+  },
+  "checkpoint": {
+    "passed": true,
+    "max_abs_logit_diff": 0.0,
+    "loaded_n_layer": 16,
+    "checkpoint_bytes": 1073764596,
+    "size_report": {
+      "checkpoint_bytes": 1073764596,
+      "param_bytes": 1073746064,
+      "param_count": 268436516,
+      "non_param_bytes": 18532,
+      "allowance_bytes": 1073741824,
+      "headroom_bytes": 1073723292,
+      "within_cap": true
+    }
+  }
+}

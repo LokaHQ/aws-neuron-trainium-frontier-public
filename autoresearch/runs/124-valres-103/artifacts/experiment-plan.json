@@ -1,0 +1,87 @@
+{
+  "run": "124-valres-103",
+  "declared_at_utc": "2026-10-28T16:15:00Z",
+  "authority": "the collaborator, 2026-10-28 (session chat): 'prepare all items for probes, let's test everything, sequentially' (SLM literature report, item 3: value residual)",
+  "mechanism": "V1 = norm(x0) W_v^T once per forward (W_v the value rows of block 0's fused QKV weight, detached; block 0's attention input is norm(x0), so V1 is block 0's raw value projection); every block l >= 1 adds lambda_l * V1 to its value input (the value-embedding / Engram-memory path that the fused QKV kernels and _mix_v already carry; middle blocks mix it with constant (1, 1), value-embedding blocks with their learned lambdas). lambda [19] starts at zero and trains in the value-mix scalar group (SCALAR_LR). Literature: ResFormer (arXiv:2410.17897), 468M / 20B tokens zero-shot 40.6 -> 42.3 and WikiText ppl 24.8 -> 23.7; 82M loss 2.739 -> 2.687-2.705. Difference from ResFormer: V1's weight gets no gradient through the residual (block 0's QKV gradient is the fused kernel's direct write), and our first/last three blocks already add value embeddings.",
+  "parent": {
+    "run": "103-layouts-noom-97",
+    "train_py_sha256_prefix": "f10fa954",
+    "inference_py": "run 103's, unchanged"
+  },
+  "source": {
+    "train_py_sha256": "3e680a0a9be7e48cd242d6296e03dd6eec99c62d52bec11859571e1c0867ba8e",
+    "generator": "support/port124.py (8 anchored edits)"
+  },
+  "local_checks": "support/check_124.py passed 2026-10-28T16:02Z (artifacts/local-checks.json)",
+  "topology": "64 ranks, LNC2, device batch 16, 1,048,576-token updates, seed 42, prepare's reader, all 6,500 permitted shards verified",
+  "probes": [
+    {
+      "attempt": "probe-1800-vres-01",
+      "env": "R124_VALUE_RESIDUAL=1"
+    }
+  ],
+  "budget": "1800 s, then both pinned scorers; a 14400 s run only on the collaborator’s explicit order",
+  "control": {
+    "attempt": "114-anneal-103 probe-1800-ctl-01",
+    "updates": 2226,
+    "val_bpb": 0.8060545375968764,
+    "core": 0.20200894873286035
+  },
+  "noise": "single-probe CORE noise about +/-0.007",
+  "numerical_bounds": "unchanged from run 103; any non-finite loss stops the probe",
+  "decision_criterion": {
+    "pass": "probe composite change at most -0.005 with at least 2,180 updates, and health s0/s1 minima positive at updates 300 and 500",
+    "next": "a pass: propose a four-hour run; a gain eaten by step time: fuse V1 into the QKV kernels",
+    "fail": "close"
+  },
+  "compliance": {
+    "large_tensors": "unchanged from run 103; the 19 lambdas start at zero and change only through gradients of the model's own loss",
+    "remaining_checkpoint_bytes": "unchanged from run 103 plus 76 bytes of eligible trained parameters",
+    "fitted_values": "none",
+    "hyperparameters": "zero init, value-mix scalar rate (as the value-embedding lambdas)",
+    "training_text": "prepare's reader over shards 00000-06499, as run 103"
+  },
+  "cost": "about 55 minutes of device time",
+  "result": {
+    "probe-1800-vres-01": {
+      "started_at_utc": "2026-10-28T19:47:44Z",
+      "finished_at_utc": "2026-10-28T20:42Z",
+      "phase": "complete",
+      "updates": 2105,
+      "loss_at": {
+        "1": 10.3617,
+        "10": 10.059,
+        "50": 7.2793,
+        "100": 4.9609,
+        "300": 3.447,
+        "500": 3.2401,
+        "1000": 2.9895,
+        "2000": 2.6987
+      },
+      "control_loss_at": {
+        "1": 10.3617,
+        "10": 8.0214,
+        "50": 4.9685,
+        "100": 4.0093,
+        "300": 3.1866,
+        "500": 3.0404,
+        "1000": 2.8606,
+        "2000": 2.577
+      },
+      "val_bpb": 0.8482584414709301,
+      "core": 0.1600887652456754,
+      "delta": {
+        "val_bpb": 0.0422,
+        "core": -0.0419,
+        "composite": 0.1021
+      },
+      "criteria": {
+        "composite": "FAIL (+0.1021)",
+        "updates": "FAIL (2,105 < 2,180; dt 0.81 s vs 0.76)",
+        "health": "FAIL (loss +0.26 at update 300, +0.20 at 500)"
+      },
+      "verdict": "negative, strongly: identical at update 1 (zero-initialized gains), already 2.0 nats behind by update 10, and never recovers. Consistent with the gains moving too fast at SCALAR_LR 0.25 (AdamW steps of order lr from zero, so lambda reaches O(0.1-1) within a few updates and adds the unnormalized block-0 values into every block's value input at once). Not retried tonight; a retry would need a far lower gain LR or a fixed small lambda, and the ~6% step-time cost of the extra value projection and adds",
+      "final_pt_sha256_prefix": "1bd2d8d5f9d595d6"
+    }
+  }
+}

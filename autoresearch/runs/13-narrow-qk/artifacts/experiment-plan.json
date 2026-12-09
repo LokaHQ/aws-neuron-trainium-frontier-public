@@ -1,0 +1,394 @@
+{
+  "source_sha256": "bc3a79f0cf2029054ebec3828f8bf2965e8f4bbcced16772568bc135c74c9b10",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "grad_accumulation": 1,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": 55000,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "Planning extrapolation from measured01 batch16; not a full result"
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "run_id": "13-narrow-qk",
+  "created_at_utc": "2026-10-11T04:29:15.417339+00:00",
+  "phase": "complete",
+  "control": {
+    "run_id": "06-norm-restore",
+    "attempt_id": "probe-1800-01",
+    "budget_seconds": 1800
+  },
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "hypothesis": "Reduce Q/K projection width while preserving V width and selected PM attention; saved projection parameters/work may improve fixed-budget quality despite the narrower attention representation.",
+  "evidence_basis": [
+    "User idea10; pinned PR344/PR360 source audit",
+    "CPU analytic/kernel/wrapper/Gloo/checkpoint evidence, small-shape preciseTrn2 LNC2 NKI CPU simulation and full-shape CPU harness only; native device proof pending"
+  ],
+  "prediction": "BPB strictly below 0.8412059308205347 AND CORE at least 0.18274235237076927 at1800s, with native device fixture and finite stability passing.",
+  "primary_criterion": {
+    "val_bpb": "strictly lower than matched1800s control",
+    "core": "no decrease relative to matched1800s control",
+    "tolerance": 0.0,
+    "interpretation": "Observed seed42 probe evidence only. Repeat or mark inconclusive if noise/comparability obscures direction; no minimum percentage gain and no raw-metric averaging.",
+    "val_bpb_strict_upper_bound": 0.8412059308205347,
+    "core_inclusive_lower_bound": 0.18274235237076927,
+    "device_fixture_required": "passed"
+  },
+  "falsifier": "Native fixture/compilation/finite stability fails; either quality direction fails; corpus/budget/source/checkpoint/scorer evidence missing. No post-device tolerance loosening or alternate attention path.",
+  "intended_differences": {
+    "policy": "All nine layers use QK96/V128. Normalize and rotate96 live Q/K lanes, then pad32 zeros for unchanged128-lane selected PM attention. Preserve gain1.5; softmax scale1.5/sqrt96. This is an architecture1800s change, not equivalent attention or a speed claim.",
+    "optimizer": "Independent c_qk1536x1024 split2 gives768x1024 logical Q/K ANVIL matrices; c_v1024x1024 split1 preserves V unit. Packed2560-row temporary formed by torch.cat, whose autograd splits compact gradients. Old optimizer math/groups/cadence remain unchanged except intended Q/K shape/group.",
+    "initialization": "Independently orthogonal Q768x1024, K768x1024, V1024x1024 with parent gain1; same uniform fallback bound. Changed shapes change fresh-seed42 RNG trajectory and architecture; no initial parent-logit/shared-RNG equivalence claim.",
+    "selected_path": "ATTN_PM=True/PROJ8_PM=False/QKV_FP8/QKV_ROPE_FUSED required. Clone projection/rotary/RMS/compact backward; attention, standalone XSA merge and BF16 output projection unchanged. Alternate Neuron branches rejected.",
+    "backward": "QK derivative uses96 normalization lanes and48-half inverse RoPE. Drop32 padded gradients per head, retain original V mixture. Compact2560-row dgrad has20 128-row tiles: explicitly transpose final four tiles rather than oldNT//8 loop. Existing packed256-token FP8 dgrad and BF16 wgrad policy retained.",
+    "unchanged": "Selected-parent MLP/forward-dgrad precision and optimizer, inference adapter, dimensions other than QK, data/batch16/global1048576/accum1, schedules and selected embedding/head EMA/global norm/15s reserve. Parent06 or14 selected only after14 both scorers and checksum/UI handoff.",
+    "horizon": "QK96/V128/layer set/softmax policy fixed at1800s/14400s. Existing fractional50% cooldown,20-step warmup and EMA start1620/12960s/half-life36/288s unchanged. No automatic full run."
+  },
+  "matched_conditions": "06-norm-restore: full64-rank LNC2/native/freshseed42/full6500/batch16/global1048576/accum1; selected PM attention/standalone XSA/BF16 output projection, MLP, old optimizer math, data/inference/EMAglobalnorm/15sreserve/50%cooldown/20stepwarmup preserved. QK widths/init/normalization/rotary/scale/projection grouping and compact kernels intentionally differ.",
+  "parity_tolerances": {
+    "projection_q_k_v_rstd": {
+      "relative_l2": 0.006,
+      "scaled_max": 0.012
+    },
+    "compact_rope_norm_gradient": {
+      "relative_l2": 0.015,
+      "scaled_max": 0.03
+    },
+    "quantized_dgrad_and_tail": {
+      "relative_l2": 0.005,
+      "scaled_max": 0.012
+    },
+    "bf16_wgrad": {
+      "relative_l2": 0.006,
+      "scaled_max": 0.012
+    },
+    "ve_gradient": "exact",
+    "ve_lambda_gradient": {
+      "relative_l2": 0.005,
+      "scaled_max": 0.012
+    },
+    "actual_wrapper_repeats": "exact",
+    "pm_attention_output_vs_fp64": {
+      "relative_l2": 0.015,
+      "scaled_max": 0.03
+    },
+    "pm_attention_gradients_vs_fp64": {
+      "relative_l2": 0.025,
+      "scaled_max": 0.05
+    },
+    "selected_dispatch_vs_manual_chain": {
+      "relative_l2": 1e-05,
+      "scaled_max": 1e-05
+    },
+    "padded_qk_lanes": "exact zero",
+    "all_values": "finite"
+  },
+  "cost": {
+    "training_budget_seconds": 1800,
+    "training_startup_cap_seconds": 1800,
+    "training_hang_limit_seconds": 5400,
+    "bpb_timeout_seconds": 1200,
+    "core_scoring_cap_seconds": 3600,
+    "core_compile_cap_seconds": 3600,
+    "total_expected_minutes": "60\u2013120 including full-shape native compilation/CPU references/startup,1800s training,both scorers/checksum export/UI; reserve180min and require launch before12:00UTC for15:00UTC cutoff. Current04:xxUTC leaves more than10h. No automatic full run.",
+    "narrow_qk": {
+      "removed_projection_parameters_estimate": 4718592,
+      "qkv_projection_rows_reduction_fraction": 0.16666666666666666,
+      "packed_fp32_weight_temporary_mib_per_layer": 10,
+      "peak_memory": "Unmeasured: FP32 packing and dtype/scaling prep/lifetimes can offset parameter savings.",
+      "attention": "Physical128-lane attention remains; no attention contraction reduction or speed claim.",
+      "startup": "Full-shape fixture embedded after compiled islands and before loader/first optimizer boundary. Rankzero executes independent CPU FP64 references and native kernels; all64 ranks join MAX failure status. All compilation/reference/synchronization costs count in unchanged launch-to-fifth-boundary allowance, 1800s cap and excess charging. No optimizer work or global CPU RNG advance. If14 becomes parent, its existing FP8 wgrad fixture also executes and both costs count. New model shapes execute during first five real boundaries."
+    }
+  },
+  "horizon_mapping": {
+    "1800": {
+      "warmup_steps": 20,
+      "cooldown_start_seconds": 900,
+      "cooldown_end_seconds": 1800,
+      "floor": 0.02,
+      "levels": 32,
+      "momentum_warmup_steps": 240,
+      "momentum_tail_updates": 50,
+      "ema_start_seconds": 1620.0,
+      "ema_half_life_seconds": 36.0,
+      "qk_head_dim": 96,
+      "v_head_dim": 128,
+      "physical_attention_head_dim": 128,
+      "qk_softmax_gain": 1.5,
+      "checkpoint_reserve_seconds": 15
+    },
+    "14400": {
+      "warmup_steps": 20,
+      "cooldown_start_seconds": 7200,
+      "cooldown_end_seconds": 14400,
+      "floor": 0.02,
+      "levels": 32,
+      "momentum_warmup_steps": 240,
+      "momentum_tail_updates": 50,
+      "ema_start_seconds": 12960.0,
+      "ema_half_life_seconds": 288.0,
+      "qk_head_dim": 96,
+      "v_head_dim": 128,
+      "physical_attention_head_dim": 128,
+      "qk_softmax_gain": 1.5,
+      "checkpoint_reserve_seconds": 15
+    },
+    "policy": "QK96/V128/allnine layers, 96-lane RMS/48-halfRoPE, padded128 attention and scale1.5/sqrt96 fixed at1800/14400. Preserve fractional50% cooldown, fixed20stepwarmup and EMA start1620/12960s/half-life36/288s. Do not scale peak LRs. All device fixture compilation/CPUreference/sync count in unchanged startup cap/excess; no extra optimizer update. No automatic four-hour queue."
+  },
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "budget_seconds": 1800,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "device_batch_size": 16,
+      "global_batch_tokens": 1048576,
+      "cooldown_start_seconds": 900,
+      "cooldown_end_seconds": 1800,
+      "training_hang_limit_seconds": 5400,
+      "phase": "dispatched",
+      "launched_at_utc": "2026-10-11T04:33:19.029749+00:00",
+      "launch_ssm_command_id": "d78f7ad1-ca98-4e8b-8145-cae7124d6b42"
+    }
+  ],
+  "local_handoff": "complete: original65files plus evaluation80files checksum verified and localUI inspected",
+  "decision_policy": "Probe remains inconclusive/probe/pending. Strict lower BPB and no CORE decline for provisional parent selection. Full fresh14400s and confirmed joint scoring required for KEEP; no automatic full queue.",
+  "campaign_deadline_utc": "2026-10-11T15:00:00Z",
+  "averaging": {
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "start_fraction": 0.9,
+    "half_life_fraction": 0.02,
+    "period_updates": 10,
+    "blend": 0.65,
+    "norm_restoration": true,
+    "ema_buffer_bytes_per_rank_est": 4194304,
+    "checkpoint_finalization_reserve_seconds": 15,
+    "extra_reserve_vs_parent_seconds": 0,
+    "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+    "extra_reserve_vs_retained01_seconds": 10
+  },
+  "norm_restoration": {
+    "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "terminal_all_reduce_payload_bytes": 16,
+    "zero_current_norm": "leave unchanged",
+    "norm_ratio_dtype": "float32",
+    "whole_matrix_not_per_shard": true,
+    "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+    "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+  },
+  "narrow_qk": {
+    "sources": [
+      {
+        "url": "https://github.com/KellerJordan/modded-nanogpt/pull/344",
+        "head": "c4c209d1a4715f1835710936e846344dc6287651",
+        "file_sha256": "4f6ea018f36ca6fb5463087ccba15e9ae1d6403a45719851a8e02075c3ff8979",
+        "bytes": 118098,
+        "cached_source": "/tmp/frontier-fp8-wgrad-audit/train-344.py"
+      },
+      {
+        "url": "https://github.com/KellerJordan/modded-nanogpt/pull/360",
+        "head": "4f5270e5753b432a10d012bef3b2c4ca2d933707",
+        "file_sha256": "c6da246b1d87a525c0130f212d40e9a32e7eba01738e97686011d0854dd6945a",
+        "bytes": 280410,
+        "cached_source": "/tmp/frontier-anvil-audit/train-360.py"
+      }
+    ],
+    "upstream_audit": {
+      "PR344": "CausalSelfAttention1100\u20131179 and init_attn1278\u20131327: QK_HEAD_DIM default96, positive multiple16 smaller thanV head128; independent QK/V projection weights and widths. QK>64 pads toV width128; <=64 native mixed widthFA3. Rotary width followsQK, qk_attn_scale=0.1*sqrt(head_dim/qk_dim). Additional pairedheads/varlen/auxvalue/FP8packing excluded.",
+      "PR360": "CausalSelfAttention1799 onward uses d_qk64 except full-width long-window carriers{3,10}; V/O128, plus independent DV64/folding/packing modes. Mixed-width and DV64 bundle are distinct changes, not copied wholesale."
+    },
+    "adaptation": {
+      "policy": "All nine layers use QK96/V128. Normalize and rotate96 live Q/K lanes, then pad32 zeros for unchanged128-lane selected PM attention. Preserve gain1.5; softmax scale1.5/sqrt96. This is an architecture1800s change, not equivalent attention or a speed claim.",
+      "optimizer": "Independent c_qk1536x1024 split2 gives768x1024 logical Q/K ANVIL matrices; c_v1024x1024 split1 preserves V unit. Packed2560-row temporary formed by torch.cat, whose autograd splits compact gradients. Old optimizer math/groups/cadence remain unchanged except intended Q/K shape/group.",
+      "initialization": "Independently orthogonal Q768x1024, K768x1024, V1024x1024 with parent gain1; same uniform fallback bound. Changed shapes change fresh-seed42 RNG trajectory and architecture; no initial parent-logit/shared-RNG equivalence claim.",
+      "selected_path": "ATTN_PM=True/PROJ8_PM=False/QKV_FP8/QKV_ROPE_FUSED required. Clone projection/rotary/RMS/compact backward; attention, standalone XSA merge and BF16 output projection unchanged. Alternate Neuron branches rejected.",
+      "backward": "QK derivative uses96 normalization lanes and48-half inverse RoPE. Drop32 padded gradients per head, retain original V mixture. Compact2560-row dgrad has20 128-row tiles: explicitly transpose final four tiles rather than oldNT//8 loop. Existing packed256-token FP8 dgrad and BF16 wgrad policy retained.",
+      "unchanged": "Selected-parent MLP/forward-dgrad precision and optimizer, inference adapter, dimensions other than QK, data/batch16/global1048576/accum1, schedules and selected embedding/head EMA/global norm/15s reserve. Parent06 or14 selected only after14 both scorers and checksum/UI handoff.",
+      "horizon": "QK96/V128/layer set/softmax policy fixed at1800s/14400s. Existing fractional50% cooldown,20-step warmup and EMA start1620/12960s/half-life36/288s unchanged. No automatic full run."
+    },
+    "cost": {
+      "removed_projection_parameters_estimate": 4718592,
+      "qkv_projection_rows_reduction_fraction": 0.16666666666666666,
+      "packed_fp32_weight_temporary_mib_per_layer": 10,
+      "peak_memory": "Unmeasured: FP32 packing and dtype/scaling prep/lifetimes can offset parameter savings.",
+      "attention": "Physical128-lane attention remains; no attention contraction reduction or speed claim.",
+      "startup": "Full-shape fixture embedded after compiled islands and before loader/first optimizer boundary. Rankzero executes independent CPU FP64 references and native kernels; all64 ranks join MAX failure status. All compilation/reference/synchronization costs count in unchanged launch-to-fifth-boundary allowance, 1800s cap and excess charging. No optimizer work or global CPU RNG advance. If14 becomes parent, its existing FP8 wgrad fixture also executes and both costs count. New model shapes execute during first five real boundaries."
+    },
+    "verification": {
+      "local": "local-checks.json: both06/14 variants; FP64 analytic gradients; actual interpreted kernel and wrapper wiring; real2-rank Gloo SUM/world and ANVIL gathers with odd V padding; deterministic fresh initialization and learned checkpoint/official causal/batch/stateless adapter.",
+      "nki_cpu_simulation": "simulator-attempts/02/receipt.json: B2/T512/C1024/H8/QK96 selected NKI0.5 public operations, grid2, NKI_PRECISE_FP=1/NEURON_PLATFORM_TARGET_OVERRIDE=trn2. Finite/padding/tail checks only; numeric reference is separate local CPU interpreter.01 wrong environment names retained and explicitly superseded.",
+      "tolerance_scope": "Before any device execution: CPU forward QK0.0001L2/rstd0.00001; V0.005L2; compact backward exact within0.0001L2; FP8 dgrad versus quantizedFP64+BF16 rounding0.005L2 (observed0.000985). CPU FP64 analytic forward/gradients2e-5 relative/absolute. These do not predeclare full-shape device bounds.",
+      "reproduce": [
+        "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python autoresearch/ideas/drafts/narrow-qk/check_draft.py",
+        "Native venv CPU only: NKI_PRECISE_FP=1 NEURON_PLATFORM_TARGET_OVERRIDE=trn2 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python simulate_check.py (requires preserved parent-helpers.py excerpt)",
+        "OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 .venv/bin/python autoresearch/ideas/drafts/narrow-qk/check_device_harness.py"
+      ],
+      "source_hashes": {
+        "render_candidate.py": "a3bd2e0e2ca3bfd8cbb01c721139467ec44a9363a3e09c76e0453902e2038d7c",
+        "check_kernels.py": "3863e63e990dbd8d725ff57072a89c3f6af8aa639d2cd660a99a988afd76fdc4",
+        "check_draft.py": "801a24db0223dc3c0051a7260bcf594eb846e8c02350fcf5b91dd2b22771fb69",
+        "kernels.py": "e21e36ceda30a0fec0075a36154612a4b5783592791ae245b543cd43127b48b3",
+        "simulate_check.py": "586ec0d97ec848c4a92ca9d0cab2d5e5d7f542610ec0046809d5313f94247145",
+        "device_check.py": "a4866113ec4a4503e1b3d93973edb4e33f67d0e88fe9659be1767a1e4a6e1e43",
+        "check_device_harness.py": "a9eb6adaaf84007f3ff0baab35479416ac1a39ef7e6db8c2cd46fa1229557a06"
+      },
+      "device_fixture_prepared": {
+        "path": "device_check.py",
+        "status": "prepared-not-device-executed",
+        "shape": "B16/H8/T1024/C1024/QK96/V128, LNC2 grid2, rankzero; all64 participate in MAX failure status",
+        "cases": [
+          "Random projection without VE",
+          "Random projection with VE",
+          "Zero projection with VE",
+          "Tail-only dgrad in final512 compact projection rows",
+          "Real custom autograd and torch.cat gradient split",
+          "Actual selected CausalSelfAttention dispatch through PM attention, standalone XSA merge and BF16 projection with nonzero output weights"
+        ],
+        "references": "CPU FP64 quantized projection with explicit BF16 RoPE/normalization rounding; actual rounded forward tensors for independent compact derivative; quantized dgrad and BF16 wgrad/VE references; full-shape FP64 causal SDPA output/dq/dk/dv; actual selected dispatch versus manually composed selected chain. CPU learned-checkpoint logits/causality remain separate from native kernel evidence.",
+        "fixed_bounds_before_execution": {
+          "projection_q_k_v_rstd": {
+            "relative_l2": 0.006,
+            "scaled_max": 0.012
+          },
+          "compact_rope_norm_gradient": {
+            "relative_l2": 0.015,
+            "scaled_max": 0.03
+          },
+          "quantized_dgrad_and_tail": {
+            "relative_l2": 0.005,
+            "scaled_max": 0.012
+          },
+          "bf16_wgrad": {
+            "relative_l2": 0.006,
+            "scaled_max": 0.012
+          },
+          "ve_gradient": "exact",
+          "ve_lambda_gradient": {
+            "relative_l2": 0.005,
+            "scaled_max": 0.012
+          },
+          "actual_wrapper_repeats": "exact",
+          "pm_attention_output_vs_fp64": {
+            "relative_l2": 0.015,
+            "scaled_max": 0.03
+          },
+          "pm_attention_gradients_vs_fp64": {
+            "relative_l2": 0.025,
+            "scaled_max": 0.05
+          },
+          "selected_dispatch_vs_manual_chain": {
+            "relative_l2": 1e-05,
+            "scaled_max": 1e-05
+          },
+          "padded_qk_lanes": "exact zero",
+          "all_values": "finite"
+        },
+        "bound_rationale": "Preserve parent mixed FP8/BF16 precision rather than compare against an unquantized projection. Fixed quantized dgrad bound matches the small-shape CPU policy. BF16 normalization/rotary and PM softmax derivatives have separately declared accumulated rounding tolerances; CPU harness does not establish native acceptance. Never loosen bounds after device observation.",
+        "receipt": "narrow-qk-device-parity.json; exclusive original, separate repeat-failed receipt; export even on failure",
+        "accounting": "Before loader/first optimizer boundary, no hidden optimizer work or CPU RNG advance; startup cap/excess unchanged",
+        "cpu_harness": "check_device_harness.py and device-harness-checks.json, numerical stand-ins only; not NKI/native validation"
+      }
+    },
+    "limitations": "CPU implementation, full-shape CPU orchestration/numerical stand-ins and small-shape NKI CPU simulation only. Full-shape native framework/device compilation, selected PM attention dispatch, device gradients, 64-rank gradient/hash agreement, peak memory, whole-step speed and quality remain unmeasured. Canonical registration waits for run14 both scorers, checksum/UI handoff and parent selection. Active14 sources/support remain frozen."
+  },
+  "execution_support_sha256": {
+    "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+    "render_candidate.py": "a3bd2e0e2ca3bfd8cbb01c721139467ec44a9363a3e09c76e0453902e2038d7c",
+    "check_kernels.py": "3863e63e990dbd8d725ff57072a89c3f6af8aa639d2cd660a99a988afd76fdc4",
+    "check_draft.py": "801a24db0223dc3c0051a7260bcf594eb846e8c02350fcf5b91dd2b22771fb69",
+    "check_candidate.py": "b0ada758fc90bd17dca2e65e611f58bf3c485560208daa1cdfb54141f9f015a3",
+    "kernels.py": "e21e36ceda30a0fec0075a36154612a4b5783592791ae245b543cd43127b48b3",
+    "device_check.py": "a4866113ec4a4503e1b3d93973edb4e33f67d0e88fe9659be1767a1e4a6e1e43",
+    "check_device_harness.py": "a9eb6adaaf84007f3ff0baab35479416ac1a39ef7e6db8c2cd46fa1229557a06",
+    "simulate_check.py": "586ec0d97ec848c4a92ca9d0cab2d5e5d7f542610ec0046809d5313f94247145",
+    "run_control.sh": "d0321f53518f02c0ddc4495a4c08ff78a2ffac750e8b4679644589526b84dbdc",
+    "evaluate_core.sh": "e3d43971955041ef3cd3fccdbcb903079ac4ba2fa4b960714ab1894272d2dffd"
+  },
+  "local_checks": "artifacts/local-checks.json",
+  "device_harness_checks": "artifacts/device-harness-checks.json",
+  "prelaunch_ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T04:31:43.438237+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "Planned node/allthree budget slots null; retained06 parent and matched30min control",
+      "Rendered report/source/artifact links, exact hashes, fixed numericcriterion and device bounds, cost/horizon/limitations"
+    ]
+  },
+  "execution": "artifacts/execution.json",
+  "evaluation_failure": {
+    "attempt_id": "probe-1800-01",
+    "evidence": "probe-1800-01-evaluation-failure.json",
+    "repair_plan": "eval-repair-01-plan.json",
+    "training_source_frozen": true,
+    "checkpoint_preserved": true
+  },
+  "provisional_result": {
+    "criterion_passed": false,
+    "selected_provisional_parent": "06-norm-restore",
+    "evidence": "probe-1800-01-comparison.json",
+    "scope": "Probe only, inconclusive/pending; full validation remains required"
+  },
+  "evaluation_repair": {
+    "attempt_id": "eval-repair-01",
+    "finished_at_utc": "2026-10-11T05:28:25.232651+00:00",
+    "assessment_wall_seconds": 384.59,
+    "both_scorers_complete": true,
+    "no_retraining": true
+  },
+  "ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T05:33:18.718705+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "Allthree budgets:1800s BPB0.8443/CORE0.1751;600/14400 unmeasured",
+      "Parent06 deltas+0.0031BPB/-0.0077CORE,6441updates/6753878016tokens/280ms/-6.8%aggregate throughput",
+      "Rendered original failed evaluation and separately pinned repair/lineage/evidence/report inspected",
+      "Training figure scrolled into view, loaded1458px; loss and sampledstep units inspected"
+    ]
+  }
+}

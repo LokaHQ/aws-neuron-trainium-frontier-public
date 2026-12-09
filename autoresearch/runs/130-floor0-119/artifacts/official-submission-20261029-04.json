@@ -1,0 +1,30 @@
+{
+  "run_id": "130-floor0-119",
+  "attempt_id": "official-blind-01",
+  "source_sha256": "28f84b1c3248398a371614003d75d5c6aebc27677fa83c3b425c0a1609fbca0c",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "submission_id": "sub-1e2af76d",
+  "status": "SUBMITTED",
+  "status_note": "Awaiting the official result. The portal shows val_bpb for every submission; CORE and composite appear on the board only if this entry becomes the team's best.",
+  "reported_at_utc": "2026-10-29T14:11:52+00:00",
+  "authorization": "the collaborator, 2026-10-29: \"Yes build all the blind submissions so I can submit provide you the ids\"; then \"Package 128 - sub-ef8024d5; Package 129 - sub-66bc71bb; Package 130 - sub-1e2af76d\".",
+  "provenance": "Submission ID as reported by the collaborator. The portal was not viewed from this server and the uploaded file's hash was not reported; the prepared archive below is the package built for the upload (checksum re-verified at recording).",
+  "archive": {
+    "path": "autoresearch/runs/130-floor0-119/artifacts/submission-20261029-04.zip",
+    "bytes": 157873,
+    "sha256": "da5c3781af4ac0cddd28c8f75b73b53b60db4592512b32296b46df62245a60b4"
+  },
+  "package_receipt": "autoresearch/runs/130-floor0-119/artifacts/local-checks-submission-20261029-04.json",
+  "queue_receipt": "autoresearch/runs/130-floor0-119/artifacts/queue-package-20261029-04.json",
+  "blind": true,
+  "configuration": "sub-58984305's upload (maxcore02 configuration) with one constant changed: cooldown floor 0.02 -> 0 (COOLDOWN_FLOOR 0.0)",
+  "reference": {
+    "submission_id": "sub-58984305",
+    "note": "same source except the one constant; its portal BPB is the comparison"
+  },
+  "decision_criteria": "against sub-58984305's portal BPB: lower by >= 0.0008 positive (stack or four-hour device run); higher by >= 0.0008 negative; between inconclusive",
+  "official_result": null
+}

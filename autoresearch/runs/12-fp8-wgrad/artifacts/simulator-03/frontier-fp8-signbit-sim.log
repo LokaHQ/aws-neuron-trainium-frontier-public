@@ -1,0 +1,15 @@
+SSM command: aee3e5d9-c779-4e5a-b236-fc7dcc96d39f
+{
+  "status": "failed",
+  "mode": "explicit nki.simulate CPU only",
+  "target": "trn2",
+  "precise_fp": true,
+  "grid": 2,
+  "source_sha256": "34ec4419a73362e4c0d49fdab2fbab736fed1ffe2a7a5d44181889809182e0db",
+  "cases": [],
+  "error": "AssertionError('All240 signed-zero/subnormal encodings must match exactly')",
+  "traceback": "Traceback (most recent call last):\n  File \"/mnt/frontier-data/frontier-cpu-fixtures/fp8-signbit-sim-01/simulate_check.py\", line 34, in <module>\n    assert np.array_equal(actual_codes, bits), \"All240 signed-zero/subnormal encodings must match exactly\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: All240 signed-zero/subnormal encodings must match exactly\n",
+  "wall_seconds": 1.795964600998559
+}
+
+SSM status: Failed

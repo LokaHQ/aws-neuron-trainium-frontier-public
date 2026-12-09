@@ -1,0 +1,82 @@
+{
+  "run_id": "114-anneal-103",
+  "source_sha256": "855d46891fe1e003fc54ef0ce892590b16466468c5dacde090a4c78c3ec71ed1",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "files": {
+    "train.py": {
+      "bytes": 688119,
+      "sha256": "855d46891fe1e003fc54ef0ce892590b16466468c5dacde090a4c78c3ec71ed1"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "label": "20261027-01",
+  "status": "prepared_not_submitted",
+  "prepared_at_utc": "2026-10-27T11:57:33+00:00",
+  "source_changes": "None: the upload is the canonical train.py and inference.py byte for byte.",
+  "checks": {
+    "local_checks": {
+      "receipt": "autoresearch/runs/114-anneal-103/artifacts/local-checks.json",
+      "status": "passed",
+      "checked_at_utc": "2026-10-27T11:56:00+00:00",
+      "names": [
+        "source",
+        "selection (shard 0)",
+        "layout mix",
+        "thresholds",
+        "progress hook",
+        "prepare.py check",
+        "ruff"
+      ]
+    },
+    "prepare_check": "check passed (prepare.check_submission, lifted without torch by 00-baseline/support/submission_check_static_2026_10_25.py)",
+    "upload_settings": "each present exactly once",
+    "plan_hashes": "train.py, inference.py and prepare.py match"
+  },
+  "evidence": {
+    "attempt": "autoresearch/runs/103-layouts-noom-97/out/full/full-14400-01",
+    "blind": true,
+    "evidence_run": "103-layouts-noom-97",
+    "status": {
+      "phase": "complete",
+      "exit_code": 0,
+      "finished_at_utc": "2026-10-26T15:04:22.067768+00:00"
+    },
+    "val_bpb": 0.7159255765599375,
+    "core": 0.30228861951889874,
+    "core_wall_seconds": 734.7389790969901,
+    "core_limit_seconds": 3600,
+    "stored_data": {
+      "receipt": "autoresearch/runs/103-layouts-noom-97/artifacts/stored-data-full-14400-01.json",
+      "checkpoint_bytes": 71921878073,
+      "non_parameter_bytes": 42765,
+      "allowance_bytes": 1073741824,
+      "fits": true
+    }
+  },
+  "limitations": [
+    "Packaged without torch: prepare's submission check ran through its own functions lifted by syntax tree; `make check`, which imports torch, was not run in this window.",
+    "Blind: no attempt of this source exists. The evidence is autoresearch/runs/103-layouts-noom-97/out/full/full-14400-01 of the parent run 103-layouts-noom-97 (train.py f10fa954244a...), not of this source: this source differs from it only by the training-side edits its local checks record, with model, checkpoint and inference code unchanged (inference.py byte-identical), so the parent's checkpoint structure, stored data and scoring stand in; its scores are the parent's, not this source's.",
+    "Run 114 (run 103 + data annealing: from training progress 0.75 only documents passing run 63's junk gate with an explanatory-minus-commercial cue score >= 3; bracket layout at run 103's share). Decision predeclared in the plan's official_attempts: positive if it replaces 103 as our board entry. Not submitted: upload is the collaborator’s decision."
+  ],
+  "submission": "Not submitted. The user decides, through the portal.",
+  "archive": {
+    "path": "autoresearch/runs/114-anneal-103/artifacts/submission-20261027-01.zip",
+    "bytes": 141628,
+    "sha256": "06639e2a969b277dd9ae0fea1483143643f2d09623943356c1175c13ac18d106"
+  },
+  "receipt_corrections": [
+    {
+      "corrected_utc": "2026-10-27T11:58:45+00:00",
+      "what": "limitations 2-3 were merged into one: the packager's first version called the parent's four-hour attempt 'a scored probe of this exact source' before the parent note; the archive, its hash and every other field are unchanged",
+      "replaced": [
+        "Blind: no four-hour attempt of this source exists. The evidence is autoresearch/runs/103-layouts-noom-97/out/full/full-14400-01, a scored probe of this exact source (scorer compatibility, scoring time and the stored data of its checkpoint); its scores are not four-hour scores.",
+        "The evidence attempt belongs to the parent run 103-layouts-noom-97 (train.py f10fa954244a...), not to this source: this source differs from it only by the training-side edits its local checks record, with model, checkpoint and inference code unchanged (inference.py byte-identical), so the parent's checkpoint structure, stored data and scoring stand in; its scores are the parent's, not this source's."
+      ]
+    }
+  ]
+}

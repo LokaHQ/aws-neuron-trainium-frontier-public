@@ -1,0 +1,95 @@
+{
+  "source": {
+    "parent_train_sha256": "0a87bcc3393eac659da33c0036f63c081cc7848bfa0b4377d84cd5845185590a",
+    "train_sha256": "14a4c578e826565b7ba8ce1279a843939bd443210f5f925d98336362616fb978",
+    "edits": 20,
+    "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+    "inference_identical_to_75": true
+  },
+  "config": {
+    "config_identical_to_75_except_count_fields": true,
+    "optimizer_groups_identical_to_75": true,
+    "hostmem_heads": 11,
+    "count_orders": [
+      6,
+      12,
+      24
+    ],
+    "count_slots": [
+      17179869143,
+      17179869143,
+      17179869143
+    ],
+    "hashed_table_parameters": 34359738368,
+    "count_head_parameters": 50331648,
+    "count_table_parameters": 51539607552,
+    "count_table_bytes": 206158430208,
+    "reserve_seconds": 600.0
+  },
+  "count": {
+    "hash_equals_definition": true,
+    "lookup_never_sees_own_batch": true,
+    "count_saturates_at_7": true,
+    "different_token_decays_then_replaces": true,
+    "chunked_equals_single": true,
+    "key_rows_bijective": true
+  },
+  "score": {
+    "passed": true,
+    "count_rows_equal_learned_rows_of_looked_up_keys": true,
+    "misses_read_zeros": true,
+    "round_trip_max_abs_logit_diff": 0.0,
+    "count_tables_are_int32_parameters": true,
+    "param_bytes": 38253432,
+    "non_param_bytes": 15441,
+    "within_cap": true
+  },
+  "save": {
+    "first_attempt_interrupted_save_error": "PytorchStreamReader failed locating file data/101: file not found",
+    "first_attempt_interrupted_after_records": "101 of 120",
+    "passed": true,
+    "interrupted_save_leaves_no_final_pt": true,
+    "finished_save_loads_and_leaves_no_partial": true,
+    "reserve_seconds": 600.0,
+    "parent_reserve_seconds": 360.0
+  },
+  "exchange": {
+    "passed": true,
+    "world": 4,
+    "steps": 6,
+    "heads": 4,
+    "count_heads": 2,
+    "masters_and_bf16_moments_equal_single_process_reference_bitwise": true,
+    "gathers_equal_reference_with_misses_zeroed_bitwise": true,
+    "deterministic_across_two_runs_bitwise": true,
+    "compact_count_head_export_equals_strided_shadow": true,
+    "touched_rows_per_head": [
+      377,
+      1047,
+      346,
+      342
+    ],
+    "shm_directory_removed": true
+  },
+  "main": {
+    "passed": true,
+    "ranks": 2,
+    "steps": 11,
+    "hostmem_updates": 11,
+    "count_tables": 12,
+    "filled_slots": 194663,
+    "non_param_bytes": 16311,
+    "within_cap": true,
+    "shm_directory_removed": true
+  },
+  "contract": {
+    "prepare_check": "check passed",
+    "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py"
+  },
+  "cost": {
+    "observe_ms_per_batch_16x1024_3_orders": 4.3,
+    "scope": "one desktop core, 2 GB tables; the server's 64-rank random-access cost is unmeasured"
+  },
+  "checked_at_utc": "2026-10-19T07:25:08.845784+00:00",
+  "scope": "CPU only; no Neuron device, NKI kernel, compiled island or full-size table executes"
+}

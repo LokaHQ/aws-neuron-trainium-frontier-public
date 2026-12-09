@@ -1,0 +1,292 @@
+{
+  "run_id": "101-speed-100",
+  "attempt_id": "full-14400-01",
+  "observed_at_utc": "2026-10-26T08:40:51.811368+00:00",
+  "status": {
+    "phase": "complete",
+    "exit_code": 0,
+    "finished_at_utc": "2026-10-26T04:58:12.511779+00:00"
+  },
+  "results": {
+    "val_bpb": 0.7359634531534254,
+    "core": 0.2859054449599095
+  },
+  "public": {
+    "checkpoint_size": {
+      "allowance_bytes": 1073741824,
+      "checkpoint_bytes": 103347688849,
+      "headroom_bytes": 67079407,
+      "non_param_bytes": 1006662417,
+      "param_bytes": 102341026432,
+      "param_count": 99673442464,
+      "within_cap": true
+    },
+    "eval_over_timeout": false,
+    "eval_seconds": 214.0328477610019,
+    "eval_timeout": 1200,
+    "num_bytes": 9850713,
+    "num_tokens": 2097152,
+    "total_nats": 5025154.0,
+    "val_bpb": 0.7359634531534254
+  },
+  "core": {
+    "centered_results": {
+      "agi_eval_lsat_ar": 0.10869565217391304,
+      "arc_challenge": 0.1945392491467577,
+      "arc_easy": 0.5673400673400674,
+      "bigbench_cs_algorithms": 0.38257575757575757,
+      "bigbench_dyck_languages": 0.192,
+      "bigbench_language_identification": 0.1859185918591859,
+      "bigbench_operators": 0.18571428571428572,
+      "bigbench_qa_wikidata": 0.5221691845873727,
+      "bigbench_repeat_copy_logic": 0.03125,
+      "boolq": 0.08095927893127315,
+      "commonsense_qa": 0.28235053235053237,
+      "copa": 0.30000000000000004,
+      "coqa": 0.3266942252286108,
+      "hellaswag": 0.38843523866427665,
+      "hellaswag_zeroshot": 0.3958706764920666,
+      "jeopardy": 0.1341521020311762,
+      "lambada_openai": 0.4593440714147099,
+      "openbook_qa": 0.18400000000000002,
+      "piqa": 0.4972796517954299,
+      "squad": 0.39962157048249763,
+      "winograd": 0.31868131868131866,
+      "winogrande": 0.1523283346487767
+    },
+    "compile_seconds": 88.35970428294968,
+    "core_metric": 0.2859054449599095,
+    "eval_seconds": 731.4764764810097,
+    "results": {
+      "agi_eval_lsat_ar": 0.28695652173913044,
+      "arc_challenge": 0.39590443686006827,
+      "arc_easy": 0.6755050505050505,
+      "bigbench_cs_algorithms": 0.38257575757575757,
+      "bigbench_dyck_languages": 0.192,
+      "bigbench_language_identification": 0.26,
+      "bigbench_operators": 0.18571428571428572,
+      "bigbench_qa_wikidata": 0.5221691845873727,
+      "bigbench_repeat_copy_logic": 0.03125,
+      "boolq": 0.6507645259938838,
+      "commonsense_qa": 0.4258804258804259,
+      "copa": 0.65,
+      "coqa": 0.3266942252286108,
+      "hellaswag": 0.5413264289982075,
+      "hellaswag_zeroshot": 0.54690300736905,
+      "jeopardy": 0.1341521020311762,
+      "lambada_openai": 0.4593440714147099,
+      "openbook_qa": 0.388,
+      "piqa": 0.7486398258977149,
+      "squad": 0.39962157048249763,
+      "winograd": 0.6593406593406593,
+      "winogrande": 0.5761641673243884
+    },
+    "setup_timeout_seconds": 3600,
+    "timeout_seconds": 3600,
+    "wall_seconds": 819.8361807639594,
+    "worker_count": 64,
+    "world_size": 64
+  },
+  "core_provenance": {
+    "bundle_url": "https://karpathy-public.s3.us-west-2.amazonaws.com/eval_bundle.zip",
+    "bundle_sha256": "90a7c19e28ee7a52b4f6e1f87658deb9fde7f63deba2379045bdb1fe9ea5d200",
+    "repository_bundle_pin": {
+      "schema_version": 1,
+      "url": "https://karpathy-public.s3.us-west-2.amazonaws.com/eval_bundle.zip",
+      "sha256": "90a7c19e28ee7a52b4f6e1f87658deb9fde7f63deba2379045bdb1fe9ea5d200",
+      "archive_bytes": 26060410,
+      "task_count": 22,
+      "nanochat_commit": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+      "source_reference": "https://github.com/karpathy/nanochat/blob/92d63d4e8bb4df75c3b71618f31ddde2378b2bcd/scripts/base_eval.py#L39",
+      "organizer_clarification": "Official-channel clarification supplied in the conversation on 2026-10-10 identifies the standard nanochat CORE bundle.",
+      "checksum_origin": "Computed locally from the HTTPS-downloaded upstream archive; independently published competition SHA256 remains unavailable.",
+      "organizer_published_sha256": null,
+      "verified_at_utc": "2026-10-10T12:30:09.412000+00:00"
+    },
+    "world_size": 64,
+    "lnc": 2,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "total_wall_limit_seconds": 7500,
+    "sources": {
+      "core_eval/score.py": "ef1cd0f757af14e084f3e22bffaa37346ed507fda73bfcf0960d4dc89923841d",
+      "core_eval/evaluator.py": "7c86e2c9c399c9d3a930c6b809fff7ae2a9735b44d85624e4b11a4e07d71c105",
+      "autoresearch/runs/101-speed-100/inference.py": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "completed_updates": 17377,
+  "total_tokens": 18221105152,
+  "training_summary": {
+    "hostmem": "8 x 67108864x64 host tables (34359.7M parameters), 0 count heads, 17377 updates",
+    "late_ema": "samples=137 start_fraction=0.9 half_life_fraction=0.02 period=10 blend=0.65",
+    "checkpoint_path": "autoresearch/runs/101-speed-100/out/full/full-14400-01/final.pt",
+    "training_seconds": "14057.4",
+    "budget_seconds": "14400",
+    "target_steps": "1000000",
+    "max_train_seconds": "14400",
+    "startup_allowance_est": "452.1",
+    "charged_seconds_est": "14249.9",
+    "over_budget": "False",
+    "total_seconds": "14617.4",
+    "num_steps": "17377",
+    "world_size": "64",
+    "lnc": "2",
+    "seq_len": "1024",
+    "xsa_last_n": "3",
+    "bigram_vocab_dim": "3072x128",
+    "ngram_tables": "2 hashed bigram tables on layers 0-2",
+    "compiled": "False"
+  },
+  "comparison": {
+    "local_delta_vs_run99": {
+      "val_bpb": 0.018375675353174747,
+      "core": -0.016928668071387987
+    },
+    "local_delta_vs_run100": {
+      "val_bpb": -0.004494292212123052,
+      "core": 0.0375659628597895
+    },
+    "per_task_vs_run99": {
+      "agi_eval_lsat_ar": {
+        "run99_raw": 0.2782608695652174,
+        "run101_raw": 0.28695652173913044,
+        "raw_delta": 0.008695652173913049,
+        "centered_delta": 0.010869565217391311
+      },
+      "arc_challenge": {
+        "run99_raw": 0.4087030716723549,
+        "run101_raw": 0.39590443686006827,
+        "raw_delta": -0.012798634812286658,
+        "centered_delta": -0.0170648464163822
+      },
+      "arc_easy": {
+        "run99_raw": 0.7133838383838383,
+        "run101_raw": 0.6755050505050505,
+        "raw_delta": -0.037878787878787845,
+        "centered_delta": -0.050505050505050386
+      },
+      "bigbench_cs_algorithms": {
+        "run99_raw": 0.4265151515151515,
+        "run101_raw": 0.38257575757575757,
+        "raw_delta": -0.043939393939393945,
+        "centered_delta": -0.043939393939393945
+      },
+      "bigbench_dyck_languages": {
+        "run99_raw": 0.219,
+        "run101_raw": 0.192,
+        "raw_delta": -0.026999999999999996,
+        "centered_delta": -0.026999999999999996
+      },
+      "bigbench_language_identification": {
+        "run99_raw": 0.2574,
+        "run101_raw": 0.26,
+        "raw_delta": 0.002599999999999991,
+        "centered_delta": 0.002860286028602832
+      },
+      "bigbench_operators": {
+        "run99_raw": 0.18095238095238095,
+        "run101_raw": 0.18571428571428572,
+        "raw_delta": 0.004761904761904773,
+        "centered_delta": 0.004761904761904773
+      },
+      "bigbench_qa_wikidata": {
+        "run99_raw": 0.5624231090989616,
+        "run101_raw": 0.5221691845873727,
+        "raw_delta": -0.040253924511588934,
+        "centered_delta": -0.040253924511588934
+      },
+      "bigbench_repeat_copy_logic": {
+        "run99_raw": 0.0,
+        "run101_raw": 0.03125,
+        "raw_delta": 0.03125,
+        "centered_delta": 0.03125
+      },
+      "boolq": {
+        "run99_raw": 0.5697247706422018,
+        "run101_raw": 0.6507645259938838,
+        "raw_delta": 0.08103975535168195,
+        "centered_delta": 0.21326251408337354
+      },
+      "commonsense_qa": {
+        "run99_raw": 0.411957411957412,
+        "run101_raw": 0.4258804258804259,
+        "raw_delta": 0.013923013923013927,
+        "centered_delta": 0.017403767403767423
+      },
+      "copa": {
+        "run99_raw": 0.67,
+        "run101_raw": 0.65,
+        "raw_delta": -0.020000000000000018,
+        "centered_delta": -0.040000000000000036
+      },
+      "coqa": {
+        "run99_raw": 0.3335838657146436,
+        "run101_raw": 0.3266942252286108,
+        "raw_delta": -0.0068896404860328,
+        "centered_delta": -0.0068896404860328
+      },
+      "hellaswag": {
+        "run99_raw": 0.589523999203346,
+        "run101_raw": 0.5413264289982075,
+        "raw_delta": -0.048197570205138485,
+        "centered_delta": -0.06426342694018466
+      },
+      "hellaswag_zeroshot": {
+        "run99_raw": 0.5861382194781916,
+        "run101_raw": 0.54690300736905,
+        "raw_delta": -0.039235212109141604,
+        "centered_delta": -0.05231361614552216
+      },
+      "jeopardy": {
+        "run99_raw": 0.213982050070855,
+        "run101_raw": 0.1341521020311762,
+        "raw_delta": -0.0798299480396788,
+        "centered_delta": -0.0798299480396788
+      },
+      "lambada_openai": {
+        "run99_raw": 0.4818552299631283,
+        "run101_raw": 0.4593440714147099,
+        "raw_delta": -0.022511158548418397,
+        "centered_delta": -0.022511158548418397
+      },
+      "openbook_qa": {
+        "run99_raw": 0.412,
+        "run101_raw": 0.388,
+        "raw_delta": -0.023999999999999966,
+        "centered_delta": -0.031999999999999945
+      },
+      "piqa": {
+        "run99_raw": 0.7524483133841132,
+        "run101_raw": 0.7486398258977149,
+        "raw_delta": -0.003808487486398282,
+        "centered_delta": -0.007616974972796564
+      },
+      "squad": {
+        "run99_raw": 0.44834437086092715,
+        "run101_raw": 0.39962157048249763,
+        "raw_delta": -0.04872280037842952,
+        "centered_delta": -0.04872280037842952
+      },
+      "winograd": {
+        "run99_raw": 0.7106227106227107,
+        "run101_raw": 0.6593406593406593,
+        "raw_delta": -0.05128205128205132,
+        "centered_delta": -0.10256410256410264
+      },
+      "winogrande": {
+        "run99_raw": 0.584846093133386,
+        "run101_raw": 0.5761641673243884,
+        "raw_delta": -0.008681925808997626,
+        "centered_delta": -0.017363851617995252
+      }
+    }
+  },
+  "criterion": {
+    "formula": "0.984*BPB - 1.448*CORE; lower than run99",
+    "delta_vs_run99": 0.042594375914893755,
+    "pass": false
+  },
+  "decision": "reject",
+  "evidence_manifest": "runs/101-speed-100/artifacts/full-14400-01-evidence-20261026.json",
+  "checkpoint_handoff": "Excluded by the user on October26: results and evidence only. All four final.pt files remain on server; full-run checkpoint103347688849bytes."
+}

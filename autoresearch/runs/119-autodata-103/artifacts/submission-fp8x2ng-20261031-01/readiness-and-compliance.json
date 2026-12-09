@@ -1,0 +1,42 @@
+{
+  "run_id": "119-autodata-103",
+  "attempt": "full-14400-fp8x2ng-01",
+  "source_sha256": "06efdf34406f525899ca47d55d4e8c585fbca43378ce405c6d5d141f1157b629",
+  "upload_sha256": "61e9ab3e9f17fc09cbd6fd290cd97bac98fae149ce992b428e2eddb10adf35fa",
+  "compliance": {
+    "eligible_host_parameters": {
+      "count": 68719476736,
+      "saved_bytes": 68719476736,
+      "initialization": "Zero, independent of corpus statistics",
+      "updates": "Own output-loss gradients through model; FP32 owner masters, FP8 rounded scoring values"
+    },
+    "backbone": "Fresh seed 42; model-loss gradients; inherited run103 architecture plus captured depth22 and optimizer switches",
+    "stored_data": {
+      "persistent_tensor_bytes": 1072956032,
+      "zip_metadata_budget_bytes": 262144,
+      "allowance_bytes": 1073741824,
+      "headroom_after_metadata_budget_bytes": 523648,
+      "evidence": "native-readiness.json: live training startup check; final serialized overhead remains unmeasured"
+    },
+    "ngram": "Counts and fitted mixture weights are persistent buffers counted as stored data. Workers start counting at charged boundary 5, use only train shards 00000-06499. Rank0 train-row-group capture excluded from counting supplies the in-budget mixture fit. No external fitted bank, pretrained weights or CORE examples loaded.",
+    "text": "Inherited permitted-source layouts using corpus question/answer text and fixed labels; mcspan absent. No exhaustive contamination audit claimed.",
+    "inference": "Frozen EVAL_COMPUTE_DTYPE=float32, causal batch-independent logits. FP8 table values are the trained checkpoint representation. No scoring warmup in load_for_eval.",
+    "timing": "14400-second budget; count build, fit and save charged; full64 ranks LNC2"
+  },
+  "checks": [
+    "All captured file sizes/SHA256 verified",
+    "Model config matches captured active settings",
+    "Official static submission check",
+    "Tiny CPU checkpoint + trusted inference contract",
+    "Tiny FP8-host + active-ngram checkpoint: fp32 logits, causality, batch independence, state invariance"
+  ],
+  "limitations": [
+    "Local four-hour run still active; final scores/checkpoint unavailable",
+    "Full-size CORE time and final checkpoint overhead not measured by CPU checks"
+  ],
+  "cleanup": {
+    "http_pid": 3805861,
+    "http_service": "Stopped after verified source transfer",
+    "ssm_session_status": "Terminated"
+  }
+}

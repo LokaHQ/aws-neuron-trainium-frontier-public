@@ -1,0 +1,65 @@
+{
+  "run_id": "103-layouts-noom-97",
+  "attempt_id": "official-20261026-01",
+  "source_sha256": "f10fa954244ac6312db740433ff8cc28aa68c50a4f67e087b1263316ff64333a",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "submission_id": "sub-2a469d4b",
+  "status": "SCORED",
+  "status_note": "Listed as our board entry at API lastUpdated 2026-10-26T20:25:15.754876+00:00, first seen by the board watcher at 2026-10-26T20:25:55+00:00. The portal shows val_bpb only; official CORE comes from the board.",
+  "reported_at_utc": "2026-10-26T15:40:29+00:00",
+  "authorization": "the collaborator decided to submit 103 (Claude Code session, 2026-10-26 after 15:15Z), submitted it through the portal and reported the ID in the session.",
+  "provenance": "Submission ID as reported by the collaborator. The portal was not viewed from this server and the uploaded file's hash was not reported; the prepared archive below is the package built for the upload.",
+  "archive": {
+    "path": "autoresearch/runs/103-layouts-noom-97/artifacts/submission-20261026-01.zip",
+    "bytes": 139492,
+    "sha256": "cff0697575951e0a026f8123fa3e1cae8aacf80e69c4517f71dabca4007c2d9b"
+  },
+  "package_receipt": "autoresearch/runs/103-layouts-noom-97/artifacts/queue-package-20261026-01.json",
+  "local_result": {
+    "attempt": "autoresearch/runs/103-layouts-noom-97/out/full/full-14400-01",
+    "val_bpb": 0.7159255765599375,
+    "core": 0.30228861951889874,
+    "fit_composite_20261026T0853Z": 0.1367
+  },
+  "expectation": {
+    "board": "API 2026-10-26T08:53:21Z constants (unchanged through 14:49:30Z): composite = 0.981431911*BPB - 1.447862275*CORE - 0.128216503; ours (75) 0.149002, fifth 0.148154, fourth 0.131058",
+    "official_bpb": "local + 0.0002 (runs 92 and 99 matched local within 0.0006)",
+    "beats_75_if_official_core_at_least": 0.294,
+    "expected_official_composite": {
+      "old_core_offset_-0.0024": 0.1404,
+      "five_pairs_-0.0040": 0.1427,
+      "99s_shortfall_-0.0104": 0.152
+    },
+    "p_beat_75": {
+      "old_core_offset_-0.0024": 0.9,
+      "five_pairs_-0.0040": 0.82,
+      "99s_shortfall_-0.0104": 0.33
+    },
+    "p_fourth": "at most 0.08",
+    "source": "autoresearch/runs/103-layouts-noom-97/report.md (Analysis, expected official result)"
+  },
+  "leaderboard_mapping": "Not added to graph/leaderboard.json: the runner maps a submission only to a recorded run budget, and 103 has no ledger row yet.",
+  "official_result": {
+    "val_bpb": 0.7157912155126823,
+    "core": 0.2997388956623843,
+    "composite": 0.14030319839894773,
+    "rank": 5,
+    "entries": 10,
+    "checkpoint_bytes": 71921878073,
+    "param_count": 35160328011,
+    "submitted_at": "2026-10-26T15:26:36.652975+00:00",
+    "api_last_updated": "2026-10-26T20:25:15.754876+00:00",
+    "official_minus_local": {
+      "val_bpb": -0.0001343610472551715,
+      "core": -0.0025497238565144187
+    },
+    "versus_expectation": "Composite 0.140303 against the expected 0.1404 with the old CORE offset (-0.0024); the CORE shortfall was -0.00255.",
+    "evidence": [
+      "autoresearch/runs/103-layouts-noom-97/artifacts/leaderboard-20261026-01.json",
+      "autoresearch/runs/103-layouts-noom-97/artifacts/leaderboard-standing-20261026-01.json"
+    ]
+  }
+}

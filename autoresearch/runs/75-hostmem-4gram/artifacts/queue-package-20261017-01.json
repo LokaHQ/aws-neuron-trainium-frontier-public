@@ -1,0 +1,44 @@
+{
+  "run_id": "75-hostmem-4gram",
+  "status": "prepared_not_submitted",
+  "checked_at_utc": "2026-10-17T09:51:37.515406+00:00",
+  "original_receipt": "autoresearch/runs/75-hostmem-4gram/artifacts/official-20261017-01.json",
+  "source_sha256": "b68fea87f8a4d0a7ac4ac0950da4be0cfb64810f9c851a565f44355c3bab0648",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "files": {
+    "train.py": {
+      "bytes": 499989,
+      "sha256": "b68fea87f8a4d0a7ac4ac0950da4be0cfb64810f9c851a565f44355c3bab0648"
+    },
+    "inference.py": {
+      "bytes": 3253,
+      "sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+    }
+  },
+  "cpu_checks": {
+    "scope": "CPU small fixture; no new device run or local full training",
+    "training_bf16_loss_and_all_gradients_bitwise": true,
+    "config_and_data_selection_unchanged": true,
+    "fp32_logits_bitwise_equal_to_canonical_cpu_eval": true,
+    "all_linear_inputs_outputs_fp32": true,
+    "causality_batch_independence_determinism_state_invariance": true,
+    "official_worker_contract": true,
+    "core_time_reference": {
+      "run": "57-inference-precision",
+      "variant": "fp32",
+      "seconds": 612.574247311044,
+      "limit_seconds": 3600,
+      "scope": "Existing run46 checkpoint, same inference architecture; run75 full-score timing unmeasured"
+    }
+  },
+  "validation_provenance": "Re-executed inherited preparation CPU checks in this Linux checkout",
+  "prepare_check": "check passed",
+  "limitations": "No new device execution, full-size checkpoint or official scores; current-run CORE/throughput/finalization time unmeasured",
+  "archive": {
+    "path": "autoresearch/runs/75-hostmem-4gram/artifacts/submission-20261017-01.zip",
+    "bytes": 99635,
+    "sha256": "29ba957e4cba1744c8105278d833063ad9c162a2e523edaca34d0d63c654cb9d"
+  }
+}

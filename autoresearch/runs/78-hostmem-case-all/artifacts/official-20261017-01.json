@@ -1,0 +1,45 @@
+{
+  "run_id": "78-hostmem-case-all",
+  "attempt_id": "official-20261017-01",
+  "status": "prepared",
+  "prepared_at_utc": "2026-10-17T09:50:07.305269+00:00",
+  "canonical_source_sha256": "a013f36d4631bd6d059e4120888c47fd8635f316bead96102d24f7be6d8aabb0",
+  "source_sha256": "4827474d52ebc6db3ac8725e6f0f8eddfec34938728a63e7d5ef813c43e51d23",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "local_scores": {
+    "val_bpb": null,
+    "core": null
+  },
+  "source": "autoresearch/runs/78-hostmem-case-all/out/full/official-20261017-01/train.py",
+  "inference": "autoresearch/runs/78-hostmem-case-all/out/full/official-20261017-01/inference.py",
+  "changes": "Batch16/1048576 launch defaults; allocator/compiler LNC2 settings; frozen inference-only FP32. Canonical training source unchanged.",
+  "cpu_checks": {
+    "scope": "CPU small fixture; no new device run or local full training",
+    "training_bf16_loss_and_all_gradients_bitwise": true,
+    "config_and_data_selection_unchanged": true,
+    "fp32_logits_bitwise_equal_to_canonical_cpu_eval": true,
+    "all_linear_inputs_outputs_fp32": true,
+    "causality_batch_independence_determinism_state_invariance": true,
+    "official_worker_contract": true,
+    "case_key_map_roundtrip_and_non_parameter_allowance": {
+      "checkpoint_bytes": 34188067,
+      "param_bytes": 34048616,
+      "param_count": 8512746,
+      "non_param_bytes": 139451,
+      "allowance_bytes": 1073741824,
+      "headroom_bytes": 1073602373,
+      "within_cap": true
+    },
+    "core_time_reference": {
+      "run": "57-inference-precision",
+      "variant": "fp32",
+      "seconds": 612.574247311044,
+      "limit_seconds": 3600,
+      "scope": "Existing run46 checkpoint, same inference architecture; run78 full-score timing unmeasured"
+    }
+  },
+  "prepare_check": "check passed",
+  "portal": "https://d3n62br6wsx257.cloudfront.net/"
+}

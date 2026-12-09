@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "scope": "disposable CPU mocks/source ordering only; no training or device work",
+  "source_sha256": "45767c123c25a628b25654e0f9b551f91b472060b507fae891c88609f44e7c7f",
+  "wrapper_sha256": "23a43b6afb66afcf90a2694dbe127e9ec7213921c10902ba22a10cc7fdb012ac",
+  "test_sha256": "4e5cfb949f567f79c1a70327e986d12a753317f6579f0baccb7e0caf031f6514",
+  "canonical_terminal_order_lines": {
+    "pending_control_wait": 12306,
+    "host_memory_drain": 12309,
+    "terminal_EMA_update": 12311,
+    "EMA_finalize_interception": 12312,
+    "master_publication": 12315,
+    "save_checkpoint": 12325
+  },
+  "modes": [
+    "complete",
+    "bad-loss",
+    "early-finalize",
+    "save",
+    "export",
+    "cleanup-failure"
+  ],
+  "checks": [
+    "fixed300s/full64/LNC2 CLI",
+    "startup EMA prime delegates unchanged",
+    "original boundary exactly once then host push/control/drain/terminal update",
+    "normal-loop-end interception before blend/master publication/save/export",
+    "original bad-loss errors remain failures",
+    "owned host/runtime cleanup and hook restoration",
+    "exclusive per-rank receipts",
+    "routing/public allocator metadata only"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "run_id": "103-layouts-noom-97",
+  "created_at_utc": "2026-10-26T09:39:00+00:00",
+  "phase": "phase2",
+  "latest_launch_utc": "2026-11-03T18:00:00Z",
+  "authorization": "the collaborator, 2026-10-26 in the Claude Code session: the collaborator leads device use this week; run the proposed batch (which includes 97's bracket layout on 92's model) and design follow-ups from the results.",
+  "idea": "Run 97's re-laid training text on run 93's model without the output memory. Across the recorded four-hour runs, the memory runs (96, 97, 99) trail the comparable runs without it (92, 94, 95) by 0.0065 CORE on 19 stable tasks (SE about 0.0028) and gain no BPB over 92 or 94, while the memory itself is worth only 0.0023-0.0051 BPB when switched off at scoring (96, 97). The re-laid text's gain is reproducible: dyck_languages 0.177, 0.219 and 0.192 in 97, 99 and 101 against 0.06-0.10 without it. commonsense_qa is high (0.36-0.43, a letter-C prior) in four of five memory runs and 0.24-0.28 without.",
+  "hypothesis": "Without the memory, run 93's model on 97's text keeps the dyck gain and recovers run 92's stable-task CORE and BPB, for a fit composite below every recorded local result. Falsifier: composite on the 2026-10-26 08:53Z fit not below run 99's local 0.1376.",
+  "parent_provenance": {
+    "selected_parent": "97-omscale-93 full-14400-01 (BPB 0.716414 / CORE 0.300605; fit composite 0.1397 on the 08:53Z fit)",
+    "parent_source_sha256": "0b95fb15576605ae475ec70ebb2a8b03ec9340e1bdd9e8b7016896a2caef8c2b",
+    "model_reference": "93-rowopt-fused-92 (f892dfc3): with no OM heads, run 97's source computes run 95's logits at count_orders=() exactly, which is run 93's model (run 97's check_97.py); run 92 (the same model before 93's fused gate) scored BPB 0.715222 / CORE 0.299847 and is submitted as sub-ffee0d51",
+    "source_changes": [
+      "OM_ORDERS: the R97_OM switch defaults to off (run 97: on)",
+      "HOSTMEM_RESERVE_SECONDS: 330 s (sized for the memory's ~143 GB checkpoint) to run 93's 75 s for the ~72 GB checkpoint of runs 92 and 93"
+    ]
+  },
+  "source_sha256": "f10fa954244ac6312db740433ff8cc28aa68c50a4f67e087b1263316ff64333a",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "grad_accumulation": 1,
+  "sequence_length": 1024,
+  "training_shards": "all 6,500 permitted shards 00000-06499, verified before training (support/verify_corpus.py); run 97's data order and re-laid lanes",
+  "checks": "artifacts/local-checks.json (support/check_103.py: source = run 97's plus the two edits, defaults on the CPU, prepare's submission check, ruff)",
+  "full_run": {
+    "attempt_id": "full-14400-01",
+    "launch": "support/run_control.sh 14400 01 (run 97's launcher with this run's paths and coordination label), after run 102's probes",
+    "budget_seconds": 14400,
+    "criterion": "Fit composite 0.981432*BPB - 1.447862*CORE - 0.128217 (API 2026-10-26 08:53:21Z) below run 99's local 0.1376 (99: 0.717588 / 0.302834; 92: 0.1396; 97: 0.1397). Reported with it, not deciding: the output memory's four-hour effect (BPB and 19-task CORE against run 97), dyck_languages against 97's 0.177, commonsense_qa against 97's 0.432 and the 0.244-0.282 of runs without the memory, and the per-task comparison with run 92.",
+    "risks": "The no-memory path of run 97's source has not run on the device (run 97's CPU check covers its model); the 75 s reserve is run 93's measured value for a ~72 GB checkpoint on this host."
+  },
+  "compliance": {
+    "trained_parameters": "As in run 93: zero-initialized host-memory rows and the dense model, changed only by the model's own output-loss gradients; no output memory.",
+    "stored_data": "No output-memory tags and no count features: run 92's stored data, about 36 KB of non-parameter bytes (run 92: 35,631), to be confirmed from final.pt without torch (00-baseline/support/stored_data_check_2026_10_24.py).",
+    "fitted_values": "None.",
+    "hyperparameters": "Run 97's; the reserve is run 93's measured value; nothing is chosen from CORE.",
+    "training_text": "Run 97's re-laid text from permitted shards only (bracket closings, recall rests, repetitions of real runs, Q&A repeat). The compliance question about these layouts is on record in 00-baseline/artifacts/candidates-2026-10-22.md; the collaborator decided on 2026-10-24 to submit such designs and let the organizers' review decide."
+  },
+  "attempts": [
+    {
+      "attempt_id": "full-14400-01",
+      "stage": "full",
+      "started_utc": "2026-10-26T10:39:56Z",
+      "training_finished_utc": "2026-10-26T14:46:18Z",
+      "launcher_finished_utc": "2026-10-26T15:04:22Z",
+      "phase": "complete",
+      "exit_code": 0,
+      "result": {
+        "val_bpb": 0.7159255765599375,
+        "core": 0.30228861951889874,
+        "fit_composite_20261026T0853Z": 0.1367,
+        "core_19_stable_tasks": 0.2881,
+        "bigbench_dyck_languages": 0.192,
+        "commonsense_qa": 0.266,
+        "boolq": 0.634,
+        "updates": 18721,
+        "step_ms": 760.0,
+        "total_tokens": 19630391296,
+        "core_eval_seconds": 674.7
+      },
+      "decision": "Criterion passed: fit composite 0.1367 below run 99's local 0.1376 (by 0.0009, inside run noise). Against 97 (output memory on, same text): BPB -0.0005, 19-task CORE +0.0085, commonsense_qa 0.266 against 0.432. Against 92: BPB +0.0007, 19-task CORE -0.0027, dyck 0.192 against 0.060.",
+      "record": "artifacts/full-14400-01.json",
+      "stored_data": "artifacts/stored-data-full-14400-01.json (42,765 non-parameter bytes; fits the 1 GiB allowance)",
+      "package": "artifacts/queue-package-20261026-01.json (submission-20261026-01.zip; submitted by the collaborator as sub-2a469d4b)",
+      "checkpoint": {
+        "path": "out/full/full-14400-01/final.pt",
+        "bytes": 71921878073,
+        "sha256": "0f9632b6d40b9d0ce7c89ba665c1edb3654373869fddab48fd5c0f37cc858c21",
+        "sha256_receipt": "artifacts/final-pt-sha256-full-14400-01.txt",
+        "location": "server only (not exported)"
+      },
+      "official_submission": {
+        "submission_id": "sub-2a469d4b",
+        "record": "artifacts/official-submission-20261026-01.json",
+        "reported_at_utc": "2026-10-26T15:40:29+00:00"
+      }
+    }
+  ],
+  "probe_plan": {
+    "added_at_utc": "2026-10-26T11:55:00+00:00",
+    "purpose": "Screening on this source after its four-hour run: a control for matched-update comparisons and switch-only variants",
+    "launcher": "support/probe103.sh (run 102's checkpoint-free probe launcher with this run's paths): no checkpoint, no scorer owed",
+    "budget": "NUM_STEPS=2000 on the four-hour schedule horizon (MAX_TRAIN_SECONDS=14400), about 1,600 s of training each",
+    "attempts": [
+      {
+        "attempt_id": "ctl-01",
+        "switches": "none (source defaults)",
+        "purpose": "control for this run's switches and for 105-orders5-103"
+      },
+      {
+        "attempt_id": "canon-01",
+        "switches": "R97_CANON=1",
+        "purpose": "Engram tokenizer compression for the hashed heads (32,768 ids to 26,792 classes; a 128 KB buffer of stored data)"
+      }
+    ],
+    "decision_criteria": "canon-01 minus ctl-01, mean logged loss over updates 1,500-1,999: at most -0.002 positive (CANON on in the next four-hour candidate); otherwise not pursued. A median update time more than 0.01 s above the control's counts against it."
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "scope": "Local CPU fixture development failures; no native or campaign attempts. Originals retained. Aliased CPU leaves and missing BF16 residual/backward rounding in the reference were repaired before any device observation; fixed bounds were not loosened.",
+  "files": [
+    {
+      "path": "autoresearch/ideas/drafts/architectural-gates-centered/development-checks/harness-01-failed.log",
+      "bytes": 1936,
+      "sha256": "124bf6d86f8c1edc722c4c257ca3193e540334d0d620ebc23464d133aa45fa87"
+    },
+    {
+      "path": "autoresearch/ideas/drafts/architectural-gates-centered/development-checks/harness-02-failed.log",
+      "bytes": 1936,
+      "sha256": "5f6d449eb5ece36b8d7b9fcd24f3ada1b708697b0959c71aa6161497e4729221"
+    },
+    {
+      "path": "autoresearch/ideas/drafts/architectural-gates-centered/development-checks/harness-03-failed.log",
+      "bytes": 1954,
+      "sha256": "c1a86c28e932a0ffcb4dc61390c0b50051c76bc54db0f4b988b76e92318bb5bc"
+    },
+    {
+      "path": "autoresearch/ideas/drafts/architectural-gates-centered/development-checks/harness-04-failed.log",
+      "bytes": 1202,
+      "sha256": "ef7c924d2d0dbd8b1fff2bf5d486815131804877c768f390f9adf4e0de406556"
+    },
+    {
+      "path": "autoresearch/ideas/drafts/architectural-gates-centered/development-checks/harness-05-failed.log",
+      "bytes": 1636,
+      "sha256": "e44f54b9ef1543435ffe7847756c601ec7cad735d898cd79db3457e6688c3fe9"
+    },
+    {
+      "path": "autoresearch/ideas/drafts/architectural-gates-centered/development-checks/harness-06-failed.log",
+      "bytes": 1637,
+      "sha256": "5a910a2c0a40675cf2a59877160b86a1dab224e017d83488ef0308d1e75b04e0"
+    }
+  ],
+  "repair4_CPU_alternative_replays": [
+    {
+      "path": "frontier-ag-cpu-tanh-scale.py",
+      "bytes": 1409,
+      "sha256": "bfc843f1dad8a6fd6cfdab7eb18d8f43d3576b8aa1be97f619f6d02d75ba84c2"
+    },
+    {
+      "path": "frontier-ag-cpu-bf16-scale.py",
+      "bytes": 1427,
+      "sha256": "7df61ed48df1c519e48d20148e71b50a23a13908cf502c88d06f665e58e55aea"
+    },
+    {
+      "path": "frontier-ag-cpu-tanh-scale.log",
+      "bytes": 568,
+      "sha256": "de68c6d5954fd5d4ed37ece19f7ff295a1c24a4f31a98a0bd0fef6d17ad033f7"
+    },
+    {
+      "path": "frontier-ag-cpu-bf16-scale.log",
+      "bytes": 558,
+      "sha256": "8e72d1fc0aa262c0c39bf60d618e6a2e4292b3c6e8248be605d93b0b876ffd13"
+    }
+  ],
+  "repair4_replay_conclusion": "CPU tanh-GELU scale-42.68115 and BF16-weight scale39.65186 do not reproduce native-19.83038. Neither alternative establishes root cause.",
+  "source_formatting": "Import-only lint fixes; original raw script bytes preserved in Git3846538e; calculations unchanged.",
+  "later_local_development": [
+    {
+      "path": "autoresearch/runs/11-architectural-gates/artifacts/development-checks/repair7-inverse-square-overflow.log",
+      "bytes": 1855,
+      "sha256": "b6b0814af485b2b4c8f1b25c984169291d4dda695826049389c00ee016e06d08",
+      "finding": "New CPU tiny-moment check caught inverse_root.square overflow; same Newton polynomial evaluated as(safe*r)*r avoids overflow, before any native observation; no dropped case or relaxed bound."
+    }
+  ]
+}

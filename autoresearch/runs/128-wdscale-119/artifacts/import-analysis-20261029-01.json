@@ -1,0 +1,33 @@
+{
+  "run_id": "128-wdscale-119",
+  "imported_at_utc": "2026-10-29T19:19:58.594138+00:00",
+  "status": "interrupted",
+  "decision": "inconclusive",
+  "attempts": [
+    {
+      "attempt_id": "full-14400-wd050-01",
+      "stage": "full",
+      "status": {
+        "phase": "training",
+        "exit_code": 1,
+        "finished_at_utc": "2026-10-29T14:29:55.217170+00:00"
+      },
+      "results": {
+        "val_bpb": null,
+        "core": null
+      },
+      "evidence": [
+        "runs/128-wdscale-119/out/full/full-14400-wd050-01/status.json",
+        "runs/128-wdscale-119/out/full/full-14400-wd050-01/train.log",
+        "runs/128-wdscale-119/out/full/full-14400-wd050-01/preflight.log",
+        "runs/128-wdscale-119/out/full/full-14400-wd050-01/executed-control.sh"
+      ]
+    }
+  ],
+  "selected_attempt": null,
+  "selection_rule": "Latest finished scored attempt; every prior attempt retained without choosing a different budget.",
+  "checkpoint_policy": "Excluded by the user on 2026-10-29; no checkpoint contents read or transferred.",
+  "execution_validation": "Imported and statically verified evidence; no new training, evaluation or hardware checks run.",
+  "source_sha256": "2fe2ae2a293f290dfb25481b6fbb5f5406ac7c59e0e0c4eb1b530d0afb074b18",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3"
+}

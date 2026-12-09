@@ -1,0 +1,47 @@
+{
+  "raw": "{\"world\": 64, \"shape\": [16384, 1536, 3072], \"arithmetic\": \"FP8 gate/up input projection, bf16 output GEMM, fp32 nonlinear intermediates\", \"checks\": {\"forward\": {\"relative_rms_error_worst_rank\": 0.053907494992017746, \"bound\": 0.08, \"finite\": true}, \"dx\": {\"relative_rms_error_worst_rank\": 0.05583563819527626, \"bound\": 0.1, \"finite\": true}, \"dw1\": {\"relative_rms_error_worst_rank\": 0.04154759645462036, \"bound\": 0.12, \"finite\": true}, \"dw2\": {\"relative_rms_error_worst_rank\": 0.0538882315158844, \"bound\": 0.08, \"finite\": true}, \"branch_norm_forward\": {\"relative_rms_error_worst_rank\": 0.0, \"bound\": 0.004, \"finite\": true}, \"branch_norm_dx\": {\"relative_rms_error_worst_rank\": 0.0, \"bound\": 0.0001, \"finite\": true}}, \"status\": \"PASS\"}",
+  "sha256": "aabf2d701a529d6f2272cecb29582f24e9c2491ecb91e26682e6cfab3bc9a507",
+  "source_sha256": "f7a2ef963038ee5d89572992c4703b5889d872d06aa539e9093cfedc0c478301",
+  "payload": {
+    "world": 64,
+    "shape": [
+      16384,
+      1536,
+      3072
+    ],
+    "arithmetic": "FP8 gate/up input projection, bf16 output GEMM, fp32 nonlinear intermediates",
+    "checks": {
+      "forward": {
+        "relative_rms_error_worst_rank": 0.053907494992017746,
+        "bound": 0.08,
+        "finite": true
+      },
+      "dx": {
+        "relative_rms_error_worst_rank": 0.05583563819527626,
+        "bound": 0.1,
+        "finite": true
+      },
+      "dw1": {
+        "relative_rms_error_worst_rank": 0.04154759645462036,
+        "bound": 0.12,
+        "finite": true
+      },
+      "dw2": {
+        "relative_rms_error_worst_rank": 0.0538882315158844,
+        "bound": 0.08,
+        "finite": true
+      },
+      "branch_norm_forward": {
+        "relative_rms_error_worst_rank": 0.0,
+        "bound": 0.004,
+        "finite": true
+      },
+      "branch_norm_dx": {
+        "relative_rms_error_worst_rank": 0.0,
+        "bound": 0.0001,
+        "finite": true
+      }
+    },
+    "status": "PASS"
+  }
+}

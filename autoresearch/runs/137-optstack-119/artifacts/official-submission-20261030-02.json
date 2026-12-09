@@ -1,0 +1,41 @@
+{
+  "run_id": "137-optstack-119",
+  "attempt_id": "official-blind-01",
+  "source_sha256": "6ce5ea01eb5a0b20064d0e4e8a1ca473367147e564856027d1a62b91e4567d99",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "launch_command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=64 train.py",
+  "budget_seconds": 14400,
+  "portal": "https://d3n62br6wsx257.cloudfront.net/",
+  "submission_id": "sub-dfabca33",
+  "status": "CRASHED",
+  "status_note": "Official run failed: USER_TRAINING_CRASHED, train.py exit 1, no checkpoint, RuntimeError: bad loss detected: nan.",
+  "reported_at_utc": "2026-10-30T09:57:10+00:00",
+  "authorization": "the collaborator, 2026-10-30: \"Submitted all three; ids incoming: submission-20261030-02 - sub-dfabca33 ; submission-20261029-05 - sub-38a38700; submission-20261030-01 - sub-50f81947\"",
+  "provenance": "Submission ID as reported by the collaborator. The portal was not viewed from this server and the uploaded file's hash was not reported; the prepared archive below is the package built for the upload (checksum re-verified at recording).",
+  "archive": {
+    "path": "autoresearch/runs/137-optstack-119/artifacts/submission-20261030-02.zip",
+    "bytes": 159365,
+    "sha256": "14eedd047ddd7e5520b022d5ffa4d5da5d6d337957a869f59e9127b8a0267091"
+  },
+  "package_receipt": "autoresearch/runs/137-optstack-119/artifacts/local-checks-submission-20261030-02.json",
+  "queue_receipt": "autoresearch/runs/137-optstack-119/artifacts/queue-package-20261030-02.json",
+  "blind": true,
+  "configuration": "the maxcore-04 package (sub-38a38700's train.py) with two constants changed: MATRIX_LR x0.75 (run 129) and WEIGHT_DECAY 0.0299 -> 0.01495 (x0.5, run 128)",
+  "reference": {
+    "submission_id": "sub-38a38700",
+    "note": "same source except the listed constants; its portal BPB is the comparison"
+  },
+  "decision_criteria": "against sub-38a38700's portal BPB: lower by >= 0.0008 positive; higher by >= 0.0008 negative; between inconclusive",
+  "official_result": {
+    "val_bpb": null,
+    "core": null,
+    "error": "USER_TRAINING_CRASHED: train.py crashed (exit=1, status=no_checkpoint): RuntimeError: bad loss detected: nan",
+    "reported_by": "the collaborator, 2026-10-31: \"sub-dfabca33 - USER_TRAINING_CRASHED: train.py crashed (exit=1, status=no_checkpoint): RuntimeError: bad loss detected: nan; sub-38a38700 - Scored successfully. val_bpb=0.7200080690188564 core=0.34163620962661195; sub-50f81947 - Scored successfully. val_bpb=0.7185303345921966 core=0.3379588936786954\"",
+    "recorded_at_utc": "2026-10-31T10:42:31+00:00",
+    "comparison": {
+      "reference": "sub-38a38700",
+      "bpb_verdict": "negative (diverged)",
+      "note": "The update at which the loss became NaN was not reported. The same WEIGHT_DECAY x0.5 on maxcore02 (run 128, sub-ef8024d5) trained to completion; MATRIX_LR x0.75 alone on maxcore-04 (sub-50f81947) also completed, so the instability comes from the pair on maxcore-04 or from run-to-run variation (3 of 14 run-103-architecture probes entered an unstable regime)."
+    }
+  }
+}

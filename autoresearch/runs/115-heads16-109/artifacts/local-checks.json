@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "source_sha256": "491a1df28c36bc2dd9285e2c8069fe3d581ca04d9ccf1f71d47a3d96edaa6696",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "checked_at_utc": "2026-10-27T17:14:18+00:00",
+  "checks": {
+    "source": "PASS: run 111's source (492da191) plus exactly port115.py's 2 edits; inference.py identical to run 111",
+    "heads and reserve": "PASS: default 16 heads = run 111's first 16 (orders [2, 2, 4, 4, 3, 3, 3, 3, 5, 5, 2, 2, 3, 3, 3, 3]); R97_HEADS_N=24 gives run 111's 24; reserve 200 s (111: 300 s)",
+    "prepare.py check": "check passed (prepare.check_submission, lifted without torch)",
+    "ruff": "All checks passed!"
+  },
+  "device_evidence": "run 111's heads16-s01 (2,000 updates, live-weight checkpoint, both scorers) trained this configuration: 111's source with R97_HEADS_N=16, BPB 0.840696, CORE 0.1877, 0.826 s per update",
+  "not_checked": "No new device check: the code path is run 111's with fewer heads, as heads16-s01 ran it."
+}

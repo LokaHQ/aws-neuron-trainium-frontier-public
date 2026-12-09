@@ -1,0 +1,61 @@
+[W1013 20:05:14.666160451 OperatorEntry.cpp:208] Warning: Warning only once for all operators,  other operators may also be overridden.
+  Overriding a previously registered kernel for the same operator and the same dispatch key
+  operator: aten::gather.out(Tensor self, int dim, Tensor index, *, bool sparse_grad=False, Tensor(a!) out) -> Tensor(a!)
+    registered at /pytorch/build/aten/src/ATen/RegisterSchema.cpp:6
+  dispatch key: PrivateUse1
+  previous kernel: registered at /pytorch/build/aten/src/ATen/RegisterCPU_3.cpp:7637
+       new kernel: registered at NeuronDispatcher.cpp:0 (function operator())
+/home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/nki/isa/_tensor_ops.py:387:12: error: 'nisa.tensor_scalar_arith' op 'operand0' must be float32, got 'i32'
+    return get_backend().tensor_scalar_arith(
+           ^
+/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/46-pkm-memory/support/memory_scatter_nki.py:53:9: note: called from
+        nisa.tensor_scalar(dst=matches, data=ids_j, op0=nl.equal, operand0=ids)
+        ^
+/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/46-pkm-memory/support/memory_scatter_nki.py:35:1: note: called from
+def memory_gradient_scatter(gradient, index, source):
+^
+/home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/nki/isa/_tensor_ops.py:387:12: note: see current operation: %8 = "nisa.tensor_scalar_arith"(%7, %5, %3) <{dst_ap = #nisa.flat_affine_map<[#nisa.flat_affine_expr<0, [1, 0], 0>, #nisa.flat_affine_expr<0, [0, 1], 0>]>, dst_static_tile_shape = array<i64: 128, 128>, dst_ti_static_offsets = array<i64>, dst_tile_par_dims = 1 : i32, engine = [], op0 = 12 : i32, op1 = [], operand0_ap = #nisa.flat_affine_map<[#nisa.flat_affine_expr<0, [1, 0], 0>, #nisa.flat_affine_expr<0, [0, 1], 0>]>, operand0_static_tile_shape = array<i64: 128, 1>, operand0_tile_par_dims = 1 : i32, operand1_static_tile_shape = array<i64>, operand1_tile_par_dims = 1 : i32, operandSegmentSizes = array<i32: 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0>, operators = array<i32>, reverse_operands = 0 : i32, src_ap = #nisa.flat_affine_map<[#nisa.flat_affine_expr<0, [1, 0], 0>, #nisa.flat_affine_expr<0, [0, 1], 0>]>, src_static_tile_shape = array<i64: 128, 128>, src_ti_static_offsets = array<i64>, src_tile_par_dims = 1 : i32, static_values = array<i64>}> : (memref<128x128xf32, #nisa.mem<sbuf>>, memref<128x128xi32, #nisa.mem<sbuf>>, memref<128x1xi32, #nisa.mem<sbuf>>) -> !nisa.semaphore
+    return get_backend().tensor_scalar_arith(
+           ^
+{
+  "passed": false,
+  "cases": [],
+  "scope": "Native scatter kernel only; no training checkpoint",
+  "error": "RuntimeError('[NkiDispatch] Python lower_func failed for cache_key=nki_call:21:():g1|[384,16]:Float:S(C)|[256]:Int:S(C)|[256,16]:Float:S(C): RuntimeError: Generated MLIR failed verification; see diagnostics above\\n\\nAt:\\n  /home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/nki/compiler/frontend.py(188): compile\\n  /home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/nki/compiler/driver.py(47): compile_to_bir\\n  /home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/nki/framework/compiled.py(42): compile_kernel_to_nir\\n  /home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/nki/framework/compiled.py(197): _cached_compile_to_bir\\n  /home/ubuntu/workspace/torch_neuron_eager/torch_neuronx/nki_kernel.py(211): _compile_dump_config\\n  /home/ubuntu/workspace/torch_neuron_eager/torch_neuronx/nki_kernel.py(202): dump_config\\n  /home/ubuntu/workspace/torch_neuron_eager/torch_neuronx/nki_hop.py(198): get_dumped_config\\n  /home/ubuntu/workspace/torch_neuron_eager/torch_neuronx/python_ops/neuron_nki_call_lowering.py(53): _lower_custom_nki\\n  /home/ubuntu/workspace/torch_neuron_eager/torch_neuronx/python_ops/neuron_nki_call_lowering.py(36): nki_call_lower_func\\n  /home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py(1267): _fn\\n  /home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py(1263): _fn\\n  /home/ubuntu/workspace/torch_neuron_eager/torch_neuronx/nki_hop.py(515): __call__\\n  /home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/nki/framework/kernel.py(239): __call__\\n  /home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/46-pkm-memory/support/device_check_scatter.py(34): main\\n  /home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/46-pkm-memory/support/device_check_scatter.py(49): <module>\\n')",
+  "wall_seconds": 5.534289243980311
+}
+Traceback (most recent call last):
+  File "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/46-pkm-memory/support/device_check_scatter.py", line 49, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/46-pkm-memory/support/device_check_scatter.py", line 34, in main
+    actual=kernel.memory_gradient_scatter[1](storage,dids,dsource)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/nki/framework/kernel.py", line 239, in __call__
+    return torch_hop(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/workspace/torch_neuron_eager/torch_neuronx/nki_hop.py", line 515, in __call__
+    return _C._nki_dispatch_eager(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1263, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+RuntimeError: [NkiDispatch] Python lower_func failed for cache_key=nki_call:21:():g1|[384,16]:Float:S(C)|[256]:Int:S(C)|[256,16]:Float:S(C): RuntimeError: Generated MLIR failed verification; see diagnostics above
+
+At:
+  /home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/nki/compiler/frontend.py(188): compile
+  /home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/nki/compiler/driver.py(47): compile_to_bir
+  /home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/nki/framework/compiled.py(42): compile_kernel_to_nir
+  /home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/nki/framework/compiled.py(197): _cached_compile_to_bir
+  /home/ubuntu/workspace/torch_neuron_eager/torch_neuronx/nki_kernel.py(211): _compile_dump_config
+  /home/ubuntu/workspace/torch_neuron_eager/torch_neuronx/nki_kernel.py(202): dump_config
+  /home/ubuntu/workspace/torch_neuron_eager/torch_neuronx/nki_hop.py(198): get_dumped_config
+  /home/ubuntu/workspace/torch_neuron_eager/torch_neuronx/python_ops/neuron_nki_call_lowering.py(53): _lower_custom_nki
+  /home/ubuntu/workspace/torch_neuron_eager/torch_neuronx/python_ops/neuron_nki_call_lowering.py(36): nki_call_lower_func
+  /home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py(1267): _fn
+  /home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py(1263): _fn
+  /home/ubuntu/workspace/torch_neuron_eager/torch_neuronx/nki_hop.py(515): __call__
+  /home/ubuntu/workspace/native_venv/lib/python3.12/site-packages/nki/framework/kernel.py(239): __call__
+  /home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/46-pkm-memory/support/device_check_scatter.py(34): main
+  /home/ubuntu/aws-neuron-trainium-frontier/autoresearch/runs/46-pkm-memory/support/device_check_scatter.py(49): <module>
+

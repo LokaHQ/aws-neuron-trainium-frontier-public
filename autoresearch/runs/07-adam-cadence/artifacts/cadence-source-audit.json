@@ -1,0 +1,72 @@
+{
+  "idea_number": 4,
+  "state": "draft-not-registered-not-launched",
+  "prepared_at_utc": "2026-10-10T23:17:12.967605+00:00",
+  "next_run_prefix": "07",
+  "matched_control": "Select 01-batch16 or 06-norm-restore only after 06 both scorers, checksum/UI handoff and both declared selection guards. Copy selected measured source and inference unchanged except cadence.",
+  "mechanism": "Keep matrix ANVIL updates and synchronization every batch. Retain local auxiliary Adam gradients across two batches, sum them without division by two, average across ranks and apply Adam only on odd zero-based batch steps. Clear those gradients before the next pair.",
+  "hypothesis": "Half as many auxiliary Adam synchronization/update events may reduce whole-step cost enough to improve quality at the same charged time despite the changed optimizer trajectory.",
+  "prediction": "Strictly lower BPB and no CORE decrease at 1800s against the selected matched parent. Fill numeric thresholds from the parent evidence before registration. Report throughput and update counts separately; no equivalence claim.",
+  "falsifier": "Fails either quality direction, accumulation/update-count or checkpoint/scorer/budget/corpus correctness gate. Tradeoffs remain inconclusive; no short-run KEEP.",
+  "source": {
+    "url": "https://github.com/KellerJordan/modded-nanogpt/pull/360/files",
+    "commit": "4f5270e5753b432a10d012bef3b2c4ca2d933707",
+    "file_sha256": "c6da246b1d87a525c0130f212d40e9a32e7eba01738e97686011d0854dd6945a",
+    "excerpts": {
+      "3506-3508": "    def _is_adam_step(self, step: int):\n        \"\"\"Adam params are only updated on odd steps.\"\"\"\n        return step % 2 == 1",
+      "3604-3648": "    def step_optimizers(self, step: int):\n        _ft.sns_war_record()\n        step_lr = training_schedule.get_lr(step)\n        rail_beta = get_rail_beta(step)\n        do_adam = self._is_adam_step(step)\n        _veper_active = step >= VEMB_ADAM_PERIOD4_START\n        _bgper_active = step >= NGRAM_ADAM_PERIOD4_START\n\n        if do_adam:\n            _ve_param = self.optimizer._param_by_label[\"value_embeds\"]\n            assert _ve_param.grad is None, \"V-lite guard failed: unexpected VE grad materialized\"\n            self.optimizer._grad_override[_ve_param] = self._velite_buf\n\n        _engaged = step >= _RAIL_ENGAGE_STEP\n        self.optimizer._bimax_bf_t.fill_(_RAIL_FAST_BETA if _engaged else rail_beta)\n        self.optimizer._bimax_w_t.fill_(_RAIL_FAST_W if _engaged else 1.0)\n\n        _ve_betas = (0.75 ** 2, 0.95 ** 2) if _veper_active else (0.75, 0.95)\n        _ve_wd_mul = VEMB_WD_MUL_PERIOD4 if _veper_active else 5.0\n        _bg_betas = (0.75 ** 2, 0.95 ** 2) if _bgper_active else (0.75, 0.95)\n        _bg_wd_mul = 10.0 if _bgper_active else 5.0\n\n        # Update learning rates and momentum for all params\n        for param, p_cfg in self.optimizer.param_cfgs.items():\n            p_cfg.lr = p_cfg.initial_lr * step_lr\n            if p_cfg.label == \"value_embeds\":\n                p_cfg.adam_betas, p_cfg.wd_mul = _ve_betas, _ve_wd_mul\n            elif p_cfg.label == \"bigram_embed\":\n                p_cfg.adam_betas, p_cfg.wd_mul = _bg_betas, _bg_wd_mul\n            elif p_cfg.optim == \"anvil\":\n                p_cfg.momentum = rail_beta\n\n        self.optimizer._skip_labels = set()\n        if _veper_active and do_adam and not self._is_ve_step(step):\n            self.optimizer._skip_labels.add(\"value_embeds\")\n\n        _bg_update_now = self._is_bigram_step(step)\n        if do_adam and not _bg_update_now:\n            self.optimizer._skip_labels.add(\"bigram_embed\")\n\n        self.bgsp_build(_bg_update_now)\n        self.vesp_build(step)\n\n        # Step optimizer with do_adam flag\n        self.optimizer.step(do_adam=do_adam)",
+      "4261-4280": "        st[\"g_fwd\"].replay()\n        if not _fresh and _key in self._selfcheck_keys:\n            # Not on the capture step: the buffers still hold the capture batch there.\n            self._selfcheck_keys.discard(_key)\n            self._selfcheck_now(st)\n\n    def bwd(self, step, bigram_inputs):\n        st = self.st\n        st[\"g_bwd\"].replay()\n        # p.grad, explicit, the captured backward emitting no AccumulateGrad: ANVIL takes the graph output direct.\n        for _p, _g in st[\"anvil\"]:\n            _p.grad = _g\n        _cp, _ac = [], []\n        for _p, _g, _a in st[\"adam\"]:\n            (_cp if _p.grad is None else _ac).append((_a, _g))\n            _p.grad = _a\n        for _pairs, _op in ((_cp, torch._foreach_copy_), (_ac, torch._foreach_add_)):\n            if _pairs:\n                _op([_x for _x, _ in _pairs], [_y for _, _y in _pairs])\n        # One private slot per PENDING entry: bgsp_build index_adds every one, so no two live entries"
+    },
+    "adaptation": "Isolate two-batch Adam cadence and summed gradients. Exclude upstream later period-four value/ngram updates and beta/schedule changes. Native autograd retains .grad rather than CUDA graph private accumulation slots."
+  },
+  "intended_differences": [
+    "Only auxiliary Adam update/communication cadence and local gradient retention. Matrix groups update/synchronize each batch.",
+    "Current odd-step LR applies to each Adam event; peak LR, beta1/beta2, epsilon and per-event weight decay unchanged. Bias correction counts Adam events. Cumulative decay and momentum horizon per token change explicitly.",
+    "All selected-parent averaging/norm settings, batch16/rank/global1048576/accumulation1, model, inference, data order, full64-rankLNC2 and fresh seed42 unchanged.",
+    "No terminal Adam flush: an odd number of completed matrix steps leaves one unapplied local Adam gradient. Print matrix steps, Adam event count and pending-batch count. No extra training update or extra startup work."
+  ],
+  "tier_seconds": 1800,
+  "horizons": {
+    "1800": {
+      "adam_every_matrix_steps": 2,
+      "cooldown_fraction": 0.5,
+      "warmup_matrix_steps": 20,
+      "warmup_adam_events": 10
+    },
+    "14400": {
+      "adam_every_matrix_steps": 2,
+      "cooldown_fraction": 0.5,
+      "warmup_matrix_steps": 20,
+      "warmup_adam_events": 10
+    },
+    "mapping": "Cadence and step warmup remain fixed at both horizons. Preserve selected parent fractional cooldown and any EMA/norm horizon mapping; do not scale peak LR or beta coefficients. Adequate matrix step ceiling must be predeclared."
+  },
+  "cost": {
+    "communication": "Skip auxiliary Adam large/small gradient AVG collectives on even steps; matrix reduce-scatter/all-gather and health collective remain every step. No measured speed claim.",
+    "compute": "Half as many Adam events; retained-gradient autograd additions on odd steps introduce work. First five real boundaries exercise both paths and Adam state initialization under existing allowance.",
+    "memory": "Retain existing local Adam .grad across paired batches; no new explicit full gradient buffer. Device lifetime, compiler allocations and peak memory unmeasured.",
+    "checkpoint_reserve": "Preserve matched parent reserve: 5s for 01 or 15s for 06. No extra terminal work or flush.",
+    "wall_reserve": "Before launch verify implementation/startup/1800s/both scorers/export/UI can finish before 2026-10-11T15:00:00Z with reserve. Estimate 75min initially including compilation and handoff; revise using measured evidence."
+  },
+  "parity_tolerances": {
+    "cpu_optimizer_moments_and_weights": {
+      "relative": 2e-06,
+      "absolute": 2e-06
+    },
+    "skipped_adam_weights": "Exact equality",
+    "cpu_accumulated_fixture_gradients": "Exact equality to two-batch sum before rank averaging",
+    "checkpoint": "Exact CPU round-trip logits plus causal/stateless adapter checks",
+    "device": "Learning change; no unchanged-parent gradient parity or device parity/speed/memory/rank-hash claim"
+  },
+  "checks": "local-checks.json",
+  "pending_before_launch": [
+    "Complete 06 both scorers and verified local/UI handoff; select parent by both declared criteria",
+    "Register07 source/inference/support and numeric matched criterion; pin hashes and costs",
+    "Canonical CPU and required project checks; checksum verified server staging",
+    "Verify mounted exact6500 corpus, no accelerator overlap and deadline fit"
+  ],
+  "helper_sha256": {
+    "render_candidate.py": "602bd30d2b3e00fea25ea3e0e3c4ca6314f917be8d25c92aa0e08c496c2baf4c",
+    "check_draft.py": "dd33156f9f466ba350e6cd29c928b596cf4a958967862580b1868d715176e636"
+  }
+}

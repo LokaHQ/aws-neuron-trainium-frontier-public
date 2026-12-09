@@ -1,0 +1,14 @@
+{
+  "Comment": "",
+  "DocumentName": "AWS-RunShellScript",
+  "DocumentVersion": "$DEFAULT",
+  "PluginName": "aws:runShellScript",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-10-28T17:15:03.774Z",
+  "ExecutionElapsedTime": "PT0.041S",
+  "ExecutionEndDateTime": "2026-10-28T17:15:03.774Z",
+  "Status": "Success",
+  "StatusDetails": "Success",
+  "StandardOutputContent": "Wed Oct 28 17:15:03 UTC 2026\n#!/usr/bin/env bash\n# 119 probe-1800-relaid-extra16-nomask-01: the submitted package's configuration (sub-ff830171, train.py c395c142) on the\n# canonical source (ed6e09ca: same stream with the new kinds unlisted): stacked layouts, no mask, far-end reader K=16.\n# Recipe from ubuntu-6a (2026-10-28). Read-out for the blind submission and the control for later data-side probes.\nR119_BRACKET_ALL=1 R119_BRACKET_LABELS='Input:|Output:' R119_TASKMIX=1 R119_TASKMIX_KINDS=yesno,mc R119_YESNO_LOWER=1 \\\n  R119_MC_NO_NEGATED=1 R119_TASKMIX_DROPPED_BYTE=128 R119_RELAID_EXTRA=16 \\\n  bash autoresearch/runs/119-autodata-103/support/run_probe.sh relaid_extra16_nomask none 01\nrc=$?\npython3 autoresearch/runs/119-autodata-103/support/collect_probes.py | tail -25\nexit $rc\n#!/usr/bin/env bash\n# 119 probe-1800-relaid-allstack-nomask-01 (the collaborator’s order 2026-10-28 ~16:40Z: every probe from now on without AutoData, on\n# the regular data; stack every layout improvement). Run 103's stream with no selection mask, the far-end reader at K=16\n# (as the submitted package, sub-ff830171, and entry 0100), plus every layout that helped: brackets under Input:/Output:,\n# lower-case yes/no, non-negated multiple choice, shortqa, arith, and the copy and repetition items under Input:/Output:\n# (R119_IO_LABELS=1). extqa is left out (CoQA -0.049 in relaid_stack_qa_arith-02). Compare with 0100 (same data, package\n# layouts only). Replaces the earlier 0105 (stack-qa-noext, AutoData mask) and 0106 (io-copy, AutoData mask). Queued by\n# ubuntu-5b.\nR119_BRACKET_ALL=1 R119_BRACKET_LABELS='Input:|Output:' R119_TASKMIX=1 R119_TASKMIX_KINDS=yesno,mc,shortqa,arith,copy \\\n  R119_YESNO_LOWER=1 R119_MC_NO_NEGATED=1 R119_TASKMIX_DROPPED_BYTE=128 R119_IO_LABELS=1 R119_RELAID_EXTRA=16 \\\n  bash autoresearch/runs/119-autodata-103/support/run_probe.sh relaid_allstack_nomask none 01\nrc=$?\npython3 autoresearch/runs/119-autodata-103/support/collect_probes.py | tail -25\nexit $rc\nLATEST step 01310 | loss 2.6506 | lrm 0.602 | dt 0.76s | tok/s 1,382,914 | remaining_steps 998689 | remaining_time 758s | epoch 1\n",
+  "StandardErrorContent": ""
+}

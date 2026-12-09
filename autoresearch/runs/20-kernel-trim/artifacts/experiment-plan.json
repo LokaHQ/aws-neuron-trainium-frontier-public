@@ -1,0 +1,89 @@
+{
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "grad_accumulation": 1,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": 55000,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "Planning extrapolation from measured01 batch16; not a full result"
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "budget_seconds": 600,
+  "run_id": "20-kernel-trim",
+  "created_at_utc": "2026-10-11T21:52:31.737692+00:00",
+  "phase": "complete",
+  "source_sha256": "4b9c0ce4f2e7cbbbe10a20ee5f643e32dc2fc17c1dbd91f6948d2dbf3d910997",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "parent_source_sha256": "9e2c88c6af58aad813e4c65fb9c690f55be8597343876e51e67395f85e793bb3",
+  "control": {
+    "run_id": "19-head-fused",
+    "attempt_id": "probe-600-04",
+    "budget_seconds": 600
+  },
+  "idea": "User-directed kernel/throughput round (target step < 0.21 s). Standalone kernel profiles of 19: embedding_bwd8 is TensorE/ScalarE/DMA co-saturated at 4.1 ms per table because the full 32768-row one-hot GEMM re-reads and re-quantizes the 16384x1024 gradient for every vocab group; rank batches contain only 3001-4472 unique ids. 18 per-layer FP8 weight-prep launches per step repeat work that only changes at the optimizer step.",
+  "mechanism": "Loader thread maps each batch onto a fixed 8192-row compact vocabulary (unique ids + non-occurring pad ids, inverse map); the unchanged FP8 one-hot kernel runs at vocab 8192 and a compiled index_copy restores the dense gradient (full-vocab fallback above 8192 unique ids). All layers' FP8 weight copies/scales are computed in one compiled call at the start of each training forward instead of two launches per layer.",
+  "hypothesis": "About -5 ms (embedding) and -1 ms (prep launches) per step: at least 2% more updates with bitwise-identical gradients.",
+  "numerical_changes": [],
+  "primary_criterion": "At least 2% more optimizer updates than 19-head-fused probe-600-04 at 600s, BPB within 0.002 of 19, CORE not below 19 minus 0.005.",
+  "falsifier": "Compile/runtime failure, fewer than 2% more updates, or quality outside the allowances.",
+  "local_checks": "support/check_compact.py (CPU: loader identical to 19, compact map valid, exact scatter, overflow fallback); device_check_emb (one LNC2 core: compact path bitwise equal to full kernel, 1.67 vs 4.20 ms per table)",
+  "rejected_this_round": {
+    "nki_bf16_wgrad_gemm": "standalone 0.84 + 1.05 ms per layer vs compiled 1.83 ms (TensorE and DMA co-saturated at ~64 TFLOP/s per core)",
+    "collective_compute_overlap_on_side_stream": "64-rank microbenchmark: overlapped 33.2 ms vs serialized 31.4 ms (compute 27.1, reduce-scatter 3.1): no concurrency on this runtime"
+  },
+  "profile": "Separate unscored 40-update capture (rank 0 device+runtime, ranks 0,13,31,47,63 runtime, all-rank loader timing)",
+  "attempts": [
+    {
+      "attempt_id": "probe-600-01",
+      "stage": "probe",
+      "budget_seconds": 600,
+      "schedule_kind": "standalone",
+      "fresh_initialization": true,
+      "device_batch_size": 16,
+      "global_batch_tokens": 1048576,
+      "cooldown_start_seconds": 300,
+      "cooldown_end_seconds": 600,
+      "training_hang_limit_seconds": 4200,
+      "phase": "complete",
+      "launched_at_utc": "2026-10-11T21:54:31+00:00",
+      "launch_method": "tmux on the server via SSM send-command"
+    }
+  ]
+}

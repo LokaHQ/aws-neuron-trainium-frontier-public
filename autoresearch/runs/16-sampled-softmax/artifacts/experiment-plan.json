@@ -1,0 +1,195 @@
+{
+  "prepare_sha256": "41ad52d6f7451d3a92ce25e58e428710ea35ec0021986a1eafa1122d868f5a8f",
+  "training_shards": {
+    "first": 0,
+    "last": 6499,
+    "count": 6500,
+    "reduced_prefix_allowed": false
+  },
+  "evaluation_only_shards": {
+    "first": 6500,
+    "last": 6542
+  },
+  "data_cache": "/mnt/frontier-data/neuron_competition_r2",
+  "seed": 42,
+  "world_size": 64,
+  "lnc": 2,
+  "sequence_length": 1024,
+  "grad_accumulation": 1,
+  "step_ceiling": 1000000,
+  "schedule_policy": {
+    "warmup_steps": 20,
+    "warmup_policy": "Keep step based; do not scale peak learning rates.",
+    "cooldown_fraction": 0.5,
+    "cooldown_floor": 0.02,
+    "cooldown_levels": 32,
+    "momentum_levels": 8,
+    "momentum_warmup_steps": 240,
+    "momentum_tail_updates": 50,
+    "full_estimated_updates": 55000,
+    "step_ceiling_sufficient": true,
+    "full_estimate_basis": "Planning extrapolation from measured01 batch16; not a full result"
+  },
+  "public_bpb": {
+    "tokens": 2097152,
+    "batch_size": 1,
+    "seq_len": 1024,
+    "timeout_seconds": 1200
+  },
+  "core": {
+    "tasks": 22,
+    "max_per_task": -1,
+    "timeout_seconds": 3600,
+    "setup_timeout_seconds": 3600,
+    "bundle_pin": "autoresearch/core-bundle.json"
+  },
+  "device_batch_size": 16,
+  "global_batch_tokens": 1048576,
+  "averaging": {
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "start_fraction": 0.9,
+    "half_life_fraction": 0.02,
+    "period_updates": 10,
+    "blend": 0.65,
+    "norm_restoration": true,
+    "ema_buffer_bytes_per_rank_est": 4194304,
+    "checkpoint_finalization_reserve_seconds": 15,
+    "extra_reserve_vs_parent_seconds": 0,
+    "priming": "Exact-copy averaging/gather shape exercise after first real optimizer step, before synchronization and record_step_boundary; no extra optimizer update.",
+    "extra_reserve_vs_retained01_seconds": 10
+  },
+  "norm_restoration": {
+    "target": "Global Frobenius norms of unaveraged final iterate per selected matrix",
+    "groups": [
+      "transformer.wte.weight",
+      "lm_head.weight"
+    ],
+    "terminal_all_reduce_payload_bytes": 16,
+    "zero_current_norm": "leave unchanged",
+    "norm_ratio_dtype": "float32",
+    "whole_matrix_not_per_shard": true,
+    "memory": "Shard squares/products and small reduction buffers;peakdevice memory unmeasured",
+    "first_step": "Exact-copy prime exercises norm reduction/scaling before existingoptimizerboundary"
+  },
+  "run_id": "18-sampled-softmax",
+  "created_at_utc": "2026-10-11T15:16:47.872169+00:00",
+  "phase": "predeclared",
+  "source_sha256": "859c18f691a4718bac807dcedca3d3ddc4a036ce1ec99d97eaa1cf7a52fe6f41",
+  "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+  "execution_support_sha256": {
+    "run_control.sh": "2fb0547b1d08803cf7ca8da9ac7664b451ac98752c69dee3ca5dd563234a5460",
+    "evaluate_core.sh": "15f7d4ae2e116f1ca8b8b0d734d2e8f68f729491b14031d9c397aa53fca8fe6b",
+    "verify_corpus.py": "cf48ba30866e3ca01f470f47b9124b7f06a414e0b5682b6f82c90ffb270e2420",
+    "check_candidate.py": "05681676ebdadb94d083eb425a7d7e283ae261a1bb2886cb75dc8f872c090da3"
+  },
+  "control": {
+    "run_id": "06-norm-restore",
+    "attempt_id": "probe-1800-01",
+    "budget_seconds": 1800
+  },
+  "idea": {
+    "number": 22,
+    "title": "Sampled-softmax training",
+    "queue": "ideas/queue.json"
+  },
+  "hypothesis": "Normalizing the training CE over 8192 per-rank candidate classes during the constant-LR first half cuts head GEMM/CE work enough to buy more fixed-budget tokens, and the full-softmax cooldown removes the sampled-normalizer bias, lowering BPB without CORE decline.",
+  "prediction": "Higher charged tok/s and more optimizer updates than 06 in the sampled half; BPB <0.8412059308205347 and CORE >=0.18274235237076927.",
+  "primary_criterion": {
+    "val_bpb_strict_upper_bound": 0.8412059308205347,
+    "core_inclusive_lower_bound": 0.18274235237076927,
+    "requires_both_scorers": true,
+    "device_fixture_required": "passed"
+  },
+  "falsifier": "Native gate fixed-bound failure, NaN/instability, no throughput gain in the sampled phase, any corpus/evaluator/checkpoint/handoff failure, or either quality criterion failing.",
+  "parent_provenance": {
+    "selected_parent": "06-norm-restore",
+    "parent_attempt_id": "probe-1800-01",
+    "parent_source_sha256": "0615588fe0b43a7baaad9f4c6dff0152111951b22137d5e1b6a035e4dc8d84d2",
+    "parent_inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+    "parent_handoff": "verified both scorers/checksum/UI"
+  },
+  "upstream": {
+    "record": "KellerJordan/modded-nanogpt PR #360 (ANVIL2)",
+    "module": "devenpzak/modded-nanogpt@5fa89a1462e72e8b0c4d3a30f61b682c8eba0051 track_1_short/sampled_softmax.py",
+    "module_sha256": "16b7c0e941c87f47a5782ebd23cc103964f890b8bd23e6bebf8ae3825835ee3a",
+    "ported": "Shared per-rank candidate set = distinct targets + next window of coprime stride sweep (stride 20011), rank-staggered offsets, no RNG; dense lm_head gradient with zeros outside candidates; full softmax for evaluation.",
+    "not_ported": "Prefix-target positions and copy-sink slot (parent has neither); FP8 row cache/transpose and async staging (parent head is BF16 compiled island); per-stage multi-count ramp (single count, then full)."
+  },
+  "sampled_softmax_policy": {
+    "candidates": 8192,
+    "vocab": 32768,
+    "candidate_fraction": 0.25,
+    "end_fraction_of_charged_budget": 0.5,
+    "end_alignment": "Equal to the parent's 0.5 cooldown start: sampled during constant LR, full softmax over the entire cooldown, EMA tail and terminal norm restoration.",
+    "switch_signal": "MAX-reduced synced charged progress from the previous step, so all ranks switch on the same step",
+    "fallback": "A rank batch with more distinct targets than 8192 runs the full softmax for that step; counted and printed.",
+    "measured_distinct_targets_per_rank_batch": {
+      "basis": "CPU, parent stream loader, ranks 0 and 37 of 64, 60 batches each, B16xT1024",
+      "mean": [
+        4111,
+        4045
+      ],
+      "max": [
+        4513,
+        4473
+      ]
+    },
+    "forward": "F.embedding(candidates, lm_head.weight) fp32 rows -> parent compiled_head island at [N,8192] -> parent NKI softcap CE kernels at V=8192 with int32 candidate positions",
+    "backward": "dense fp32 zeros[V,D].index_copy_(candidates, row_grad); exact transpose of the distinct-row gather",
+    "loss_logging": "Logged training loss is the sampled CE before the switch and full CE after; not comparable across the switch or with parent before it.",
+    "host_work": "Per step numpy bitmap/sweep build (~ms) and two small H2D copies ([8192] int64, [16384] int32); loader yields an extra host copy of targets.",
+    "startup_compile": "Sampled head compiles at step 0 inside the startup allowance; full-vocabulary head/CE graphs are compiled before the first optimizer step on detached clones so the switch is not charged."
+  },
+  "native_gate": {
+    "where": "Rank zero, after compiled islands and first loader batch, before the first optimizer step; all64 MAX failure flag",
+    "shape": "B16/T1024/D1024, V32768, P8192; candidates from the real first batch via a private builder (training sweep untouched)",
+    "inputs": "Private CPU generator seed 20011: x ~ N(0,1) bf16, W ~ 0.05*N(0,1) fp32; no parameters, gradients, optimizer, loader or global RNG state changed",
+    "reference": "CPU FP64 autograd over bf16-rounded operands, rms_norm eps = fp32 opmath epsilon 2^-23, softcap 10",
+    "bounds": {
+      "loss_abs": 0.01,
+      "dx_rel_l2": 0.05,
+      "dw_rel_l2_inside_candidates": 0.05,
+      "dw_outside_candidates": "exact zero",
+      "all_finite": true
+    },
+    "record": "out/<stage>/<attempt>/sampled-softmax-device-parity.json, exclusive create, written even on failure",
+    "cpu_stand_in_observation": "CPU bf16 stand-ins: loss_abs 5.5e-5, dx/dW rel L2 2.6e-3; not device evidence",
+    "bounds_policy": "Fixed before device execution; no loosening after observation"
+  },
+  "costs": {
+    "extra_parameters": 0,
+    "checkpoint_change": "none",
+    "inference_change": "none (byte-identical to parent)",
+    "startup": "Gate compile + FP64 CPU reference + full-head pre-compile inside existing startup cap/excess accounting",
+    "per_step_memory_estimate": "fp32 dense lm_head grad 128MiB (parent also materializes it) plus 32MiB gathered rows; peak unmeasured",
+    "expected_speed": "Head GEMMs and CE at 25% width in the sampled half; whole-step gain unmeasured and is a falsifiable prediction"
+  },
+  "horizon_mapping": {
+    "probe_seconds": 1800,
+    "full_seconds": 14400,
+    "end_fraction": "fractional, unchanged at 0.5 (900s probe / 7200s full)",
+    "candidates": "fixed 8192 at both horizons (per-batch distinct targets do not depend on horizon)"
+  },
+  "attempts": [
+    {
+      "attempt_id": "probe-1800-01",
+      "stage": "probe",
+      "phase": "planned",
+      "budget_seconds": 1800
+    }
+  ],
+  "campaign_deadline_utc": "2026-10-11T20:00:00Z",
+  "latest_launch_utc": "2026-10-11T17:30:00Z",
+  "unique_parameters": 195036182,
+  "local_checks": "artifacts/local-checks.json",
+  "prelaunch_revisions": [
+    {
+      "superseded_source_sha256": "a84b33ba5b50595008fe61bba70de4f334f3e7881fe57d16139c1f501e564f8a",
+      "never_executed": true,
+      "change": "Full-head pre-compile passes the real lm_head Parameter (Dynamo tensor guards include Python type) and drops its gradient; FP64 gate reference borrows up to 32 host threads. No math, bound or schedule change."
+    }
+  ]
+}

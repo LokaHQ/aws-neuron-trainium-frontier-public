@@ -1,0 +1,48 @@
+{
+  "generated_from": "runs.jsonl",
+  "run_id": "97-omscale-93",
+  "budget_results": {
+    "600": null,
+    "1800": null,
+    "14400": {
+      "attempt_id": "full-14400-01",
+      "schedule_kind": "standalone",
+      "results": {
+        "val_bpb": {
+          "value": 0.7164137140755957,
+          "unit": "bits/byte",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "prepare.py@41ad52d6; neuron/b1/s1024/t2097152"
+        },
+        "core": {
+          "value": 0.30060464575727075,
+          "unit": "decimal",
+          "stage": "full",
+          "budget_seconds": 14400,
+          "evaluator": "core_eval.score@ef1cd0f7; pinned 22 tasks; 64 ranks/s1024"
+        }
+      },
+      "evidence": [
+        "runs/97-omscale-93/artifacts/full-14400-01-evidence-20261024.json",
+        "runs/97-omscale-93/artifacts/official-20261024-01.json"
+      ]
+    }
+  },
+  "results": {
+    "val_bpb": {
+      "value": 0.7164137140755957,
+      "unit": "bits/byte",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "prepare.py@41ad52d6; neuron/b1/s1024/t2097152"
+    },
+    "core": {
+      "value": 0.30060464575727075,
+      "unit": "decimal",
+      "stage": "full",
+      "budget_seconds": 14400,
+      "evaluator": "core_eval.score@ef1cd0f7; pinned 22 tasks; 64 ranks/s1024"
+    }
+  }
+}

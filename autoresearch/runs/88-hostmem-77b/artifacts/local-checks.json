@@ -1,0 +1,11 @@
+{
+ "status": "passed",
+ "source_sha256": "811f19cf83418ba5439b95749dd9302a180e3c6fa2b6f8dc8a04045c2ea090e8",
+ "inference_sha256": "8f310afc0c12b6c2a56b6395edd07ee1e8f86c84ed43751d4255027e75e105c3",
+ "checks": {
+  "check_88.py": "PASS: logits equal run 87 at init; per-head gains receive gradients (6-block config, CPU)",
+  "check_88_device.py": "dc88-01: attention and norm recompute bitwise; dc88-03 (head only): passed against fp64 truth",
+  "prepare_check": "passed",
+  "ruff": "passed"
+ }
+}

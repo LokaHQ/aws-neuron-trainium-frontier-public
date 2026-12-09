@@ -1,0 +1,40 @@
+{
+  "run_id": "113-moe-fast-104",
+  "files": [
+    {
+      "path": "autoresearch/runs/113-moe-fast-104/train.py",
+      "bytes": 685568,
+      "sha256": "77ccf133598f66d2b43314db94806b24746df3ff666ab539f652f6815a10e900"
+    },
+    {
+      "path": "autoresearch/runs/113-moe-fast-104/artifacts/final-pt-sha256-probe-1800-01.txt",
+      "bytes": 118,
+      "sha256": "b3a3c2cfb41d193c46d7a76ff4ad1806f84bfd4fcd10ee312c6f8d8f468bb208"
+    },
+    {
+      "path": "autoresearch/runs/113-moe-fast-104/support/port113.py",
+      "bytes": 5834,
+      "sha256": "bcd27e779315bf4630bef8550540759aede8513a99a4afff604855f1e1166d95"
+    }
+  ],
+  "local_only_profiling_files": [],
+  "checkpoint_policy": "Excluded by the user on 2026-11-01; checkpoint bytes not read or transferred.",
+  "archive": {
+    "bytes": 145760,
+    "sha256": "a4290398be2300b262f0e731f5be069fb674c8e9e0da8c9755896a136f1ff576"
+  },
+  "parts": [
+    {
+      "name": "repository-evidence-20261105-complete.tar.gz.part-000",
+      "bytes": 145760,
+      "sha256": "a4290398be2300b262f0e731f5be069fb674c8e9e0da8c9755896a136f1ff576"
+    }
+  ],
+  "restore": "Concatenate parts in listed order, verify the concatenated SHA256, extract gzip tar, then verify each file against _repository-manifest.json.",
+  "raw_snapshot": {
+    "path": "autoresearch/runs/113-moe-fast-104/out/import-20261105-complete/server-snapshot-20261105-complete.tar.gz",
+    "bytes": 182694,
+    "sha256": "da4904c15d137901c64cc93354ca0429746e3949af0e6870207eeec76bbba999",
+    "storage": "Local ignored output; complete source snapshot including large historical profiles."
+  }
+}

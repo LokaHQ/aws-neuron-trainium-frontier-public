@@ -1,0 +1,84 @@
+{
+  "run_id": "15-prefix-prediction",
+  "attempt_id": "probe-1800-repair-01",
+  "stage": "probe",
+  "budget_seconds": 1800,
+  "launched_at_utc": "2026-10-11T06:55:01.462285+00:00",
+  "launch_ssm_command_id": "7793af89-aad5-495e-bdcc-2ac9f665e4d2",
+  "tmux_session": "frontier-15-prefix-prediction",
+  "driver_log": "/home/ubuntu/frontier-15-prefix-prediction-probe-1800-repair-01-driver.log",
+  "server_stage_commit": "210f14d",
+  "observed_at_utc": "2026-10-11T07:39:39.464032+00:00",
+  "latest_check_ssm_command_id": "f90742a0-c1f9-4322-a337-77b7f1639559",
+  "latest_observation": {
+    "phase": "complete",
+    "completed_optimizer_steps_observed": 6650,
+    "device_fixture_status": "passed",
+    "training_started_at_utc": "2026-10-11T06:55:07Z",
+    "corpus_verified_training_shards": 6500,
+    "world_size": 64,
+    "device_fixture_started_at_utc": "2026-10-11T06:55:42.546693+00:00",
+    "prefix_map_build_seconds": 0.034831,
+    "prefix_map_sha256": "8b352e88468086bb9a71a03803e8cdf50b94e566ded8ae2a448b749ae425ee33",
+    "last_completed_zero_based_step": 6649,
+    "last_logged_step": 6640,
+    "device_fixture_wall_seconds": 393.5294719079975,
+    "sampled_step_seconds": [
+      0.26,
+      0.27
+    ],
+    "last_logged_loss": 4.0067,
+    "quality": {
+      "val_bpb": 0.8955390194446001,
+      "core": 0.17814465419429323
+    }
+  },
+  "training_start_notification_delivered": true,
+  "local_handoff": "complete: all68files checksum/UI verified",
+  "limitations": "Rankzero fixture evidence only; no64rankgradienthash/peakmemory. Actualconstant.25 schedule violatespredeclaration; bothqualitydirectionsfailed.",
+  "dispatch_ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T06:56:00Z",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "Running18/all3slotsNULL/parent06/renderedrepairreport/sourceprovenance",
+      "Nativefixture/optimizer state explicitlypending/noqualityclaim"
+    ]
+  },
+  "training_start_notification_at_utc": "2026-10-11T07:07:52.509738+00:00",
+  "estimated_training_finish_utc": "2026-10-11T07:36:00Z",
+  "progress_ui_verification": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T07:28:39.823850+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "Running18/all3slotsunmeasured/06matchedparent/report/nativefixturepassed/3757updates/sourceprovenance"
+    ]
+  },
+  "finished_at_utc": "2026-10-11T07:39:39.464032+00:00",
+  "schedule_integration_issue": {
+    "status": "noncompliant-with-predeclared-schedule",
+    "actual_weight": 0.25,
+    "intended_weight": ".25firstthird,linear0secondthird,0lastthird",
+    "cause": "synced_progress fraction passed into elapsed_seconds helper; division by budget keeps helper in firstthird",
+    "frozen_source_sha256": "296b57b39da3c45bd8b707fec1f2cdbe9559119a34ae683ce187ceda39cb34df",
+    "proof": "../../../ideas/drafts/prefix-prediction-clock/schedule-checks.json",
+    "interpretation": "Both scores fail; cannot infer declared decaying-objective quality from this constant-weight attempt",
+    "repair": "new19-prefix-prediction-clock against06 after18completehandoff; no frozen18edit/relaunch"
+  },
+  "ui_inspection": {
+    "status": "verified",
+    "reviewed_at_utc": "2026-10-11T07:52:40.119216+00:00",
+    "url": "http://localhost:8765/",
+    "checks": [
+      "All three budget slots;1800s BPB/CORE and matched06 deltas",
+      "Rendered report/source/evidence links and retained06 criterion",
+      "Loaded training figure; curve and sampled-step units inspected"
+    ]
+  },
+  "transfer_cleanup": {
+    "status": "verified-stopped",
+    "ssm_command_id": "028bff2d-a51f-4990-9a24-85785ed1c4e5",
+    "note": "Initial immediate socket check raced shutdown; later verification confirms ownedtmuxgone/portclosed;8receiver tunnelsclosed"
+  }
+}

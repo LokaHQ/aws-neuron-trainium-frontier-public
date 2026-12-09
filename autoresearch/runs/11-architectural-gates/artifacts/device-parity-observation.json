@@ -1,0 +1,83 @@
+{
+  "kind": "read-only observation; original JSON retained on server for stopped-attempt export",
+  "attempt_id": "probe-1800-repair-07",
+  "observed_at_utc": "2026-10-11T10:49:47.278361+00:00",
+  "ssm_command_id": "bf1ab5ec-780e-4c4f-89d5-e1848fa9e235",
+  "native_fixture": {
+    "status": "passed",
+    "started_at_utc": "2026-10-11T10:45:05.839849+00:00",
+    "wall_seconds": 64.29949633700016
+  },
+  "native_cases": [
+    {
+      "name": "initial",
+      "scale_gradient": {
+        "relative_l2": 0.0,
+        "scaled_max": 0.0
+      },
+      "w1_gradient": {
+        "relative_l2": 0.0,
+        "scaled_max": 0.0
+      },
+      "w2_gradient": {
+        "relative_l2": 3.05632228772692e-07,
+        "scaled_max": 3.2057049891892844e-07
+      }
+    },
+    {
+      "name": "learned",
+      "scale_gradient": {
+        "relative_l2": 2.4417648486504405e-08,
+        "scaled_max": 2.4417648486504405e-08
+      },
+      "w1_gradient": {
+        "relative_l2": 7.732711103282068e-07,
+        "scaled_max": 7.224507329533525e-07
+      },
+      "w2_gradient": {
+        "relative_l2": 3.2511669375642023e-07,
+        "scaled_max": 2.9901424718254066e-07
+      }
+    },
+    {
+      "name": "zero",
+      "scale_gradient": {
+        "relative_l2": 5.426326681460246e-07,
+        "scaled_max": 5.426326681460246e-07
+      },
+      "w1_gradient": {
+        "relative_l2": 0.0,
+        "scaled_max": 0.0
+      },
+      "w2_gradient": {
+        "relative_l2": 0.0,
+        "scaled_max": 0.0
+      }
+    },
+    {
+      "name": "large_residual",
+      "scale_gradient": {
+        "relative_l2": 0.00045716998399262425,
+        "scaled_max": 0.00045716998399262425
+      },
+      "w1_gradient": {
+        "relative_l2": 4.891946255320536e-07,
+        "scaled_max": 4.5706516721706574e-07
+      },
+      "w2_gradient": {
+        "relative_l2": 3.672057273291968e-07,
+        "scaled_max": 5.264231352210371e-07
+      }
+    }
+  ],
+  "first_five_actual_Adam_error_maxima": {
+    "parameter_relative_l2": 8.385413025359493e-08,
+    "parameter_scaled_max": 1.8862151998011176e-07,
+    "moment1_relative_l2": 1.1096700196455981e-07,
+    "moment1_scaled_max": 1.1711669929537909e-07,
+    "moment2_relative_l2": 1.0134762956508996e-07,
+    "moment2_scaled_max": 1.1408772319123898e-07
+  },
+  "first_128_finite_status": "passed via all64MAX failure protocol",
+  "limitations": "Not64rank gradient/hash agreement, peakmemory, wholebudget speed or quality; source94565086"
+}

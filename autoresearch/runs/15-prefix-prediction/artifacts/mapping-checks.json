@@ -1,0 +1,20 @@
+{
+  "status": "passed-static-map-and-FP64-objective-only",
+  "vocab_size": 32768,
+  "mergeable_tokens": 32759,
+  "special_tokens": 9,
+  "eligible_prefix_targets": 32503,
+  "ineligible_prefix_targets": 265,
+  "prefix_map_int32_le_sha256": "8b352e88468086bb9a71a03803e8cdf50b94e566ded8ae2a448b749ae425ee33",
+  "tokenizer_sha256": "ae73c5f7a960edc56022dfd46a653df2b9b38d84456e5e9f48eb5e02a60c21c2",
+  "token_bytes_sha256": "009ef93d20dd4684497c19c4b7fed29278b53f20022d2dc39264e27b9eefa2a8",
+  "local_build_seconds": 0.01453935299650766,
+  "checks": [
+    "All fixed vocabulary entries match independent descending byte-prefix reference",
+    "Special/empty/one-byte/missing/multibyte/invalid-UTF8/duplicate/out-of-range cases",
+    "No corpus access, tokenizer edits, global RNG advancement or accelerator work",
+    "FP64 weighted CE/loss/gradient with missing and duplicate target columns; weight-zero exact",
+    "1800/14400 elapsed-time weight endpoints and midpoint"
+  ],
+  "limitations": "No trainer/NKI integration, native/device fixture, gradient/rankhash, memory, speed or quality evidence"
+}
