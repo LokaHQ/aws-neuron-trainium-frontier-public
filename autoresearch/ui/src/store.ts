@@ -1,13 +1,15 @@
 import { create } from "zustand";
 
-function savedTheme(): "dark" | "light" {
+function initialTheme(): "dark" | "light" {
+  const defaultTheme = new URLSearchParams(window.location.search).get("theme") === "light"
+    ? "light"
+    : "dark";
   try {
-    return localStorage.getItem("autoresearch-theme") === "light"
-      ? "light"
-      : "dark";
+    const savedTheme = localStorage.getItem("autoresearch-theme");
+    return savedTheme === "dark" || savedTheme === "light" ? savedTheme : defaultTheme;
   } catch {
-    // Storage can be disabled; theme switching still works for this session.
-    return "dark";
+    // The default still applies when an embedded workspace cannot access storage.
+    return defaultTheme;
   }
 }
 
@@ -34,7 +36,7 @@ export const useUI = create<UIState>((set) => ({
   bestPath: false,
   filter: "all",
   query: "",
-  theme: savedTheme(),
+  theme: initialTheme(),
   toggleTheme: () =>
     set((state) => {
       const theme = state.theme === "dark" ? "light" : "dark";
