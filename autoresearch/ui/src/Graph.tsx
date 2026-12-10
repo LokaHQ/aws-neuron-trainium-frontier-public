@@ -418,9 +418,6 @@ function Canvas({
           }
         />
       </ReactFlow>
-      {orbital && <div className="canvas-overview">
-        <button onClick={() => { select(null); selectEdge(null); setActiveFamily(null); fitContext(graph.nodes.map((run) => run.id), 300, false); }}>Overview</button>
-      </div>}
       {focus.nodes.size > 0 && (
         <div className="graph-focus-bar" role="group" aria-label="Connection focus">
           <div><span className="eyebrow">{traceAncestors ? "ANCESTRY" : "CONNECTIONS"}</span><strong>{focusTitle}</strong><small>{focus.nodes.size} runs · {focus.edges.size} {focus.edges.size === 1 ? "connection" : "connections"}</small></div>

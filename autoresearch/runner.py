@@ -272,9 +272,12 @@ def leaderboard_data(research: Path, by_id: dict[str, dict]) -> dict | None:
                        | {"ours": entry["teamName"] == snapshot["team"], "run": target.get("run"),
                           "budget": target.get("budget")})
     ours = [entry for entry in entries if entry["ours"]]
+    round_id = snapshot["response"].get("round")
+    final_standing = snapshot.get("final_standing")
     return {"sourceUrl": snapshot["source_url"], "uiUrl": snapshot["ui_url"], "team": snapshot["team"],
             "fetchedAt": snapshot["fetched_at"], "lastUpdated": snapshot["response"].get("lastUpdated"),
-            "round": snapshot["response"].get("round"), "fit": fit, "entries": entries,
+            "round": round_id, "fit": fit, "entries": entries,
+            "finalStanding": final_standing if final_standing and final_standing["round"] == round_id else None,
             "ours": min(ours, key=lambda entry: entry["rank"]) if ours else None,
             "top": entries[0] if entries else None}
 
@@ -707,6 +710,7 @@ def leaderboard(_args=None) -> None:
     write_json(path, {"source_url": LEADERBOARD_API, "ui_url": LEADERBOARD_UI,
                       "team": previous.get("team", LEADERBOARD_TEAM),
                       "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                      **({"final_standing": previous["final_standing"]} if "final_standing" in previous else {}),
                       "submissions": previous.get("submissions", {}), "response": body})
     data = generate()["leaderboard"]
     ours, top, fit = data["ours"], data["top"], data["fit"]

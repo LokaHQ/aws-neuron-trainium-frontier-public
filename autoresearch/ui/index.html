@@ -1,13 +1,52 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" prefix="og: https://ogp.me/ns#">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#111c25" />
-    <title>AutoResearch · Experiment graph</title>
+    <meta name="theme-color" content="#050517" />
+    <title>AWS Trainium Frontier | AutoResearch</title>
+    <meta name="description" content="Explore Loka’s AWS Trainium Frontier experiments, including model lineage, training reports, benchmarks, and the Round 2 leaderboard." />
+    <link rel="canonical" href="https://lokahq.github.io/aws-neuron-trainium-frontier-public/" />
+    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" sizes="any" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Loka AutoResearch" />
+    <meta property="og:title" content="AWS Trainium Frontier | AutoResearch" />
+    <meta property="og:description" content="Explore Loka’s AWS Trainium Frontier experiments, including model lineage, training reports, benchmarks, and the Round 2 leaderboard." />
+    <meta property="og:url" content="https://lokahq.github.io/aws-neuron-trainium-frontier-public/" />
+    <meta property="og:image" content="https://lokahq.github.io/aws-neuron-trainium-frontier-public/social-preview.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Loka AutoResearch’s AWS Trainium Frontier experiment archive beside an illustration of the experiment graph." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "AWS Trainium Frontier AutoResearch",
+        "description": "Loka’s interactive research archive for the AWS Trainium Frontier competition, with model lineage, training reports, benchmarks, and Round 2 results.",
+        "url": "https://lokahq.github.io/aws-neuron-trainium-frontier-public/",
+        "image": "https://lokahq.github.io/aws-neuron-trainium-frontier-public/social-preview.png",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "publisher": { "@type": "Organization", "name": "Loka" }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <section class="archive-overview" id="archive-overview" aria-labelledby="archive-title">
+      <h1 id="archive-title">AWS Trainium Frontier experiment archive</h1>
+      <p>
+        Loka’s AutoResearch archive documents language models trained from scratch for the AWS Trainium
+        Frontier competition. Explore how model architectures and training recipes evolved, compare
+        validation bits per byte (BPB) and CORE capability scores, and read the Round 2 results.
+      </p>
+      <nav aria-label="Archive resources">
+        <a href="https://github.com/LokaHQ/aws-neuron-trainium-frontier-public#readme">Source code and experiment reports</a>
+        <a href="https://www.amazon.science/news/aws-trainium-frontier-competition-co-design-models-and-kernels-on-purpose-built-ai-chips">AWS competition overview</a>
+      </nav>
+    </section>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -12,7 +12,6 @@ import {
 } from "./types";
 import { useUI } from "./store";
 import { ScoreCards } from "./ScoreCards";
-import lokaIcon from "./assets/loka-icon.svg";
 async function readJSON(path: string) {
   const response = await fetch(path, { cache: "no-store" });
   if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
@@ -75,7 +74,7 @@ export function App() {
     return (
       <main className="loading">
         <span className="brand-mark">AR</span>
-        <h1>Loading experiment graph</h1>
+        <p className="loading-title">Loading experiment graph</p>
         <p>{error ?? (staticSite ? "Loading the published snapshot…" : "Reading the local research ledger…")}</p>
       </main>
     );
@@ -217,7 +216,7 @@ export function App() {
         <header className="page-header">
           <div>
             <div className="wordmark">
-              <img className="loka-logo" src={lokaIcon} alt="Loka" />
+              <img className="loka-logo" src={`${import.meta.env.BASE_URL}favicon.svg`} alt="Loka" />
               AutoResearch
             </div>
           </div>
@@ -307,6 +306,7 @@ export function App() {
           <span>
             runs.jsonl · {graph.nodes.length} nodes · {graph.edges.length} edges
           </span>
+          <a href="#archive-overview">About this archive</a>
         </footer>
       </main>
     </div>

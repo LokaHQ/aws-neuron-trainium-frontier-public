@@ -122,6 +122,7 @@ export type Leaderboard = {
   fetchedAt: string;
   lastUpdated: string | null;
   round: string | null;
+  finalStanding: { rank: number; source: string } | null;
   fit: {
     val_bpb: number;
     core: number;

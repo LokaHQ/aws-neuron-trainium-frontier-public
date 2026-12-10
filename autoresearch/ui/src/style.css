@@ -92,6 +92,32 @@ code,
 .workspace {
   position: relative;
 }
+.archive-overview {
+  max-width: 760px;
+  margin-inline: auto;
+  padding: clamp(32px, 6vw, 64px) 26px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.archive-overview h1 {
+  color: var(--contrast);
+  font: clamp(24px, 4vw, 36px) Georgia, "Times New Roman", serif;
+  line-height: 1.2;
+}
+.archive-overview p {
+  margin-block: 16px;
+}
+.archive-overview nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.archive-overview a,
+.workspace-footer a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
 .page-header {
   position: absolute;
   top: 23px;
@@ -653,6 +679,11 @@ code,
 }
 .workspace-footer > span:first-child {
   display: none;
+}
+.workspace-footer a {
+  margin-inline-start: 10px;
+  font-size: 11px;
+  pointer-events: auto;
 }
 .sidebar {
   position: absolute;
@@ -1253,7 +1284,7 @@ code,
   align-items: center;
   height: 100vh;
 }
-.loading h1 {
+.loading .loading-title {
   font:
     24px Georgia,
     serif;
@@ -1682,10 +1713,6 @@ code,
 .orbital-node .node-orb { height: 64px; width: 64px; margin-top: -8px; transform: scale(var(--orb-scale)); transform-origin: center; pointer-events: all; cursor: pointer; background: color-mix(in srgb, var(--node-color) 12%, var(--canvas)); }
 .orbital-node .node-orb span { font-size: 22px; }
 .orbital-node .react-flow__handle { opacity: 0; pointer-events: none; }
-.canvas-overview { position: absolute; bottom: 65px; left: 75px; display: flex; padding: 4px; gap: 3px; background: var(--card); border: 1px solid var(--border); border-radius: 22px; box-shadow: 0 4px 18px #00000012; }
-.canvas-overview button { font-size: 10px; padding: 7px 13px; border: 0; border-radius: 16px; background: transparent; }
-.canvas-overview button { background: var(--accent); color: #fff; }
-@media (max-width: 760px) { .canvas-overview { bottom: 55px; left: 65px; } .canvas-overview button { padding: 6px 9px; } }
 .orbital-family.muted .family-orbits { opacity: .22; }
 .orbital-family.muted .family-title { opacity: .35; }
 .orbital-family.active .family-halo { stroke: var(--accent); stroke-opacity: .5; fill: color-mix(in srgb, var(--accent) 5%, transparent); }
