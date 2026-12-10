@@ -6,6 +6,7 @@ export function ScoreCards({ graph }: { graph: GraphData }) {
   const select = useUI((state) => state.select);
   const winner = graph.nodes.find((run) => run.id === graph.best.id);
   const official = graph.leaderboard?.ours;
+  const officialLabel = graph.leaderboard?.finalStanding ? "Archived score" : `Official #${official?.rank}`;
   const officialRun = graph.nodes.find((run) => run.id === official?.run);
   const compositeLeader = graph.nodes.find(
     (run) => run.id === graph.metricLeaders.composite,
@@ -25,7 +26,7 @@ export function ScoreCards({ graph }: { graph: GraphData }) {
               disabled={!run}
               onClick={() => run && select(run.id)}
               title={
-                officialRun ? "Current official team entry from the public leaderboard" : winner
+                officialRun ? "Official team entry from the public leaderboard snapshot" : winner
                   ? `Measured ${metric} of the best combined-score experiment`
                   : `Standalone ${metric} leader; Phase 2 winner pending`
               }
@@ -41,7 +42,7 @@ export function ScoreCards({ graph }: { graph: GraphData }) {
               <small>4 hours · {run?.title ?? "Awaiting measurement"}</small>
               <em>
                 {official
-                  ? `Official #${official.rank} · ${score(metric === "val_bpb" ? official.valBpb : official.core)}`
+                  ? `${officialLabel} · ${score(metric === "val_bpb" ? official.valBpb : official.core)}`
                   : winner
                     ? `Score ${metricValue(run?.results[metric === "val_bpb" ? "val_bpb_score" : "core_score"])}`
                     : run
@@ -55,14 +56,14 @@ export function ScoreCards({ graph }: { graph: GraphData }) {
           className="score-card"
           disabled={!officialRun && !compositeLeader}
           onClick={() => { const run = officialRun ?? compositeLeader; if (run) select(run.id); }}
-          title={officialRun ? "Current official team entry from the public leaderboard" : "Best kept four-hour run on the public leaderboard composite scale (local estimate)"}
+          title={officialRun ? "Official team entry from the public leaderboard snapshot" : "Best kept four-hour run on the public leaderboard composite scale (local estimate)"}
         >
           <span>COMPOSITE ↓</span>
           <strong>{score(officialRun ? official?.composite : compositeLeader?.budgetComposite["14400"])}</strong>
           <small>4 hours · {(officialRun ?? compositeLeader)?.title ?? "Awaiting measurement"}</small>
           <em>
             {official
-              ? `Official #${official.rank} · ${score(official.composite)}`
+              ? `${officialLabel} · ${score(official.composite)}`
               : "Local estimate"}
           </em>
         </button>

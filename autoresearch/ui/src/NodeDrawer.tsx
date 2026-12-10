@@ -101,7 +101,7 @@ export function NodeDrawer({ graph }: { graph: GraphData }) {
           {official && (
               <div className="official-result">
                 <span className="eyebrow">
-                  {official.rank != null ? `PUBLIC LEADERBOARD · #${official.rank} of ${graph.leaderboard!.entries.length}` : "OFFICIAL 4-HOUR RESULT · HISTORICAL"}
+                  {official.rank != null ? `LEADERBOARD SNAPSHOT · #${official.rank} of ${graph.leaderboard!.entries.length}` : "OFFICIAL 4-HOUR RESULT · HISTORICAL"}
                 </span>
                 <dl>
                   <dt>BPB ↓</dt>

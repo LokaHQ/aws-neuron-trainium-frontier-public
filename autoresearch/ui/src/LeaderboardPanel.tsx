@@ -20,7 +20,9 @@ export function LeaderboardPanel({ graph }: { graph: GraphData }) {
   const select = useUI((state) => state.select);
   const board = graph.leaderboard;
   if (!board) return null;
-  const { ours, top, fit } = board;
+  const { ours, top, fit, finalStanding } = board;
+  const roundLabel = board.round?.replace(/^round(\d+)$/i, "Round $1") ?? "—";
+  const snapshotRank = ours ? `#${ours.rank} of ${board.entries.length}` : "Not ranked";
   // Local four-hour runs are placed on the leaderboard scale with the snapshot fit.
   const local: Row[] = graph.nodes.flatMap((run) => {
     const composite = run.budgetComposite["14400"];
@@ -59,19 +61,20 @@ export function LeaderboardPanel({ graph }: { graph: GraphData }) {
   return (
     <details className="leaderboard-panel">
       <summary>
-        <span className="eyebrow">PUBLIC LEADERBOARD · {board.round ?? "—"}</span>
+        <span className="eyebrow">PUBLIC LEADERBOARD · {roundLabel}</span>
         <strong>
-          {ours ? `#${ours.rank} of ${board.entries.length}` : "Not ranked"}
+          {finalStanding ? `#${finalStanding.rank} final` : snapshotRank}
         </strong>
         <small>
+          {finalStanding && "Snapshot · "}
           {ours && `ours ${score(ours.composite)}`}
           {top && ` · #1 ${top.teamName} ${score(top.composite)}`}
         </small>
       </summary>
       {ours && top && ours !== top && (
-        <div className="leaderboard-gap" aria-label="Gap to first place">
+        <div className="leaderboard-gap" aria-label="Snapshot gap to first place">
           <span>
-            Gap to #1 <b>{signed(ours.composite - top.composite)}</b> composite
+            Snapshot gap to #1 <b>{signed(ours.composite - top.composite)}</b> composite
           </span>
           <span>
             BPB <b>{signed(ours.valBpb - top.valBpb)}</b>
@@ -82,7 +85,7 @@ export function LeaderboardPanel({ graph }: { graph: GraphData }) {
         </div>
       )}
       <div className="leaderboard-table">
-        <table aria-label="Public leaderboard with local estimates">
+        <table aria-label="Public leaderboard snapshot with local estimates">
           <thead>
             <tr>
               <th>#</th>
@@ -114,7 +117,8 @@ export function LeaderboardPanel({ graph }: { graph: GraphData }) {
         </table>
       </div>
       <p className="leaderboard-note">
-        Updated {stamp(board.lastUpdated)} · fetched {stamp(board.fetchedAt)}.{" "}
+        {finalStanding && `Final placement reported by ${finalStanding.source}. `}
+        Snapshot updated {stamp(board.lastUpdated)} · fetched {stamp(board.fetchedAt)}.{" "}
         {fit &&
           `Composite ≈ ${fit.val_bpb.toFixed(3)}·BPB ${fit.core < 0 ? "−" : "+"} ${Math.abs(fit.core).toFixed(3)}·CORE ${fit.intercept < 0 ? "−" : "+"} ${Math.abs(fit.intercept).toFixed(3)}, fitted to this snapshot (max residual ${fit.max_residual.toExponential(0)}); it is field-relative and refitted on refresh.`}{" "}
         Local BPB uses dev shard 06542; official BPB uses held-out shards.{" "}
